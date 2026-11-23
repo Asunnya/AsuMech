@@ -108,6 +108,20 @@ public class ReplayDiffTests
     }
 
     [Test]
+    public void SplittingOnWipesStartsAPullAtTheFirstCombatAfterAWipe()
+    {
+        var rows = new List<Dictionary<string, string>>
+        {
+            Row(0f, "combat", "start"), Cast(5f, 100, "Opener"), Row(40f, "duty", "wipe"), Row(40.1f, "combat", "end"),
+            Row(60f, "combat", "start"), Cast(65f, 100, "Opener"), Row(70f, "combat", "end"), Row(71f, "combat", "start"), Cast(72f, 101, "Next"),
+        };
+        Assert.That(Recording.Pulls(rows), Has.Count.EqualTo(1), "only on request");
+        var pulls = Recording.Pulls(rows, splitOnWipes: true);
+        Assert.That(pulls, Has.Count.EqualTo(2));
+        Assert.That(pulls[1].Select(r => SimTimeline.Time(r)), Is.EqualTo(new[] { 60f, 65f, 70f, 71f, 72f }), "a combat break without a wipe stays in its pull");
+    }
+
+    [Test]
     public void LoadsPlainAndGzippedRecordings()
     {
         var dir = Directory.CreateTempSubdirectory("asumech-replay-").FullName;

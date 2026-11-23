@@ -189,6 +189,7 @@ public class UwuConstants
         public const ushort ViscousVuln = SimOnlyStatus.First + 1;
         public const ushort SuperCycloneVuln = SimOnlyStatus.First + 2;
 
+        public const ushort Stun = 149;
         public const ushort VulnerabilityUp = 202;
         public const ushort Fetters = 292;
         public const ushort InfernalFetters = 377;

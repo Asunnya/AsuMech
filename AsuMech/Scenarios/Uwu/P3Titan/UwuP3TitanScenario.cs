@@ -31,6 +31,7 @@ public class UwuP3TitanScenario : IScenario
 
     private const float LandslideLength = 40f;
     private const float UpheavalKnockback = 24f;
+    private const float UpheavalStunSeconds = 2f;
     private const float FreefireRadius = 6f;
     // Gaols chain along spots 6.7-7y apart; a player's gaol may land this far off its spot.
     private const float GaolSpotTolerance = 2.5f;
@@ -513,7 +514,10 @@ public class UwuP3TitanScenario : IScenario
         if (titan == null) return;
         PlayEffect(titan, ActionId.Upheaval, 2.1f);
         foreach (var member in party.ActiveMembers().ToList())
+        {
             damage.ApplyDamage(member, UpheavalDamage, ActionId.Upheaval, "Knockback", false);
+            member.AddStatus(StatusId.Stun, UpheavalStunSeconds);
+        }
         party.Knockback(titan.Position, UpheavalKnockback);
     }
 

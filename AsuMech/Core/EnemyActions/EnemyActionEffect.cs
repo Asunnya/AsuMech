@@ -55,7 +55,7 @@ public static class EnemyActionEffects
     // A scripted push away from the caster, which no Knockback row describes. Survivors only.
     // `pushDelay` as Knockback's.
     public static IEnemyActionEffect Push(float distance, float speed, float? pushDelay = null)
-        => new KnockbackEffect((_, _) => (distance, speed), pushDelay);
+        => new KnockbackEffect((_, _) => (distance, speed), pushDelay, fixedPush: distance);
 
     // A Knockback row's push, for whoever `pushes` lets through (read at resolve).
     public static IEnemyActionEffect Knockback(uint knockbackId, Func<EnemyActionContext, SimCharacter, bool> pushes, float? knockbackDelay = null)
@@ -129,6 +129,8 @@ internal sealed class DefeatCasterEffect : IEnemyActionEffect
 
 internal sealed class FilteredEffect(IEnemyActionEffect[] effect, Func<EnemyActionContext, IReadOnlyList<SimCharacter>, IEnumerable<SimCharacter>> select) : IEnemyActionEffect
 {
+    internal IReadOnlyList<IEnemyActionEffect> Inner => effect;
+
     public void Apply(EnemyActionContext ctx, IReadOnlyList<SimCharacter> hits)
     {
         foreach (var e in effect)
@@ -139,6 +141,10 @@ internal sealed class FilteredEffect(IEnemyActionEffect[] effect, Func<EnemyActi
 // A hit on someone an earlier hit already kills still shows its own number.
 internal sealed class DamageEffect(VulnSpec vulns, Severity severity, Distribution split, DamageKind? kindOverride) : IEnemyActionEffect
 {
+    internal VulnSpec Vulns => vulns;
+    internal Severity Severity => severity;
+    internal Distribution Split => split;
+
     public void Apply(EnemyActionContext ctx, IReadOnlyList<SimCharacter> hits)
     {
         var kind = kindOverride ?? DamageKinds.FromAttackType(Natives.Data.Action(ctx.Action.ActionId)?.AttackType ?? 0);
@@ -160,6 +166,8 @@ internal sealed class DamageEffect(VulnSpec vulns, Severity severity, Distributi
 
 internal sealed class ApplyStatusEffect(ushort statusId, float duration, bool delayToEffectResult, byte entryParam) : IEnemyActionEffect
 {
+    internal ushort StatusId => statusId;
+
     public void Apply(EnemyActionContext ctx, IReadOnlyList<SimCharacter> hits)
     {
         foreach (var target in hits)
@@ -216,8 +224,12 @@ internal sealed class GazeEffect(bool lookAway) : IEnemyActionEffect
     }
 }
 
-internal sealed class KnockbackEffect(Func<EnemyActionContext, SimCharacter, (float Distance, float Speed)?> push, float? knockbackDelay, uint? knockbackRow = null) : IEnemyActionEffect
+internal sealed class KnockbackEffect(Func<EnemyActionContext, SimCharacter, (float Distance, float Speed)?> push, float? knockbackDelay, uint? knockbackRow = null, float? fixedPush = null) : IEnemyActionEffect
 {
+    internal uint? Row => knockbackRow;
+    // A scripted push's distance when it is the same for every target.
+    internal float? FixedPush => fixedPush;
+
     public void Apply(EnemyActionContext ctx, IReadOnlyList<SimCharacter> hits)
     {
         foreach (var target in hits)

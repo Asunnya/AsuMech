@@ -530,7 +530,11 @@ public sealed class UwuP1GarudaScenario : IScenario
             PlayEffect(sister, ActionId.Mesohigh, 1.1f, target: holder.GameObjectId);
             foreach (var hit in party.Find.InsideCircle(holder.Position, MesohighRadius).ToList())
             {
-                if (hit.HasStatus(StatusId.ThermalLow)) CleanseThermalLow(hit);
+                if (hit.HasStatus(StatusId.ThermalLow))
+                {
+                    CleanseThermalLow(hit);
+                    hit.AddStatus(StatusId.ThermalHigh, UwuActions.ThermalHighSeconds);
+                }
                 else damage.ApplyDamage(hit, 1f, ActionId.Mesohigh, "took it without Thermal Low", lethal: true);
             }
             tether.Despawn();

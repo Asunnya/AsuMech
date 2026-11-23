@@ -10,6 +10,7 @@ namespace AsuMech.Scenarios.Uwu;
 
 public static class UwuActions
 {
+    public const float ThermalHighSeconds = 3f;
 
     private static readonly AreaSpec SparesGaoled = new() { AdjustTargets = (_, hits) =>
         hits.Where(h => !h.HasStatus(StatusId.Fetters)).ToList() };
@@ -177,6 +178,7 @@ public static class UwuActions
         Effects = [
             Damage(ProtectedBy(StatusId.ThermalLow), Lethal),
             RemoveStatus(StatusId.ThermalLow, atImpact: true),
+            ApplyStatus(StatusId.ThermalHigh, ThermalHighSeconds, delayToEffectResult: true),
         ],
         Timing = new() { DamageDelay = 0.99f },
     };

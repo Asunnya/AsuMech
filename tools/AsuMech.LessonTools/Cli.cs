@@ -57,6 +57,8 @@ namespace AsuMech.LessonTools;
 // storyboard --scenario <TypeName> [--strat N] [--seed 1] [--role MainTank] --out <file.html>   the headless run drawn from above: a time slider, every area as it resolves, a panel per resolve
 // sim-timeline --scenario <TypeName> [--strat N] [--seed 1] --out <file.csv>   the headless run's own SimTimeline CSV, the shape a recording has
 // replay-diff --scenario <TypeName> --replay <file.csv|.csv.gz> [--strat N] [--seed 1] [--pull N] [--t0 s] [--window 3] [--slack 0.25]   headless run vs a recorded pull, cast by cast; exit 1 past the slack
+// recording-parity [--scenario <TypeName>] [--seeds 3]   every recorded pull of the scenario's stretch (all scenarios with recordings when none given) against
+//          headless runs, action by action: damage, lethality, statuses, knockbacks, hit counts, which classes a status lands on
 // mit-timeline --from-replay <file.csv|.csv.gz> --scenario <TypeName> [--pull N] --out Timelines/<TypeName>.json   the recorded pull's casts, on the scenario's clock
 // rekey-all [--write]                                        re-records every embedded lesson's strat (1 seed) and follows moved lines; --write rewrites the lesson files; orphans fail
 // recue-all [--write]                                        re-picks cues drafted from the party's own Sprint, invulns or nameless hits; --write rewrites the lesson files
@@ -96,6 +98,7 @@ internal static class Cli
                 "rekey-all" => RekeyAll(opts),
                 "recue-all" => RecueAll(opts),
                 "replay-diff" => ReplayDiffCmd(opts),
+                "recording-parity" => RecordingParityCmd(opts),
                 "sim-timeline" => SimTimelineCmd(opts),
                 "crosscheck" => Crosscheck(opts),
                 "patch-diff" => PatchDiffCmd(opts),
@@ -707,6 +710,23 @@ internal static class Cli
         var diff = ReplayDiff.Compare(sim, real, t0, window);
         Console.Write(diff.Report(slack));
         return diff.WithinSlack(slack) ? 0 : 1;
+    }
+
+    private static int RecordingParityCmd(Dictionary<string, string> opts)
+    {
+        var seeds = opts.TryGetValue("seeds", out var sd) && sd.Length > 0 ? int.Parse(sd) : 3;
+        var types = opts.TryGetValue("scenario", out var name) && name.Length > 0 ? [ScenarioType(name)] : RecordingParityRun.ScenariosWithRecordings().ToList();
+        var hard = 0;
+        foreach (var type in types)
+        {
+            var result = RecordingParityRun.Run(type, seeds);
+            if (result.Pulls.Count == 0) continue;
+            Console.WriteLine($"== {type.Name}: {result.Pulls.Count} recorded pull(s){(result.SimFailure is null ? "" : $"; run: {result.SimFailure}")}");
+            if (opts.ContainsKey("verbose")) Console.Write(result.Summary);
+            Console.Write(RecordingParity.Report(result.Findings));
+            hard += result.Findings.Count(f => f.Strength == ParityStrength.Hard);
+        }
+        return hard == 0 ? 0 : 1;
     }
 
     private static int MitTimeline(Dictionary<string, string> opts)

@@ -19,15 +19,23 @@ public static class Recording
         return SimTimeline.Read(reader.ReadToEnd());
     }
 
-    // One recording holds a whole lockout; a pull starts at each `duty start` row. Rows before the
-    // first start (zone-in spawns, the first pull's snapshot) belong to the first pull.
-    public static List<List<Dictionary<string, string>>> Pulls(IReadOnlyList<Dictionary<string, string>> rows)
+    // One recording holds a whole lockout; a pull starts at each `duty start` row, and with
+    // splitOnWipes also, where the client logged no start, at the first `combat start` after a
+    // `duty wipe`. Rows before the first start (zone-in spawns, the first pull's snapshot) belong to
+    // the first pull.
+    public static List<List<Dictionary<string, string>>> Pulls(IReadOnlyList<Dictionary<string, string>> rows, bool splitOnWipes = false)
     {
         var pulls = new List<List<Dictionary<string, string>>>();
         var current = new List<Dictionary<string, string>>();
+        var wiped = false;
         foreach (var row in rows)
         {
-            if (row.GetValueOrDefault("kind") == "duty" && row.GetValueOrDefault("id") == "start" && current.Any(r => r.GetValueOrDefault("kind") is "cast" or "ability"))
+            var kind = row.GetValueOrDefault("kind");
+            var id = row.GetValueOrDefault("id");
+            var starts = kind == "duty" && id == "start" || splitOnWipes && kind == "combat" && id == "start" && wiped;
+            if (kind == "duty" && id == "wipe") wiped = true;
+            else if (starts) wiped = false;
+            if (starts && current.Any(r => r.GetValueOrDefault("kind") is "cast" or "ability"))
             {
                 pulls.Add(current);
                 current = [];

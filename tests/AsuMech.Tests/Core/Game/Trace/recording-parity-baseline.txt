@@ -1,0 +1,2 @@
+# Differences from the recordings a scenario keeps on purpose: <Scenario>\t<finding key>\t<why>.
+# RealRecordingParityTests fails on a HARD finding not listed here and on a listed one that no longer shows.

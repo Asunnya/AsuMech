@@ -122,6 +122,10 @@ internal sealed class FakeBattleChara(FakeBattleCharas owner, int slot) : IBattl
                 ["targets"] = string.Join(" ", (effect.Targets ?? []).Select(t => Id(t.Id).ToString("X8"))),
                 // Not a replay column: each damage entry's amount, in hit order.
                 ["amounts"] = string.Join(" ", Entries(effect, 0x03).Select(e => (e.Param4 & 0x40) != 0 ? e.Param3 << 16 | e.Value : e.Value)),
+                // Per target, the 8-byte effect entries as a recording writes them: type.p0.p1.p2.p3.p4.value, hex.
+                ["effects"] = string.Join(" ", (effect.Targets ?? []).Where(t => t.Effects is { Count: > 0 }).Select(t =>
+                    $"{Id(t.Id):X8}:" + string.Join("+", t.Effects!.Where(e => e.Type != 0)
+                        .Select(e => $"{e.Type:X2}.{e.Param0:X2}.{e.Param1:X2}.{e.Param2:X2}.{e.Param3:X2}.{e.Param4:X2}.{e.Value:X4}")))),
             });
         owner.RecordEffect(sequence, EntityId, effect.ActionId);
         if (Actor is { } caster)

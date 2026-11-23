@@ -37,6 +37,7 @@ public static class M12sActions
     private static readonly VulnSpec VulnToPoison = VulnerableTo(StatusId.PoisonResistanceDownII);
     private static readonly VulnSpec VulnToMagic = VulnerableTo(StatusId.MagicVulnerabilityUp);
     private const float PoisonSeconds = 12f;
+    private const float TowerPoisonSeconds = 25f;
     private const float MagicVulnSeconds = 1.96f;
     private const float DamageDownSeconds = 30f;
 
@@ -349,10 +350,11 @@ public static class M12sActions
         DeathExplanation = "stretch your chain until it snaps",
     };
 
+    // A soaker carries Poison Resistance Down II out, so a second tower within it kills.
     public static readonly EnemyAction RoilingMassBlob = new(ActionId.RoilingMassBlob)
     {
         Cast = new() { FaceTarget = false },
-        Effects = [Damage(VulnToMagic)],
+        Effects = [Damage(VulnToMagic.VulnerableTo(StatusId.PoisonResistanceDownII)), ApplyStatus(StatusId.PoisonResistanceDownII, TowerPoisonSeconds)],
         Timing = new() { DamageDelay = 0.4f },
         DeathExplanation = "soak the tower without a vulnerability",
     };

@@ -404,7 +404,7 @@ public sealed class UltimateAnnihilationScenario : IScenario
             }
             damage.ApplyDamage(hit, MesohighDamage, ActionId.Mesohigh, "Mesohigh", false);
             hit.RemoveStatus(StatusId.ThermalLow);
-            hit.AddStatus(StatusId.ThermalHigh, 3f);
+            hit.AddStatus(StatusId.ThermalHigh, UwuActions.ThermalHighSeconds);
             superCycloneSpots.Add(hit.Position);
         }
         tether.Despawn();
