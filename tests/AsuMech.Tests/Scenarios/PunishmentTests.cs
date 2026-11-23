@@ -5,6 +5,7 @@ using AsuMech.Core.Game.Trace;
 using AsuMech.Core.Native.Interfaces;
 using AsuMech.Core.SimObjects;
 using AsuMech.Scenarios;
+using AsuMech.Scenarios.Legacy;
 
 namespace AsuMech.Tests;
 
@@ -127,17 +128,21 @@ public class PunishmentTests
     public void SteppingIntoALethalAreaKills(Type scenarioType)
     {
         var lethal = ActionTraits.Of(scenarioType).Values.Where(t => t.AlwaysLethal).Select(t => t.ActionId).ToHashSet();
-        if (lethal.Count == 0) Assert.Pass("no always-lethal EnemyAction");
         var role = SeatFor(scenarioType);
 
         var firsts = new Dictionary<uint, (float Time, Vector2 Inside)>();
         var now = 0f;
-        void OnSunny(AoeQuery q)
+        void Record(AoeQuery q)
         {
-            if (lethal.Contains(q.ActionId) && !firsts.ContainsKey(q.ActionId) && InsidePoint(q) is { } inside)
+            if (!firsts.ContainsKey(q.ActionId) && InsidePoint(q) is { } inside)
                 firsts[q.ActionId] = (now + ScenarioRun.FrameSeconds, inside);
         }
+        void OnSunny(AoeQuery q)
+        {
+            if (lethal.Contains(q.ActionId)) Record(q);
+        }
         AoeQuery.Evaluated += OnSunny;
+        DamageSolver.LethalAreaResolving += Record;
         ScenarioRun sunny;
         try
         {
@@ -146,8 +151,13 @@ public class PunishmentTests
                 PlayerRole = role, WriteArtifactsOnFailure = false, Probe = p => now = p.Time,
             });
         }
-        finally { AoeQuery.Evaluated -= OnSunny; }
+        finally
+        {
+            AoeQuery.Evaluated -= OnSunny;
+            DamageSolver.LethalAreaResolving -= Record;
+        }
         Assume.That(sunny.Passed, $"the strat run itself fails: {sunny}");
+        if (firsts.Count == 0) Assert.Pass($"{scenarioType.Name}: no area that always kills");
 
         var problems = new Dictionary<string, string>();
         var missed = new List<string>();
@@ -179,7 +189,7 @@ public class PunishmentTests
             else if (!wasInside) missed.Add($"{name}: the area moved off ({inside.X:F1},{inside.Y:F1}) before it snapshot");
             else problems[$"step {actionId}"] = $"{name}: {role} stood inside at ({inside.X:F1},{inside.Y:F1}) and lived";
         }
-        TestContext.Out.WriteLine($"{firsts.Count} lethal areas stepped into as {role}");
+        TestContext.Out.WriteLine($"{scenarioType.Name}: {firsts.Count} lethal areas stepped into as {role}");
         if (missed.Count > 0) TestContext.Out.WriteLine("not checked:" + Environment.NewLine + string.Join(Environment.NewLine, missed));
         Judge(scenarioType, problems, "step ");
     }

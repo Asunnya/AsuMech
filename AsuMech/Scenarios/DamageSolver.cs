@@ -26,6 +26,9 @@ public class DamageSolver
     }
     
     
+    // An area that kills whoever stands in it, for the headless punishment tests.
+    public static event Action<AoeQuery>? LethalAreaResolving;
+
     public IReadOnlyList<SimCharacter> Resolve(
         IPositioned? source, uint actionId, DamageType[] damageType,
         (ushort statusId, float duration)[] statusesToApply,
@@ -40,6 +43,8 @@ public class DamageSolver
         if (coneRotationDelta is { } delta)
             placement = placement with { Rotation = placement.Rotation + delta };
         var query = new AoeQuery(actionId, placement, size: size, casterHitboxRadius: extraRange);
+        if (killTargets && stackMinTargets == 0 && excludeTargets is not { Length: > 0 } && damageType.Contains(DamageType.Lethal))
+            LethalAreaResolving?.Invoke(query);
 #if DEBUG
         AsuMech.Windows.DamageDebugWindow.Instance?.Record(query);
 #endif
