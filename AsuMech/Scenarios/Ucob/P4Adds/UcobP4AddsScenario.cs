@@ -281,7 +281,7 @@ public sealed class UcobP4AddsScenario : IScenario
             NaelMove.RavenDive => party.Get(dive),
             _ => null,
         };
-        UcobNaelAttacks.Move(party, damage, nael, move, target);
+        UcobNaelAttacks.Move(party, damage, nael, move, target, state.LunarDynamoKillsOutside);
     }
 
     private void Megaflare()

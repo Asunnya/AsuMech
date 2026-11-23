@@ -23,13 +23,14 @@ public static class UcobNaelAttacks
     public const float PiercingResistanceDownSeconds = 45f;
 
     // `target` is the player a Thermionic Beam or a Raven Dive lands on.
-    public static void Move(SimParty party, DamageSolver damage, SimEnemy? nael, NaelMove move, SimCharacter? target)
+    public static void Move(SimParty party, DamageSolver damage, SimEnemy? nael, NaelMove move, SimCharacter? target, bool lunarDynamoKillsOutside = true)
     {
         if (nael is not { } boss) return;
         switch (move)
         {
             case NaelMove.LunarDynamo:
                 UcobSim.PlayEffect(boss, ActionId.LunarDynamo, 1.1f);
+                if (!lunarDynamoKillsOutside) break;
                 foreach (var hit in UcobSim.AliveMembers(party).Where(m => Distance(m, boss.Position) > LunarDynamoInner).ToList())
                     hit.Die(ActionId.LunarDynamo, "outside Nael's melee range for Lunar Dynamo (\"hallowed moon\": get in)");
                 break;

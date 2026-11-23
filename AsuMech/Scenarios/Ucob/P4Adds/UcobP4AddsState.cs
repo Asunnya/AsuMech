@@ -36,12 +36,14 @@ public sealed class UcobP4AddsState
     public IReadOnlyList<IReadOnlyList<PartyRole>> TwisterTargets { get; }
     public IReadOnlyList<PartyRole> RavenDiveTargets { get; }
     public IReadOnlyList<PartyRole> BeamTargets { get; }
+    public bool LunarDynamoKillsOutside { get; }
 
     public UcobP4AddsState(Rng rng, UcobP4AddsStateOverrides? overrides = null)
     {
         overrides ??= new UcobP4AddsStateOverrides();
         var roles = Enum.GetValues<PartyRole>();
         TwintaniaTank = overrides.TwintaniaTank == OffTank ? OffTank : MainTank;
+        LunarDynamoKillsOutside = overrides.LunarDynamoKillsOutside;
         var rolledFirst = rng.NextObj(QuoteChoices);
         var first = overrides.FirstQuote is { } pick and >= 0 and < 4 ? QuoteChoices[pick] : rolledFirst;
         var other = InQuotes.Contains(first) ? OutQuotes : InQuotes;

@@ -60,6 +60,24 @@ public class UcobP4AddsScenarioTests
             .ShouldKill(ActionId.LunarDynamo, CasterDps);
 
     [Test]
+    public void WithOutrangingAllowedStayingAwayForLunarDynamoLives()
+    {
+        var run = ScenarioRun.Execute(typeof(UcobP4AddsScenario), 0, 1, new ScenarioRunOptions
+        {
+            PlayerRole = CasterDps, WriteArtifactsOnFailure = false, StopAt = 45f,
+            Overrides = o =>
+            {
+                var overrides = (UcobP4AddsStateOverrides)o;
+                overrides.FirstQuote = 0;
+                overrides.LunarDynamoKillsOutside = false;
+            },
+            Takeovers = [new Takeover(42.5f, new Vector2(-10f, 0f))],
+        });
+        Assert.That(run.Failure, Is.Null);
+        Assert.That(run.Deaths, Is.Empty, () => string.Join(", ", run.Deaths));
+    }
+
+    [Test]
     public void StayingInForIronChariotKills()
         => Negative<UcobP4AddsScenario>(CasterDps)
             .Overrides<UcobP4AddsStateOverrides>(o => o.FirstQuote = 2)

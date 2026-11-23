@@ -35,6 +35,10 @@ public sealed class UcobP4AddsSettingsWindow
         ImGui.Combo("##ucobp4twintank", ref tank, tankLabels, tankLabels.Length);
         Overrides.TwintaniaTank = Tanks[Math.Clamp(tank, 0, 1)];
 
+        SettingsGrid.Row("Lunar Dynamo:");
+        var kills = Overrides.LunarDynamoKillsOutside;
+        if (ImGui.Checkbox("Outranging it kills##ucobp4dynamo", ref kills)) Overrides.LunarDynamoKillsOutside = kills;
+
         SettingsGrid.Row("Quote 1:");
         var quoteLabels = new[] { "Random" }.Concat(UcobP4AddsState.QuoteChoices.Select(q => string.Join(" > ", q.Moves))).ToArray();
         var first = Overrides.FirstQuote is { } pick ? pick + 1 : 0;
