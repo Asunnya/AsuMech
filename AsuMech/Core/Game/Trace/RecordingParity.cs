@@ -14,7 +14,7 @@ namespace AsuMech.Core.Game.Trace;
 public sealed record ActionTraits(uint ActionId)
 {
     public bool Defined { get; init; }
-    // Every definition has an unconditional Damage of Each, no vulns, Lethal.
+    // Every definition has an unconditional Damage of Each, no vulns, Lethal, on an area that hits whoever stands in it.
     public bool AlwaysLethal { get; init; }
     // No definition has a way to kill: no Lethal or tank buster, no split, no vulns, no gaze, no ruin, no custom effect.
     public bool NeverLethal { get; init; }
@@ -69,7 +69,7 @@ public sealed record ActionTraits(uint ActionId)
                     lethalHere = true;
                 Walk(effect, conditional: false);
             }
-            alwaysLethal &= lethalHere;
+            alwaysLethal &= lethalHere && definition.Area.AdjustTargets is null;
         }
         return new ActionTraits(actionId)
         {

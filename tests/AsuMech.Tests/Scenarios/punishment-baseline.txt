@@ -1,0 +1,37 @@
+# Punishments a scenario leaves out on purpose, one per line: <Scenario>\t<key>\t<why>
+# Keys as PunishmentTests prints them in [brackets].
+FruP2QuadrupleSlapScenario	afk OffTank	the drill is both slaps on the main tank; nobody else has a job
+FruP2QuadrupleSlapScenario	afk RegenHealer	the drill is both slaps on the main tank; nobody else has a job
+FruP2QuadrupleSlapScenario	afk ShieldHealer	the drill is both slaps on the main tank; nobody else has a job
+FruP2QuadrupleSlapScenario	afk MeleeDpsA	the drill is both slaps on the main tank; nobody else has a job
+FruP2QuadrupleSlapScenario	afk MeleeDpsB	the drill is both slaps on the main tank; nobody else has a job
+FruP2QuadrupleSlapScenario	afk PhysRangedDps	the drill is both slaps on the main tank; nobody else has a job
+FruP2QuadrupleSlapScenario	afk CasterDps	the drill is both slaps on the main tank; nobody else has a job
+FruP4MaterializationScenario	afk MainTank	a transition: the Usurper appears and casts Materialization, nothing to dodge
+FruP4MaterializationScenario	afk OffTank	a transition: the Usurper appears and casts Materialization, nothing to dodge
+FruP4MaterializationScenario	afk RegenHealer	a transition: the Usurper appears and casts Materialization, nothing to dodge
+FruP4MaterializationScenario	afk ShieldHealer	a transition: the Usurper appears and casts Materialization, nothing to dodge
+FruP4MaterializationScenario	afk MeleeDpsA	a transition: the Usurper appears and casts Materialization, nothing to dodge
+FruP4MaterializationScenario	afk MeleeDpsB	a transition: the Usurper appears and casts Materialization, nothing to dodge
+FruP4MaterializationScenario	afk PhysRangedDps	a transition: the Usurper appears and casts Materialization, nothing to dodge
+FruP4MaterializationScenario	afk CasterDps	a transition: the Usurper appears and casts Materialization, nothing to dodge
+FruP5PandorasBoxScenario	afk RegenHealer	Pandora's Box asks only for a tank LB3
+FruP5PandorasBoxScenario	afk ShieldHealer	Pandora's Box asks only for a tank LB3
+FruP5PandorasBoxScenario	afk MeleeDpsA	Pandora's Box asks only for a tank LB3
+FruP5PandorasBoxScenario	afk MeleeDpsB	Pandora's Box asks only for a tank LB3
+FruP5PandorasBoxScenario	afk PhysRangedDps	Pandora's Box asks only for a tank LB3
+FruP5PandorasBoxScenario	afk CasterDps	Pandora's Box asks only for a tank LB3
+FruP5ParadiseLostScenario	afk MainTank	the enrage: Pandora falls before Paradise Lost lands for a party that got here
+FruP5ParadiseLostScenario	afk OffTank	the enrage: Pandora falls before Paradise Lost lands for a party that got here
+FruP5ParadiseLostScenario	afk RegenHealer	the enrage: Pandora falls before Paradise Lost lands for a party that got here
+FruP5ParadiseLostScenario	afk ShieldHealer	the enrage: Pandora falls before Paradise Lost lands for a party that got here
+FruP5ParadiseLostScenario	afk MeleeDpsA	the enrage: Pandora falls before Paradise Lost lands for a party that got here
+FruP5ParadiseLostScenario	afk MeleeDpsB	the enrage: Pandora falls before Paradise Lost lands for a party that got here
+FruP5ParadiseLostScenario	afk PhysRangedDps	the enrage: Pandora falls before Paradise Lost lands for a party that got here
+FruP5ParadiseLostScenario	afk CasterDps	the enrage: Pandora falls before Paradise Lost lands for a party that got here
+M12sFinaleScenario	afk RegenHealer	only the tanks have a job: Double Sobat and Esoteric Finisher; the Arcadian Hells are raidwides
+M12sFinaleScenario	afk ShieldHealer	only the tanks have a job: Double Sobat and Esoteric Finisher; the Arcadian Hells are raidwides
+M12sFinaleScenario	afk MeleeDpsA	only the tanks have a job: Double Sobat and Esoteric Finisher; the Arcadian Hells are raidwides
+M12sFinaleScenario	afk MeleeDpsB	only the tanks have a job: Double Sobat and Esoteric Finisher; the Arcadian Hells are raidwides
+M12sFinaleScenario	afk PhysRangedDps	only the tanks have a job: Double Sobat and Esoteric Finisher; the Arcadian Hells are raidwides
+M12sFinaleScenario	afk CasterDps	only the tanks have a job: Double Sobat and Esoteric Finisher; the Arcadian Hells are raidwides
