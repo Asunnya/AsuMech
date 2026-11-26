@@ -4,6 +4,7 @@ using AsuMech.Learn.Tools;
 using AsuMech.Learn.Toolbox;
 using AsuMech.Learn.Mitigation;
 using AsuMech.Learn.Sources;
+using AsuMech.Core.Game.Party;
 using AsuMech.Core.Game;
 using AsuMech.Core.Game.Trace;
 using AsuMech.Scenarios;
@@ -53,6 +54,7 @@ namespace AsuMech.LessonTools;
 //          xivapi/ffxiv-datamining commits (name, cast, shape, range, width, recast, omen; status name and stacks); --from defaults to
 //          the tests' DataminingCommit; exit 1 when anything changed
 // crosscheck --fight m11s [--source all|bossmod|reborn] [--update] [--out AsuMech/Learn/Sources/modules]   public hint modules (text, no compiler) -> one JSON per fight; --update moves the commit pins to the repos' heads
+// storyboard --scenario <TypeName> [--strat N] [--seed 1] [--role MainTank] --out <file.html>   the headless run drawn from above: a time slider, every area as it resolves, a panel per resolve
 // sim-timeline --scenario <TypeName> [--strat N] [--seed 1] --out <file.csv>   the headless run's own SimTimeline CSV, the shape a recording has
 // replay-diff --scenario <TypeName> --replay <file.csv|.csv.gz> [--strat N] [--seed 1] [--pull N] [--t0 s] [--window 3] [--slack 0.25]   headless run vs a recorded pull, cast by cast; exit 1 past the slack
 // mit-timeline --from-replay <file.csv|.csv.gz> --scenario <TypeName> [--pull N] --out Timelines/<TypeName>.json   the recorded pull's casts, on the scenario's clock
@@ -99,6 +101,7 @@ internal static class Cli
                 "patch-diff" => PatchDiffCmd(opts),
                 "static-diff" => StaticDiffCmd(opts),
                 "scenario-skeleton" => ScenarioSkeletonCmd(opts),
+                "storyboard" => StoryboardCmd(opts),
                 _ => Usage(),
             };
         }
@@ -661,6 +664,19 @@ internal static class Cli
         Console.WriteLine($"{from[..Math.Min(8, from.Length)]} -> {to[..Math.Min(8, to.Length)]}: {actions.Count} actions and {statuses.Count} statuses compared");
         Console.Write(PatchDiff.Table(changes));
         return changes.Count == 0 ? 0 : 1;
+    }
+
+    private static int StoryboardCmd(Dictionary<string, string> opts)
+    {
+        var type = ScenarioType(Need(opts, "scenario"));
+        var strat = opts.TryGetValue("strat", out var s) && s.Length > 0 ? int.Parse(s) : 0;
+        var seed = opts.TryGetValue("seed", out var sd) && sd.Length > 0 ? int.Parse(sd) : 1;
+        var role = opts.TryGetValue("role", out var r) && r.Length > 0 ? Enum.Parse<PartyRole>(r) : PartyRole.MainTank;
+        var outPath = Need(opts, "out");
+        Directory.CreateDirectory(Path.GetDirectoryName(Path.GetFullPath(outPath))!);
+        File.WriteAllText(outPath, Storyboard.Render(type, strat, seed, role));
+        Console.WriteLine($"-> {outPath}");
+        return 0;
     }
 
     private static int SimTimelineCmd(Dictionary<string, string> opts)
