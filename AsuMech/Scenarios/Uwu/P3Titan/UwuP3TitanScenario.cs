@@ -61,7 +61,8 @@ public class UwuP3TitanScenario : IScenario
     // UNVERIFIED: nobody ever stayed for a second tick; dying on it is what makes the puddle matter.
     private const int SludgeLethalTick = 2;
     private const float SludgeHazardStep = 0.5f;
-    private const float TankBusterHalfAngle = MathF.PI / 4f;
+    private const float RockBusterHalfAngle = MathF.PI / 3f;
+    private const float MountainBusterHalfAngle = MathF.PI / 4f;
     private const uint HealerGaolMaxHp = 1_300_000;
     private const float HealerGaolDrainFrom = 99.5f;
     private const float HealerGaolDrainTo = 102.0f;
@@ -411,7 +412,7 @@ public class UwuP3TitanScenario : IScenario
         var rotation = Facing(titan.Position, tank.Position);
         titan.SetPosition(new Placement(titan.Position, rotation));
         PlayEffect(titan, actionId, 1.1f, rotation, tank.GameObjectId);
-        var hits = damage.Resolve(titan, actionId, [DamageType.TankBuster], [], size: TankBusterHalfAngle, extraRange: titan.HitboxRadius);
+        var hits = damage.Resolve(titan, actionId, [DamageType.TankBuster], [], size: actionId == ActionId.RockBuster ? RockBusterHalfAngle : MountainBusterHalfAngle, extraRange: titan.HitboxRadius);
         foreach (var survivor in hits.Where(h => h.IsAlive()))
             damage.ApplyDamage(survivor, fraction, actionId, "Tankbuster", false);
     }

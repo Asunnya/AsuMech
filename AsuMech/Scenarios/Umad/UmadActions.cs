@@ -610,10 +610,13 @@ public static class UmadActions
 
     // -- P1 Opening --
 
-    // Both hits land on the tank holding the boss; the cone's width is UNVERIFIED.
+    private const float RevoltingRuinHalfAngle = MathF.PI / 3f;
+
+    // Both hits land on the tank holding the boss.
     public static readonly EnemyAction RevoltingRuinIII = new(UmadConstants.ActionId.RevoltingRuinIII)
     {
         Cast = new() { AnimationLock = 3.1f },
+        Area = new() { Size = RevoltingRuinHalfAngle },
         Effects = [Damage(MagicVulns, TankBuster)],
         Timing = new() { DamageDelay = 0.53f },
     };
@@ -621,6 +624,7 @@ public static class UmadActions
     public static readonly EnemyAction RevoltingRuinIIISecond = new(UmadConstants.ActionId.RevoltingRuinIII_Second)
     {
         Cast = new() { AnimationLock = 1.1f },
+        Area = new() { Size = RevoltingRuinHalfAngle },
         Effects = [Damage(MagicVulns, TankBuster)],
         Timing = new() { DamageDelay = 0.6f },
     };

@@ -1,0 +1,6 @@
+# <Scenario>\t<key>\t<why the sim keeps a shape the reference draws differently>
+M11sArenaSplitScenario	shape 46147	the Action sheet gives Majestic Meteowrath range 70; the reference note says 60
+UltimateSuppressionScenario	shape 11083	UNVERIFIED either way: the sisters' Mistral Song is a cone on its Cone2 override; one reference draws a 40x10 line and the other draws nothing
+M10sAlleyOopTwoScenario	shape 46558	the strat's proteans sit 9.6° apart on the cardinal, so the cone stays under that; one reference notes 30°
+M10sArenaSplitScenario	shape 46558	the strat's proteans sit 9.6° apart on the cardinal, so the cone stays under that; one reference notes 30°
+M10sSnakingScenario	shape 46558	the strat's proteans sit 9.6° apart on the cardinal, so the cone stays under that; one reference notes 30°

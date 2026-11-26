@@ -516,7 +516,7 @@ public sealed class UltimateAnnihilationScenario : IScenario
         if (ultima == null || Get(PartyRole.MainTank) is not { } mainTank || !mainTank.IsAlive()) return;
         ultima.Face(mainTank);
         PlayEffect(ultima, ActionId.DiffractiveLaser, 1.1f, target: mainTank.GameObjectId);
-        var hits = party.Find.InsideActionAoe(ActionId.DiffractiveLaser, ultima.Placement(), casterHitboxRadius: ultima.HitboxRadius);
+        var hits = party.Find.InsideActionAoe(ActionId.DiffractiveLaser, ultima.Placement(), size: MathF.PI / 4f, casterHitboxRadius: ultima.HitboxRadius);
         UwuUtils.KillSnapshot(damage, hits.Where(hit => !IsTank(hit)), ActionId.DiffractiveLaser, "stood in the tank cleave");
     }
 

@@ -1,3 +1,4 @@
+using System;
 using System.Linq;
 using AsuMech.Core.EnemyActions;
 using AsuMech.Core.Native.Interfaces;
@@ -149,7 +150,7 @@ public static class UwuActions
     public static readonly EnemyAction MistralSong = new(ActionId.MistralSong)
     {
         Cast = new() { AnimationLock = 1.8f },
-        Area = SparesGaoled,
+        Area = SparesGaoled with { Size = 75f * MathF.PI / 180f },
         Effects = [Damage(Lethal)],
         Timing = new() { DamageDelay = 0.79f },
     };

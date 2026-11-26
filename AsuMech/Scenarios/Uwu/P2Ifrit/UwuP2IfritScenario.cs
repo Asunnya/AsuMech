@@ -24,7 +24,7 @@ public sealed class UwuP2IfritScenario : IScenario
     public IReadOnlyList<IScenarioAi> AiStrats => [new UwuP2IfritAi()];
 
     private const int FlamingCrushMinStack = 5;
-    private const float IncinerateHalfAngle = MathF.PI / 4f;
+    private const float IncinerateHalfAngle = MathF.PI / 3f;
     private const uint NailMaxHp = 26870;
     private const float NailDrainFrom = 45f;
     private const float NailDrainTo = 69.46f;

@@ -44,8 +44,7 @@ public sealed class DsrP3NidhoggScenario : IScenario
     private const float SoulTetherRadius = 5f;
     private const float SoulTetherHalfWidth = 0.5f;
     private const float SoulTetherSourceClearance = 2f;
-    // UNVERIFIED: the donut's safe inner radius.
-    private const float LashingWheelInnerRadius = 6f;
+    private const float LashingWheelInnerRadius = 8f;
     // UNVERIFIED: Drachenlance's cone width.
     private const float DrachenlanceHalfAngle = MathF.PI / 4f;
     private const int EyeOfTheTyrantMinTargets = 4;

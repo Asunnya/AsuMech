@@ -87,8 +87,7 @@ public static class M10sActions
     };
 
     // Burns everything behind and beside Red Hot; the slice it faces, the bait's, is spared.
-    // UNVERIFIED: the half-angle; guides draw it as ~320°.
-    public const float CutbackBlazeHalfAngle = MathF.PI * 160f / 180f;
+    public const float CutbackBlazeHalfAngle = MathF.PI * 165f / 180f;
 
     public static readonly EnemyAction CutbackBlazeCleave = new(ActionId.CutbackBlazeCleave)
     {
@@ -286,8 +285,7 @@ public static class M10sActions
         Timing = new() { DamageDelay = 0.3f },
     };
 
-    // UNVERIFIED: the half-angle of the surfboards' cones.
-    public const float SurfConeHalfAngle = MathF.PI * 20f / 180f;
+    public const float SurfConeHalfAngle = MathF.PI * 22.5f / 180f;
 
     public static readonly EnemyAction BlastingSnapCone = SnapCone(ActionId.BlastingSnapCone);
     public static readonly EnemyAction PlungingSnapCone = SnapCone(ActionId.PlungingSnapCone);

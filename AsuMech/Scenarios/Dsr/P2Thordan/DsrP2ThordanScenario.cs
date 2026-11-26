@@ -59,7 +59,7 @@ public sealed class DsrP2ThordanScenario : ISectionedScenario
     private const float AscalonsMightDamage = 0.45f;
     private const float MercyCastSeconds = 2.7f;
     private const float MercyConeCastSeconds = 1.2f;
-    private const float MercyConeHalfAngle = MathF.PI / 8f;
+    private const float MercyConeHalfAngle = MathF.PI / 12f;
     private const float LightningStormRadius = 5f;
     private const float LightningStormDamage = 0.3f;
     private const float HeavyImpactRingWidth = 6f;
