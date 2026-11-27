@@ -6,5 +6,11 @@ namespace AsuMech.Tests;
 
 internal sealed class FakeVfxFunctions : IVfxFunctions
 {
-    public IStaticVfxProxy? SpawnStatic(string path, Placement placement, Vector3 scale) => new FakeVfxHandle();
+    public HashSet<string> Paths { get; } = [];
+
+    public IStaticVfxProxy? SpawnStatic(string path, Placement placement, Vector3 scale)
+    {
+        Paths.Add(path);
+        return new FakeVfxHandle();
+    }
 }

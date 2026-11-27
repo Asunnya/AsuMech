@@ -26,6 +26,8 @@ internal sealed class DataminingGameData(FakeRsvFunctions rsv) : IGameData
     private static readonly Lazy<Sheet> ContentFinderConditions = Load("ContentFinderCondition");
     private static readonly Lazy<Sheet> Weathers = Load("Weather");
     private static readonly Lazy<Sheet> Conditions = Load("Condition");
+    private static readonly Lazy<Sheet> Lockons = Load("Lockon");
+    private static readonly Lazy<Sheet> Channelings = Load("Channeling");
 
     // PlayerStateFlags' bits, in order: the networked Condition rows.
     public static ConditionFlag[] NetworkedConditions()
@@ -55,6 +57,25 @@ internal sealed class DataminingGameData(FakeRsvFunctions rsv) : IGameData
             row.Byte("ClassJobLevel"),
             row.UInt("Recast100ms") / 10f);
     }
+
+    // Sheets IGameData doesn't read: head markers, tethers and omen paths, for checking the ids the sim sends.
+    public static bool LockonExists(uint lockonId) => lockonId != 0 && Lockons.Value.Row(lockonId) is { } row && row.Text("IconName").Length > 0;
+
+    public static bool ChannelingExists(uint tetherId) => tetherId != 0 && Channelings.Value.Row(tetherId) is { } row && row.Text("File").Length > 0;
+
+    public static bool BNpcBaseExists(uint bnpcBaseId) => BNpcBases.Value.Row(bnpcBaseId) is not null;
+
+    public static bool BNpcNameExists(uint nameId) => BNpcNames.Value.Row(nameId) is not null;
+
+    public static bool KnockbackExists(uint knockbackId) => Knockbacks.Value.Row(knockbackId) is not null;
+
+    public static bool ActionExists(uint actionId) => Actions.Value.Row(actionId) is not null;
+
+    public static bool StatusExists(uint statusId) => statusId != 0 && Statuses.Value.Row(statusId) is not null;
+
+    public static IReadOnlySet<string> OmenPaths()
+        => Omens.Value.Ids.Select(id => Omens.Value.Row(id)!.Value).SelectMany(r => new[] { r.Text("Path"), r.Text("PathAlly") })
+            .Where(p => p.Length > 0).ToHashSet();
 
     public static (string Name, uint IntendedUse)? TerritoryTypeRaw(uint territoryId)
         => TerritoryTypes.Value.Row(territoryId) is { } row ? (row.Text("Name"), row.UInt("TerritoryIntendedUse")) : null;

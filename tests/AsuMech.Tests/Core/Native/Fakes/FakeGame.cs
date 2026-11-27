@@ -15,6 +15,7 @@ internal sealed class FakeGame
     public FakeUserActions UserActions { get; } = new();
     public FakeLocalPlayerInput PlayerInput { get; } = new();
     public FakePlayerConditions PlayerConditions { get; }
+    public FakeVfxFunctions Vfx { get; } = new();
 
     private readonly FakeRsvFunctions rsv = new();
     private readonly DataminingGameData data;
@@ -70,7 +71,7 @@ internal sealed class FakeGame
         Natives.PlayerConditions = PlayerConditions;
         Natives.LimitBreak = limitBreak;
         Natives.Waymarks = waymarks;
-        Natives.Vfx = new FakeVfxFunctions();
+        Natives.Vfx = Vfx;
         Natives.Bgm = bgm;
         DalamudServices.Install(nameof(Plugin.Framework), Framework);
     }
