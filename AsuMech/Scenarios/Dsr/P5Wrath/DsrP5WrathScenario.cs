@@ -21,8 +21,10 @@ public sealed class DsrP5WrathScenario : IScenario
 
     public IReadOnlyList<IScenarioAi> AiStrats => [new DsrP5WrathAi()];
 
-    private readonly DsrP5WrathStateOverrides overrides = new();
+    private readonly DsrP5WrathSettingsWindow settingsWindow = new();
+    private DsrP5WrathStateOverrides overrides => settingsWindow.Overrides;
     public object SettingsOverrides => overrides;
+    public void DrawSettings() => settingsWindow.Draw();
 
     public const float Wrath = 29.10f;
     public const float TwistingDiveLands = Wrath + 15.87f;
@@ -33,6 +35,7 @@ public sealed class DsrP5WrathScenario : IScenario
     public const float EmptyDimensionLands = Wrath + 29.22f;
     public const float ThunderstruckEnds = Wrath + 29.44f;
 
+    private const float SkippedOpenerLeadIn = 4f;
     private const uint ThordanMaxHp = 5821796;
     private const uint KnightMaxHp = 6920000;
     private const float AutoAttackHalfAngle = MathF.PI / 4f;
@@ -106,21 +109,24 @@ public sealed class DsrP5WrathScenario : IScenario
 
         world.Events.Add(0f, () => world.EnforceArenaBoundary(Geometry.ThordanArenaRadius, "Touched the death wall"));
         world.Events.Add(0f, () => world.PlaceWaymarks(NaurWaymarks));
-        world.Events.Add(0f, SpawnThordanAndHisDragons);
+        world.Events.Add(0f, overrides.SkipOpener ? SpawnThordanEngaged : SpawnThordanAndHisDragons);
         world.Events.Add(0.20f, () => world.Map.DirectorUpdate(ArenaDirector.Layout, 0U, ArenaDirector.WrathLayout));
         world.Events.Add(0.20f, () => world.Map.DirectorUpdate(ArenaDirector.MapChange, ArenaDirector.ThordanMap));
-        world.Events.Add(4.27f, () => CastSelf(thordan, ActionId.Incarnation, 3.7f));
-        world.Events.Add(4.36f, ThordanEngages);
-        world.Events.Add(8.20f, () => Yells.VileDragons.By(thordan));
-        world.Events.Add(8.26f, () => PlayEffect(thordan, ActionId.Incarnation, 1.1f));
-        world.Events.Add(9.01f, () => { Yells.WhatIsThyBidding.By(darkscale); Yells.InTheNameOfThordan.By(vidofnir); Yells.GloryToTheFury.By(vedrfolnir); });
-        world.Events.Add(11.41f, () => CastSelf(thordan, ActionId.DragonsEye, 2.7f));
-        world.Events.Add(14.20f, DragonsLeave);
-        world.Events.Add(14.41f, () => PlayEffect(thordan, ActionId.DragonsEye, 1.1f));
-        world.Events.Add(18.55f, AutoAttack);
-        world.Events.Add(21.68f, AutoAttack);
-        world.Events.Add(24.78f, () => Yells.LoyalServants.By(thordan));
-        world.Events.Add(25.97f, () => PlayEffect(thordan, ActionId.KnightsOfTheRound, 1.1f));
+        if (!overrides.SkipOpener)
+        {
+            world.Events.Add(4.27f, () => CastSelf(thordan, ActionId.Incarnation, 3.7f));
+            world.Events.Add(4.36f, ThordanEngages);
+            world.Events.Add(8.20f, () => Yells.VileDragons.By(thordan));
+            world.Events.Add(8.26f, () => PlayEffect(thordan, ActionId.Incarnation, 1.1f));
+            world.Events.Add(9.01f, () => { Yells.WhatIsThyBidding.By(darkscale); Yells.InTheNameOfThordan.By(vidofnir); Yells.GloryToTheFury.By(vedrfolnir); });
+            world.Events.Add(11.41f, () => CastSelf(thordan, ActionId.DragonsEye, 2.7f));
+            world.Events.Add(14.20f, DragonsLeave);
+            world.Events.Add(14.41f, () => PlayEffect(thordan, ActionId.DragonsEye, 1.1f));
+            world.Events.Add(18.55f, AutoAttack);
+            world.Events.Add(21.68f, AutoAttack);
+            world.Events.Add(24.78f, () => Yells.LoyalServants.By(thordan));
+            world.Events.Add(25.97f, () => PlayEffect(thordan, ActionId.KnightsOfTheRound, 1.1f));
+        }
 
         world.Events.Add(Wrath, () => CastSelf(thordan, ActionId.WrathOfTheHeavens, 3.7f));
         world.Events.Add(Wrath + 3.98f, () => PlayEffect(thordan, ActionId.WrathOfTheHeavens, 1.1f));
@@ -174,6 +180,8 @@ public sealed class DsrP5WrathScenario : IScenario
         world.Events.Add(Wrath + 55.92f, () => Yells.LoyalServants.By(thordan));
         world.Events.Add(Wrath + 57.10f, () => PlayEffect(thordan, ActionId.KnightsOfTheRound, 1.1f));
         world.Events.Add(Wrath + 59.00f, DespawnAll);
+
+        if (overrides.SkipOpener) world.Events.Advance(Wrath - SkippedOpenerLeadIn);
     }
 
     public void Tick(float delta, float elapsed)
@@ -187,6 +195,12 @@ public sealed class DsrP5WrathScenario : IScenario
         darkscale = SpawnNpc(BNpcBaseId.Darkscale, BNpcNameId.Darkscale, KnightMaxHp, new Placement(new Vector3(-15f, 0f, 0f), MathF.PI / 2f), EnemyListMode.Never);
         vidofnir = SpawnNpc(BNpcBaseId.Vidofnir, BNpcNameId.Vidofnir, KnightMaxHp, new Placement(new Vector3(11f, 0f, 0f), -MathF.PI / 2f), EnemyListMode.Never);
         vedrfolnir = SpawnNpc(BNpcBaseId.Vedrfolnir, BNpcNameId.Vedrfolnir, KnightMaxHp, new Placement(new Vector3(0f, 0f, 14f), MathF.PI), EnemyListMode.Never);
+    }
+
+    private void SpawnThordanEngaged()
+    {
+        thordan = SpawnNpc(BNpcBaseId.DarkThordan, BNpcNameId.Thordan, ThordanMaxHp, new Placement(Vector3.Zero, 0f), EnemyListMode.Always);
+        ThordanEngages();
     }
 
     private void ThordanEngages()

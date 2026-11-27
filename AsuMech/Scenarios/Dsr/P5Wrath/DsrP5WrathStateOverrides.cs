@@ -16,4 +16,6 @@ public sealed class DsrP5WrathStateOverrides
     public IReadOnlyList<PartyRole>? Lightning { get; set; }
     public PartyRole? LiquidHeaven { get; set; }
     public PartyRole? Eruptions { get; set; }
+    // Starts a few seconds before Wrath of the Heavens, without the arrival and the autos on the tank.
+    public bool SkipOpener { get; set; }
 }

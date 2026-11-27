@@ -85,4 +85,26 @@ public class DsrP5WrathScenarioTests
             .Overrides<DsrP5WrathStateOverrides>(Pinned)
             .TeleportAt(W + 27.5f, to: new Vector2(12f, -12f))
             .ShouldKill(ActionId.EmptyDimension, CasterDps);
+
+    [TestCase(1)]
+    [TestCase(2)]
+    [TestCase(3)]
+    public void SkippingTheOpenerStartsJustBeforeWrathAndStillClears(int seed)
+    {
+        float? firstFrame = null;
+        var run = ScenarioRun.Execute(typeof(DsrP5WrathScenario), 0, seed, new ScenarioRunOptions
+        {
+            Overrides = o => ((DsrP5WrathStateOverrides)o).SkipOpener = true,
+            Probe = p => firstFrame ??= p.Time,
+        });
+        Assert.That(run.Passed, Is.True, string.Join("; ", run.Deaths));
+        Assert.That(firstFrame, Is.EqualTo(W - 4f).Within(0.5f));
+    }
+
+    [Test]
+    public void SkippingTheOpenerStillPunishesTheTwister()
+        => Negative<DsrP5WrathScenario>(CasterDps)
+            .Overrides<DsrP5WrathStateOverrides>(o => { Pinned(o); o.SkipOpener = true; })
+            .FreezeAt(W + 15f)
+            .ShouldKill(ActionId.Twister, CasterDps);
 }
