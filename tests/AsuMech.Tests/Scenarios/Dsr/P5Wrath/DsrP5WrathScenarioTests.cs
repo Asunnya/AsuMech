@@ -1,5 +1,7 @@
+using System;
 using System.Numerics;
 using AsuMech.Scenarios.Dsr.P5Wrath;
+using AsuMech.Core.Game.Party;
 using static AsuMech.Core.Game.Party.PartyRole;
 using static AsuMech.Scenarios.Dsr.DsrConstants;
 using static AsuMech.Tests.NegativeRun;
@@ -107,4 +109,36 @@ public class DsrP5WrathScenarioTests
             .Overrides<DsrP5WrathStateOverrides>(o => { Pinned(o); o.SkipOpener = true; })
             .FreezeAt(W + 15f)
             .ShouldKill(ActionId.Twister, CasterDps);
+
+    // The defamation baits its cone next to where it went off, the marked-wall spot nearest the dragon.
+    [TestCase(0f, false, MainTank)]
+    [TestCase(90f, true, MainTank)]
+    [TestCase(180f, false, CasterDps)]
+    [TestCase(270f, true, RegenHealer)]
+    public void DefamationBaitsItsConeNextToWhereItWentOff(float dragon, bool mageOnDragonSide, PartyRole defamation)
+    {
+        float? angle = null;
+        var run = ScenarioRun.Execute(typeof(DsrP5WrathScenario), 0, 1, new ScenarioRunOptions
+        {
+            Overrides = o =>
+            {
+                var w = (DsrP5WrathStateOverrides)o;
+                w.DragonBearing = dragon;
+                w.MageOnDragonSide = mageOnDragonSide;
+                w.Tethered = defamation == MainTank ? [OffTank, ShieldHealer] : [MainTank, OffTank];
+                w.Defamation = defamation;
+                w.Divebomb = PhysRangedDps;
+            },
+            Probe = p =>
+            {
+                if (angle != null || p.Time < W + 22.1f) return;
+                var at = p.Member(defamation)!.Position;
+                var wentOff = AtBearing(dragon - 60f, 20f);
+                var cos = Vector2.Dot(Vector2.Normalize(new Vector2(at.X, at.Z)), Vector2.Normalize(new Vector2(wentOff.X, wentOff.Z)));
+                angle = MathF.Acos(Math.Clamp(cos, -1f, 1f)) * 180f / MathF.PI;
+            },
+        });
+        Assert.That(run.Passed, Is.True, string.Join("; ", run.Deaths));
+        Assert.That(angle, Is.LessThan(20f));
+    }
 }

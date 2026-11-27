@@ -77,7 +77,7 @@ public sealed class DsrP5WrathAi : IScenarioAi<DsrP5WrathState>
 
     private void AssignProteanAngles()
     {
-        foreach (var (role, i) in state.Marked.Select((r, i) => (r, i)))
+        foreach (var (role, i) in state.Tethered.OrderBy(r => r).Append(state.Defamation).Select((r, i) => (r, i)))
             proteanAngle[role] = MarkedWall + MarkedWallOffsets[i];
         foreach (var (role, i) in state.Plain.OrderBy(r => r).Select((r, i) => (r, i)))
             proteanAngle[role] = PlainWall + PlainWallOffsets[i];
