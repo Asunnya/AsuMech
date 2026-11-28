@@ -77,4 +77,30 @@ public class DsrP3NidhoggScenarioTests
             })
             .TeleportAt(90.5f, to: Vector2.Zero)
             .ShouldKill(ActionId.SoulTether, RegenHealer);
+
+    private static IEnumerable<int> FourTowerSeeds() => Enumerable.Range(0, 20);
+
+    // Ranged and healers plant in the tower clockwise from their P2 meteor cardinal: R1 NE, H2 SE, R2 SW, H1 NW.
+    [TestCaseSource(nameof(FourTowerSeeds))]
+    public void RangedAndHealersPlantInTheirOwnFourTower(int seed)
+    {
+        var planted = new Dictionary<PartyRole, int> { [PhysRangedDps] = 0, [ShieldHealer] = 1, [CasterDps] = 2, [RegenHealer] = 3 };
+        var missed = new List<string>();
+        var run = ScenarioRun.Execute(typeof(DsrP3NidhoggScenario), 0, seed, new ScenarioRunOptions
+        {
+            WriteArtifactsOnFailure = false,
+            Probe = p =>
+            {
+                if (!p.Crossed(84f)) return;
+                foreach (var (role, tower) in planted)
+                {
+                    var spot = DsrP3NidhoggState.FourTowerSpot(tower);
+                    var at = p.Member(role)!.Position;
+                    if (Vector2.Distance(new Vector2(at.X, at.Z), new Vector2(spot.X, spot.Z)) > 3f) missed.Add($"{role} not in tower {tower}");
+                }
+            },
+        });
+        Assert.That(run.Failure, Is.Null);
+        Assert.That(missed, Is.Empty);
+    }
 }

@@ -32,10 +32,10 @@ public sealed class DsrP3NidhoggAi : IScenarioAi<DsrP3NidhoggState>
     private static readonly float[] EvenDiveBearings = [45f, 315f];
     private static readonly (PartyRole Anchor, PartyRole Partner)[] FourTowerPairs =
     [
-        (PartyRole.CasterDps, PartyRole.OffTank),
-        (PartyRole.ShieldHealer, PartyRole.MeleeDpsA),
         (PartyRole.PhysRangedDps, PartyRole.MainTank),
-        (PartyRole.RegenHealer, PartyRole.MeleeDpsB),
+        (PartyRole.ShieldHealer, PartyRole.MeleeDpsB),
+        (PartyRole.CasterDps, PartyRole.OffTank),
+        (PartyRole.RegenHealer, PartyRole.MeleeDpsA),
     ];
 
     private DsrP3NidhoggState state = null!;
