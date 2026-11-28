@@ -15,6 +15,17 @@ namespace AsuMech.Core.UserActions.Jobs;
 // matching slot.
 internal sealed unsafe class AstrologianStateHandler : IUserActionHandler
 {
+    private const uint AstralDraw = 37017, UmbralDraw = 37018;
+
+    // A pull opens with the Astral cards drawn before it and Umbral Draw up next.
+    public void OnScenarioStart()
+    {
+        if (PlayerJob.Current != JobId.Astrologian) return;
+        using var edit = JobGaugeEdit.Begin();
+        if (edit.Gauge == null) return;
+        Deal(ref edit.Gauge->Astrologian, AstrologianDraw.Astral);
+    }
+
     public void OnAction(ActionType actionType, uint actionId)
     {
         if (actionType != ActionType.Action) return;
@@ -26,16 +37,8 @@ internal sealed unsafe class AstrologianStateHandler : IUserActionHandler
 
         switch (actionId)
         {
-            // Draws fill all four slots from the fixed DT sets and flip to the other draw as "next".
-            // VERIFY in-game: CurrentDraw is taken to mean the draw shown NEXT (Astral Draw -> Umbral).
-            case 37017: // Astral Draw
-                g.Cards = Pack(AstrologianCard.Balance, AstrologianCard.Arrow, AstrologianCard.Spire, AstrologianCard.Lord);
-                g.CurrentDraw = AstrologianDraw.Umbral;
-                break;
-            case 37018: // Umbral Draw
-                g.Cards = Pack(AstrologianCard.Spear, AstrologianCard.Bole, AstrologianCard.Ewer, AstrologianCard.Lady);
-                g.CurrentDraw = AstrologianDraw.Astral;
-                break;
+            case AstralDraw: Deal(ref g, AstrologianDraw.Astral); break;
+            case UmbralDraw: Deal(ref g, AstrologianDraw.Umbral); break;
 
             // Play I — slot 0. Base id + swapped The Balance / The Spear.
             case 37019 or 37023 or 37026: g.Cards = ClearSlot(g.Cards, 0); break;
@@ -47,6 +50,16 @@ internal sealed unsafe class AstrologianStateHandler : IUserActionHandler
             case 37022 or 7444 or 7445: g.Cards = ClearSlot(g.Cards, 3); break;
         }
     }
+
+    // CurrentDraw is taken to mean the draw shown next. UNVERIFIED in game.
+    private static void Deal(ref AstrologianGauge g, AstrologianDraw draw)
+    {
+        (g.Cards, g.CurrentDraw) = Dealt(draw);
+    }
+
+    internal static (short Cards, AstrologianDraw Next) Dealt(AstrologianDraw draw) => draw == AstrologianDraw.Astral
+        ? (Pack(AstrologianCard.Balance, AstrologianCard.Arrow, AstrologianCard.Spire, AstrologianCard.Lord), AstrologianDraw.Umbral)
+        : (Pack(AstrologianCard.Spear, AstrologianCard.Bole, AstrologianCard.Ewer, AstrologianCard.Lady), AstrologianDraw.Astral);
 
     private static short Pack(AstrologianCard slot0, AstrologianCard slot1, AstrologianCard slot2, AstrologianCard arcana)
         => unchecked((short)((int)slot0 | ((int)slot1 << 4) | ((int)slot2 << 8) | ((int)arcana << 12)));
