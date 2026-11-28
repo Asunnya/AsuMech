@@ -6,7 +6,7 @@
         "Description": "Asunnya's fork of AnoMech: spawns fake party members and bosses client-side so you can practice raid mechanics without a full party. Everything from AnoMech, plus Savage (M9S to M11S), DSR, UCOB and UWU, and a Learn mode that guides you through each strat. Questions, strats and bug reports: https://discord.gg/y6kTkdaXjz",
         "Changelog": "0.6.1.3: Whole phase: an ultimate phase split into parts is one tab with its parts underneath plus Whole phase, which plays them back to back at the fight's real gaps with the music carrying on (UCoB, UWU, UMAD, TOP, DSR, FRU); DSR: the knights, Thordan, Nidhogg and the dragons speak their BattleTalk and yell lines at their real times, with the scenario music on by default; Wrath of the Heavens' defamation cone lands on the marked wall nearest the dragon, Thordan warps out after the cast, and a setting skips his arrival; NAUR Enumeration plants the ranged and healers in the tower clockwise from their meteor spot; UCoB: Nael's quotes come in your client's language in the NPC channel as in the game; Liquid Hell puddles burn from 3.1 s; a setting lets a player outside Nael's melee live through Lunar Dynamo (lethal by default); UWU: Titan Gaols drill, and an unbroken gaol's Granite Impact kills all eight; TOP: Alpha Omega can be targeted for the whole of P6; FRU: a Light Rampant setting picks who baits Luminous Hammer (2 DPS, 2 supports or 1 of each), LesBin clock and Mirror, Mirror spots fixed; M12S: Act 2's coil turns on its first spin and Lindwurm faces the gap you walk out of, and each run starts on a whole floor; M11S: Cosmic Kiss and Fearsome Fireball leave their vulnerability debuffs; AST: a pull opens with Astral Draw's cards dealt and Umbral Draw ready, and Lightspeed shortens casts; the picker remembers your last role and strat; firewall: a Refresh opcodes button in Settings and on Start when the opcodes refuse a run.",
         "InternalName": "AsuMech",
-        "AssemblyVersion": "0.6.1.2",
+        "AssemblyVersion": "0.6.1.3",
         "RepoUrl": "https://github.com/Asunnya/AsuMech",
         "ApplicableVersion": "any",
         "Tags": [
@@ -18,11 +18,11 @@
         ],
         "DalamudApiLevel": 15,
         "IconUrl": "https://raw.githubusercontent.com/Asunnya/AsuMech/asunnya-release/images/icon6464.png",
-        "DownloadLinkInstall": "https://github.com/Asunnya/AsuMech/releases/download/v0.6.1.2/latest.zip",
-        "DownloadLinkTesting": "https://github.com/Asunnya/AsuMech/releases/download/v0.6.1.2/latest.zip",
-        "DownloadLinkUpdate": "https://github.com/Asunnya/AsuMech/releases/download/v0.6.1.2/latest.zip",
+        "DownloadLinkInstall": "https://github.com/Asunnya/AsuMech/releases/download/v0.6.1.3/latest.zip",
+        "DownloadLinkTesting": "https://github.com/Asunnya/AsuMech/releases/download/v0.6.1.3/latest.zip",
+        "DownloadLinkUpdate": "https://github.com/Asunnya/AsuMech/releases/download/v0.6.1.3/latest.zip",
         "IsHide": false,
         "IsTestingExclusive": false,
-        "LastUpdate": "1795225372"
+        "LastUpdate": "1795907994"
     }
 ]
