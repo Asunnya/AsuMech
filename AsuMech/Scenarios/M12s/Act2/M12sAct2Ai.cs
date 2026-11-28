@@ -39,7 +39,7 @@ public sealed class M12sAct2Ai : IScenarioAi<M12sAct2State>
             var tower = order;
             ai.Move(ChainAt[p] + 0.05f, () => Only(new()
             {
-                [state.Alpha(order)] = Outside(state.Facing(order + 2)),
+                [state.Alpha(order)] = Outside(state.Facing(order + 1)),
                 [state.Beta(order)] = state.BetaDirection(order) * BetaStep,
             }), jitter: 0f);
             ai.Move(ChainAt[p] + BetaReturnsAfterChain, () => Only(new()
@@ -54,7 +54,7 @@ public sealed class M12sAct2Ai : IScenarioAi<M12sAct2State>
         }
         SoakTheInnerBlobs(ai);
         WalkAroundTheCoilToTheOuterBlobs(ai);
-        ai.Move(LeaveTheCoilAt, () => Only(Enumerable.Range(1, M12sAct2State.Pairs).ToDictionary(o => state.Beta(o), o => Outside(state.Facing(o)))), jitter: 0f);
+        ai.Move(LeaveTheCoilAt, () => Only(Enumerable.Range(1, M12sAct2State.Pairs).ToDictionary(o => state.Beta(o), _ => Outside(state.Facing(M12sAct2State.Spins)))), jitter: 0f);
         ai.Move(RegroupAt, () => Everyone(_ => Vector2.Zero));
     }
 
@@ -76,7 +76,7 @@ public sealed class M12sAct2Ai : IScenarioAi<M12sAct2State>
         {
             var blob = tower;
             var soaker = M12sAct2State.SoakerOrder(blob);
-            var legs = PathAroundTheCoil(state.Facing(soaker + 2), state.BlobSpot(blob));
+            var legs = PathAroundTheCoil(state.Facing(soaker + 1), state.BlobSpot(blob));
             for (var i = 0; i < legs.Count; i++)
             {
                 var leg = legs[i];

@@ -85,7 +85,7 @@ public sealed class M12sAct2Scenario : IScenario
             world.Events.Add(BlobAppearsAt[b], () => blobs[blob - 1]?.PlayActionTimeline(ActionTimeline.BloodVesselAppears));
         }
         world.Events.Add(CoilCastAt, CruelCoil);
-        world.Events.Add(CoilLandsAt, () => TurnBoss(state.Facing(1)));
+        world.Events.Add(CoilLandsAt, () => TurnBoss(state.Facing(0)));
         world.Events.Add(CoilBindsAt, () => boss?.CastFromHelper(Actions.CruelCoilBind, at: new Placement(Vector3.Zero, 0f)));
         world.Events.Add(CoilClosesAt, () => boss?.SetModelState(ModelState.Coiled));
         for (var s = 0; s < M12sAct2State.Spins; s++)
@@ -109,6 +109,7 @@ public sealed class M12sAct2Scenario : IScenario
         {
             boss?.SetPosition(new Placement(BossHome, 0f));
             boss?.SetTargetable(true);
+            boss?.SetTarget(Alive(PartyRole.MainTank));
         });
         world.Events.Add(VesselsGoneAt, RemoveVessels);
         world.Events.Add(SplattershedCastAt, () => boss?.Cast(ActionId.Act2Splattershed, animationLock: 0.2f));
@@ -176,6 +177,8 @@ public sealed class M12sAct2Scenario : IScenario
     {
         var facing = state.FirstFacing switch { 1 => 0, 3 => 1, 0 => 2, _ => 3 };
         boss?.SetTargetable(false);
+        boss?.SetTarget(null, follow: false);
+        boss?.Follow(null);
         boss?.Cast(ActionId.CruelCoilEast + (uint)facing, Vector3.Zero, animationLock: 0.2f);
     }
 

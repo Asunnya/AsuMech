@@ -48,14 +48,14 @@ public sealed class M12sAct2State
     public PartyRole Alpha(int order) => Order.First(kv => kv.Value == order && kv.Key.IsDps()).Key;
     public PartyRole Beta(int order) => Order.First(kv => kv.Value == order && !kv.Key.IsDps()).Key;
 
-    // Rotation of the boss on spin 1..7: it turns a quarter counter-clockwise each spin.
-    public float Facing(int spin) => (FirstFacing switch { 0 => MathF.PI, 1 => MathF.PI / 2f, 2 => 0f, _ => -MathF.PI / 2f }) + (spin - 1) * MathF.PI / 2f;
+    // Rotation of the boss after spin 1..7, spin 0 being where the coil lands: a quarter counter-clockwise each spin.
+    public float Facing(int spin) => (FirstFacing switch { 0 => MathF.PI, 1 => MathF.PI / 2f, 2 => 0f, _ => -MathF.PI / 2f }) + spin * MathF.PI / 2f;
 
     public static Vector2 Direction(float rotation) => new(MathF.Round(MathF.Sin(rotation), 5), MathF.Round(MathF.Cos(rotation), 5));
 
-    // The β of order k stands where the boss faces on spin k; the α leaves through the gap two spins on.
-    public Vector2 BetaDirection(int order) => Direction(Facing(order));
-    public Vector2 AlphaDirection(int order) => Direction(Facing(order + 2));
+    // Chain k comes after spin k+1: the α leaves through the gap the boss faces, the β stays behind it.
+    public Vector2 BetaDirection(int order) => Direction(Facing(order - 1));
+    public Vector2 AlphaDirection(int order) => Direction(Facing(order + 1));
 
     // Blobs 1-4: two inside the coil in opposite corners, then two outside it.
     public Vector2 BlobSpot(int blob)
