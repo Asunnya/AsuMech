@@ -13,6 +13,7 @@ public static class M11sActions
     private static readonly VulnSpec VulnToMagic = VulnerableTo(StatusId.MagicVulnerabilityUp);
     private const float PhysicalVulnSeconds = 1.96f;
     private const float MagicVulnSeconds = 3f;
+    private const float MeteorVulnSeconds = 20f;
 
     public static readonly EnemyAction CrownOfArcadia = new(ActionId.CrownOfArcadia)
     {
@@ -245,7 +246,7 @@ public static class M11sActions
     public static readonly EnemyAction CosmicKiss = new(ActionId.CosmicKiss)
     {
         Cast = new() { AnimationLock = 0.2f, FaceTarget = false },
-        Effects = [Damage()],
+        Effects = [Damage(), ApplyStatus(StatusId.PhysicalVulnerabilityUp, MeteorVulnSeconds)],
         Timing = new() { DamageDelay = 0.3f },
     };
 
@@ -279,7 +280,7 @@ public static class M11sActions
     public static readonly EnemyAction FearsomeFireballFirst = new(ActionId.FearsomeFireballLine)
     {
         Cast = new() { AnimationLock = 0.6f },
-        Effects = [Damage(split: WildCharge(1, 4, TankBuster))],
+        Effects = [Damage(split: WildCharge(1, 4, TankBuster)), ApplyStatus(StatusId.MagicVulnerabilityUp, MagicVulnSeconds)],
         Timing = new() { DamageDelay = 0.4f },
         DeathExplanation = "a tank in front, the party behind in the line",
     };
@@ -288,7 +289,7 @@ public static class M11sActions
     public static readonly EnemyAction FearsomeFireball = new(ActionId.FearsomeFireballLine)
     {
         Cast = new() { AnimationLock = 0.6f },
-        Effects = [Damage(split: Stack(4))],
+        Effects = [Damage(split: Stack(4)), ApplyStatus(StatusId.MagicVulnerabilityUp, MagicVulnSeconds)],
         Timing = new() { DamageDelay = 0.4f },
         DeathExplanation = "stack behind a meteor so it takes the line",
     };
