@@ -43,7 +43,13 @@ public sealed class FruP2LightRampantState
         var duties = overrides.Duty.Resolve(playerRole);
         var baits = duties.Where(d => d.Value == LightRampantDuty.Bait).Select(d => d.Role);
         var tethers = duties.Where(d => d.Value == LightRampantDuty.Tether).Select(d => d.Role).ToList();
-        var puddles = baits.Concat(roles.Where(r => !tethers.Contains(r))).Concat(roles).Distinct().Take(2)
+        var free = roles.Where(r => !tethers.Contains(r));
+        if (overrides.Baiters is { } baiters)
+        {
+            var (dps, supports) = FruP2LightRampantStateOverrides.BaiterCounts(baiters);
+            free = free.Where(r => r.IsDps()).Take(dps).Concat(free.Where(r => !r.IsDps()).Take(supports));
+        }
+        var puddles = baits.Concat(free).Concat(roles).Distinct().Take(2)
                            .OrderBy(r => Array.IndexOf(PuddlePriority, r)).ToArray();
         InitiallySteeped = overrides.InitiallySteeped ?? rng.Shuffle(Enum.GetValues<PartyRole>()).Take(4).ToList();
         WeightSlot = overrides.WeightSlot ?? rng.Next(6);

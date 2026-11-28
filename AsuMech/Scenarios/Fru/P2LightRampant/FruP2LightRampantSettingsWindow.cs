@@ -19,6 +19,7 @@ public sealed class FruP2LightRampantSettingsWindow
         if (SettingsGrid.Begin("##frup2lightrampant"))
         {
             if (solo) DrawDuty();
+            DrawBaiters();
             DrawOrbs();
             DrawBanish();
             SettingsGrid.End();
@@ -43,6 +44,7 @@ public sealed class FruP2LightRampantSettingsWindow
     {
         Overrides.NorthOrbsFirst = null;
         Overrides.Pairs = null;
+        Overrides.Baiters = null;
         Overrides.Duty.Mine = null;
     }
 
@@ -55,6 +57,19 @@ public sealed class FruP2LightRampantSettingsWindow
         if (ImGui.RadioButton("Tether##lrduty", v == LightRampantDuty.Tether)) Overrides.Duty.Set(editingSeat, LightRampantDuty.Tether);
         ImGui.SameLine();
         if (ImGui.RadioButton("Bait##lrduty", v == LightRampantDuty.Bait)) Overrides.Duty.Set(editingSeat, LightRampantDuty.Bait);
+    }
+
+    private void DrawBaiters()
+    {
+        var v = Overrides.Baiters;
+        SettingsGrid.Row("Hammer baiters:");
+        if (ImGui.RadioButton("Auto##lrbaiters", v == null)) Overrides.Baiters = null;
+        ImGui.SameLine();
+        if (ImGui.RadioButton("2 DPS##lrbaiters", v == HammerBaiters.TwoDps)) Overrides.Baiters = HammerBaiters.TwoDps;
+        ImGui.SameLine();
+        if (ImGui.RadioButton("2 supports##lrbaiters", v == HammerBaiters.TwoSupports)) Overrides.Baiters = HammerBaiters.TwoSupports;
+        ImGui.SameLine();
+        if (ImGui.RadioButton("1 of each##lrbaiters", v == HammerBaiters.OneOfEach)) Overrides.Baiters = HammerBaiters.OneOfEach;
     }
 
     private void DrawOrbs()
