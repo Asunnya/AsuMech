@@ -37,6 +37,7 @@ public interface ILocalPlayerInput : IDisposable
     // own answer. AdjustActionStatus is asked only about a refusal, and 0 lifts it; its flag says
     // whether a running recast counts (a press) or not (the hotbar, which shows it as a sweep).
     Func<uint, uint?>? AdjustActionId { get; set; }
-    Func<ActionType, uint, int?>? AdjustCastTime { get; set; }
+    // Takes the game's own cast time in ms.
+    Func<ActionType, uint, int, int?>? AdjustCastTime { get; set; }
     Func<ActionType, uint, bool, uint?>? AdjustActionStatus { get; set; }
 }

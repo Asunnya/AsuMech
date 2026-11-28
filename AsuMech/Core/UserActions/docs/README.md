@@ -54,8 +54,9 @@ doesn't work. Marks: ✅ works · ⚠️ partial · ❌ not simulated · ➖ not
   Swiftcast. **RDM Dualcast** is granted (on cast completion) and consumed like the others, but the
   client ignores a granted Dualcast status for cast time, so `CastTimeHandler` answers the client's
   cast-time query (`GetAdjustedCastTime`) with 0 for the next spell itself. Duration cast-time
-  reductions (Ley Lines, Lightspeed, Presence of Mind, PCT Inspiration) are granted in the data table
-  and applied by the client.
+  reductions (Ley Lines, Presence of Mind, PCT Inspiration) are granted in the data table
+  and applied by the client. The client ignores AST Lightspeed the same way it ignores Dualcast, so
+  `CastTimeHandler` takes 2.5 s off each spell itself while the status lasts.
   (SCH Seraphism, WHM Divine Caress, and AST Neutral Sect / Earthly Star / Macrocosmos are now wired.)
 - **NIN mudras are tracked by the plugin** — the native Ten/Chi/Jin → Ninjutsu selector reads an
   internal ordered-sequence value FFXIVClientStructs never exposes, so `NinjaStateHandler` keeps the

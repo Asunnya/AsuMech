@@ -116,7 +116,7 @@ public sealed unsafe class LocalPlayerInputHooks : ILocalPlayerInput
     private readonly Hook<ActionManager.Delegates.GetActionStatus> actionStatusHook;
 
     public Func<uint, uint?>? AdjustActionId { get; set; }
-    public Func<ActionType, uint, int?>? AdjustCastTime { get; set; }
+    public Func<ActionType, uint, int, int?>? AdjustCastTime { get; set; }
     public Func<ActionType, uint, bool, uint?>? AdjustActionStatus { get; set; }
 
     public LocalPlayerInputHooks(IGameInteropProvider hook)
@@ -181,7 +181,7 @@ public sealed unsafe class LocalPlayerInputHooks : ILocalPlayerInput
         var native = adjustedCastTimeHook.Original(actionType, actionId, applyProcs, outOptProc);
         try
         {
-            return AdjustCastTime?.Invoke(actionType, actionId) ?? native;
+            return AdjustCastTime?.Invoke(actionType, actionId, native) ?? native;
         }
         catch (Exception e)
         {

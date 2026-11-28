@@ -8,12 +8,12 @@ _✅ works · ⚠️ partial · ❌ not simulated · ➖ nothing to simulate (pu
 | Malefic | 3596 | ➖ | |
 | Benefic | 3594 | ✅ | 15% chance to grant Enhanced Benefic II (815). |
 | Combust | 3599 | ➖ | |
-| Lightspeed | 3606 | ✅ | |
+| Lightspeed | 3606 | ✅ | Grants Lightspeed (841); `CastTimeHandler` cuts 2.5 s off every spell cast while it lasts, since the client ignores the granted status. |
 | Helios | 3600 | ➖ | |
 | Ascend | 3603 | ➖ | |
 | Essential Dignity | 3614 | ➖ | |
 | Benefic II | 3610 | ✅ | Consumes Enhanced Benefic II (815). |
-| Astral Draw | 37017 | ✅ | Packs Balance/Arrow/Spire+Lord, CurrentDraw→Umbral. |
+| Astral Draw | 37017 | ✅ | Packs Balance/Arrow/Spire+Lord, CurrentDraw→Umbral. A pull starts with this draw dealt and Umbral Draw ready. |
 | Umbral Draw | 37018 | ✅ | Packs Spear/Bole/Ewer+Lady, CurrentDraw→Astral. |
 | Play I | 37019 | ✅ | Clears card slot 0 (base + swapped 37023/37026). |
 | Play II | 37020 | ✅ | Clears card slot 1 (base + swapped 37024/37027). |

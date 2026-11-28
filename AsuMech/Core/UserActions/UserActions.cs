@@ -204,11 +204,11 @@ public sealed unsafe class UserActions : IUserActions
         return null;
     }
 
-    private int? AdjustCastTime(ActionType actionType, uint actionId)
+    private int? AdjustCastTime(ActionType actionType, uint actionId, int native)
     {
         if (!SimActive) return null;
         foreach (var handler in handlers)
-            if (Runs(handler) && handler.AdjustCastTime(actionType, actionId) is { } adjusted) return adjusted;
+            if (Runs(handler) && handler.AdjustCastTime(actionType, actionId, native) is { } adjusted) return adjusted;
         return null;
     }
 
