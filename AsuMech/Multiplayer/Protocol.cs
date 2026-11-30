@@ -4,6 +4,7 @@ using System.Text.Json.Serialization;
 using AsuMech.Core.Game.Party;
 using AsuMech.Core.Native.Interfaces;
 using AsuMech.Core.SimObjects;
+using AsuMech.Scenarios.Dsr.P3Nidhogg;
 using AsuMech.Scenarios.Top;
 using AsuMech.Scenarios.Umad.P1TeleTrouncing;
 using AsuMech.Scenarios.Umad.P2Forsaken;
@@ -59,7 +60,11 @@ namespace AsuMech.Multiplayer;
 [JsonDerivedType(typeof(UcobP5ExaflaresAiReplayStateMessage), "ucobP5ExaflaresAiReplayState")]
 [JsonDerivedType(typeof(UmadP5CelestriadAiReplayStateMessage), "umadP5CelestriadAiReplayState")]
 [JsonDerivedType(typeof(UltimateSuppressionAiReplayStateMessage), "ultimateSuppressionAiReplayState")]
+[JsonDerivedType(typeof(TeaI1LimitCutAiReplayStateMessage), "teaI1LimitCutAiReplayState")]
+[JsonDerivedType(typeof(TeaP3WormholeAiReplayStateMessage), "teaP3WormholeAiReplayState")]
 [JsonDerivedType(typeof(TopP5DeltaBeyondDefenseUpdateMessage), "topP5DeltaBeyondDefenseUpdate")]
+[JsonDerivedType(typeof(DsrP3NidhoggAiReplayStateMessage), "dsrP3NidhoggAiReplayState")]
+[JsonDerivedType(typeof(DsrP3NidhoggDiveTowersUpdateMessage), "dsrP3NidhoggDiveTowersUpdate")]
 [JsonDerivedType(typeof(TopP5OmegaHelloWorld2UpdateMessage), "topP5OmegaHelloWorld2Update")]
 [JsonDerivedType(typeof(PeerAppliedEnemyStatusMessage), "peerAppliedEnemyStatus")]
 [JsonDerivedType(typeof(PeerAppliedRoleStatusMessage), "peerAppliedRoleStatus")]
@@ -296,6 +301,14 @@ public sealed record UltimateSuppressionAiReplayStateMessage(
     PartyRole LightPillar, PartyRole[] MistralSongs, PartyRole[] Eruptions,
     PartyRole Gaol, PartyRole FlamingCrush, int[] SuppressionSpotOrder) : MpMessage, IScenarioReplayStateMessage;
 
+// The numbers and the first Hawk Blaster axis; a dead number's retarget is the host's alone.
+public sealed record TeaI1LimitCutAiReplayStateMessage(PartyRole[] Numbers, int FirstBlasterAxis) : MpMessage, IScenarioReplayStateMessage;
+
+// Every roll; the chakrams' and Incinerating Heat's targets are picked live and the peer reads them
+// off its own screen.
+public sealed record TeaP3WormholeAiReplayStateMessage(
+    bool BruteJusticeNorthWest, bool PuddlesMirrored, PartyRole[] Numbers, PartyRole[] Enumerations) : MpMessage, IScenarioReplayStateMessage;
+
 // InFirst is TopP6WaveCannon2Ai's entire read set.
 public sealed record TopP6WaveCannon2AiReplayStateMessage(bool InFirst) : MpMessage, IScenarioReplayStateMessage;
 
@@ -355,3 +368,11 @@ public sealed record PeerAppliedRoleStatusMessage(Guid PeerId, List<PartyRole> R
 // Peer -> host: a step of this player's own action (IUserActions.Acted), which the host shows on
 // the peer's seat for the rest of the party. Target names an actor as a GamePacket does.
 public sealed record ActedMessage(Guid PeerId, PlayerActionStep Step, ActionType ActionType, uint ActionId, uint Target, float CastSeconds) : MpMessage, IPeerMessage;
+
+public sealed record DsrP3NidhoggAiReplayStateMessage(
+    Dictionary<PartyRole, int> Order, Dictionary<PartyRole, JumpKind> Jump, int[] OrdersWithArrows,
+    bool[] OutFirst, int[] CounterTowerSoakers, int TetherTower) : MpMessage, IScenarioReplayStateMessage;
+
+// Dive from Grace towers by order, as x,y,z triples, once each round's jumps land: they go where the
+// jumpers stood, which only the host knows.
+public sealed record DsrP3NidhoggDiveTowersUpdateMessage(Dictionary<int, float[]> Towers) : MpMessage, IScenarioMidRunUpdateMessage;

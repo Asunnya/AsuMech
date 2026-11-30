@@ -5,6 +5,7 @@ using System.Numerics;
 using AsuMech.Core.Game.Ai;
 using AsuMech.Core.Game.Party;
 using AsuMech.Core.SimObjects;
+using AsuMech.Core.UserActions;
 using static AsuMech.Scenarios.Umad.UmadConstants;
 
 namespace AsuMech.Scenarios.Umad.P3BlackHole;
@@ -193,7 +194,7 @@ public sealed class UmadP3BlackHoleAi(UmadP3BlackHoleAi.TetherOrder tetherOrder)
         if (state.ScenarioObjects.Exdeath is not { } exdeath) return;
         var (first, _) = ThunderIIIPlanning.Roles(state.ThunderSet1);
         if (world.Party.Get((int)first) is not { } firstMember || !firstMember.IsAlive()) return;
-        (firstMember as ISimPartyMember)?.UseSprint(3.5f);
+        (firstMember as ISimPartyMember)?.UseAction(JobActions.Sprint);
         firstMember.Follow(exdeath, speed: AiManager.SprintSpeed);
     }
 

@@ -1,5 +1,7 @@
 using System.Collections.Generic;
+using System.Linq;
 using AsuMech.Core.Native.Implementations;
+using AsuMech.Core.Native.Interfaces;
 using AsuMech.Core.SimObjects;
 using FFXIVClientStructs.FFXIV.Client.Game;
 
@@ -251,8 +253,19 @@ internal static unsafe class JobActions
         new(JobId.BlackMage, BlmPolyglot, 30f, decay: false),     // Polyglot: +1/30s (real gen needs active Enochian; approximated as always-on in-sim)
     ];
 
+    public const uint Sprint = 3, ArmsLength = 7548, Surecast = 7559, Provoke = 7533;
+    public const ushort SprintStatus = 50;
+
+    // Resolved even with the module off: they change how a mechanic plays out, not just a rotation.
+    private static readonly HashSet<uint> AlwaysResolved = [Sprint, ArmsLength, Surecast, Provoke];
+
     private static readonly Dictionary<uint, IActionEffect[]> Actions = new()
     {
+        // All jobs
+        [Sprint]     = [Status(SprintStatus, 10f, 30)],   // Param = speed
+        [ArmsLength] = [Status(1209, 6f)],
+        [Surecast]   = [Status(160, 6f)],
+
         // GNB
         [16145] = [Combo(Gauge(GnbCartridge, 1)), Gauge(GnbComboStep, -2)],   // Solid Barrel (+ breaks Gnashing Fang)
         [16149] = [Combo(Gauge(GnbCartridge, 1)), Gauge(GnbComboStep, -2)],   // Demon Slaughter (+ breaks)
@@ -283,6 +296,11 @@ internal static unsafe class JobActions
         // Tank role
         [7531] = [Status(1191, 20f)],   // Rampart
         [7535] = [EnemyStatus(1193, 15f)],   // Reprisal
+        [Provoke] = [new ProvokeEffect()],
+
+        // Cleanses
+        [7568] = [Dispel()],   // Esuna
+        [3561] = [Dispel()],   // The Warden's Paean (its barrier on an unafflicted target is not modelled)
 
         // Tank LB3
         [199]   = [TargetStatus(196, 8f)],    // Last Bastion
@@ -296,7 +314,7 @@ internal static unsafe class JobActions
         [45] = [Combo(Gauge(WarBeast, 10), Status(2677, 30f))],   // Storm's Eye (+ Surging Tempest)
         [52] = [Gauge(WarBeast, 50), Status(1897, 30f)],          // Infuriate (+ Nascent Chaos)
         [16462] = [Combo(Status(2677, 30f), Gauge(WarBeast, 20))],  // Mythril Tempest → Surging Tempest + 20 Beast
-        [7389]  = [Status(1177, 15f, 3), Status(2624, 30f)],  // Inner Release (3 stk) + Primal Rend Ready
+        [7389]  = [Status(1177, 15f, 3), Status(2624, 30f), Status(2663, 15f)],  // Inner Release (3 stk) + Primal Rend Ready + Inner Strength
         [25753] = [Status(3834, 20f)],         // Primal Rend → Primal Ruination Ready
         // mitigation:
         [43]    = [Status(409, 10f)],          // Holmgang
@@ -722,11 +740,31 @@ internal static unsafe class JobActions
 
     public static bool Knows(uint actionId) => Actions.ContainsKey(actionId);
 
+    // What the action does, whoever used it.
     public static void ApplyEffects(SimCharacter caster, uint actionId, ulong targetId, System.Random rng)
     {
+        if (!Natives.UserActions.Enabled && !AlwaysResolved.Contains(actionId)) return;
+        if (LimitBreakHandler.IsLimitBreak(actionId) && Plugin.Game?.World.Party is { } party)
+            LimitBreakHandler.Resolve(party, caster, actionId);
         if (!Actions.TryGetValue(actionId, out var effects)) return;
         var ctx = new ActionContext(actionId, targetId, caster, rng);
         foreach (var effect in effects) effect.Apply(ctx);
+    }
+
+    // Only the cleanse the action makes, for a copy of the world that holds the statuses but
+    // didn't see the rest of the press.
+    public static void ApplyDispel(SimCharacter caster, uint actionId, ulong targetId)
+        => ApplyOnly<DispelEffect>(caster, actionId, targetId);
+
+    // Only the provoke, for the copy of the world whose enemies run the fight.
+    public static void ApplyProvoke(SimCharacter caster, uint actionId, ulong targetId)
+        => ApplyOnly<ProvokeEffect>(caster, actionId, targetId);
+
+    private static void ApplyOnly<T>(SimCharacter caster, uint actionId, ulong targetId) where T : IActionEffect
+    {
+        if (!Actions.TryGetValue(actionId, out var effects)) return;
+        var ctx = new ActionContext(actionId, targetId, caster, System.Random.Shared);
+        foreach (var effect in effects.OfType<T>()) effect.Apply(ctx);
     }
 
     public static void ApplyAutoAttack(SimCharacter caster, uint actionId, ulong targetId, System.Random rng)
@@ -804,6 +842,7 @@ internal static unsafe class JobActions
     private static IActionEffect Status(ushort statusId, float duration, int stacks = 0) => new StatusEffect(statusId, duration, stacks);
     private static IActionEffect TargetStatus(ushort statusId, float duration, int stacks = 0) => new TargetStatusEffect(statusId, duration, stacks);
     private static IActionEffect EnemyStatus(ushort statusId, float duration, int stacks = 0) => new EnemyStatusEffect(statusId, duration, stacks);
+    private static IActionEffect Dispel() => new DispelEffect();
     private static IActionEffect Combo(params IActionEffect[] inner) => new ComboEffect(inner);
     private static IActionEffect Random(float chance, params IActionEffect[] inner) => new RandomEffect(chance, inner);
     private static IActionEffect Unlocks(uint actionId, params IActionEffect[] inner) => new UnlocksEffect(actionId, inner);

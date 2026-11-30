@@ -6,6 +6,7 @@ using AsuMech.Core.Game;
 using AsuMech.Core.Game.Ai;
 using AsuMech.Core.Game.Geometry;
 using AsuMech.Core.Game.Party;
+using AsuMech.Core.Map;
 using AsuMech.Core.SimObjects;
 using static AsuMech.Scenarios.Uwu.UwuConstants;
 using static AsuMech.Scenarios.Uwu.UwuUtils;
@@ -85,7 +86,7 @@ public sealed class UwuP3TitanGaolsScenario : IScenario
         world.Events.Add(5.60f, LandOnEdge);
         world.Events.Add(5.67f, Geocrush);
         world.Events.Add(5.67f, () => UwuZone.Instance.TitanArena?.PlayBeat(1, 0x2));
-        world.Events.Add(9.70f, () => world.EnforceArenaBoundary(FirstShrinkRadius, ShrunkenFloorDeath));
+        world.Events.Add(9.70f, () => world.EnforceArenaBoundary(new CircleArena(FirstShrinkRadius), ShrunkenFloorDeath));
         world.Events.Add(11.02f, () => TitanTargetable(true));
         world.Events.Add(11.05f, () => titan?.Cast(ActionId.BoulderTitan, animationLock: 2.1f));
 
@@ -118,6 +119,7 @@ public sealed class UwuP3TitanGaolsScenario : IScenario
         world.Events.Add(39.09f, AutoAttackMainTank);
         world.Events.Add(39.09f, FollowMainTank);
         world.Events.Add(42.10f, AutoAttackMainTank);
+        world.Events.Add(44.12f, () => titan?.BattleTalk(BattleTalkId.AllMyFury, 4000));
         world.Events.Add(45.00f, FailUnlessTitanAwakened);
     }
 

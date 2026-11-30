@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
+using AsuMech.Scenarios.Dsr.P3Nidhogg;
 using AsuMech.Scenarios.Fru.P2DiamondDust;
 using AsuMech.Scenarios.Fru.P2LightRampant;
 using AsuMech.Scenarios.Fru.P3Apocalypse;
@@ -12,6 +13,8 @@ using AsuMech.Scenarios.Top.P2PartySynergy;
 using AsuMech.Scenarios.Top.P5Delta;
 using AsuMech.Scenarios.Top.P5Omega;
 using AsuMech.Scenarios.Top.P5Sigma;
+using AsuMech.Scenarios.Tea.I1LimitCut;
+using AsuMech.Scenarios.Tea.P3Wormhole;
 using AsuMech.Scenarios.Top.P6WaveCannon2;
 using AsuMech.Scenarios.Ucob.P5Exaflares;
 using AsuMech.Scenarios.Umad;
@@ -95,6 +98,9 @@ public sealed class ScenarioCatalog
         new TopP5SigmaScenario(),
         new TopP5OmegaScenario(),
         new TopP6WaveCannon2Scenario(),
+        new DsrP3NidhoggScenario(),
+        new TeaI1LimitCutScenario(),
+        new TeaP3WormholeScenario(),
         new UwuP3TitanGaolsScenario(),
         new UltimatePredationScenario(),
         new UltimateAnnihilationScenario(),

@@ -5,6 +5,7 @@ using System.Numerics;
 using AsuMech.Core;
 using AsuMech.Core.Game;
 using AsuMech.Core.Game.Party;
+using AsuMech.Core.Map;
 using AsuMech.Core.Native.Interfaces;
 using AsuMech.Core.SimObjects;
 using FFXIVClientStructs.FFXIV.Client.Game.Object;
@@ -36,6 +37,7 @@ internal sealed class PacketReplay(PeerNatives natives, SimWorld world, PartyRol
     // An actor that hasn't arrived by then never will; MapController gives the zone as long.
     private const int MaxWaitFrames = 300;
     private const int RememberedEffects = 4096;
+    private const uint MaxBattleTalkMilliseconds = 30_000;
 
     private sealed class Spawned
     {
@@ -56,9 +58,6 @@ internal sealed class PacketReplay(PeerNatives natives, SimWorld world, PartyRol
     // An effect waiting for its caster holds back the results that name it.
     private readonly Dictionary<uint, uint> waitingEffects = new();
     private readonly Dictionary<uint, (Queue<GamePacket> Packets, int Frames)> waiting = new();
-    // Map effects and director updates, in the host's order, each retried until the zone takes it.
-    private readonly Queue<GamePacket> arena = new();
-    private int arenaFrames;
 
     public IReadOnlyDictionary<int, SimEnemy> Enemies
         => spawned.Where(s => s.Value.Enemy != null).ToDictionary(s => (int)s.Key, s => s.Value.Enemy!);
@@ -66,7 +65,7 @@ internal sealed class PacketReplay(PeerNatives natives, SimWorld world, PartyRol
     public IReadOnlyDictionary<int, SimEventObject> Props
         => spawned.Where(s => s.Value.Prop != null).ToDictionary(s => (int)s.Key, s => s.Value.Prop!);
 
-    public int Waiting => waiting.Values.Sum(w => w.Packets.Count) + arena.Count;
+    public int Waiting => waiting.Values.Sum(w => w.Packets.Count);
 
     // A copy spawned here: its entity id, and the host actor it stands for.
     public event Action<uint, uint>? Copied;
@@ -100,8 +99,8 @@ internal sealed class PacketReplay(PeerNatives natives, SimWorld world, PartyRol
         {
             case SpawnNpcPacket p: SpawnNpc(p); return;
             case SpawnObjPacket p: SpawnObject(p); return;
-            case MapEffectPacket or MapEffectSnapshotPacket or DirectorUpdatePacket:
-                QueueArena(packet);
+            case MapEffectPacket or MapEffectSnapshotPacket or DirectorUpdatePacket or BattleTalkPacket:
+                ApplyArena(packet);
                 return;
             case DirectorDataPacket p:
                 if (p.Data.Length <= MaxDirectorDataBytes) natives.RealDirector.SetDirectorData(p.Sequence, p.Unknown, p.Data);
@@ -139,7 +138,6 @@ internal sealed class PacketReplay(PeerNatives natives, SimWorld world, PartyRol
             if (packets.Count == 0) waiting.Remove(actor);
             else waiting[actor] = (packets, frames + 1);
         }
-        DrainArena();
     }
 
     // Past MaxWaitFrames a named actor still missing is no target, and a packet whose own actor
@@ -165,7 +163,6 @@ internal sealed class PacketReplay(PeerNatives natives, SimWorld world, PartyRol
         tethers.Clear();
         waiting.Clear();
         waitingEffects.Clear();
-        arena.Clear();
         effectSequences.Clear();
         effectOrder.Clear();
         statusSources.Clear();
@@ -244,6 +241,9 @@ internal sealed class PacketReplay(PeerNatives natives, SimWorld world, PartyRol
         return spawned.GetValueOrDefault(actor)?.Object?.EntityId ?? NoTarget;
     }
 
+    // A line no actor here says goes out with retail's 0, not NoTarget.
+    private uint SpeakerOf(uint actor) => EntityOf(actor) is var entityId && entityId != NoTarget ? entityId : 0;
+
     private GameObjectId? ObjectIdOf(uint actor)
     {
         if (actor == PacketActor.None) return null;
@@ -278,7 +278,7 @@ internal sealed class PacketReplay(PeerNatives natives, SimWorld world, PartyRol
         var placement = new Placement(position, NetGuard.Rotation(p.Rotation));
         var config = new EnemySpawnConfig(p.BNpcBaseId, p.NameId, p.Level, p.Targetable, p.EnemyList, p.Visibility,
             world.Coordinates.ToLocal(placement), p.ModelCharaId, p.InitialModeAttributeFlags, p.DisplayFlags, p.Engaged, p.LayoutId, p.IsHostile,
-            p.Appearance, p.Statuses is { } statuses ? NetGuard.Cap(statuses, SpawnStatuses).ToList() : null, p.ModelState, p.ModelScale);
+            p.Appearance, p.Statuses is { } statuses ? NetGuard.Cap(statuses, SpawnStatuses).ToList() : null, p.ModelState, p.ModelScale, p.AnimationState);
         if (natives.RealCharas.SpawnBattleNpcFromPacket(config, placement, out var entityId) is not { } chara)
         {
             DiagnosticLog.Warn($"[Multiplayer] Peer: the host's BNpcBase {p.BNpcBaseId} (0x{p.Actor:X}) didn't spawn here -- its packets will be dropped.");
@@ -378,13 +378,21 @@ internal sealed class PacketReplay(PeerNatives natives, SimWorld world, PartyRol
             puppet.ApplyNetworkPose(local, rotation, Vector3.Zero, jumping: false);
     }
 
+    // The mirror keeps the cast's record (its action, bar, aim) as the host's own copy does; its
+    // silent proxy shows nothing more.
     private void Cast(CastPacket p)
     {
         if (!Enum.IsDefined(p.ActionType) || !NetGuard.TryPosition(p.X, p.Y, p.Z, out var position)) return;
         if (!SimAssets.AllowAction(p.ActionId, "cast")) return;
-        Character(p.Actor)?.ReceiveActorCast(new ActorCastData(p.ActionId, p.ActionType, NetGuard.Clamp(p.CastTime, 0f, 600f),
-            NetGuard.Clamp(p.OmenDelay, 0f, 60f), p.Interruptible, NetGuard.Rotation(p.Rotation), position,
-            ObjectIdOf(p.Target), ObjectIdOf(p.Ballista)));
+        var castTime = NetGuard.Clamp(p.CastTime, 0f, 600f);
+        var omenDelay = NetGuard.Clamp(p.OmenDelay, 0f, 60f);
+        var rotation = NetGuard.Rotation(p.Rotation);
+        var target = ObjectIdOf(p.Target);
+        var ballista = ObjectIdOf(p.Ballista);
+        Character(p.Actor)?.ReceiveActorCast(new ActorCastData(p.ActionId, p.ActionType, castTime, omenDelay, p.Interruptible, rotation, position,
+            target, ballista));
+        spawned.GetValueOrDefault(p.Actor)?.Enemy?.Casting.NativeCast(p.ActionId, p.ActionType, omenDelay, castTime, p.Interruptible, rotation,
+            world.Coordinates.ToLocal(position), target, ballista);
     }
 
     // A target missing here keeps its place, as no target: the results name targets by index.
@@ -478,7 +486,9 @@ internal sealed class PacketReplay(PeerNatives natives, SimWorld world, PartyRol
 
     // ── The arena ────────────────────────────────────────────────────────────
 
-    private void QueueArena(GamePacket packet)
+    // A peer reports in only once its zone has loaded (Game.ZoneIn), and the host starts only
+    // after that, so the zone takes these as they come.
+    private void ApplyArena(GamePacket packet)
     {
         switch (packet)
         {
@@ -487,28 +497,25 @@ internal sealed class PacketReplay(PeerNatives natives, SimWorld world, PartyRol
                 return;
             case MapEffectSnapshotPacket s when s.States.Length > NetGuard.MaxMapEffectSlots:
                 return;
+            case BattleTalkPacket t when !SimAssets.Allow(SimAssetKind.BattleTalk, t.TextId, "BattleTalk"):
+                return;
+            case BattleTalkPacket t when Natives.Data.BNpcName(t.SpeakerNameId) == null:
+                DiagnosticLog.Warn($"[Multiplayer] Peer: dropped BattleTalk text {t.TextId} -- no BNpcName {t.SpeakerNameId}.");
+                return;
+            case BattleTalkPacket t when t.DurationMs > MaxBattleTalkMilliseconds:
+                DiagnosticLog.Warn($"[Multiplayer] Peer: BattleTalk text {t.TextId} asked for {t.DurationMs} ms -- shown for {MaxBattleTalkMilliseconds}.");
+                packet = t with { DurationMs = MaxBattleTalkMilliseconds };
+                break;
         }
-        if (arena.Count >= NetGuard.MaxPendingMapCalls) return;
-        arena.Enqueue(packet);
-        DrainArena();
-    }
-
-    private void DrainArena()
-    {
-        while (arena.TryPeek(out var packet))
+        var taken = packet switch
         {
-            var taken = packet switch
-            {
-                MapEffectPacket m => natives.RealMap.Apply(m.PacketFlags, m.Index),
-                MapEffectSnapshotPacket s => natives.RealMap.ApplySnapshot(s.States, s.ZoneIn),
-                DirectorUpdatePacket d => natives.RealDirector.ProcessDirectorUpdate(d.Category, d.Arg1, d.Arg2, d.Arg3, d.Arg4, d.Arg5, d.Arg6),
-                _ => true,
-            };
-            if (!taken && ++arenaFrames < MaxWaitFrames) return;
-            if (!taken) DiagnosticLog.Warn($"[Multiplayer] Peer: gave up applying the host's {packet.GetType().Name} -- the zone never took it.");
-            arena.Dequeue();
-            arenaFrames = 0;
-        }
+            MapEffectPacket m => natives.RealMap.Apply(m.PacketFlags, m.Index),
+            MapEffectSnapshotPacket s => natives.RealMap.ApplySnapshot(s.States, s.ZoneIn),
+            DirectorUpdatePacket d => natives.RealDirector.ProcessDirectorUpdate(d.Category, d.Arg1, d.Arg2, d.Arg3, d.Arg4, d.Arg5, d.Arg6),
+            BattleTalkPacket t => natives.RealDirector.BattleTalk(t.SpeakerNameId, t.TextId, t.DurationMs, SpeakerOf(t.Speaker)),
+            _ => true,
+        };
+        if (!taken) DiagnosticLog.Warn($"[Multiplayer] Peer: the zone refused the host's {packet.GetType().Name}.");
     }
 
     private void Haters(HatersPacket p)

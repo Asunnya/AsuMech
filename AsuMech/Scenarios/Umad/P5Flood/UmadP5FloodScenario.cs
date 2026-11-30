@@ -9,7 +9,6 @@ using AsuMech.Core.Map;
 using AsuMech.Core.SimObjects;
 using AsuMech.Multiplayer;
 using static AsuMech.Scenarios.Umad.UmadConstants;
-using AsuMech.Core.Native.Interfaces;
 
 namespace AsuMech.Scenarios.Umad.P5Flood;
 
@@ -49,8 +48,6 @@ public sealed class UmadP5FloodScenario : IMultiplayerReplayable
     internal const float ResolveDelayAfterTelegraph = 6.05f;
     private const float StackLeadBeforeWaves = 0.12f;
     internal const int TickCount = 4;
-    // The last wave's travel-and-fade window, sized generously.
-    private const float DespawnBuffer = 6.0f;
 
     // From the real ActionEffect headers: helper actions 1.1s, FloodCast 3.1s. Sent as 0, the
     // caster dropped out of its action state the frame the effect fired and the 3s caster-bound
@@ -138,15 +135,6 @@ public sealed class UmadP5FloodScenario : IMultiplayerReplayable
             if (!solo) world.Events.Add(tResolve - StackLeadBeforeWaves, ResolveChaoticFlood);
             world.Events.Add(tResolve, () => ResolveWaves(a, b, rotation));
         }
-
-        var lastResolve = FirstTelegraphAt + (TickCount - 1) * TelegraphStagger + ResolveDelayAfterTelegraph;
-        world.Events.Add(lastResolve + DespawnBuffer, DespawnAll);
-    }
-
-    // Host and peer alike: a peer's wave helpers replay the same gimmick timelines.
-    public void RunInstanceEvents(SimWorld instanceWorld)
-    {
-        Natives.TimelinePreload.Preload(WaveTimelines, "UmadP5Flood");
     }
 
     public MpMessage? BuildReplayStateMessage()
@@ -212,15 +200,4 @@ public sealed class UmadP5FloodScenario : IMultiplayerReplayable
         if (target is null) return;
         kefka?.CastFromHelper(UmadActions.ChaoticFlood, target, at: new Placement(Vector3.Zero, MathF.PI));
     }
-
-    // The gimmick timelines this mechanic plays (LoadType 0: not resident, not in Kefka's own
-    // set); every run put 10690 in the base slot with its clock stuck at 0.00 before dropping it.
-    private static readonly (ushort Id, string Key)[] WaveTimelines =
-    [
-        (10690, "mon_sp/gimmick/z5r2_boss2_gimmick02"),                    // FloodAOE AnimationEnd: the wave
-        (10692, "mon_sp/gimmick/z5r2_boss2_gimmick04"),                    // ChaoticFlood AnimationEnd: the stack burst
-        (1378, "mon_sp/gimmick/monster_hanyou_hitclip_nomi_saisoku"),      // FloodTelegraph AnimationEnd
-    ];
-
-    private void DespawnAll() => kefka?.Despawn();
 }
