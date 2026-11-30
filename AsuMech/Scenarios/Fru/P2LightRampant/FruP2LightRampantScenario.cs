@@ -24,7 +24,7 @@ public sealed class FruP2LightRampantScenario : IMultiplayerReplayable
     // The strat reads each player's Lightsteeped stacks.
     public bool MirrorsHostStatuses => true;
 
-    public IReadOnlyList<IScenarioAi> AiStrats => [new FruP2LightRampantAi()];
+    public IReadOnlyList<IScenarioAi> AiStrats => [new FruP2LightRampantAi(), new FruP2LightRampantJpAi()];
 
     public void DrawSettings() => settingsWindow.Draw();
     public void DrawPerPlayerSettings() => settingsWindow.DrawPerPlayer();
@@ -65,7 +65,8 @@ public sealed class FruP2LightRampantScenario : IMultiplayerReplayable
     public void Run(SimWorld worldParam, int? selectedAi)
     {
         world = worldParam;
-        state = new FruP2LightRampantState(world.Rng, world.Party.PlayerRole, settingsWindow.Overrides);
+        var chainRing = selectedAi is { } strat && strat < AiStrats.Count && AiStrats[strat] is IFruP2LightRampantChainRing ring ? ring.ClockwiseRing : null;
+        state = new FruP2LightRampantState(world.Rng, world.Party.PlayerRole, settingsWindow.Overrides, chainRing);
         foreach (var wave in orbs) wave.Clear();
         links.Clear();
         puddles.Clear();

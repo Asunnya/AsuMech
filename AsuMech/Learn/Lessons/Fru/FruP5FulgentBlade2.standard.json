@@ -20,7 +20,7 @@
       "key": {
         "cls": "FruP5FulgentBladeAi",
         "time": 13.2,
-        "line": 23
+        "line": 24
       },
       "title": "Stack in the diamond",
       "cue": "the first Path of Light and Path of Darkness casts start",
@@ -45,7 +45,7 @@
         "cls": "FruP5FulgentBladeAi",
         "from": 21.65,
         "to": 29.85,
-        "line": 28
+        "line": 29
       },
       "title": "Weave behind each wave",
       "cue": "a wave of strips explodes",
@@ -57,7 +57,7 @@
       "key": {
         "cls": "FruP5FulgentBladeAi",
         "time": 31.9,
-        "line": 30
+        "line": 31
       },
       "title": "Light parties for Akh Morn",
       "cue": "Akh Morn cast starts",

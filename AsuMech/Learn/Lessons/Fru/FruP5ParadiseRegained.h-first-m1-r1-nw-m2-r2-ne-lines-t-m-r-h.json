@@ -20,7 +20,7 @@
       "key": {
         "cls": "FruP5ParadiseRegainedAi",
         "time": 2,
-        "line": 21
+        "line": 22
       },
       "title": "Stack in the first tower",
       "cue": "the first tower appears",
@@ -32,7 +32,7 @@
       "key": {
         "cls": "FruP5ParadiseRegainedAi",
         "time": 10,
-        "line": 22
+        "line": 23
       },
       "title": "Healers soak, tanks take the first wing",
       "cue": "Wings Dark and Light cast starts",
@@ -42,7 +42,7 @@
           "rule": "Take the first cleave on an empty tower spot so it sweeps the far third, away from the party: the M1/R1 tower when her right wing glows dark first, the M2/R2 tower when her left wing glows light first."
         },
         "OffTank": {
-          "rule": "Bait the first tether. Dark hits the nearest player: hug Pandora on the first tower's side. Light hits the farthest: run out past the first tower on the M2/R2 side."
+          "rule": "Bait the first tether. Dark hits the nearest player: hug Pandora on the first tower\u0027s side. Light hits the farthest: run out past the first tower on the M2/R2 side."
         }
       },
       "tolerance": 2,
@@ -52,7 +52,7 @@
       "key": {
         "cls": "FruP5ParadiseRegainedAi",
         "time": 16.75,
-        "line": 23
+        "line": 24
       },
       "title": "Tanks swap, DPS take their towers",
       "cue": "the first wing hits",
@@ -82,7 +82,7 @@
           "rule": "Stand just north of Pandora so she faces north before Polarizing Strikes locks her facing."
         },
         "OffTank": {
-          "rule": "Wait with the MT just north of Pandora, then bait your group's first line."
+          "rule": "Wait with the MT just north of Pandora, then bait your group\u0027s first line."
         }
       },
       "tolerance": 2,
@@ -96,7 +96,7 @@
       },
       "title": "Tanks bait the first lines",
       "cue": "Pandora faces north",
-      "rule": "Each round a light line hits the closest player on Pandora's left (west) and a dark line the closest on her right (east), and each is a stack. Tanks bait first: MT 4m out south-west, OT 4m out south-east, each group 6m out right behind its tank.",
+      "rule": "Each round a light line hits the closest player on Pandora\u0027s left (west) and a dark line the closest on her right (east), and each is a stack. Tanks bait first: MT 4m out south-west, OT 4m out south-east, each group 6m out right behind its tank.",
       "tolerance": 2,
       "skip": false
     },
@@ -109,7 +109,7 @@
       },
       "title": "Dodge the echo",
       "cue": "the lines hit",
-      "rule": "Each line explodes again where it went 2s later. Right after the hit everyone slips into the gap straight south, between the two lines; the pair that just baited moves to the other group's half of the gap and the next pair moves to the front.",
+      "rule": "Each line explodes again where it went 2s later. Right after the hit everyone slips into the gap straight south, between the two lines; the pair that just baited moves to the other group\u0027s half of the gap and the next pair moves to the front.",
       "tolerance": 1.5,
       "skip": false
     },
@@ -118,7 +118,7 @@
         "cls": "FruP5ParadiseRegainedAi",
         "from": 40.34,
         "to": 49.699997,
-        "line": 29
+        "line": 30
       },
       "title": "Next pair baits",
       "cue": "the echo goes off",

@@ -39,7 +39,7 @@ public class FruP5FulgentBladeScenario : IMultiplayerReplayable
     public bool SupportsSolo => true;
     public bool SupportsMultiplayer => true;
 
-    public IReadOnlyList<IScenarioAi> AiStrats => [new FruP5FulgentBladeAi()];
+    public IReadOnlyList<IScenarioAi> AiStrats => [new FruP5FulgentBladeAi(), new FruP5FulgentBladeJpAi()];
 
     public void DrawSettings() => settingsWindow.Draw();
     public object SettingsOverrides => settingsWindow.Overrides;

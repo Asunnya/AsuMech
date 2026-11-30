@@ -20,7 +20,7 @@ public sealed class FruP3ApocalypseScenario : IMultiplayerReplayable
     public float BgmSecondsAtStart => 115.5f;
     public bool SupportsMultiplayer => true;
 
-    public IReadOnlyList<IScenarioAi> AiStrats => [new FruP3ApocalypseAi()];
+    public IReadOnlyList<IScenarioAi> AiStrats => [new FruP3ApocalypseAi(), new FruP3ApocalypseJpAi()];
 
     public void DrawSettings() => settingsWindow.Draw();
     public object SettingsOverrides => settingsWindow.Overrides;
