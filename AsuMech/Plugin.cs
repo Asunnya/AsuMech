@@ -238,6 +238,7 @@ public sealed class Plugin : IAsyncDalamudPlugin
             ModelContainerPointers.Initialize();
             PacketDispatcherPointers.Initialize();
             ResolvedStringPointers.Initialize();
+            TerritoryResidentPointers.Initialize();
             // After the pointers: it hooks the handlers they resolve.
             Recorder = new PullRecorder();
             ZoneControl.Current?.WatchParty();
