@@ -76,6 +76,8 @@ public record struct EnemySpawnConfig(
     byte ModelState = 0,
     // ModelScale row; retail sends 0 for most BNpcs.
     byte ModelScale = 0,
+    // What SetAnimationState sets, already in place at spawn: 4 bits per slot.
+    byte AnimationState = 0,
     // A whole NpcSpawn packet body used instead of the one built from this config (the fork's DSR
     // knights, whose gear comes from NpcEquip); Placement still applies.
     byte[]? NpcSpawnTemplate = null);
@@ -376,6 +378,11 @@ public sealed partial class SimEnemy : SimNpc
     // (this enemy's placement by default). A dead or despawned enemy still casts, unlinked.
     public void CastFromHelper(EnemyAction action, CastTarget target = default, Placement? at = null, byte animationVariation = 0) =>
         world.CastFromHelper(this, action, target, at ?? this.Placement(), animationVariation);
+
+    // A line (InstanceContentTextData textId) this enemy says. Retail names the speaker after the
+    // form it is in, which can differ from its spawn NameId: shownAs is that BNpcName.
+    public void BattleTalk(uint textId, uint durationMs, uint? shownAs = null) =>
+        world.Map.BattleTalk(shownAs ?? SpawnConfig.NameId, textId, durationMs, EntityId);
 
     public void CastFromHelper(uint actionId, CastTarget target = default, Placement? at = null, float animationLock = 0.6f) =>
         CastFromHelper(new EnemyAction(actionId) { Cast = new() { AnimationLock = animationLock } }, target, at);

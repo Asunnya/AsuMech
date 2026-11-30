@@ -141,11 +141,12 @@ public sealed class MapController
             DiagnosticLog.Warn($"[MapEffect] DirectorUpdate category=0x{category:X8} refused by the zone.");
     }
 
-    // A boss line (IInstanceContentDirector.BattleTalk).
-    public void BattleTalk(uint speakerNameId, uint textId, uint durationMs)
+    // A line no actor says (IInstanceContentDirector.BattleTalk); an enemy's own goes through
+    // SimEnemy.BattleTalk.
+    public void BattleTalk(uint speakerNameId, uint textId, uint durationMs, uint speakerEntityId = 0)
     {
         if (!InSim(nameof(BattleTalk))) return;
-        if (!Natives.Director.BattleTalk(speakerNameId, textId, durationMs))
+        if (!Natives.Director.BattleTalk(speakerNameId, textId, durationMs, speakerEntityId))
             DiagnosticLog.Warn($"[MapEffect] BattleTalk text={textId} refused by the zone.");
     }
 }

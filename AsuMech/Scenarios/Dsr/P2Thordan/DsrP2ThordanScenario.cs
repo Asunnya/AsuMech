@@ -201,7 +201,7 @@ public sealed class DsrP2ThordanScenario : ISectionedScenario
         world.Events.Add(2.80f, () => world.Map.BattleTalk(BNpcNameId.WanderingMinstrel, BattleTalkId.MinstrelAzysLla, 5000));
 
         world.Events.Add(6.08f, AutoAttack);
-        world.Events.Add(8.00f, () => world.Map.BattleTalk(BNpcNameId.Thordan, BattleTalkId.FeebleLight, 5000));
+        world.Events.Add(8.00f, () => thordan?.BattleTalk(BattleTalkId.FeebleLight, 5000));
         world.Events.Add(9.20f, AutoAttack);
 
         world.Events.Add(11.25f, () => CastSelf(thordan, ActionId.AscalonsMercyConcealed, MercyCastSeconds));
@@ -327,7 +327,7 @@ public sealed class DsrP2ThordanScenario : ISectionedScenario
         world.Events.Add(120.21f, ThordanLeavesArena);
         world.Events.Add(120.97f, () => FadeOut(zephirin));
 
-        world.Events.Add(122.29f, () => world.Map.BattleTalk(BNpcNameId.Thordan, BattleTalkId.DrinkDeep, 5000));
+        world.Events.Add(122.29f, () => thordan?.BattleTalk(BattleTalkId.DrinkDeep, 5000));
         world.Events.Add(124.09f, SpawnFirstSanctityTowers);
         world.Events.Add(124.29f, () => Yells.JudgmentIsNigh.By(hermenost));
         world.Events.Add(124.34f, () => Yells.HeavensRainDeath.By(noudenet));
@@ -378,7 +378,7 @@ public sealed class DsrP2ThordanScenario : ISectionedScenario
         world.Events.Add(159.38f, () => PlayEffect(thordan, ActionId.UltimateEnd, 2.1f));
         world.Events.Add(167.81f, () => Raidwide(ActionId.UltimateEndHit, UltimateEndDamage));
         world.Events.Add(169.01f, DespawnUltimateEndKnights);
-        world.Events.Add(172.31f, () => world.Map.BattleTalk(BNpcNameId.Thordan, BattleTalkId.SurvivedMyReckoning, 6000));
+        world.Events.Add(172.31f, () => thordan?.BattleTalk(BattleTalkId.SurvivedMyReckoning, 6000));
         world.Events.Add(173.44f, ThordanStepsIntoTheArena);
         world.Events.Add(177.07f, () => CastBroadSwing(0));
         world.Events.Add(180.05f, () => FinishBroadSwingCast(0));

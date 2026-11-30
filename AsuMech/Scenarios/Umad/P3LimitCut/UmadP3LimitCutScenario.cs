@@ -86,6 +86,7 @@ public sealed class UmadP3LimitCutScenario : IMultiplayerReplayable
             state.Objects.Chaos?.Follow(party.Get(PartyRole.MainTank));
             state.Objects.Exdeath?.Follow(party.Get(PartyRole.OffTank));
         });
+        world.Events.Add(1.988f, () => PlayKefkaLine(0x18));
         foreach (var at in ChaosAutoAt)
             world.Events.Add(at, () => state.Objects.Chaos?.Cast(UmadActions.ChaosAutoAttack, party.Get(PartyRole.MainTank)));
         foreach (var at in ExdeathAutoAt)
@@ -105,6 +106,7 @@ public sealed class UmadP3LimitCutScenario : IMultiplayerReplayable
         world.Events.Add(7.928f, () => state.Objects.Exdeath?.Follow());
         world.Events.Add(8.0f, StartUmbraSmash);
         world.Events.Add(8.128f, () => state.Objects.Exdeath?.Cast(UmadActions.VacuumWave));
+        world.Events.Add(8.981f, () => PlayKefkaLine(0x2F));
         for (var k = 0; k < 8; k++)
         {
             var clone = k;
@@ -126,6 +128,7 @@ public sealed class UmadP3LimitCutScenario : IMultiplayerReplayable
             world.Events.Add(PrepareChargeAt[k], () => PrepareCharge(clone));
             world.Events.Add(ChargeAt[k], () => ResolveCharge(clone));
         }
+        world.Events.Add(31.059f, () => PlayKefkaLine(0x19));
         world.Events.Add(33.29f, () => state.Objects.Exdeath?.Follow());
         world.Events.Add(33.49f, () => state.Objects.Exdeath?.Cast(ActionId.ThunderIII_Cast, animationLock: 3.1f));
         world.Events.Add(38.57f, ResolveThunder);
@@ -153,16 +156,13 @@ public sealed class UmadP3LimitCutScenario : IMultiplayerReplayable
             state.Objects.Exdeath?.Follow();
             state.Objects.Exdeath?.Cast(ActionId.ThunderIII_Cast, animationLock: 3.1f);
         });
+        world.Events.Add(52.629f, () => PlayKefkaLine(0x1A));
     }
 
     public void RunInstanceEvents(SimWorld instanceWorld)
     {
         Natives.TimelinePreload.Preload(CloneTimelines, "UmadP3LimitCut");
         instanceWorld.Party.LimitBreak.Set(3f);
-        instanceWorld.Events.Add(1.988f, () => instanceWorld.Map.DirectorUpdate(0x80000027U, 0x18U, 0x2U, 0x1BDBU, 0x4000EFB9U));
-        instanceWorld.Events.Add(8.981f, () => instanceWorld.Map.DirectorUpdate(0x80000027U, 0x2FU, 0x2U, 0x1BDBU, 0x4000EFB9U));
-        instanceWorld.Events.Add(31.059f, () => instanceWorld.Map.DirectorUpdate(0x80000027U, 0x19U, 0x2U, 0x1BDBU, 0x4000EFB9U));
-        instanceWorld.Events.Add(52.629f, () => instanceWorld.Map.DirectorUpdate(0x80000027U, 0x1AU, 0x2U, 0x1BDBU, 0x4000EFB9U));
     }
 
     public MpMessage? BuildReplayStateMessage()
@@ -364,5 +364,11 @@ public sealed class UmadP3LimitCutScenario : IMultiplayerReplayable
     private void ResolveCharge(int k)
     {
         state.Objects.Clones[k]?.Cast(UmadActions.UltimaBlasterCharge);
+    }
+
+    // The battle talk names its speaker by entity id.
+    private void PlayKefkaLine(uint line)
+    {
+        if (state.Objects.Kefka is { } boss) world.Map.DirectorUpdate(0x80000027U, line, 0x2U, BNpcNameId.Kefka, boss.EntityId);
     }
 }

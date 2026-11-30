@@ -61,7 +61,7 @@ internal static unsafe class InstanceContentDirectorHelper
     private const uint NoTarget = 0xE0000000;
 
     // A line the handler can't show counts as taken: there's nothing a caller could do about it.
-    public static bool BattleTalk(uint speakerNameId, uint textId, uint durationMs)
+    public static bool BattleTalk(uint speakerNameId, uint textId, uint durationMs, uint speakerEntityId)
     {
         if (Plugin.Game?.World.Map.IsInInstance != true)
         {
@@ -78,7 +78,7 @@ internal static unsafe class InstanceContentDirectorHelper
             DiagnosticLog.Warn($"[EventFrameworkHelper.BattleTalk] signature not found -- text {textId} not shown.");
             return true;
         }
-        handle(eventFramework, director->GetEventId(), NoTarget, (byte)ObjectKind.BattleNpc, speakerNameId, textId, durationMs, 0, 0, null, 0);
+        handle(eventFramework, director->GetEventId(), speakerEntityId, (byte)ObjectKind.BattleNpc, speakerNameId, textId, durationMs, 0, 0, null, 0);
         return true;
     }
 

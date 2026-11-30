@@ -107,13 +107,13 @@ public sealed class UmadP3BlackHoleScenario : IMultiplayerReplayable
     public void RunInstanceEvents(SimWorld world)
     {
         // [5.88s] 33|800375D2|80000027|1B|02|1BDB|40004141|5fbef31e42584d90
-        world.Events.Add(5.88f, () => world.Map.DirectorUpdate(0x80000027U, 0x1BU, 0x2U, 0x1BDBU, 0x40004141U));
+        world.Events.Add(5.88f, () => PlayKefkaLine(0x1B));
         // [21.34s] 33|800375D2|80000027|1C|02|1BDB|40004141|e71e71b7e76b4bbe
-        world.Events.Add(21.34f, () => world.Map.DirectorUpdate(0x80000027U, 0x1CU, 0x2U, 0x1BDBU, 0x40004141U));
+        world.Events.Add(21.34f, () => PlayKefkaLine(0x1C));
         // [77.20s] 33|800375D2|80000027|1D|02|1BDB|40004141|86396579207228cc
-        world.Events.Add(77.20f, () => world.Map.DirectorUpdate(0x80000027U, 0x1DU, 0x2U, 0x1BDBU, 0x40004141U));
+        world.Events.Add(77.20f, () => PlayKefkaLine(0x1D));
         // [145.43s] 33|800375D2|80000027|1E|02|1BDB|40004141|1d765ff16920a4c5
-        world.Events.Add(145.43f, () => world.Map.DirectorUpdate(0x80000027U, 0x1EU, 0x2U, 0x1BDBU, 0x40004141U));
+        world.Events.Add(145.43f, () => PlayKefkaLine(0x1E));
         // [156.68s] 257|800375D2|00020001|22|||b09b1b24cd776e35
         world.Events.Add(156.68f, () => world.Map.AddEffect(packetFlags: 0x00020001U, index: (byte)0x22));
     }
@@ -670,5 +670,11 @@ public sealed class UmadP3BlackHoleScenario : IMultiplayerReplayable
         foreach (var blackHole in peerEnemies.Values)
             if (blackHole.BNpcBaseId == BNpcBaseId.BlackHole)
                 obstacles.Add(new CircleObstacle(new Vector2(blackHole.Position.X, blackHole.Position.Z), BlackHoleAvoidRadius));
+    }
+
+    // The battle talk names its speaker by entity id.
+    private void PlayKefkaLine(uint line)
+    {
+        if (kefka is { } boss) world.Map.DirectorUpdate(0x80000027U, line, 0x2U, BNpcNameId.Kefka, boss.EntityId);
     }
 }
