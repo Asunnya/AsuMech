@@ -94,4 +94,12 @@ public class UcobP5ExaflaresScenarioTests
     [Test]
     public void StandingOnABurnedLaneIsSafe()
         => ShouldSurvive(MeleeDpsA, new Takeover(9.2f, new Vector2(4, 20)));
+
+    [Test]
+    public void BahamutSpawnsOnHisLayoutInstance()
+    {
+        var bahamut = CastTimelines.SimRows(typeof(UcobP5ExaflaresScenario), 0, 1, out _)
+            .Single(r => r["kind"] == "spawn" && r["id"] == BNpcBaseId.BahamutPrime.ToString());
+        Assert.That(bahamut["detail"], Does.Contain($"layout=0x{BNpcLayoutId.BahamutPrime:X} "));
+    }
 }

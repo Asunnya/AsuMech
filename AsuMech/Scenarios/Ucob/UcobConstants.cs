@@ -70,6 +70,11 @@ public class UcobConstants
         public const uint Piece4 = 0x6C0D4B;
     }
 
+    public class BNpcLayoutId
+    {
+        public const uint BahamutPrime = 0x6BDC32;
+    }
+
     public class BNpcBaseId
     {
         public const uint Dummy = 9020;

@@ -74,7 +74,8 @@ public sealed class UcobP5ExaflaresScenario : IMultiplayerReplayable
             Targetable: true,
             EnemyList: EnemyListMode.Always,
             Visibility: SpawnVisibility.Visible,
-            Placement: new Placement(Vector3.Zero, 0f)));
+            Placement: new Placement(Vector3.Zero, 0f),
+            LayoutId: BNpcLayoutId.BahamutPrime));
     }
 
     private void AutoAttackMainTank(byte variation)
