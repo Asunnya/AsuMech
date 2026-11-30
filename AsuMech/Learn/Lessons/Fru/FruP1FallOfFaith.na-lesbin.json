@@ -1,9 +1,9 @@
 {
   "scenario": "FruP1FallOfFaithScenario",
-  "strat": "NA · LesBin",
+  "strat": "NA \u00B7 LesBin",
   "sources": [
     {
-      "label": "NAUR LesBin P1 (Role + Fixed Tether Utopia, Conga Fall of Faith)",
+      "label": "NAUR LesBin P1 (Role \u002B Fixed Tether Utopia, Conga Fall of Faith)",
       "url": "https://tinyurl.com/lesbin-p1"
     },
     {
@@ -16,11 +16,36 @@
       "key": {
         "cls": "FruP1FallOfFaithAi",
         "time": 0.5,
-        "line": 32
+        "line": 36
       },
-      "title": "Conga into the first two tethers",
-      "cue": "Fall of Faith tether and Prey",
-      "rule": "The 1st and 3rd tethers go west, the 2nd and 4th east. Untethered players line up H1, H2, MT, OT, M1, M2, R1, R2: the first two take west, the next two east. The tethered player stands 5.5m out; red (Sinblaze) tether: both helpers stack tight just behind them; blue (Sinsmite) tether: one helper beside them to the north, one to the south. A second tethered player waiting on the same side stands behind.",
+      "title": "Line up in the conga",
+      "cue": "Fall of Faith cast starts",
+      "rule": "Line up west to east under the boss: R1, H1, M1, MT, OT, M2, H2, R2.",
+      "tolerance": 1.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "FruP1FallOfFaithAi",
+        "from": 3.6,
+        "to": 11.67,
+        "line": 41
+      },
+      "title": "Tethered: go to your side",
+      "cue": "Fall of Faith tether and Prey on you",
+      "rule": "The 1st and 3rd tethers go west, the 2nd and 4th east, each as soon as it lands. The first tether on each side stands 5.5m out; the second waits behind it.",
+      "tolerance": 1.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "FruP1FallOfFaithAi",
+        "time": 11.67,
+        "line": 43
+      },
+      "title": "Fill your side",
+      "cue": "Fourth tether lands",
+      "rule": "The untethered players fill in conga order: the first two west, the last two east, so only melee and tanks ever switch sides. Red (Sinblaze) tether: both fillers stack tight just behind the tethered player. Blue (Sinsmite) tether: the waiting tethered player takes the middle bait behind, the filler nearer the outer end of the line baits north, the other south.",
       "tolerance": 1.5,
       "skip": false
     },
@@ -28,7 +53,7 @@
       "key": {
         "cls": "FruP1FallOfFaithAi",
         "time": 16.45,
-        "line": 33
+        "line": 44
       },
       "title": "West side: second tether",
       "cue": "First Fall of Faith hit on the west",
@@ -40,7 +65,7 @@
       "key": {
         "cls": "FruP1FallOfFaithAi",
         "time": 19.45,
-        "line": 34
+        "line": 45
       },
       "title": "East side: second tether",
       "cue": "First Fall of Faith hit on the east",
@@ -52,7 +77,7 @@
       "key": {
         "cls": "FruP1FallOfFaithAi",
         "time": 24.5,
-        "line": 35
+        "line": 46
       },
       "title": "Back under the boss",
       "cue": "Last Fall of Faith hit",
@@ -64,11 +89,11 @@
       "key": {
         "cls": "FruP1FallOfFaithAi",
         "time": 45.4,
-        "line": 36
+        "line": 47
       },
       "title": "Towers and Powder Mark",
       "cue": "Burnt Strike cast and towers appear",
-      "rule": "Towers appear on one edge. H1 takes the north tower, H2 the middle, R2 the south; M1, then M2, then R1 fill the towers still missing players, north first. Lightning Burnt Strike: stand in your tower, clear of the wide line. Fire Burnt Strike: wait 7m in from your tower to get knocked into it.",
+      "rule": "Towers appear on one edge. H1 takes the north tower, R2 the middle, H2 the south; M1, then M2, then R1 fill the towers still missing players, north first. Lightning Burnt Strike: stand in your tower, clear of the wide line. Fire Burnt Strike: wait 7m in from your tower to get knocked into it.",
       "roles": {
         "MainTank": {
           "rule": "Go to the side away from the towers, north, apart from everyone: the Powder Mark on the OT also hits the nearest player."
@@ -84,7 +109,7 @@
       "key": {
         "cls": "FruP1FallOfFaithAi",
         "time": 51.6,
-        "line": 37
+        "line": 48
       },
       "title": "Hug the line for the knockback",
       "cue": "Burnt Strike line goes off",
@@ -96,7 +121,7 @@
       "key": {
         "cls": "FruP1FallOfFaithAi",
         "time": 57.2,
-        "line": 38
+        "line": 49
       },
       "title": "Back under the boss",
       "cue": "Towers and Burn Mark go off",

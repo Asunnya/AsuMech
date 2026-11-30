@@ -6,6 +6,7 @@ using AsuMech.Core.Game.Ai;
 using AsuMech.Core.Game.Party;
 using AsuMech.Core.SimObjects;
 using static AsuMech.Scenarios.Fru.FruCyclonicBreakDance;
+using static AsuMech.Scenarios.Fru.P1FallOfFaith.FruP1FallOfFaithState;
 
 namespace AsuMech.Scenarios.Fru.P1FallOfFaith;
 
@@ -16,12 +17,15 @@ public sealed class FruP1FallOfFaithAi : IScenarioAi<FruP1FallOfFaithState>
 
     private static readonly PartyRole[] CongaOrder =
     [
-        PartyRole.RegenHealer, PartyRole.ShieldHealer, PartyRole.MainTank, PartyRole.OffTank,
-        PartyRole.MeleeDpsA, PartyRole.MeleeDpsB, PartyRole.PhysRangedDps, PartyRole.CasterDps,
+        PartyRole.PhysRangedDps, PartyRole.RegenHealer, PartyRole.MeleeDpsA, PartyRole.MainTank,
+        PartyRole.OffTank, PartyRole.MeleeDpsB, PartyRole.ShieldHealer, PartyRole.CasterDps,
     ];
     private static readonly PartyRole[] FlexSoakers = [PartyRole.MeleeDpsA, PartyRole.MeleeDpsB, PartyRole.PhysRangedDps];
     private static readonly float[] TowerZ = [-9.18f, 0f, 9.18f];
     private const float HolderX = 5.5f;
+    private const float ReactToTether = 0.6f;
+    private const float CongaSpacing = 1.5f;
+    private const float CongaZ = 1.5f;
 
     private FruP1FallOfFaithState state = null!;
 
@@ -29,7 +33,14 @@ public sealed class FruP1FallOfFaithAi : IScenarioAi<FruP1FallOfFaithState>
     {
         state = stateParam;
         var ai = new AiManager(world);
-        ai.Move(0.5f, () => ByRole(role => FaithSpot(role, OnWest(role) ? 0 : 1)), jitter: 0f, arrivalTime: 11.5f);
+        ai.Move(0.5f, () => ByRole(InTheConga), jitter: 0f, arrivalTime: 2.5f);
+        for (var faith = 0; faith < 4; faith++)
+        {
+            var holder = state.Tethered[faith];
+            var spot = faith % 2;
+            ai.Move(FaithCastAt[faith] + ReactToTether, () => ByRole(role => role == holder ? FaithSpot(role, spot) : null), jitter: 0f);
+        }
+        ai.Move(FaithCastAt[^1] + ReactToTether, () => ByRole(role => state.FaithIndex(role) < 0 ? FaithSpot(role, OnWest(role) ? 0 : 1) : null), jitter: 0f);
         ai.Move(16.45f, () => ByRole(role => OnWest(role) ? FaithSpot(role, 2) : null), jitter: 0f, arrivalTime: 20.5f);
         ai.Move(19.45f, () => ByRole(role => OnWest(role) ? null : FaithSpot(role, 3)), jitter: 0f, arrivalTime: 23f);
         ai.Move(24.5f, () => ByRole(UnderFatebreaker), arrivalTime: 30f);
@@ -51,12 +62,15 @@ public sealed class FruP1FallOfFaithAi : IScenarioAi<FruP1FallOfFaithState>
         var side = faith % 2 == 0 ? -1f : 1f;
         if (state.Tethered[faith] == role) return new(side * HolderX, 0, 0);
         var sideUntethered = Untethered.Skip(faith % 2 == 0 ? 0 : 2).Take(2).ToList();
-        var first = sideUntethered.IndexOf(role) == 0;
+        var north = sideUntethered.IndexOf(role) == (side < 0 ? 0 : 1);
         var otherTether = sideUntethered.IndexOf(role) < 0;
         if (state.FaithFire[faith])
-            return otherTether ? new(side * 7f, 0, 0) : new(side * 7.6f, 0, first ? -0.8f : 0.8f);
-        return otherTether ? new(side * 7.5f, 0, 0) : new(side * HolderX, 0, first ? -2.5f : 2f);
+            return otherTether ? new(side * 7f, 0, 0) : new(side * 7.6f, 0, north ? -0.8f : 0.8f);
+        return otherTether ? new(side * 7.5f, 0, 0) : new(side * HolderX, 0, north ? -2.5f : 2f);
     }
+
+    private static Vector3 InTheConga(PartyRole role)
+        => new((Array.IndexOf(CongaOrder, role) - (CongaOrder.Length - 1) / 2f) * CongaSpacing, 0, CongaZ);
 
     private static Vector3 UnderFatebreaker(PartyRole role) => Spoke(role) * (4f / Spoke(role).Length());
 
@@ -65,8 +79,8 @@ public sealed class FruP1FallOfFaithAi : IScenarioAi<FruP1FallOfFaithState>
         switch (role)
         {
             case PartyRole.RegenHealer: return 0;
-            case PartyRole.ShieldHealer: return 1;
-            case PartyRole.CasterDps: return 2;
+            case PartyRole.CasterDps: return 1;
+            case PartyRole.ShieldHealer: return 2;
             case PartyRole.MainTank or PartyRole.OffTank: return null;
         }
         var need = state.TowerSoakers.Select(n => n - 1).ToArray();

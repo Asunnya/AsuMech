@@ -10,11 +10,11 @@ namespace AsuMech.Tests;
 // Pinned: Fall of Faith on M1 (lightning), M2 (fire), R (lightning), C (fire); Burnt Strike fire
 // with its towers west, two soakers each.
 //
-//   16.0  Sinsmite on M1 at (-5.5,0); 16.3 Bow Shock from M1 at RH (-5.5,-2.5), SH (-5.5,2), R (-7.5,0).
-//   19.03 Sinblaze from M2 at (5.5,0) toward C (7,0), with MT (7.6,-0.8) and OT (7.6,0.8).
+//   16.0  Sinsmite on M1 at (-5.5,0); 16.3 Bow Shock from M1 at RH (-5.5,-2.5), MT (-5.5,2), R (-7.5,0).
+//   19.03 Sinblaze from M2 at (5.5,0) toward C (7,0), with OT (7.6,0.8) and SH (7.6,-0.8).
 //   51.84 Burnt Strike down the middle; 53.84 Blastburn pushes the soakers from (-0.5,z) to (-15.5,z),
 //         the tanks from (0.5,±5.5) to (15.5,±5.5).
-//   55.84 towers: RH M1 north (-13.1,-9.2), SH M2 middle (-16,0), C R south (-13.1,9.2).
+//   55.84 towers: RH M1 north (-13.1,-9.2), C M2 middle (-16,0), SH R south (-13.1,9.2).
 //   ~56.4 Burn Mark on OT and the nearest, MT.
 public class FruP1FallOfFaithScenarioTests
 {
@@ -42,11 +42,11 @@ public class FruP1FallOfFaithScenarioTests
     public void TwoInOneBowShockDie()
         => Faith(RegenHealer)
             .TeleportAt(15.8f, to: new(-5f, 2.4f))
-            .ShouldKill(ActionId.BowShock, RegenHealer, ShieldHealer);
+            .ShouldKill(ActionId.BowShock, RegenHealer, MainTank);
 
     [Test]
     public void LeavingSinblazeShortKillsTheStack()
-        => Faith(MainTank)
+        => Faith(ShieldHealer)
             .TeleportAt(18.8f, to: new(12, 8))
             .ShouldKill(ActionId.Sinblaze, MeleeDpsB, CasterDps, OffTank);
 
@@ -67,6 +67,22 @@ public class FruP1FallOfFaithScenarioTests
         => Faith(RegenHealer)
             .TeleportAt(55f, to: new(-6, -12))
             .ShouldKill(ActionId.UnmitigatedExplosionFire, PerRole.All);
+
+    [Test]
+    public void AnUntetheredH2AlwaysFillsEast([Range(0, 19)] int seed)
+    {
+        float? x = null;
+        var run = ScenarioRun.Execute(typeof(FruP1FallOfFaithScenario), 0, seed, new ScenarioRunOptions
+        {
+            Overrides = o => ((FruP1FallOfFaithStateOverrides)o).Tether[ShieldHealer] = FallOfFaithTether.None,
+            Probe = p =>
+            {
+                if (p.Crossed(15.5f)) x = p.Member(ShieldHealer)!.Position.X;
+            },
+        });
+        Assert.That(run.Passed, run.ToString);
+        Assert.That(x, Is.GreaterThan(4f));
+    }
 
     [Test]
     public void StandingNearestThePowderMarkDies()
