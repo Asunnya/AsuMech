@@ -286,7 +286,7 @@ public class TeaP2BjCcAiTests
     [TestCase(0, 7)]
     [TestCase(0, 19)]
     [TestCase(1, 19)]
-    [TestCase(1, 28)]
+    [TestCase(1, 101)]
     public void TheBotsClearOverALossyLink(int strat, int seed)
     {
         var run = MultiplayerRun.Play(typeof(TeaP2BjCcScenario), strat, seed, new PlayerSeat(MeleeDpsA),
