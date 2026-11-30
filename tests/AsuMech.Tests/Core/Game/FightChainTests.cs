@@ -70,6 +70,18 @@ public class FightChainTests
     }
 
     [Test]
+    public void AutoRestartRollsTheRunAgain()
+    {
+        var last = new RunScenarioParams(Catalog.Scenarios[0], null!, 0, 0, Seed: 42);
+        var next = PracticeLoop.Restart(last);
+        Assert.Multiple(() =>
+        {
+            Assert.That(next.Seed, Is.Null);
+            Assert.That(next with { Seed = 42 }, Is.EqualTo(last));
+        });
+    }
+
+    [Test]
     public void WholePhaseExcludesLoopAndRunToEnd()
     {
         var loop = new PracticeLoop(new AsuMech.Core.Game.Game()) { RunToEnd = true };

@@ -98,8 +98,11 @@ public sealed class PracticeLoop
             return;
         }
         if (AutoRestart && lastRun is { } p)
-            game.StartScenario(p);
+            game.StartScenario(Restart(p));
     }
+
+    // The run kept the seed it was zoned in with; a restart rolls the mechanic again.
+    internal static RunScenarioParams Restart(RunScenarioParams last) => last with { Seed = null };
 
     private void OnPartyMemberKilled(PartyRole role, string cause, uint? actionId, ushort? statusId) => EndStreak();
 
