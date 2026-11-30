@@ -20,7 +20,8 @@ public sealed class DsrP3NidhoggScenario : IScenario
     public string Name => "Nidhogg";
     public IPhase Phase => DsrZone.Nidhogg;
 
-    public IReadOnlyList<IScenarioAi> AiStrats => [new DsrP3NidhoggAi()];
+    public IReadOnlyList<IScenarioAi> AiStrats =>
+        [new DsrP3NidhoggAi(DsrP3NidhoggAi.ArrowFacing.West), new DsrP3NidhoggAi(DsrP3NidhoggAi.ArrowFacing.East)];
 
     private readonly DsrP3NidhoggSettingsWindow settingsWindow = new();
     public object SettingsOverrides => settingsWindow.Overrides;

@@ -9,11 +9,14 @@ using static AsuMech.Scenarios.Dsr.DsrConstants;
 
 namespace AsuMech.Scenarios.Dsr.P3Nidhogg;
 
-public sealed class DsrP3NidhoggAi : IScenarioAi<DsrP3NidhoggState>
+public sealed class DsrP3NidhoggAi(DsrP3NidhoggAi.ArrowFacing arrowFacing = DsrP3NidhoggAi.ArrowFacing.West) : IScenarioAi<DsrP3NidhoggState>
 {
-    public string Name => "NAUR (PF)";
+    public enum ArrowFacing { West, East }
+
+    public string Name => arrowFacing == ArrowFacing.West ? "NAUR (PF)" : "LPDU (Easthogg)";
 
     private const float FacingWest = -MathF.PI / 2f;
+    private const float FacingEast = MathF.PI / 2f;
     private const float OddDiveRadius = 6.7f;
     private const float EvenDiveRadius = 10f;
     private const float ThirdsClaimRadius = 10f;
@@ -51,19 +54,19 @@ public sealed class DsrP3NidhoggAi : IScenarioAi<DsrP3NidhoggState>
 
         ai.Move(23.5f, () => AiMove.Create(ClaimDiveSpotsByNumber()).NaturalOrder(), jitter: 0f);
         ai.Move(30.5f, () => AiMove.Create(DiveSpotsAndNorthStack(1)).NaturalOrder(), jitter: 0f);
-        world.Events.Add(36.7f, () => FaceArrowsWest(1));
+        world.Events.Add(36.7f, () => FaceArrows(1));
         ai.Move(37.5f, () => AiMove.Create(WaitOnTowerBearingsForFirstWheel(0, 1)).NaturalOrder(), jitter: 0f, sprint: true);
         ai.Move(41.4f, () => AiMove.Create(SoakDiveTowers(1, 0)).NaturalOrder(), jitter: 0f, sprint: true);
         ai.Move(44.2f, () => AiMove.Create(BaitGeirskoguls(1)).NaturalOrder(), jitter: 0f, sprint: true);
         ai.Move(44.2f, () => AiMove.Create(EvenDiveSpots()).NaturalOrder(), jitter: 0f, sprint: true);
-        world.Events.Add(46.7f, () => FaceArrowsWest(2));
+        world.Events.Add(46.7f, () => FaceArrows(2));
         ai.Move(47.45f, () => AiMove.Create(BaitersToNorthStack(1)).NaturalOrder(), jitter: 0f, sprint: true);
 
         ai.Move(47.5f, () => AiMove.Create(EvenDiversToNorthStack()).NaturalOrder(), jitter: 0f, sprint: true);
         ai.Move(47.5f, () => AiMove.Create(SoakDiveTowers(2, null)).NaturalOrder(), jitter: 0f, sprint: true);
         ai.Move(53.95f, () => AiMove.Create(BaitGeirskoguls(2)).NaturalOrder(), jitter: 0f, sprint: true);
         ai.Move(53.95f, () => AiMove.Create(OddDiveSpots(3)).NaturalOrder(), jitter: 0f, sprint: true);
-        world.Events.Add(57.7f, () => FaceArrowsWest(3));
+        world.Events.Add(57.7f, () => FaceArrows(3));
         ai.Move(56.6f, () => AiMove.Create(BaitersToNorthStack(2)).NaturalOrder(), jitter: 0f, sprint: true);
 
         ai.Move(59.1f, () => AiMove.Create(WaitOnTowerBearingsForFirstWheel(1, 3)).NaturalOrder(), jitter: 0f, sprint: true);
@@ -152,14 +155,15 @@ public sealed class DsrP3NidhoggAi : IScenarioAi<DsrP3NidhoggState>
         var up = divers.First(r => state.Arrows[r] == DiveArrow.Up);
         var down = divers.First(r => state.Arrows[r] == DiveArrow.Down);
         var circles = divers.Where(r => state.Arrows[r] == DiveArrow.Circle).ToList();
-        return line == 2 ? [up, down] : [up, circles[0], down];
+        var (east, west) = arrowFacing == ArrowFacing.West ? (up, down) : (down, up);
+        return line == 2 ? [east, west] : [east, circles[0], west];
     }
 
-    private void FaceArrowsWest(int line)
+    private void FaceArrows(int line)
     {
         foreach (var role in state.Line(line).Where(r => state.Arrows[r] != DiveArrow.Circle))
             if (world.Party.Get(role) is { } member && world.Party.IsBotDriven(member))
-                member.SetRotation(FacingWest);
+                member.SetRotation(arrowFacing == ArrowFacing.West ? FacingWest : FacingEast);
     }
 
     private IEnumerable<(PartyRole Role, Vector3 Spot)> TowerSoakers(int line)

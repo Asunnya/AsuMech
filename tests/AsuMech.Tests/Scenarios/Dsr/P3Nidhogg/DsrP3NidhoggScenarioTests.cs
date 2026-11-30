@@ -113,6 +113,38 @@ public class DsrP3NidhoggScenarioTests
         p.Member(MainTank)!.SetPosition(new Placement(from + toSource * 1.5f, 0f));
     }
 
+    // First in line: MT up, OT down, H1 circle.
+    private static void FirstsWithArrows(DsrP3NidhoggStateOverrides o)
+    {
+        PinnedDives(o);
+        o.Arrows = Everyone.ToDictionary(r => r, r => r switch { MainTank => DiveArrow.Up, OffTank => DiveArrow.Down, _ => DiveArrow.Circle });
+    }
+
+    // Westhogg puts the up arrow east facing west, Easthogg mirrors it; both drop the towers on the same spots.
+    [TestCase(0, 1f)]
+    [TestCase(1, -1f)]
+    public void ArrowDiversStandAndFaceByTheStratsSide(int strat, float upSide)
+    {
+        var checkedAt = new List<string>();
+        var run = ScenarioRun.Execute(typeof(DsrP3NidhoggScenario), strat, 1, new ScenarioRunOptions
+        {
+            PlayerRole = CasterDps, WriteArtifactsOnFailure = false,
+            Overrides = o => FirstsWithArrows((DsrP3NidhoggStateOverrides)o),
+            Probe = p =>
+            {
+                if (!p.Crossed(37.2f)) return;
+                var up = p.Member(MainTank)!;
+                var down = p.Member(OffTank)!;
+                Assert.That(MathF.Sign(up.Position.X), Is.EqualTo(upSide));
+                Assert.That(MathF.Sign(down.Position.X), Is.EqualTo(-upSide));
+                Assert.That(MathF.Sin(up.Rotation), Is.EqualTo(-upSide).Within(0.01f));
+                checkedAt.Add("dives");
+            },
+        });
+        Assert.That(run.Failure, Is.Null);
+        Assert.That(checkedAt, Is.Not.Empty);
+    }
+
     private static IEnumerable<int> FourTowerSeeds() => Enumerable.Range(0, 20);
 
     // Ranged and healers plant in the tower clockwise from their P2 meteor cardinal: R1 NE, H2 SE, R2 SW, H1 NW.
