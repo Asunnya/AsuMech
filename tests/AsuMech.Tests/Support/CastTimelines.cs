@@ -43,4 +43,18 @@ internal static class CastTimelines
             if (File.Exists(csvPath)) File.Delete(csvPath);
         }
     }
+
+    // Each battle talk line the director shows (0x80000027), with its time from scenario start.
+    public static List<(uint Line, float At)> DirectorBattleTalk(Type scenarioType, int strat = 0, int seed = 1)
+    {
+        var rows = SimRows(scenarioType, strat, seed, out _);
+        var lines = new List<(uint, float)>();
+        foreach (var r in rows)
+        {
+            if (r["kind"] != "director" || r["id"] != "0x80000027") continue;
+            var line = r["detail"]["values=".Length..].Split(',')[0];
+            lines.Add((Convert.ToUInt32(line, 16), float.Parse(r["t"], System.Globalization.CultureInfo.InvariantCulture)));
+        }
+        return lines;
+    }
 }

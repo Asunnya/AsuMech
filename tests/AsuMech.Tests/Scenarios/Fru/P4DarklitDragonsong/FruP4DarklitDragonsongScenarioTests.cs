@@ -139,4 +139,12 @@ public class FruP4DarklitDragonsongScenarioTests
 
     private static SimEnemy Enemy(ScenarioProbe p, uint bnpcBaseId)
         => p.World.Children.OfType<SimEnemy>().Single(e => e.BNpcBaseId == bnpcBaseId);
+
+    [Test]
+    public void UsurperSpeaksAsHeTransformsAndAgainBeforeTheSong()
+    {
+        var talk = CastTimelines.DirectorBattleTalk(typeof(FruP4DarklitDragonsongScenario)).Take(2).ToList();
+        Assert.That(talk.Select(t => t.Line), Is.EqualTo(new uint[] { 0x5, 0x6 }));
+        Assert.That(talk.Select(t => t.At), Is.EqualTo(new[] { 1.4f, 16f }).Within(0.05f));
+    }
 }

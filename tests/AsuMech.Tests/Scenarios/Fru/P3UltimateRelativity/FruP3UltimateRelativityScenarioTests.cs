@@ -159,4 +159,13 @@ public class FruP3UltimateRelativityScenarioTests
         => Relativity(OffTank)
             .TeleportAt(59f, to: new(0, -12))
             .ShouldKill(ActionId.ShellCrusher, AllBut(OffTank));
+
+    // The first line comes with the cast, the second about five seconds into it.
+    [Test]
+    public void OracleSpeaksWithTheCastAndDuringIt()
+    {
+        var talk = CastTimelines.DirectorBattleTalk(typeof(FruP3UltimateRelativityScenario));
+        Assert.That(talk.Select(t => t.Line), Is.EqualTo(new uint[] { 0xC, 0xD }));
+        Assert.That(talk.Select(t => t.At), Is.EqualTo(new[] { 1f, 5.9f }).Within(0.05f));
+    }
 }
