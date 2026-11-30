@@ -263,7 +263,7 @@ public sealed partial class SimEnemy : SimNpc
 
             if (follow)
             {
-                Follow(target);
+                Follow(target, speed);
             }
         }
     }
