@@ -1,4 +1,5 @@
 using AsuMech.Core.Game.Party;
+using AsuMech.Scenarios.Umad;
 using AsuMech.Scenarios.Umad.P5Celestriad;
 using static AsuMech.Core.Game.Party.PartyRole;
 using static AsuMech.Tests.NegativeRun;
@@ -97,4 +98,20 @@ public class UmadP5CelestriadScenarioTests
         => Celestriad(MainTank)
             .DropBelowArenaAt(3f, to: new(0, 20.5f))
             .ShouldKill(TheEnvironment, MainTank);
+
+    [Test]
+    public void KefkaSpeaksJustBeforeCelestriad()
+    {
+        var talk = CastTimelines.DirectorBattleTalk(typeof(UmadP5CelestriadScenario));
+        Assert.That(talk.Select(t => t.Line), Is.EqualTo(new uint[] { 0x27 }));
+        Assert.That(talk[0].At, Is.EqualTo(0.92f).Within(0.05f));
+    }
+
+    [Test]
+    public void KefkaSpawnsOnHisLayoutInstance()
+    {
+        var kefka = CastTimelines.SimRows(typeof(UmadP5CelestriadScenario), 0, 1, out _)
+            .Single(r => r["kind"] == "spawn" && r["id"] == UmadConstants.BNpcBaseId.KefkaP5.ToString());
+        Assert.That(kefka["detail"], Does.Contain($"layout=0x{UmadConstants.BNpcLayoutId.KefkaP5:X} "));
+    }
 }

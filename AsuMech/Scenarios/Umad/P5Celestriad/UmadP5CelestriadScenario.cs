@@ -61,6 +61,7 @@ public sealed class UmadP5CelestriadScenario : IMultiplayerReplayable
         if (selectedAi is { } idx && idx < AiStrats.Count)
             ((IScenarioAi<UmadP5CelestriadState>)AiStrats[idx]).Run(state, world);
 
+        world.Events.Add(0.92f, KefkaBattleTalk);
         world.Events.Add(1.0f, () => kefka?.Cast(ActionId.Celestriad, animationLock: 3.1f));
         world.Events.Add(6.1f, ApplyDebuffs);
         world.Events.Add(6.22f, SpawnAllTowers);
@@ -102,7 +103,13 @@ public sealed class UmadP5CelestriadScenario : IMultiplayerReplayable
             Targetable: true,
             EnemyList: EnemyListMode.Always,
             Visibility: SpawnVisibility.Visible,
-            Placement: new Placement(Vector3.Zero, MathF.PI)));
+            Placement: new Placement(Vector3.Zero, MathF.PI),
+            LayoutId: BNpcLayoutId.KefkaP5));
+    }
+
+    private void KefkaBattleTalk()
+    {
+        if (kefka is { } boss) world.Map.DirectorUpdate(0x80000027U, 0x27U, 0x2U, 0x1BDBU, boss.EntityId);
     }
 
     // Silent: no cast or animation on the player when the initial debuff lands, just the status.

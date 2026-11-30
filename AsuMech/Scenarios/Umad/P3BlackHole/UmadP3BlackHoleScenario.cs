@@ -497,13 +497,13 @@ public sealed class UmadP3BlackHoleScenario : IMultiplayerReplayable
             world.Events.Add(25.17f, () => black_Hole_40004169 = world.SpawnEnemy(new EnemySpawnConfig(BNpcBaseId: BNpcBaseId.BlackHole, NameId: BNpcNameId.BlackHole, Level: 100, Targetable: false, EnemyList: EnemyListMode.Never, Visibility: SpawnVisibility.Visible, LayoutId: BNpcLayoutId.BlackHole, Placement: FacingCentre(BlackHolePositions[0][index]))));
             world.Events.Add(40.41f, () => black_Hole_40004169?.FadeOut());
             
-            world.Events.Add(55.79f, () => black_Hole_40004169 = world.SpawnEnemy(new EnemySpawnConfig(BNpcBaseId: BNpcBaseId.BlackHole, NameId: BNpcNameId.BlackHole, Level: 100, Targetable: false, EnemyList: EnemyListMode.Never, Visibility: SpawnVisibility.Visible, LayoutId: BNpcLayoutId.BlackHole, Placement: FacingCentre(BlackHolePositions[1][index]))));
+            world.Events.Add(55.70f, () => black_Hole_40004169 = world.SpawnEnemy(new EnemySpawnConfig(BNpcBaseId: BNpcBaseId.BlackHole, NameId: BNpcNameId.BlackHole, Level: 100, Targetable: false, EnemyList: EnemyListMode.Never, Visibility: SpawnVisibility.Visible, LayoutId: BNpcLayoutId.BlackHole, Placement: FacingCentre(BlackHolePositions[1][index]))));
             world.Events.Add(74.02f, () => black_Hole_40004169?.FadeOut());
             
             world.Events.Add(89.95f, () => black_Hole_40004169 = world.SpawnEnemy(new EnemySpawnConfig(BNpcBaseId: BNpcBaseId.BlackHole, NameId: BNpcNameId.BlackHole, Level: 100, Targetable: false, EnemyList: EnemyListMode.Never, Visibility: SpawnVisibility.Visible, LayoutId: BNpcLayoutId.BlackHole, Placement: FacingCentre(BlackHolePositions[2][index]))));
             world.Events.Add(108.27f, () => black_Hole_40004169?.FadeOut());
             
-            world.Events.Add(123.83f, () => black_Hole_40004169 = world.SpawnEnemy(new EnemySpawnConfig(BNpcBaseId: BNpcBaseId.BlackHole, NameId: BNpcNameId.BlackHole, Level: 100, Targetable: false, EnemyList: EnemyListMode.Never, Visibility: SpawnVisibility.Visible, LayoutId: BNpcLayoutId.BlackHole, Placement: FacingCentre(BlackHolePositions[3][index]))));
+            world.Events.Add(123.60f, () => black_Hole_40004169 = world.SpawnEnemy(new EnemySpawnConfig(BNpcBaseId: BNpcBaseId.BlackHole, NameId: BNpcNameId.BlackHole, Level: 100, Targetable: false, EnemyList: EnemyListMode.Never, Visibility: SpawnVisibility.Visible, LayoutId: BNpcLayoutId.BlackHole, Placement: FacingCentre(BlackHolePositions[3][index]))));
             world.Events.Add(138.79f, () => black_Hole_40004169?.FadeOut());
         }
     }
@@ -563,9 +563,9 @@ public sealed class UmadP3BlackHoleScenario : IMultiplayerReplayable
             RunActiveBlackHole(BlackHolePositions[2][i], 89.95f, 90.77f, 97.12f, 3);
         }
         
-        RunActiveBlackHole(BlackHolePositions[3][0], 123.83f, 124.33f, 130.60f, 1);
-        RunActiveBlackHole(BlackHolePositions[3][1], 123.83f, 124.33f, 130.60f, 1);
-        RunActiveBlackHole(BlackHolePositions[3][2], 123.83f, 130.60f, 137.67f, 1);
+        RunActiveBlackHole(BlackHolePositions[3][0], 123.60f, 124.33f, 130.60f, 1);
+        RunActiveBlackHole(BlackHolePositions[3][1], 123.60f, 124.33f, 130.60f, 1);
+        RunActiveBlackHole(BlackHolePositions[3][2], 123.60f, 130.60f, 137.67f, 1);
     }
 
     private void Run_BlackHoleObstacles()
@@ -575,7 +575,7 @@ public sealed class UmadP3BlackHoleScenario : IMultiplayerReplayable
         RunBlackHoleObstacleWave(0, 26.67f, 41.33f);
         RunBlackHoleObstacleWave(1, 57.29f, 75.07f);
         RunBlackHoleObstacleWave(2, 91.45f, 109.12f);
-        RunBlackHoleObstacleWave(3, 125.33f, 139.83f);
+        RunBlackHoleObstacleWave(3, 125.10f, 139.83f);
     }
 
     private void RunBlackHoleObstacleWave(int wave, float avoidStart, float avoidEnd)

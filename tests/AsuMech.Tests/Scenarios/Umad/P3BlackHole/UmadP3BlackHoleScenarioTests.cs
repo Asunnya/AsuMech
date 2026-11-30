@@ -245,4 +245,17 @@ public class UmadP3BlackHoleScenarioTests
             Assert.That(exdeathDown, Is.True);
         });
     }
+
+    // Each wave's eleven holes, the three active ones with the rest.
+    [Test]
+    public void BlackHoleWavesSpawnTogetherOnTime()
+    {
+        var spawns = CastTimelines.SimRows(typeof(UmadP3BlackHoleScenario), 0, 1, out _)
+            .Where(r => r["kind"] == "spawn" && r["id"] == BNpcBaseId.BlackHole.ToString())
+            .Select(r => float.Parse(r["t"], System.Globalization.CultureInfo.InvariantCulture))
+            .ToList();
+        var waves = spawns.GroupBy(t => MathF.Round(t, 1)).ToList();
+        Assert.That(waves.Select(w => w.Count()), Is.All.EqualTo(11));
+        Assert.That(waves.Select(w => w.Key), Is.EqualTo(new[] { 25.2f, 55.7f, 90f, 123.6f }).Within(0.05f));
+    }
 }
