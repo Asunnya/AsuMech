@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Generic;
 using System.Numerics;
 using AsuMech.Core.Native.Interfaces;
 
@@ -16,15 +15,6 @@ public sealed class MapController
 
     private const int RetryMaxFrames = 300; // ~5s at 60fps
 
-    // AddEffect/DirectorUpdate calls the zone can't accept yet (still async-loading) are retried
-    // each Tick: a peer's zone load lags the host's by seconds, and a scenario's early events
-    // land in that window.
-    private readonly List<PendingMapEffect> pendingEffects = new();
-    private readonly List<PendingDirectorUpdate> pendingDirectorUpdates = new();
-    private readonly List<PendingBattleTalk> pendingBattleTalks = new();
-
-    // IsInInstance goes true in Enter and false in Unload, so this also refuses to queue a
-    // call that would otherwise fire on the next run.
     private bool InSim(string what)
     {
         if (IsInInstance) return true;
@@ -32,48 +22,9 @@ public sealed class MapController
         return false;
     }
 
-    // The queues are fed by replayed network messages too.
-    private static bool TryReserveRetrySlot(int currentCount, string what)
-    {
-        if (currentCount < AsuMech.Multiplayer.NetGuard.MaxPendingMapCalls) return true;
-        DiagnosticLog.Warn($"[MapEffect] Dropping a {what} retry -- over {AsuMech.Multiplayer.NetGuard.MaxPendingMapCalls} already queued.");
-        return false;
-    }
-
-    private struct PendingMapEffect
-    {
-        public uint PacketFlags;
-        public byte Index;
-        public int FramesLeft;
-    }
-
-    private sealed class PendingSnapshot
-    {
-        public required ushort[] States;
-        public required bool ZoneIn;
-        public int FramesLeft = RetryMaxFrames;
-    }
-
-    private PendingSnapshot? pendingSnapshot;
-
     private Vector3? pendingSpawnWallDrop;
     private int spawnWallDropFramesLeft;
     private const float SpawnWallRadius = 10f;
-
-    private struct PendingDirectorUpdate
-    {
-        public uint Category, Arg1, Arg2, Arg3, Arg4, Arg5, Arg6;
-        public int FramesLeft;
-    }
-
-    // A line is a timing cue: shown seconds late it would mistime the cast it announces.
-    internal const int BattleTalkMaxFrames = 120;
-
-    private struct PendingBattleTalk
-    {
-        public uint SpeakerNameId, TextId, DurationMs;
-        public int FramesLeft;
-    }
 
     // ── Zone ─────────────────────────────────────────────────────────────────
 
@@ -95,11 +46,7 @@ public sealed class MapController
         // Otherwise the native ProcessMapEffect path stays reachable from a replayed message
         // outside any sim.
         Natives.MapEffects.Loaded = false;
-        pendingEffects.Clear();
-        pendingSnapshot = null;
-        pendingDirectorUpdates.Clear();
         pendingSpawnWallDrop = null;
-        pendingBattleTalks.Clear();
         layerDumpFrame = int.MaxValue;
     }
 
@@ -137,81 +84,6 @@ public sealed class MapController
             }
         }
         Natives.Zone.TickWeather();
-
-        if (pendingSnapshot != null)
-        {
-            if (Natives.MapEffects.ApplySnapshot(pendingSnapshot.States, pendingSnapshot.ZoneIn))
-                pendingSnapshot = null;
-            else if (--pendingSnapshot.FramesLeft <= 0)
-            {
-                DiagnosticLog.Warn($"[MapEffect] Gave up applying a snapshot after {RetryMaxFrames} frames — zone likely never finished loading.");
-                pendingSnapshot = null;
-            }
-        }
-
-        // Insertion order: an SGB slot's State is locked in by whichever call reaches it first
-        // (see MapEffects), so a later call to the same index must not win the retry. All of
-        // them wait for a pending snapshot.
-        for (int i = 0; pendingSnapshot == null && i < pendingEffects.Count; i++)
-        {
-            var pending = pendingEffects[i];
-            if (Natives.MapEffects.Apply(pending.PacketFlags, pending.Index)) { pendingEffects.RemoveAt(i); i--; continue; }
-            pending.FramesLeft--;
-            if (pending.FramesLeft <= 0)
-            {
-                DiagnosticLog.Warn($"[MapEffect] Gave up applying packetFlags=0x{pending.PacketFlags:X8} index=0x{pending.Index:X} after {RetryMaxFrames} frames — zone likely never finished loading.");
-                pendingEffects.RemoveAt(i);
-                i--;
-            }
-            else
-            {
-                pendingEffects[i] = pending;
-            }
-        }
-
-        for (int i = 0; i < pendingDirectorUpdates.Count; i++)
-        {
-            var pending = pendingDirectorUpdates[i];
-            if (Natives.Director.ProcessDirectorUpdate(pending.Category, pending.Arg1, pending.Arg2, pending.Arg3, pending.Arg4, pending.Arg5, pending.Arg6))
-            {
-                pendingDirectorUpdates.RemoveAt(i);
-                i--;
-                continue;
-            }
-            pending.FramesLeft--;
-            if (pending.FramesLeft <= 0)
-            {
-                DiagnosticLog.Warn($"[MapEffect] Gave up applying DirectorUpdate category=0x{pending.Category:X8} after {RetryMaxFrames} frames — zone likely never finished loading.");
-                pendingDirectorUpdates.RemoveAt(i);
-                i--;
-            }
-            else
-            {
-                pendingDirectorUpdates[i] = pending;
-            }
-        }
-
-        for (int i = 0; i < pendingBattleTalks.Count; i++)
-        {
-            var pending = pendingBattleTalks[i];
-            if (Natives.Director.BattleTalk(pending.SpeakerNameId, pending.TextId, pending.DurationMs))
-            {
-                pendingBattleTalks.RemoveAt(i);
-                i--;
-                continue;
-            }
-            pending.FramesLeft--;
-            if (pending.FramesLeft <= 0)
-            {
-                DiagnosticLog.Warn($"[MapEffect] Dropped BattleTalk text={pending.TextId} after {BattleTalkMaxFrames} frames -- no director yet.");
-                pendingBattleTalks.RemoveAt(i);
-                i--;
-            }
-            else
-            {
-                pendingBattleTalks[i] = pending;
-            }
-        }
     }
 
     // Once the zone is loaded.
@@ -234,34 +106,24 @@ public sealed class MapController
 
     // ── Map effects ───────────────────────────────────────────────────────────
 
-    // Replay a single MapEffect state change (packetFlags as in MapEffects). Queued for
-    // retry if the zone isn't ready yet; a peer whose zone load lags the host's would otherwise
-    // silently lose it.
+    // The zone is loaded before any of these can run (Game.ZoneIn waits for it), so a refusal
+    // is a bug, not a call to retry.
+
+    // Replay a single MapEffect state change (packetFlags as in MapEffects).
     public void AddEffect(uint packetFlags, byte index)
     {
         if (!InSim(nameof(AddEffect))) return;
-        // Behind a pending call for the same slot, or it would land first and be overwritten.
-        var behind = pendingSnapshot != null || pendingEffects.Exists(p => p.Index == index);
-        if ((behind || !Natives.MapEffects.Apply(packetFlags, index)) && TryReserveRetrySlot(pendingEffects.Count, "MapEffect"))
-        {
-            DiagnosticLog.Warn($"[MapEffect] packetFlags=0x{packetFlags:X8} index=0x{index:X} {(behind ? "queued behind an earlier call for the same slot" : "not ready yet -- queued for retry")}.");
-            pendingEffects.Add(new PendingMapEffect { PacketFlags = packetFlags, Index = index, FramesLeft = RetryMaxFrames });
-        }
+        if (!Natives.MapEffects.Apply(packetFlags, index))
+            DiagnosticLog.Warn($"[MapEffect] packetFlags=0x{packetFlags:X8} index=0x{index:X} refused by the zone.");
     }
 
     // Every slot's resting state in one packet, as the server sends at zone-in and on each reset
-    // (states[i] = slot i). Plays no timeline, so nothing transitions. Replaces a snapshot still
-    // waiting for the zone and drops queued single effects, which it overwrites.
+    // (states[i] = slot i). Plays no timeline, so nothing transitions.
     public void SetEffectSnapshot(ushort[] states, bool zoneIn = true)
     {
         if (!InSim(nameof(SetEffectSnapshot))) return;
-        pendingEffects.Clear();
-        pendingSnapshot = null;
         if (!Natives.MapEffects.ApplySnapshot(states, zoneIn))
-        {
-            DiagnosticLog.Warn("[MapEffect] snapshot not ready yet -- queued for retry.");
-            pendingSnapshot = new PendingSnapshot { States = states, ZoneIn = zoneIn };
-        }
+            DiagnosticLog.Warn("[MapEffect] snapshot refused by the zone.");
     }
 
     public void LogArena(string label)
@@ -271,28 +133,19 @@ public sealed class MapController
         DiagnosticLog.Info($"[MapController] {label} live VFX and lights: {Natives.Layout.DescribeLiveEffects()}");
     }
 
-    // Replay a native DirectorUpdate event (instance progress / state sync); retried like
-    // AddEffect.
+    // Replay a native DirectorUpdate event (instance progress / state sync).
     public void DirectorUpdate(uint category, uint arg1 = 0, uint arg2 = 0, uint arg3 = 0, uint arg4 = 0, uint arg5 = 0, uint arg6 = 0)
     {
         if (!InSim(nameof(DirectorUpdate))) return;
-        if (!Natives.Director.ProcessDirectorUpdate(category, arg1, arg2, arg3, arg4, arg5, arg6)
-            && TryReserveRetrySlot(pendingDirectorUpdates.Count, "DirectorUpdate"))
-        {
-            DiagnosticLog.Warn($"[MapEffect] DirectorUpdate category=0x{category:X8} not ready yet -- queued for retry.");
-            pendingDirectorUpdates.Add(new PendingDirectorUpdate { Category = category, Arg1 = arg1, Arg2 = arg2, Arg3 = arg3, Arg4 = arg4, Arg5 = arg5, Arg6 = arg6, FramesLeft = RetryMaxFrames });
-        }
+        if (!Natives.Director.ProcessDirectorUpdate(category, arg1, arg2, arg3, arg4, arg5, arg6))
+            DiagnosticLog.Warn($"[MapEffect] DirectorUpdate category=0x{category:X8} refused by the zone.");
     }
 
-    // A boss line (IInstanceContentDirector.BattleTalk); retried like DirectorUpdate.
+    // A boss line (IInstanceContentDirector.BattleTalk).
     public void BattleTalk(uint speakerNameId, uint textId, uint durationMs)
     {
         if (!InSim(nameof(BattleTalk))) return;
-        if (!Natives.Director.BattleTalk(speakerNameId, textId, durationMs)
-            && TryReserveRetrySlot(pendingBattleTalks.Count, "BattleTalk"))
-        {
-            DiagnosticLog.Warn($"[MapEffect] BattleTalk text={textId} not ready yet -- queued for retry.");
-            pendingBattleTalks.Add(new PendingBattleTalk { SpeakerNameId = speakerNameId, TextId = textId, DurationMs = durationMs, FramesLeft = BattleTalkMaxFrames });
-        }
+        if (!Natives.Director.BattleTalk(speakerNameId, textId, durationMs))
+            DiagnosticLog.Warn($"[MapEffect] BattleTalk text={textId} refused by the zone.");
     }
 }

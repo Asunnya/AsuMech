@@ -11,6 +11,11 @@ internal sealed class FakeZoneControl(FakeCharacter player, SimTimeline timeline
 
     public bool IsActive { get; private set; }
 
+    // A test holds the zone loading by clearing this.
+    public bool Loaded { get; set; } = true;
+
+    public bool IsReady(bool mapEffects) => IsActive && Loaded;
+
     public bool IsInLaunchRoom() => !IsActive;
 
     public string? StartBlockedReason(out string? settling)
