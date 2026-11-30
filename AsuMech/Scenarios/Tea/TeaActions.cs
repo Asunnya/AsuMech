@@ -216,7 +216,7 @@ public static class TeaActions
     {
         Cast = new() { AnimationLock = 3.1f },
         Effects = [Damage()],
-        Timing = new() { DamageDelay = 1.28f },
+        Timing = new() { DamageDelay = 1.16f },
     };
 
     // -- P2 --

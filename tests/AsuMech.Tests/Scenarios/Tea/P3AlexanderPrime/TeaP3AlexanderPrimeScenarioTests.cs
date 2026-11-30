@@ -1691,4 +1691,21 @@ public class TeaP3AlexanderPrimeScenarioTests
             Assert.That(Roll(marked: [MeleeDpsB, MainTank]), Is.Null);
         });
     }
+
+    [Test]
+    public void TheLimitCutEndClearsEveryVulnerability()
+    {
+        int before = -1, after = -1;
+        var run = Run(RegenHealer, 158.5f, p =>
+        {
+            if (p.Crossed(157.6f)) before = VulnerableMembers(p);
+            if (p.Crossed(157.9f)) after = VulnerableMembers(p);
+        });
+        Assert.That(run.Passed, run.ToString);
+        Assert.That(before, Is.Positive);
+        Assert.That(after, Is.Zero);
+    }
+
+    private static int VulnerableMembers(ScenarioProbe p)
+        => p.World.Party.ActiveMembers().Count(m => m.HasStatus(StatusId.MagicVulnerabilityUp) || m.HasStatus(StatusId.PhysicalVulnerabilityUp));
 }

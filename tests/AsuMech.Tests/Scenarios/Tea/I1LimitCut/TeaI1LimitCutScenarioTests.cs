@@ -609,4 +609,21 @@ public class TeaI1LimitCutScenarioTests
             Assert.That(TeaI1LimitCutState.FromNetworkReplay(PinnedNumbers, 3), Is.Not.Null);
         });
     }
+
+    [Test]
+    public void TheLimitCutEndClearsEveryVulnerability()
+    {
+        int before = -1, after = -1;
+        var run = Run(RegenHealer, 31f, p =>
+        {
+            if (p.Crossed(30.0f)) before = VulnerableMembers(p);
+            if (p.Crossed(30.2f)) after = VulnerableMembers(p);
+        });
+        Assert.That(run.Passed, run.ToString);
+        Assert.That(before, Is.Positive);
+        Assert.That(after, Is.Zero);
+    }
+
+    private static int VulnerableMembers(ScenarioProbe p)
+        => p.World.Party.ActiveMembers().Count(m => m.HasStatus(StatusId.MagicVulnerabilityUp) || m.HasStatus(StatusId.PhysicalVulnerabilityUp));
 }

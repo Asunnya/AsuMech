@@ -756,4 +756,12 @@ public class TeaP2BjCcScenarioTests
             Assert.That(TeaP2BjCcState.FromNetworkReplay(false, nisi, judgment, ShieldHealer, CasterDps, 0, enumerations, MeleeDpsA, 7), Is.Null);
         });
     }
+
+    [Test]
+    public void JKickLandsAFewFramesAfterItsRelease()
+    {
+        var rows = CastTimelines.SimRows(typeof(TeaP2BjCcScenario), 0, 1, out _);
+        float At(string kind) => float.Parse(rows.First(r => r["kind"] == kind && r["id"] == ActionId.JKick.ToString())["t"], CultureInfo.InvariantCulture);
+        Assert.That(At("impact") - At("ability"), Is.EqualTo(1.16f).Within(0.05f));
+    }
 }

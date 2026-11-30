@@ -349,7 +349,7 @@ public sealed class TeaP3AlexanderPrimeScenario : IMultiplayerReplayable, ISecti
         At(155.98f, IncineratingHeat);
         CruiseChaserHitAt(156.08f, number: 7);
         At(156.10f, () => DespawnWormholes(2));
-        At(157.78f, () => cruiseChaser?.SetAnimationState(1, 0));
+        At(157.78f, () => TeaLimitCut.End(world, cruiseChaser));
         At(160.51f, MarkEnumerations);
         At(160.64f, () => bruteJustice?.PlayActionTimeline(ActionTimelineId.WarpStart));
         At(163.15f, () => alexanderPrime?.PlayActionTimeline(ActionTimelineId.WarpStart));

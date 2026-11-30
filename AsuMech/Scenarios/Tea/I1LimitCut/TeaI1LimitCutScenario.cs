@@ -100,7 +100,7 @@ public sealed class TeaI1LimitCutScenario : IMultiplayerReplayable
         NumberHitAt(26.58f, 6);
         NumberHitAt(28.05f, 7);
 
-        world.Events.Add(30.09f, () => state.Objects.CruiseChaser?.SetAnimationState(1, 0));
+        world.Events.Add(30.09f, () => TeaLimitCut.End(world, state.Objects.CruiseChaser));
         world.Events.Add(31.14f, () =>
         {
             world.Map.BattleTalk(BNpcNameId.BruteJustice, BattleTalkId.BruteJusticeArrives, 4000);
