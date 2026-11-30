@@ -23,19 +23,19 @@
         "MainTank": {
           "rule": "North of the centre."
         },
-        "MeleeDpsA": {
+        "OffTank": {
           "rule": "East of the centre."
         },
-        "OffTank": {
+        "MeleeDpsB": {
           "rule": "South of the centre."
         },
-        "MeleeDpsB": {
+        "MeleeDpsA": {
           "rule": "West of the centre."
         },
-        "ShieldHealer": {
+        "CasterDps": {
           "rule": "North-east of the centre."
         },
-        "CasterDps": {
+        "ShieldHealer": {
           "rule": "South-east of the centre."
         },
         "RegenHealer": {
@@ -58,19 +58,19 @@
         "MainTank": {
           "rule": "North wall, a step clockwise (east) of the north crystal."
         },
-        "MeleeDpsA": {
+        "OffTank": {
           "rule": "East wall, a step clockwise (south) of the east crystal."
         },
-        "OffTank": {
+        "MeleeDpsB": {
           "rule": "South wall, a step clockwise (west) of the south crystal."
         },
-        "MeleeDpsB": {
+        "MeleeDpsA": {
           "rule": "West wall, a step clockwise (north) of the west crystal."
         },
-        "ShieldHealer": {
+        "CasterDps": {
           "rule": "Behind the north-east dark crystal, by waymark 2."
         },
-        "CasterDps": {
+        "ShieldHealer": {
           "rule": "Behind the south-east dark crystal, by waymark 3."
         },
         "RegenHealer": {
@@ -97,13 +97,13 @@
         "MainTank": {
           "rule": "Alternate west and east of the north crystal."
         },
-        "MeleeDpsA": {
+        "OffTank": {
           "rule": "Alternate north and south of the east crystal."
         },
-        "OffTank": {
+        "MeleeDpsB": {
           "rule": "Alternate east and west of the south crystal."
         },
-        "MeleeDpsB": {
+        "MeleeDpsA": {
           "rule": "Alternate south and north of the west crystal."
         }
       },
@@ -123,13 +123,13 @@
         "MainTank": {
           "rule": "Just inside waymark A, north."
         },
-        "MeleeDpsA": {
+        "OffTank": {
           "rule": "Just inside waymark B, east."
         },
-        "OffTank": {
+        "MeleeDpsB": {
           "rule": "Just inside waymark C, south."
         },
-        "MeleeDpsB": {
+        "MeleeDpsA": {
           "rule": "Just inside waymark D, west."
         }
       },
@@ -149,13 +149,13 @@
         "MainTank": {
           "rule": "1m past the centre, south of it."
         },
-        "MeleeDpsA": {
+        "OffTank": {
           "rule": "1m past the centre, west of it."
         },
-        "OffTank": {
+        "MeleeDpsB": {
           "rule": "1m past the centre, north of it."
         },
-        "MeleeDpsB": {
+        "MeleeDpsA": {
           "rule": "1m past the centre, east of it."
         }
       },
@@ -175,13 +175,13 @@
         "MainTank": {
           "rule": "Just inside waymark A, north."
         },
-        "MeleeDpsA": {
+        "OffTank": {
           "rule": "Just inside waymark B, east."
         },
-        "OffTank": {
+        "MeleeDpsB": {
           "rule": "Just inside waymark C, south."
         },
-        "MeleeDpsB": {
+        "MeleeDpsA": {
           "rule": "Just inside waymark D, west."
         }
       },

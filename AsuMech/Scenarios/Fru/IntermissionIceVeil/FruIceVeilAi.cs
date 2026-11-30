@@ -47,16 +47,16 @@ public sealed class FruIceVeilAi : IScenarioAi<FruIceVeilState>
     private static int? Light(PartyRole role) => role switch
     {
         PartyRole.MainTank => 0,
-        PartyRole.MeleeDpsA => 1,
-        PartyRole.OffTank => 2,
-        PartyRole.MeleeDpsB => 3,
+        PartyRole.OffTank => 1,
+        PartyRole.MeleeDpsB => 2,
+        PartyRole.MeleeDpsA => 3,
         _ => null,
     };
 
     private static int Dark(PartyRole role) => role switch
     {
-        PartyRole.ShieldHealer => 0,
-        PartyRole.CasterDps => 1,
+        PartyRole.CasterDps => 0,
+        PartyRole.ShieldHealer => 1,
         PartyRole.RegenHealer => 2,
         _ => 3,
     };
