@@ -33,17 +33,48 @@ public sealed partial class MultiplayerManager
             _ = Send(new ActedMessage(MyPeerId, action.Step, action.ActionType, action.ActionId, r.HostActorOfObject(action.TargetId), action.CastSeconds));
     }
 
+    // Nothing to show for it, but the host's copy still has to resolve what only it can.
+    private void OnBotActed(PlayerAction action)
+    {
+        if (IsHost || !running || !peerRunStarted || action.Step != PlayerActionStep.Resolved || replay is not { } r) return;
+        _ = Send(new ActedMessage(MyPeerId, action.Step, action.ActionType, action.ActionId, r.HostActorOfObject(action.TargetId), 0f, ByBot: true));
+    }
+
     // Its own seat only, a player's action only.
     private void OnPeerActed(ActedMessage acted)
     {
         if (Session.RoleOf(acted.PeerId) is not { } seat || !running || !hostScenarioStarted) return;
         if (!Enum.IsDefined(acted.Step) || acted.ActionType != ActionType.Action || !SimAssets.AllowAction(acted.ActionId, "a player's action")) return;
-        ShowAction(seat, acted.Step, acted.ActionId, HostObjectOf(acted.Target), NetGuard.Clamp(acted.CastSeconds, 0f, NetGuard.MaxPlayerCastSeconds));
-        // The party has one gauge, the host's, which every client shows: a peer's own client only
-        // emptied its copy.
-        if (acted.Step == PlayerActionStep.Resolved && LimitBreakHandler.IsLimitBreak(acted.ActionId))
-            Plugin.Game.World.Party.LimitBreak.Spend();
+        if (!acted.ByBot)
+        {
+            ShowAction(seat, acted.Step, acted.ActionId, HostObjectOf(acted.Target), NetGuard.Clamp(acted.CastSeconds, 0f, NetGuard.MaxPlayerCastSeconds));
+            // The party has one gauge, the host's, which every client shows: a peer's own client only
+            // emptied its copy.
+            if (acted.Step == PlayerActionStep.Resolved && LimitBreakHandler.IsLimitBreak(acted.ActionId))
+                Plugin.Game.World.Party.LimitBreak.Spend();
+        }
+        if (acted.Step == PlayerActionStep.Resolved && Plugin.Game.World.Party.Get(seat) is ISimPartyMember caster)
+            ResolveOnHost(caster, acted.ActionId, acted.Target);
     }
+
+    // What a peer's press does that only the host's copy can resolve: the enemies run the fight
+    // on it, and the party's statuses are on it.
+    private static void ResolveOnHost(ISimPartyMember caster, uint actionId, uint target)
+    {
+        var member = (SimCharacter)caster;
+        var targetId = (ulong)(HostObjectOf(target) ?? member.GameObjectId);
+        if (Esuna.CanCleanse(caster.ClassJob))
+            JobActions.ApplyDispel(member, actionId, targetId);
+        if (actionId == Enmity.ProvokeActionId && Enmity.KnowsProvoke(caster.ClassJob) && LiveEnemy(target) is not null)
+            JobActions.ApplyProvoke(member, actionId, targetId);
+        if (LiveEnemy(target) is { } enemy)
+            enemy.NoteAttack(member);
+    }
+
+    private static SimEnemy? LiveEnemy(uint actor)
+        => PacketActor.IsSpawned(actor)
+            ? Plugin.Game.World.Children.OfType<SimEnemy>().FirstOrDefault(e => e.IsActive && e.EntityId == actor)
+            : null;
 
     // As the server shows a seat's own action to the party: its cast bar, the cast's cancel, the
     // action. The seat's own client has shown it already (PacketRecorder.ShownBy).

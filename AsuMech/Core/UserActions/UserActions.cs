@@ -67,6 +67,9 @@ public sealed unsafe class UserActions : IUserActions
     public bool Enabled { get; private set; }
 
     public event Action<PlayerAction>? Acted;
+    public event Action<PlayerAction>? BotActed;
+
+    public void BotAct(PlayerAction action) => BotActed?.Invoke(action);
 
     // The module only acts while the sim zone is loaded — never in a real duty / open
     // world, where the client is server-connected and our synthetic packets/writes

@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using AsuMech.Core.Native.Implementations;
 using AsuMech.Core.SimObjects;
 using FFXIVClientStructs.FFXIV.Client.Game;
@@ -736,6 +737,22 @@ internal static unsafe class JobActions
         if (!Actions.TryGetValue(actionId, out var effects)) return;
         var ctx = new ActionContext(actionId, targetId, caster, rng);
         foreach (var effect in effects) effect.Apply(ctx);
+    }
+
+    // Only the cleanse the action makes, for a copy of the world that holds the statuses but
+    // didn't see the rest of the press.
+    public static void ApplyDispel(SimCharacter caster, uint actionId, ulong targetId)
+        => ApplyOnly<DispelEffect>(caster, actionId, targetId);
+
+    // Only the provoke, for the copy of the world whose enemies run the fight.
+    public static void ApplyProvoke(SimCharacter caster, uint actionId, ulong targetId)
+        => ApplyOnly<ProvokeEffect>(caster, actionId, targetId);
+
+    private static void ApplyOnly<T>(SimCharacter caster, uint actionId, ulong targetId) where T : IActionEffect
+    {
+        if (!Actions.TryGetValue(actionId, out var effects)) return;
+        var ctx = new ActionContext(actionId, targetId, caster, System.Random.Shared);
+        foreach (var effect in effects.OfType<T>()) effect.Apply(ctx);
     }
 
     public static void ApplyAutoAttack(SimCharacter caster, uint actionId, ulong targetId, System.Random rng)

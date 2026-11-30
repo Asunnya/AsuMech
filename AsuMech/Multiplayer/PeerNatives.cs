@@ -7,7 +7,6 @@ using AsuMech.Core.Game;
 using AsuMech.Core.Game.Party;
 using AsuMech.Core.Native.Interfaces;
 using AsuMech.Core.SimObjects;
-using AsuMech.Core.UserActions;
 using FFXIVClientStructs.FFXIV.Client.Game.Character;
 using FFXIVClientStructs.FFXIV.Client.Game.Object;
 
@@ -44,6 +43,13 @@ internal sealed class PeerNatives
 
     public PeerProxy LocalPlayer { get; }
 
+    // A status this client's own sim gave or refreshed on an actor, with its duration: on a peer only our own
+    // presses give any.
+    public event Action<PeerProxy, ushort, ushort, float>? StatusGained;
+
+    private void OnStatusGained(PeerProxy proxy, ushort statusId, ushort stacks, float duration)
+        => StatusGained?.Invoke(proxy, statusId, stacks, duration);
+
     // From the first run on the arena (map effects, director, weather, enemy list) is the host's;
     // the zone-in and its first phase are each client's own.
     public bool HostOwnsArena { get; set; }
@@ -60,7 +66,7 @@ internal sealed class PeerNatives
         RealHaters = Natives.HaterList;
         RealZone = Natives.Zone;
         RealConditions = Natives.PlayerConditions;
-        LocalPlayer = new PeerProxy(RealCharas.LocalPlayer, PeerSeat.LocalPlayer);
+        LocalPlayer = new PeerProxy(RealCharas.LocalPlayer, PeerSeat.LocalPlayer, OnStatusGained);
     }
 
     public static PeerNatives Install()
@@ -120,7 +126,7 @@ internal sealed class PeerNatives
             if (natives.adoptingCharacter is { } adopted)
             {
                 entityId = adopted.EntityId;
-                return new PeerProxy(adopted.Chara, PeerSeat.Silent);
+                return new PeerProxy(adopted.Chara, PeerSeat.Silent, natives.OnStatusGained);
             }
             entityId = 0;
             DiagnosticLog.Warn($"[Multiplayer] Peer: refused a local spawn of BNpcBase {config.BNpcBaseId} -- the host spawns every NPC.");
@@ -128,7 +134,7 @@ internal sealed class PeerNatives
         }
 
         public IBattleCharaProxy? SpawnDoppel(PartyMemberPreset preset, byte level, Placement placement, out uint entityId)
-            => natives.RealCharas.SpawnDoppel(preset, level, placement, out entityId) is { } chara ? new PeerProxy(chara, PeerSeat.Bot) : null;
+            => natives.RealCharas.SpawnDoppel(preset, level, placement, out entityId) is { } chara ? new PeerProxy(chara, PeerSeat.Bot, natives.OnStatusGained) : null;
 
         public bool IsInCharacterManager(uint entityId) => natives.RealCharas.IsInCharacterManager(entityId);
 
@@ -246,7 +252,7 @@ internal sealed class PeerNatives
 
 // An actor's native as this client's own sim reaches it on a peer (see PeerSeat). Reads always go
 // through: the sim reads what its client shows.
-internal sealed class PeerProxy(IBattleCharaProxy inner, PeerSeat seat) : IBattleCharaProxy
+internal sealed class PeerProxy(IBattleCharaProxy inner, PeerSeat seat, Action<PeerProxy, ushort, ushort, float> statusGained) : IBattleCharaProxy
 {
     private const int StatusSlots = 60;
     private const uint GainEffectCategory = 0x14;
@@ -316,7 +322,7 @@ internal sealed class PeerProxy(IBattleCharaProxy inner, PeerSeat seat) : IBattl
             PeerSeat.Bot or PeerSeat.Remote => rule.Delivery == Delivery.ZoneIn,
             // A status reported to the host is the host's to show (see WriteStatuses), and to announce.
             PeerSeat.LocalPlayer => rule.OwnPlayer
-                                    && !(category is GainEffectCategory or LoseEffectCategory && HostReport.IsReported((ushort)arg1)),
+                                    && !(category is GainEffectCategory or LoseEffectCategory && ReportedStatuses.Contains((ushort)arg1)),
             _ => false,
         };
         if (passes) inner.ActorControl(category, arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8);
@@ -343,14 +349,29 @@ internal sealed class PeerProxy(IBattleCharaProxy inner, PeerSeat seat) : IBattl
 
     private StatusSlot[] hostStatuses = new StatusSlot[StatusSlots];
     private StatusSlot[] ownStatuses = new StatusSlot[StatusSlots];
+    private float previousListAt = float.NaN;
     private byte hostShield;
 
-    // From our own sim: only what our presses put on us, since every status the run puts on us
-    // is on the host's copy of the seat.
+    // From our own sim: only what our presses put on the actor, since every status the run puts
+    // on it is on the host's copy.
     public void ReceiveStatusList(IReadOnlyList<StatusSlot> statuses, uint health, uint mana, byte shield)
     {
-        if (Seat != PeerSeat.LocalPlayer) return;
+        var previous = ownStatuses;
         ownStatuses = Fill(statuses);
+        // A list goes out only on a change, and a re-press refreshes a status without a gain effect:
+        // a timer that didn't run down since the last list was refreshed.
+        // A second list in the same tick repeats the first.
+        var now = Plugin.Game?.World.Events.Elapsed ?? 0f;
+        var sameTick = now == previousListAt;
+        previousListAt = now;
+        foreach (var slot in ownStatuses)
+        {
+            if (slot.StatusId == 0) continue;
+            var before = Array.Find(previous, p => p.StatusId == slot.StatusId);
+            if (before.StatusId != 0 && (before.RemainingTime > slot.RemainingTime || sameTick)) continue;
+            statusGained(this, slot.StatusId, slot.Param, slot.RemainingTime);
+        }
+        if (Seat != PeerSeat.LocalPlayer) return;
         WriteStatuses(inner.Health, inner.Mana, Math.Max(hostShield, shield));
     }
 
@@ -372,7 +393,7 @@ internal sealed class PeerProxy(IBattleCharaProxy inner, PeerSeat seat) : IBattl
         for (var i = 0; i < ownStatuses.Length; i++)
         {
             var own = ownStatuses[i];
-            if (own.StatusId == 0 || HostReport.IsReported(own.StatusId)) continue;
+            if (own.StatusId == 0 || ReportedStatuses.Contains(own.StatusId)) continue;
             if (Array.Exists(combined, s => s.StatusId == own.StatusId)) continue;
             var slot = combined[i].StatusId == 0 ? i : Array.FindIndex(combined, s => s.StatusId == 0);
             if (slot >= 0) combined[slot] = own;

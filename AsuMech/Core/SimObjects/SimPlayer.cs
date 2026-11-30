@@ -5,6 +5,7 @@ using AsuMech.Core.Game.Motion;
 using AsuMech.Core.Game.Party;
 using AsuMech.Core.Native.Interfaces;
 using AsuMech.Core.UserActions;
+using FFXIVClientStructs.FFXIV.Client.Game;
 
 namespace AsuMech.Core.SimObjects;
 
@@ -42,8 +43,10 @@ public sealed class SimPlayer : SimCharacter, ISimPartyMember
     public bool UseAction(uint actionId, SimCharacter? target = null)
     {
         if (!DebugBotControl.Enabled || Dead || ActionsLocked || target is not null && !target.IsAlive()) return false;
-        JobActions.ApplyEffects(this, actionId, (ulong)(target ?? this).GameObjectId, Random.Shared);
-        if (target is SimEnemy enemy) EnemyHitHandler.Report(enemy, this);
+        var targetId = (ulong)(target ?? this).GameObjectId;
+        Natives.UserActions.BotAct(new PlayerAction(PlayerActionStep.Resolved, ActionType.Action, actionId, targetId));
+        JobActions.ApplyEffects(this, actionId, targetId, Random.Shared);
+        if (target is SimEnemy enemy) enemy.NoteAttack(this);
         return true;
     }
 

@@ -59,7 +59,7 @@ internal sealed unsafe class AutoAttackHandler : IUserActionHandler
         game.Player.CountAutoAttackSwing();
         Swung?.Invoke(actionId, (ulong)enemy.GameObjectId);
         JobActions.ApplyAutoAttack(game.Player, actionId, enemy.GameObjectId, rng);
-        EnemyHitHandler.Report(enemy, game.Player);
+        enemy.NoteAttack(game.Player);
     }
 
     // Shaped like the server's: no source sequence (it swings on its own timer), a 0.1s lock and

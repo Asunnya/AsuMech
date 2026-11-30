@@ -19,4 +19,9 @@ public interface IUserActions : IDisposable
     // Each step the server would show the rest of the party, whether the module is on or not:
     // the player's own client has already played it for them.
     event Action<PlayerAction>? Acted;
+
+    // The debug bot's press for the player (SimPlayer.UseAction), resolved by the sim alone: the
+    // client never played it, so it is not an Acted.
+    event Action<PlayerAction>? BotActed;
+    void BotAct(PlayerAction action);
 }

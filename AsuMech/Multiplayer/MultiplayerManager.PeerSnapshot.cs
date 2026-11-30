@@ -8,6 +8,7 @@ using AsuMech.Core.Game;
 using AsuMech.Core.Game.Party;
 using AsuMech.Core.Native.Interfaces;
 using AsuMech.Core.SimObjects;
+using AsuMech.Core.UserActions;
 
 namespace AsuMech.Multiplayer;
 
@@ -55,50 +56,25 @@ public sealed partial class MultiplayerManager
         pendingSelfPoseSend = Send(pose);
     }
 
-    public void ReportAppliedEnemyStatus(IReadOnlyList<SimEnemy> enemies, ushort statusId, float duration, ushort param)
-    {
-        if (IsHost || relay is not { IsConnected: true } || replay is null || enemies.Count == 0) return;
-        var hostIds = enemies.Select(replay.HostActorOf).Where(id => id != PacketActor.None).ToList();
-        if (hostIds.Count == 0) return;
-        DiagnosticLog.Info($"[Multiplayer] Peer: reporting applied status {statusId} on the host's enemies [{string.Join(",", hostIds.Select(id => $"0x{id:X}"))}].");
-        _ = Send(new PeerAppliedEnemyStatusMessage(MyPeerId, hostIds, statusId, duration, param));
-    }
-
-    public void ReportAppliedRoleStatus(IReadOnlyList<PartyRole> roles, ushort statusId, float duration, ushort param)
-    {
-        if (IsHost || relay is not { IsConnected: true } || roles.Count == 0) return;
-        DiagnosticLog.Info($"[Multiplayer] Peer: reporting applied status {statusId} on roles [{string.Join(",", roles)}] to host.");
-        _ = Send(new PeerAppliedRoleStatusMessage(MyPeerId, roles.ToList(), statusId, duration, param));
-    }
-
-    public void ReportProvokedEnemies(IReadOnlyList<SimEnemy> enemies)
-    {
-        if (IsHost || relay is not { IsConnected: true } || replay is null || enemies.Count == 0) return;
-        var hostIds = enemies.Select(replay.HostActorOf).Where(id => id != PacketActor.None).ToList();
-        if (hostIds.Count == 0) return;
-        DiagnosticLog.Info($"[Multiplayer] Peer: reporting a provoke on the host's enemies [{string.Join(",", hostIds.Select(id => $"0x{id:X}"))}].");
-        _ = Send(new PeerProvokedEnemyMessage(MyPeerId, hostIds));
-    }
-
-    // One report per enemy per run: only the first attacker matters.
-    private readonly HashSet<uint> reportedAttacks = [];
-
-    public void ReportAttackedEnemy(SimEnemy enemy)
+    // What our presses put on a party member the host acts on, or on an enemy, goes to the host's
+    // copy too.
+    private void ReportStatusGained(PeerProxy proxy, ushort statusId, ushort stacks, float duration)
     {
         if (IsHost || relay is not { IsConnected: true } || replay is null) return;
-        var hostId = replay.HostActorOf(enemy);
-        if (hostId == PacketActor.None || !reportedAttacks.Add(hostId)) return;
-        DiagnosticLog.Info($"[Multiplayer] Peer: reporting a first attack on the host's enemy 0x{hostId:X}.");
-        _ = Send(new PeerAttackedEnemyMessage(MyPeerId, hostId));
-    }
-
-    // True when the host now owns the cleanse: its copy holds the statuses.
-    public bool ReportDispelled(PartyRole role)
-    {
-        if (IsHost || relay is not { IsConnected: true } || replay is null) return false;
-        DiagnosticLog.Info($"[Multiplayer] Peer: reporting a cleanse on role {role} to host.");
-        _ = Send(new PeerDispelledMessage(MyPeerId, role));
-        return true;
+        var world = Plugin.Game.World;
+        if (world.Party.FilledSlots().FirstOrDefault(s => ReferenceEquals(s.member.Proxy, proxy)) is (var role, not null))
+        {
+            if (!ReportedStatuses.Contains(statusId)) return;
+            DiagnosticLog.Info($"[Multiplayer] Peer: reporting applied status {statusId} on role {role} to host.");
+            _ = Send(new PeerAppliedRoleStatusMessage(MyPeerId, [role], statusId, duration, stacks));
+        }
+        else if (Mitigation.ByStatusId.ContainsKey(statusId)
+                 && world.Children.OfType<SimEnemy>().FirstOrDefault(e => ReferenceEquals(e.Proxy, proxy)) is { } enemy
+                 && replay.HostActorOf(enemy) is var hostId && hostId != PacketActor.None)
+        {
+            DiagnosticLog.Info($"[Multiplayer] Peer: reporting applied status {statusId} on the host's enemy 0x{hostId:X}.");
+            _ = Send(new PeerAppliedEnemyStatusMessage(MyPeerId, [hostId], statusId, duration, stacks));
+        }
     }
 
     // ---- Host: applying a peer's reported pose to their puppet -------------
@@ -152,7 +128,11 @@ public sealed partial class MultiplayerManager
         // Our own seed, as each client rolls: a peer's bot replays the host's rolls from its
         // replay state, never from a stream it shares with the host.
         peerRunParams = new RunScenarioParams(scenario, new LobbyPartyProvider(this, isPeer: true), null, Session.SelectedWaymark, NextSeed());
-        peerNatives ??= PeerNatives.Install();
+        if (peerNatives == null)
+        {
+            peerNatives = PeerNatives.Install();
+            peerNatives.StatusGained += ReportStatusGained;
+        }
         if (replay == null)
         {
             replay = new PacketReplay(peerNatives, Plugin.Game.World, myRole);
@@ -161,7 +141,6 @@ public sealed partial class MultiplayerManager
         // Only a debug bot's strat reads them; a player's own client is left as before.
         replay.MirrorStatuses = debugBotControlled && scenario is IMultiplayerReplayable { MirrorsHostStatuses: true };
         earlyPackets.Clear();
-        reportedAttacks.Clear();
         peerEnteredInstance = false;
         peerRunStarted = false;
         peerEntryQueued = true;

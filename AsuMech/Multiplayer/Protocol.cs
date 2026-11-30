@@ -89,9 +89,6 @@ namespace AsuMech.Multiplayer;
 [JsonDerivedType(typeof(FruP4CrystallizeTimeDragonPuddlesUpdateMessage), "fruP4CrystallizeTimeDragonPuddlesUpdate")]
 [JsonDerivedType(typeof(PeerAppliedEnemyStatusMessage), "peerAppliedEnemyStatus")]
 [JsonDerivedType(typeof(PeerAppliedRoleStatusMessage), "peerAppliedRoleStatus")]
-[JsonDerivedType(typeof(PeerDispelledMessage), "peerDispelled")]
-[JsonDerivedType(typeof(PeerProvokedEnemyMessage), "peerProvokedEnemy")]
-[JsonDerivedType(typeof(PeerAttackedEnemyMessage), "peerAttackedEnemy")]
 [JsonDerivedType(typeof(KickMessage), "kick")]
 [JsonDerivedType(typeof(ActedMessage), "acted")]
 [JsonDerivedType(typeof(StreamStateMessage), "streamState")]
@@ -455,18 +452,10 @@ public sealed record PeerAppliedEnemyStatusMessage(Guid PeerId, List<uint> Enemi
 // client, and the host decides who lives from the statuses on its own copies.
 public sealed record PeerAppliedRoleStatusMessage(Guid PeerId, List<PartyRole> Roles, ushort StatusId, float Duration, ushort Param = 0) : MpMessage, IPeerMessage;
 
-// Peer -> host: this player's cleanse (Esuna) landed on Role; the host's copy picks what comes off.
-public sealed record PeerDispelledMessage(Guid PeerId, PartyRole Role) : MpMessage, IPeerMessage;
-
-// Peer -> host: this player provoked these enemies, by host entity id.
-public sealed record PeerProvokedEnemyMessage(Guid PeerId, List<uint> Enemies) : MpMessage, IPeerMessage;
-
-// Peer -> host: this player's first attack on this enemy, by host entity id, landed.
-public sealed record PeerAttackedEnemyMessage(Guid PeerId, uint Enemy) : MpMessage, IPeerMessage;
-
 // Peer -> host: a step of this player's own action (IUserActions.Acted), which the host shows on
-// the peer's seat for the rest of the party. Target names an actor as a GamePacket does.
-public sealed record ActedMessage(Guid PeerId, PlayerActionStep Step, ActionType ActionType, uint ActionId, uint Target, float CastSeconds) : MpMessage, IPeerMessage;
+// the peer's seat for the rest of the party. Target names an actor as a GamePacket does. ByBot:
+// the debug bot's press (IUserActions.BotActed), which nobody is shown.
+public sealed record ActedMessage(Guid PeerId, PlayerActionStep Step, ActionType ActionType, uint ActionId, uint Target, float CastSeconds, bool ByBot = false) : MpMessage, IPeerMessage;
 
 
 // The whole state surface; tower sets travel flattened, two cardinals per set.

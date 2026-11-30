@@ -75,6 +75,7 @@ public sealed partial class MultiplayerManager
         gameEventsSubscribed = true;
         Plugin.Game.InstanceExited += OnInstanceExited;
         Natives.UserActions.Acted += OnActed;
+        Natives.UserActions.BotActed += OnBotActed;
         Plugin.Game.World.Announced += text =>
         {
             if (!IsHost || stream == null) return;

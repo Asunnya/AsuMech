@@ -21,8 +21,5 @@ internal sealed class SprintHandler : IUserActionHandler
     }
 
     public static void Apply(SimCharacter character, float duration)
-    {
-        character.AddStatus(SprintStatusId, duration, SprintStatusParam);
-        if (character is ISimPartyMember member) HostReport.RoleStatus([member.Role], SprintStatusId, duration, SprintStatusParam);
-    }
+        => character.AddStatus(SprintStatusId, duration, SprintStatusParam);
 }

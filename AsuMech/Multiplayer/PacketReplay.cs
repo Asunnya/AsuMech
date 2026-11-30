@@ -8,7 +8,6 @@ using AsuMech.Core.Game.Party;
 using AsuMech.Core.Map;
 using AsuMech.Core.Native.Interfaces;
 using AsuMech.Core.SimObjects;
-using AsuMech.Core.UserActions;
 using FFXIVClientStructs.FFXIV.Client.Game.Object;
 
 namespace AsuMech.Multiplayer;
@@ -514,7 +513,7 @@ internal sealed class PacketReplay(PeerNatives natives, SimWorld world, PartyRol
     {
         if (MirrorOf(actor) is not { } mirror) return;
         var own = IsOurSeat(actor);
-        var listed = slots.Where(s => s.StatusId != 0 && !(own && HostReport.IsReported(s.StatusId))).ToList();
+        var listed = slots.Where(s => s.StatusId != 0 && !(own && ReportedStatuses.Contains(s.StatusId))).ToList();
         var keys = new HashSet<(uint, ushort, uint)>();
         foreach (var slot in listed)
         {
