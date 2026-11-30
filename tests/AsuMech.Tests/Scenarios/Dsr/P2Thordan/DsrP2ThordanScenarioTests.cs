@@ -117,4 +117,33 @@ public class DsrP2ThordanScenarioTests
             .ShouldKill(ActionId.HiemalStormHit, CasterDps);
 
     private static Vector2 Flat(Vector3 p) => new(p.X, p.Z);
+
+    // Who stands within 10y of the centre is pushed unless knockback immunity covers them.
+    [Test]
+    public void FaithUnmovingSparesWhoeverCarriesKnockbackImmunity()
+    {
+        const float faithUnmoving = 146.80f;
+        var moves = new ForcedMoves();
+        var near = new List<AsuMech.Core.Game.Party.PartyRole>();
+        var run = ScenarioRun.Execute(typeof(DsrP2ThordanScenario), 0, 1, new ScenarioRunOptions
+        {
+            PlayerRole = MainTank,
+            StopAt = faithUnmoving + 1f,
+            Probe = p =>
+            {
+                if (!p.Crossed(faithUnmoving - 0.05f)) return;
+                moves.Watch(p);
+                near.AddRange(Everyone.Where(r => p.Member(r) is { } m && new Vector2(m.Position.X, m.Position.Z).Length() < 9.5f));
+                foreach (var role in near.Skip(1)) p.Member(role)!.AddStatus(AsuMech.Core.UserActions.KnockbackImmunity.InnerStrength, 6f);
+            },
+        });
+        Assert.That(run.Failure, Is.Null, run.ToString);
+        Assert.That(near, Has.Count.GreaterThanOrEqualTo(2), "members in the knockback's reach");
+        Assert.Multiple(() =>
+        {
+            Assert.That(moves.Moved(near[0], faithUnmoving - 0.1f, faithUnmoving + 0.5f), Is.True, $"{near[0]} has no immunity");
+            foreach (var role in near.Skip(1))
+                Assert.That(moves.Moved(role, faithUnmoving - 0.1f, faithUnmoving + 0.5f), Is.False, $"{role} is immune");
+        });
+    }
 }

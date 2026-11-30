@@ -49,23 +49,24 @@ public static class EnemyActionEffects
 
     // Away from the caster, by a Knockback sheet row. Survivors only.
     // `knockbackDelay` is from resolve and used only for bots and NPCs; null = TimingSpec.DamageDelay.
-    public static IEnemyActionEffect Knockback(uint knockbackId, float? knockbackDelay = null)
-        => new KnockbackEffect((_, _) => Natives.Data.Knockback(knockbackId) is { } kb ? (kb.Distance, kb.Speed) : null, knockbackDelay, knockbackId);
+    // ignoresKbi false: knockback immunity stops it. UNVERIFIED for every knockback left true.
+    public static IEnemyActionEffect Knockback(uint knockbackId, float? knockbackDelay = null, bool ignoresKbi = true)
+        => new KnockbackEffect((_, _) => Natives.Data.Knockback(knockbackId) is { } kb ? (kb.Distance, kb.Speed) : null, knockbackDelay, ignoresKbi, knockbackId);
 
     // A scripted push away from the caster, which no Knockback row describes. Survivors only.
-    // `pushDelay` as Knockback's.
-    public static IEnemyActionEffect Push(float distance, float speed, float? pushDelay = null)
-        => new KnockbackEffect((_, _) => (distance, speed), pushDelay, fixedPush: distance);
+    // `pushDelay` and `ignoresKbi` as Knockback's.
+    public static IEnemyActionEffect Push(float distance, float speed, float? pushDelay = null, bool ignoresKbi = true)
+        => new KnockbackEffect((_, _) => (distance, speed), pushDelay, ignoresKbi, fixedPush: distance);
 
     // A Knockback row's push, for whoever `pushes` lets through (read at resolve).
     public static IEnemyActionEffect Knockback(uint knockbackId, Func<EnemyActionContext, SimCharacter, bool> pushes, float? knockbackDelay = null)
         => new KnockbackEffect((ctx, target) => pushes(ctx, target) && Natives.Data.Knockback(knockbackId) is { } kb ? (kb.Distance, kb.Speed) : null,
-            knockbackDelay, knockbackId);
+            knockbackDelay, ignoresKbi: true, knockbackId);
 
     // A scripted push away from the caster, as far as `distance` says for each target (read at
     // resolve; null = not pushed). Survivors only.
-    public static IEnemyActionEffect Push(Func<EnemyActionContext, SimCharacter, float?> distance, float speed, float? pushDelay = null)
-        => new KnockbackEffect((ctx, target) => distance(ctx, target) is { } d ? (d, speed) : null, pushDelay);
+    public static IEnemyActionEffect Push(Func<EnemyActionContext, SimCharacter, float?> distance, float speed, float? pushDelay = null, bool ignoresKbi = true)
+        => new KnockbackEffect((ctx, target) => distance(ctx, target) is { } d ? (d, speed) : null, pushDelay, ignoresKbi);
 
     // Kills by facing alone: with `lookAway`, whoever has the origin in their front 90° arc; without,
     // whoever has it in their back 90° arc.
@@ -91,6 +92,10 @@ public static class EnemyActionEffects
     // `effect` applied to everyone hit but `who`.
     public static IEnemyActionEffect OnAllBut(SimCharacter who, params IEnemyActionEffect[] effect)
         => new FilteredEffect(effect, (_, hits) => hits.Where(t => !ReferenceEquals(t, who)));
+
+    // `effect` applied to those hit who aren't looking at the caster when it runs.
+    public static IEnemyActionEffect OnNotFacingCaster(params IEnemyActionEffect[] effect)
+        => new FilteredEffect(effect, (ctx, hits) => hits.Where(t => !t.Placement().IsLookingAt(ctx.Caster.Position)));
 
     // `effect` applied to the one hit nearest the action's origin: a line stack's front bait.
     public static IEnemyActionEffect OnNearest(params IEnemyActionEffect[] effect)
@@ -224,7 +229,7 @@ internal sealed class GazeEffect(bool lookAway) : IEnemyActionEffect
     }
 }
 
-internal sealed class KnockbackEffect(Func<EnemyActionContext, SimCharacter, (float Distance, float Speed)?> push, float? knockbackDelay, uint? knockbackRow = null, float? fixedPush = null) : IEnemyActionEffect
+internal sealed class KnockbackEffect(Func<EnemyActionContext, SimCharacter, (float Distance, float Speed)?> push, float? knockbackDelay, bool ignoresKbi, uint? knockbackRow = null, float? fixedPush = null) : IEnemyActionEffect
 {
     internal uint? Row => knockbackRow;
     // A scripted push's distance when it is the same for every target.
@@ -236,7 +241,7 @@ internal sealed class KnockbackEffect(Func<EnemyActionContext, SimCharacter, (fl
         {
             if (ctx.IsKilled(target) || !target.IsAlive()) continue;
             if (push(ctx, target) is { } p)
-                ctx.Knockback(target, p.Distance, p.Speed, knockbackDelay, knockbackRow);
+                ctx.Knockback(target, p.Distance, p.Speed, knockbackDelay, knockbackRow, ignoresKbi);
         }
     }
 }

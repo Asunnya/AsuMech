@@ -9,6 +9,7 @@ using AsuMech.Core.Game.Geometry;
 using AsuMech.Core.Game.Party;
 using AsuMech.Core.Native.Interfaces;
 using AsuMech.Core.SimObjects;
+using AsuMech.Core.UserActions;
 using FFXIVClientStructs.FFXIV.Client.Game;
 using FFXIVClientStructs.FFXIV.Client.Game.Object;
 using AsuMech.Scenarios.Legacy;
@@ -55,7 +56,6 @@ public sealed class DsrP1KnightsScenario : IScenario
     private const float BrightFlareCastDelay = 1.17f;
     private const float BrightFlareCastSeconds = 0.7f;
     private const float BrightFlareDelay = 2.16f;
-    private const float AntiKnockbackSeconds = 6f;
     private const float BotInterruptDelay = 1.6f;
     // Despawning an effect's caster cuts its VFX short.
     private const float EffectCarrierLinger = 3f;
@@ -103,7 +103,6 @@ public sealed class DsrP1KnightsScenario : IScenario
     private int hallowingCast;
     private bool hallowingInterrupted;
     private bool hallowingCasting;
-    private float playerAntiKnockbackUntil = -1f;
 
     public void Run(SimWorld worldParam, int? selectedAi)
     {
@@ -122,7 +121,6 @@ public sealed class DsrP1KnightsScenario : IScenario
         hallowingCast = 0;
         hallowingInterrupted = false;
         hallowingCasting = false;
-        playerAntiKnockbackUntil = -1f;
 
         if (Natives.PlayerInput is { } hooks)
         {
@@ -521,8 +519,7 @@ public sealed class DsrP1KnightsScenario : IScenario
         foreach (var member in AliveMembers().ToList())
         {
             damage.ApplyDamage(member, FaithUnmovingDamage, ActionId.FaithUnmoving, "Faith Unmoving", false);
-            var bot = party.IsBotDriven(member);
-            if (bot ? botsResist : world.Events.Elapsed < playerAntiKnockbackUntil) continue;
+            if (KnockbackImmunity.Has(member) || botsResist && party.IsBotDriven(member)) continue;
             member.Knockback(grinnaux.Position, distance, speed);
         }
     }
@@ -632,11 +629,6 @@ public sealed class DsrP1KnightsScenario : IScenario
     private void OnPlayerAction(ActionType actionType, uint actionId, ulong targetId)
     {
         if (actionType != ActionType.Action) return;
-        if (actionId is ActionId.ArmsLength or ActionId.Surecast)
-        {
-            playerAntiKnockbackUntil = world.Events.Elapsed + AntiKnockbackSeconds;
-            return;
-        }
         if (actionId is not (ActionId.Interject or ActionId.HeadGraze) || adelphel == null) return;
         if (Plugin.TargetManager.Target?.EntityId != adelphel.EntityId) return;
         InterruptHallowing();

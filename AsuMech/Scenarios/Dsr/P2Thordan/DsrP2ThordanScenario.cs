@@ -8,6 +8,7 @@ using AsuMech.Core.Game.Ai;
 using AsuMech.Core.Game.Party;
 using AsuMech.Core.Native.Interfaces;
 using AsuMech.Core.SimObjects;
+using AsuMech.Core.UserActions;
 using FFXIVClientStructs.FFXIV.Client.Game;
 using FFXIVClientStructs.FFXIV.Client.Game.Object;
 using AsuMech.Scenarios.Legacy;
@@ -104,7 +105,6 @@ public sealed class DsrP2ThordanScenario : ISectionedScenario
     private const float HolyCometExplodeDelay = 1.04f;
     private const float FaithUnmovingDamage = 0.1f;
     private const float BotAntiKnockbackRadius = 10f;
-    private const float AntiKnockbackSeconds = 6f;
     private const float UltimateEndDamage = 0.7f;
     private const float UltimateEndKnightRadius = 19f;
     private const float BroadSwingHalfAngle = MathF.PI / 3f;
@@ -150,7 +150,6 @@ public sealed class DsrP2ThordanScenario : ISectionedScenario
     private readonly List<(SimEnemy Caster, Vector3 At)> heavensStakes = [];
     private readonly List<(Vector3 At, float Radius)> sanctityTowers = [];
     private readonly List<SimEnemy> sanctityTowerCasters = [];
-    private float playerAntiKnockbackUntil = -1f;
 
     private SimEnemy?[] DashKnights => [ignasse, paulecrain, vellguine];
     private SimEnemy?[] ShieldBashKnights => [adelphel, janlenoux];
@@ -179,13 +178,6 @@ public sealed class DsrP2ThordanScenario : ISectionedScenario
         heavensStakes.Clear();
         sanctityTowers.Clear();
         sanctityTowerCasters.Clear();
-        playerAntiKnockbackUntil = -1f;
-
-        if (Natives.PlayerInput is { } hooks)
-        {
-            hooks.ActionExecuted -= OnPlayerAction;
-            hooks.ActionExecuted += OnPlayerAction;
-        }
 
         if (selectedAi is { } idx && idx < AiStrats.Count)
             ((IScenarioAi<DsrP2ThordanState>)AiStrats[idx]).Run(state, world);
@@ -448,12 +440,6 @@ public sealed class DsrP2ThordanScenario : ISectionedScenario
             Placement: FacingCentre(AtBearing(bearing, radius)),
             Visibility: SimEnemy.LegacyVisibility(false, visible),
             NpcSpawnTemplate: DsrNpcSpawn.Build(baseId, nameId, 1)));
-
-    private void OnPlayerAction(ActionType actionType, uint actionId, ulong targetId)
-    {
-        if (actionId is ActionId.ArmsLength or ActionId.Surecast)
-            playerAntiKnockbackUntil = world.Events.Elapsed + AntiKnockbackSeconds;
-    }
 
     private static Placement FacingCentre(Vector3 at) => new(at, RotationTowards(at, Vector3.Zero));
 
@@ -1241,9 +1227,8 @@ public sealed class DsrP2ThordanScenario : ISectionedScenario
         foreach (var member in AliveMembers().ToList())
         {
             damage.ApplyDamage(member, FaithUnmovingDamage, ActionId.FaithUnmoving, "knockback", false);
-            var resists = party.IsBotDriven(member)
-                ? FlatDistance(member.Position, Vector3.Zero) > BotAntiKnockbackRadius
-                : world.Events.Elapsed < playerAntiKnockbackUntil;
+            var resists = KnockbackImmunity.Has(member)
+                          || party.IsBotDriven(member) && FlatDistance(member.Position, Vector3.Zero) > BotAntiKnockbackRadius;
             if (!resists) member.Knockback(grinnaux.Position, distance, speed);
         }
     }
@@ -1340,7 +1325,6 @@ public sealed class DsrP2ThordanScenario : ISectionedScenario
         DespawnUltimateEndKnights();
         DespawnComets();
         DespawnPuddles();
-        if (Natives.PlayerInput is { } hooks) hooks.ActionExecuted -= OnPlayerAction;
         thordan?.Despawn();
     }
 }

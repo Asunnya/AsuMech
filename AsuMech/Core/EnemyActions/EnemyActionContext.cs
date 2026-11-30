@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using AsuMech.Core.Game;
 using AsuMech.Core.Native.Interfaces;
 using AsuMech.Core.SimObjects;
+using AsuMech.Core.UserActions;
 
 namespace AsuMech.Core.EnemyActions;
 
@@ -64,9 +65,10 @@ public sealed class EnemyActionContext
 
     // Decided now; moves the character after `delay` (null = TimingSpec.DamageDelay), unless it died
     // meanwhile. knockbackRow goes into the ActionEffect; null for a push with no Knockback sheet
-    // row. The first push wins.
-    public void Knockback(SimCharacter who, float distance, float speed, float? delay = null, uint? knockbackRow = null)
+    // row. The first push wins. Unless ignoresKbi, a knockback immunity status stops it.
+    public void Knockback(SimCharacter who, float distance, float speed, float? delay = null, uint? knockbackRow = null, bool ignoresKbi = true)
     {
+        if (!ignoresKbi && KnockbackImmunity.Has(who)) return;
         var row = knockbackRow is { } id ? Natives.Data.Knockback(id) : null;
         var from = row switch
         {

@@ -344,8 +344,6 @@ public class DsrConstants
 
         public const uint Interject = 7538;
         public const uint HeadGraze = 7551;
-        public const uint ArmsLength = 7548;
-        public const uint Surecast = 7559;
     }
 
     public class StatusId

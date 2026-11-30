@@ -192,7 +192,7 @@ public static class TeaActions
         Effects =
         [
             OnOnly(bait, Damage(LimitCutHit), ApplyStatus(StatusId.MagicVulnerabilityUp, 10f), ApplyStatus(StatusId.PhysicalVulnerabilityUp, 17f),
-                Knockback(KnockbackId.AlphaSword, pushes: NotImmune)),
+                Knockback(KnockbackId.AlphaSword, ignoresKbi: false)),
             OnAllBut(bait, Damage(Lethal)),
         ],
         Timing = new() { DamageDelay = 0.31f },
@@ -206,7 +206,7 @@ public static class TeaActions
         Effects =
         [
             OnOnly(bait, Damage(LimitCutHit), ApplyStatus(StatusId.MagicVulnerabilityUp, 10f), ApplyStatus(StatusId.PhysicalVulnerabilityUp, 17f),
-                Knockback(KnockbackId.SuperBlasstyCharge, pushes: NeitherImmuneNorFacingCaster)),
+                OnNotFacingCaster(Knockback(KnockbackId.SuperBlasstyCharge, ignoresKbi: false))),
             OnAllBut(bait, Damage(Lethal)),
         ],
         Timing = new() { DamageDelay = 0.53f },
@@ -684,7 +684,7 @@ public static class TeaActions
         Effects =
         [
             OnOnly(bait, Damage(PhysicallyVulnerable), ApplyStatus(StatusId.MagicVulnerabilityUp, 10f), ApplyStatus(StatusId.PhysicalVulnerabilityUp, 17f),
-                Knockback(KnockbackId.SuperBlasstyCharge, pushes: NeitherImmuneNorFacingCaster)),
+                OnNotFacingCaster(Knockback(KnockbackId.SuperBlasstyCharge, ignoresKbi: false))),
             OnAllBut(bait, Damage(Lethal)),
         ],
         Timing = new() { DamageDelay = 0.53f },
@@ -884,11 +884,6 @@ public static class TeaActions
         Effects = [Damage(Lethal)],
         Timing = new() { DamageDelay = 0.5f },
     };
-
-    private static bool NotImmune(EnemyActionContext ctx, SimCharacter target) => !KnockbackImmunity.Has(target);
-
-    private static bool NeitherImmuneNorFacingCaster(EnemyActionContext ctx, SimCharacter target)
-        => NotImmune(ctx, target) && !target.Placement().IsLookingAt(ctx.Caster.Position);
 
     private static EnemyAction AutoAttack(uint actionId, float damageDelay) => new(actionId)
     {
