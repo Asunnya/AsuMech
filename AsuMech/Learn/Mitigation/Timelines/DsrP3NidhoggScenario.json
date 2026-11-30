@@ -51,20 +51,6 @@
       "occurrence": 1
     },
     {
-      "actionId": 26383,
-      "name": "Dark Spineshatter Dive",
-      "start": 37.283,
-      "resolve": 37.283,
-      "occurrence": 1
-    },
-    {
-      "actionId": 26384,
-      "name": "Dark Elusive Jump",
-      "start": 37.283,
-      "resolve": 37.283,
-      "occurrence": 1
-    },
-    {
       "actionId": 26388,
       "name": "Eye of the Tyrant",
       "start": 37.466,
@@ -104,14 +90,14 @@
       "name": "Dark Spineshatter Dive",
       "start": 47.283,
       "resolve": 47.283,
-      "occurrence": 2
+      "occurrence": 1
     },
     {
       "actionId": 26384,
       "name": "Dark Elusive Jump",
       "start": 47.283,
       "resolve": 47.283,
-      "occurrence": 2
+      "occurrence": 1
     },
     {
       "actionId": 26387,
@@ -302,13 +288,13 @@
     "Dive from Grace",
     "Gnash and Lash",
     "Dark High Jump",
-    "Dark Spineshatter Dive",
-    "Dark Elusive Jump",
     "Eye of the Tyrant",
     "Gnashing Wheel",
     "Darkdragon Dive",
     "Lashing Wheel",
     "Geirskogul",
+    "Dark Spineshatter Dive",
+    "Dark Elusive Jump",
     "Lash and Gnash",
     "Drachenlance",
     "Soul Tether",

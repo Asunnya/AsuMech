@@ -62,7 +62,7 @@ public sealed class DsrP3NidhoggState
         Lines = overrides.Lines ?? lines;
 
         // One or two of the three dives carry arrows: one up, one down, the rest circles.
-        var arrowedLines = rng.Shuffle(new[] { 1, 2, 3 }).Take(1 + rng.Next(2)).ToList();
+        var arrowedLines = RollArrowedLines(rng);
         var wantedArrow = player is null ? null : overrides.PlayerArrow;
         var playerLine = player is { } inLine ? Lines[inLine] : 0;
         if (wantedArrow is { } arrowWish) KeepArrowsPossible(arrowedLines, playerLine, arrowWish != DiveArrow.Circle);
@@ -88,6 +88,15 @@ public sealed class DsrP3NidhoggState
         var tethered = rng.Shuffle(NonTanks).Take(2).ToList();
         SoulTetherTargets = overrides.SoulTetherTargets ?? tethered;
         EyeTargets = [StackTarget(rng, 1), StackTarget(rng, 3)];
+    }
+
+    // Each dive flips for arrows, and the Thirds' flip is inverted when all three agree, so "3 only"
+    // and "1 & 2" come up 2/8 each and the other four 1/8.
+    private static List<int> RollArrowedLines(Rng rng)
+    {
+        var flips = new[] { rng.NextBool(), rng.NextBool(), rng.NextBool() };
+        if (flips[0] == flips[1] && flips[1] == flips[2]) flips[2] = !flips[2];
+        return Enumerable.Range(1, Dives).Where(line => flips[line - 1]).ToList();
     }
 
     // A two-player dive with arrows has no circle, so wanting one moves the arrows to another dive.

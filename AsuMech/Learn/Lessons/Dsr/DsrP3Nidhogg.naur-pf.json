@@ -543,8 +543,8 @@
     "steps": {
       "DsrP3NidhoggAi@56.6": 7
     },
-    "exampleSeed": 1,
-    "residual": 1.4232264
+    "exampleSeed": 5,
+    "residual": 2.0
   },
   "draft": true
 }

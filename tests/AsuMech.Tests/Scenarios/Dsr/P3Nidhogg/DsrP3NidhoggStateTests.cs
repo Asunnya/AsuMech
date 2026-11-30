@@ -58,6 +58,18 @@ public class DsrP3NidhoggStateTests
     }
 
     [Test]
+    public void ThirdsOnlyAndFirstsWithSecondsCarryArrowsTwiceAsOftenAsTheRest()
+    {
+        const int count = 8000;
+        var patterns = Rolls(count)
+            .Select(state => string.Join("&", new[] { 1, 2, 3 }.Where(state.LineHasArrows)))
+            .GroupBy(p => p).ToDictionary(g => g.Key, g => g.Count() / (double)count);
+        Assert.That(patterns.Keys, Is.EquivalentTo(new[] { "1", "2", "3", "1&2", "1&3", "2&3" }));
+        foreach (var (pattern, share) in patterns)
+            Assert.That(share, Is.EqualTo(pattern is "3" or "1&2" ? 0.25 : 0.125).Within(0.02), pattern);
+    }
+
+    [Test]
     public void DarkdragonDiveTowersAlwaysNeedTheWholeParty()
     {
         int[][] sets = [[1, 1, 3, 3], [1, 2, 2, 3], [1, 1, 2, 4], [2, 2, 2, 2]];
