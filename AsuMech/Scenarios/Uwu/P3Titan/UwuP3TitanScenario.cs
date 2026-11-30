@@ -179,6 +179,7 @@ public class UwuP3TitanScenario : IScenario
         world.Events.Add(63.97f, Tumult);
         world.Events.Add(65.08f, Tumult);
         world.Events.Add(71.10f, () => GraniteImpact(ActionId.GraniteImpactGaols));
+        world.Events.Add(71.43f, () => world.Map.BattleTalk(BNpcNameId.Titan, BattleTalkId.AllMyFury, 4000));
         world.Events.Add(71.43f, () => utils.Awaken(titan, false));
 
         world.Events.Add(70.21f, () => CastWeights(2, 73.20f));

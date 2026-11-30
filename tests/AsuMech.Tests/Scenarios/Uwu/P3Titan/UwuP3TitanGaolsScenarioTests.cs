@@ -41,4 +41,15 @@ public class UwuP3TitanGaolsScenarioTests
     [Test]
     public void TheDrillIsLeftOutOfTheWholePhase()
         => Assert.That(((IScenario)new UwuP3TitanGaolsScenario()).InWholeRun, Is.False);
+
+    [Test]
+    public void TitanRoarsAsHeWakes()
+    {
+        var rows = CastTimelines.SimRows(typeof(UwuP3TitanGaolsScenario), 0, 1, out _);
+        var talk = rows.Single(r => r["kind"] == "battle_talk" && r["id"] == BattleTalkId.AllMyFury.ToString());
+        var woken = rows.First(r => r["kind"] == "status_gain" && r["id"] == StatusId.Woken.ToString());
+        Assert.That(talk["detail"], Is.EqualTo($"speaker={BNpcNameId.Titan} duration_ms=4000"));
+        Assert.That(float.Parse(talk["t"], System.Globalization.CultureInfo.InvariantCulture),
+            Is.EqualTo(float.Parse(woken["t"], System.Globalization.CultureInfo.InvariantCulture)).Within(0.05f));
+    }
 }
