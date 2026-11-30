@@ -1,5 +1,6 @@
 using System.Linq;
 using System.Numerics;
+using AsuMech.Core.Game;
 using AsuMech.Core.SimObjects;
 using AsuMech.Core.Game.Party;
 using AsuMech.Scenarios.Dsr.P3Nidhogg;
@@ -77,6 +78,40 @@ public class DsrP3NidhoggScenarioTests
             })
             .TeleportAt(90.5f, to: Vector2.Zero)
             .ShouldKill(ActionId.SoulTether, RegenHealer);
+
+    private static void PinnedSoulTethers(DsrP3NidhoggStateOverrides o)
+    {
+        PinnedDives(o);
+        o.TowerSoakers = [2, 2, 2, 2];
+        o.QuietTower = 0;
+        o.SoulTetherTargets = [CasterDps, PhysRangedDps];
+    }
+
+    [Test]
+    public void TanksStandingTogetherBothTakeTheOtherSoulTetherAndDie()
+        => Negative<DsrP3NidhoggScenario>(MainTank)
+            .Overrides<DsrP3NidhoggStateOverrides>(PinnedSoulTethers)
+            .FreezeAt(90.8f)
+            .At(90.9f, p => p.Member(MainTank)!.SetPosition(new Placement(p.Member(OffTank)!.Position, 0f)))
+            .ShouldKill(ActionId.SoulTether, MainTank, OffTank);
+
+    [Test]
+    public void ATankCrossingBothSoulTethersDies()
+        => Negative<DsrP3NidhoggScenario>(MainTank)
+            .Overrides<DsrP3NidhoggStateOverrides>(PinnedSoulTethers)
+            .FreezeAt(85.4f)
+            .At(85.5f, p => StepIntoSoulTether(p, CasterDps))
+            .At(86.0f, p => StepIntoSoulTether(p, PhysRangedDps))
+            .TeleportAt(86.4f, to: new Vector2(0f, 15f))
+            .ShouldKill(ActionId.SoulTether, MainTank);
+
+    private static void StepIntoSoulTether(ScenarioProbe p, PartyRole holder)
+    {
+        var tether = p.World.Children.OfType<SimTether>().Single(t => t.IsActive && t.TetherId == TetherId.SoulTether && t.B == p.Member(holder));
+        var from = tether.B!.Position;
+        var toSource = Vector3.Normalize(tether.A!.Position - from);
+        p.Member(MainTank)!.SetPosition(new Placement(from + toSource * 1.5f, 0f));
+    }
 
     private static IEnumerable<int> FourTowerSeeds() => Enumerable.Range(0, 20);
 

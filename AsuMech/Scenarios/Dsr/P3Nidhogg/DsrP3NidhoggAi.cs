@@ -77,7 +77,7 @@ public sealed class DsrP3NidhoggAi : IScenarioAi<DsrP3NidhoggState>
         ai.Move(84.2f, () => AiMove.Create(BaitFourTowerGeirskoguls()).NaturalOrder(), jitter: 0f, sprint: true);
         ai.Move(86.8f, () => AiMove.Create(CollapseEastOrWestAndTanksIntercept()).NaturalOrder(), jitter: 0f, sprint: true);
         foreach (var at in new[] { 87.6f, 88.6f, 89.6f })
-            ai.Move(at, () => AiMove.Create(TankWithoutSoulTetherTakesTheFreeOne()).NaturalOrder(), jitter: 0f, sprint: true);
+            ai.Move(at, () => AiMove.Create(TanksHoldTheirSoulTetherAndTheIdleOneTakesTheFree()).NaturalOrder(), jitter: 0f, sprint: true);
         ai.Move(91.3f, () => AiMove.Create(MainTankSouthPartyNorth()).NaturalOrder(), sprint: true);
         ai.Move(110.5f, () => AiMove.Create(Stacked(NorthStack)).NaturalOrder(), sprint: true);
     }
@@ -321,18 +321,25 @@ public sealed class DsrP3NidhoggAi : IScenarioAi<DsrP3NidhoggState>
         return Vector2.Distance(from, SourceEndOfSoulTether(tether, spots));
     }
 
-    private Vector2?[] TankWithoutSoulTetherTakesTheFreeOne()
+    private Vector2?[] TanksHoldTheirSoulTetherAndTheIdleOneTakesTheFree()
     {
         var spots = new Vector2?[8];
         var tethers = SoulTethers();
+        var collapsed = CollapsedEastOrWest();
+        foreach (var tether in tethers.Where(t => t.B is ISimPartyMember { Role: PartyRole.MainTank or PartyRole.OffTank }))
+            if (SoulTetherIndex(tether) is { } i)
+                spots[(int)((ISimPartyMember)tether.B!).Role] = SourceEndOfSoulTether(i, collapsed);
         var free = tethers.Where(t => !IsTank(t.B!)).ToList();
         var idle = new[] { PartyRole.MainTank, PartyRole.OffTank }
             .Where(role => world.Party.Get(role) is { } tank && tethers.All(t => t.B != tank)).ToList();
         if (free.Count != 1 || idle.Count != 1 || free[0].B is not ISimPartyMember holder) return spots;
-        var holderSpot = CollapsedEastOrWest()[(int)holder.Role] ?? Flat(free[0].B!.Position);
+        var holderSpot = collapsed[(int)holder.Role] ?? Flat(free[0].B!.Position);
         spots[(int)idle[0]] = SourceEndOfBeam(Flat(free[0].A!.Position), holderSpot);
         return spots;
     }
+
+    private int? SoulTetherIndex(SimTether tether) =>
+        Enumerable.Range(0, 2).Where(i => Vector2.Distance(Flat(tether.A!.Position), Flat(state.SoulTetherSource(i))) < 1f).Select(i => (int?)i).FirstOrDefault();
 
     private List<SimTether> SoulTethers() => world.Children.OfType<SimTether>()
         .Where(t => t.IsActive && t.TetherId == TetherId.SoulTether && t.A != null && t.B != null).ToList();

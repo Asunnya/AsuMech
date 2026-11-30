@@ -491,6 +491,7 @@ public sealed class DsrP3NidhoggScenario : IScenario
 
     // A tank stepping into the beam takes it over. Only tanks do: the tethers start while the
     // party still stands in the towers, so the beams cross other soakers before anyone moves.
+    // A player tank can take both; bots, which don't path around the other beam, can't.
     private void PassSoulTether(int i)
     {
         if (soulTetherLocked[i] || soulTetherSources[i] is not { } source || soulTethers[i] is not { IsActive: true } tether) return;
@@ -499,7 +500,7 @@ public sealed class DsrP3NidhoggScenario : IScenario
         if (length <= 0f) return;
         var beam = new Placement(holder.Position, RotationTowards(holder.Position, source.Position));
         var taker = party.Find.InsideRect(beam, SoulTetherHalfWidth, length)
-            .Where(m => m != holder && m.IsAlive() && m is ISimPartyMember { Role: PartyRole.MainTank or PartyRole.OffTank } && soulTethers.All(t => t?.B != m))
+            .Where(m => m != holder && m.IsAlive() && m is ISimPartyMember { Role: PartyRole.MainTank or PartyRole.OffTank } && (!party.IsBotDriven(m) || soulTethers.All(t => t?.B != m)))
             .OrderBy(m => FlatDistance(m.Position, holder.Position))
             .FirstOrDefault(m => FlatDistance(m.Position, holder.Position) > SoulTetherHalfWidth);
         if (taker == null) return;
@@ -508,8 +509,10 @@ public sealed class DsrP3NidhoggScenario : IScenario
         soulTetherLocked[i] = true;
     }
 
+    // Both go off together: a tank caught by both busters dies, whether holding both or standing in the other's circle.
     private void ResolveSoulTethers()
     {
+        var struck = new HashSet<SimCharacter>();
         for (var i = 0; i < soulTethers.Length; i++)
         {
             if (soulTethers[i]?.B is not SimCharacter holder) continue;
@@ -519,8 +522,9 @@ public sealed class DsrP3NidhoggScenario : IScenario
             PlayEffect(soulTetherSources[i], ActionId.SoulTether, 1.1f, target: holder.GameObjectId, at: holder.Position);
             foreach (var hit in party.Find.InsideCircle(holder.Position, SoulTetherRadius).ToList())
             {
-                if (hit is ISimPartyMember { Role: PartyRole.MainTank or PartyRole.OffTank }) damage.ApplyDamage(hit, SoulTetherTankDamage, ActionId.SoulTether, "tank buster", lethal: false);
-                else hit.Die(ActionId.SoulTether, "Soul Tether needs a tank");
+                if (hit is not ISimPartyMember { Role: PartyRole.MainTank or PartyRole.OffTank }) hit.Die(ActionId.SoulTether, "Soul Tether needs a tank");
+                else if (!struck.Add(hit)) hit.Die(ActionId.SoulTether, "took both Soul Tethers");
+                else damage.ApplyDamage(hit, SoulTetherTankDamage, ActionId.SoulTether, "tank buster", lethal: false);
             }
         }
     }
