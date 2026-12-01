@@ -60,10 +60,11 @@ public sealed class DsrP5DeathScenario : IScenario
     // UNVERIFIED: when a twister starts to bite; it rises first, as in Wrath of the Heavens.
     private const float TwisterArms = Death + 23.1f;
     private const float TwistersGone = Death + 26.9f;
-    private const float PuddleRadius = 4f;
+    private const float PuddleRadius = 1f;
     private const float PuddleOpens = Death + 31.30f;
     private const float FaithUnmovingDamage = 0.1f;
-    private const float ChainBreakDistance = 30f;
+    // UNVERIFIED: a chain holds at 34y and is gone by 36y; set to the strict end.
+    private const float ChainBreakDistance = 36f;
     private const float HolyChainDamage = 0.8f;
     private const float DamageDownSeconds = 180f;
     private const float HeavensflameDamage = 0.35f;
