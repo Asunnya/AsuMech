@@ -248,6 +248,9 @@ public sealed unsafe partial class ZoneControl
     // Why the firewall's opcodes refuse a run, or null; a refresh of the list may clear it.
     public static string? OpcodeRefusal => Current?.OpcodeProblem();
 
+    // The heartbeat read off the running binary, 0 before ZoneControl is up.
+    public static ushort Heartbeat => Current?.heartbeatOpcode ?? 0;
+
     // The filter reads the stored opcodes on every packet, so they may not change under a stay.
     public static bool StayUnderway => Current is { IsActive: true } or { guardArmed: true };
 

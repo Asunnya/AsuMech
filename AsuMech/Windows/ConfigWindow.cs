@@ -333,7 +333,7 @@ public class ConfigWindow : Window, IDisposable
         var status = OpcodeUpdater.Downloading ? "Fetching the firewall opcodes..."
             : ZoneControl.OpcodeRefusal is { } refusal ? $"Runs can't start: {refusal}."
             : configuration.ZoneFirewallOpcodesFrom is { Length: > 0 } from
-                ? $"Firewall opcodes: {(from == "stored" ? "an earlier patch's" : $"patch {from}'s")} (this patch has none published yet)."
+                ? $"Firewall opcodes: {(from == "stored" ? "an earlier patch's" : from == "community table" ? "the community opcode table's" : $"patch {from}'s")} (Hyperborea has none for this patch yet)."
             : "Firewall opcodes: this patch's.";
         ImGui.TextWrapped(status);
         if (OpcodeUpdater.LastFailure is { } failed && !OpcodeUpdater.Downloading)

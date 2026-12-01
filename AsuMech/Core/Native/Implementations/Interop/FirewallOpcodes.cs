@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
+using System.Text.Json;
 
 namespace AsuMech.Core.Native.Implementations.Interop;
 
@@ -51,6 +52,42 @@ internal sealed record FirewallOpcodes(ushort ZoneUp, uint[] ZoneDown)
     public static string? LatestPublishedFor(IEnumerable<string> fileNames, string gameVersion)
         => fileNames.Where(n => n.EndsWith(".txt", StringComparison.Ordinal)).Select(n => n[..^4])
             .Where(v => string.CompareOrdinal(v, gameVersion) < 0).OrderBy(v => v, StringComparer.Ordinal).LastOrDefault();
+
+    // Hyperborea's ZoneDown are these two server packets, by name in the community opcode table.
+    private static readonly string[] ZoneDownNames = ["ActorControlSelf", "Init"];
+
+    // The community table's Global ZoneDown opcodes, or null when its shape is not the expected one.
+    public static uint[]? CommunityZoneDown(string json)
+    {
+        try
+        {
+            using var doc = JsonDocument.Parse(json);
+            foreach (var region in doc.RootElement.EnumerateArray())
+            {
+                if (!region.TryGetProperty("region", out var r) || r.GetString() != "Global") continue;
+                var server = region.GetProperty("lists").GetProperty("ServerZoneIpcType").EnumerateArray()
+                    .Where(e => e.TryGetProperty("name", out _) && e.TryGetProperty("opcode", out _))
+                    .GroupBy(e => e.GetProperty("name").GetString() ?? "")
+                    .ToDictionary(g => g.Key, g => g.First().GetProperty("opcode").GetInt32());
+                var values = ZoneDownNames.Select(n => server.TryGetValue(n, out var v) ? v : 0).ToArray();
+                return values.All(v => v is > 0 and <= ushort.MaxValue) ? values.Select(v => (uint)v).ToArray() : null;
+            }
+        }
+        catch (Exception e) when (e is JsonException or InvalidOperationException or KeyNotFoundException or FormatException) { }
+        return null;
+    }
+
+    // A table still holding the older patch's ZoneDown hasn't been updated for this one.
+    public static FirewallOpcodes? ForPatchWithoutFile(FirewallOpcodes older, ushort heartbeat, uint[]? community, out string? problem)
+    {
+        problem = null;
+        if (heartbeat == 0 || heartbeat == older.ZoneUp) return older;
+        if (community is not { Length: > 0 }) return Fail("Hyperborea has no file for this patch yet and the community opcode table could not be read", out problem);
+        if (community.Order().SequenceEqual(older.ZoneDown.Order()))
+            return Fail("this patch moved the opcodes and neither Hyperborea nor the community opcode table has the new ones yet", out problem);
+        if (community.Contains(heartbeat)) return Fail("the community table lists the heartbeat as ZoneDown", out problem);
+        return new FirewallOpcodes(heartbeat, community.Distinct().ToArray());
+    }
 
     // A refused file for the running patch drops the stored list only when that list was never this
     // patch's own: one fetched for it before already passed the heartbeat check.
