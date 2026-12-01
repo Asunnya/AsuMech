@@ -77,4 +77,51 @@ public class FirewallOpcodesTests
     [TestCase("", "")]
     public void ARefusedOwnFileForgetsAFallbackOrStaleList(string stored, string from)
         => Assert.That(FirewallOpcodes.RefusedOwnFileForgets("v2_1", stored, from), Is.True);
+
+    private const string Table = """
+        [{"version":"7.3","region":"CN","lists":{"ServerZoneIpcType":[{"name":"ActorControlSelf","opcode":1},{"name":"Init","opcode":2}]}},
+         {"version":"7.58h","region":"Global","lists":{"ServerZoneIpcType":[{"name":"ActorGauge","opcode":703},{"name":"ActorControlSelf","opcode":373},{"name":"Init","opcode":798}],"ClientZoneIpcType":[]}}]
+        """;
+
+    [Test]
+    public void TheCommunityTableGivesTheGlobalZoneDown()
+        => Assert.That(FirewallOpcodes.CommunityZoneDown(Table), Is.EqualTo(new uint[] { 373, 798 }));
+
+    [TestCase("<html>404</html>")]
+    [TestCase("[]")]
+    [TestCase("""[{"region":"Global","lists":{"ServerZoneIpcType":[{"name":"Init","opcode":798}]}}]""")]
+    [TestCase("""[{"region":"Global","lists":{"ServerZoneIpcType":[{"name":"ActorControlSelf","opcode":70000},{"name":"Init","opcode":798}]}}]""")]
+    [TestCase("""[{"region":"Global","lists":{}}]""")]
+    public void ATableOutOfShapeGivesNothing(string json)
+        => Assert.That(FirewallOpcodes.CommunityZoneDown(json), Is.Null);
+
+    private static readonly FirewallOpcodes Older = new(872, [169, 146]);
+
+    [Test]
+    public void AHeartbeatThatStayedKeepsTheOlderFile()
+        => Assert.That(FirewallOpcodes.ForPatchWithoutFile(Older, 872, [373, 798], out _), Is.SameAs(Older));
+
+    [Test]
+    public void AHeartbeatThatMovedTakesTheUpdatedTable()
+    {
+        var opcodes = FirewallOpcodes.ForPatchWithoutFile(Older, 512, [373, 798], out var problem);
+        Assert.That(problem, Is.Null);
+        Assert.That(opcodes!.ZoneUp, Is.EqualTo((ushort)512));
+        Assert.That(opcodes.ZoneDown, Is.EqualTo(new uint[] { 373, 798 }));
+    }
+
+    [Test]
+    public void ATableStillOnTheOlderPatchIsRefused()
+    {
+        Assert.That(FirewallOpcodes.ForPatchWithoutFile(Older, 512, [146, 169], out var problem), Is.Null);
+        Assert.That(problem, Does.Contain("neither"));
+    }
+
+    [Test]
+    public void NoTableIsRefused()
+        => Assert.That(FirewallOpcodes.ForPatchWithoutFile(Older, 512, null, out _), Is.Null);
+
+    [Test]
+    public void ATableListingTheHeartbeatIsRefused()
+        => Assert.That(FirewallOpcodes.ForPatchWithoutFile(Older, 373, [373, 798], out _), Is.Null);
 }

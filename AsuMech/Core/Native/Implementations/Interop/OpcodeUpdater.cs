@@ -12,7 +12,8 @@ namespace AsuMech.Core.Native.Implementations.Interop;
 // Downloads the per-version firewall opcodes from Hyperborea's GitHub so the packet firewall
 // stays current after game patches. Runs asynchronously on plugin load when the stored list is
 // not this binary's; until it lands, StartBlockedReason refuses a stay. A patch Hyperborea has no
-// file for yet takes the newest published one, and is fetched again on each load until its own lands.
+// file for yet takes the newest published one, or the community table when the heartbeat says the
+// opcodes moved, and is fetched again on each load until its own lands.
 internal sealed unsafe class OpcodeUpdater : IDisposable
 {
     internal static string CurrentVersion =>
@@ -93,6 +94,21 @@ internal sealed unsafe class OpcodeUpdater : IDisposable
                 return;
             }
             var fallback = from == gameVersion ? "" : from;
+            if (from != gameVersion && ZoneControl.Heartbeat is var heartbeat && heartbeat != 0 && heartbeat != opcodes.ZoneUp)
+            {
+                var community = CommunityZoneDown(client);
+                if (disposed) return;
+                if (FirewallOpcodes.ForPatchWithoutFile(opcodes, heartbeat, community, out var moved) is not { } fromTable)
+                {
+                    Plugin.Log.Warning($"[OpcodeUpdater] {moved}.");
+                    LastFailure = moved;
+                    handedOff = KeepStoredOpcodes(current);
+                    return;
+                }
+                Plugin.Log.Warning($"[OpcodeUpdater] The heartbeat moved from {opcodes.ZoneUp} to {heartbeat}; taking ZoneDown from the community opcode table.");
+                opcodes = fromTable;
+                fallback = "community table";
+            }
             Plugin.Framework.Run(() =>
             {
                 Plugin.Config.ZoneUpOpcode = opcodes.ZoneUp;
@@ -168,6 +184,17 @@ internal sealed unsafe class OpcodeUpdater : IDisposable
         if (response.StatusCode == HttpStatusCode.NotFound) return null;
         response.EnsureSuccessStatusCode();
         return response.Content.ReadAsStringAsync().Result;
+    }
+
+    // Null when the table can't be fetched or read.
+    private static uint[]? CommunityZoneDown(HttpClient client)
+    {
+        try { return FirewallOpcodes.CommunityZoneDown(client.GetStringAsync("https://raw.githubusercontent.com/karashiiro/FFXIVOpcodes/master/opcodes.min.json").Result); }
+        catch (Exception e) when (e is AggregateException or HttpRequestException)
+        {
+            Plugin.Log.Warning($"[OpcodeUpdater] Could not fetch the community opcode table: {e.InnerException?.Message ?? e.Message}");
+            return null;
+        }
     }
 
     private static string? LatestPublishedFor(HttpClient client, string gameVersion)
