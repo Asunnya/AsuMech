@@ -6,7 +6,7 @@
         "Description": "Asunnya's fork of AnoMech: spawns fake party members and bosses client-side so you can practice raid mechanics without a full party. Everything from AnoMech, plus Savage (M9S to M11S), DSR, UCOB and UWU, and a Learn mode that guides you through each strat. Questions, strats and bug reports: https://discord.gg/y6kTkdaXjz",
         "Changelog": "0.6.1.4: multiplayer: everyone must update, the relay now speaks the new version; the host settles a peer's Provoke, cleanse and first hit from their button press, and re-pressing Sprint or a mitigation reaches the host; zone-in waits for the game to finish loading, so the map effects and opening lines are no longer lost on a slow load; BattleTalk lines come from the NPC who speaks them; Provoke, Arm's Length and Surecast work with player actions off; knockback immunity is read from the real status, so Inner Strength and peers count too (TEA, DSR P1 and P2); FRU: JP Mana strats for Diamond Dust, Light Rampant, Apocalypse, Ultimate Relativity, Crystallize Time, Darklit Dragonsong, Fulgent Blade and Paradise Regained; LesBin Fall of Faith follows the R1-H1-M1-T1-T2-M2-H2-R2 conga, bots line up and move as each tether lands, and towers go H1/caster/H2; LesBin Ice Veil spots fixed (OT east, M2 south, M1 west, caster north-east, H2 south-east); missing Oracle and Usurper lines; Auto restart rolls a new run; DSR P3: arrow patterns at their real odds, a tank caught by both Soul Tethers dies, and the Easthogg (LPDU) strat; UMAD: Kefka's line before Celestriad and Black Hole timings; UCoB and UMAD: Bahamut Prime and Kefka look right; UWU: Titan's 'All my fury' line; TEA: the vulnerabilities clear when each Limit Cut ends and J Kick lands on time.",
         "InternalName": "AsuMech",
-        "AssemblyVersion": "0.6.1.3",
+        "AssemblyVersion": "0.6.1.4",
         "RepoUrl": "https://github.com/Asunnya/AsuMech",
         "ApplicableVersion": "any",
         "Tags": [
@@ -18,11 +18,11 @@
         ],
         "DalamudApiLevel": 15,
         "IconUrl": "https://raw.githubusercontent.com/Asunnya/AsuMech/asunnya-release/images/icon6464.png",
-        "DownloadLinkInstall": "https://github.com/Asunnya/AsuMech/releases/download/v0.6.1.3/latest.zip",
-        "DownloadLinkTesting": "https://github.com/Asunnya/AsuMech/releases/download/v0.6.1.3/latest.zip",
-        "DownloadLinkUpdate": "https://github.com/Asunnya/AsuMech/releases/download/v0.6.1.3/latest.zip",
+        "DownloadLinkInstall": "https://github.com/Asunnya/AsuMech/releases/download/v0.6.1.4/latest.zip",
+        "DownloadLinkTesting": "https://github.com/Asunnya/AsuMech/releases/download/v0.6.1.4/latest.zip",
+        "DownloadLinkUpdate": "https://github.com/Asunnya/AsuMech/releases/download/v0.6.1.4/latest.zip",
         "IsHide": false,
         "IsTestingExclusive": false,
-        "LastUpdate": "1795907994"
+        "LastUpdate": "1796118566"
     }
 ]
