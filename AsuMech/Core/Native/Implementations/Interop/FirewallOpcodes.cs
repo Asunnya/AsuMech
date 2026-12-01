@@ -77,9 +77,7 @@ internal sealed record FirewallOpcodes(ushort ZoneUp, uint[] ZoneDown)
         return null;
     }
 
-    // The newest published file is an older patch's. When the binary's heartbeat says that patch kept
-    // the opcodes, that file stands; when it moved them, the community table stands in, but only once
-    // it no longer holds that older patch's ZoneDown, which says it was updated for this one.
+    // A table still holding the older patch's ZoneDown hasn't been updated for this one.
     public static FirewallOpcodes? ForPatchWithoutFile(FirewallOpcodes older, ushort heartbeat, uint[]? community, out string? problem)
     {
         problem = null;
