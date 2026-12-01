@@ -143,14 +143,40 @@ public class RelayRecordingsTests
         Assert.That(RelayServer.RecordingFileName("1232_20261105_213000_parser.log", peer), Is.EqualTo("1232_20261105_213000_parser_01234567.log.gz"));
     }
 
-    private static async Task<(int Status, string Body)> Post(int port, string name, string? secret, byte[] body, string? token = null, string? origin = null)
+    [Test]
+    public async Task ASlowBodyOutlastsTheHeaderTimeoutButNotTheBodyTimeout()
+    {
+        var secret = RelayWire.NewSecret();
+        var options = new RelayOptions { BindAddress = IPAddress.Loopback, Port = 0, RecordingsDir = dir };
+        var body = Gzip("t,kind\n0.000,recording\n");
+
+        await using (var server = new RelayServer(options, new QuietLog()) { HandshakeTimeout = TimeSpan.FromMilliseconds(300) })
+        {
+            server.Start();
+            var (status, _) = await Post(server.LocalEndPoint!.Port, "slow.csv", secret, body, bodyDelay: TimeSpan.FromSeconds(1));
+            Assert.That(status, Is.EqualTo(201));
+        }
+
+        await using (var server = new RelayServer(options, new QuietLog()) { BodyTimeout = TimeSpan.FromMilliseconds(300) })
+        {
+            server.Start();
+            var (status, _) = await Post(server.LocalEndPoint!.Port, "stalled.csv", secret, body, bodyDelay: TimeSpan.FromSeconds(1));
+            Assert.That(status, Is.Not.EqualTo(201));
+            Assert.That(server.GetStats().RecordingsStored, Is.Zero);
+        }
+    }
+
+    private static async Task<(int Status, string Body)> Post(int port, string name, string? secret, byte[] body, string? token = null, string? origin = null, TimeSpan bodyDelay = default)
     {
         var head = new StringBuilder($"POST /recordings HTTP/1.1\r\nHost: x\r\nContent-Length: {body.Length}\r\n{RelayHeaders.Prefix}{RelayHeaders.RecordingName}: {name}\r\n{RelayHeaders.Prefix}{RelayHeaders.Protocol}: {RelayWire.Version}\r\n");
         if (secret != null) head.Append($"{RelayHeaders.Prefix}{RelayHeaders.PeerSecret}: {secret}\r\n");
         if (token != null) head.Append($"{RelayHeaders.Prefix}{RelayHeaders.RelayToken}: {token}\r\n");
         if (origin != null) head.Append($"Origin: {origin}\r\n");
         head.Append("\r\n");
-        var (status, bytes) = await Raw(port, Encoding.ASCII.GetBytes(head.ToString()).Concat(body).ToArray());
+        var header = Encoding.ASCII.GetBytes(head.ToString());
+        var (status, bytes) = bodyDelay == default
+            ? await Raw(port, header.Concat(body).ToArray())
+            : await Raw(port, header, body, bodyDelay);
         return (status, Encoding.UTF8.GetString(bytes));
     }
 
@@ -164,7 +190,7 @@ public class RelayRecordingsTests
         => Raw(port, Encoding.ASCII.GetBytes($"GET {path} HTTP/1.1\r\nHost: x\r\n{(adminToken != null ? $"{RelayHeaders.Prefix}{RelayHeaders.AdminToken}: {adminToken}\r\n" : "")}\r\n"));
 
     // Status 0 when the relay reset the connection without a readable response.
-    private static async Task<(int Status, byte[] Body)> Raw(int port, byte[] request)
+    private static async Task<(int Status, byte[] Body)> Raw(int port, byte[] request, byte[]? rest = null, TimeSpan restDelay = default)
     {
         using var client = new TcpClient();
         await client.ConnectAsync(IPAddress.Loopback, port);
@@ -173,6 +199,11 @@ public class RelayRecordingsTests
         try
         {
             await stream.WriteAsync(request);
+            if (rest != null)
+            {
+                await Task.Delay(restDelay);
+                await stream.WriteAsync(rest);
+            }
             await stream.CopyToAsync(response).WaitAsync(TimeSpan.FromSeconds(5));
         }
         catch (IOException) { }

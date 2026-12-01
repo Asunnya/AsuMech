@@ -40,7 +40,9 @@ public sealed class RelayServer : IAsyncDisposable
 
     // A stalled request or WS handshake, or a message that takes too long to fully arrive,
     // gets abandoned instead of held open indefinitely (slowloris-style).
-    private static readonly TimeSpan HandshakeTimeout = TimeSpan.FromSeconds(10);
+    internal TimeSpan HandshakeTimeout { get; init; } = TimeSpan.FromSeconds(10);
+    // A recording of a few MB on a slow uplink takes longer than the header read is allowed.
+    internal TimeSpan BodyTimeout { get; init; } = TimeSpan.FromMinutes(2);
     private static readonly TimeSpan MessageAssemblyTimeout = TimeSpan.FromSeconds(30);
 
     // Bounds every close handshake. CloseAsync waits for the peer's own close frame, so
@@ -557,18 +559,21 @@ public sealed class RelayServer : IAsyncDisposable
                         ApplyAdminActionBody(await RelayHttp.ReadBodyAsync(stream, request, MaxAdminBodyBytes, handshake.Token), ResolveClientIp(request)));
                     return;
                 case "reports" when request.Method == "POST":
+                    handshake.CancelAfter(BodyTimeout);
                     await ServeReportAsync(stream, request, handshake.Token);
                     return;
                 case "reports":
                     await ServeAdminAsync(stream, request, handshake.Token, () => Task.FromResult(JsonSerializer.Serialize(reports.List(), RelayAdmin.Json)));
                     return;
                 case "feedback" when request.Method == "POST":
+                    handshake.CancelAfter(BodyTimeout);
                     await ServeFeedbackAsync(stream, request, handshake.Token);
                     return;
                 case "feedback":
                     await ServeAdminAsync(stream, request, handshake.Token, () => Task.FromResult(JsonSerializer.Serialize(feedback.ReadAll(), LessonFeedback.Json)));
                     return;
                 case "recordings" when request.Method == "POST":
+                    handshake.CancelAfter(BodyTimeout);
                     await ServeRecordingUploadAsync(stream, request, handshake.Token);
                     return;
                 case "recordings":
@@ -583,6 +588,7 @@ public sealed class RelayServer : IAsyncDisposable
             }
             if (path.StartsWith("recordings/", StringComparison.Ordinal))
             {
+                handshake.CancelAfter(BodyTimeout);
                 await ServeRecordingDownloadAsync(stream, request, path["recordings/".Length..], handshake.Token);
                 return;
             }
