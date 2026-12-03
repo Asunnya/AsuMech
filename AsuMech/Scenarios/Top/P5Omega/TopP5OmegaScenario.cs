@@ -69,7 +69,7 @@ public sealed class TopP5OmegaScenario : IMultiplayerReplayable
         {
             world.Events.Delay(SolarRayLeadIn);
             world.Events.Add(0f, SpawnOmegaM);
-            world.Events.Add(0f, TakeOmegaFsForm);
+            world.Events.Add(0.5f, TakeOmegaFsForm);
             new TopSolarRay(world, () => omegaM).Schedule(SolarRayCastAt, Actions.SolarRay, Actions.SolarRayFollowUp);
         }
         if (selectedAi is { } idx && idx < AiStrats.Count)
