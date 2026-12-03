@@ -37,13 +37,13 @@ public sealed class TopHelpers
     }
 
     // Round-robin past any helper still casting or playing its last hit, so none is moved
-    // mid-effect; when every one is busy, the next in turn is taken anyway.
+    // mid-effect, or dropped by the engine (its plain stand-in plays no hit); none free takes the next anyway.
     public SimEnemy? Next(Placement placement)
     {
         for (var i = 0; i < helpers.Length; i++)
         {
             var index = (next + i) % helpers.Length;
-            if (helpers[index] is { AnimationLock: true } or { PacketSpawnPending: true }) continue;
+            if (helpers[index] is not { AnimationLock: false, PacketSpawnPending: false, PacketSpawnFailed: false, IsActive: true }) continue;
             next = index + 1;
             return At(index, placement);
         }
