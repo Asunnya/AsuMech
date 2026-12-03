@@ -3,6 +3,7 @@ using AsuMech.Core.Game.Party;
 using AsuMech.Scenarios;
 using AsuMech.Scenarios.Tea.P3AlexanderPrime;
 using AsuMech.Scenarios.Top.P1ProgramLoop;
+using AsuMech.Scenarios.Top.P3Monitors;
 using AsuMech.Scenarios.Top.P5Omega;
 
 namespace AsuMech.Tests.Core.Game;
@@ -57,6 +58,16 @@ public class FightChainTests
         foreach (var scenario in Catalog.Scenarios)
             for (var i = 0; i < scenario.AiStrats.Count; i++)
                 Assert.That(FightChain.StratFor(scenario, scenario.AiStrats[i]), Is.EqualTo(Index(scenario, scenario.AiStrats[i].Name)));
+    }
+
+    [Test]
+    public void APickedStratComesBackAfterAPartThatLacksIt()
+    {
+        var p1 = Of<TopP1ProgramLoopScenario>();
+        var picked = FightChain.First(Catalog, Params(p1, Index(p1, "NA (automarkers)")));
+        var p = picked;
+        while (p is not null && p.Scenario is not TopP3MonitorsScenario) p = FightChain.Next(Catalog, p);
+        Assert.That(p!.Scenario.AiStrats[p.SelectedAi!.Value].Name, Is.EqualTo("NA (automarkers)"));
     }
 
     [Test]
