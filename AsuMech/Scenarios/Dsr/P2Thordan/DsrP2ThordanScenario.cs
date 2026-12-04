@@ -1311,6 +1311,7 @@ public sealed class DsrP2ThordanScenario : ISectionedScenario
         {
             damage.ApplyDamage(hit, BroadSwingDamage, ActionId.BroadSwing, "Broad Swing", lethal: false);
             hit.AddStatus(StatusId.DamageDown, DamageDownSeconds);
+            hit.Knockback(thordan.Position, KnockbackId.BroadSwing);
         }
     }
 

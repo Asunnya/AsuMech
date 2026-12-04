@@ -498,6 +498,9 @@ public class DsrConstants
     {
         public const uint Execution = 111;
         public const uint FaithUnmoving = 169;
+        public const uint BroadSwing = 3;
+        // A dive throws anyone under it but its target into the wall.
+        public const uint DiveSplash = 111;
     }
     // InstanceContentTextData rows the bosses say through MapController.BattleTalk, which also plays the voice.
     public static class BattleTalkId
