@@ -11,7 +11,8 @@ namespace AsuMech.Tests;
 // best. Runs on the machine that has the recordings, not in CI.
 public class RealRecordingsTests
 {
-    private const int Seeds = 8;
+    // Neighbouring seeds of a seeded Random roll alike for their first draws; hashed ones reach every variant.
+    private static readonly int[] Seeds = Enumerable.Range(1, 16).Select(i => new Rng(i).Fork("recording").Seed).ToArray();
 
     // What ReplayDiff and the pull split read; poses and moves are most of a recording's size.
     private static readonly HashSet<string> KeptKinds = ["recording", "duty", "combat", "cast", "eobj_spawn", "map_effect"];
@@ -93,8 +94,8 @@ public class RealRecordingsTests
             var real = pulls[pull];
             if (!real.Select(CastRow.From).OfType<CastRow>().Any(c => c.IsEnemy && c.ActionId == first!.ActionId)) continue;
             var realEnd = real.Max(SimTimeline.Time);
-            var best = Enumerable.Range(1, Seeds).Select(seed => Judge(seed, ReplayDiff.Compare(Sim(scenarioType, seed), real), realEnd))
-                .OrderBy(j => j.Missing.Count).ThenBy(j => j.Drifted.Count).ThenBy(j => j.Seed).First();
+            var best = Seeds.Select(seed => Judge(seed, ReplayDiff.Compare(Sim(scenarioType, seed), real), realEnd))
+                .OrderBy(j => j.Missing.Count).ThenBy(j => j.Drifted.Count).ThenBy(j => Array.IndexOf(Seeds, j.Seed)).First();
             var reached = best.Diff.Matched.Count + best.Missing.Count;
             if (best.Diff.AlignedOn is null || best.Diff.Matched.Count < reached * RecordingParityRun.MinMatchedShare) continue;
 

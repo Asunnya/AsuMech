@@ -1,2 +1,3 @@
 # Differences from the recordings a scenario keeps on purpose: <Scenario>\t<finding key>\t<why>.
 # RealRecordingParityTests fails on a HARD finding not listed here and on a listed one that no longer shows.
+TopP6AlphaOmegaScenario	31670 status 3532	The scenario puts Magic Number on each survivor itself, 1.96s after the hit as retail's status lands, outside the 1s that pairs a status wave with its volley; running out still kills.
