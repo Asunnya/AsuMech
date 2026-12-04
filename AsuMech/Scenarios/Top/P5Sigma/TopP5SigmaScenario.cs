@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Numerics;
 using AsuMech.Core;
+using AsuMech.Core.EnemyActions;
 using AsuMech.Core.Game;
 using AsuMech.Core.Game.Ai;
 using AsuMech.Core.Game.Party;
@@ -247,8 +248,8 @@ public sealed class TopP5SigmaScenario : IMultiplayerReplayable
 
     private void Run_SuperfluidHelper()
     {
-        world.Events.Add(27.06f, () => beetle?.CastFromHelper(ActionId.SuperfluidAnimationM, at: OmegaMSpot, animationLock: 2.1f));
-        world.Events.Add(35.93f, () => beetle?.CastFromHelper(ActionId.SuperfluidAnimationF, at: OmegaMSpot, animationLock: 2.1f));
+        world.Events.Add(27.06f, () => omegaM?.CastFromHelper(ActionId.SuperfluidAnimationM, at: OmegaMSpot, animationLock: 2.1f));
+        world.Events.Add(35.93f, () => omegaM?.CastFromHelper(new EnemyAction(ActionId.SuperfluidAnimationF) { Cast = new() { AnimationLock = 2.1f }, ShownAs = BNpcNameId.OmegaM_1DD3 }, at: OmegaMSpot));
     }
 
     private void Run_EventObj_1EB83C_4000A6E7()

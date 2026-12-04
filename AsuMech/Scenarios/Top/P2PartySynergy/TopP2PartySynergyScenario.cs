@@ -222,7 +222,7 @@ public sealed class TopP2PartySynergyScenario : IMultiplayerReplayable
         if (state.Stacks.Get(0) is { } first)
             world.Events.Add(33.25f, () => omegaF?.CastFromHelper(Actions.Spotlight, first));
         if (state.Stacks.Get(1) is { } second)
-            world.Events.Add(33.25f, () => omegaM?.CastFromHelper(Actions.Spotlight, second));
+            world.Events.Add(33.25f, () => omegaF?.CastFromHelper(Actions.Spotlight, second, at: omegaM?.Placement()));
     }
 
     private void Run_OptimizedFire()

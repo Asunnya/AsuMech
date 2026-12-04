@@ -194,6 +194,8 @@ public sealed class TopP5OmegaScenario : IMultiplayerReplayable
         world.Events.Add(63.59f, () => omegaM?.SetTargetable(true));
     }
 
+    private readonly SimEnemy?[] omegaClones = new SimEnemy?[4];
+
     private void Run_Omega_F_4000A72A()
     {
         uint[] bNpcBaseIds = [BNpcBaseId.OmegaFDynamis, BNpcBaseId.OmegaM_3D69, BNpcBaseId.OmegaFDynamis, BNpcBaseId.OmegaM_3D69];
@@ -208,8 +210,9 @@ public sealed class TopP5OmegaScenario : IMultiplayerReplayable
             var attack = state.OmegaAttacks[i];
             var direction = state.AttackDirections[i];
             var offset = timeOffset[i];
+            var clone = i;
             SimEnemy? omega_F_4000A72A = null;
-            world.Events.Add(1.39f, () => omega_F_4000A72A = world.SpawnEnemy(new EnemySpawnConfig(InitialModeAttributeFlags: 0x10, BNpcBaseId: baseId, NameId: nameId, Level: 90, Targetable: false, EnemyList: EnemyListMode.OnlyWhenVisible, Visibility: SpawnVisibility.HiddenUntilShown, LayoutId: layoutId, Placement: direction.Apply(new Placement(new Vector3(0,  0, -10f), 0)))));
+            world.Events.Add(1.39f, () => omega_F_4000A72A = omegaClones[clone] = world.SpawnEnemy(new EnemySpawnConfig(InitialModeAttributeFlags: 0x10, BNpcBaseId: baseId, NameId: nameId, Level: 90, Targetable: false, EnemyList: EnemyListMode.OnlyWhenVisible, Visibility: SpawnVisibility.HiddenUntilShown, LayoutId: layoutId, Placement: direction.Apply(new Placement(new Vector3(0,  0, -10f), 0)))));
             if (attack.AttributeFlags != 0x10)
                 world.Events.Add(9.21f, () =>
                 {
@@ -324,9 +327,10 @@ public sealed class TopP5OmegaScenario : IMultiplayerReplayable
             var chain1 = i % 2 == 0 ? near1 : far1;
             var chain2 = i % 2 == 0 ? near2 : far2;
             var dynamisOffset = dynamisOffsets[i];
+            var steelClone = i < 2 ? 0 : 2;
 
             if (steel != null)
-                world.Events.Add(26.96f + offset, () => omegaM?.CastFromHelper(steel, direction.Apply(target), at: direction.Apply(Geometry.SuperliminalSteelOmenPlacement)));
+                world.Events.Add(26.96f + offset, () => (omegaClones[steelClone] ?? omegaM)?.CastFromHelper(steel, direction.Apply(target), at: direction.Apply(Geometry.SuperliminalSteelOmenPlacement)));
 
             if(solo) continue;
             world.Events.Add(41.25f + dynamisOffset, () => chain1.CastSpell(omegaM));
