@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using AsuMech.Core.Game.Party;
+using AsuMech.Core.Native.Interfaces;
 
 namespace AsuMech.Scenarios.Top.P5Delta;
 
@@ -15,6 +16,9 @@ public sealed class TopP5DeltaStateOverrides
     // --- Fight-wide: one roll the whole sim shares -------------------------------------
     public NorthSouth? EyeSpawn { get; set; }
     public Side? SwivelCannonSide { get; set; }
+    // Groups mark the Hello World tethers their own way, so the player picks the signs; none leaves them unmarked.
+    public Sign? NearWorldMarker { get; set; }
+    public Sign? DistantWorldMarker { get; set; }
 
     // --- Per player: everyone has their own ---------------------------------------------
     public PerRoleSetting<PlayerTetherAssignment> Tether { get; set; } = new();

@@ -1,4 +1,5 @@
 using AsuMech.Core.Game.Party;
+using AsuMech.Core.Native.Interfaces;
 using Dalamud.Bindings.ImGui;
 
 namespace AsuMech.Scenarios.Top.P5Delta;
@@ -15,10 +16,16 @@ public sealed class TopP5DeltaSettingsWindow
     public void Draw()
     {
         var solo = !PerRole.SeatsActive;
+        if (SettingsGrid.Begin("##p5deltamarks"))
+        {
+            DrawMarker("Near World mark:", "##nearmark", Overrides.NearWorldMarker, v => Overrides.NearWorldMarker = v);
+            DrawMarker("Distant World mark:", "##distantmark", Overrides.DistantWorldMarker, v => Overrides.DistantWorldMarker = v);
+            SettingsGrid.End();
+        }
 #if !DEBUG
         if (!solo)
         {
-            ImGui.TextDisabled("Everything here is per player -- use the button below.");
+            ImGui.TextDisabled("The rest is per player -- use the button below.");
             return;
         }
 #endif
@@ -73,6 +80,32 @@ public sealed class TopP5DeltaSettingsWindow
         if (bdOnly) ImGui.BeginDisabled();
         DrawBeyondDefence();
         if (bdOnly) ImGui.EndDisabled();
+    }
+
+    private static readonly Sign?[] Marks =
+    [
+        null,
+        Sign.Attack1, Sign.Attack2, Sign.Attack3, Sign.Attack4, Sign.Attack5, Sign.Attack6, Sign.Attack7, Sign.Attack8,
+        Sign.Bind1, Sign.Bind2, Sign.Bind3, Sign.Ignore1, Sign.Ignore2,
+        Sign.Square, Sign.Circle, Sign.Cross, Sign.Triangle,
+    ];
+
+    private static readonly string[] MarkLabels =
+    [
+        "None",
+        "Attack 1", "Attack 2", "Attack 3", "Attack 4", "Attack 5", "Attack 6", "Attack 7", "Attack 8",
+        "Bind 1", "Bind 2", "Bind 3", "Ignore 1", "Ignore 2",
+        "Square", "Circle", "Cross", "Triangle",
+    ];
+
+    private static void DrawMarker(string label, string id, Sign? current, System.Action<Sign?> set)
+    {
+        SettingsGrid.Row(label);
+        var idx = System.Array.IndexOf(Marks, current);
+        SettingsGrid.ItemWidth(160);
+        if (ImGui.Combo(id, ref idx, MarkLabels, MarkLabels.Length) && idx >= 0) set(Marks[idx]);
+        if (ImGui.IsItemHovered())
+            ImGui.SetTooltip("Marked on whoever gets the debuff, until the puddles drop. None leaves it unmarked.");
     }
 
     private void ResetFight()

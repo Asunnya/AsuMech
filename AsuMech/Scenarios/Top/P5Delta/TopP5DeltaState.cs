@@ -5,6 +5,7 @@ using System.Numerics;
 using AsuMech.Core;
 using AsuMech.Core.Game;
 using AsuMech.Core.Game.Party;
+using AsuMech.Core.Native.Interfaces;
 using static AsuMech.Scenarios.Top.TopConstants;
 
 namespace AsuMech.Scenarios.Top.P5Delta;
@@ -64,6 +65,8 @@ public sealed class TopP5DeltaState
     public PartyRole? BeyondDefenseTarget { get; set; }
     public PartyRole NearWorldRole { get; set; }
     public PartyRole FarWorldRole { get; set; }
+    public Sign? NearWorldMarker { get; }
+    public Sign? DistantWorldMarker { get; }
 
     public int BeyondDefenseIndex()
     {
@@ -124,6 +127,8 @@ public sealed class TopP5DeltaState
         FarWorldTetherIndex  = far;
         NearWorldRole = TetherOrder[near];
         FarWorldRole  = TetherOrder[far];
+        NearWorldMarker = overrides.NearWorldMarker;
+        DistantWorldMarker = overrides.DistantWorldMarker;
 
         // Only one player eats it, so the earliest seat that asked for it wins.
         ForcedBeyondDefenceRole = beyond.Where(r => r.Value).OrderBy(r => (int)r.Key).Select(r => (PartyRole?)r.Key).FirstOrDefault();

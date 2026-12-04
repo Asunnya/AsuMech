@@ -1,10 +1,12 @@
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using System.Numerics;
 using AsuMech.Core;
 using AsuMech.Core.Game.Ai;
 using AsuMech.Core.Game.Party;
 using AsuMech.Core.SimObjects;
+using AsuMech.Core.Native.Interfaces;
 using static AsuMech.Scenarios.Top.TopConstants.Geometry;
 
 namespace AsuMech.Scenarios.Top.P5Delta;
@@ -40,6 +42,22 @@ public class TopP5DeltaAi : IScenarioAi<TopP5DeltaState>
         ai.Move(56f, ReturnToMiddle);
         ai.Move(56.5f, TankForward);
         ai.Move(61.0f, BreakLastTether);
+        MarkTheHelloWorldTethers(ai);
+    }
+
+    private void MarkTheHelloWorldTethers(AiManager ai)
+    {
+        if (state.NearWorldMarker is null && state.DistantWorldMarker is null) return;
+        ai.Automarker(10.6f, HelloWorldMarkers);
+        ai.Automarker(56f, () => new Dictionary<PartyRole, Sign>());
+    }
+
+    private Dictionary<PartyRole, Sign> HelloWorldMarkers()
+    {
+        var marks = new Dictionary<PartyRole, Sign>();
+        if (state.NearWorldMarker is { } near) marks[state.NearWorldRole] = near;
+        if (state.DistantWorldMarker is { } distant) marks[state.FarWorldRole] = distant;
+        return marks;
     }
 
     private void Swap01(IAiRoles s)

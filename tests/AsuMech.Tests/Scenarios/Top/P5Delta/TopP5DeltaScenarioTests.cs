@@ -1,5 +1,6 @@
 using System.Numerics;
 using AsuMech.Core.Game.Party;
+using AsuMech.Core.Native.Interfaces;
 using AsuMech.Scenarios;
 using AsuMech.Scenarios.Top.P5Delta;
 using static AsuMech.Core.Game.Party.PartyRole;
@@ -268,4 +269,59 @@ public class TopP5DeltaScenarioTests
         => Delta(PhysRangedDps)
             .FreezeAt(59f)
             .ShouldKill(ActionId.HwTetherFail, PerRole.All);
+
+    // The picked signs land on whoever holds each Hello World debuff, and are cleared once the puddles drop.
+    [TestCase(0)]
+    [TestCase(1)]
+    public void ThePickedMarksFollowTheHelloWorldDebuffs(int strat)
+    {
+        var ids = new Dictionary<uint, PartyRole>();
+        var marks = new List<(float T, PartyRole? Role, Sign Sign)>();
+        var run = ScenarioRun.Execute(typeof(TopP5DeltaScenario), strat, 3, new ScenarioRunOptions
+        {
+            WriteArtifactsOnFailure = false,
+            PlayerRole = MeleeDpsA,
+            Overrides = o =>
+            {
+                var delta = (TopP5DeltaStateOverrides)o;
+                delta.HelloWorld[MainTank] = HelloWorldOption.Far;
+                delta.HelloWorld[OffTank] = HelloWorldOption.Near;
+                delta.NearWorldMarker = Sign.Circle;
+                delta.DistantWorldMarker = Sign.Cross;
+            },
+            Probe = p =>
+            {
+                if (!p.Crossed(1f)) return;
+                foreach (var role in PerRole.All)
+                    if (p.Member(role) is { } member) ids[member.GameObjectId.ObjectId] = role;
+            },
+            Finished = fake =>
+            {
+                foreach (var row in fake.Timeline.Rows.Where(r => r["kind"] == "ac_target" && r["id"] == "0x1F6"))
+                {
+                    var target = row["target"] == "" ? (uint?)null : uint.Parse(row["target"], System.Globalization.NumberStyles.HexNumber);
+                    var sign = (Sign)Convert.ToUInt32(row["p"].Split(',')[0], 16);
+                    marks.Add((SimTimeline.Time(row), target is { } id && ids.TryGetValue(id, out var r) ? r : null, sign));
+                }
+            },
+        });
+        Assert.That(run.Failure, Is.Null);
+        var placed = marks.Where(m => m.Role != null).ToList();
+        Assert.That(placed.Select(m => (m.Role, m.Sign)), Is.EquivalentTo(new[] { ((PartyRole?)OffTank, Sign.Circle), ((PartyRole?)MainTank, Sign.Cross) }));
+        Assert.That(placed.Select(m => m.T), Is.All.InRange(10f, 11.5f));
+        Assert.That(marks.Where(m => m.T > 50f && m.Role == null).Select(m => m.Sign), Is.SupersetOf(new[] { Sign.Circle, Sign.Cross }));
+    }
+
+    [Test]
+    public void NoMarksUnlessPicked()
+    {
+        var marks = 0;
+        var run = ScenarioRun.Execute(typeof(TopP5DeltaScenario), 0, 3, new ScenarioRunOptions
+        {
+            WriteArtifactsOnFailure = false,
+            Finished = fake => marks = fake.Timeline.Rows.Count(r => r["kind"] == "ac_target" && r["id"] == "0x1F6"),
+        });
+        Assert.That(run.Failure, Is.Null);
+        Assert.That(marks, Is.Zero);
+    }
 }

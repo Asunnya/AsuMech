@@ -4,7 +4,7 @@
   "sources": [
     {
       "label": "NAUR - P5: Run: Dynamis - Delta (Toolbox)",
-      "url": "https://ff14.toolboxgaming.space/?id=732288275415761&preview=1"
+      "url": "https://ff14.toolboxgaming.space/?id=732288275415761\u0026preview=1"
     },
     {
       "label": "NAUR - P5: Run: Dynamis - Delta (Slides)",
@@ -16,11 +16,11 @@
       "key": {
         "cls": "TopP5DeltaAi",
         "time": 0.5,
-        "line": 30
+        "line": 32
       },
       "title": "Tanks north, party south",
       "cue": "Omega-M appears",
-      "rule": "Party stacks 6–7 m south of the centre in two short columns; tanks wait 5 m north.",
+      "rule": "Party stacks 6\u20137 m south of the centre in two short columns; tanks wait 5 m north.",
       "roles": {
         "MainTank": {
           "rule": "Wait 5 m north of the centre, a little west."
@@ -29,18 +29,18 @@
           "rule": "Wait 5 m north of the centre, a little east."
         }
       },
-      "tolerance": 2.0,
+      "tolerance": 2,
       "skip": false
     },
     {
       "key": {
         "cls": "TopP5DeltaAi",
         "time": 13,
-        "line": 31
+        "line": 33
       },
       "title": "Blues to Beetle, red-greens to Final",
       "cue": "Blue and green tethers land",
-      "rule": "Line up with the tethers parallel: Remote (blue) tethers toward Beetle Omega, Local (red-green) tethers toward Final Omega. The pair nearer the middle is the inner tether, the other the outer tether. Outer blues stand far enough apart that their tether breaks as soon as it activates; inner blues stay close. Stay off the inner side of the intercardinal waymarks: that's the eye's cleave.",
+      "rule": "Line up with the tethers parallel: Remote (blue) tethers toward Beetle Omega, Local (red-green) tethers toward Final Omega. The pair nearer the middle is the inner tether, the other the outer tether. Outer blues stand far enough apart that their tether breaks as soon as it activates; inner blues stay close. Stay off the inner side of the intercardinal waymarks: that\u0027s the eye\u0027s cleave.",
       "tolerance": 2.5,
       "skip": false
     },
@@ -48,11 +48,11 @@
       "key": {
         "cls": "TopP5DeltaAi",
         "time": 21,
-        "line": 32
+        "line": 34
       },
       "title": "Fist check: inner tethers swap",
       "cue": "Rocket punches appear",
-      "rule": "Inner tethers: if the fist over your head matches the colour of the fist next to you (not your partner's), swap places with your partner. Red-greens then stack on their intercardinal waymarks by Final Omega; inner blues hold near the outer blues so the fists can pair up.",
+      "rule": "Inner tethers: if the fist over your head matches the colour of the fist next to you (not your partner\u0027s), swap places with your partner. Red-greens then stack on their intercardinal waymarks by Final Omega; inner blues hold near the outer blues so the fists can pair up.",
       "tolerance": 2.5,
       "skip": false
     },
@@ -60,7 +60,7 @@
       "key": {
         "cls": "TopP5DeltaAi",
         "time": 28.8,
-        "line": 33
+        "line": 35
       },
       "title": "Outer blues: break, then stack fists",
       "cue": "The outer blue tether breaks",
@@ -72,7 +72,7 @@
       "key": {
         "cls": "TopP5DeltaAi",
         "time": 31.2,
-        "line": 34
+        "line": 36
       },
       "title": "Bait the arm units",
       "cue": "Beyond Defense cast starts",
@@ -84,11 +84,11 @@
       "key": {
         "cls": "TopP5DeltaAi",
         "time": 36.2,
-        "line": 35
+        "line": 37
       },
       "title": "Pile Pitch and monitor lanes",
       "cue": "Hyper Pulse cast starts on the arms",
-      "rule": "Blues stack next to Omega-M on the side Final Omega's monitor isn't cleaving to share Pile Pitch; the Beyond Defense target shifts sideways out of the stack, inside the safe lane. Red-greens wait for the arm lasers to lock, then head for the walls.",
+      "rule": "Blues stack next to Omega-M on the side Final Omega\u0027s monitor isn\u0027t cleaving to share Pile Pitch; the Beyond Defense target shifts sideways out of the stack, inside the safe lane. Red-greens wait for the arm lasers to lock, then head for the walls.",
       "tolerance": 2.5,
       "skip": false
     },
@@ -96,11 +96,11 @@
       "key": {
         "cls": "TopP5DeltaAi",
         "time": 38.4,
-        "line": 36
+        "line": 38
       },
       "title": "Red-greens to the walls for the monitors",
       "cue": "Hyper Pulse resolves",
-      "rule": "Red-greens spread to the walls in the four corners to take the monitor hits: the pair nearest Beetle on its side, the other pair on Final Omega's side. Blues hold by Omega-M.",
+      "rule": "Red-greens spread to the walls in the four corners to take the monitor hits: the pair nearest Beetle on its side, the other pair on Final Omega\u0027s side. Blues hold by Omega-M.",
       "tolerance": 2.5,
       "skip": false
     },
@@ -108,11 +108,11 @@
       "key": {
         "cls": "TopP5DeltaAi",
         "time": 40,
-        "line": 37
+        "line": 39
       },
       "title": "Monitor: aim away from the party",
       "cue": "Twice-come Ruin on you",
-      "rule": "With the player monitor, stand by Omega-M on the side Final Omega isn't cleaving and face your monitor out to that side, leaving a safe lane between both cleaves.",
+      "rule": "With the player monitor, stand by Omega-M on the side Final Omega isn\u0027t cleaving and face your monitor out to that side, leaving a safe lane between both cleaves.",
       "tolerance": 2.5,
       "skip": false
     },
@@ -120,7 +120,7 @@
       "key": {
         "cls": "TopP5DeltaAi",
         "time": 46,
-        "line": 38
+        "line": 40
       },
       "title": "Swivel Cannon positions",
       "cue": "Swivel Cannon cast starts",
@@ -156,7 +156,7 @@
       "key": {
         "cls": "TopP5DeltaAi",
         "time": 56,
-        "line": 40
+        "line": 42
       },
       "title": "Back in after Hello World",
       "cue": "Hello World resolves",
@@ -168,19 +168,19 @@
       "key": {
         "cls": "TopP5DeltaAi",
         "time": 56.5,
-        "line": 41
+        "line": 43
       },
       "title": "Off tank steps forward",
       "cue": "Party regroups",
       "rule": "The off tank moves 8 m from the centre on the side away from the party stack.",
-      "tolerance": 2.0,
+      "tolerance": 2,
       "skip": false
     },
     {
       "key": {
         "cls": "TopP5DeltaAi",
         "time": 61,
-        "line": 42
+        "line": 44
       },
       "title": "Break the last tether",
       "cue": "Quickening Dynamis on you",

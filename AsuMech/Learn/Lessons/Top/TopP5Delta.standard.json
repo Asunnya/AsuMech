@@ -4,7 +4,7 @@
   "sources": [
     {
       "label": "NAUR - P5: Run: Dynamis - Delta (Toolbox)",
-      "url": "https://ff14.toolboxgaming.space/?id=732288275415761&preview=1"
+      "url": "https://ff14.toolboxgaming.space/?id=732288275415761\u0026preview=1"
     },
     {
       "label": "NAUR - P5: Run: Dynamis - Delta (Slides)",
@@ -16,7 +16,7 @@
       "key": {
         "cls": "TopP5DeltaAi",
         "time": 0.5,
-        "line": 30
+        "line": 32
       },
       "title": "Initial positions",
       "cue": "Omega-M appears",
@@ -36,17 +36,17 @@
       "key": {
         "cls": "TopP5DeltaAi",
         "time": 13,
-        "line": 31
+        "line": 33
       },
       "title": "Tether pre position",
       "cue": "A tether lands on another player",
-      "rule": "Read the strat's TetherPrePosition: the spot follows a rule the rolls alone don't show (closest roll: ArmHandedness).",
+      "rule": "Read the strat\u0027s TetherPrePosition: the spot follows a rule the rolls alone don\u0027t show (closest roll: ArmHandedness).",
       "roles": {
         "MeleeDpsA": {
-          "rule": "Read the strat's TetherPrePosition: the spot follows a rule the rolls alone don't show (closest roll: PlayerMonitorRole)."
+          "rule": "Read the strat\u0027s TetherPrePosition: the spot follows a rule the rolls alone don\u0027t show (closest roll: PlayerMonitorRole)."
         },
         "CasterDps": {
-          "rule": "Read the strat's TetherPrePosition: the spot follows a rule the rolls alone don't show (closest roll: PlayerMonitorRole)."
+          "rule": "Read the strat\u0027s TetherPrePosition: the spot follows a rule the rolls alone don\u0027t show (closest roll: PlayerMonitorRole)."
         }
       },
       "tolerance": 2.5,
@@ -56,26 +56,26 @@
       "key": {
         "cls": "TopP5DeltaAi",
         "time": 21,
-        "line": 32
+        "line": 34
       },
       "title": "Fist resolve slots",
       "cue": "Archive Peripheral resolves",
-      "rule": "Read the strat's FistResolveSlots: the spot follows a rule the rolls alone don't show (closest roll: EyeSpawn).",
+      "rule": "Read the strat\u0027s FistResolveSlots: the spot follows a rule the rolls alone don\u0027t show (closest roll: EyeSpawn).",
       "roles": {
         "ShieldHealer": {
-          "rule": "Read the strat's FistResolveSlots: the spot follows a rule the rolls alone don't show (closest roll: PlayerMonitorIndex)."
+          "rule": "Read the strat\u0027s FistResolveSlots: the spot follows a rule the rolls alone don\u0027t show (closest roll: PlayerMonitorIndex)."
         },
         "MeleeDpsA": {
-          "rule": "Read the strat's FistResolveSlots: the spot follows a rule the rolls alone don't show (closest roll: PlayerMonitorIndex)."
+          "rule": "Read the strat\u0027s FistResolveSlots: the spot follows a rule the rolls alone don\u0027t show (closest roll: PlayerMonitorIndex)."
         },
         "MainTank": {
-          "rule": "Read the strat's FistResolveSlots: the spot follows a rule the rolls alone don't show (closest roll: BeyondDefenseTarget)."
+          "rule": "Read the strat\u0027s FistResolveSlots: the spot follows a rule the rolls alone don\u0027t show (closest roll: BeyondDefenseTarget)."
         },
         "OffTank": {
-          "rule": "Depends on EyeSpawn: North → W 10m; South → E 10m."
+          "rule": "Depends on EyeSpawn: North \u2192 W 10m; South \u2192 E 10m."
         },
         "MeleeDpsB": {
-          "rule": "Read the strat's FistResolveSlots: the spot follows a rule the rolls alone don't show (closest roll: PlayerMonitorIndex)."
+          "rule": "Read the strat\u0027s FistResolveSlots: the spot follows a rule the rolls alone don\u0027t show (closest roll: PlayerMonitorIndex)."
         }
       },
       "tolerance": 2.5,
@@ -85,7 +85,7 @@
       "key": {
         "cls": "TopP5DeltaAi",
         "time": 28.8,
-        "line": 33
+        "line": 35
       },
       "title": "Tether resolve step",
       "cue": "Thrice-come Ruin on you",
@@ -101,7 +101,7 @@
           "rule": "Go to 10m west of the centre."
         },
         "RegenHealer": {
-          "rule": "Read the strat's TetherResolveStep: the spot follows a rule the rolls alone don't show."
+          "rule": "Read the strat\u0027s TetherResolveStep: the spot follows a rule the rolls alone don\u0027t show."
         },
         "MeleeDpsA": {
           "rule": "Go to 10m west of the centre."
@@ -114,17 +114,17 @@
       "key": {
         "cls": "TopP5DeltaAi",
         "time": 31.2,
-        "line": 34
+        "line": 36
       },
       "title": "Hyper pulse bait arms",
       "cue": "Thrice-come Ruin on you",
-      "rule": "Read the strat's HyperPulseBaitArms: the spot follows a rule the rolls alone don't show (closest roll: ArmHandedness).",
+      "rule": "Read the strat\u0027s HyperPulseBaitArms: the spot follows a rule the rolls alone don\u0027t show (closest roll: ArmHandedness).",
       "roles": {
         "MeleeDpsA": {
-          "rule": "Read the strat's HyperPulseBaitArms: the spot follows a rule the rolls alone don't show (closest roll: PlayerMonitorRole)."
+          "rule": "Read the strat\u0027s HyperPulseBaitArms: the spot follows a rule the rolls alone don\u0027t show (closest roll: PlayerMonitorRole)."
         },
         "PhysRangedDps": {
-          "rule": "Read the strat's HyperPulseBaitArms: the spot follows a rule the rolls alone don't show (closest roll: NearWorldRole)."
+          "rule": "Read the strat\u0027s HyperPulseBaitArms: the spot follows a rule the rolls alone don\u0027t show (closest roll: NearWorldRole)."
         }
       },
       "tolerance": 2.5,
@@ -134,17 +134,17 @@
       "key": {
         "cls": "TopP5DeltaAi",
         "time": 36.2,
-        "line": 35
+        "line": 37
       },
       "title": "Hyper pulse dodge",
       "cue": "Thrice-come Ruin on you",
-      "rule": "Read the strat's HyperPulseDodge: the spot follows a rule the rolls alone don't show (closest roll: ArmHandedness).",
+      "rule": "Read the strat\u0027s HyperPulseDodge: the spot follows a rule the rolls alone don\u0027t show (closest roll: ArmHandedness).",
       "roles": {
         "MainTank": {
-          "rule": "Read the strat's HyperPulseDodge: the spot follows a rule the rolls alone don't show (closest roll: BeyondDefenseTarget)."
+          "rule": "Read the strat\u0027s HyperPulseDodge: the spot follows a rule the rolls alone don\u0027t show (closest roll: BeyondDefenseTarget)."
         },
         "PhysRangedDps": {
-          "rule": "Read the strat's HyperPulseDodge: the spot follows a rule the rolls alone don't show (closest roll: NearWorldRole)."
+          "rule": "Read the strat\u0027s HyperPulseDodge: the spot follows a rule the rolls alone don\u0027t show (closest roll: NearWorldRole)."
         }
       },
       "tolerance": 2.5,
@@ -154,35 +154,35 @@
       "key": {
         "cls": "TopP5DeltaAi",
         "time": 38.4,
-        "line": 36
+        "line": 38
       },
       "title": "Monitor positions",
       "cue": "Thrice-come Ruin on you",
       "rule": "Each role has its own spot.",
       "roles": {
         "MainTank": {
-          "rule": "Read the strat's MonitorPositions: the spot follows a rule the rolls alone don't show (closest roll: PlayerMonitorIndex)."
+          "rule": "Read the strat\u0027s MonitorPositions: the spot follows a rule the rolls alone don\u0027t show (closest roll: PlayerMonitorIndex)."
         },
         "OffTank": {
-          "rule": "Read the strat's MonitorPositions: the spot follows a rule the rolls alone don't show (closest roll: EyeSpawn)."
+          "rule": "Read the strat\u0027s MonitorPositions: the spot follows a rule the rolls alone don\u0027t show (closest roll: EyeSpawn)."
         },
         "RegenHealer": {
-          "rule": "Read the strat's MonitorPositions: the spot follows a rule the rolls alone don't show (closest roll: FarWorldRole)."
+          "rule": "Read the strat\u0027s MonitorPositions: the spot follows a rule the rolls alone don\u0027t show (closest roll: FarWorldRole)."
         },
         "ShieldHealer": {
-          "rule": "Read the strat's MonitorPositions: the spot follows a rule the rolls alone don't show (closest roll: ArmHandedness)."
+          "rule": "Read the strat\u0027s MonitorPositions: the spot follows a rule the rolls alone don\u0027t show (closest roll: ArmHandedness)."
         },
         "MeleeDpsA": {
-          "rule": "Read the strat's MonitorPositions: the spot follows a rule the rolls alone don't show (closest roll: OmegaMonitorSide)."
+          "rule": "Read the strat\u0027s MonitorPositions: the spot follows a rule the rolls alone don\u0027t show (closest roll: OmegaMonitorSide)."
         },
         "PhysRangedDps": {
-          "rule": "Read the strat's MonitorPositions: the spot follows a rule the rolls alone don't show (closest roll: PlayerMonitorRole)."
+          "rule": "Read the strat\u0027s MonitorPositions: the spot follows a rule the rolls alone don\u0027t show (closest roll: PlayerMonitorRole)."
         },
         "MeleeDpsB": {
-          "rule": "Read the strat's MonitorPositions: the spot follows a rule the rolls alone don't show."
+          "rule": "Read the strat\u0027s MonitorPositions: the spot follows a rule the rolls alone don\u0027t show."
         },
         "CasterDps": {
-          "rule": "Read the strat's MonitorPositions: the spot follows a rule the rolls alone don't show (closest roll: NearWorldTetherIndex)."
+          "rule": "Read the strat\u0027s MonitorPositions: the spot follows a rule the rolls alone don\u0027t show (closest roll: NearWorldTetherIndex)."
         }
       },
       "tolerance": 2.5,
@@ -192,17 +192,17 @@
       "key": {
         "cls": "TopP5DeltaAi",
         "time": 40,
-        "line": 37
+        "line": 39
       },
       "title": "Monitor adjustment",
       "cue": "Twice-come Ruin on you",
       "rule": "Stand near waymark B, 15m east of the centre.",
       "roles": {
         "MeleeDpsB": {
-          "rule": "Read the strat's MonitorAdjustment: the spot follows a rule the rolls alone don't show (closest roll: SwivelCannonSide)."
+          "rule": "Read the strat\u0027s MonitorAdjustment: the spot follows a rule the rolls alone don\u0027t show (closest roll: SwivelCannonSide)."
         },
         "ShieldHealer": {
-          "rule": "Read the strat's MonitorAdjustment: the spot follows a rule the rolls alone don't show."
+          "rule": "Read the strat\u0027s MonitorAdjustment: the spot follows a rule the rolls alone don\u0027t show."
         },
         "MeleeDpsA": {
           "rule": "Stand near waymark D, 12m west of the centre."
@@ -215,11 +215,11 @@
       "key": {
         "cls": "TopP5DeltaAi",
         "time": 46,
-        "line": 38
+        "line": 40
       },
       "title": "Swivel dodge",
       "cue": "Twice-come Ruin on you",
-      "rule": "Read the strat's SwivelDodge: the spot follows a rule the rolls alone don't show (closest roll: ArmHandedness).",
+      "rule": "Read the strat\u0027s SwivelDodge: the spot follows a rule the rolls alone don\u0027t show (closest roll: ArmHandedness).",
       "tolerance": 2.5,
       "skip": false
     },
@@ -227,11 +227,11 @@
       "key": {
         "cls": "TopP5DeltaAi",
         "time": 50,
-        "line": 247
+        "line": 265
       },
       "title": "Rescue unsafe",
       "cue": "Swivel Cannon cast starts",
-      "rule": "Read the strat's RescueUnsafe: the spot follows a rule the rolls alone don't show.",
+      "rule": "Read the strat\u0027s RescueUnsafe: the spot follows a rule the rolls alone don\u0027t show.",
       "roles": {
         "MainTank": {
           "rule": "Go to 10m west of the centre."
@@ -253,23 +253,23 @@
       "key": {
         "cls": "TopP5DeltaAi",
         "time": 56,
-        "line": 40
+        "line": 42
       },
       "title": "Return to middle",
       "cue": "Thrice-come Ruin on you",
-      "rule": "Read the strat's ReturnToMiddle: the spot follows a rule the rolls alone don't show (closest roll: ArmHandedness).",
+      "rule": "Read the strat\u0027s ReturnToMiddle: the spot follows a rule the rolls alone don\u0027t show (closest roll: ArmHandedness).",
       "roles": {
         "MainTank": {
-          "rule": "Read the strat's ReturnToMiddle: the spot follows a rule the rolls alone don't show (closest roll: OmegaMonitorSide)."
+          "rule": "Read the strat\u0027s ReturnToMiddle: the spot follows a rule the rolls alone don\u0027t show (closest roll: OmegaMonitorSide)."
         },
         "OffTank": {
-          "rule": "Read the strat's ReturnToMiddle: the spot follows a rule the rolls alone don't show (closest roll: PlayerMonitorIndex)."
+          "rule": "Read the strat\u0027s ReturnToMiddle: the spot follows a rule the rolls alone don\u0027t show (closest roll: PlayerMonitorIndex)."
         },
         "ShieldHealer": {
-          "rule": "Read the strat's ReturnToMiddle: the spot follows a rule the rolls alone don't show (closest roll: OmegaMonitorSide)."
+          "rule": "Read the strat\u0027s ReturnToMiddle: the spot follows a rule the rolls alone don\u0027t show (closest roll: OmegaMonitorSide)."
         },
         "MeleeDpsB": {
-          "rule": "Depends on OmegaMonitorSide: Right → N 7m; Left → S 6m."
+          "rule": "Depends on OmegaMonitorSide: Right \u2192 N 7m; Left \u2192 S 6m."
         }
       },
       "tolerance": 2.5,
@@ -279,11 +279,11 @@
       "key": {
         "cls": "TopP5DeltaAi",
         "time": 56.5,
-        "line": 41
+        "line": 43
       },
       "title": "Tank forward",
       "cue": "Thrice-come Ruin on you",
-      "rule": "Depends on OmegaMonitorSide: Right → S 8m; Left → N 8m.",
+      "rule": "Depends on OmegaMonitorSide: Right \u2192 S 8m; Left \u2192 N 8m.",
       "tolerance": 2,
       "skip": false
     },
@@ -291,23 +291,23 @@
       "key": {
         "cls": "TopP5DeltaAi",
         "time": 61,
-        "line": 42
+        "line": 44
       },
       "title": "Break last tether",
       "cue": "Quickening Dynamis  on you",
-      "rule": "Read the strat's BreakLastTether: the spot follows a rule the rolls alone don't show (closest roll: OmegaMonitorSide).",
+      "rule": "Read the strat\u0027s BreakLastTether: the spot follows a rule the rolls alone don\u0027t show (closest roll: OmegaMonitorSide).",
       "roles": {
         "MainTank": {
           "rule": "Go to 5m north-west of the centre."
         },
         "PhysRangedDps": {
-          "rule": "Depends on OmegaMonitorSide: Right → NW 5m; Left → SE 5m."
+          "rule": "Depends on OmegaMonitorSide: Right \u2192 NW 5m; Left \u2192 SE 5m."
         },
         "MeleeDpsA": {
-          "rule": "Read the strat's BreakLastTether: the spot follows a rule the rolls alone don't show."
+          "rule": "Read the strat\u0027s BreakLastTether: the spot follows a rule the rolls alone don\u0027t show."
         },
         "CasterDps": {
-          "rule": "Read the strat's BreakLastTether: the spot follows a rule the rolls alone don't show."
+          "rule": "Read the strat\u0027s BreakLastTether: the spot follows a rule the rolls alone don\u0027t show."
         },
         "ShieldHealer": {
           "rule": "Go to 5m north-east of the centre."
