@@ -156,6 +156,11 @@ internal sealed class DamageEffect(VulnSpec vulns, Severity severity, Distributi
         for (var i = 0; i < hits.Count; i++)
         {
             var target = hits[i];
+            if (target is SimEnemy npc)
+            {
+                ctx.ShowDamage(npc, NpcDamageAmount, npc.SpawnConfig.IsHostile ? kind : DamageKind.Typeless);
+                continue;
+            }
             var (hit, reason) = split.Assign(ctx, hits, i, target);
             var hitSeverity = hit?.Severity ?? severity;
             var cause = DamageCheck.LethalCause(target, hit?.Vulns ?? vulns, hitSeverity, kind, ctx.Party);
@@ -163,6 +168,9 @@ internal sealed class DamageEffect(VulnSpec vulns, Severity severity, Distributi
             if (cause != null) ctx.Kill(target, Explain(reason, cause));
         }
     }
+
+    // NPCs have no HP in the sim: a shown number, never a kill.
+    private const uint NpcDamageAmount = 40_000;
 
     // `cause` "" kills with no explanation of its own.
     private static string? Explain(string? reason, string cause)

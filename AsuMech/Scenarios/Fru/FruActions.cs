@@ -13,6 +13,8 @@ namespace AsuMech.Scenarios.Fru;
 
 public static class FruActions
 {
+    private static readonly IEnemyActionEffect DamageFragment = OnNpcs(BNpcBaseId.FragmentOfFate, Damage());
+
     private static readonly VulnSpec VulnToMagic = VulnerableTo(StatusId.MagicVulnerabilityUp);
     private static readonly VulnSpec VulnToMagicFire = VulnToMagic.VulnerableTo(StatusId.FireResistanceDownII);
 
@@ -386,7 +388,7 @@ public static class FruActions
     public static readonly EnemyAction Burst = new(ActionId.Burst)
     {
         Cast = new() { AnimationLock = 2.1f },
-        Effects = [Damage(Lethal)],
+        Effects = [Damage(Lethal), DamageFragment],
         Timing = new() { DamageDelay = 0.79f },
     };
 
@@ -627,7 +629,7 @@ public static class FruActions
     public static readonly EnemyAction DarklitDragonsong = new(ActionId.DarklitDragonsong)
     {
         Cast = new() { AnimationLock = 3.1f },
-        Effects = [Damage()],
+        Effects = [Damage(), DamageFragment],
         Timing = new() { DamageDelay = 1.21f },
     };
 
@@ -640,7 +642,7 @@ public static class FruActions
 
     public static readonly EnemyAction BrightHungerDarklit = BrightHunger with
     {
-        Effects = [Damage(split: Stack(2)), AddLightsteeped],
+        Effects = [Damage(split: Stack(2)), AddLightsteeped, DamageFragment],
     };
 
     private static EnemyAction HallowedWings(uint actionId) => new(actionId)
@@ -702,7 +704,7 @@ public static class FruActions
     public static readonly EnemyAction CrystallizeTimeOracle = new(ActionId.CrystallizeTimeOracle)
     {
         Cast = new() { AnimationLock = 4.1f },
-        Effects = [Damage()],
+        Effects = [Damage(), DamageFragment],
         Timing = new() { DamageDelay = 1.15f },
     };
 
@@ -720,7 +722,7 @@ public static class FruActions
     public static readonly EnemyAction Maelstrom = new(ActionId.Maelstrom)
     {
         Cast = new() { AnimationLock = 1.1f },
-        Effects = [Damage(Lethal)],
+        Effects = [Damage(Lethal), DamageFragment],
         Timing = new() { DamageDelay = 0.93f },
     };
 
@@ -751,21 +753,21 @@ public static class FruActions
     public static readonly EnemyAction TidalLightFirst = new(ActionId.TidalLightFirst)
     {
         Cast = new() { AnimationLock = 2.1f },
-        Effects = [Damage(Lethal)],
+        Effects = [Damage(Lethal), DamageFragment],
         Timing = new() { DamageDelay = 0.93f },
     };
 
     public static readonly EnemyAction TidalLightRest = new(ActionId.TidalLightRest)
     {
         Cast = new() { AnimationLock = 2.1f },
-        Effects = [Damage(Lethal)],
+        Effects = [Damage(Lethal), DamageFragment],
         Timing = new() { DamageDelay = 0.93f },
     };
 
     public static readonly EnemyAction Quietus = new(ActionId.Quietus)
     {
         Cast = new() { AnimationLock = 1.1f },
-        Effects = [Damage()],
+        Effects = [Damage(), DamageFragment],
         Timing = new() { DamageDelay = 0.62f },
     };
 
@@ -789,7 +791,8 @@ public static class FruActions
                     ApplyStatus(StatusId.MagicVulnerabilityUp, 6f, delayToEffectResult: true)
             ),
             OnBehindFront(4, Damage()),
-            Knockback(KnockbackId.HallowedWings, 1.36f)
+            Knockback(KnockbackId.HallowedWings, 1.36f),
+            DamageFragment,
         ],
         Timing = new() { DamageDelay = 1.8f },
     };
