@@ -58,7 +58,7 @@ public sealed class ScenarioPicker
         Scenario = scenario;
         Solo = false;
         Waymark = waymarkMemory.GetValueOrDefault(scenario.Phase.Zone);
-        if (Waymark < 0 || Waymark >= scenario.Phase.Zone.WaymarkPresets.Count)
+        if (Waymark < 0 || Waymark >= ZoneWaymarks.For(scenario.Phase.Zone).Count)
             Waymark = 0;
         RecallStrat();
 
@@ -156,7 +156,7 @@ public sealed class ScenarioPicker
 
     public void SelectWaymark(int index)
     {
-        if (Scenario is null || index < 0 || index >= Scenario.Phase.Zone.WaymarkPresets.Count) return;
+        if (Scenario is null || index < 0 || index >= ZoneWaymarks.For(Scenario.Phase.Zone).Count) return;
         Waymark = index;
         waymarkMemory[Scenario.Phase.Zone] = index;
     }
@@ -173,7 +173,7 @@ public sealed class ScenarioPicker
         StratGroups(scenario).Count > 0 || scenario.AiStrats.Count > 1;
 
     public static bool HasWaymarkChoice(IScenario scenario) =>
-        scenario.Phase.Zone.WaymarkPresets.Count > 1;
+        ZoneWaymarks.For(scenario.Phase.Zone).Count > 1;
 
     // Indices into AiStrats of the selected region.
     public List<int> RegionStrats()

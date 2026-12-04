@@ -31,6 +31,8 @@ public class Configuration : IPluginConfiguration
     // finished recording is also sent to the active relay's /recordings when UploadRecordings is on.
     public bool AskToRecordPulls { get; set; } = true;
     public List<uint> RecordAlwaysTerritories { get; set; } = [];
+    // Waymark presets pasted in the setup's Waymarks row, kept as pasted and listed after the zone's own.
+    public List<ImportedWaymarks> ImportedWaymarks { get; set; } = [];
     public string PullRecordingsDir { get; set; } = "";
     public bool UploadRecordings { get; set; } = true;
     // A sent recording is deleted from disk unless this is on.
@@ -212,4 +214,10 @@ public class Configuration : IPluginConfiguration
     {
         Plugin.PluginInterface.SavePluginConfig(this);
     }
+}
+
+public sealed class ImportedWaymarks
+{
+    public uint Territory { get; set; }
+    public string Json { get; set; } = "";
 }

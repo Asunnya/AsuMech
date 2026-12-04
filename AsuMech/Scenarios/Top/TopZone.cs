@@ -45,7 +45,19 @@ public sealed class TopZone : IZone
     public Vector3 Origin => new(100f, 0f, 100f);
 
     public IReadOnlyList<WaymarkLayout> WaymarkPresets { get; } =
-        [new WaymarkLayout("Ring", Core.Game.WaymarkPresets.Ring(13.63f))];
+    [
+        new WaymarkLayout("Omega", [
+            new(WaymarkSlot.A,     new Vector3(  0f,     0f, -13f)),
+            new(WaymarkSlot.B,     new Vector3( 13f,     0f,   0f)),
+            new(WaymarkSlot.C,     new Vector3(  0f,     0f,  13f)),
+            new(WaymarkSlot.D,     new Vector3(-13f,     0f,   0f)),
+            new(WaymarkSlot.One,   new Vector3(  9.199f, 0f,  -9.2f)),
+            new(WaymarkSlot.Two,   new Vector3(  9.199f, 0f,   9.199f)),
+            new(WaymarkSlot.Three, new Vector3( -9.2f,   0f,   9.199f)),
+            new(WaymarkSlot.Four,  new Vector3( -9.2f,   0f,  -9.2f)),
+        ]),
+        new WaymarkLayout("Ring", Core.Game.WaymarkPresets.Ring(13.63f)),
+    ];
 
     public DutyInitData DutyInitData => TopReplayData.DutyInitData;
 

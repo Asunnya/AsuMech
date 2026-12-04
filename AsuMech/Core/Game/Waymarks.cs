@@ -38,3 +38,45 @@ public static class WaymarkPresets
         return ring;
     }
 }
+
+// A preset as waymark plugins export it: one object per slot, in world coordinates.
+public static class WaymarkPresetImport
+{
+    // Past this from the arena's centre the preset belongs to another arena.
+    private const float MaxReach = 60f;
+
+    public static WaymarkLayout? Parse(string json, Vector3 origin, out string error)
+    {
+        error = "";
+        System.Text.Json.JsonDocument doc;
+        try { doc = System.Text.Json.JsonDocument.Parse(json); }
+        catch (System.Text.Json.JsonException) { error = "The clipboard has no waymark preset."; return null; }
+        using (doc)
+        {
+            var root = doc.RootElement;
+            if (root.ValueKind != System.Text.Json.JsonValueKind.Object) { error = "The clipboard has no waymark preset."; return null; }
+            var markers = new List<Waymark>();
+            foreach (var slot in Enum.GetValues<WaymarkSlot>())
+            {
+                if (!root.TryGetProperty(slot.ToString(), out var mark) || mark.ValueKind != System.Text.Json.JsonValueKind.Object) continue;
+                if (mark.TryGetProperty("Active", out var active) && active.ValueKind == System.Text.Json.JsonValueKind.False) continue;
+                if (!Number(mark, "X", out var x) || !Number(mark, "Z", out var z)) continue;
+                Number(mark, "Y", out var y);
+                var offset = new Vector3(x, y, z) - origin;
+                if (new Vector2(offset.X, offset.Z).Length() > MaxReach) { error = "That preset is for another arena."; return null; }
+                markers.Add(new Waymark(slot, offset));
+            }
+            if (markers.Count == 0) { error = "The clipboard has no waymark preset."; return null; }
+            var name = root.TryGetProperty("Name", out var n) && n.ValueKind == System.Text.Json.JsonValueKind.String && n.GetString() is { Length: > 0 } s ? s : "Imported";
+            return new WaymarkLayout(name, markers);
+        }
+    }
+
+    private static bool Number(System.Text.Json.JsonElement mark, string key, out float value)
+    {
+        value = 0f;
+        if (!mark.TryGetProperty(key, out var v) || v.ValueKind != System.Text.Json.JsonValueKind.Number) return false;
+        value = (float)v.GetDouble();
+        return true;
+    }
+}

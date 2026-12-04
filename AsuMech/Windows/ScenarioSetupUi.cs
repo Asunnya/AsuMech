@@ -1,4 +1,6 @@
 using System.Collections.Generic;
+using System.Linq;
+using AsuMech.Core.Game;
 using AsuMech.Core.Game.Ai;
 using AsuMech.Core.Game.Party;
 using AsuMech.Scenarios;
@@ -82,24 +84,66 @@ internal static class ScenarioSetupUi
     }
 
     // Changing it while a scenario is loaded re-places the markers immediately.
-    internal static void DrawWaymarkSelector(ScenarioPicker picker)
+    internal static void DrawWaymarkSelector(ScenarioPicker picker, bool guest)
     {
         if (picker.Scenario is not { } scenario) return;
-        var presets = scenario.Phase.Zone.WaymarkPresets;
-        if (presets.Count <= 1) return;
+        var zone = scenario.Phase.Zone;
+        var presets = ZoneWaymarks.For(zone);
+        if (guest && presets.Count <= 1) return;
 
         var labels = new string[presets.Count];
         for (var i = 0; i < presets.Count; i++) labels[i] = presets[i].Name;
 
         SettingsGrid.Row("Waymarks:");
+        ImGui.BeginDisabled(guest);
         ImGui.SetNextItemWidth(DropdownWidth * ImGuiHelpers.GlobalScale);
         var waymark = picker.Waymark;
-        if (ImGui.Combo("##waymarks", ref waymark, labels, labels.Length))
+        if (ImGui.Combo("##waymarks", ref waymark, labels, labels.Length)) Choose(picker, waymark);
+        ImGui.SameLine();
+        if (ImGui.Button("Paste##waymarks")) Import(picker, zone);
+        if (ImGui.IsItemHovered())
+            ImGui.SetTooltip("Adds the waymark preset in your clipboard (JSON, as waymark preset plugins copy it) to this arena's list.");
+        if (ZoneWaymarks.IsImported(zone, picker.Waymark))
         {
-            picker.SelectWaymark(waymark);
-            if (Plugin.Game.World.Map.IsInInstance)
-                Plugin.Game.World.PlaceWaymarks(presets[waymark].Markers);
+            ImGui.SameLine();
+            if (ImGui.Button("Remove##waymarks")) Remove(picker, zone);
         }
+        ImGui.EndDisabled();
+        if (importError.Length > 0) ImGui.TextDisabled(importError);
+    }
+
+    private static string importError = "";
+
+    private static void Choose(ScenarioPicker picker, int index)
+    {
+        picker.SelectWaymark(index);
+        var presets = ZoneWaymarks.For(picker.Scenario!.Phase.Zone);
+        if (Plugin.Game.World.Map.IsInInstance && index >= 0 && index < presets.Count)
+            Plugin.Game.World.PlaceWaymarks(presets[index].Markers);
+    }
+
+    private static void Import(ScenarioPicker picker, IZone zone)
+    {
+        var json = ImGui.GetClipboardText() ?? "";
+        if (WaymarkPresetImport.Parse(json, zone.Origin, out var error) is null)
+        {
+            importError = error;
+            return;
+        }
+        importError = "";
+        Plugin.Config.ImportedWaymarks.Add(new ImportedWaymarks { Territory = zone.TerritoryId, Json = json });
+        Plugin.Config.Save();
+        Choose(picker, ZoneWaymarks.For(zone).Count - 1);
+    }
+
+    private static void Remove(ScenarioPicker picker, IZone zone)
+    {
+        var nth = picker.Waymark - zone.WaymarkPresets.Count;
+        var mine = Plugin.Config.ImportedWaymarks.Where(w => w.Territory == zone.TerritoryId).ToList();
+        if (nth < 0 || nth >= mine.Count) return;
+        Plugin.Config.ImportedWaymarks.Remove(mine[nth]);
+        Plugin.Config.Save();
+        Choose(picker, 0);
     }
 
     internal static void DrawSetupGrid(ScenarioPicker picker, bool inSession, bool guest)
@@ -107,7 +151,7 @@ internal static class ScenarioSetupUi
         if (!SettingsGrid.Begin("##scenario-setup-grid")) return;
         if (!inSession) DrawRoleSelector(picker);
         DrawStratSelector(picker, guest);
-        DrawWaymarkSelector(picker);
+        DrawWaymarkSelector(picker, guest);
         SettingsGrid.End();
     }
 }

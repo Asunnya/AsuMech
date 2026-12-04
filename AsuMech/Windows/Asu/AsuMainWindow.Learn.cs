@@ -183,7 +183,7 @@ public sealed partial class AsuMainWindow
         var pos = ImGui.GetCursorScreenPos();
         var center = pos + new Vector2(size * 0.5f);
         var draw = ImGui.GetWindowDrawList();
-        var presets = scenario.Phase.Zone.WaymarkPresets;
+        var presets = ZoneWaymarks.For(scenario.Phase.Zone);
         var markers = presets.Count > 0 ? presets[Math.Clamp(Picker.Waymark, 0, presets.Count - 1)].Markers : [];
         var extent = markers.Count > 0 ? markers.Max(m => new Vector2(m.Offset.X, m.Offset.Z).Length()) + ArenaMarginYalms : 20f;
         var yalm = size * 0.5f / extent;

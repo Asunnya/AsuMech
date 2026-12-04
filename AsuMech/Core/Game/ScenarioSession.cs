@@ -303,7 +303,7 @@ public sealed class ScenarioSession
     // The selected preset, or [0] as the default.
     private static IReadOnlyList<Waymark> ResolveWaymarks(IZone zone, int selectedWaymark)
     {
-        var presets = zone.WaymarkPresets;
+        var presets = ZoneWaymarks.For(zone);
         if (selectedWaymark >= 0 && selectedWaymark < presets.Count)
             return presets[selectedWaymark].Markers;
         return presets[0].Markers;

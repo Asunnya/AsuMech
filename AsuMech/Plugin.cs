@@ -1,5 +1,6 @@
 using System;
 using System.Diagnostics;
+using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
 using AsuMech.Core;
@@ -110,6 +111,11 @@ public sealed class Plugin : IAsyncDalamudPlugin
             Config = imported ?? PluginInterface.GetPluginConfig() as Configuration ?? new Configuration();
             if (imported != null) Config.Save();
             if (Config.MigrateLayout()) Config.Save();
+            ZoneWaymarks.Imported = zone => Config.ImportedWaymarks
+                .Where(w => w.Territory == zone.TerritoryId)
+                .Select(w => WaymarkPresetImport.Parse(w.Json, zone.Origin, out _))
+                .OfType<WaymarkLayout>()
+                .ToList();
 
             LogManager = new LogManager();
             if (Config.EnableEventLogging) LogManager.Open();
