@@ -387,6 +387,7 @@ public sealed class DsrP4EyesScenario : IScenario
         state.DiveTargets[dive].Clear();
         state.DiveTargets[dive].AddRange(picks);
         var hits = new HashSet<SimCharacter>();
+        var splashed = new Dictionary<SimCharacter, Vector3>();
         foreach (var role in picks)
         {
             if (party.Get(role) is not { } target) continue;
@@ -399,7 +400,10 @@ public sealed class DsrP4EyesScenario : IScenario
                 world.Events.Add(EffectCarrierLinger, () => diver.SetVisible(false));
             }
             foreach (var hit in party.Find.InsideCircle(at, MirageDiveRadius))
+            {
                 hits.Add(hit);
+                if (hit != target) splashed[hit] = at;
+            }
         }
         foreach (var hit in hits.Where(h => h.IsAlive()).ToList())
         {
@@ -410,6 +414,7 @@ public sealed class DsrP4EyesScenario : IScenario
             }
             damage.ApplyDamage(hit, DiveDamage, ActionId.MirageDive, "dive", lethal: false);
             hit.AddStatus(StatusId.PiercingResistanceDown, PiercingResistanceDownSeconds);
+            if (splashed.TryGetValue(hit, out var from) && !picks.Any(r => party.Get(r) == hit)) hit.Knockback(from, KnockbackId.DiveSplash);
         }
     }
 

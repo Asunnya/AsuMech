@@ -252,6 +252,7 @@ public sealed class DsrP3NidhoggScenario : IScenario
         var towers = state.DiveTowers[line - 1];
         towers.Clear();
         var hits = new Dictionary<SimCharacter, int>();
+        var splashed = new Dictionary<SimCharacter, Vector3>();
         foreach (var role in state.Line(line))
         {
             if (party.Get(role) is not { } member || !member.IsAlive()) continue;
@@ -266,7 +267,10 @@ public sealed class DsrP3NidhoggScenario : IScenario
             diveTowerCasters[line - 1].Add(diver);
             PlayEffect(diver, DiveAction(arrow), 1.1f, target: member.GameObjectId, at: at);
             foreach (var hit in party.Find.InsideCircle(at, DiveTowerRadius))
+            {
                 hits[hit] = hits.GetValueOrDefault(hit) + 1;
+                if (hit != member) splashed[hit] = at;
+            }
         }
         foreach (var (hit, count) in hits)
         {
@@ -278,6 +282,7 @@ public sealed class DsrP3NidhoggScenario : IScenario
             damage.ApplyDamage(hit, DiveDamage, ActionId.DarkHighJump, "dive", lethal: false);
             hit.AddStatus(StatusId.FireResistanceDownII, FireResistanceDownSeconds);
             hit.AddStatus(StatusId.PhysicalVulnerabilityUp, DiveVulnerabilitySeconds);
+            if (splashed.TryGetValue(hit, out var from)) hit.Knockback(from, KnockbackId.DiveSplash);
         }
     }
 
