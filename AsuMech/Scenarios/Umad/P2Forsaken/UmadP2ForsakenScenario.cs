@@ -129,12 +129,23 @@ public sealed class UmadP2ForsakenScenario : IMultiplayerReplayable
     {
         
         world.Events.Add(11.04f, () => party.ForEachActive(p => p.AddStatus(StatusId.SpellsTrouble, duration: 999f, stacks: (ushort)4, overrideStacks: true)));
-        world.Events.Add(11.04f, () => party.ForEachActive(p => p.AddStatus(StatusId.Unknown13DC)));
     }
 
     private void Run_PlayerLockons()
     {
-        world.Events.Add(11.04f, () => party.ForEachActive(c => c.AttachLockonVfx(state.Lockons[((ISimPartyMember)c).Role]))); 
+        world.Events.Add(11.04f, () => party.ForEachActive(c =>
+        {
+            var lockon = state.Lockons[((ISimPartyMember)c).Role];
+            c.AttachLockonVfx(lockon);
+            MarkStackHolder(c, lockon);
+        }));
+    }
+
+    // 13DC rides with the stack lockon: it lands with each stack marker and goes when the marker does.
+    private static void MarkStackHolder(SimCharacter member, uint lockon)
+    {
+        if (lockon == LockonId.ForsakenStack) member.AddStatus(StatusId.Unknown13DC);
+        else member.RemoveStatus(StatusId.Unknown13DC);
     }
 
     public void OnActionResolved(ActionResolved resolved)
@@ -218,6 +229,7 @@ public sealed class UmadP2ForsakenScenario : IMultiplayerReplayable
         soaker.AddStatus(StatusId.SpellsTrouble, duration: 999f, stacks: -1);
         state.Lockons[role] = soaker.HasStatus(StatusId.SpellsTrouble) ? lockon : 0;
         if (state.Lockons[role] != 0) soaker.AttachLockonVfx(lockon);
+        MarkStackHolder(soaker, state.Lockons[role]);
         DiagnosticLog.Info($"Lockon reassignment {role}={state.Lockons[role]}");
     }
     
