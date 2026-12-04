@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using AsuMech.Core;
 using AsuMech.Core.EnemyActions;
 using AsuMech.Core.SimObjects;
@@ -40,11 +41,13 @@ public static class UmadActions
     public static readonly EnemyAction DoubleTroubleTrapStack = new(UmadConstants.ActionId.DoubleTroubleTrapStack)
     {
         Cast = new() { AnimationLock = 1.1f, FaceTarget = false },
+        // Centred on its holder, who isn't hit.
+        Area = new() { AdjustTargets = (ctx, hits) => hits.Where(h => h != ctx.Target).ToList() },
         Effects =
         [
-            Damage(MagicVulns, split: Stack(4)),
-            OnOthers(MagicVulnerabilityUp),
-            OnOthers(Knockback(UmadConstants.KnockbackId.DoubleTroubleTrapStack, knockbackDelay: 0.70f)),
+            Damage(MagicVulns, split: Stack(3)),
+            MagicVulnerabilityUp,
+            Knockback(UmadConstants.KnockbackId.DoubleTroubleTrapStack, knockbackDelay: 0.70f),
         ],
         Timing = new() { DamageDelay = 0.64f },
     };
@@ -453,8 +456,7 @@ public static class UmadActions
             [
                 Damage(VulnerableTo(lethalWound).ProtectedBy(cleansedBy), kindOverride: DamageKind.Typeless),
                 OnHavingStatus(lethalWound, RemoveStatus(cleansedBy)),
-                RemoveStatus(UmadConstants.StatusId.WhiteWound),
-                RemoveStatus(UmadConstants.StatusId.BlackWound),
+                RemoveStatus(OtherWound(wound), atImpact: true),
                 ApplyStatus(wound, 0f, delayToEffectResult: true),
             ],
             Timing = new() { DamageDelay = 0.48f },
