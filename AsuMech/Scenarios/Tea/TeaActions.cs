@@ -75,13 +75,12 @@ public static class TeaActions
         DeathExplanation = "Living Liquid and Liquid Hand were together",
     };
 
-    // Lethal short of an invuln, under which the MT may take the first one. UNVERIFIED: its knockback, never seen
-    // land, is left out.
+    // Lethal short of an invuln, under which the MT may take the first one and still be thrown 30y.
     public static readonly EnemyAction ProteanWaveTornadoVisible = new(ActionId.ProteanWaveTornadoVisible)
     {
         Cast = new() { AnimationLock = 2.1f },
         Area = ProteanCone,
-        Effects = [LethalShortOfAnInvuln(Water), WaterResistanceDown],
+        Effects = [LethalShortOfAnInvuln(Water), WaterResistanceDown, Knockback(KnockbackId.ProteanWave, ignoresKbi: false)],
         Timing = new() { DamageDelay = 1.10f },
     };
 

@@ -414,6 +414,7 @@ public static class TeaConstants
     {
         public const uint AlphaSword = 2;
         public const uint SuperBlasstyCharge = 3;
+        public const uint ProteanWave = 5;
     }
 
     // InstanceContentTextData rows.
