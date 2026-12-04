@@ -225,13 +225,12 @@ public static class M12sActions
         DeathExplanation = "the dragon heads cleave half the room each, one side then the other",
     };
 
-    // UNVERIFIED: the push distance and speed.
     public const float RaptorKnucklesPush = 30f;
 
     public static readonly EnemyAction RaptorKnuckles = new(ActionId.RaptorKnucklesKnockback)
     {
         Cast = new() { AnimationLock = 0.6f, FaceTarget = false },
-        Effects = [Push(RaptorKnucklesPush, 30f)],
+        Effects = [Push(RaptorKnucklesPush, 60f)],
         Timing = new() { DamageDelay = 0.2f },
     };
 
