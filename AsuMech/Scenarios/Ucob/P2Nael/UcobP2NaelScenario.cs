@@ -444,7 +444,7 @@ public sealed class UcobP2NaelScenario : ISectionedScenario
         PlayEffect(boss, ActionId.RavenDive, 1.1f, target: target.GameObjectId, at: target.Position, hits: [target]);
         damage.ApplyDamage(target, 0.2f, ActionId.RavenDive, "Raven Dive", lethal: false);
         foreach (var hit in AliveMembers().Where(m => !ReferenceEquals(m, target) && Vector2.Distance(Flat(m.Position), Flat(target.Position)) <= State.RavenDiveRadius).ToList())
-            hit.Knockback(target.Position, HeavensfallKnockback);
+            hit.Knockback(target.Position, RavenDiveSplashKnockback);
     }
 
     private void Iceball(PartyRole role)

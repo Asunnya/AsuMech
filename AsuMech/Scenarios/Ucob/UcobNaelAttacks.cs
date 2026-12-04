@@ -60,7 +60,7 @@ public static class UcobNaelAttacks
         }
     }
 
-    // UNVERIFIED: whoever else it lands on is knocked back like Heavensfall.
+    // Anyone else under it is thrown 50y, into the death wall.
     private static void RavenDive(SimParty party, DamageSolver damage, SimEnemy nael, SimCharacter? target)
     {
         if (target == null || !target.IsAlive()) return;
@@ -68,7 +68,7 @@ public static class UcobNaelAttacks
         UcobSim.PlayEffect(nael, ActionId.RavenDive, 1.1f, target: target.GameObjectId, at: target.Position);
         damage.ApplyDamage(target, 0.2f, ActionId.RavenDive, "Raven Dive", lethal: false);
         foreach (var hit in UcobSim.AliveMembers(party).Where(m => !ReferenceEquals(m, target) && Distance(m, target.Position) <= RavenDiveRadius).ToList())
-            hit.Knockback(target.Position, HeavensfallKnockback);
+            hit.Knockback(target.Position, RavenDiveSplashKnockback);
     }
 
     public static void BahamutsClaw(DamageSolver damage, SimEnemy? nael, SimCharacter? tank)

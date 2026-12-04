@@ -139,6 +139,7 @@ public class UcobConstants
     }
 
     public const uint HeavensfallKnockback = 115;
+    public const uint RavenDiveSplashKnockback = 111;
 
     public class LockonId
     {

@@ -118,10 +118,9 @@ public static class UcobActions
         DeathExplanation = "outside Nael's melee range for Lunar Dynamo (\"hallowed moon\": get in)",
     };
 
-    // UNVERIFIED: whoever else it lands on is knocked back like Heavensfall.
     public static readonly EnemyAction RavenDive = new(ActionId.RavenDive)
     {
-        Effects = [OnTarget(Damage()), OnOthers(Knockback(HeavensfallKnockback))],
+        Effects = [OnTarget(Damage()), OnOthers(Knockback(RavenDiveSplashKnockback))],
     };
 
     // UNVERIFIED: a second player under one kills both.
