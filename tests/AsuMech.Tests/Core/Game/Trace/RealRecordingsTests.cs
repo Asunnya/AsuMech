@@ -86,6 +86,7 @@ public class RealRecordingsTests
     {
         var first = Sim(scenarioType, 1).Select(CastRow.From).OfType<CastRow>().MinBy(c => c.T);
         Assume.That(first, Is.Not.Null, "the scenario casts nothing");
+        var span = Sim(scenarioType, 1).Select(CastRow.From).OfType<CastRow>().Max(c => c.T) - first!.T;
         var pulls = Recording.Pulls(Load(file), splitOnWipes: true);
         var played = 0;
         var problems = new List<string>();
@@ -93,9 +94,12 @@ public class RealRecordingsTests
         {
             var real = pulls[pull];
             if (!real.Select(CastRow.From).OfType<CastRow>().Any(c => c.IsEnemy && c.ActionId == first!.ActionId)) continue;
-            var realEnd = real.Max(SimTimeline.Time);
-            var best = Seeds.Select(seed => Judge(seed, ReplayDiff.Compare(Sim(scenarioType, seed), real), realEnd))
-                .OrderBy(j => j.Missing.Count).ThenBy(j => j.Drifted.Count).ThenBy(j => Array.IndexOf(Seeds, j.Seed)).First();
+            // A wiped pull's rows run on after the bosses stop; their last action is as far as it lived.
+            var realEnd = real.Select(CastRow.From).OfType<CastRow>().Where(c => c.IsEnemy).Max(c => c.T);
+            // A stretch the fight plays twice (Paradise Regained I and II) opens the same way: try each opening.
+            var openings = Openings(real, first!.ActionId, span);
+            var best = openings.SelectMany(t0 => Seeds.Select(seed => Judge(seed, ReplayDiff.Compare(Sim(scenarioType, seed), real, t0, PairWindow), realEnd)))
+                .OrderBy(j => j.Missing.Count).ThenBy(j => j.Drifted.Count).ThenByDescending(j => j.Diff.Matched.Count).ThenBy(j => Array.IndexOf(Seeds, j.Seed)).First();
             var reached = best.Diff.Matched.Count + best.Missing.Count;
             if (best.Diff.AlignedOn is null || best.Diff.Matched.Count < reached * RecordingParityRun.MinMatchedShare) continue;
 
@@ -111,6 +115,15 @@ public class RealRecordingsTests
 
     private sealed record Verdict(int Seed, ReplayDiff Diff, List<CastRow> Missing, List<string> Drifted, float Shift);
 
+    // The same cast lands up to ~0.25 s either side of its median from pull to pull; a sim error drifts further.
+    private const float Slack = 0.4f;
+
+    // Narrower than the default: rolled variants a few seconds apart (Fall of Faith's tethers) pair with the wrong one.
+    private const float PairWindow = 2f;
+
+    // One copy per player an action targets: a pull with someone dead or out of reach makes fewer.
+    private const float SameVolley = 0.1f;
+
     // A cast the sim makes after the recorded pull ended (a wipe) is one the pull never lived to see.
     // A rolled variant (a lie, the other side) is another action of the same name, cast at the same time.
     // Drift is measured from the pull's median offset: one late anchor cast would shift every other.
@@ -118,18 +131,42 @@ public class RealRecordingsTests
     {
         var dts = diff.Matched.Select(m => m.Dt).Order().ToList();
         var shift = dts.Count == 0 ? 0f : dts[dts.Count / 2];
-        var drifted = diff.Matched.Where(m => Math.Abs(m.Dt - shift) > ReplayDiff.DefaultSlack).Select(m => $"{m.Sim.Name} {m.Dt - shift:+0.00;-0.00}").ToList();
+        var drifted = diff.Matched.Where(m => Math.Abs(m.Dt - shift) > Slack).Select(m => $"{m.Sim.Name} {m.Dt - shift:+0.00;-0.00}").ToList();
         var unpaired = diff.RealOnly.ToList();
         var missing = new List<CastRow>();
         foreach (var sim in diff.SimOnly.Where(c => c.IsEnemy && c.T + diff.Offset <= realEnd))
         {
-            var variant = unpaired.Where(r => r.Name.Length > 0 && r.Name == sim.Name && Math.Abs(r.T - sim.T - diff.Offset) <= ReplayDiff.DefaultWindow)
+            if (diff.Matched.Any(m => m.Sim.ActionId == sim.ActionId && Math.Abs(m.Sim.T - sim.T) <= SameVolley)) continue;
+            if (CutShort(diff, sim)) continue;
+            var variant = unpaired.Where(r => SameName(r.ActionId, sim.ActionId) && Math.Abs(r.T - sim.T - diff.Offset) <= PairWindow)
                 .MinBy(r => Math.Abs(r.T - sim.T - diff.Offset));
             if (variant is null) { missing.Add(sim); continue; }
             unpaired.Remove(variant);
             var dt = variant.T - sim.T - diff.Offset - shift;
-            if (Math.Abs(dt) > ReplayDiff.DefaultSlack) drifted.Add($"{sim.Name} {dt:+0.00;-0.00}");
+            if (Math.Abs(dt) > Slack) drifted.Add($"{sim.Name} {dt:+0.00;-0.00}");
         }
         return new(seed, diff, missing, drifted, shift);
+    }
+
+    // Casts of the opening action at least a whole stretch apart; repeats inside one stretch aren't openings.
+    private static List<float> Openings(List<Dictionary<string, string>> real, uint actionId, float span)
+    {
+        var openings = new List<float>();
+        foreach (var t in real.Select(CastRow.From).OfType<CastRow>().Where(c => c.IsEnemy && c.ActionId == actionId).Select(c => c.T).Order())
+            if (openings.Count == 0 || t - openings[^1] > span) openings.Add(t);
+        return openings;
+    }
+
+    private static readonly DataminingGameData Data = new(new FakeRsvFunctions());
+
+    // Recordings come from clients in any language; the sheet's name is the same for both.
+    private static bool SameName(uint a, uint b)
+        => Data.Action(a)?.Name is { Length: > 0 } name && name == Data.Action(b)?.Name;
+
+    // A repeating action the sim keeps casting after the pull's last one: a kill ended it early, and the sim has no HP.
+    private static bool CutShort(ReplayDiff diff, CastRow sim)
+    {
+        var real = diff.Matched.Where(m => m.Sim.ActionId == sim.ActionId).ToList();
+        return real.Select(m => m.Sim.T).Distinct().Count() >= 2 && real.All(m => m.Sim.T < sim.T);
     }
 }

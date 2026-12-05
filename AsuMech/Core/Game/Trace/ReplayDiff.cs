@@ -21,7 +21,7 @@ public static class Recording
 
     // One recording holds a whole lockout; a pull starts at each `duty start` row, and with
     // splitOnWipes also, where the client logged no start, at the first `combat start` after a
-    // `duty wipe`. Rows before the first start (zone-in spawns, the first pull's snapshot) belong to
+    // `duty wipe`, or at its first enemy cast when no combat row came. Rows before the first start (zone-in spawns, the first pull's snapshot) belong to
     // the first pull.
     public static List<List<Dictionary<string, string>>> Pulls(IReadOnlyList<Dictionary<string, string>> rows, bool splitOnWipes = false)
     {
@@ -32,7 +32,7 @@ public static class Recording
         {
             var kind = row.GetValueOrDefault("kind");
             var id = row.GetValueOrDefault("id");
-            var starts = kind == "duty" && id == "start" || splitOnWipes && kind == "combat" && id == "start" && wiped;
+            var starts = kind == "duty" && id == "start" || splitOnWipes && wiped && (kind == "combat" && id == "start" || CastRow.From(row) is { IsEnemy: true });
             if (kind == "duty" && id == "wipe") wiped = true;
             else if (starts) wiped = false;
             if (starts && current.Any(r => r.GetValueOrDefault("kind") is "cast" or "ability"))
