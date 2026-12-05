@@ -104,6 +104,7 @@ public sealed class DsrP6DoubleDragonsScenario : IScenario
     // UNVERIFIED: how few may share Akh Afah before it kills.
     private const int AkhAfahMinimum = 3;
     private const float AkhAfahDamage = 0.6f;
+    private const float AkhAfahVulnSeconds = 2.9f;
     private const float WingsHalfWidth = 11f;
     private const float WingsLength = 50f;
     private const float PlumeRadius = 10f;
@@ -469,7 +470,7 @@ public sealed class DsrP6DoubleDragonsScenario : IScenario
         }
     }
 
-    // UNVERIFIED: never seen in the logs; each orb has to land on both tanks.
+    // Each orb has to land on both tanks.
     private void SharedOrb(SimEnemy? dragon, uint actionId, PartyRole tankRole)
     {
         if (party.Get(tankRole) is not { } tank || !tank.IsAlive()) return;
@@ -558,7 +559,11 @@ public sealed class DsrP6DoubleDragonsScenario : IScenario
             {
                 if (hits[hit] > 1) hit.Die(action, "stood in both Akh Afah stacks");
                 else if (inside.Count < AkhAfahMinimum) hit.Die(action, "Akh Afah not shared by a light party");
-                else damage.ApplyDamage(hit, AkhAfahDamage, action, "Akh Afah", lethal: false);
+                else
+                {
+                    damage.ApplyDamage(hit, AkhAfahDamage, action, "Akh Afah", lethal: false);
+                    hit.AddStatus(StatusId.MagicVulnerabilityUp, AkhAfahVulnSeconds);
+                }
             }
     }
 

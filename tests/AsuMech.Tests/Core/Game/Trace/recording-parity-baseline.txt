@@ -1,3 +1,6 @@
 # Differences from the recordings a scenario keeps on purpose: <Scenario>\t<finding key>\t<why>.
 # RealRecordingParityTests fails on a HARD finding not listed here and on a listed one that no longer shows.
 TopP6AlphaOmegaScenario	31670 status 3532	The scenario puts Magic Number on each survivor itself, 1.96s after the hit as retail's status lands, outside the 1s that pairs a status wave with its volley; running out still kills.
+DsrP6DoubleDragonsScenario	27959 status 2899	Ice Breath lists Freezing in its hit, but taken with a Flame Breath it cancels at once and the client never gets it; the sim leaves Freezing only on a player hit by ice alone, and that still kills.
+DsrP6DoubleDragonsScenario	27962 status 2901	Holy Orb lists Sustained Light Damage in its hit, but no recording ever shows the status reaching the client.
+TeaP2BjCcScenario	18490 not-lethal	Eternal Darkness is the enrage after the robots should be dead; the sim has no boss HP to beat it, so it stays a cast that never lands.
