@@ -45,7 +45,7 @@ public class FruP2DiamondDustScenarioTests
     [Test]
     public void StayingOutForScytheKickDies()
         => DiamondDust(MainTank, o => o.Axe = false)
-            .TeleportAt(20.4f, to: new(0, 15))
+            .TeleportAt(20.1f, to: new(0, 15))
             .ShouldKill(ActionId.ScytheKick, MainTank);
 
     // Wave 1's hit lands after Heavenly Strike has pushed anyone on its spots off the arena.
