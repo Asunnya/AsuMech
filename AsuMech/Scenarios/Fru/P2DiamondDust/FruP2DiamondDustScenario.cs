@@ -55,9 +55,9 @@ public sealed class FruP2DiamondDustScenario : IMultiplayerReplayable
         world.Events.Add(8.33f, ShowMirror);
         world.Events.Add(11.15f, () => world.Map.AddEffect(MapEffect.DiamondDustEnd, MapEffect.DiamondDust));
         world.Events.Add(14.65f, () => DropIcicles(0));
+        world.Events.Add(14.67f, () => { if (!state.Axe) ScytheKick(); });
         world.Events.Add(14.78f, () => mirror?.TurnTo(MathF.PI));
-        world.Events.Add(14.95f, () => mirror?.VoiceLine(state.Axe ? VoiceLineId.AxeKick : VoiceLineId.ScytheKick));
-        world.Events.Add(14.95f, () => mirror?.Cast(state.Axe ? Actions.AxeKick : Actions.ScytheKick));
+        world.Events.Add(14.95f, () => { if (state.Axe) AxeKick(); });
         world.Events.Add(15.13f, () => usurper?.SetTargetable(false));
         world.Events.Add(15.13f, MarkFrigidStones);
         world.Events.Add(15.22f, () => usurper?.PlayActionTimeline(TimelineId.UsurperHide));
@@ -140,6 +140,18 @@ public sealed class FruP2DiamondDustScenario : IMultiplayerReplayable
         foreach (var role in Enum.GetValues<PartyRole>())
             if (state.Marked(role) && world.Party.Get(role) is { } member && member.IsAlive())
                 member.AttachLockonVfx(LockonId.FrigidStone);
+    }
+
+    private void ScytheKick()
+    {
+        mirror?.VoiceLine(VoiceLineId.ScytheKick);
+        mirror?.Cast(Actions.ScytheKick);
+    }
+
+    private void AxeKick()
+    {
+        mirror?.VoiceLine(VoiceLineId.AxeKick);
+        mirror?.Cast(Actions.AxeKick);
     }
 
     private void DropIcicles(int wave)

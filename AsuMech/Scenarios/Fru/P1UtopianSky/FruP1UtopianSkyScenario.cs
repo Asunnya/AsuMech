@@ -47,18 +47,18 @@ public sealed class FruP1UtopianSkyScenario : IScenario
         world.Events.Add(10.05f, () => { if (fatebreaker is { } boss) FruCyclonicBreak.Bait(world, boss, state.CyclonicFire); });
         world.Events.Add(15.01f, MarkPowderMark);
         world.Events.Add(15.01f, () => fatebreaker?.Cast(Actions.PowderMarkTrail, world.Party.Get(PartyRole.MainTank)));
-        world.Events.Add(26.5f, SayBattleTalk);
-        world.Events.Add(26.5f, () => fatebreaker?.Cast(state.UtopianFire ? ActionId.UtopianSkyFire : ActionId.UtopianSkyLightning, animationLock: 3.1f));
-        world.Events.Add(30.6f, () => fatebreaker?.SetTargetable(false));
-        world.Events.Add(30.6f, () => world.Map.SetWeather(WeatherId.Fog, 3f));
-        world.Events.Add(31.2f, () => fatebreaker?.FadeOut());
-        world.Events.Add(33.59f, SpawnImages);
-        world.Events.Add(35.79f, CastBlastingZones);
+        world.Events.Add(26.76f, SayBattleTalk);
+        world.Events.Add(26.76f, () => fatebreaker?.Cast(state.UtopianFire ? ActionId.UtopianSkyFire : ActionId.UtopianSkyLightning, animationLock: 3.1f));
+        world.Events.Add(30.74f, () => fatebreaker?.SetTargetable(false));
+        world.Events.Add(30.74f, () => world.Map.SetWeather(WeatherId.Fog, 3f));
+        world.Events.Add(31.34f, () => fatebreaker?.FadeOut());
+        world.Events.Add(33.74f, SpawnImages);
+        world.Events.Add(35.94f, CastBlastingZones);
         world.Events.Add(41f, FadeIdleImages);
-        world.Events.Add(44.9f, BlastingZones);
-        world.Events.Add(45.58f, SinboundElement);
-        world.Events.Add(46.5f, () => images.ForEach(image => image.FadeOut()));
-        world.Events.Add(47.2f, () => world.Map.SetWeather(WeatherId.Fatebreaker, 3f));
+        world.Events.Add(45.05f, BlastingZones);
+        world.Events.Add(45.73f, SinboundElement);
+        world.Events.Add(46.65f, () => images.ForEach(image => image.FadeOut()));
+        world.Events.Add(47.35f, () => world.Map.SetWeather(WeatherId.Fatebreaker, 3f));
     }
 
     private void SpawnFatebreaker()
