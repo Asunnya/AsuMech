@@ -12,7 +12,7 @@
       "key": {
         "cls": "M12sAct2Ai",
         "time": 0.5,
-        "line": 35
+        "line": 36
       },
       "title": "Stack in the middle",
       "cue": "Lindwurm appears",
@@ -25,11 +25,11 @@
         "cls": "M12sAct2Ai",
         "from": 32.66,
         "to": 47.66,
-        "line": 40
+        "line": 41
       },
       "title": "Stretch your chain",
       "cue": "the chain tether and Unbreakable Flesh land on you",
-      "rule": "DPS (α) run out of the coil a quarter turn counter-clockwise from the current gap, where it opens next. Supports (β) step 8m the opposite way, toward the previous gap, so the chain snaps.",
+      "rule": "DPS (\u03B1) run out of the coil a quarter turn counter-clockwise from the current gap, where it opens next. Supports (\u03B2) step 8m the opposite way, toward the previous gap, so the chain snaps.",
       "tolerance": 2.5,
       "skip": false
     },
@@ -38,7 +38,7 @@
         "cls": "M12sAct2Ai",
         "from": 35.11,
         "to": 50.11,
-        "line": 45
+        "line": 46
       },
       "title": "Soak the chain tower",
       "cue": "a chain snaps and leaves a tower",
@@ -49,12 +49,12 @@
     {
       "key": {
         "cls": "M12sAct2Ai",
-        "from": 36.010002,
-        "to": 47.620003,
-        "line": 83
+        "from": 36.01,
+        "to": 47.62,
+        "line": 84
       },
       "title": "Walk to your outer blob",
-      "cue": "Unbreakable Flesh α on you",
+      "cue": "Unbreakable Flesh \u03B1 on you",
       "rule": "First and Second in Line DPS, now outside, walk around the outside of the coil to the outer blobs: First takes the third blob, Second the fourth. Never cut through the coil.",
       "tolerance": 2.5,
       "skip": false
@@ -64,7 +64,7 @@
         "cls": "M12sAct2Ai",
         "from": 36.47,
         "to": 41.42,
-        "line": 68
+        "line": 69
       },
       "title": "Soak an inner blob",
       "cue": "Roiling Mass cast starts on the blob",
@@ -77,7 +77,7 @@
         "cls": "M12sAct2Ai",
         "from": 38.61,
         "to": 53.61,
-        "line": 50
+        "line": 51
       },
       "title": "Back to the middle",
       "cue": "Roiling Mass resolves",
@@ -88,7 +88,7 @@
     {
       "key": {
         "cls": "M12sAct2Ai",
-        "from": 38.670002,
+        "from": 38.67,
         "to": 43.62,
         "line": 69
       },
@@ -107,7 +107,7 @@
       "title": "Get out before Constrictor",
       "cue": "the seventh Skinsplitter resolves",
       "rule": "After the last Skinsplitter, every support leaves the coil the same way they stretched their chain; nobody may stay inside.",
-      "tolerance": 2.0,
+      "tolerance": 2,
       "skip": false
     },
     {
