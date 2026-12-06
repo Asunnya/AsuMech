@@ -47,7 +47,7 @@ public sealed class M11sUltimateWeaponsScenario : IScenario
     public const float ImmortalReignAt = 100.24f;
     public const float GustAt = 102.25f;
     public const float MaelstromsFadeAt = 104.27f;
-    public const float OneAndOnlyAt = 106.95f;
+    public const float OneAndOnlyAt = 107.41f;
     public const float FollowUpDelay = M11sTrophyWeapons.FollowUpDelay;
     public const float StrikeResolves = M11sTrophyWeapons.StrikeResolves;
     private static readonly float[] AutoAttackAt = [1f, 4f, 42f, 45f];
