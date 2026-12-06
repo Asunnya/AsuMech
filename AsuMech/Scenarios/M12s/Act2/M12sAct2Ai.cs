@@ -18,9 +18,10 @@ public sealed class M12sAct2Ai : IScenarioAi<M12sAct2State>
     private const float BetaStep = 8f;
     private const float ChainTowerSpot = 7f;
     private const float LegTime = 2.2f;
-    private const float FirstLegAfterChain = 3.4f;
-    private const float BetaReturnsAfterChain = 2.5f;
-    private const float ChainTowerSoakerLeavesAfterChain = 6f;
+    private const float StretchAfterChain = 0.9f;
+    private const float FirstLegAfterChain = 4.25f;
+    private const float BetaReturnsAfterChain = 3.35f;
+    private const float ChainTowerSoakerLeavesAfterChain = 6.85f;
     private const float BlobSoakerArrivesBefore = 2f;
     private const float LeaveTheCoilAt = 57.5f;
     private const float RegroupAt = 63f;
@@ -37,7 +38,7 @@ public sealed class M12sAct2Ai : IScenarioAi<M12sAct2State>
         {
             var order = p + 1;
             var tower = order;
-            ai.Move(ChainAt[p] + 0.05f, () => Only(new()
+            ai.Move(ChainAt[p] + StretchAfterChain, () => Only(new()
             {
                 [state.Alpha(order)] = Outside(state.Facing(order + 1)),
                 [state.Beta(order)] = state.BetaDirection(order) * BetaStep,

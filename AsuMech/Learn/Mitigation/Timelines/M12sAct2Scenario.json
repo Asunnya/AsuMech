@@ -95,8 +95,8 @@
     {
       "actionId": 46260,
       "name": "Dramatic Lysis",
-      "start": 34.516,
-      "resolve": 34.516,
+      "start": 35.366,
+      "resolve": 35.366,
       "occurrence": 1
     },
     {
@@ -109,8 +109,8 @@
     {
       "actionId": 46259,
       "name": "Roiling Mass",
-      "start": 35.633,
-      "resolve": 38.333,
+      "start": 36.483,
+      "resolve": 39.183002,
       "occurrence": 2
     },
     {
@@ -137,8 +137,8 @@
     {
       "actionId": 46260,
       "name": "Dramatic Lysis",
-      "start": 39.516,
-      "resolve": 39.516,
+      "start": 40.366,
+      "resolve": 40.366,
       "occurrence": 2
     },
     {
@@ -151,8 +151,8 @@
     {
       "actionId": 46259,
       "name": "Roiling Mass",
-      "start": 40.633,
-      "resolve": 43.333,
+      "start": 41.483,
+      "resolve": 44.183002,
       "occurrence": 4
     },
     {
@@ -179,8 +179,8 @@
     {
       "actionId": 46260,
       "name": "Dramatic Lysis",
-      "start": 44.499,
-      "resolve": 44.499,
+      "start": 45.349,
+      "resolve": 45.349,
       "occurrence": 3
     },
     {
@@ -193,8 +193,8 @@
     {
       "actionId": 46259,
       "name": "Roiling Mass",
-      "start": 45.616,
-      "resolve": 48.316,
+      "start": 46.466,
+      "resolve": 49.166,
       "occurrence": 6
     },
     {
@@ -221,8 +221,8 @@
     {
       "actionId": 46260,
       "name": "Dramatic Lysis",
-      "start": 49.499,
-      "resolve": 49.499,
+      "start": 50.349,
+      "resolve": 50.349,
       "occurrence": 4
     },
     {
@@ -233,18 +233,18 @@
       "occurrence": 7
     },
     {
-      "actionId": 46259,
-      "name": "Roiling Mass",
-      "start": 50.616,
-      "resolve": 53.316,
-      "occurrence": 8
-    },
-    {
       "actionId": 46268,
       "name": "Skinsplitter",
       "start": 51.466,
       "resolve": 51.466,
       "occurrence": 16
+    },
+    {
+      "actionId": 46259,
+      "name": "Roiling Mass",
+      "start": 51.466,
+      "resolve": 54.166,
+      "occurrence": 8
     },
     {
       "actionId": 46398,
