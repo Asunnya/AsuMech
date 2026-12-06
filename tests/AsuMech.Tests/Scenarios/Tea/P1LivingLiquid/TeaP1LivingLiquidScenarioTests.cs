@@ -136,7 +136,7 @@ public class TeaP1LivingLiquidScenarioTests
             .TeleportAt(32f, to: new(-10.6f, -7.62f))
             .ShouldKill(ActionId.ProteanWaveTornadoVisible, CasterDps);
 
-    // MT stays where the S tornado's cone was aimed, under Holmgang.
+    // MT stays where the S tornado's cone was aimed, under Holmgang and Arm's Length: the cone knocks back 30y.
     [Test]
     public void InvulnedMainTankTakingTheVisibleTornadoProteanLives()
     {
@@ -148,6 +148,7 @@ public class TeaP1LivingLiquidScenarioTests
             {
                 mainTankId = Id(p.Member(MainTank));
                 p.Member(MainTank)!.AddStatus(Holmgang, 10f);
+                p.Member(MainTank)!.AddStatus(KnockbackImmunity.ArmsLength, 10f);
             }
             if (p.Crossed(35.6f)) waterDown = p.Member(MainTank)!.HasStatus(StatusId.WaterResistanceDownII);
         }, new Takeover(32.3f, null));
@@ -373,6 +374,7 @@ public class TeaP1LivingLiquidScenarioTests
             if (p.Crossed(84.9f))
             {
                 p.Member(MainTank)!.AddStatus(Holmgang, 10f);
+                p.Member(MainTank)!.AddStatus(KnockbackImmunity.ArmsLength, 10f);
                 p.Member(OffTank)!.AddStatus(Holmgang, 10f);
             }
             if (p.Crossed(85.1f)) OffTankBesideMainTank(p);
