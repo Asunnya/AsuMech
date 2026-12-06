@@ -142,11 +142,11 @@
       "occurrence": 4
     },
     {
-      "actionId": 28049,
-      "name": "Flames of Ascalon",
+      "actionId": 28050,
+      "name": "Ice of Ascalon",
       "start": 68.184,
       "resolve": 68.184,
-      "occurrence": 1
+      "occurrence": 2
     },
     {
       "actionId": 28052,
@@ -321,7 +321,7 @@
       "name": "Flames of Ascalon",
       "start": 95.006,
       "resolve": 95.006,
-      "occurrence": 2
+      "occurrence": 1
     },
     {
       "actionId": 28062,
@@ -398,7 +398,7 @@
       "name": "Flames of Ascalon",
       "start": 126.246,
       "resolve": 126.246,
-      "occurrence": 3
+      "occurrence": 2
     },
     {
       "actionId": 28061,
@@ -524,7 +524,7 @@
       "name": "Ice of Ascalon",
       "start": 147.075,
       "resolve": 147.075,
-      "occurrence": 2
+      "occurrence": 3
     },
     {
       "actionId": 28052,
@@ -716,8 +716,8 @@
       "occurrence": 8
     },
     {
-      "actionId": 28050,
-      "name": "Ice of Ascalon",
+      "actionId": 28049,
+      "name": "Flames of Ascalon",
       "start": 174.952,
       "resolve": 174.952,
       "occurrence": 3
@@ -1141,8 +1141,8 @@
     "Ice of Ascalon",
     "Trinity",
     "Akh Morn\u0027s Edge",
-    "Flames of Ascalon",
     "Gigaflare\u0027s Edge",
+    "Flames of Ascalon",
     "Morn Afah\u0027s Edge"
   ]
 }

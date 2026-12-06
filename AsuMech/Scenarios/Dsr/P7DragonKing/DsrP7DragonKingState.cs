@@ -48,7 +48,7 @@ public sealed class DsrP7DragonKingState
     public DsrP7DragonKingState(Rng rng, DsrP7DragonKingStateOverrides? overrides = null)
     {
         overrides ??= new DsrP7DragonKingStateOverrides();
-        var headings = Enumerable.Range(0, Cycles).Select(_ => (IReadOnlyList<int>)[rng.Next(8), rng.Next(8), rng.Next(8)]).ToList();
+        var headings = Enumerable.Range(0, Cycles).Select(_ => ValidHeadings[rng.Next(ValidHeadings.Count)]).ToList();
         ExaflareHeadings = overrides.ExaflareHeadings ?? headings;
         var elements = Enumerable.Range(0, Cycles * 3 - 1).Select(_ => rng.NextBool() ? AscalonElement.Flames : AscalonElement.Ice).ToList();
         Elements = overrides.Elements ?? elements;
@@ -94,6 +94,19 @@ public sealed class DsrP7DragonKingState
         => Explosions(TurnedSpot(spot), ExaflareRotation(cycle, spot));
 
     private static float HeadingRotation(int heading) => heading * MathF.PI / 4f;
+
+    // Exactly one start no other exaflare reaches, and that exaflare's own lines reach another start.
+    private static readonly IReadOnlyList<IReadOnlyList<int>> ValidHeadings =
+        [.. Enumerable.Range(0, 512).Select(n => (IReadOnlyList<int>)[n / 64, n / 8 % 8, n % 8]).Where(IsValidLayout)];
+
+    private const float StartClearance = 7f;
+
+    public static bool IsValidLayout(IReadOnlyList<int> headings)
+    {
+        bool Reaches(int from, int to) => Explosions(Spots[from], HeadingRotation(headings[from])).Any(e => Vector2.Distance(e.At, Spots[to]) <= StartClearance);
+        var safe = Enumerable.Range(0, 3).Where(i => !Enumerable.Range(0, 3).Any(j => j != i && Reaches(j, i))).ToList();
+        return safe is [var only] && Enumerable.Range(0, 3).Any(j => j != only && Reaches(only, j));
+    }
 
     // Each exaflare fires its start, then walks ahead and to both sides one step at a time.
     private static IEnumerable<Explosion> Explosions(Vector2 start, float rotation)

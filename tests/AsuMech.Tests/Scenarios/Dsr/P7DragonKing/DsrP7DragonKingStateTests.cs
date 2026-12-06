@@ -23,6 +23,18 @@ public class DsrP7DragonKingStateTests
     }
 
     [Test]
+    public void EveryRolledExaflareLayoutHasOneSafeExaflare([Range(0, 49)] int seed)
+        => Assert.That(new DsrP7DragonKingState(new Rng(seed)).ExaflareHeadings.All(DsrP7DragonKingState.IsValidLayout));
+
+    [Test]
+    public void TheClearsExaflareLayoutsEachHaveOneSafeExaflare()
+        => Assert.That(Pinned().ExaflareHeadings!.All(DsrP7DragonKingState.IsValidLayout));
+
+    [Test]
+    public void ALayoutWithNoSafeExaflareIsNotOne()
+        => Assert.That(Enumerable.Range(0, 512).Count(n => DsrP7DragonKingState.IsValidLayout([n / 64, n / 8 % 8, n % 8])), Is.InRange(1, 511));
+
+    [Test]
     public void GigaflaresBlastEachSpotOnceOppositeIt([Range(0, 49)] int seed)
     {
         var state = new DsrP7DragonKingState(new Rng(seed));
