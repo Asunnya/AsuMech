@@ -40,7 +40,7 @@ internal static class RecordingParityRun
             var pulls = new List<(string, int, List<Dictionary<string, string>>)>();
             foreach (var (file, _) in Files().Where(f => f.Territory == t))
             {
-                var rows = Recording.Load(file).Where(r => Kept.Contains(r.GetValueOrDefault("kind", ""))).ToList();
+                var rows = RecordingRows.Load(file, Kept);
                 var split = Recording.Pulls(rows, splitOnWipes: true);
                 // The party's jobs are written once, at zone-in.
                 var members = rows.Where(r => r.GetValueOrDefault("kind") == "member").ToList();

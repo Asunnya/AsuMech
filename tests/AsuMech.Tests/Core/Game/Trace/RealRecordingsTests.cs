@@ -1,6 +1,4 @@
 using System.Collections.Concurrent;
-using System.IO.Compression;
-using System.Text;
 using AsuMech.Scenarios;
 
 namespace AsuMech.Tests;
@@ -27,38 +25,12 @@ public class RealRecordingsTests
         => rows.Where(r => KeptKinds.Contains(r.GetValueOrDefault("kind", "")))
             .Select(r => KeptColumns.Where(r.ContainsKey).ToDictionary(c => c, c => r[c])).ToList();
 
-    private static StreamReader Open(string file)
-    {
-        Stream stream = File.OpenRead(file);
-        if (file.EndsWith(".gz", StringComparison.OrdinalIgnoreCase)) stream = new GZipStream(stream, CompressionMode.Decompress);
-        return new StreamReader(stream, Encoding.UTF8);
-    }
-
-    // Parsing a whole lockout first takes gigabytes, so records of other kinds are dropped as text.
-    private static List<Dictionary<string, string>> Load(string file)
-    {
-        using var reader = Open(file);
-        var kept = new StringBuilder();
-        var keep = true;
-        var inQuote = false;
-        while (reader.ReadLine() is { } line)
-        {
-            if (!inQuote)
-            {
-                var kindStart = line.IndexOf(',') + 1;
-                var kindEnd = kindStart > 0 ? line.IndexOf(',', kindStart) : -1;
-                keep = kept.Length == 0 || kindEnd > kindStart && KeptKinds.Contains(line[kindStart..kindEnd]);
-            }
-            if (keep) kept.Append(line).Append('\n');
-            if (line.Count(c => c == '"') % 2 == 1) inQuote = !inQuote;
-        }
-        return Keep(SimTimeline.Read(kept.ToString()));
-    }
+    private static List<Dictionary<string, string>> Load(string file) => Keep(RecordingRows.Load(file, KeptKinds));
 
     // The recording row comes first, so the territory costs two lines.
     private static uint? Territory(string file)
     {
-        using var reader = Open(file);
+        using var reader = RecordingRows.Open(file);
         return reader.ReadLine() is { } header && reader.ReadLine() is { } first ? Recording.Territory(SimTimeline.Read($"{header}\n{first}\n")) : null;
     }
 
