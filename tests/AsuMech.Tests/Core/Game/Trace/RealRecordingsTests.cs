@@ -74,6 +74,8 @@ public class RealRecordingsTests
                 .OrderBy(j => j.Missing.Count).ThenBy(j => j.Drifted.Count).ThenByDescending(j => j.Diff.Matched.Count).ThenBy(j => Array.IndexOf(Seeds, j.Seed)).First();
             var reached = best.Diff.Matched.Count + best.Missing.Count;
             if (best.Diff.AlignedOn is null || best.Diff.Matched.Count < reached * RecordingParityRun.MinMatchedShare) continue;
+            // Two stretches that open alike (P6's first and second Akh Afah) only part after a few beats.
+            if (best.Diff.Matched.Select(m => m.Sim.T).Distinct().Count() < MinMatchedBeats) continue;
 
             played++;
             TestContext.Out.WriteLine($"pull {pull + 1}, seed {best.Seed}, median offset {best.Shift:+0.00;-0.00}");
@@ -95,6 +97,8 @@ public class RealRecordingsTests
 
     // One copy per player an action targets: a pull with someone dead or out of reach makes fewer.
     private const float SameVolley = 0.1f;
+
+    private const int MinMatchedBeats = 3;
 
     // A cast the sim makes after the recorded pull ended (a wipe) is one the pull never lived to see.
     // A rolled variant (a lie, the other side) is another action of the same name, cast at the same time.
