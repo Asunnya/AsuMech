@@ -86,14 +86,15 @@ public static class M10sActions
         DeathExplanation = "spread out",
     };
 
-    // Burns everything behind and beside Red Hot; the slice it faces, the bait's, is spared.
+    // Burns everything behind and beside Red Hot; the slice it faces, the bait's, is spared. A hit
+    // takes a third to a half of a non-tank's HP.
     public const float CutbackBlazeHalfAngle = MathF.PI * 165f / 180f;
 
     public static readonly EnemyAction CutbackBlazeCleave = new(ActionId.CutbackBlazeCleave)
     {
         Cast = new() { AnimationLock = 1.2f, FaceTarget = false },
         Area = new() { Size = CutbackBlazeHalfAngle, Rotation = MathF.PI },
-        Effects = [Damage(Lethal)],
+        Effects = [Damage()],
         Timing = new() { DamageDelay = 0.6f },
         DeathExplanation = "stay on the bait until it swings",
     };

@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Numerics;
+using AsuMech.Core.SimObjects;
 using AsuMech.Scenarios.M10s.Opener;
 using static AsuMech.Core.Game.Party.PartyRole;
 using static AsuMech.Scenarios.M10s.M10sConstants;
@@ -64,11 +65,12 @@ public class M10sOpenerScenarioTests
             .ShouldKill(ActionId.AlleyOopInfernoSpread, RegenHealer, ShieldHealer);
 
     [Test]
-    public void LeavingTheBaitBeforeTheSwingDiesToCutbackBlaze()
+    public void CutbackBlazeHurtsWhoeverLeftTheBaitButKillsNoOne()
         => Negative<Scenario>(CasterDps)
             .Overrides<M10sOpenerStateOverrides>(Pinned)
             .TeleportAt(60f, to: new Vector2(0.5f, -0.5f))
-            .ShouldKill(ActionId.CutbackBlazeCleave, CasterDps);
+            .At(Scenario.CutbackHitAt + 1f, p => Assert.That(p.Member(CasterDps)!.IsAlive(), Is.True))
+            .Play();
 
     [Test]
     public void StayingOnTheBaitAfterTheSwingBurns()

@@ -102,6 +102,13 @@ internal sealed class NegativeRun<TScenario>(PartyRole role, int strat) where TS
         return this;
     }
 
+    // Only plays the run, for a test whose checks sit in At probes.
+    public NegativeRun<TScenario> Play()
+    {
+        EnsureRun();
+        return this;
+    }
+
     // A failed mechanic nobody dies to (world.Fail).
     public NegativeRun<TScenario> ShouldFail()
     {

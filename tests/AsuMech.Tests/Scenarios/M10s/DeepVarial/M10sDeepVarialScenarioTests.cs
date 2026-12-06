@@ -1,4 +1,5 @@
 using System.Numerics;
+using AsuMech.Core.SimObjects;
 using AsuMech.Scenarios.M10s.DeepVarial;
 using static AsuMech.Core.Game.Party.PartyRole;
 using static AsuMech.Scenarios.M10s.M10sConstants;
@@ -44,11 +45,12 @@ public class M10sDeepVarialScenarioTests
             .ShouldKill(ActionId.SickestTakeoffLane, RegenHealer);
 
     [Test]
-    public void LeavingTheBaitSliceKills()
+    public void LeavingTheBaitSliceHurtsButKillsNoOne()
         => Negative<Scenario>(PhysRangedDps)
             .Overrides<M10sDeepVarialStateOverrides>(o => Pinned(o, playerFire: true))
             .TeleportAt(Scenario.CutbackHitAt - 1f, to: new Vector2(-15f, -15f))
-            .ShouldKill(ActionId.CutbackBlazeCleave, PhysRangedDps);
+            .At(Scenario.CutbackHitAt + 1f, p => Assert.That(p.Member(PhysRangedDps)!.IsAlive(), Is.True))
+            .Play();
 
     [Test]
     public void SplittingTheStackKillsTheRest()
