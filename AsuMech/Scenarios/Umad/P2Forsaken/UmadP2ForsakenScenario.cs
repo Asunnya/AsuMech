@@ -189,7 +189,7 @@ public sealed class UmadP2ForsakenScenario : IMultiplayerReplayable
             if (EndAttackTargets.Count > 0) kefka.Cast(end.KefkaHit, EndAttackTargets[0]);
         });
         world.Events.Add(start + 12.8f, () => kefka?.Face(party.Player));
-        world.Events.Add(start + 12.9f, () => kefka?.Cast(end.AllThingsEnding));
+        world.Events.Add(start + 12.97f, () => kefka?.Cast(end.AllThingsEnding));
         world.Events.Add(start + 18f, () => kefka?.Face(party.Get(PartyRole.OffTank)));
     }
 
