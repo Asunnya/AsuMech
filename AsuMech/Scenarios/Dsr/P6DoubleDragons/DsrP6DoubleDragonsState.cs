@@ -32,7 +32,8 @@ public sealed class DsrP6DoubleDragonsState
     public bool NidhoggFromSouth { get; }
     public IReadOnlyCollection<PartyRole> Spreads { get; }
     public IReadOnlyCollection<PartyRole> Stacks { get; }
-    public PartyRole AkhMornTarget { get; }
+    // One per hit; each hit picks its own target.
+    public IReadOnlyList<PartyRole> AkhMornTargets { get; }
     // -1 west, 0 middle, 1 east.
     public int HraesvelgrLane { get; }
     public bool HraesvelgrFromSouth { get; }
@@ -75,7 +76,6 @@ public sealed class DsrP6DoubleDragonsState
         Spreads = overrides.Spreads ?? wroth.Take(4).ToList();
         Stacks = overrides.Stacks ?? wroth.Except(Spreads).Take(2).ToList();
         var akhMorn = (PartyRole)rng.Next(8);
-        AkhMornTarget = overrides.AkhMornTarget ?? akhMorn;
         var lane = rng.Next(3) - 1;
         HraesvelgrLane = overrides.HraesvelgrLane ?? lane;
         var hraesSouth = rng.NextBool();
@@ -99,6 +99,8 @@ public sealed class DsrP6DoubleDragonsState
         SecondHotWing = overrides.SecondHotWing ?? secondHotWing;
         var nidhoggWest = rng.NextBool();
         NidhoggCauterizesWest = overrides.NidhoggCauterizesWest ?? nidhoggWest;
+        var laterAkhMorns = Enumerable.Range(0, 3).Select(_ => (PartyRole)rng.Next(8));
+        AkhMornTargets = overrides.AkhMornTarget is { } pinned ? [pinned, pinned, pinned, pinned] : [akhMorn, .. laterAkhMorns];
     }
 
     public IReadOnlyCollection<PartyRole> NidhoggTethersAt(int wyrmsbreath) => wyrmsbreath == 0 ? NidhoggTethers : SecondNidhoggTethers;

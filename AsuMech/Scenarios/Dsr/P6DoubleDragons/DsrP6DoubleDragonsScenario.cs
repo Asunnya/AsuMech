@@ -52,7 +52,7 @@ public sealed class DsrP6DoubleDragonsScenario : IScenario
     public const float HraesvelgrCauterizeCast = 74.46f;
     public const float HotWingCast = 85.78f;
     public const float HotWingLands = 92.26f;
-    public const float FlamesResolve = 93.27f;
+    public const float FlamesResolve = 93.16f;
     public const float FirstHalfEnd = 100.0f;
     public const float SecondHalfStart = 99.0f;
     // The first half holds the run open until FirstHalfEnd, and the part carrying on starts a second later.
@@ -113,6 +113,10 @@ public sealed class DsrP6DoubleDragonsScenario : IScenario
     private const float FlameBlastHalfLength = 44f;
     private const float AkhMornRadius = 6f;
     private const float AkhMornDamage = 0.25f;
+    private const float FireShowsAfterHit = 0.97f;
+    private const float FireFadesAfterShowing = 13.87f;
+    private const float SpentFireFadeOut = 2.9f;
+    private const uint DirectorEventId = 0x8003759A;
     public const float SpreadRadius = 5f;
     public const float StackRadius = 4f;
     private const float FlamesDamage = 0.4f;
@@ -227,8 +231,8 @@ public sealed class DsrP6DoubleDragonsScenario : IScenario
         world.Events.Add(HraesvelgrCauterizeCast, () => CastDive(hraesvelgr, ActionId.CauterizeHraesvelgr));
         for (var i = 0; i < AkhMornHits.Length; i++)
         {
-            var action = i == 0 ? ActionId.AkhMorn : ActionId.AkhMornFollowUp;
-            world.Events.Add(AkhMornHits[i], () => AkhMorn(action));
+            var hit = i;
+            world.Events.Add(AkhMornHits[i], () => AkhMorn(hit));
         }
         world.Events.Add(79.45f, () => Dive(hraesvelgr, ActionId.CauterizeHraesvelgr));
         // UNVERIFIED: when Hraesvelgr is back; he autos again at 95.1.
@@ -663,15 +667,21 @@ public sealed class DsrP6DoubleDragonsScenario : IScenario
 
     private void CastAkhMorn()
     {
-        if (nidhogg == null || party.Get(state.AkhMornTarget) is not { } target) return;
+        if (nidhogg == null || AkhMornTarget(0) is not { } target) return;
         nidhogg.NativeCast(ActionId.AkhMorn, ActionType.Action, 0f, 7.7f, false, targetId: target.GameObjectId);
     }
 
-    // UNVERIFIED: the puddles each hit leaves are not modelled; anyone outside the stack wipes the party.
-    private void AkhMorn(uint actionId)
+    // A dead pick passes the hit to someone still standing.
+    private SimCharacter? AkhMornTarget(int hit)
+        => party.Get(state.AkhMornTargets[hit]) is { } target && target.IsAlive() ? target : AliveMembers().FirstOrDefault();
+
+    // Anyone outside the stack wipes the party.
+    private void AkhMorn(int hit)
     {
-        if (party.Get(state.AkhMornTarget) is not { } target || !target.IsAlive()) return;
+        var actionId = hit == 0 ? ActionId.AkhMorn : ActionId.AkhMornFollowUp;
+        if (AkhMornTarget(hit) is not { } target) return;
         PlayEffect(nidhogg, actionId, 1.1f, target: target.GameObjectId, at: target.Position);
+        world.Events.Add(FireShowsAfterHit, () => DropFire(target, hit));
         var alive = AliveMembers().ToList();
         var hits = party.Find.InsideCircle(target.Position, AkhMornRadius).Where(m => m.IsAlive()).ToList();
         foreach (var member in alive)
@@ -679,6 +689,25 @@ public sealed class DsrP6DoubleDragonsScenario : IScenario
             if (hits.Count < alive.Count) member.Die(actionId, "Akh Morn not shared by the whole party");
             else damage.ApplyDamage(member, AkhMornDamage, actionId, "Akh Morn", lethal: false);
         }
+    }
+
+    // Each hit leaves a fire under its target a second later, wherever they have walked to.
+    // UNVERIFIED: what standing in one does; no recorded pull took its Bleeding, so it only shows.
+    private void DropFire(SimCharacter target, int hit)
+    {
+        if (world.SpawnEventObject(new EventObjectSpawnConfig
+            {
+                EObjId = EObjId.AkhMornFire,
+                Placement = new Placement(target.Position, 0f),
+                EventId = DirectorEventId,
+                TargetableStatus = 5,
+                Arg2 = (0x50u + (uint)hit) << 16 | 3,
+            }) is not { } fire) return;
+        world.Events.Add(FireFadesAfterShowing, () =>
+        {
+            fire.DirectorEObjMod(7);
+            world.Events.Add(SpentFireFadeOut, fire.Despawn);
+        });
     }
 
     private void CastHotWingOrTail(int hotWing)

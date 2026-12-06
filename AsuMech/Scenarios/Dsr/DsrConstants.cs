@@ -425,6 +425,7 @@ public class DsrConstants
         public const uint Twister = 0x1E8910;
         public const uint LiquidHeaven = 0x1EB684;
         public const uint WingsOfSalvation = 0x1EB685;
+        public const uint AkhMornFire = 0x1EB683;
     }
 
     public class LockonId
