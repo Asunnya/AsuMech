@@ -26,11 +26,16 @@ public sealed class FruP3UltimateRelativityScenario : IMultiplayerReplayable
     public IReadOnlyList<IScenarioAi> AiStrats => [new FruP3UltimateRelativityAi(), new FruP3UltimateRelativityJpAi()];
 
     public void DrawSettings() => settingsWindow.Draw();
+    public bool HasPerPlayerSettings => true;
+    public void DrawPerPlayerSettings() => settingsWindow.DrawPerPlayer();
     public object SettingsOverrides => settingsWindow.Overrides;
+    public IReadOnlyList<string> SettingsConflicts => settingsWindow.Overrides.Validate().Problems;
     private readonly FruP3UltimateRelativitySettingsWindow settingsWindow = new();
 
     private SimWorld world = null!;
     private FruP3UltimateRelativityState state = null!;
+    // Polled by the multiplayer host; null until Run has rolled it.
+    public FruP3UltimateRelativityState? LastState { get; private set; }
     private SimEnemy? oracle;
     private readonly SimEnemy?[] hourglasses = new SimEnemy?[8];
     private readonly Vector3[] laserDirections = new Vector3[8];
@@ -40,7 +45,8 @@ public sealed class FruP3UltimateRelativityScenario : IMultiplayerReplayable
     public void Run(SimWorld worldParam, int? selectedAi)
     {
         world = worldParam;
-        state = new FruP3UltimateRelativityState(world.Rng, settingsWindow.Overrides);
+        state = new FruP3UltimateRelativityState(world.Rng, world.Party.PlayerRole, settingsWindow.Overrides);
+        LastState = state;
         speedTethers.Clear();
         returns.Clear();
         if (selectedAi is { } idx && idx < AiStrats.Count)
@@ -259,7 +265,7 @@ public sealed class FruP3UltimateRelativityScenario : IMultiplayerReplayable
     }
 
     public MpMessage? BuildReplayStateMessage()
-        => state is { } s
+        => LastState is { } s
             ? new FruP3UltimateRelativityAiReplayStateMessage(Enum.GetValues<PartyRole>().Select(s.Debuff).ToArray(), s.DpsIce, s.North, s.ClockwiseMask)
             : null;
 

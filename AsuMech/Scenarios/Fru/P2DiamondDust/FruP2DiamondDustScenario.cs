@@ -32,6 +32,8 @@ public sealed class FruP2DiamondDustScenario : IMultiplayerReplayable
 
     private SimWorld world = null!;
     private FruP2DiamondDustState state = null!;
+    // Polled by the multiplayer host; null until Run has rolled it.
+    public FruP2DiamondDustState? LastState { get; private set; }
     private SimEnemy? usurper, mirror;
     private readonly FruPuddles puddles = new(EObjId.HolyPuddle, 6f);
 
@@ -39,6 +41,7 @@ public sealed class FruP2DiamondDustScenario : IMultiplayerReplayable
     {
         world = worldParam;
         state = new FruP2DiamondDustState(world.Rng, settingsWindow.Overrides);
+        LastState = state;
         puddles.Clear();
         if (selectedAi is { } idx && idx < AiStrats.Count)
             ((IScenarioAi<FruP2DiamondDustState>)AiStrats[idx]).Run(state, world);
@@ -241,7 +244,7 @@ public sealed class FruP2DiamondDustScenario : IMultiplayerReplayable
     }
 
     public MpMessage? BuildReplayStateMessage()
-        => state is { } s
+        => LastState is { } s
             ? new FruP2DiamondDustAiReplayStateMessage(s.FirstIcicle, s.SupportsMarked, s.Axe, s.MirrorOctant, s.Stillness, s.GazeOctant)
             : null;
 

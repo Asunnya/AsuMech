@@ -50,6 +50,8 @@ public class FruP5ParadiseRegainedScenario : IMultiplayerReplayable
 
     private SimWorld world = null!;
     private FruP5ParadiseRegainedState state = null!;
+    // Polled by the multiplayer host; null until Run has rolled it.
+    public FruP5ParadiseRegainedState? LastState { get; private set; }
     private SimEnemy? pandora;
     private readonly MapEffectTower?[] towers = new MapEffectTower?[3];
     private SimTether? wingTether;
@@ -60,6 +62,7 @@ public class FruP5ParadiseRegainedScenario : IMultiplayerReplayable
     {
         world = worldParam;
         state = new FruP5ParadiseRegainedState(world.Rng, settingsWindow.Overrides, firstLinesAt);
+        LastState = state;
         Array.Clear(lineAims);
         if (selectedAi is { } idx && idx < AiStrats.Count)
             ((IScenarioAi<FruP5ParadiseRegainedState>)AiStrats[idx]).Run(state, world);
@@ -200,7 +203,7 @@ public class FruP5ParadiseRegainedScenario : IMultiplayerReplayable
     }
 
     public MpMessage? BuildReplayStateMessage()
-        => state is { } s ? new FruP5ParadiseRegainedAiReplayStateMessage(s.Rotation, s.DarkFirst) : null;
+        => LastState is { } s ? new FruP5ParadiseRegainedAiReplayStateMessage(s.Rotation, s.DarkFirst) : null;
 
     public object? StartReplay(MpMessage message, int aiIndex, PartyRole myRole, SimWorld replayWorld)
     {

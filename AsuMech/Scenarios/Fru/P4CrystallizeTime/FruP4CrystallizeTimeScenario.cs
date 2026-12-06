@@ -29,7 +29,10 @@ public sealed class FruP4CrystallizeTimeScenario : IMultiplayerReplayable
     private readonly IReadOnlyList<IScenarioAi> strats = [new FruP4CrystallizeTimeAi(), new FruP4CrystallizeTimeJpAi()];
 
     public void DrawSettings() => settingsWindow.Draw();
+    public bool HasPerPlayerSettings => true;
+    public void DrawPerPlayerSettings() => settingsWindow.DrawPerPlayer();
     public object SettingsOverrides => settingsWindow.Overrides;
+    public IReadOnlyList<string> SettingsConflicts => settingsWindow.Overrides.Validate().Problems;
     private readonly FruP4CrystallizeTimeSettingsWindow settingsWindow = new();
 
     // Carried on from Darklit Dragonsong, the bosses wait this much longer before casting, as in retail.
@@ -54,6 +57,9 @@ public sealed class FruP4CrystallizeTimeScenario : IMultiplayerReplayable
 
     private SimWorld world = null!;
     private FruP4CrystallizeTimeState state = null!;
+    // Polled by the multiplayer host; null until Run has rolled it. LastState aliasing `state` is
+    // what lets BuildMidRunUpdateMessage see the puddles as they drop.
+    public FruP4CrystallizeTimeState? LastState { get; private set; }
     // Edge-triggers BuildMidRunUpdateMessage.
     private List<DragonPuddleState> sentPuddles = [];
     private IScenarioAi<FruP4CrystallizeTimeState>? ai;
@@ -71,6 +77,7 @@ public sealed class FruP4CrystallizeTimeScenario : IMultiplayerReplayable
     {
         world = worldParam;
         state = new FruP4CrystallizeTimeState(world.Rng, world.Party.PlayerRole, settingsWindow.Overrides);
+        LastState = state;
         sentPuddles = [];
         Array.Clear(dragons);
         Array.Clear(dragonCatches);
@@ -552,7 +559,7 @@ public sealed class FruP4CrystallizeTimeScenario : IMultiplayerReplayable
     private sealed record Replay(FruP4CrystallizeTimeState State, IScenarioAi<FruP4CrystallizeTimeState> Ai, SimWorld World);
 
     public MpMessage? BuildReplayStateMessage()
-        => state is { } s
+        => LastState is { } s
             ? new FruP4CrystallizeTimeAiReplayStateMessage(Enum.GetValues<PartyRole>().Select(s.Debuff).ToArray(), s.SlowNorthwest, s.Corner)
             : null;
 
@@ -568,7 +575,7 @@ public sealed class FruP4CrystallizeTimeScenario : IMultiplayerReplayable
 
     public MpMessage? BuildMidRunUpdateMessage()
     {
-        if (state is not { } s) return null;
+        if (LastState is not { } s) return null;
         var current = s.DragonPuddles.OrderBy(p => p.Key).Select(p => new DragonPuddleState(p.Key, p.Value.X, p.Value.Y, p.Value.Z)).ToList();
         if (current.SequenceEqual(sentPuddles)) return null;
         sentPuddles = current;
