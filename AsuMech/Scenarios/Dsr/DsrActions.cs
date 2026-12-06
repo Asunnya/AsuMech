@@ -178,6 +178,17 @@ public static class DsrActions
         DeathExplanation = "in Vedrfolnir's Twisting Dive line",
     };
 
+    // Cast at whoever walks into a twister: they die, and everyone else near it is thrown to the wall.
+    // UNVERIFIED: the animation lock, taken from UCOB's Twister.
+    public static readonly EnemyAction Twister = new(ActionId.Twister)
+    {
+        Cast = new() { AnimationLock = 1.1f, FaceTarget = false },
+        Area = new() { CastTypeOverride = CastType.Circle },
+        Effects = [On(OnlyCastTarget, Instakill()), On(ExceptCastTarget, Damage(), Knockback(KnockbackId.Twister))],
+        Timing = new() { ImpactDelay = 0.49f },
+        DeathExplanation = "walked into a twister",
+    };
+
     public static readonly EnemyAction Cauterize = new(ActionId.Cauterize)
     {
         Cast = new() { AnimationLock = 3.1f },
@@ -204,7 +215,6 @@ public static class DsrActions
     public static readonly EnemyAction WingsOfSalvationHit = new(ActionId.WingsOfSalvationHit)
     {
         Cast = new() { AnimationLock = 1.1f },
-        Effects = [Damage(NoHit)],
     };
 
     // Looking at either is Damage Down.
@@ -260,5 +270,135 @@ public static class DsrActions
         Effects = [Damage(VulnerableTo(StatusId.SoulTetherVuln), TankBuster), ApplyStatus(StatusId.SoulTetherVuln, 1f)],
         Timing = new() { ImpactDelay = 1.16f },
         DeathExplanation = "Soul Tether is a tank buster on whoever holds the tether; one tank can't take both",
+    };
+
+    // Retail only splits the damage, and six have lived through it; held to all eight here.
+    public static readonly EnemyAction AkhMorn = new(ActionId.AkhMorn)
+    {
+        Cast = new() { AnimationLock = 1.6f, FaceTarget = false },
+        Effects = [Damage(split: Stack(8))],
+        Timing = new() { ImpactDelay = 1.17f },
+        DeathExplanation = "Akh Morn is a party stack",
+    };
+
+    public static readonly EnemyAction AkhMornFollowUp = AkhMorn with
+    {
+        ActionId = ActionId.AkhMornFollowUp,
+        Cast = new() { AnimationLock = 1.1f, FaceTarget = false },
+        Timing = new() { ImpactDelay = 0.89f },
+    };
+
+    // A hit is Damage Down.
+    public static readonly EnemyAction FlameBlast = new(ActionId.FlameBlast)
+    {
+        Cast = new() { OmenDelay = 3.0f, AnimationLock = 2.1f },
+        Effects = [Damage(Lethal), DefeatCaster()],
+        Timing = new() { ImpactDelay = 0.48f },
+        DeathExplanation = "in a Scarlet Price's Flame Blast cross",
+    };
+
+    // UNVERIFIED: lethal; nobody was ever caught by this one.
+    public static readonly EnemyAction HraesvelgrCauterize = new(ActionId.HraesvelgrCauterize)
+    {
+        Cast = new() { AnimationLock = 3.1f },
+        Effects = [Damage(Lethal)],
+        Timing = new() { ImpactDelay = 1.1f },
+        DeathExplanation = "in Hraesvelgr's Cauterize; its lane runs from where he lands",
+    };
+
+    public static readonly EnemyAction HotTailHit = new(ActionId.HotTailHit)
+    {
+        Cast = new() { OmenDelay = 5.5f, AnimationLock = 1.1f },
+        Effects = [Damage(Lethal)],
+        Timing = new() { ImpactDelay = 0.84f },
+        DeathExplanation = "in Hot Tail; it takes the middle band",
+    };
+
+    // UNVERIFIED: the omen delay, taken from Hot Tail.
+    public static readonly EnemyAction HotWingHit = new(ActionId.HotWingHit)
+    {
+        Cast = new() { OmenDelay = 5.5f, AnimationLock = 1.1f },
+        Effects = [Damage(Lethal)],
+        Timing = new() { ImpactDelay = 0.84f },
+        DeathExplanation = "in Hot Wing; only the middle band is safe",
+    };
+
+    // Goes off on its holder, who takes nothing; anyone else in it dies.
+    public static readonly EnemyAction SpreadingFlames = new(ActionId.SpreadingFlames)
+    {
+        Cast = new() { AnimationLock = 1.1f, FaceTarget = false },
+        Area = new() { AdjustTargets = ExceptOriginator },
+        Effects = [Damage(Lethal)],
+        Timing = new() { ImpactDelay = 0.65f },
+        DeathExplanation = "caught in someone's Spreading Flames",
+    };
+
+    // Three or more in it all die. Alone, retail lets the holder live through it and kills them with
+    // the Entangled Pyre it sets off, through the Fire Resistance Down this hit just gave them. Here
+    // Exactly(2) kills the lone holder outright instead: the same death, credited to this action.
+    public static readonly EnemyAction EntangledFlames = new(ActionId.EntangledFlames)
+    {
+        Cast = new() { AnimationLock = 1.1f, FaceTarget = false },
+        Effects =
+        [
+            Damage(VulnerableTo(StatusId.FireResistanceDownII), split: Exactly(2)),
+            ApplyStatus(StatusId.FireResistanceDownII, 3f, amplitude: 72),
+        ],
+        Timing = new() { ImpactDelay = 0.62f },
+        DeathExplanation = "Entangled Flames takes exactly two, one of them without a debuff",
+    };
+
+    // A party-wide Damage Down.
+    public static readonly EnemyAction EntangledPyre = new(ActionId.EntangledPyre)
+    {
+        Cast = new() { AnimationLock = 1.1f, FaceTarget = false },
+        Effects = [Damage(Lethal)],
+        Timing = new() { ImpactDelay = 0.62f },
+        DeathExplanation = "Entangled Flames went off on its holder alone, or on a dead holder",
+    };
+
+    // The nearest one within 5y takes the Vow, anyone else in it Suppuration. It passes over those
+    // with Mortal Atonement, the one handing it on included.
+    public static readonly EnemyAction MortalVowPass = new(ActionId.MortalVowPass)
+    {
+        Cast = new() { AnimationLock = 1.1f, FaceTarget = false },
+        Area = new() { AdjustTargets = NotHavingStatus(StatusId.MortalAtonement) },
+        Effects =
+        [
+            Damage(),
+            On(Front(1), ApplyStatus(StatusId.MortalVow, 34f, statusParam: StatusId.MortalVowParam, amplitude: DamageOverTimeAmplitude)),
+            On(BehindFront(1), ApplyStatus(StatusId.Suppuration, 120f)),
+        ],
+        Timing = new() { ImpactDelay = 0.3f },
+    };
+
+    // UNVERIFIED: the impact delay; nobody was ever caught by an eruption.
+    public static readonly EnemyAction ExaflaresEdgeHit = new(ActionId.ExaflaresEdgeHit)
+    {
+        Cast = new() { AnimationLock = 1.9f },
+        Effects = [Damage(Lethal)],
+        Timing = new() { ImpactDelay = 0.5f },
+        DeathExplanation = "in an Exaflare's Edge eruption; each rolls forward and to both sides, never back",
+    };
+
+    public static readonly EnemyAction ExaflaresEdgeFollowUp = ExaflaresEdgeHit with { ActionId = ActionId.ExaflaresEdgeFollowUp };
+
+    // UNVERIFIED: the impact delay.
+    public static readonly EnemyAction FlamesOfAscalon = new(ActionId.FlamesOfAscalon)
+    {
+        Cast = new() { AnimationLock = 2.1f },
+        Effects = [Damage(Lethal)],
+        Timing = new() { ImpactDelay = 0.5f },
+        DeathExplanation = "inside Flames of Ascalon; a red sword means get away from Thordan",
+    };
+
+    // UNVERIFIED: the safe radius, taken from Flames of Ascalon's reach, and the impact delay.
+    public static readonly EnemyAction IceOfAscalon = new(ActionId.IceOfAscalon)
+    {
+        Cast = new() { AnimationLock = 2.1f },
+        Area = new() { Size = 8f },
+        Effects = [Damage(Lethal)],
+        Timing = new() { ImpactDelay = 0.5f },
+        DeathExplanation = "outside Ice of Ascalon; a blue sword means get under Thordan",
     };
 }
