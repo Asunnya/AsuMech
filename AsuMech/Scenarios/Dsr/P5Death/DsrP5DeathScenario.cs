@@ -57,8 +57,10 @@ public sealed class DsrP5DeathScenario : IScenario
     private const float LightningStormDamage = 0.3f;
     // UNVERIFIED: how close to a twister sets it off.
     private const float TwisterTouchRadius = 1.5f;
-    // UNVERIFIED: when a twister starts to bite; it rises first, as in Wrath of the Heavens.
-    private const float TwisterArms = Death + 23.1f;
+    // UNVERIFIED: only whoever sets a twister off dies; the rest it catches live through this.
+    private const float TwisterSplashDamage = 0.3f;
+    // UNVERIFIED: how soon a twister bites; one went off 0.46 s after it showed.
+    private const float TwisterArms = Death + 22.5f;
     private const float TwistersGone = Death + 26.9f;
     private const float PuddleRadius = 1f;
     private const float PuddleOpens = Death + 31.30f;
@@ -361,7 +363,10 @@ public sealed class DsrP5DeathScenario : IScenario
             var touched = AliveMembers().Where(m => FlatDistance(m.Position, at) <= TwisterTouchRadius).ToList();
             if (touched.Count == 0) continue;
             PlayEffect(vedrfolnir, ActionId.Twister, 1.1f, at: at);
-            foreach (var member in touched) member.Die(ActionId.Twister, "stood on a twister (step off it as the dives land)");
+            var stepper = touched.MinBy(m => FlatDistance(m.Position, at))!;
+            stepper.Die(ActionId.Twister, "stood on a twister (step off it as the dives land)");
+            foreach (var member in touched.Where(m => m != stepper))
+                damage.ApplyDamage(member, TwisterSplashDamage, ActionId.Twister, "Twister", lethal: false);
             twisters.Remove((at, obj));
             obj?.Despawn();
         }

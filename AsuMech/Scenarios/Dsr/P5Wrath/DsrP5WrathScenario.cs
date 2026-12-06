@@ -48,6 +48,8 @@ public sealed class DsrP5WrathScenario : IScenario
     private const float SkywardLeapDamage = 0.5f;
     // UNVERIFIED: how close to a twister sets it off.
     public const float TwisterTouchRadius = 1.5f;
+    // UNVERIFIED: only whoever sets a twister off dies; the rest it catches live through this.
+    private const float TwisterSplashDamage = 0.3f;
     private const float TwisterArms = Wrath + 17.6f;
     private const float TwistersGone = Wrath + 21.8f;
     // UNVERIFIED: the cone's width; players 18.6 degrees apart from Thordan were each hit once.
@@ -281,7 +283,10 @@ public sealed class DsrP5WrathScenario : IScenario
             var touched = AliveMembers().Where(m => FlatDistance(m.Position, at) <= TwisterTouchRadius).ToList();
             if (touched.Count == 0) continue;
             PlayEffect(vedrfolnir, ActionId.Twister, 1.1f, at: at);
-            foreach (var member in touched) member.Die(ActionId.Twister, "stood on a twister (step off it as the dive lands)");
+            var stepper = touched.MinBy(m => FlatDistance(m.Position, at))!;
+            stepper.Die(ActionId.Twister, "stood on a twister (step off it as the dive lands)");
+            foreach (var member in touched.Where(m => m != stepper))
+                damage.ApplyDamage(member, TwisterSplashDamage, ActionId.Twister, "Twister", lethal: false);
             twisters.Remove((at, obj));
             obj?.Despawn();
         }
