@@ -79,7 +79,7 @@ public class RealRecordingsTests
     private const float PairWindow = 2f;
 
     // How far a stretch the party's damage or positioning sets (a knight's HP floor) may move the next cast.
-    private const float StepWindow = 30f;
+    private const float StepWindow = 45f;
 
     // One copy per player an action targets: a pull with someone dead or out of reach makes fewer.
     private const float SameVolley = 0.1f;
@@ -182,9 +182,13 @@ public class RealRecordingsTests
             var pairs = PairBeat(beat, real, taken, offset, PairWindow);
             if (pairs.Count == 0)
             {
+                // Forward of what the last beat landed on: casts keep their order.
+                var ahead = (bool[])taken.Clone();
+                var lastReal = matched.Count > 0 ? matched.Max(m => m.Real.T) : float.MinValue;
+                for (var i = 0; i < real.Count; i++) ahead[i] |= real[i].T <= lastReal;
                 foreach (var s in beat)
                 {
-                    if (Nearest(s, real, taken, offset, StepWindow) is not (>= 0 and var far)) continue;
+                    if (Nearest(s, real, ahead, offset, StepWindow) is not (>= 0 and var far)) continue;
                     pairs = PairBeat(beat, real, taken, real[far].T - s.T, PairWindow);
                     break;
                 }
@@ -231,9 +235,12 @@ public class RealRecordingsTests
     {
         var used = (bool[])taken.Clone();
         var pairs = new List<(CastRow, int)>();
+        var firstCopy = new Dictionary<uint, float>();
         foreach (var s in beat)
         {
-            var i = Nearest(s, real, used, offset, window);
+            // Copies of one action (one per player) land together; a dead player's missing copy mustn't take the next volley's.
+            var i = firstCopy.TryGetValue(s.ActionId, out var at) ? Nearest(s, real, used, at - s.T, Slack) : Nearest(s, real, used, offset, window);
+            if (i >= 0) firstCopy.TryAdd(s.ActionId, real[i].T);
             if (i < 0) continue;
             used[i] = true;
             pairs.Add((s, i));
