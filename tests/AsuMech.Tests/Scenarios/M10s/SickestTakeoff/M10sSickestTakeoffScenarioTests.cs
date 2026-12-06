@@ -50,16 +50,16 @@ public class M10sSickestTakeoffScenarioTests
     public void SharingAProteanKillsBoth()
         => Negative<Scenario>(CasterDps)
             .Overrides<M10sSickestTakeoffStateOverrides>(Pinned)
-            .TeleportAt(45.3f, to: new Vector2(2.83f, 2.83f))
+            .TeleportAt(41.27f, to: new Vector2(2.83f, 2.83f))
             .ShouldKill(ActionId.ReverseAlleyOopFirst, CasterDps, MeleeDpsB);
 
     [Test]
     public void StayingForDoubleDipLeavesDamageDownAndAFarNonTankDiesToDeepImpact()
         => Negative<Scenario>(CasterDps)
             .Overrides<M10sSickestTakeoffStateOverrides>(o => { Pinned(o); o.DoubleDip = true; })
-            .FreezeAt(45f)
-            .At(49.2f, p => Assert.That(p.Member(CasterDps)!.HasStatus(StatusId.DamageDown), Is.True))
-            .At(49.2f, p => Assert.That(p.Member(MeleeDpsB)!.HasStatus(StatusId.DamageDown), Is.False))
-            .TeleportAt(50f, to: new Vector2(0f, 15f))
+            .FreezeAt(40.97f)
+            .At(45.17f, p => Assert.That(p.Member(CasterDps)!.HasStatus(StatusId.DamageDown), Is.True))
+            .At(45.17f, p => Assert.That(p.Member(MeleeDpsB)!.HasStatus(StatusId.DamageDown), Is.False))
+            .TeleportAt(45.97f, to: new Vector2(0f, 15f))
             .ShouldKill(ActionId.DeepImpactHit, CasterDps);
 }

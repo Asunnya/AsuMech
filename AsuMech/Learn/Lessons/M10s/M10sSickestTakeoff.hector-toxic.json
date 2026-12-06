@@ -85,7 +85,7 @@
     {
       "key": {
         "cls": "M10sSickestTakeoffAi",
-        "time": 46.15,
+        "time": 42.12,
         "line": 36
       },
       "title": "Move at 46.2s",
@@ -113,7 +113,7 @@
     {
       "key": {
         "cls": "M10sSickestTakeoffAi",
-        "time": 48.98,
+        "time": 44.95,
         "line": 37
       },
       "title": "After Reverse Alley-oop resolves",
@@ -130,7 +130,7 @@
     {
       "key": {
         "cls": "M10sSickestTakeoffAi",
-        "time": 58.68,
+        "time": 54.65,
         "line": 38
       },
       "title": "After Deep Impact hits you",
@@ -153,7 +153,7 @@
       "MeleeDpsB": "dps3"
     },
     "steps": {
-      "M10sSickestTakeoffAi@58.68": 3
+      "M10sSickestTakeoffAi@54.65": 3
     },
     "exampleSeed": 1,
     "residual": 1.8

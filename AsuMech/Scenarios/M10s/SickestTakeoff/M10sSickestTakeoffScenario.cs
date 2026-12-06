@@ -31,12 +31,12 @@ public sealed class M10sSickestTakeoffScenario : IScenario
     public const float TakeoffAt = 24.07f;
     public const float WaveHitsAt = 31.07f;
     public const float OrbsResolveAt = 33.66f;
-    public const float AlleyOopCastAt = 40.29f;
-    public const float FirstConesAt = 45.90f;
-    public const float SecondConesAt = 48.48f;
-    public const float DeepImpactCastAt = 51.42f;
-    public const float DeepImpactHitAt = 56.59f;
-    public const float DiversDareAt = 58.68f;
+    public const float AlleyOopCastAt = 36.26f;
+    public const float FirstConesAt = 41.87f;
+    public const float SecondConesAt = 44.45f;
+    public const float DeepImpactCastAt = 47.39f;
+    public const float DeepImpactHitAt = 52.56f;
+    public const float DiversDareAt = 54.65f;
 
     // UNVERIFIED: measured off a single clear, where the party moved ~10y with the wave.
     public const float WaveCarries = 10f;
@@ -94,7 +94,7 @@ public sealed class M10sSickestTakeoffScenario : IScenario
         world.Events.Add(DeepImpactCastAt, () => deepBlue?.Cast(ActionId.DeepImpact, animationLock: 0.2f));
         world.Events.Add(DeepImpactHitAt, DeepImpact);
         world.Events.Add(DiversDareAt, () => deepBlue?.Cast(Actions.DiversDareBlue));
-        world.Events.Add(66f, DespawnAll);
+        world.Events.Add(62f, DespawnAll);
     }
 
     private void SpawnActors()
