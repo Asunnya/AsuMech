@@ -153,6 +153,7 @@ public sealed class DsrP6DoubleDragonsScenario : IScenario
     private readonly List<SimEnemy> hotWingCasters = [];
     private readonly List<SimEnemy> spawned = [];
     private readonly Dictionary<SimCharacter, Vector3> pyretic = [];
+    private readonly List<SimEventObject> fires = [];
     private readonly Queue<SimEnemy> helperPool = [];
     private const int HelperPoolSize = 10;
 
@@ -177,6 +178,7 @@ public sealed class DsrP6DoubleDragonsScenario : IScenario
         hotWingCasters.Clear();
         spawned.Clear();
         pyretic.Clear();
+        fires.Clear();
         helperPool.Clear();
         hpLink = null;
         vowHolder = null;
@@ -702,12 +704,10 @@ public sealed class DsrP6DoubleDragonsScenario : IScenario
                 EventId = DirectorEventId,
                 TargetableStatus = 5,
                 Arg2 = (0x50u + (uint)hit) << 16 | 3,
+                Lifetime = FireFadesAfterShowing + SpentFireFadeOut,
             }) is not { } fire) return;
-        world.Events.Add(FireFadesAfterShowing, () =>
-        {
-            fire.DirectorEObjMod(7);
-            world.Events.Add(SpentFireFadeOut, fire.Despawn);
-        });
+        fires.Add(fire);
+        world.Events.Add(FireFadesAfterShowing, () => fire.DirectorEObjMod(7));
     }
 
     private void CastHotWingOrTail(int hotWing)
@@ -867,6 +867,8 @@ public sealed class DsrP6DoubleDragonsScenario : IScenario
         for (var i = 0; i < orbSets.Length; i++) DespawnOrbs(i);
         foreach (var enemy in spawned) enemy.Despawn();
         spawned.Clear();
+        foreach (var fire in fires) fire.Despawn();
+        fires.Clear();
     }
 
     private SimEnemy? SpawnNpc(uint baseId, uint nameId, uint maxHp, Placement placement, EnemyListMode enemyList)
