@@ -303,7 +303,7 @@
     {
       "key": {
         "cls": "DsrP2ThordanAi",
-        "time": 106.3,
+        "time": 106.47,
         "line": 76
       },
       "title": "After a marker lands on another player",
@@ -335,8 +335,8 @@
     {
       "key": {
         "cls": "DsrP2ThordanAi",
-        "from": 117.22,
-        "to": 118.47,
+        "from": 117.39,
+        "to": 118.64,
         "line": 78
       },
       "title": "After Bright Flare resolves",
@@ -348,7 +348,7 @@
     {
       "key": {
         "cls": "DsrP2ThordanAi",
-        "time": 120.6,
+        "time": 120.77,
         "line": 80
       },
       "title": "After Sacred Sever hits you",
@@ -386,7 +386,7 @@
     {
       "key": {
         "cls": "DsrP2ThordanAi",
-        "time": 132.4,
+        "time": 132.57,
         "line": 81
       },
       "title": "After Ice Resistance Down II on you",
@@ -412,7 +412,7 @@
     {
       "key": {
         "cls": "DsrP2ThordanAi",
-        "time": 136.5,
+        "time": 136.67,
         "line": 82
       },
       "title": "After Ice Resistance Down II on you",
@@ -450,8 +450,8 @@
     {
       "key": {
         "cls": "DsrP2ThordanAi",
-        "from": 136.85,
-        "to": 143.98,
+        "from": 137.02,
+        "to": 144.15,
         "line": 87
       },
       "title": "After Ice Resistance Down II on you",
@@ -480,7 +480,7 @@
     {
       "key": {
         "cls": "DsrP2ThordanAi",
-        "time": 138.7,
+        "time": 138.87,
         "line": 83
       },
       "title": "After Ice Resistance Down II on you",
@@ -518,7 +518,7 @@
     {
       "key": {
         "cls": "DsrP2ThordanAi",
-        "time": 145.41,
+        "time": 145.58,
         "line": 89
       },
       "title": "After Holy comet appears",
@@ -544,7 +544,7 @@
     {
       "key": {
         "cls": "DsrP2ThordanAi",
-        "time": 148.3,
+        "time": 148.47,
         "line": 90
       },
       "title": "After Conviction resolves",
@@ -554,7 +554,7 @@
     {
       "key": {
         "cls": "DsrP2ThordanAi",
-        "time": 150.5,
+        "time": 150.67,
         "line": 92
       },
       "title": "After Conviction resolves",
@@ -571,7 +571,7 @@
     {
       "key": {
         "cls": "DsrP2ThordanAi",
-        "time": 177.25,
+        "time": 177.42,
         "line": 93
       },
       "title": "After Broad Swing cast starts",
@@ -583,7 +583,7 @@
     {
       "key": {
         "cls": "DsrP2ThordanAi",
-        "time": 180.95,
+        "time": 181.12,
         "line": 94
       },
       "title": "After Broad Swing resolves",
@@ -595,7 +595,7 @@
     {
       "key": {
         "cls": "DsrP2ThordanAi",
-        "time": 185.65,
+        "time": 185.82,
         "line": 95
       },
       "title": "After Broad Swing cast starts",
@@ -615,7 +615,7 @@
     {
       "key": {
         "cls": "DsrP2ThordanAi",
-        "time": 189.35,
+        "time": 189.52,
         "line": 96
       },
       "title": "After Broad Swing resolves",
@@ -658,9 +658,9 @@
     "steps": {
       "DsrP2ThordanAi@0.3": 0,
       "DsrP2ThordanAi@68.05": 13,
-      "DsrP2ThordanAi@150.5": 15,
-      "DsrP2ThordanAi@177.25": 38,
-      "DsrP2ThordanAi@185.65": 39
+      "DsrP2ThordanAi@150.67": 15,
+      "DsrP2ThordanAi@177.42": 38,
+      "DsrP2ThordanAi@185.82": 39
     },
     "exampleSeed": 1,
     "residual": 2.8527966

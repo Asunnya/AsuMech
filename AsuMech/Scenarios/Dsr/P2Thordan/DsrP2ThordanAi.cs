@@ -36,7 +36,7 @@ public sealed class DsrP2ThordanAi : IScenarioAi<DsrP2ThordanState>
     private const float KnockbackRideRadius = 2.3f;
     private const float InnerTowerStandRadius = 4.5f;
     private const float OuterSecondTowerStandRadius = 19.5f;
-    private static readonly float[] HolyCometDrops = [136.80f, 138.23f, 139.66f, 141.08f, 142.50f, 143.93f, 145.36f];
+    private static readonly float[] HolyCometDrops = [136.97f, 138.40f, 139.83f, 141.25f, 142.67f, 144.10f, 145.53f];
     private static readonly Vector2 BroadSwingThordan = new(0f, -9f);
     private const float BroadSwingDodgeDistance = 4f;
     private const float BehindThordanDistance = 2.5f;
@@ -73,27 +73,27 @@ public sealed class DsrP2ThordanAi : IScenarioAi<DsrP2ThordanState>
         ai.Move(62.0f, () => AiMove.Create(SoakTowers()).NaturalOrder(), jitter: 0.1f);
         ai.Move(68.05f, () => AiMove.Create(TanksSouthPartyNorthOfThordan()).NaturalOrder());
 
-        ai.Move(106.3f, () => AiMove.Create(PlungeGroupsOnTheWall(PlungeGroupOffsetDegrees)).NaturalOrder(), jitter: 0f);
-        world.Events.Add(113.9f, FaceAwayFromBothGazes);
-        ai.Move(state.LateBrightsphereDodge ? 118.47f : 117.22f, () => AiMove.Create(PlungeGroupsOnTheWall(BrightsphereDodgeDegrees)).NaturalOrder(), jitter: 0f);
+        ai.Move(106.47f, () => AiMove.Create(PlungeGroupsOnTheWall(PlungeGroupOffsetDegrees)).NaturalOrder(), jitter: 0f);
+        world.Events.Add(114.07f, FaceAwayFromBothGazes);
+        ai.Move(state.LateBrightsphereDodge ? 118.64f : 117.39f, () => AiMove.Create(PlungeGroupsOnTheWall(BrightsphereDodgeDegrees)).NaturalOrder(), jitter: 0f);
 
-        ai.Move(120.6f, () => AiMove.Create(MeteorPairsOnCardinals()).NaturalOrder(), jitter: 0f);
-        ai.Move(132.4f, () => AiMove.Create(SoakFirstSanctityTowers()).NaturalOrder(), jitter: 0f);
-        ai.Move(136.5f, () => AiMove.Create(WaitForSecondSanctityTowers()).NaturalOrder(), jitter: 0f);
-        ai.Move(138.7f, () => AiMove.Create(WalkInPastTheFadedIceToRideTheKnockback()).NaturalOrder(), jitter: 0f);
+        ai.Move(120.77f, () => AiMove.Create(MeteorPairsOnCardinals()).NaturalOrder(), jitter: 0f);
+        ai.Move(132.57f, () => AiMove.Create(SoakFirstSanctityTowers()).NaturalOrder(), jitter: 0f);
+        ai.Move(136.67f, () => AiMove.Create(WaitForSecondSanctityTowers()).NaturalOrder(), jitter: 0f);
+        ai.Move(138.87f, () => AiMove.Create(WalkInPastTheFadedIceToRideTheKnockback()).NaturalOrder(), jitter: 0f);
         for (var step = 1; step < HolyCometDrops.Length; step++)
         {
             var fraction = (float)step / (HolyCometDrops.Length - 1);
             ai.Move(HolyCometDrops[step - 1] + 0.05f, () => AiMove.Create(MeteorsSweepClockwise(fraction)).NaturalOrder(), jitter: 0f, sprint: true);
         }
         ai.Move(HolyCometDrops[^1] + 0.05f, () => AiMove.Create(MeteorsFollowTheWallToTheOppositeCardinal()).NaturalOrder(), jitter: 0f, sprint: true);
-        ai.Move(148.3f, () => AiMove.Create(MeteorsToSecondTowers()).NaturalOrder(), jitter: 0f);
+        ai.Move(148.47f, () => AiMove.Create(MeteorsToSecondTowers()).NaturalOrder(), jitter: 0f);
 
-        ai.Move(150.5f, () => AiMove.Create(StackSouthOfUltimateEndThordan()).NaturalOrder());
-        ai.Move(177.25f, () => AiMove.Create(StackBehindThordan(0)).NaturalOrder(), jitter: 0f, sprint: true);
-        ai.Move(180.95f, () => AiMove.Create(DodgeIntoFirstBroadSwing(0)).NaturalOrder(), jitter: 0f);
-        ai.Move(185.65f, () => AiMove.Create(StackBehindThordan(1)).NaturalOrder(), jitter: 0f, sprint: true);
-        ai.Move(189.35f, () => AiMove.Create(DodgeIntoFirstBroadSwing(1)).NaturalOrder(), jitter: 0f);
+        ai.Move(150.67f, () => AiMove.Create(StackSouthOfUltimateEndThordan()).NaturalOrder());
+        ai.Move(177.42f, () => AiMove.Create(StackBehindThordan(0)).NaturalOrder(), jitter: 0f, sprint: true);
+        ai.Move(181.12f, () => AiMove.Create(DodgeIntoFirstBroadSwing(0)).NaturalOrder(), jitter: 0f);
+        ai.Move(185.82f, () => AiMove.Create(StackBehindThordan(1)).NaturalOrder(), jitter: 0f, sprint: true);
+        ai.Move(189.52f, () => AiMove.Create(DodgeIntoFirstBroadSwing(1)).NaturalOrder(), jitter: 0f);
     }
 
     private static Vector2 Tangential(float bearing, float offset)

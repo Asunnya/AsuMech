@@ -32,7 +32,7 @@ public class DsrP2ThordanScenarioTests
             Probe = p => firstTick ??= p.Game.World.Events.Elapsed,
         });
         Assert.That(run.Passed, run.ToString);
-        Assert.That(firstTick, Is.GreaterThanOrEqualTo(119.5f));
+        Assert.That(firstTick, Is.GreaterThanOrEqualTo(119.67f));
         Assert.That(run.Elapsed, Is.LessThan(160f));
     }
 
@@ -113,7 +113,7 @@ public class DsrP2ThordanScenarioTests
     public void StayingInTheIcePuddleAsItSettlesBleedsOut()
         => Negative<DsrP2ThordanScenario>(CasterDps)
             .Overrides<DsrP2ThordanStateOverrides>(o => o.MeteorTargets = [MainTank, OffTank])
-            .TeleportAt(136.6f, to: Flat(AtBearing(180f, 10f)))
+            .TeleportAt(136.77f, to: Flat(AtBearing(180f, 10f)))
             .ShouldKill(ActionId.HiemalStormHit, CasterDps);
 
     private static Vector2 Flat(Vector3 p) => new(p.X, p.Z);
@@ -122,7 +122,7 @@ public class DsrP2ThordanScenarioTests
     [Test]
     public void FaithUnmovingSparesWhoeverCarriesKnockbackImmunity()
     {
-        const float faithUnmoving = 146.80f;
+        const float faithUnmoving = 146.97f;
         var moves = new ForcedMoves();
         var near = new List<AsuMech.Core.Game.Party.PartyRole>();
         var run = ScenarioRun.Execute(typeof(DsrP2ThordanScenario), 0, 1, new ScenarioRunOptions
