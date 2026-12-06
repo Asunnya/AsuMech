@@ -1,0 +1,7 @@
+# RealRecordingsTests: problems accepted with a reason, one per line: <Scenario>\t<text the problem contains>\t<why>
+TopP4BlueScreenScenario	Ion Efflux -> Wave Cannon	The clear log has 18.93 s; only one relay pull reaches it, at 19.41 s.
+M10sAlleyOopTwoScenario	Steam Burst -> Divers' Dare	The clear log has Steam Burst +2.00 Deep Impact +13.28 Divers' Dare; the one relay pull that reaches it differs.
+UltimateAnnihilationScenario	Ultimate Suppression (11597) the recording never had	Suppression comes when Ultima's HP is pushed, 60-95 s in; the clear log has 80.22 s.
+UltimateAnnihilationScenario	Eye of the Storm -> Ultimate Suppression	Suppression comes when Ultima's HP is pushed; the clear log has it 5.39 s after Eye of the Storm.
+TeaP2BjCcScenario	-> Final Sentence	Final Sentence is the robots' death cast, so it comes when the party kills them; the sim plays the enrage time.
+TeaP3AlexanderPrimeScenario	Divine Judgment -> 	What follows Divine Judgment comes when Alexander Prime reaches 1 HP: 41.0 and 42.6 s in the clear logs, up to 66.5 s in relay pulls.
