@@ -56,8 +56,8 @@ public sealed class UmadP1OpeningScenario : IScenario
     public static readonly Vector3 PulseWaveSource = new(0f, 0f, -44f);
     public static readonly Vector3 WaveCannonSource = new(0f, 0f, -35f);
     private static readonly Vector3 FirstTetherSource = new(0f, 18.5f, -44f);
-    private static readonly Vector3 GravityTetherSource = new(2.5f, 27f, -77.5f);
-    private static readonly Vector3 RockTetherSource = new(26f, 41.5f, -93f);
+    private static readonly Vector3 GravityTetherSource = new(2.5f, 22.5f, -73f);
+    private static readonly Vector3 RockTetherSource = new(26f, 7f, -58.5f);
     private static readonly Vector3 GravitasSource = new(2.5f, 0f, -73f);
     private static readonly Vector3 VitrophyreSource = new(26f, 0f, -58.5f);
 
@@ -122,7 +122,7 @@ public sealed class UmadP1OpeningScenario : IScenario
         world.Events.Add(2.06f, () => Beat(colossus, Appear));
         world.Events.Add(RuinCastAt, () => kefka?.Cast(UmadActions.RevoltingRuinIII, Tank()));
         world.Events.Add(RuinCastAt, () => Tank()?.AttachLockonVfx(LockonId.RevoltingRuin));
-        world.Events.Add(10.34f, () => kefka?.CastFromHelper(UmadActions.RevoltingRuinIIISecond, Tank()));
+        world.Events.Add(10.34f, () => kefka?.Cast(UmadActions.RevoltingRuinIIISecond, Tank()));
         world.Events.Add(TankSwapAt, () => HandBossTo(PartyRole.OffTank));
         world.Events.Add(16.53f, () => kefka?.Cast(ActionId.KefkaPoof, animationLock: 1.1f));
 
@@ -172,7 +172,7 @@ public sealed class UmadP1OpeningScenario : IScenario
         world.Events.Add(SecondRuinCastAt, () => kefka?.Cast(UmadActions.RevoltingRuinIII, Tank()));
         world.Events.Add(SecondRuinCastAt, () => Tank()?.AttachLockonVfx(LockonId.RevoltingRuin));
         world.Events.Add(RetetherAt, () => TetherGravityAndRock(1));
-        world.Events.Add(92.43f, () => kefka?.CastFromHelper(UmadActions.RevoltingRuinIIISecond, Tank()));
+        world.Events.Add(92.43f, () => kefka?.Cast(UmadActions.RevoltingRuinIIISecond, Tank()));
         world.Events.Add(TankSwapBackAt, () => HandBossTo(PartyRole.MainTank));
         world.Events.Add(105.85f, () => Beat(statues[GravityStatue], Fire));
         world.Events.Add(105.85f, () => Beat(statues[RockStatue], Fire));

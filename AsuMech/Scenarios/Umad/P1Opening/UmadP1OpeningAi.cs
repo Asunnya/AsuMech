@@ -28,17 +28,17 @@ public sealed class UmadP1OpeningAi : IScenarioAi<UmadP1OpeningState>
 
     private static readonly Dictionary<PartyRole, Vector2> FirstRockSpots = new()
     {
-        [PartyRole.MainTank] = new(-15f, 2f), [PartyRole.OffTank] = new(0f, -6.5f),
-        [PartyRole.RegenHealer] = new(-7f, 8f), [PartyRole.ShieldHealer] = new(7f, 8f),
-        [PartyRole.MeleeDpsA] = new(-15f, 2f), [PartyRole.MeleeDpsB] = new(15f, 2f),
-        [PartyRole.PhysRangedDps] = new(-7f, 8f), [PartyRole.CasterDps] = new(7f, 8f),
+        [PartyRole.MainTank] = new(-7.5f, 3f), [PartyRole.OffTank] = new(7.5f, 3f),
+        [PartyRole.RegenHealer] = new(-13.5f, -9f), [PartyRole.ShieldHealer] = new(13.5f, -9f),
+        [PartyRole.MeleeDpsA] = new(-7.5f, 3f), [PartyRole.MeleeDpsB] = new(7.5f, 3f),
+        [PartyRole.PhysRangedDps] = new(-13.5f, -9f), [PartyRole.CasterDps] = new(13.5f, -9f),
     };
     private static readonly Dictionary<PartyRole, Vector2> SecondRockSpots = new()
     {
-        [PartyRole.MainTank] = new(-15f, -2f), [PartyRole.OffTank] = new(-8f, -4f),
-        [PartyRole.RegenHealer] = new(8f, -4f), [PartyRole.ShieldHealer] = new(15f, -2f),
-        [PartyRole.MeleeDpsA] = new(-15f, -2f), [PartyRole.MeleeDpsB] = new(-8f, -4f),
-        [PartyRole.PhysRangedDps] = new(8f, -4f), [PartyRole.CasterDps] = new(15f, -2f),
+        [PartyRole.MainTank] = new(8f, -1f), [PartyRole.OffTank] = new(-8f, -1f),
+        [PartyRole.RegenHealer] = new(14.5f, 8.5f), [PartyRole.ShieldHealer] = new(-14.5f, 8.5f),
+        [PartyRole.MeleeDpsA] = new(8f, -1f), [PartyRole.MeleeDpsB] = new(-8f, -1f),
+        [PartyRole.PhysRangedDps] = new(14.5f, 8.5f), [PartyRole.CasterDps] = new(-14.5f, 8.5f),
     };
 
     private static readonly Vector2 TankSpotNorth = new(0f, -5f);
@@ -67,6 +67,7 @@ public sealed class UmadP1OpeningAi : IScenarioAi<UmadP1OpeningState>
 
         ai.Move(ThirdIceAt + 0.1f, () => ByRole(role => QuadStackNorthClearOfIce(role)), jitter: 0f, arrivalTime: GravitasAt[0] - 0.6f);
         ai.Move(GravitasAt[0] + 0.15f, () => ByRole(role => RocksSpreadGravityMiddle(role, 0)), jitter: 0f, arrivalTime: VitrophyreAt[0] - 0.4f);
+        ai.Move(VitrophyreAt[0] + 0.2f, () => ByRole(GatherSouthOfTheRuinBait), jitter: 0f);
         ai.Move(WillWindUpAt[0] + 0.2f, () => ByRole(role => DodgeWill(role, 0, 4f)), jitter: 0f, arrivalTime: WillAt[0] - 0.4f);
         ai.Move(WillAt[0] + 0.2f, () => ByRole(role => Cluster(new Vector2(0f, 12f), role)), jitter: 0f, arrivalTime: GravitasAt[1] - 0.5f);
         ai.Move(GravitasAt[1] + 0.15f, () => ByRole(role => RocksSpreadGravityMiddle(role, 1)), jitter: 0f, arrivalTime: VitrophyreAt[1] - 0.4f);
@@ -152,9 +153,9 @@ public sealed class UmadP1OpeningAi : IScenarioAi<UmadP1OpeningState>
         return best;
     }
 
-    private float NorthStackX => state.ThirdIce.RealNwSe ? 3.5f : -3.5f;
+    private float NorthStackX => state.ThirdIce.RealNwSe ? 1f : -1f;
 
-    private Vector2 QuadStackNorthClearOfIce(PartyRole role) => Cluster(new Vector2(NorthStackX, -11f), role);
+    private Vector2 QuadStackNorthClearOfIce(PartyRole role) => Cluster(new Vector2(NorthStackX, -12f), role);
 
     private Vector2 RocksSpreadGravityMiddle(PartyRole role, int round)
     {
@@ -162,6 +163,9 @@ public sealed class UmadP1OpeningAi : IScenarioAi<UmadP1OpeningState>
         if (!state.TakesGravitas(role, round)) return (round == 0 ? FirstRockSpots : SecondRockSpots)[role];
         return Cluster(new Vector2(0f, round == 0 ? 3.5f : 3f), role);
     }
+
+    private static Vector2 GatherSouthOfTheRuinBait(PartyRole role)
+        => role == PartyRole.OffTank ? RuinBaitNorth : Cluster(new Vector2(0f, 4f), role);
 
     private Vector2 DodgeWill(PartyRole role, int round, float z)
     {

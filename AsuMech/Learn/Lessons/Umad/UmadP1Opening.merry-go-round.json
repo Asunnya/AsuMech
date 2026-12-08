@@ -216,7 +216,7 @@
       },
       "title": "Stack north for the first puddles",
       "cue": "Blizzard III Blowout and the gravity and rock tethers",
-      "rule": "Everyone stacks 11m north, on the side the real ice misses: north-east if the real cones hit north-west and south-east, otherwise north-west. Gravitas drops its puddles here.",
+      "rule": "Everyone stacks 12m north, on the side the real ice misses: just east of the centre line if the real cones hit north-west and south-east, otherwise just west. Gravitas drops its puddles here.",
       "tolerance": 1.5,
       "skip": false
     },
@@ -228,31 +228,48 @@
       },
       "title": "First rocks spread",
       "cue": "Gravitas drops the first puddles",
-      "rule": "The gravity group gathers 3.5m south of the centre. The rock group spreads for Vitrophyre: MT and M1 at the far west, M2 at the far east, H1 and R1 south-west, H2 and R2 south-east.",
+      "rule": "The gravity group gathers 3.5m south of the centre. The rock group spreads by light party, group 1 west and group 2 east: tanks and melee 7.5m out level with the centre, healers and ranged far out to the north.",
       "roles": {
         "OffTank": {
           "rule": "Keep Kefka 5.5m north of the centre and bait Revolting Ruin III there."
         },
         "MainTank": {
-          "rule": "Rocks: far west. Gravity: stack south of the centre."
+          "rule": "Rocks: 7.5m west. Gravity: stack south of the centre."
         },
         "MeleeDpsA": {
-          "rule": "Rocks: far west. Gravity: stack south of the centre."
+          "rule": "Rocks: 7.5m west. Gravity: stack south of the centre."
         },
         "MeleeDpsB": {
-          "rule": "Rocks: far east. Gravity: stack south of the centre."
+          "rule": "Rocks: 7.5m east. Gravity: stack south of the centre."
         },
         "RegenHealer": {
-          "rule": "Rocks: south-west, 8m south. Gravity: stack south of the centre."
+          "rule": "Rocks: far west, north. Gravity: stack south of the centre."
         },
         "PhysRangedDps": {
-          "rule": "Rocks: south-west, 8m south. Gravity: stack south of the centre."
+          "rule": "Rocks: far west, north. Gravity: stack south of the centre."
         },
         "ShieldHealer": {
-          "rule": "Rocks: south-east, 8m south. Gravity: stack south of the centre."
+          "rule": "Rocks: far east, north. Gravity: stack south of the centre."
         },
         "CasterDps": {
-          "rule": "Rocks: south-east, 8m south. Gravity: stack south of the centre."
+          "rule": "Rocks: far east, north. Gravity: stack south of the centre."
+        }
+      },
+      "tolerance": 2.0,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UmadP1OpeningAi",
+        "time": 83.7,
+        "line": 70
+      },
+      "title": "Leave Kefka's north cone",
+      "cue": "Vitrophyre's rocks land",
+      "rule": "Gather just south of the centre, out of Revolting Ruin III's cone towards the north.",
+      "roles": {
+        "OffTank": {
+          "rule": "Stay north on Kefka for Revolting Ruin III."
         }
       },
       "tolerance": 2.0,
@@ -262,7 +279,7 @@
       "key": {
         "cls": "UmadP1OpeningAi",
         "time": 88.43,
-        "line": 70
+        "line": 71
       },
       "title": "Dodge the first half-room Will",
       "cue": "A Will statue winds up",
@@ -279,7 +296,7 @@
       "key": {
         "cls": "UmadP1OpeningAi",
         "time": 93.5,
-        "line": 71
+        "line": 72
       },
       "title": "Stack south for the second puddles",
       "cue": "The half-room Will goes off",
@@ -291,35 +308,35 @@
       "key": {
         "cls": "UmadP1OpeningAi",
         "time": 98.07,
-        "line": 72
+        "line": 73
       },
       "title": "Second rocks spread",
       "cue": "Gravitas drops the second puddles",
-      "rule": "The gravity group gathers 3m south of the centre. The rock group spreads across the north half: MT and M1 far west, OT and M2 8m west, H1 and R1 8m east, H2 and R2 far east.",
+      "rule": "The gravity group gathers 3m south of the centre. The rock group spreads by light party, sides swapped from the first rocks: group 1 east, group 2 west, tanks and melee 8m out level with the centre, healers and ranged far out to the south.",
       "roles": {
         "MainTank": {
-          "rule": "Rocks: far west. Gravity: stack south of the centre."
+          "rule": "Rocks: 8m east. Gravity: stack south of the centre."
         },
         "MeleeDpsA": {
-          "rule": "Rocks: far west. Gravity: stack south of the centre."
+          "rule": "Rocks: 8m east. Gravity: stack south of the centre."
         },
         "OffTank": {
-          "rule": "Rocks: 8m west, slightly north. Gravity: stack south of the centre."
+          "rule": "Rocks: 8m west. Gravity: stack south of the centre."
         },
         "MeleeDpsB": {
-          "rule": "Rocks: 8m west, slightly north. Gravity: stack south of the centre."
+          "rule": "Rocks: 8m west. Gravity: stack south of the centre."
         },
         "RegenHealer": {
-          "rule": "Rocks: 8m east, slightly north. Gravity: stack south of the centre."
+          "rule": "Rocks: far east, south. Gravity: stack south of the centre."
         },
         "PhysRangedDps": {
-          "rule": "Rocks: 8m east, slightly north. Gravity: stack south of the centre."
+          "rule": "Rocks: far east, south. Gravity: stack south of the centre."
         },
         "ShieldHealer": {
-          "rule": "Rocks: far east. Gravity: stack south of the centre."
+          "rule": "Rocks: far west, south. Gravity: stack south of the centre."
         },
         "CasterDps": {
-          "rule": "Rocks: far east. Gravity: stack south of the centre."
+          "rule": "Rocks: far west, south. Gravity: stack south of the centre."
         }
       },
       "tolerance": 2.0,
@@ -329,7 +346,7 @@
       "key": {
         "cls": "UmadP1OpeningAi",
         "time": 102.13,
-        "line": 73
+        "line": 74
       },
       "title": "Dodge the second half-room Will",
       "cue": "Vitrophyre resolves, a Will statue winds up",
@@ -341,7 +358,7 @@
       "key": {
         "cls": "UmadP1OpeningAi",
         "time": 106.63,
-        "line": 74
+        "line": 75
       },
       "title": "Second confetti: line up through Kefka",
       "rule": "Supports stack just north of Kefka, DPS just south of him in line with the north puddles. Each group's Double-trouble Trap player stands at the edge of the puddles on their own side, so the knockback throws the group through Kefka into the puddles opposite.",
@@ -379,7 +396,7 @@
       "key": {
         "cls": "UmadP1OpeningAi",
         "time": 111.72,
-        "line": 75
+        "line": 76
       },
       "title": "Pop the puddles",
       "cue": "Double-trouble Trap knocks you through Kefka",
@@ -405,7 +422,7 @@
       "key": {
         "cls": "UmadP1OpeningAi",
         "time": 113.799995,
-        "line": 76
+        "line": 77
       },
       "title": "Regroup for the second Light of Judgment",
       "cue": "Gravity III goes off",
