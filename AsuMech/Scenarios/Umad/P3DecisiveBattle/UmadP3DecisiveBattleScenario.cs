@@ -15,7 +15,7 @@ namespace AsuMech.Scenarios.Umad.P3DecisiveBattle;
 // t=0 = pull +6:58.0 (Definition of Insanity starts at 2.50).
 public sealed class UmadP3DecisiveBattleScenario : IScenario
 {
-    public string Name => "Decisive Battle";
+    public string Name => "Bowels of Agony";
     public IPhase Phase => UmadZone.P3;
     public float BgmSecondsAtStart => 28.0f;
     public bool SupportsSolo => true;

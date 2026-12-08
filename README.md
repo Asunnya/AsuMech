@@ -103,7 +103,7 @@ All using default NA pf strats unless noted otherwise:
       - JP _by [altair9x](https://github.com/altair9x)_
         - [Yan](https://yan-flash.com/ultimate/yosei-ranbu#ult-phase-2)
     - P2 Trines _[party first CW, tanks near and far](https://raidplan.io/plan/apkh6ytq72w8pt3v)_
-    - P3 Decisive Battle _tank LB3 BoA_
+    - P3 Bowels of Agony _tank LB3 BoA_
     - P3 Limit Cut _by [Evernow](https://github.com/Evernow)_
     - P3 Black Hole _old bh (single tethers, n/s stomps)_
       - D>S>A
