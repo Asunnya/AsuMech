@@ -53,15 +53,8 @@
     {
       "actionId": 40154,
       "name": "Utopian Sky",
-      "start": 26.516,
-      "resolve": 30.216002,
-      "occurrence": 1
-    },
-    {
-      "actionId": 40158,
-      "name": "Blasting Zone",
-      "start": 35.8,
-      "resolve": 45.5,
+      "start": 26.766,
+      "resolve": 30.466002,
       "occurrence": 1
     },
     {
@@ -74,15 +67,15 @@
     {
       "actionId": 40157,
       "name": "Blasting Zone",
-      "start": 44.916,
-      "resolve": 44.916,
-      "occurrence": 2
+      "start": 45.066,
+      "resolve": 45.066,
+      "occurrence": 1
     },
     {
       "actionId": 40159,
       "name": "Sinbound Fire III",
-      "start": 45.583,
-      "resolve": 45.583,
+      "start": 45.733,
+      "resolve": 45.733,
       "occurrence": 1
     }
   ],
@@ -91,8 +84,8 @@
     "Sinsmoke",
     "Powder Mark Trail",
     "Utopian Sky",
-    "Blasting Zone",
     "Burn Mark",
+    "Blasting Zone",
     "Sinbound Fire III"
   ]
 }

@@ -243,7 +243,6 @@ public static class FruConstants
         public const uint BurnMark = 40169;
         public const uint UtopianSkyFire = 40154;
         public const uint UtopianSkyLightning = 40155;
-        public const uint BlastingZoneCast = 40158;
         public const uint BlastingZone = 40157;
         public const uint SinboundFireIII = 40159;
         public const uint SinboundThunderIII = 40160;
@@ -587,5 +586,9 @@ public static class FruConstants
         public const ushort GaiaDarklit = 3207;
         public const ushort RyneDarklit = 11415;
         public const ushort VisionAppear = 7750;
+        public const ushort ImageWarpIn = 0x1E43;
+        public const ushort ImageHide = 0x11DF;
+        public const ushort ActiveImageHide = 0x11E0;
+        public const ushort ImageWarpOut = 0x1E39;
     }
 }

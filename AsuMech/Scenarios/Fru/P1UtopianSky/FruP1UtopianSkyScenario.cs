@@ -15,8 +15,7 @@ namespace AsuMech.Scenarios.Fru.P1UtopianSky;
 // The pull to Utopian Sky's lines: Cyclonic Break, Powder Mark Trail and its Burn Marks, and the
 // images' Blasting Zones with Sinbound Fire III or Thunder III. t=0 is 3s before the opening
 // Cyclonic Break.
-//
-// Simplification: the fog doesn't hide the images, and only the three that cut a line cast.
+// The three images that cut a line raise their blades, then every image hides until the hit.
 public sealed class FruP1UtopianSkyScenario : IScenario
 {
     public string Name => "Utopian Sky";
@@ -53,11 +52,16 @@ public sealed class FruP1UtopianSkyScenario : IScenario
         world.Events.Add(30.74f, () => world.Map.SetWeather(WeatherId.Fog, 3f));
         world.Events.Add(31.34f, () => fatebreaker?.FadeOut());
         world.Events.Add(33.74f, SpawnImages);
-        world.Events.Add(35.94f, CastBlastingZones);
-        world.Events.Add(41f, FadeIdleImages);
+        world.Events.Add(33.84f, () => images.ForEach(image => image.PlayActionTimeline(TimelineId.ImageWarpIn)));
+        world.Events.Add(35.89f, () => ActiveImages().ForEach(image => image.SetModelState(4)));
+        world.Events.Add(39.01f, HideImages);
+        // UNVERIFIED: how long the hide animation plays before the model is gone.
+        world.Events.Add(39.9f, RemoveIdleImages);
+        world.Events.Add(44.93f, ShowActiveImages);
         world.Events.Add(45.05f, BlastingZones);
         world.Events.Add(45.73f, SinboundElement);
-        world.Events.Add(46.65f, () => images.ForEach(image => image.FadeOut()));
+        world.Events.Add(45.78f, () => images.ForEach(image => image.SetModelState(0)));
+        world.Events.Add(47.43f, () => images.ForEach(image => { image.PlayActionTimeline(TimelineId.ImageWarpOut); image.FadeOut(); }));
         world.Events.Add(47.35f, () => world.Map.SetWeather(WeatherId.Fatebreaker, 3f));
     }
 
@@ -104,17 +108,32 @@ public sealed class FruP1UtopianSkyScenario : IScenario
     private SimEnemy? ImageAt(int octant)
         => images.FirstOrDefault(i => Vector3.DistanceSquared(i.Position, ImagePosition(octant)) < 1f);
 
-    private void CastBlastingZones()
+    private List<SimEnemy> ActiveImages()
+        => state.ActiveImages.Select(ImageAt).OfType<SimEnemy>().ToList();
+
+    private void HideImages()
     {
-        foreach (var octant in state.ActiveImages) ImageAt(octant)?.Cast(ActionId.BlastingZoneCast, animationLock: 1.1f);
+        var active = ActiveImages();
+        foreach (var image in images) image.PlayActionTimeline(active.Contains(image) ? TimelineId.ActiveImageHide : TimelineId.ImageHide);
     }
 
-    private void FadeIdleImages()
+    private void RemoveIdleImages()
     {
-        foreach (var image in images.Where(i => !state.ActiveImages.Any(o => ReferenceEquals(ImageAt(o), i))).ToList())
+        var active = ActiveImages();
+        foreach (var image in images.Except(active).ToList())
         {
             image.FadeOut();
             images.Remove(image);
+        }
+        active.ForEach(image => image.SetVisible(false));
+    }
+
+    private void ShowActiveImages()
+    {
+        foreach (var image in images)
+        {
+            image.RemoveStatus(StatusId.Concealed);
+            image.SetVisible(true);
         }
     }
 
