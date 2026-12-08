@@ -117,7 +117,7 @@ public sealed class UmadP2TrinesScenario : IScenario
             trineProps[trine] = world.SpawnEventObject(new EventObjectSpawnConfig
             {
                 EObjId = loneEast ? EObjId.TrineLoneEast : EObjId.TrineLoneWest, LayoutId = layoutId,
-                EventId = EObjId.PropEventId, TargetableStatus = 5, Arg2 = arg2,
+                EventId = EObjId.PropEventId, TargetableStatus = 5, Arg2 = arg2, TimelineState = EObjState.TrineDormant,
                 Placement = new Placement(new Vector3(centre.X, 0f, centre.Y), 0f),
             });
         }

@@ -121,6 +121,7 @@ public static class UmadConstants
     {
         public const uint TelePortentUsed = 7;
         public const ushort CelestriadTowerDormant = 2;
+        public const ushort TrineDormant = 2;
         public const uint CelestriadTowerLit       = 16;
         public const uint CelestriadTowerLitMask   = 0x20;
         public const uint CelestriadTowerSpent     = 1;
