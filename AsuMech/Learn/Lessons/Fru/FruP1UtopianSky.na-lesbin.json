@@ -84,8 +84,8 @@
         "line": 29
       },
       "title": "Line up on the safe axis",
-      "cue": "Three images cast Blasting Zone",
-      "rule": "The safe axis is the one with no raised gunblade on either end. Light party 1 (MT, H1, M1, R1) takes its west end (north if the axis is north-south), light party 2 (OT, H2, M2, R2) the other end. Sinbound Fire: stack with your light party. Sinbound Thunder: spread along the end, tank deepest, healer closest to the centre, melee clockwise and ranged counter-clockwise of the tank.",
+      "cue": "Three images raise their gunblades",
+      "rule": "The safe axis is the one with no raised gunblade on either end. Light party 1 (MT, H1, M1, R1) takes its west end (north if the axis is north-south), light party 2 (OT, H2, M2, R2) the other end. Sinbound Fire: stack with your light party. Sinbound Thunder: spread along the end, healer deepest, tank closest to the centre, melee clockwise and ranged counter-clockwise of the healer.",
       "tolerance": 2.0,
       "skip": false
     }

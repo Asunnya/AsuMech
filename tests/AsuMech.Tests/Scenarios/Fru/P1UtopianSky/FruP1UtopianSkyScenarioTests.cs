@@ -67,8 +67,8 @@ public class FruP1UtopianSkyScenarioTests
     [Test]
     public void SinboundThunderOverlappingDies()
         => UtopianSky(PhysRangedDps)
-            .TeleportAt(45.2f, to: new(-1, -18))
-            .ShouldKill(ActionId.SinboundThunderIII, MainTank, PhysRangedDps);
+            .TeleportAt(45.2f, to: new(-1.5f, -18.8f))
+            .ShouldKill(ActionId.SinboundThunderIII, RegenHealer, PhysRangedDps);
 
     [Test]
     public void SinboundFireAloneDies()

@@ -14,7 +14,7 @@ public sealed class FruP1UtopianSkyAi : IScenarioAi<FruP1UtopianSkyState>
     private static readonly float[] CheckDegrees = [0f, 45f, 270f, 180f, 225f, 135f, 315f, 90f];
     private static readonly float[] CheckRadius = [17f, 14f, 17f, 17f, 17f, 17f, 17f, 17f];
     private const float LineEndRadius = 19f;
-    private const float HealerLineEndRadius = 12f;
+    private const float TankLineEndRadius = 13f;
     private const float StackLineEndRadius = 14f;
     private const float FlankDegrees = 17f;
 
@@ -47,8 +47,8 @@ public sealed class FruP1UtopianSkyAi : IScenarioAi<FruP1UtopianSkyState>
         if (state.UtopianFire) return Point(end, StackLineEndRadius);
         return role switch
         {
-            PartyRole.MainTank or PartyRole.OffTank => Point(end, LineEndRadius),
-            PartyRole.RegenHealer or PartyRole.ShieldHealer => Point(end, HealerLineEndRadius),
+            PartyRole.MainTank or PartyRole.OffTank => Point(end, TankLineEndRadius),
+            PartyRole.RegenHealer or PartyRole.ShieldHealer => Point(end, LineEndRadius),
             PartyRole.MeleeDpsA or PartyRole.MeleeDpsB => Point(end + FlankDegrees, LineEndRadius),
             _ => Point(end - FlankDegrees, LineEndRadius),
         };
