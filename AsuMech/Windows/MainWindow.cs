@@ -462,7 +462,7 @@ public unsafe class MainWindow : Window, IDisposable, IPanelHost
         if (!inSession) DrawSoloOption(game);
         DrawLocationHint();
         DrawPartyChanges();
-        DrawRunOptions(game, Plugin.Practice, inSession);
+        DrawRunOptions(game, Plugin.Practice, _selectedScenario, inSession);
         DrawSpeedOption(game, inSession);
 
         ImGui.Spacing();
@@ -789,7 +789,7 @@ public unsafe class MainWindow : Window, IDisposable, IPanelHost
             ImGui.SetTooltip(MpDisabledReason);
     }
 
-    private static void DrawRunOptions(AsuMech.Core.Game.Game game, PracticeLoop practice, bool mpActive)
+    private static void DrawRunOptions(AsuMech.Core.Game.Game game, PracticeLoop practice, IScenario? scenario, bool mpActive)
     {
         ImGui.Spacing();
         if (mpActive) game.GodMode = false;
@@ -801,7 +801,12 @@ public unsafe class MainWindow : Window, IDisposable, IPanelHost
             ImGui.SetTooltip(MpDisabledReason);
         ImGui.SameLine();
         // A host rerunning on its own would desync the session, so this is solo-only.
-        if (mpActive) practice.AutoRestart = false;
+        if (mpActive)
+        {
+            practice.AutoRestart = false;
+            practice.RunToEnd = false;
+            practice.WholePhase = false;
+        }
         ImGui.BeginDisabled(mpActive);
         var autoRestart = practice.AutoRestart;
         if (ImGui.Checkbox("Auto-restart", ref autoRestart)) practice.AutoRestart = autoRestart;
@@ -812,6 +817,25 @@ public unsafe class MainWindow : Window, IDisposable, IPanelHost
                 : "Restart the same scenario immediately after a successful run. A failed run turns this back off.");
         ImGui.SameLine();
         ImGui.TextDisabled($"Streak: {practice.Streak}");
+
+        ImGui.BeginDisabled(mpActive || scenario is null);
+        var hasParts = scenario is not null && game.Catalog.PartsOf(scenario).Count > 1;
+        if (!hasParts) practice.WholePhase = false;
+        ImGui.BeginDisabled(!hasParts);
+        var wholePhase = practice.WholePhase;
+        if (ImGui.Checkbox("Whole phase", ref wholePhase)) practice.WholePhase = wholePhase;
+        ImGui.EndDisabled();
+        if (ImGui.IsItemHovered(ImGuiHoveredFlags.AllowWhenDisabled))
+            ImGui.SetTooltip(mpActive ? MpDisabledReason
+                : !hasParts ? "This phase isn't split into parts."
+                : $"Start plays all of {scenario!.Phase.Name}, each part going straight on to the next. A death ends the run.");
+        ImGui.SameLine();
+        var runToEnd = practice.RunToEnd;
+        if (ImGui.Checkbox("Run to end", ref runToEnd)) practice.RunToEnd = runToEnd;
+        if (ImGui.IsItemHovered(ImGuiHoveredFlags.AllowWhenDisabled))
+            ImGui.SetTooltip(mpActive ? MpDisabledReason
+                : $"Start plays all of {scenario?.Phase.Zone.Name ?? "the fight"} from its first scenario, each one going straight on to the next. A death ends the run.");
+        ImGui.EndDisabled();
     }
 
 
