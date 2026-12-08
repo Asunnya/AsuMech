@@ -13,9 +13,8 @@ public static class DsrConstants
 
     public static class Geometry
     {
-        // P3 is a square: players reach 20y along either axis but 25y out to the corners.
-        public const float P3ArenaHalfWidth = 21f;
-        // P5's eye floats this far out on its compass point.
+        public const float ArenaRadius = 21f;
+        public const float ArenaHalfWidth = 22f;
         public const float P5EyeRadius = 40f;
     }
 
@@ -36,6 +35,8 @@ public static class DsrConstants
     {
         public const ushort Freefall = 922;
         public const ushort AlternativeEnd = 925;
+        public const ushort RevengeTwofold = 926;
+        public const ushort Dragonsong = 907;
     }
 
     public static class BNpcBaseId
@@ -52,6 +53,10 @@ public static class DsrConstants
         public const uint VidofnirP5 = 12631;
         public const uint DarkscaleP5 = 12630;
         public const uint MeteorCircle = 13920;
+        public const uint NidhoggP6 = 12612;
+        public const uint HraesvelgrP6 = 12613;
+        public const uint ScarletPrice = 13238;
+        public const uint DragonKingThordan = 12616;
     }
 
     public static class BNpcNameId
@@ -69,6 +74,9 @@ public static class DsrConstants
         public const uint Vidofnir = 11314;
         public const uint Darkscale = 3983;
         public const uint MeteorCircle = 4386;
+        public const uint Hraesvelgr = 4954;
+        public const uint ScarletPrice = 3459;
+        public const uint DragonKingThordan = 11319;
     }
 
     public static class LayoutId
@@ -85,6 +93,10 @@ public static class DsrConstants
         public const uint VidofnirP5 = 0x88AD11;
         public const uint DarkscaleP5 = 0x88AD10;
         public const uint MeteorCircle = 0x88AD13;
+        public const uint NidhoggP6 = 0x890A49;
+        public const uint HraesvelgrP6 = 0x87E015;
+        public const uint ScarletPrice = 0x87DFFE;
+        public const uint DragonKingThordan = 0x88A3CF;
     }
 
     public static class Appearance
@@ -110,6 +122,7 @@ public static class DsrConstants
         public const uint MinstrelBeforeNidhogg = 32624;
         public const uint NidhoggArrives = 32607;
         public const uint NidhoggTaunt = 32608;
+        public const uint ExaflaresEdge = 32617;
     }
 
     public static class ActionId
@@ -141,6 +154,7 @@ public static class DsrConstants
         public static readonly uint[] HeavyImpactRings = [0x63D7, 0x63D8, 0x63D9, 0x63DA];
         public const uint SpearOfTheFury = 0x6B93;
         public const uint TwistingDive = 0x6B8B;
+        public const uint Twister = 0x6B8C;
         public const uint Cauterize = 0x6B8D;
         public const uint LightningStorm = 0x63CC;
         public const uint LightningStormHit = 0x63CD;
@@ -154,6 +168,30 @@ public static class DsrConstants
         public const uint HeavensflameHit = 0x62DF;
         public const uint HolyMeteor = 0x6B97;
         public const uint HolyChain = 0x62E0;
+        public const uint EmpowerOnFailure = 0x6D2F;
+        public const uint MortalVowPass = 0x6D31;
+        public const uint HraesvelgrCauterize = 0x6D3F;
+        public const uint HotWing = 0x6D2B;
+        public const uint HotWingHit = 0x6D2C;
+        public const uint HotTail = 0x6D2D;
+        public const uint HotTailHit = 0x6D2E;
+        public const uint WrothFlames = 0x6D45;
+        public const uint AkhMorn = 0x6D46;
+        public const uint AkhMornFollowUp = 0x6D47;
+        public const uint FlameBlast = 0x6729;
+        public const uint SpreadingFlames = 0x742B;
+        public const uint EntangledFlames = 0x742C;
+        public const uint EntangledPyre = 0x742D;
+        public const uint FlamesOfAscalon = 0x6D91;
+        public const uint IceOfAscalon = 0x6D92;
+        public const uint ExaflaresEdge = 0x6D9B;
+        public const uint ExaflaresEdgeHit = 0x6D9C;
+        public const uint ExaflaresEdgeFollowUp = 0x6D9D;
+    }
+
+    public static class Designations
+    {
+        public static readonly Designation Doomed = new(nameof(Doomed));
     }
 
     public static class StatusId
@@ -172,6 +210,19 @@ public static class DsrConstants
         public const ushort LightningResistanceDownII = 2998;
         public const ushort BurningChains = 769;
         public const ushort LightOfAscalon = 943;
+        public const ushort SpreadingFlames = 2758;
+        public const ushort EntangledFlames = 2759;
+        public const ushort MortalVow = 2896;
+        public const ushort MortalAtonement = 2897;
+        public const ushort Suppuration = 3133;
+        public const ushort Bleeding = 2951;
+        public const ushort DamageUp = 3129;
+        public const ushort VulnerabilityDown = 2198;
+        public const ushort MortalVowParam = 65441;
+        // Its param picks the glow on Thordan's sword.
+        public const ushort AscalonGlow = 2056;
+        public const ushort FlamesOfAscalonGlow = 298;
+        public const ushort IceOfAscalonGlow = 299;
     }
 
     public static class LockonId
@@ -195,6 +246,8 @@ public static class DsrConstants
         // Retail's row has never been captured.
         public const uint DiveFromGraceJump = 6;
         public const uint FaithUnmoving = 169;
+        // UNVERIFIED: UCOB's Twister row, the same 50y at 50y/s throw; no DSR twister has been seen to go off.
+        public const uint Twister = 111;
     }
 
     // P5's eye, in the MapEffect slot of its compass point.
@@ -208,14 +261,17 @@ public static class DsrConstants
     public static class EObjId
     {
         public const uint WingsOfSalvationPuddle = 2012805;
-        public const uint LightningStormMark = 2001168;
+        public const uint Twister = 2001168;
         public const uint MeteorCircleMark = 2012807;
+        public const uint AkhMornFire = 2012803;
     }
 
     public static class TimelineId
     {
         public const ushort KnightAppears = 4562;
         public const ushort KnightLeaves = 4573;
+        public const ushort HraesvelgrTakesOff = 7737;
+        public const ushort HraesvelgrLands = 7747;
     }
 }
 
