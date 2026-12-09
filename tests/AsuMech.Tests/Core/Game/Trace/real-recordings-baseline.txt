@@ -5,3 +5,4 @@ UltimateAnnihilationScenario	Ultimate Suppression (11597) the recording never ha
 UltimateAnnihilationScenario	Eye of the Storm -> Ultimate Suppression	Suppression comes when Ultima's HP is pushed; the clear log has it 5.39 s after Eye of the Storm.
 TeaP2BjCcScenario	-> Final Sentence	Final Sentence is the robots' death cast, so it comes when the party kills them; the sim plays the enrage time.
 TeaP3AlexanderPrimeScenario	Divine Judgment -> 	What follows Divine Judgment comes when Alexander Prime reaches 1 HP: 41.0 and 42.6 s in the clear logs, up to 66.5 s in relay pulls.
+TopP4BlueScreenScenario	Wave Cannon (31617) the recording never had	P3 dies anywhere in Ion Efflux's cast and Wave Cannon follows the kill: 18.93 s in the clear log, 23.9-24.4 s in relay pulls.

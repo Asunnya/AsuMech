@@ -88,7 +88,7 @@ public class RealRecordingsTests
     public void EveryBaselineLineNamesAScenarioAndGivesAReason()
     {
         var names = ScenarioCatalog.Create().Scenarios.Select(s => s.GetType().Name).ToHashSet();
-        Assert.That(Accepted().Select(a => a.Scenario), Is.SubsetOf(names));
+        Assert.That(Accepted().Select(a => a.Scenario).Distinct(), Is.SubsetOf(names));
     }
 
     // The same cast lands up to ~0.25 s either side of where its neighbours put it; a sim error lands further.
@@ -120,6 +120,7 @@ public class RealRecordingsTests
         ("777_20261206_180557", 2, "timestamps squeezed and stretched: Predation 2.8 s after Homing Lasers"),
         ("1363_20261205_222301", 7, "Stray Spray set off by players walking into the orbs while the party wiped"),
         ("1122_20261204_221501", 10, "casts scatter up to 5 s off their beats: Wave Repeater +5.14 after Wave Cannon +0.86"),
+        ("1238_20261209_000952", 8, "a duty recording played back with seeks: a whole P1 rotation lands in 2 s and Crystallize Time repeats every few seconds"),
     ];
 
     private static readonly ConcurrentDictionary<uint, Lazy<TerritoryRun>> Territories = new();
