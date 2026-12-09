@@ -78,24 +78,8 @@
       },
       "title": "After Iceball hits you",
       "cue": "Iceball hits you",
-      "rule": "When ThunderTargets leaves out ShieldHealer] and ThunderTargets leaves out MeleeDpsB], stand near waymark D, 7m south of the centre; when ThunderTargets includes ShieldHealer] and ThunderTargets leaves out MeleeDpsB], go to 7m south-west of the centre; when ThunderTargets leaves out ShieldHealer] and ThunderTargets includes MeleeDpsB], go to 7m south-west of the centre; when ThunderTargets includes ShieldHealer] and ThunderTargets includes MeleeDpsB], stand near waymark D, 12m south of the centre.",
-      "roles": {
-        "MainTank": {
-          "rule": "When ThunderTargets includes MT and ThunderTargets includes [ShieldHealer, stand near waymark D, 6m south of the centre; when ThunderTargets includes MT and ThunderTargets leaves out [ShieldHealer, stand near waymark D, 6m south of the centre; when ThunderTargets leaves out MT and ThunderTargets includes [ShieldHealer, go to 6m south-west of the centre; when ThunderTargets leaves out MT and ThunderTargets leaves out [ShieldHealer, stand near waymark D, 11m south of the centre."
-        },
-        "OffTank": {
-          "rule": "When ThunderTargets leaves out ShieldHealer] and ThunderTargets leaves out MeleeDpsB], stand near waymark D, 6m south of the centre; when ThunderTargets includes ShieldHealer] and ThunderTargets leaves out MeleeDpsB], go to 6m south-west of the centre; when ThunderTargets leaves out ShieldHealer] and ThunderTargets includes MeleeDpsB], go to 6m south-west of the centre; when ThunderTargets includes ShieldHealer] and ThunderTargets includes MeleeDpsB], stand near waymark D, 11m south of the centre."
-        },
-        "RegenHealer": {
-          "rule": "When ThunderTargets leaves out ShieldHealer] and ThunderTargets leaves out MeleeDpsB], stand near waymark D, 7m south of the centre; when ThunderTargets includes ShieldHealer] and ThunderTargets leaves out MeleeDpsB], go to 6m south-west of the centre; when ThunderTargets leaves out ShieldHealer] and ThunderTargets includes MeleeDpsB], go to 6m south-west of the centre; when ThunderTargets includes ShieldHealer] and ThunderTargets includes MeleeDpsB], stand near waymark D, 11m south of the centre."
-        },
-        "ShieldHealer": {
-          "rule": "When ThunderTargets leaves out ShieldHealer] and ThunderTargets leaves out MeleeDpsB], stand near waymark D, 7m south of the centre; when ThunderTargets includes ShieldHealer] and ThunderTargets leaves out MeleeDpsB], go to 7m south-west of the centre; when ThunderTargets leaves out ShieldHealer] and ThunderTargets includes MeleeDpsB], go to 7m south-west of the centre; when ThunderTargets includes ShieldHealer] and ThunderTargets includes MeleeDpsB], stand near waymark D, 11m south of the centre."
-        },
-        "MeleeDpsB": {
-          "rule": "When ThunderTargets leaves out ShieldHealer] and ThunderTargets leaves out MeleeDpsB], stand near waymark D, 7m south of the centre; when ThunderTargets includes ShieldHealer] and ThunderTargets leaves out MeleeDpsB], go to 6m south-west of the centre; when ThunderTargets leaves out ShieldHealer] and ThunderTargets includes MeleeDpsB], go to 6m south-west of the centre; when ThunderTargets includes ShieldHealer] and ThunderTargets includes MeleeDpsB], stand near waymark D, 12m south of the centre."
-        }
-      },
+      "rule": "The spot follows a rule the rolls alone don't show; read the strat (closest roll: Quotes).",
+      "roles": {},
       "tolerance": 2,
       "skip": false
     },
@@ -110,7 +94,7 @@
       "rule": "The spot follows a rule the rolls alone don't show; read the strat (closest roll: RavenDiveTarget).",
       "roles": {
         "OffTank": {
-          "rule": "When FireTargets leaves out H2 and ThunderTargets leaves out [MeleeDpsB, stand on waymark 4; when FireTargets includes H2 and ThunderTargets includes [MeleeDpsB, stand on waymark D; when FireTargets includes H2 and ThunderTargets leaves out [MeleeDpsB, go to 5m south-west of the centre."
+          "rule": "When FireTargets includes M2 and DivebombTargets includes H1, go to the south-west wall; when FireTargets includes M2 and DivebombTargets leaves out H1, stand on waymark D; when FireTargets leaves out M2 and DivebombTargets includes H1, stand on waymark D; when FireTargets leaves out M2 and DivebombTargets leaves out H1, stand on waymark D."
         },
         "ShieldHealer": {
           "rule": "When FireTargets leaves out H2 and BeamTargets leaves out M2, stand on waymark 4; when FireTargets includes H2 and BeamTargets leaves out M2, stand on waymark D; when FireTargets includes H2 and BeamTargets includes M2, go to 5m south-west of the centre; when FireTargets leaves out H2 and BeamTargets includes M2, go to 13m south of the centre."

@@ -351,7 +351,7 @@
           "rule": "The spot follows a rule the rolls alone don't show; read the strat (closest roll: LiquidHellTarget)."
         },
         "CasterDps": {
-          "rule": "When FireballTargets leaves out R2 and HatchTargets leaves out [PhysRangedDps, stand near waymark 3, 8m south-east of the centre; when FireballTargets leaves out R2 and HatchTargets includes [PhysRangedDps, stand on waymark 2; when FireballTargets includes R2 and HatchTargets includes [PhysRangedDps, stand near waymark 3, 8m south-east of the centre."
+          "rule": "The spot follows a rule the rolls alone don't show; read the strat (closest roll: LiquidHellTarget)."
         },
         "MainTank": {
           "rule": "Go to the south-east wall."
@@ -442,7 +442,7 @@
           "rule": "Stand near waymark 2, 12m south-west of the centre."
         },
         "PhysRangedDps": {
-          "rule": "When HatchTargets includes [MeleeDpsA, stand near waymark 2, 12m south-west of the centre; when HatchTargets leaves out [MeleeDpsA, stand near waymark 1, 11m north of the centre."
+          "rule": "The spot follows a rule the rolls alone don't show; read the strat (closest roll: FireballTargets has CasterDps)."
         }
       },
       "tolerance": 2,
@@ -491,7 +491,7 @@
           "rule": "When FireballTargets leaves out R2, stand on waymark 1; when FireballTargets includes R2, go to the west wall."
         },
         "PhysRangedDps": {
-          "rule": "When FireballTargets includes H1 and HatchTargets leaves out [PhysRangedDps, go to the west wall; when FireballTargets leaves out H1 and HatchTargets leaves out [PhysRangedDps, stand on waymark 2; when FireballTargets leaves out H1 and HatchTargets includes [PhysRangedDps, go to the west wall; when FireballTargets includes H1 and HatchTargets includes [PhysRangedDps, stand on waymark 1."
+          "rule": "The spot follows a rule the rolls alone don't show; read the strat (closest roll: HatchTargets has [MeleeDpsB,CasterDps])."
         },
         "CasterDps": {
           "rule": "When TwisterTargets includes R2 and HatchTargets includes R2, stand on waymark 2; when TwisterTargets includes R2 and HatchTargets leaves out R2, go to the west wall; when TwisterTargets leaves out R2 and HatchTargets includes R2, go to the west wall."

@@ -101,7 +101,7 @@
           "rule": "Read the strat's PlaceAtTower: the spot follows a rule the rolls alone don't show (closest roll: DoubleElement)."
         },
         "MeleeDpsA": {
-          "rule": "Read the strat's PlaceAtTower: the spot follows a rule the rolls alone don't show (closest roll: SetActiveTowers has 8])."
+          "rule": "Read the strat's PlaceAtTower: the spot follows a rule the rolls alone don't show (closest roll: TowerElementOrder)."
         }
       },
       "tolerance": 2.5,
@@ -124,7 +124,7 @@
           "rule": "Read the strat's PlaceAtTower: the spot follows a rule the rolls alone don't show (closest roll: DoubleElement)."
         },
         "MeleeDpsA": {
-          "rule": "Read the strat's PlaceAtTower: the spot follows a rule the rolls alone don't show (closest roll: SetActiveTowers has 8])."
+          "rule": "Read the strat's PlaceAtTower: the spot follows a rule the rolls alone don't show (closest roll: TowerElementOrder)."
         }
       },
       "tolerance": 2.5,

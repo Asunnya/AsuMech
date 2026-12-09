@@ -57,10 +57,10 @@
           "rule": "When Stacks includes H2, go to the south wall; when Stacks leaves out H2, stand near waymark C, 8m south of the centre."
         },
         "PhysRangedDps": {
-          "rule": "When NidhoggTethers includes R1 and OrbColumns leaves out [2, go to the south wall; when NidhoggTethers leaves out R1 and OrbColumns includes [2, go to the south wall; when NidhoggTethers includes R1 and OrbColumns includes [2, stand near waymark C, 8m south of the centre."
+          "rule": "When NidhoggTethers includes R1 and NidhoggTethers includes M2, go to the south wall; when NidhoggTethers leaves out R1 and NidhoggTethers includes M2, go to the south wall; when NidhoggTethers leaves out R1 and NidhoggTethers leaves out M2, go to the south wall; when NidhoggTethers includes R1 and NidhoggTethers leaves out M2, stand near waymark C, 8m south of the centre."
         },
         "CasterDps": {
-          "rule": "When OrbColumns leaves out [2, stand near waymark B, 8m south of the centre; when OrbColumns includes [2, go to the south wall."
+          "rule": "When NidhoggTethers leaves out H1 and VowTarget leaves out R2, stand near waymark B, 8m south of the centre; when NidhoggTethers leaves out H1 and VowTarget includes R2, go to the south wall; when NidhoggTethers includes H1 and VowTarget leaves out R2, go to the south wall."
         }
       },
       "tolerance": 2,

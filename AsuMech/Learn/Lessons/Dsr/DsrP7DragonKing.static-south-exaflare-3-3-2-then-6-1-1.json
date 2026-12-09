@@ -197,24 +197,8 @@
       },
       "title": "After Trinity hits you",
       "cue": "Trinity hits you",
-      "rule": "When GigaflareOrder includes [0, stand near waymark 1, 10m north-west of the centre; when GigaflareOrder leaves out [0, go to 10m south of the centre.",
-      "roles": {
-        "MainTank": {
-          "rule": "When GigaflareOrder includes [0, stand near waymark 1, 11m north-west of the centre; when GigaflareOrder leaves out [0, stand near waymark B, 10m south of the centre."
-        },
-        "RegenHealer": {
-          "rule": "When GigaflareOrder includes [0, stand near waymark 1, 10m north-west of the centre; when GigaflareOrder leaves out [0, stand near waymark C, 10m south of the centre."
-        },
-        "MeleeDpsB": {
-          "rule": "When GigaflareOrder includes [0, stand on waymark 1; when GigaflareOrder leaves out [0, go to 10m south of the centre."
-        },
-        "PhysRangedDps": {
-          "rule": "When GigaflareOrder includes [0, stand near waymark 1, 10m north-west of the centre; when GigaflareOrder leaves out [0, go to 11m south of the centre."
-        },
-        "CasterDps": {
-          "rule": "When GigaflareOrder includes [0, stand near waymark 1, 10m north-west of the centre; when GigaflareOrder leaves out [0, go to 11m south of the centre."
-        }
-      },
+      "rule": "Stand near waymark 1, 6m south of the centre.",
+      "roles": {},
       "tolerance": 2,
       "skip": false
     },

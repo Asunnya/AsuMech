@@ -89,12 +89,8 @@
       },
       "title": "After Assault Evolved cast starts",
       "cue": "Assault Evolved cast starts",
-      "rule": "The spot follows a rule the rolls alone don\u0027t show; read the strat (closest roll: Weapons has [Axe).",
-      "roles": {
-        "MeleeDpsA": {
-          "rule": "The spot follows a rule the rolls alone don\u0027t show; read the strat (closest roll: Weapons has [Scythe)."
-        }
-      },
+      "rule": "The spot follows a rule the rolls alone don\u0027t show; read the strat.",
+      "roles": {},
       "tolerance": 2.5,
       "skip": false
     },
@@ -108,20 +104,7 @@
       "title": "After Sweeping Victory hits you",
       "cue": "Sweeping Victory hits you",
       "rule": "The spot follows a rule the rolls alone don\u0027t show; read the strat.",
-      "roles": {
-        "OffTank": {
-          "rule": "The spot follows a rule the rolls alone don\u0027t show; read the strat (closest roll: Weapons has Scythe])."
-        },
-        "ShieldHealer": {
-          "rule": "The spot follows a rule the rolls alone don\u0027t show; read the strat (closest roll: Weapons has Scythe])."
-        },
-        "MeleeDpsB": {
-          "rule": "The spot follows a rule the rolls alone don\u0027t show; read the strat (closest roll: Weapons has Scythe])."
-        },
-        "CasterDps": {
-          "rule": "The spot follows a rule the rolls alone don\u0027t show; read the strat (closest roll: Weapons has Scythe])."
-        }
-      },
+      "roles": {},
       "tolerance": 2.5,
       "skip": false
     },
