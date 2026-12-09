@@ -286,7 +286,7 @@ public sealed class UwuP3TitanAi : IScenarioAi<UwuP3TitanState>
             var at = Flat(member!.Position);
             var spot = target + SpreadOffset(slot, groupSpread);
             if (!ReachesSafely(slot, at, spot, now, imminent, WedgeRunMargin))
-                spot = headingFor[slot] is { } heading && ReachesSafely(slot, at, heading, now, imminent, 0f)
+                spot = headingFor[slot] is { } heading && ReachesSafely(slot, at, heading, now, imminent, StackedMargin)
                     ? heading
                     : NearestSpotClearOfUpcomingHazards(WhereItTurns(slot, at), now, Margin);
             spots[slot] = HeadFor(slot, spot, now);
