@@ -30,6 +30,41 @@ public class DsrP5WrathStateTests
     }
 
     [Test]
+    public void NeitherFireBaitGoesToAThunderstruckPlayer()
+    {
+        foreach (var state in Rolls(2000))
+        {
+            Assert.That(state.Lightning, Does.Not.Contain(state.LiquidHeaven));
+            Assert.That(state.Lightning, Does.Not.Contain(state.Eruptions));
+        }
+    }
+
+    [Test]
+    public void LightningStillLandsOnMarkedAndPlainPlayers()
+    {
+        var rolls = Rolls(2000).ToList();
+        Assert.That(rolls.Any(s => s.Lightning.Any(r => s.Marked.Contains(r))), Is.True);
+        Assert.That(rolls.Any(s => s.Lightning.Any(r => s.Plain.Contains(r))), Is.True);
+        Assert.That(rolls.Any(s => s.Lightning.Contains(s.Divebomb)), Is.True);
+    }
+
+    [Test]
+    public void EruptionsFallOnTheOnlyMarkedPlayerLeftWithoutLightning()
+    {
+        foreach (var seed in Enumerable.Range(0, 50))
+        {
+            var state = new DsrP5WrathState(new Rng(seed), new DsrP5WrathStateOverrides
+            {
+                Tethered = [PartyRole.MainTank, PartyRole.OffTank],
+                Defamation = PartyRole.RegenHealer,
+                Divebomb = PartyRole.ShieldHealer,
+                Lightning = [PartyRole.MainTank, PartyRole.RegenHealer],
+            });
+            Assert.That(state.Eruptions, Is.EqualTo(PartyRole.OffTank));
+        }
+    }
+
+    [Test]
     public void TheDragonSitsOnACardinalAndTheCastersOnItsAxis()
     {
         foreach (var state in Rolls())

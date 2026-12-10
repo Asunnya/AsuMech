@@ -35,12 +35,19 @@ public sealed class DsrP5WrathState
         Divebomb = overrides.Divebomb ?? order.Except(Tethered).Where(r => r != Defamation).First();
         var lightning = rng.Shuffle(Enum.GetValues<PartyRole>()).Take(2).ToList();
         Lightning = overrides.Lightning ?? lightning;
-        var plain = Plain.ToList();
-        var liquid = plain[rng.Next(plain.Count)];
+        var liquid = PickUnstruck(rng, Plain);
         LiquidHeaven = overrides.LiquidHeaven ?? liquid;
-        var marked = Marked.ToList();
-        var eruptions = marked[rng.Next(marked.Count)];
+        var eruptions = PickUnstruck(rng, Marked);
         Eruptions = overrides.Eruptions ?? eruptions;
+    }
+
+    // Lightning can land on anyone, but the fire baits skip a Thunderstruck player.
+    private PartyRole PickUnstruck(Rng rng, IEnumerable<PartyRole> pool)
+    {
+        var all = pool.ToList();
+        var unstruck = all.Where(r => !Lightning.Contains(r)).ToList();
+        var from = unstruck.Count > 0 ? unstruck : all;
+        return from[rng.Next(from.Count)];
     }
 
     // The tethered players and the defamation.
