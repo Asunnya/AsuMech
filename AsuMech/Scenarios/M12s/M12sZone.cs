@@ -29,6 +29,7 @@ public sealed class M12sZone : IZone
     public DutyInitData DutyInitData => DutyInitData.Unknown(Origin) with
     {
         EntranceBarrier = new EntranceBarrier(0, 0, 0, Origin + new Vector3(0f, 0f, 13f), MathF.PI),
+        PlayerSpawn = Origin + new Vector3(0f, 0f, 13f),
         HelperPool = new HelperPool(M12sConstants.BNpcBaseId.Helper, 43),
         // Every slot rests at 4 at zone-in and on each wipe: Act 3's broken floor comes back whole.
         MapEffectSnapshot = Enumerable.Repeat((ushort)4, 42).ToArray(),
