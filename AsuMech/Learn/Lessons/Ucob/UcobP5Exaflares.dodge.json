@@ -17,7 +17,7 @@
         "cls": "UcobP5ExaflaresAi",
         "from": 5.01,
         "to": 13.26,
-        "line": 19
+        "line": 42
       },
       "title": "Dodge the exaflares",
       "cue": "Exaflare cast starts",
@@ -30,7 +30,7 @@
         "cls": "UcobP5ExaflaresAi",
         "from": 5.01,
         "to": 16.26,
-        "line": 21
+        "line": 44
       },
       "title": "Hold",
       "tolerance": 1.5,
