@@ -58,6 +58,7 @@ public sealed class FruP2LightRampantScenario : IMultiplayerReplayable
     private SimEnemy? usurper;
     private readonly List<SimEnemy?>[] orbs = [[], []];
     private readonly List<SimTether> links = [];
+    private readonly List<PartyRole> loop = [];
     private readonly FruPuddles puddles = new(EObjId.HolyPuddle, 6f);
     private readonly List<MapEffectTower> towers = [];
     private MapEffectTower? centerTower;
@@ -69,6 +70,7 @@ public sealed class FruP2LightRampantScenario : IMultiplayerReplayable
         state = new FruP2LightRampantState(world.Rng, world.Party.PlayerRole, settingsWindow.Overrides, chainRing);
         foreach (var wave in orbs) wave.Clear();
         links.Clear();
+        loop.Clear();
         puddles.Clear();
         towers.Clear();
         centerTower = null;
@@ -82,6 +84,7 @@ public sealed class FruP2LightRampantScenario : IMultiplayerReplayable
         world.Events.Add(2.79f, () => usurper?.SetPosition(new Placement(Vector3.Zero, MathF.PI)));
         world.Events.Add(3f, () => usurper?.Cast(Actions.LightRampant));
         world.Events.Add(3f, () => usurper?.VoiceLine(VoiceLineId.LightRampant));
+        world.Events.Add(8.75f, LoopTheChainedFromWhereTheyStand);
         world.Events.Add(8.75f, AssignDebuffs);
         world.Events.Add(8.75f, () => Chain(StatusId.ChainsOfEverlastingLight, TetherId.ChainsOfEverlastingLight, CursesAt - 8.75f));
         world.Events.Add(11f, () => usurper?.SetTargetable(false));
@@ -140,18 +143,45 @@ public sealed class FruP2LightRampantScenario : IMultiplayerReplayable
                 member.AddStatus(StatusId.Lightsteeped, 36f, stacks, overrideStacks: true)?.ShownAsFrom(usurper);
             if (state.BaitsHammer(role)) member.AttachLockonVfx(LockonId.LuminousHammer);
         }
-        foreach (var role in state.Weights)
+        foreach (var role in WeightOfLightPair())
             world.Party.Get(role)?.AddStatus(StatusId.WeightOfLight, 16f);
+    }
+
+    // From the chained player nearest one hammer target, each links to the nearest not yet linked; the curses keep that loop.
+    private void LoopTheChainedFromWhereTheyStand()
+    {
+        loop.Clear();
+        var unlinked = state.Chained.Where(role => world.Party.Get(role) is not null).ToList();
+        var from = world.Party.Get(state.ChainStartsBeside)?.Position ?? Vector3.Zero;
+        while (unlinked.Count > 0)
+        {
+            var nearest = unlinked.MinBy(role => FlatDistance(world.Party.Get(role)!.Position, from));
+            loop.Add(nearest);
+            unlinked.Remove(nearest);
+            from = world.Party.Get(nearest)!.Position;
+        }
+    }
+
+    private static float FlatDistance(Vector3 a, Vector3 b) => Vector2.Distance(new(a.X, a.Z), new(b.X, b.Z));
+
+    // The rolled slot and whichever loop neighbour the strat's ring puts after it, else the next one linked.
+    private IEnumerable<PartyRole> WeightOfLightPair()
+    {
+        var first = state.Slot(state.WeightSlot);
+        var at = loop.IndexOf(first);
+        if (at < 0 || loop.Count < 2) return [];
+        var before = loop[(at + loop.Count - 1) % loop.Count];
+        return [first, before == state.Slot((state.WeightSlot + 1) % 6) ? before : loop[(at + 1) % loop.Count]];
     }
 
     private List<SimTether> Chain(ushort statusId, ushort tetherId, float duration)
     {
         var chain = new List<SimTether>();
-        for (var i = 0; i < 6; i++)
+        for (var i = 0; i < loop.Count; i++)
         {
-            var (from, to) = state.ChainLink(i);
-            world.Party.Get(from)?.AddStatus(statusId, duration);
-            chain.Add(world.Tether(world.Party.Get(from), world.Party.Get(to), tetherId, duration));
+            var from = world.Party.Get(loop[i]);
+            from?.AddStatus(statusId, duration);
+            chain.Add(world.Tether(from, world.Party.Get(loop[(i + 1) % loop.Count]), tetherId, duration));
         }
         links.AddRange(chain);
         return chain;
@@ -240,7 +270,7 @@ public sealed class FruP2LightRampantScenario : IMultiplayerReplayable
     private void PowerfulLight()
     {
         var i = HammerHelper;
-        foreach (var role in state.Weights)
+        foreach (var role in WeightOfLightPair())
             if (world.Party.Get(role) is { } target && target.IsAlive())
                 usurper?.CastFromHelper(Actions.PowerfulLight, target, at: HelperRests[i++]);
     }

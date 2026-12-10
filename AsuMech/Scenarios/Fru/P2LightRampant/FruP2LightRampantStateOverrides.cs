@@ -17,8 +17,10 @@ public sealed class FruP2LightRampantStateOverrides
     public bool? SupportPairs { get; set; }
     // The four who start with a Lightsteeped stack.
     public IReadOnlyList<PartyRole>? InitiallySteeped { get; set; }
-    // Loop slot 0-5 of the first Powerful Light target; the second is the next slot.
+    // Slot 0-5 of the first Powerful Light target; the second is the loop neighbour the strat's ring puts after it.
     public int? WeightSlot { get; set; }
+    // The hammer baiter beside whom the chain loop starts linking.
+    public PartyRole? ChainStartsBeside { get; set; }
     public HammerBaiters? Baiters { get; set; }
 
     // Bait = one of the two Luminous Hammer baiters; Tether = one of the six chained.
