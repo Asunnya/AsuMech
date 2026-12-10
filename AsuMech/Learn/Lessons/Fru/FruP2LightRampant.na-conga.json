@@ -12,7 +12,7 @@
       "key": {
         "cls": "FruP2LightRampantAi",
         "time": 3,
-        "line": 27
+        "line": 28
       },
       "title": "Arc up: supports north, DPS south",
       "cue": "Light Rampant cast starts",
@@ -24,7 +24,7 @@
       "key": {
         "cls": "FruP2LightRampantAi",
         "time": 9.75,
-        "line": 28
+        "line": 29
       },
       "title": "Puddle players to the east and west walls",
       "cue": "Purple AoE marker on you",
@@ -36,7 +36,7 @@
       "key": {
         "cls": "FruP2LightRampantAi",
         "time": 10.75,
-        "line": 29
+        "line": 30
       },
       "title": "Tethers: make the hexagon",
       "cue": "Chain tethers appear on the other six",
@@ -61,7 +61,7 @@
         "cls": "FruP2LightRampantAi",
         "from": 15.55,
         "to": 20.289999,
-        "line": 34
+        "line": 35
       },
       "title": "Drop the puddles in an L",
       "cue": "Luminous Hammer puddles start dropping on you",
@@ -73,7 +73,7 @@
       "key": {
         "cls": "FruP2LightRampantAi",
         "time": 19.1,
-        "line": 39
+        "line": 40
       },
       "title": "Towers done: meet your group",
       "cue": "Towers go off",
@@ -85,7 +85,7 @@
       "key": {
         "cls": "FruP2LightRampantAi",
         "time": 21.869999,
-        "line": 37
+        "line": 38
       },
       "title": "Puddles done: join your group",
       "cue": "Your last puddle drops",
@@ -121,7 +121,7 @@
       "key": {
         "cls": "FruP2LightRampantAi",
         "time": 27.2,
-        "line": 42
+        "line": 43
       },
       "title": "Dodge the second orbs",
       "cue": "The first orbs go off",
@@ -133,7 +133,7 @@
       "key": {
         "cls": "FruP2LightRampantAi",
         "time": 30.15,
-        "line": 43
+        "line": 44
       },
       "title": "Two stacks: soak the centre tower",
       "cue": "The second orbs go off",
@@ -145,7 +145,7 @@
       "key": {
         "cls": "FruP2LightRampantAi",
         "time": 33.85,
-        "line": 44
+        "line": 45
       },
       "title": "Banish spreads or pairs",
       "cue": "Banish III cast starts",
@@ -157,7 +157,7 @@
       "key": {
         "cls": "FruP2LightRampantAi",
         "time": 37.15,
-        "line": 45
+        "line": 46
       },
       "title": "Clock spots for the proteans",
       "cue": "Banish III goes off",

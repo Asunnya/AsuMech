@@ -15,6 +15,7 @@ public sealed class FruP2LightRampantAi : IScenarioAi<FruP2LightRampantState>
     public string Group => "NA";
 
     private const float S = 1f / 2.358f;
+    private const float CongaRadius = 8f;
 
     private FruP2LightRampantState state = null!;
     private SimWorld world = null!;
@@ -51,17 +52,23 @@ public sealed class FruP2LightRampantAi : IScenarioAi<FruP2LightRampantState>
 
     private static Vector3 FromSim(float north, float east) => new(east * S, 0, -north * S);
 
-    private static Vector3? Preposition(PartyRole role) => role switch
+    private static Vector3? Preposition(PartyRole role) => OnTheCongaRing(role switch
     {
-        PartyRole.MainTank => FromSim(14.5f, 4.5f),
-        PartyRole.OffTank => FromSim(11, 11),
-        PartyRole.RegenHealer => FromSim(11, -11),
-        PartyRole.ShieldHealer => FromSim(14.5f, -4.5f),
-        PartyRole.MeleeDpsA => FromSim(-14.5f, 4.5f),
-        PartyRole.MeleeDpsB => FromSim(-11, 11),
-        PartyRole.PhysRangedDps => FromSim(-11, -11),
-        _ => FromSim(-14.5f, -4.5f),
-    };
+        PartyRole.RegenHealer => 0,
+        PartyRole.ShieldHealer => 1,
+        PartyRole.MainTank => 2,
+        PartyRole.OffTank => 3,
+        PartyRole.MeleeDpsB => 4,
+        PartyRole.MeleeDpsA => 5,
+        PartyRole.CasterDps => 6,
+        _ => 7,
+    });
+
+    private static Vector3 OnTheCongaRing(int clockwiseFromWestNorthwest)
+    {
+        var bearing = (-67.5f + 45f * clockwiseFromWestNorthwest) * MathF.PI / 180f;
+        return new Vector3(MathF.Sin(bearing), 0, -MathF.Cos(bearing)) * CongaRadius;
+    }
 
     private Vector3? Lineup(PartyRole role) => state.Index(role) switch
     {
