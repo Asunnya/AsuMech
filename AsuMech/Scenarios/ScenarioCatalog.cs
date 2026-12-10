@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using System.Linq;
 using AsuMech.Scenarios.Dsr.P3Nidhogg;
 using AsuMech.Scenarios.Dsr.P5DeathOfTheHeavens;
+using AsuMech.Scenarios.Dsr.P5WrathOfTheHeavens;
 using AsuMech.Scenarios.Dsr.P6WrothFlames;
 using AsuMech.Scenarios.Dsr.P7ExaflaresEdge;
 using AsuMech.Scenarios.Fru.P2DiamondDust;
@@ -102,6 +103,7 @@ public sealed class ScenarioCatalog
         new TopP5OmegaScenario(),
         new TopP6WaveCannon2Scenario(),
         new DsrP3NidhoggScenario(),
+        new DsrP5WrathOfTheHeavensScenario(),
         new DsrP5DeathOfTheHeavensScenario(),
         new DsrP6WrothFlamesScenario(),
         new DsrP7ExaflaresEdgeScenario(),
