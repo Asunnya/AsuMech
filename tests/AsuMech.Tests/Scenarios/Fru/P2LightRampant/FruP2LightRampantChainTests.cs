@@ -55,6 +55,22 @@ public class FruP2LightRampantChainTests
         run.ShouldKill(ActionId.RefulgentFate, PerRole.All);
     }
 
+    private static readonly PartyRole[] CongaClockwise =
+        [RegenHealer, ShieldHealer, MainTank, OffTank, MeleeDpsB, MeleeDpsA, CasterDps, PhysRangedDps];
+
+    private static IEnumerable<TestCaseData> EveryHammerPairAndStart()
+    {
+        foreach (var (strat, name, ring) in new[] { (Conga, "NA", CongaClockwise), (Jp, "JP", new FruP2LightRampantJpAi().ClockwiseRing.ToArray()) })
+        foreach (var (a, b) in PerRole.All.SelectMany(a => PerRole.All.Where(b => a < b).Select(b => (a, b))))
+        foreach (var beside in new[] { a, b })
+            yield return new TestCaseData(strat, new[] { a, b }, beside, ring.Except([a, b]).ToArray())
+                .SetName($"{name}, {a} and {b} marked, from beside {beside}");
+    }
+
+    [TestCaseSource(nameof(EveryHammerPairAndStart))]
+    public void BotsOnTheirSpotsChainTheStratsRing(int strat, PartyRole[] hammers, PartyRole startsBeside, PartyRole[] ring)
+        => Assert.That(Chains(strat, hammers, startsBeside), Is.EquivalentTo(Loop(ring)));
+
     private static IEnumerable<TestCaseData> Swaps()
     {
         foreach (var (strat, name) in new[] { (Conga, "NA"), (Jp, "JP") })
