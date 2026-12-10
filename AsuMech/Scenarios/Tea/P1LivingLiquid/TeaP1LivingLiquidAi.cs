@@ -429,9 +429,8 @@ public sealed class TeaP1LivingLiquidAi : IScenarioAi<TeaP1LivingLiquidState>
     private IAiMove DragBossesApart()
     {
         if (state.Objects.LivingLiquid is not { } livingLiquid || state.Objects.LiquidHand is not { } hand) return AiMove.Create().NaturalOrder();
-        var orbs = state.Objects.Emboli.Where(o => o.IsActive).ToList();
-        var orbRadius = orbs.Count > 0 ? OrbRadius(orbs[0]) : TeaConstants.Geometry.EmbolusRadius;
-        var paths = orbs.Select(o => (From: Flat(o.Position), To: Flat(o.Position) + Forward(o.Rotation) * OrbPathBeforePhaseEnds)).ToList();
+        var orbRadius = TeaConstants.Geometry.EmbolusRadius;
+        var paths = SecondEmboliPathsFromPressurizedTornadoes(livingLiquid, hand);
         float Clear(Vector2 p) => paths.Count == 0 ? float.MaxValue : paths.Min(l => DistanceToSegment(p, l.From, l.To));
         var puddles = TornadoSpots(Second);
         bool Dry(Vector2 p) => p.Length() <= 18.5f && puddles.All(t => Vector2.Distance(p, t) >= TeaConstants.Geometry.PuddleRadius + 0.8f);
@@ -480,6 +479,16 @@ public sealed class TeaP1LivingLiquidAi : IScenarioAi<TeaP1LivingLiquidState>
             (PhysRangedDps, at + new Vector2(-0.8f, 0.9f)), (CasterDps, at + new Vector2(0.8f, -0.9f)));
     }
 
+    private List<(Vector2 From, Vector2 To)> SecondEmboliPathsFromPressurizedTornadoes(SimEnemy livingLiquid, SimEnemy hand)
+    {
+        var sources = Enumerable.Range(0, 3).Where(i => i != state.SecondCalmTornado).ToList();
+        if (!state.SecondHandOrbFromEarlier) sources.Reverse();
+        return [RollingAt(Second.Tornado(sources[0]), Flat(hand.Position)), RollingAt(Second.Tornado(sources[1]), Flat(livingLiquid.Position))];
+    }
+
+    private static (Vector2 From, Vector2 To) RollingAt(Vector2 from, Vector2 boss)
+        => (from, from + Vector2.Normalize(boss - from) * OrbPathBeforePhaseEnds);
+
     private static float WalkPastPenalty(Vector2 tankAt, Vector2 tankTo, Vector2 boss)
         => Vector2.Dot(tankTo - boss, tankAt - boss) < 0f ? 8f : 0f;
 
@@ -489,9 +498,8 @@ public sealed class TeaP1LivingLiquidAi : IScenarioAi<TeaP1LivingLiquidState>
     private IAiMove RegroupClearOfEmboli()
     {
         if (state.Objects.LivingLiquid is not { } livingLiquid || state.Objects.LiquidHand is not { } hand) return AiMove.Create().NaturalOrder();
-        var orbs = state.Objects.Emboli.Where(o => o.IsActive).ToList();
-        var orbRadius = orbs.Count > 0 ? OrbRadius(orbs[0]) : TeaConstants.Geometry.EmbolusRadius;
-        var paths = orbs.Select(o => (From: Flat(o.Position), To: Flat(o.Position) + Forward(o.Rotation) * OrbPathBeforePhaseEnds)).ToList();
+        var orbRadius = TeaConstants.Geometry.EmbolusRadius;
+        var paths = SecondEmboliPathsFromPressurizedTornadoes(livingLiquid, hand);
         var meeting = ((float[])[2f, 1.5f, 1f, 0.5f])
             .Select(margin => MeetingClearOfEmboli(livingLiquid, hand, paths, orbRadius, margin))
             .FirstOrDefault(m => m is not null);
