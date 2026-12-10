@@ -822,6 +822,27 @@ public class TeaP3AlexanderPrimeScenarioTests
             .TeleportAt(88.6f, to: new(19f, 0f))
             .ShouldKill(ActionId.SuperJumpLanding, MeleeDpsA);
 
+    // M2 stands in the stack's way out: the bots walk round him and are still clear of OT's landing.
+    [Test]
+    public void TheStackStepsClearOfTheJumpAroundAPlayerInTheWay()
+    {
+        var run = ScenarioRun.Execute(typeof(TeaP3AlexanderPrimeScenario), 0, 976560645, new ScenarioRunOptions
+        {
+            PlayerRole = MeleeDpsB,
+            StopAt = 92f,
+            Takeovers = [new Takeover(84f, new(6f, 0f))],
+        });
+        Assert.That(run.Passed, run.ToString);
+    }
+
+    [Test]
+    public void APlayerWithinTenYalmsOfTheJumpsBaitDies()
+        => Negative<TeaP3AlexanderPrimeScenario>(MeleeDpsB)
+            .Seed(976560645)
+            .TeleportAt(84f, to: new(12f, 0f))
+            .ShouldKill(ActionId.SuperJumpLanding, MeleeDpsB)
+            .ShouldKillNoOneElse();
+
     // The client plays a slash along the model's facing: each sword goes out on Cruise Chaser himself,
     // his model on screen already turned along it.
     [Test]

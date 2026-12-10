@@ -123,7 +123,7 @@ public sealed class TeaP3AlexanderPrimeAi : IScenarioAi<TeaP3AlexanderPrimeState
         At(72.4f, NoteWhereTheHeartStopped);
         At(73.0f, ReadTheHeartsFlightAndSplit);
         At(80.35f, TakeSwordAndJumpSpots);
-        At(88.5f, StepAwayFromTheJump);
+        At(87.4f, StepAwayFromTheJump);
         At(91.6f, () => GoAll(SecondSetSpot));
         Use(93.5f, MainTank, Enmity.ProvokeActionId, () => state.Objects.AlexanderPrime);
         Use(111.9f, OffTank, Enmity.ProvokeActionId, () => state.Objects.AlexanderPrime);
