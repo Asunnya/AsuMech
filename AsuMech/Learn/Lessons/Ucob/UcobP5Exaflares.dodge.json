@@ -16,7 +16,7 @@
       "key": {
         "cls": "UcobP5ExaflaresAi",
         "from": 5.01,
-        "to": 13.26,
+        "to": 19.26,
         "line": 19
       },
       "title": "Dodge the exaflares",
@@ -29,7 +29,7 @@
       "key": {
         "cls": "UcobP5ExaflaresAi",
         "from": 5.01,
-        "to": 16.26,
+        "to": 20.76,
         "line": 21
       },
       "title": "Hold",
@@ -41,7 +41,7 @@
     "planId": "Y4WRFLhdHSQ7oLN_",
     "roleMap": {},
     "steps": {
-      "UcobP5ExaflaresAi@5.01-13.26": 2
+      "UcobP5ExaflaresAi@5.01-19.26": 2
     },
     "exampleSeed": 1,
     "residual": 0.0,
