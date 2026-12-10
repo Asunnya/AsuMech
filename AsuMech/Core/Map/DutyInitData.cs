@@ -17,5 +17,9 @@ public sealed record DutyInitData(
     IReadOnlyList<byte[]> Rsf)
 {
     // A zone with no captured replay: no entrance EObj, helpers, map effects or Rsv/Rsf data.
-    public static DutyInitData Unknown(Vector3 origin) => new(EntranceBarrier.Unknown(origin), origin, default, [], [], []);
+    public static DutyInitData Unknown(Vector3 origin)
+    {
+        var barrier = EntranceBarrier.Unknown(origin);
+        return new(barrier, barrier.Position, default, [], [], []);
+    }
 }
