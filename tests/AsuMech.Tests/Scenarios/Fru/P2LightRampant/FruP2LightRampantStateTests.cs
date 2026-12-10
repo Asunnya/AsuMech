@@ -19,7 +19,7 @@ public class FruP2LightRampantStateTests
             Assert.That(baits, Has.Count.EqualTo(2));
             Assert.That(baits.Count(r => r.IsDps()), Is.EqualTo(dps), $"{player} seed {seed}");
             Assert.That(baits.Count(r => !r.IsDps()), Is.EqualTo(supports), $"{player} seed {seed}");
-            Assert.That(state.Chained.Count(state.NorthGroup), Is.EqualTo(3));
+            Assert.That(Enumerable.Range(0, 6).Select(state.Slot).Count(state.NorthGroup), Is.EqualTo(3));
         }
     }
 

@@ -114,6 +114,7 @@ internal static class Program
         if (options.Validate() is { } invalid)
         {
             Console.Error.WriteLine(invalid);
+            Environment.ExitCode = 1;
             return;
         }
 
@@ -150,6 +151,7 @@ internal static class Program
             else
                 RelayLog.Warn("Another process may already own the port -- check `netstat -ano | findstr " + options.Port + "` " +
                               "(Windows) or `ss -ltnp` (Linux).");
+            Environment.ExitCode = 1;
             return;
         }
 
@@ -347,9 +349,9 @@ internal static class AdminConsole
         {
             try
             {
-                var stats = JsonSerializer.Deserialize<AdminStats>(await http.GetStringAsync($"{host}/admin/stats"), Json);
+                var stats = JsonSerializer.Deserialize<AdminStats>(await GetAsync("/admin/stats"), Json);
                 var sessions = showSessions
-                    ? JsonSerializer.Deserialize<List<SessionInfo>>(await http.GetStringAsync($"{host}/admin/sessions"), Json)
+                    ? JsonSerializer.Deserialize<List<SessionInfo>>(await GetAsync("/admin/sessions"), Json)
                     : null;
                 Render(stats, sessions, null);
             }
@@ -453,6 +455,16 @@ internal static class AdminConsole
             Console.WriteLine($"{recording.Name} -> {csv} ({recording.Bytes:N0} bytes compressed, {recording.ModifiedUtc:u})");
         }
         Console.WriteLine($"{list.Count} on the relay, {pulled} new, in {Path.GetFullPath(outDir)}");
+    }
+
+    // A refusal carries the relay's own words when it has some, such as a relay serving TLS
+    // asked over http://.
+    private static async Task<string> GetAsync(string path)
+    {
+        using var response = await http.GetAsync($"{host}{path}");
+        var body = await response.Content.ReadAsStringAsync();
+        if (response.IsSuccessStatusCode) return body;
+        throw new HttpRequestException($"HTTP {(int)response.StatusCode}{(body.Trim() is { Length: > 0 } said ? $": {said}" : "")}");
     }
 
     private static string? ValueOf(string[] args, string name)

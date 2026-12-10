@@ -26,6 +26,7 @@
     <EmbeddedResource Include="Learn/Mitigation/Plans/*.json" />
     <EmbeddedResource Include="Learn/Mitigation/Timelines/*.json" />
     <AdditionalFiles Include="BannedSymbols.txt" />
+    <EmbeddedResource Include="../images/icon.png" LogicalName="AsuMech.OfflineIcon.png" Visible="false" />
   </ItemGroup>
 
   <ItemGroup>

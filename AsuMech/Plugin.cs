@@ -45,6 +45,7 @@ public sealed class Plugin : IAsyncDalamudPlugin
     [PluginService] internal static ICondition Condition { get; private set; } = null!;
     [PluginService] internal static IGameConfig GameConfig { get; private set; } = null!;
     [PluginService] internal static IGameGui GameGui { get; private set; } = null!;
+    [PluginService] internal static ITitleScreenMenu TitleScreenMenu { get; private set; } = null!;
 
     private const string CommandName = "/anomech"; // rename:keep
     private const string CommandAlias = "/ano";
@@ -95,6 +96,8 @@ public sealed class Plugin : IAsyncDalamudPlugin
     internal Windows.Learn.LessonReportWindow LessonReport { get; init; }
     internal Windows.Learn.LessonAuthoringWindow LessonAuthoring { get; init; }
     internal Windows.Learn.StepDrillRunner StepDrill { get; init; }
+    internal Offline.OfflineSession? Offline { get; private set; }
+    private Dalamud.Interface.IReadOnlyTitleScreenMenuEntry? offlineTitleEntry;
 #if DEBUG
     private DamageDebugWindow DamageDebugWindow { get; init; }
 #endif
@@ -208,6 +211,8 @@ public sealed class Plugin : IAsyncDalamudPlugin
             if (Config.OpenSimMenuOnInn && ZoneControl.IsInLaunchRoom())
                 MainUi.IsOpen = true;
 
+            StartOffline();
+
             CommandManager.AddHandler(CommandName, new CommandInfo(OnCommand)
             {
                 HelpMessage = "Old name of /asumech"
@@ -218,7 +223,7 @@ public sealed class Plugin : IAsyncDalamudPlugin
             });
             CommandManager.AddHandler(AsuMechCommand, new CommandInfo(OnCommand)
             {
-                HelpMessage = "Open AsuMech. Subcommands: config, mp, start, reset, leave, rec, rec stop, rolls"
+                HelpMessage = "Open AsuMech. Subcommands: config, mp, start, reset, leave, rec, rec stop, rolls, offline"
             });
             CommandManager.AddHandler(AsuMechAlias, new CommandInfo(OnCommand)
             {
@@ -334,6 +339,7 @@ public sealed class Plugin : IAsyncDalamudPlugin
 
     private void DisposeSubsystems()
     {
+        Offline?.CloseGameIfStarted();
         PluginInterface.UiBuilder.Draw -= windowSystem.Draw;
         Framework.Update -= OnFrameworkUpdate;
         PluginInterface.UiBuilder.OpenConfigUi -= ToggleConfigUi;
@@ -415,6 +421,23 @@ public sealed class Plugin : IAsyncDalamudPlugin
             Multiplayer.Tick(fw->FrameDeltaTime);
         }
         catch (Exception e) { DiagnosticLog.Warn($"[Plugin] Multiplayer.Tick threw: {e}"); }
+        try { Offline?.Tick(); }
+        catch (Exception e) { DiagnosticLog.Warn($"[Plugin] Offline.Tick threw: {e}"); }
+    }
+
+    // Offline mode is optional: whatever goes wrong setting it up must not cost the plugin its load.
+    private void StartOffline()
+    {
+        try
+        {
+            Offline = new Offline.OfflineSession(() => MainUi.IsOpen = true);
+            var icon = TextureProvider.GetFromManifestResource(typeof(Plugin).Assembly, "AsuMech.OfflineIcon.png");
+            offlineTitleEntry = TitleScreenMenu.AddEntry("AsuMech offline mode", icon, () => MainUi.IsOpen = true);
+        }
+        catch (Exception e)
+        {
+            Log.Warning($"[Plugin] Offline mode is unavailable: {e.Message}");
+        }
     }
 
     private void OnTerritoryChanged(uint territory)
@@ -482,6 +505,9 @@ public sealed class Plugin : IAsyncDalamudPlugin
                 break;
             case "rolls":
                 RollSelector.Toggle();
+                break;
+            case "offline":
+                MainUi.IsOpen = true;
                 break;
             default:
                 MainUi.Toggle();

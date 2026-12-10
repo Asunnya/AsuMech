@@ -113,6 +113,13 @@ public sealed partial class AsuMainWindow : Window, IDisposable, IPanelHost
         RightPanelAnchor = new Vector2(pos.X + size.X, pos.Y);
         ScenarioPanelHeight = size.Y;
 
+        if (plugin.Offline is { ShowsSetup: true } offline)
+        {
+            offline.Panel.DrawSetup();
+            return;
+        }
+        plugin.Offline?.Panel.DrawStrip();
+
         if (ShowingMultiplayerSetup)
         {
             multiplayerUi.DrawSetupScreen(() => showMultiplayerSetup = false);

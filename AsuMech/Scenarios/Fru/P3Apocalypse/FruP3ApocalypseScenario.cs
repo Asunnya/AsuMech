@@ -23,16 +23,18 @@ public sealed class FruP3ApocalypseScenario : IMultiplayerReplayable
     public IReadOnlyList<IScenarioAi> AiStrats => [new FruP3ApocalypseAi(), new FruP3ApocalypseJpAi()];
 
     public void DrawSettings() => settingsWindow.Draw();
+    public bool HasPerPlayerSettings => true;
+    public void DrawPerPlayerSettings() => settingsWindow.DrawPerPlayer();
     public object SettingsOverrides => settingsWindow.Overrides;
+    public IReadOnlyList<string> SettingsConflicts => settingsWindow.Overrides.Validate().Problems;
     private readonly FruP3ApocalypseSettingsWindow settingsWindow = new();
 
-    // Darkest Dance lands this far out towards its target, however far the target stands; UNVERIFIED
-    // for a target nearer than that.
-    private const float DanceLandingDistance = 12f;
     private const float BlackHaloLeadIn = 11.7f;
 
     private SimWorld world = null!;
     private FruP3ApocalypseState state = null!;
+    // Polled by the multiplayer host; null until Run has rolled it.
+    public FruP3ApocalypseState? LastState { get; private set; }
     private SimEnemy? oracle;
 
     private readonly List<SimEventObject?> centerLights = [];
@@ -52,7 +54,8 @@ public sealed class FruP3ApocalypseScenario : IMultiplayerReplayable
     public void Run(SimWorld worldParam, int? selectedAi)
     {
         world = worldParam;
-        state = new FruP3ApocalypseState(world.Rng, settingsWindow.Overrides);
+        state = new FruP3ApocalypseState(world.Rng, world.Party.PlayerRole, settingsWindow.Overrides);
+        LastState = state;
 
         world.Events.Add(1f, () => oracle?.SetTarget(world.Party.Get(PartyRole.MainTank), follow: false));
         world.Events.Add(2.1f, () => oracle?.VoiceLine(VoiceLineId.SpellInWaitingRefrain));
@@ -227,12 +230,11 @@ public sealed class FruP3ApocalypseScenario : IMultiplayerReplayable
         var target = world.Party.ActiveMembers().MaxBy(m => Vector3.DistanceSquared(m.Position, boss.Position));
         if (target is null) return;
         boss.Cast(Actions.DarkestDance, target);
-        var offset = target.Position - boss.Position;
-        danceLanding = offset.LengthSquared() > 0.0001f ? boss.Position + Vector3.Normalize(offset) * DanceLandingDistance : boss.Position;
+        danceLanding = DanceLanding(boss.Position, target.Position);
     }
 
     public MpMessage? BuildReplayStateMessage()
-        => state is { } s ? new FruP3ApocalypseAiReplayStateMessage(s.WaterDurations.ToArray(), s.Rotation, s.Clockwise) : null;
+        => LastState is { } s ? new FruP3ApocalypseAiReplayStateMessage(s.WaterDurations.ToArray(), s.Rotation, s.Clockwise) : null;
 
     public object? StartReplay(MpMessage message, int aiIndex, PartyRole myRole, SimWorld replayWorld)
     {

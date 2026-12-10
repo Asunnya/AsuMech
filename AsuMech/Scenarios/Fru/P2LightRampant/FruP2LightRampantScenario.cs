@@ -27,6 +27,7 @@ public sealed class FruP2LightRampantScenario : IMultiplayerReplayable
     public IReadOnlyList<IScenarioAi> AiStrats => [new FruP2LightRampantAi(), new FruP2LightRampantJpAi()];
 
     public void DrawSettings() => settingsWindow.Draw();
+    public bool HasPerPlayerSettings => true;
     public void DrawPerPlayerSettings() => settingsWindow.DrawPerPlayer();
     public object SettingsOverrides => settingsWindow.Overrides;
     public IReadOnlyList<string> SettingsConflicts => settingsWindow.Overrides.Validate().Problems;
@@ -55,9 +56,13 @@ public sealed class FruP2LightRampantScenario : IMultiplayerReplayable
 
     private SimWorld world = null!;
     private FruP2LightRampantState state = null!;
+    // Polled by the multiplayer host; null until Run has rolled it.
+    public FruP2LightRampantState? LastState { get; private set; }
     private SimEnemy? usurper;
     private readonly List<SimEnemy?>[] orbs = [[], []];
     private readonly List<SimTether> links = [];
+    // The chained players in the order the chains go on, each linked to the next and the last to the first.
+    private readonly List<PartyRole> loop = [];
     private readonly FruPuddles puddles = new(EObjId.HolyPuddle, 6f);
     private readonly List<MapEffectTower> towers = [];
     private MapEffectTower? centerTower;
@@ -67,8 +72,10 @@ public sealed class FruP2LightRampantScenario : IMultiplayerReplayable
         world = worldParam;
         var chainRing = selectedAi is { } strat && strat < AiStrats.Count && AiStrats[strat] is IFruP2LightRampantChainRing ring ? ring.ClockwiseRing : null;
         state = new FruP2LightRampantState(world.Rng, world.Party.PlayerRole, settingsWindow.Overrides, chainRing);
+        LastState = state;
         foreach (var wave in orbs) wave.Clear();
         links.Clear();
+        loop.Clear();
         puddles.Clear();
         towers.Clear();
         centerTower = null;
@@ -82,6 +89,7 @@ public sealed class FruP2LightRampantScenario : IMultiplayerReplayable
         world.Events.Add(2.79f, () => usurper?.SetPosition(new Placement(Vector3.Zero, MathF.PI)));
         world.Events.Add(3f, () => usurper?.Cast(Actions.LightRampant));
         world.Events.Add(3f, () => usurper?.VoiceLine(VoiceLineId.LightRampant));
+        world.Events.Add(8.75f, LoopTheUnmarkedFromWhereTheyStand);
         world.Events.Add(8.75f, AssignDebuffs);
         world.Events.Add(8.75f, () => Chain(StatusId.ChainsOfEverlastingLight, TetherId.ChainsOfEverlastingLight, CursesAt - 8.75f));
         world.Events.Add(11f, () => usurper?.SetTargetable(false));
@@ -140,18 +148,41 @@ public sealed class FruP2LightRampantScenario : IMultiplayerReplayable
                 member.AddStatus(StatusId.Lightsteeped, 36f, stacks, overrideStacks: true)?.ShownAsFrom(usurper);
             if (state.BaitsHammer(role)) member.AttachLockonVfx(LockonId.LuminousHammer);
         }
-        foreach (var role in state.Weights)
+        foreach (var role in WeightOfLightPair())
             world.Party.Get(role)?.AddStatus(StatusId.WeightOfLight, 16f);
     }
+
+    // Starts at the unmarked player nearest one hammer target, then links each to the nearest
+    // unmarked player not yet in the loop; the last closes it back to the first.
+    private void LoopTheUnmarkedFromWhereTheyStand()
+    {
+        loop.Clear();
+        var unmarked = Enum.GetValues<PartyRole>()
+            .Where(role => !state.BaitsHammer(role) && world.Party.Get(role) is { } member && member.IsAlive())
+            .ToList();
+        var from = world.Party.Get(state.ChainStartsBeside)?.Position ?? Vector3.Zero;
+        while (unmarked.Count > 0)
+        {
+            var nearest = unmarked.MinBy(role => FlatDistance(world.Party.Get(role)!.Position, from));
+            loop.Add(nearest);
+            unmarked.Remove(nearest);
+            from = world.Party.Get(nearest)!.Position;
+        }
+    }
+
+    private static float FlatDistance(Vector3 a, Vector3 b) => Vector2.Distance(new(a.X, a.Z), new(b.X, b.Z));
+
+    private IEnumerable<PartyRole> WeightOfLightPair()
+        => loop.Count < 2 ? [] : [loop[state.WeightSlot % loop.Count], loop[(state.WeightSlot + 1) % loop.Count]];
 
     private List<SimTether> Chain(ushort statusId, ushort tetherId, float duration)
     {
         var chain = new List<SimTether>();
-        for (var i = 0; i < 6; i++)
+        for (var i = 0; i < loop.Count; i++)
         {
-            var (from, to) = state.ChainLink(i);
-            world.Party.Get(from)?.AddStatus(statusId, duration);
-            chain.Add(world.Tether(world.Party.Get(from), world.Party.Get(to), tetherId, duration));
+            var from = world.Party.Get(loop[i]);
+            from?.AddStatus(statusId, duration);
+            chain.Add(world.Tether(from, world.Party.Get(loop[(i + 1) % loop.Count]), tetherId, duration));
         }
         links.AddRange(chain);
         return chain;
@@ -240,7 +271,7 @@ public sealed class FruP2LightRampantScenario : IMultiplayerReplayable
     private void PowerfulLight()
     {
         var i = HammerHelper;
-        foreach (var role in state.Weights)
+        foreach (var role in WeightOfLightPair())
             if (world.Party.Get(role) is { } target && target.IsAlive())
                 usurper?.CastFromHelper(Actions.PowerfulLight, target, at: HelperRests[i++]);
     }
@@ -301,7 +332,7 @@ public sealed class FruP2LightRampantScenario : IMultiplayerReplayable
     }
 
     public MpMessage? BuildReplayStateMessage()
-        => state is { } s
+        => LastState is { } s
             ? new FruP2LightRampantAiReplayStateMessage(Enumerable.Range(0, 8).Select(s.Slot).ToArray(), s.NorthOrbsFirst, s.Pairs)
             : null;
 

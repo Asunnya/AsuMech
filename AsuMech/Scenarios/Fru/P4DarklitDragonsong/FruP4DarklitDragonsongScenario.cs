@@ -26,7 +26,10 @@ public sealed class FruP4DarklitDragonsongScenario : IMultiplayerReplayable
     public IReadOnlyList<IScenarioAi> AiStrats => [new FruP4DarklitDragonsongAi(playerBaitsSomberDance: false), new FruP4DarklitDragonsongAi(playerBaitsSomberDance: true), new FruP4DarklitDragonsongJpAi()];
 
     public void DrawSettings() => settingsWindow.Draw();
+    public bool HasPerPlayerSettings => true;
+    public void DrawPerPlayerSettings() => settingsWindow.DrawPerPlayer();
     public object SettingsOverrides => settingsWindow.Overrides;
+    public IReadOnlyList<string> SettingsConflicts => settingsWindow.Overrides.Validate().Problems;
     private readonly FruP4DarklitDragonsongSettingsWindow settingsWindow = new();
 
     // Curse chains stretched shorter than this snap. UNVERIFIED: retail's limit lies between 9.4 and 9.8.
@@ -40,6 +43,8 @@ public sealed class FruP4DarklitDragonsongScenario : IMultiplayerReplayable
 
     private SimWorld world = null!;
     private FruP4DarklitDragonsongState state = null!;
+    // Polled by the multiplayer host; null until Run has rolled it.
+    public FruP4DarklitDragonsongState? LastState { get; private set; }
     private SimEnemy? usurper, oracle, wyrm, fragment, gaia, ryne;
     private readonly List<Vector3> akhRhaiPuddles = [];
     private readonly List<SimTether> links = [];
@@ -49,7 +54,8 @@ public sealed class FruP4DarklitDragonsongScenario : IMultiplayerReplayable
     public void Run(SimWorld worldParam, int? selectedAi)
     {
         world = worldParam;
-        state = new FruP4DarklitDragonsongState(world.Rng, settingsWindow.Overrides);
+        state = new FruP4DarklitDragonsongState(world.Rng, world.Party.PlayerRole, settingsWindow.Overrides);
+        LastState = state;
         links.Clear();
         fragmentBroken = false;
         towers.Clear();
@@ -330,7 +336,7 @@ public sealed class FruP4DarklitDragonsongScenario : IMultiplayerReplayable
     }
 
     public MpMessage? BuildReplayStateMessage()
-        => state is { SomberTank: { } somberTank } s
+        => LastState is { SomberTank: { } somberTank } s
             ? new FruP4DarklitDragonsongAiReplayStateMessage(s.LineupOrder.ToArray(), s.TetherWaterIndex, s.FreeWaterIndex, s.EastWing, somberTank)
             : null;
 
