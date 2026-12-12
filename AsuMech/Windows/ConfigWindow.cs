@@ -478,7 +478,6 @@ public class ConfigWindow : Window, IDisposable
             }
             ImGui.Indent();
             DrawLocations(DefaultRelay.Location);
-            if (needsPassword) DrawPassword();
             DrawHostOn();
             ImGui.Unindent();
         }
@@ -503,7 +502,7 @@ public class ConfigWindow : Window, IDisposable
         if (!valid && !string.IsNullOrWhiteSpace(customRelayUrl))
             ImGui.TextColored(MultiplayerUi.BadColor, "Doesn't look like a valid server address.");
         DrawLocations(null);
-        if (needsPassword) DrawPassword();
+        if (needsPassword && !Configuration.IsDefaultRelay(activeUrl)) DrawPassword();
         DrawHostOn();
         MultiplayerUi.DrawLink("How to run your own server", MultiplayerUi.RelayReadmeUrl);
         ImGui.Unindent();

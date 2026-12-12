@@ -79,6 +79,30 @@ public class RelayClientTests
         if (mode == "closed") Assert.That(failure, Is.InstanceOf<RelaySessionRejectedException>().With.Message.EqualTo("session not found"));
     }
 
+    [Test]
+    public async Task UnauthorizedUpgradeIsARejectedPassword()
+    {
+        var listener = new TcpListener(IPAddress.Loopback, 0);
+        listener.Start();
+        try
+        {
+            using var client = new RelayClient(RelayWire.NewSecret());
+            Exception? failure = null;
+            client.Disconnected += e => failure = e;
+            var connect = client.ConnectAndHostAsync($"ws://127.0.0.1:{((IPEndPoint)listener.LocalEndpoint).Port}");
+            using (var accepted = await listener.AcceptTcpClientAsync().WaitAsync(TimeSpan.FromSeconds(5)))
+            {
+                var stream = accepted.GetStream();
+                using var reader = new StreamReader(stream, Encoding.ASCII, false, 1024, true);
+                while (!string.IsNullOrEmpty(await reader.ReadLineAsync())) { }
+                await stream.WriteAsync(Bytes("HTTP/1.1 401 Unauthorized\r\nContent-Length: 0\r\nConnection: close\r\n\r\n"));
+            }
+            Assert.That(await connect.WaitAsync(TimeSpan.FromSeconds(5)), Is.Null);
+            Assert.That(failure, Is.InstanceOf<RelayPasswordRejectedException>());
+        }
+        finally { listener.Stop(); }
+    }
+
     // A redirect must not carry the credential headers to a server the user never named.
     [TestCase("ws")]
     [TestCase("http")]
