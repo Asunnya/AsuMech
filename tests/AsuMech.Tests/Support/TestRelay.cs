@@ -79,6 +79,9 @@ internal sealed class TestRelay(int seed, Func<int, ConnectionProfile> linkFor)
     public List<Carried> Sends { get; } = [];
     public List<(int To, Carried Carried)> Delivered { get; } = [];
     public int FaultsApplied { get; private set; }
+    // Answers every connect as a relay with another password does.
+    public bool RejectsPassword { get; set; }
+    public int ConnectionCount => connections.Count;
     public int TriggersPending => afterSending.Count + beforeReceiving.Count;
 
     // MultiplayerManager.RelayFactory: the n-th client to connect gets linkFor(n), its
@@ -263,6 +266,11 @@ internal sealed class TestRelay(int seed, Func<int, ConnectionProfile> linkFor)
         // replaces a connection that hasn't noticed it's dead yet.
         public Task ConnectAsync(string relayUrl, string sessionCode, string? accessToken = null)
         {
+            if (relay.RejectsPassword)
+            {
+                Disconnected?.Invoke(new RelayPasswordRejectedException(relayUrl));
+                return Task.CompletedTask;
+            }
             if (sessionCode != SessionCode)
             {
                 Disconnected?.Invoke(new RelaySessionRejectedException("session not found"));
@@ -285,6 +293,11 @@ internal sealed class TestRelay(int seed, Func<int, ConnectionProfile> linkFor)
 
         public Task<string?> ConnectAndHostAsync(string relayUrl, string? accessToken = null)
         {
+            if (relay.RejectsPassword)
+            {
+                Disconnected?.Invoke(new RelayPasswordRejectedException(relayUrl));
+                return Task.FromResult<string?>(null);
+            }
             relay.hostIdentity = Identity;
             Joined = true;
             return Task.FromResult<string?>(SessionCode);

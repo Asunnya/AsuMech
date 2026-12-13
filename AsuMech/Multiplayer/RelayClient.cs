@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.IO.Compression;
 using System.Linq;
+using System.Net;
 using System.Net.Http;
 using System.Net.WebSockets;
 using System.Text;
@@ -20,10 +21,16 @@ namespace AsuMech.Multiplayer;
 // ReadGreetingAsync), almost always "session not found" after a relay restart. Retrying the
 // same code can never succeed, so the reconnect loop gives up instead of backing off forever.
 // MovedTo: the server in the relay's group that holds the session (RelayWire.MovedTo).
-internal sealed class RelaySessionRejectedException(string reason, string? movedTo = null) : Exception(reason)
+internal class RelaySessionRejectedException(string reason, string? movedTo = null) : Exception(reason)
 {
     public string? MovedTo { get; } = movedTo;
 }
+
+// The relay answered the upgrade with 401. The default server has no password box to point at.
+internal sealed class RelayPasswordRejectedException(string relayUrl) : RelaySessionRejectedException(
+    Configuration.IsDefaultRelay(relayUrl)
+        ? "The default server rejected AsuMech's built-in password -- update AsuMech."
+        : "The server rejected the password -- check it in Settings.");
 
 // A server's /info. Server and Group are set on a relay run as one of a group (RelayGroups).
 internal sealed record RelayInfo(int RelayVersion, bool RequiresToken, int? Server, RelayGroupMember[]? Group)
@@ -216,6 +223,7 @@ public sealed class RelayClient(string peerSecret) : IRelayConnection
                 SetRelayHeader(RelayHeaders.RelayToken, accessToken);
             SetRelayHeader(RelayHeaders.PeerSecret, peerSecret);
             SetRelayHeader(RelayHeaders.Protocol, RelayWire.Version.ToString());
+            socket.Options.CollectHttpResponseDetails = true;
             var uri = candidates[i];
             IsEncrypted = uri.Scheme == "wss";
             var fallbackLeft = i < candidates.Count - 1;
@@ -235,6 +243,12 @@ public sealed class RelayClient(string peerSecret) : IRelayConnection
             }
             catch (Exception e)
             {
+                if (socket.HttpStatusCode == HttpStatusCode.Unauthorized)
+                {
+                    DiagnosticLog.Info($"[RelayClient] {uri} rejected the password.");
+                    lastFailure = new RelayPasswordRejectedException(relayUrl);
+                    break;
+                }
                 // Only the fallback cap cancels while this client is still alive.
                 lastFailure = e is OperationCanceledException && !cts.IsCancellationRequested
                     ? new TimeoutException($"No answer within {FallbackAfter.TotalSeconds:0.#}s.")

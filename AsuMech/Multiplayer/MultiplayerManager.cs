@@ -510,8 +510,8 @@ public sealed partial class MultiplayerManager : IDisposable
 
         if (!connected && failure is RelaySessionRejectedException rejected)
         {
-            // The relay says the session doesn't exist (it most likely restarted); retrying
-            // the same code can never succeed.
+            // The session is gone (the relay most likely restarted) or the password is no longer
+            // taken; retrying with the same ones can never succeed.
             client.Dispose();
             DiagnosticLog.Warn($"[Multiplayer] Giving up on session {sessionCode} -- relay says: {rejected.Message}.");
             var wasHost = IsHost;
@@ -523,7 +523,9 @@ public sealed partial class MultiplayerManager : IDisposable
                 // fake instance; every other way a session ends leaves it too.
                 if (Plugin.Game.World.Map.IsInInstance) Plugin.Game.Leave();
                 LeaveSessionInternal(notifyOthers: false);
-                SessionEndReason = rejected.Message == "banned from room"
+                SessionEndReason = rejected is RelayPasswordRejectedException
+                    ? rejected.Message
+                    : rejected.Message == "banned from room"
                     ? "You were banned from the session by the host."
                     : wasJoining
                         ? rejected.Message switch

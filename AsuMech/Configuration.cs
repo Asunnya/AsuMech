@@ -143,10 +143,13 @@ public class Configuration : IPluginConfiguration
     {
         // A password saved before it was tied to a relay belongs to the one saved alongside it.
         if (RelayTokenOrigin.Length == 0 && RelayAccessToken.Length != 0) RelayTokenOrigin = OriginOf(RelayServerUrl);
+        // Ahead of the saved password: one stored for this origin would lock the player out.
+        if (IsDefaultRelay(url)) return DefaultRelay.Token;
         var origin = OriginOf(url);
-        if (origin.Length != 0 && origin == RelayTokenOrigin) return RelayAccessToken;
-        return origin.Length != 0 && origin == OriginOf(DefaultRelay.Url) ? DefaultRelay.Token : "";
+        return origin.Length != 0 && origin == RelayTokenOrigin ? RelayAccessToken : "";
     }
+
+    public static bool IsDefaultRelay(string url) => OriginOf(url) == OriginOf(DefaultRelay.Url);
 
     public static string OriginOf(string url)
     {

@@ -78,6 +78,14 @@ public sealed partial class MultiplayerManager
                 JoinSessionCore(movedTo, SessionCode, redirected: true);
                 return;
             }
+            if (!IsHost && SessionCode != null && failure is RelayPasswordRejectedException)
+            {
+                DiagnosticLog.Warn($"[Multiplayer] Gave up joining session {SessionCode}: {failure.Message}");
+                LeaveSessionInternal(notifyOthers: false);
+                SessionEndReason = failure.Message;
+                LobbyChanged?.Invoke();
+                return;
+            }
             disconnectedSinceMs ??= NowMs;
             if (failure != null)
             {
