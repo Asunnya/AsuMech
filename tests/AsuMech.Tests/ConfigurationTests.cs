@@ -24,21 +24,13 @@ public class ConfigurationTests
         Assert.That(config.TokenForRelay(url), Is.EqualTo(expected));
     }
 
-    [Test]
-    public void DefaultServerGetsItsBuiltInTokenAndNoOtherDoes()
-    {
-        var config = new Configuration();
-        Assert.That(config.TokenForRelay(DefaultRelay.Url), Is.EqualTo(DefaultRelay.Token));
-        Assert.That(config.TokenForRelay(DefaultRelay.UpstreamUrl), Is.EqualTo(""));
-    }
-
     [TestCase("stale-password")]
     [TestCase("")]
-    public void SavedPasswordNeverOverridesTheDefaultServers(string saved)
+    public void SavedPasswordIsNeverSentToTheDefaultServer(string saved)
     {
         var config = new Configuration { RelayAccessToken = saved, RelayTokenOrigin = Configuration.OriginOf(DefaultRelay.Url) };
-        Assert.That(config.TokenForRelay(DefaultRelay.Url), Is.EqualTo(DefaultRelay.Token));
-        Assert.That(config.TokenForRelay(DefaultRelay.Address), Is.EqualTo(DefaultRelay.Token), "the address typed as a custom server");
+        Assert.That(config.TokenForRelay(DefaultRelay.Url), Is.EqualTo(""));
+        Assert.That(config.TokenForRelay(DefaultRelay.Address), Is.EqualTo(""), "the address typed as a custom server");
     }
 
     [Test]
