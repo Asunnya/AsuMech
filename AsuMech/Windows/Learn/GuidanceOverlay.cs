@@ -11,7 +11,7 @@ using Dalamud.Interface.Windowing;
 namespace AsuMech.Windows.Learn;
 
 // Draws the lesson over the game: the target ring and the arrow to it in world space, the step's
-// text at the top of the screen, and the result of the last step. Its own look, so nothing here
+// text (top centre unless the player dragged it), and the result of the last step. Its own look, so nothing here
 // reads as a telegraph.
 internal sealed class GuidanceOverlay : Window
 {
@@ -142,8 +142,8 @@ internal sealed class GuidanceOverlay : Window
         var scale = ImGuiHelpers.GlobalScale;
         var width = PanelWidthPx * scale;
         var padding = new Vector2(14f, 10f) * scale;
-        var x = (ImGui.GetIO().DisplaySize.X - width) * 0.5f;
-        var y = PanelTopPx * scale;
+        var offset = new Vector2(Plugin.Config.GuidancePanelOffsetX, Plugin.Config.GuidancePanelOffsetY);
+        var y = PanelTopPx * scale + offset.Y;
         var step = session.Director.Current;
         var collapsed = Plugin.Config.GuidanceTextCollapsed;
         var lines = new System.Collections.Generic.List<(string Text, Vector4 Color)>();
@@ -161,17 +161,24 @@ internal sealed class GuidanceOverlay : Window
             lines.Add((session.Lesson is null ? "No lesson for this strat: watching the strat play." : "Waiting for the next step…", AsuTheme.Muted));
         if (result is { } r && DateTime.UtcNow < r.Until) lines.Add((r.Text, r.Color));
 
-        // Grows to the longest line up to the width cap, then wraps; the right padding leaves room for the fold button.
+        // Grows to the longest line up to the width cap, then wraps; the right padding leaves room for the move and fold buttons.
         var button = ImGui.GetFrameHeight();
-        var right = padding.X + button + 4f * scale;
+        var gap = 4f * scale;
+        var right = padding.X + button * 2f + gap * 2f;
         var maxWidth = ImGui.GetIO().DisplaySize.X * PanelMaxWidthFraction;
         foreach (var (text, _) in lines)
             width = Math.Min(maxWidth, Math.Max(width, ImGui.CalcTextSize(text).X + padding.X + right));
-        x = (ImGui.GetIO().DisplaySize.X - width) * 0.5f;
+        var x = (ImGui.GetIO().DisplaySize.X - width) * 0.5f + offset.X;
         var wrap = width - padding.X - right;
         var spacing = ImGui.GetTextLineHeightWithSpacing() - ImGui.GetTextLineHeight();
         var height = padding.Y * 2 - spacing;
         foreach (var (text, _) in lines) height += ImGui.CalcTextSize(text, false, wrap).Y + spacing;
+        // Kept on screen whatever the saved offset, so a smaller resolution can't lose the panel.
+        var display = ImGui.GetIO().DisplaySize;
+        var clampedX = Math.Clamp(x, 0f, Math.Max(0f, display.X - width));
+        var clampedY = Math.Clamp(y, 0f, Math.Max(0f, display.Y - height));
+        offset += new Vector2(clampedX - x, clampedY - y);
+        (x, y) = (clampedX, clampedY);
         draw.AddRectFilled(new Vector2(x, y), new Vector2(x + width, y + height), AsuTheme.U32(AsuTheme.Window with { W = 0.92f }), 8f * scale);
         draw.AddRect(new Vector2(x, y), new Vector2(x + width, y + height), AsuTheme.U32(AsuTheme.Line), 8f * scale);
         var cursor = new Vector2(x, y) + padding;
@@ -181,11 +188,11 @@ internal sealed class GuidanceOverlay : Window
             draw.AddText(font, ImGui.GetFontSize(), cursor, AsuTheme.U32(color), text, wrap);
             cursor.Y += ImGui.CalcTextSize(text, false, wrap).Y + spacing;
         }
-        DrawFoldButton(new Vector2(x + width - padding.X * 0.5f - button, y + (padding.Y - 4f * scale)), collapsed);
+        DrawPanelButtons(new Vector2(x + width - padding.X * 0.5f - button * 2f - gap, y + (padding.Y - gap)), gap, collapsed, offset);
     }
 
-    // Its own small window: the overlay takes no input, so clicks reach the game everywhere else.
-    private static void DrawFoldButton(Vector2 at, bool collapsed)
+    // Their own small window: the overlay takes no input, so clicks reach the game everywhere else.
+    private static void DrawPanelButtons(Vector2 at, float gap, bool collapsed, Vector2 offset)
     {
         ImGui.SetNextWindowPos(at, ImGuiCond.Always);
         const ImGuiWindowFlags flags = ImGuiWindowFlags.NoDecoration | ImGuiWindowFlags.NoBackground | ImGuiWindowFlags.AlwaysAutoResize
@@ -193,6 +200,21 @@ internal sealed class GuidanceOverlay : Window
         ImGui.PushStyleVar(ImGuiStyleVar.WindowPadding, Vector2.Zero);
         if (ImGui.Begin("##AsuMechGuidanceFold", flags))
         {
+            ImGuiComponents.IconButton("move", FontAwesomeIcon.ArrowsAlt);
+            if (ImGui.IsItemActive() && ImGui.IsMouseDragging(ImGuiMouseButton.Left, 0f))
+            {
+                offset += ImGui.GetIO().MouseDelta;
+                Plugin.Config.GuidancePanelOffsetX = offset.X;
+                Plugin.Config.GuidancePanelOffsetY = offset.Y;
+            }
+            if (ImGui.IsItemDeactivated()) Plugin.Config.Save();
+            if (ImGui.IsItemClicked(ImGuiMouseButton.Right))
+            {
+                Plugin.Config.GuidancePanelOffsetX = Plugin.Config.GuidancePanelOffsetY = 0f;
+                Plugin.Config.Save();
+            }
+            if (ImGui.IsItemHovered() && !ImGui.IsItemActive()) ImGui.SetTooltip("Drag to move the panel · right-click to put it back");
+            ImGui.SameLine(0f, gap);
             if (ImGuiComponents.IconButton("fold", collapsed ? FontAwesomeIcon.ChevronDown : FontAwesomeIcon.ChevronUp))
             {
                 Plugin.Config.GuidanceTextCollapsed = !collapsed;

@@ -97,6 +97,9 @@ public class Configuration : IPluginConfiguration
     public bool ShowTimelinePanel { get; set; } = true;
     // GuidanceOverlay: the step panel shows only the title, hiding the cue and rule.
     public bool GuidanceTextCollapsed { get; set; } = false;
+    // GuidanceOverlay: where the player dragged the step panel, from its default spot at the top centre.
+    public float GuidancePanelOffsetX { get; set; } = 0f;
+    public float GuidancePanelOffsetY { get; set; } = 0f;
     // HazardOverlay: the areas about to resolve, drawn on the ground, per lesson level.
     public bool ShowHazardsAssisted { get; set; } = true;
     public bool ShowHazardsGuided { get; set; } = false;
