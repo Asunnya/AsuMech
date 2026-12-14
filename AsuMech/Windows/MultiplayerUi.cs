@@ -175,7 +175,10 @@ internal sealed class MultiplayerUi
 
         if (!valid) return "Enter your server's address in Settings first.";
         if (!needsPassword || config.TokenForRelay(url).Length != 0) return null;
-        const string passwordMissing = "This server needs a password. Enter it in Settings.";
+        // Settings has no password box for the default server.
+        var passwordMissing = Configuration.IsDefaultRelay(url)
+            ? RelayPasswordRejectedException.DefaultServerMessage
+            : "This server needs a password. Enter it in Settings.";
         ImGui.TextColored(WarnColor, passwordMissing);
         return passwordMissing;
     }
