@@ -4,7 +4,7 @@ using System.Numerics;
 using AsuMech.Core.Game;
 using AsuMech.Core.Game.Ai;
 
-namespace AsuMech.Scenarios;
+namespace AsuMech.Core.Scenarios;
 
 public record Direction
 {
@@ -74,6 +74,11 @@ public record Direction
     }
 
     public string Name() => Names[Index()];
-}
 
-public record Tower(Vector3 Position, int MinPlayers);
+    // Nearest octant to a world position's bearing from the arena centre. Lets an octant decision
+    // (order, ties) compare whole steps instead of angles read back from floats.
+    public static Direction Snap(Vector3 position) => All[new Direction(MathF.Atan2(position.X, -position.Z)).Index()];
+
+    // Whole 45° steps clockwise from this direction to `to`, 0..7; the same octant is 0.
+    public int ClockwiseSteps(Direction to) => ((to.Index() - Index()) % 8 + 8) % 8;
+}

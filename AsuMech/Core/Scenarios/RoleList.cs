@@ -4,7 +4,7 @@ using System.Linq;
 using AsuMech.Core.Game.Party;
 using AsuMech.Core.SimObjects;
 
-namespace AsuMech.Scenarios;
+namespace AsuMech.Core.Scenarios;
 
 // Builds one of a mechanic's target lists, honouring however many seats asked to be in it, out
 // of it, or at a particular index. Every request is per seat: several players can each ask for

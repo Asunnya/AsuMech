@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using System.Numerics;
 using AsuMech.Core.Game;
 using AsuMech.Core.Map;
+using AsuMech.Core.Scenarios;
 using AsuMech.Core.SimObjects;
 
 namespace AsuMech.Scenarios.Dsr;
@@ -17,7 +18,7 @@ public sealed class DsrZone : IZone
     {
         world.EnforceArenaBoundary(new CircleArena(DsrConstants.Geometry.ArenaRadius), "Went past the arena's edge.");
         SpawnMeteorCircleMarks(world);
-    });
+    }, arenaMapEffectOverrides: new Dictionary<byte, ushort> { [5] = 0x20 });
     public static readonly Phase P6 = new(Instance, "P6", 3, DsrConstants.BgmId.RevengeTwofold,
         init: world => world.EnforceArenaBoundary(new SquareArena(DsrConstants.Geometry.ArenaHalfWidth), "Went past the arena's edge."));
     public static readonly Phase P7 = new(Instance, "P7", 47, DsrConstants.BgmId.Dragonsong,

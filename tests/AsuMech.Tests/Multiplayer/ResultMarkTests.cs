@@ -1,6 +1,7 @@
 using System.Globalization;
 using AsuMech.Core.Game;
 using AsuMech.Core.Game.Party;
+using AsuMech.Core.Scenarios;
 using AsuMech.Scenarios;
 
 namespace AsuMech.Tests;

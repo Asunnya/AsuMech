@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Numerics;
+using AsuMech.Core.Scenarios;
 using AsuMech.Core.SimObjects;
 using static AsuMech.Scenarios.Umad.UmadConstants;
 
@@ -28,12 +29,6 @@ public sealed class UmadP3BlackHoleScenarioObjects
     public IReadOnlyList<SimTether> Tethers =>
         world.Children.OfType<SimTether>()
              .Where(t => t.IsActive && t.TetherId == TetherId.GrabbyTether && t.A is not null)
-             .OrderBy(t => ClockwiseFrom(TetherSortFrom.RadiansFromNorth, t.A!.Position))
+             .OrderBy(t => TetherSortFrom.ClockwiseSteps(Direction.Snap(t.A!.Position)))
              .ToList();
-
-    private static float ClockwiseFrom(float north, Vector3 p)
-    {
-        var d = (MathF.Atan2(p.X, -p.Z) - north) % MathF.Tau;
-        return d < 0f ? d + MathF.Tau : d;
-    }
 }

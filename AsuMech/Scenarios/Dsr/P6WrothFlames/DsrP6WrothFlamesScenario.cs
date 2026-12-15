@@ -5,6 +5,7 @@ using System.Numerics;
 using AsuMech.Core.Game;
 using AsuMech.Core.Game.Ai;
 using AsuMech.Core.Game.Party;
+using AsuMech.Core.Scenarios;
 using AsuMech.Core.SimObjects;
 using static AsuMech.Scenarios.Dsr.DsrConstants;
 using Actions = AsuMech.Scenarios.Dsr.DsrActions;
@@ -51,7 +52,6 @@ public sealed class DsrP6WrothFlamesScenario : IScenario
         if (selectedAi is { } idx && idx < AiStrats.Count)
             ((IScenarioAi<DsrP6WrothFlamesState>)AiStrats[idx]).Run(state, world);
 
-        world.Events.Add(0.00f, PlacePlayersInTheMiddle);
         world.Events.Add(0.00f, SpawnDragons);
         world.Events.Add(0.00f, CarryOverMortalVow);
         world.Events.Add(2.00f, () => nidhogg?.Cast(ActionId.WrothFlames, animationLock: 2.6f));
@@ -90,12 +90,6 @@ public sealed class DsrP6WrothFlamesScenario : IScenario
     }
 
     public void OnStatusLost(StatusLost lost) => FlamesGoOff(lost);
-
-    private void PlacePlayersInTheMiddle()
-    {
-        foreach (var player in world.Party.Players().ToList())
-            if (player.IsAlive()) player.TeleportTo(new Placement(Vector3.Zero, -MathF.PI / 2f));
-    }
 
     private void SpawnDragons()
     {

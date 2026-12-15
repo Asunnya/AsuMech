@@ -1,6 +1,6 @@
 using System;
 using AsuMech.Core.Game;
-using AsuMech.Scenarios;
+using AsuMech.Core.Scenarios;
 
 namespace AsuMech.Core.SimObjects;
 

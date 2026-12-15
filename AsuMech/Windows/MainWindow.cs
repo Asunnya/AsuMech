@@ -4,6 +4,8 @@ using System.Globalization;
 using System.Linq;
 using System.Numerics;
 using System.Reflection;
+using AsuMech.Core.Scenarios;
+using AsuMech.Windows.ScenarioSettings;
 using Dalamud.Bindings.ImGui;
 using Dalamud.Interface;
 using Dalamud.Interface.Components;
@@ -16,7 +18,6 @@ using AsuMech.Core.Game.Party;
 using SessionStatus = AsuMech.Core.Game.SessionStatus;
 using PracticeLoop = AsuMech.Core.Game.PracticeLoop;
 using AsuMech.Core.SimObjects;
-using AsuMech.Scenarios;
 using static AsuMech.Core.Game.Game;
 using AsuMech.Core.Native.Implementations;
 
@@ -615,7 +616,7 @@ public unsafe class MainWindow : Window, IDisposable
                 multiplayerUi.DrawScenarioSettings(scenario);
             else
             {
-                scenario.DrawSettings();
+                RollsPanel.Draw(scenario, _roleOverride);
                 scenario.DrawMultiplayerSettings();
             }
             ImGui.TreePop();
@@ -908,7 +909,9 @@ public unsafe class MainWindow : Window, IDisposable
         if (ImGui.IsItemHovered(ImGuiHoveredFlags.AllowWhenDisabled))
             ImGui.SetTooltip(mpActive
                 ? MpDisabledReason
-                : "Restart the same scenario immediately after a successful run. A failed run turns this back off.");
+                : practice.AutoDisableAutoRestart
+                    ? "Restart the same scenario immediately after a successful run. A failed run turns this back off."
+                    : "Restart the same scenario after every run, failed or not (Settings: Disable auto-restart on failure is off).");
         ImGui.SameLine();
         ImGui.TextDisabled($"Streak: {practice.Streak}");
     }

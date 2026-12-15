@@ -1,6 +1,6 @@
 using AsuMech.Core;
+using AsuMech.Core.Scenarios;
 using AsuMech.Core.SimObjects;
-using AsuMech.Scenarios;
 
 namespace AsuMech.Multiplayer;
 

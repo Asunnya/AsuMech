@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using AsuMech.Core.Scenarios;
 using Dalamud.Game.Text;
 using System.Numerics;
 using AsuMech.Core;
@@ -9,7 +10,6 @@ using AsuMech.Core.Game;
 using AsuMech.Core.Game.Geometry;
 using AsuMech.Core.Game.Party;
 using AsuMech.Core.Map;
-using AsuMech.Scenarios;
 using AsuMech.Core.Native.Interfaces;
 
 namespace AsuMech.Core.SimObjects;

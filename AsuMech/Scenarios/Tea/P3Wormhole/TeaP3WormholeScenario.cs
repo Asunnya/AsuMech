@@ -7,6 +7,7 @@ using AsuMech.Core.EnemyActions;
 using AsuMech.Core.Game;
 using AsuMech.Core.Game.Ai;
 using AsuMech.Core.Game.Party;
+using AsuMech.Core.Scenarios;
 using AsuMech.Core.SimObjects;
 using AsuMech.Multiplayer;
 using static AsuMech.Scenarios.Tea.TeaConstants;

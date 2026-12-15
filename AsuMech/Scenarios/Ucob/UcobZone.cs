@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using System.Numerics;
 using AsuMech.Core.Game;
 using AsuMech.Core.Map;
+using AsuMech.Core.Scenarios;
 using AsuMech.Core.SimObjects;
 
 namespace AsuMech.Scenarios.Ucob;

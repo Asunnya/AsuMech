@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using AsuMech.Core.Game;
+using AsuMech.Core.Scenarios;
 
 namespace AsuMech.Scenarios.Umad.P5Exaflares;
 

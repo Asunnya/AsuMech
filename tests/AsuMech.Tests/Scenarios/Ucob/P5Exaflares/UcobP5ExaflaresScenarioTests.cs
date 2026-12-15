@@ -1,6 +1,6 @@
 using System.Numerics;
 using AsuMech.Core.Game.Party;
-using AsuMech.Scenarios;
+using AsuMech.Core.Scenarios;
 using AsuMech.Scenarios.Ucob.P5Exaflares;
 using static AsuMech.Core.Game.Party.PartyRole;
 using static AsuMech.Scenarios.Ucob.UcobConstants;

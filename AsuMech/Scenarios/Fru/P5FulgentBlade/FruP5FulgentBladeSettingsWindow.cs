@@ -1,3 +1,4 @@
+using AsuMech.Windows.ScenarioSettings;
 using Dalamud.Bindings.ImGui;
 
 namespace AsuMech.Scenarios.Fru.P5FulgentBlade;

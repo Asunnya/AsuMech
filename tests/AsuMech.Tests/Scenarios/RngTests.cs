@@ -1,5 +1,5 @@
 using System.Linq;
-using AsuMech.Scenarios;
+using AsuMech.Core.Scenarios;
 
 namespace AsuMech.Tests;
 

@@ -8,6 +8,7 @@ using AsuMech.Core.Game.Ai;
 using AsuMech.Core.Game.Party;
 using AsuMech.Core.Native.Interfaces;
 using AsuMech.Core.Map;
+using AsuMech.Core.Scenarios;
 using AsuMech.Core.SimObjects;
 using static AsuMech.Scenarios.Fru.FruConstants;
 using static AsuMech.Scenarios.Fru.P4DarklitDragonsong.FruP4DarklitDragonsongState;

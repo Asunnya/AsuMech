@@ -5,6 +5,7 @@ using System.Numerics;
 using AsuMech.Core.Game;
 using AsuMech.Core.Game.Ai;
 using AsuMech.Core.Game.Party;
+using AsuMech.Core.Scenarios;
 using AsuMech.Core.SimObjects;
 using static AsuMech.Scenarios.Uwu.UwuConstants;
 using static AsuMech.Scenarios.Uwu.UwuUtils;
@@ -30,7 +31,6 @@ public sealed class UltimateAnnihilationScenario : IScenario
     private const float OrbChaseAfter = 3.2f;
     private const float OrbChaseSpeed = 1.9f;
     private const float OrbBurstAfter = 5.85f;
-    private const float ThermalHighSeconds = 3f;
 
     private static readonly PartyRole[] ThermalLowHolders = [PartyRole.MainTank, PartyRole.RegenHealer, PartyRole.ShieldHealer, PartyRole.PhysRangedDps];
     private static readonly Vector3 OrbSpawn = new(2f, 0f, -4f);
@@ -146,7 +146,6 @@ public sealed class UltimateAnnihilationScenario : IScenario
     {
         SuperCyclone.FollowMesohigh(world, lost, garuda);
         if (lost is not { StatusId: StatusId.ThermalLow, Reason: StatusLossReason.Removed }) return;
-        lost.Holder.AddStatus(StatusId.ThermalHigh, ThermalHighSeconds, sourceObject: garuda?.GameObjectId ?? default);
         if (!party.ActiveMembers().Any(m => m != lost.Holder && m.IsAlive() && m.FindStatus(StatusId.ThermalLow) != null))
             world.Fail("Every Thermal Low was cleansed");
     }

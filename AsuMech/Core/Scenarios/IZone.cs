@@ -4,7 +4,7 @@ using AsuMech.Core.Game;
 using AsuMech.Core.Map;
 using AsuMech.Core.SimObjects;
 
-namespace AsuMech.Scenarios;
+namespace AsuMech.Core.Scenarios;
 
 // A raid territory: the identity every scenario inside it shares. Authored bottom-up —
 // scenarios point at their IPhase, phases point here — and ScenarioCatalog derives the downward

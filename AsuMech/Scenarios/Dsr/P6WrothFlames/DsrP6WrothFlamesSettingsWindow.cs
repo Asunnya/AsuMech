@@ -1,6 +1,8 @@
 using System;
 using System.Collections.Generic;
 using AsuMech.Core.Game.Party;
+using AsuMech.Core.Scenarios;
+using AsuMech.Windows.ScenarioSettings;
 using Dalamud.Bindings.ImGui;
 
 namespace AsuMech.Scenarios.Dsr.P6WrothFlames;

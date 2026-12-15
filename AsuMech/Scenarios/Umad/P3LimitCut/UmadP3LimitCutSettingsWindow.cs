@@ -1,6 +1,7 @@
 using System;
 using AsuMech.Core.Game.Party;
 using AsuMech.Scenarios.Umad.P3BlackHole;
+using AsuMech.Windows.ScenarioSettings;
 using Dalamud.Bindings.ImGui;
 
 namespace AsuMech.Scenarios.Umad.P3LimitCut;

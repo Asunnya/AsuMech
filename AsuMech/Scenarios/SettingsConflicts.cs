@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using AsuMech.Core.Game.Party;
+using AsuMech.Windows.ScenarioSettings;
 
 namespace AsuMech.Scenarios;
 

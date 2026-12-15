@@ -1,5 +1,6 @@
 using System;
 using AsuMech.Core.Game.Party;
+using AsuMech.Windows.ScenarioSettings;
 using Dalamud.Bindings.ImGui;
 using static AsuMech.Scenarios.Umad.UmadConstants;
 

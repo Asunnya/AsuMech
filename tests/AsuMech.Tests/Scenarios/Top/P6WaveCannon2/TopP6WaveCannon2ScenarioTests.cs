@@ -1,5 +1,6 @@
 using System.Numerics;
 using AsuMech.Core.Game.Party;
+using AsuMech.Core.Scenarios;
 using AsuMech.Scenarios.Top.P6WaveCannon2;
 using static AsuMech.Core.Game.Party.PartyRole;
 using static AsuMech.Scenarios.Top.TopConstants;

@@ -15,7 +15,6 @@ using AsuMech.Core.SimObjects;
 using AsuMech.Core.UserActions;
 using AsuMech.Network;
 using FFXIVClientStructs.FFXIV.Client.Game.Object;
-using AsuMech.Scenarios;
 
 namespace AsuMech.Multiplayer;
 

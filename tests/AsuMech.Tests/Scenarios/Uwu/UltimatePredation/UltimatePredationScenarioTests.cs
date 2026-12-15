@@ -1,6 +1,7 @@
 using System.Numerics;
 using AsuMech.Core.Game;
 using AsuMech.Core.Game.Party;
+using AsuMech.Core.Scenarios;
 using AsuMech.Scenarios;
 using AsuMech.Scenarios.Uwu.UltimatePredation;
 using static AsuMech.Core.Game.Party.PartyRole;

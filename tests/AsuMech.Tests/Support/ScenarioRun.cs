@@ -2,6 +2,7 @@ using System.Numerics;
 using AsuMech.Core.Game;
 using AsuMech.Core.Game.Party;
 using AsuMech.Core.Native.Interfaces;
+using AsuMech.Core.Scenarios;
 using AsuMech.Core.SimObjects;
 using AsuMech.Scenarios;
 
@@ -122,7 +123,7 @@ internal sealed record ScenarioRun(
             game.World.HelperPoolExhausted += actionId => failure ??=
                 $"helper pool exhausted at t={game.World.Events.Elapsed:F2}: {Natives.Data.ActionName(actionId)} ({actionId}) dropped";
             if (options.Overrides is { } setOverrides)
-                setOverrides(scenario.SettingsOverrides
+                setOverrides(scenario.Pins ?? scenario.SettingsOverrides
                              ?? throw new InvalidOperationException($"{scenarioType.Name} has no settings overrides."));
             game.ZoneIn(scenario.Phase.Zone, SessionMode.Local);
             game.StartScenario(new RunScenarioParams(scenario, new LocalPartyProvider { RoleOverride = role }, strat, 0, seed));

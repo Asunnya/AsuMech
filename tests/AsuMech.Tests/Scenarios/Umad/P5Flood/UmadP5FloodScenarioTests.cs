@@ -1,4 +1,5 @@
 using AsuMech.Core.Game.Party;
+using AsuMech.Core.Scenarios;
 using AsuMech.Scenarios.Umad.P5Flood;
 using static AsuMech.Core.Game.Party.PartyRole;
 using static AsuMech.Tests.NegativeRun;

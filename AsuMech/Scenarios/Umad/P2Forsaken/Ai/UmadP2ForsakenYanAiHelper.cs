@@ -5,6 +5,7 @@ using System.Numerics;
 using AsuMech.Core;
 using AsuMech.Core.Game.Ai;
 using AsuMech.Core.Game.Party;
+using AsuMech.Core.Scenarios;
 using AsuMech.Core.SimObjects;
 using static AsuMech.Scenarios.Umad.UmadConstants;
 

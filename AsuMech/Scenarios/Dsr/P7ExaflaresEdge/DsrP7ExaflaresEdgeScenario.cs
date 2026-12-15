@@ -4,6 +4,7 @@ using System.Linq;
 using System.Numerics;
 using AsuMech.Core.Game;
 using AsuMech.Core.Game.Ai;
+using AsuMech.Core.Scenarios;
 using AsuMech.Core.SimObjects;
 using static AsuMech.Scenarios.Dsr.DsrConstants;
 using Actions = AsuMech.Scenarios.Dsr.DsrActions;
@@ -35,7 +36,6 @@ public sealed class DsrP7ExaflaresEdgeScenario : IScenario
         if (selectedAi is { } idx && idx < AiStrats.Count)
             ((IScenarioAi<DsrP7ExaflaresEdgeState>)AiStrats[idx]).Run(state, world);
 
-        world.Events.Add(0.00f, PlacePlayersUnderThordan);
         world.Events.Add(0.00f, SpawnThordan);
         world.Events.Add(1.93f, () => thordan?.BattleTalk(BattleTalkId.ExaflaresEdge, 4000));
         world.Events.Add(2.00f, () => thordan?.Cast(ActionId.ExaflaresEdge, animationLock: 4.1f));
@@ -48,12 +48,6 @@ public sealed class DsrP7ExaflaresEdgeScenario : IScenario
         world.Events.Add(14.57f, () => RollExaflares(3));
         world.Events.Add(16.49f, () => RollExaflares(4));
         world.Events.Add(18.32f, () => RollExaflares(5));
-    }
-
-    private void PlacePlayersUnderThordan()
-    {
-        foreach (var player in world.Party.Players().ToList())
-            if (player.IsAlive()) player.TeleportTo(new Placement(Vector3.Zero, MathF.PI));
     }
 
     private void SpawnThordan()

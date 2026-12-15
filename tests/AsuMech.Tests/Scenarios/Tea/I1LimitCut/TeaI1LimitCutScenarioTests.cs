@@ -1,7 +1,7 @@
 using System.Numerics;
 using AsuMech.Core.Game.Party;
+using AsuMech.Core.Scenarios;
 using AsuMech.Core.SimObjects;
-using AsuMech.Scenarios;
 using AsuMech.Scenarios.Tea;
 using AsuMech.Scenarios.Tea.I1LimitCut;
 using static AsuMech.Core.Game.Party.PartyRole;

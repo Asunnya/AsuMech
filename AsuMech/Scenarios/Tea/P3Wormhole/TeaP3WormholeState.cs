@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using System.Linq;
 using AsuMech.Core;
 using AsuMech.Core.Game.Party;
+using AsuMech.Core.Scenarios;
 using AsuMech.Core.SimObjects;
 using static AsuMech.Core.Game.Party.PartyRole;
 

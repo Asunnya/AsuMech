@@ -1,5 +1,5 @@
 using AsuMech.Core.Game.Party;
-using AsuMech.Scenarios;
+using AsuMech.Core.Scenarios;
 using AsuMech.Scenarios.Umad.P4KefkaSays;
 using static AsuMech.Core.Game.Party.PartyRole;
 using static AsuMech.Tests.NegativeRun;

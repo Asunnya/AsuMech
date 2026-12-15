@@ -6,6 +6,7 @@ using AsuMech.Core.EnemyActions;
 using AsuMech.Core.Game;
 using AsuMech.Core.Game.Ai;
 using AsuMech.Core.Game.Party;
+using AsuMech.Core.Scenarios;
 using AsuMech.Core.SimObjects;
 using AsuMech.Multiplayer;
 using static AsuMech.Scenarios.Dsr.DsrConstants;
@@ -60,7 +61,6 @@ public sealed class DsrP3NidhoggScenario : IMultiplayerReplayable
         if (selectedAi is { } idx && idx < AiStrats.Count)
             ((IScenarioAi<DsrP3NidhoggState>)AiStrats[idx]).Run(state, world);
 
-        world.Events.Add(0.00f, PlacePlayersInCenter);
         world.Events.Add(0.00f, () => world.Map.BattleTalk(BNpcNameId.WanderingMinstrel, BattleTalkId.MinstrelBeforeNidhogg, 5000));
         world.Events.Add(0.50f, SpawnNidhogg);
         world.Events.Add(0.50f, SpawnClones);
@@ -132,13 +132,6 @@ public sealed class DsrP3NidhoggScenario : IMultiplayerReplayable
         Towers.ResolveTower(world, resolved, ActionId.DarkdragonDive, Actions.DarkdragonDiveFail, minSoakers: 1);
         for (var i = 0; i < ActionId.DarkdragonDiveForSoakers.Length; i++)
             Towers.ResolveTower(world, resolved, ActionId.DarkdragonDiveForSoakers[i], Actions.DarkdragonDiveFail, minSoakers: i + 1);
-    }
-
-    // P3 opens with the party in the middle, where P2 left it, not at the entrance.
-    private void PlacePlayersInCenter()
-    {
-        foreach (var player in world.Party.Players().ToList())
-            if (player.IsAlive()) player.TeleportTo(new Placement(Vector3.Zero, MathF.PI));
     }
 
     // Hidden until Final Chorus's own animation brings him in.

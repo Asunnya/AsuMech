@@ -1,6 +1,7 @@
 using System;
 using System.Numerics;
 using AsuMech.Core.Game;
+using AsuMech.Core.Scenarios;
 using static AsuMech.Scenarios.Fru.FruConstants;
 
 namespace AsuMech.Scenarios.Fru.P5FulgentBlade;

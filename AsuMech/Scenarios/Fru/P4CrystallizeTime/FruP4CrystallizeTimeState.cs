@@ -4,6 +4,7 @@ using System.Linq;
 using System.Numerics;
 using AsuMech.Core.Game;
 using AsuMech.Core.Game.Party;
+using AsuMech.Core.Scenarios;
 
 namespace AsuMech.Scenarios.Fru.P4CrystallizeTime;
 

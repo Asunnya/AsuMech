@@ -2,8 +2,8 @@ using System.Collections.Generic;
 using AsuMech.Core.Game;
 using AsuMech.Core.Game.Geometry;
 using AsuMech.Core.Game.Party;
+using AsuMech.Core.Scenarios;
 using AsuMech.Core.SimObjects;
-using AsuMech.Scenarios;
 
 namespace AsuMech.Multiplayer;
 

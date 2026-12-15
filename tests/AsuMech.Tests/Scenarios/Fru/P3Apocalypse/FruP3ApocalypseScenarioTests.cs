@@ -1,4 +1,5 @@
 using AsuMech.Core.Game.Party;
+using AsuMech.Core.Scenarios;
 using AsuMech.Scenarios.Fru.P3Apocalypse;
 using static AsuMech.Core.Game.Party.PartyRole;
 using static AsuMech.Scenarios.Fru.FruConstants;

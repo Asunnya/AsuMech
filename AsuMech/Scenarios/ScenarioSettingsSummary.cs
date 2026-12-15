@@ -4,6 +4,7 @@ using System.Linq;
 using System.Reflection;
 using System.Text;
 using AsuMech.Core.Game.Party;
+using AsuMech.Windows.ScenarioSettings;
 
 namespace AsuMech.Scenarios;
 

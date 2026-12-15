@@ -6,8 +6,8 @@ using AsuMech.Core.EnemyActions;
 using AsuMech.Core.Game;
 using AsuMech.Core.Game.Party;
 using AsuMech.Core.Native.Interfaces;
+using AsuMech.Core.Scenarios;
 using AsuMech.Core.UserActions;
-using AsuMech.Scenarios;
 
 namespace AsuMech.Core.SimObjects;
 

@@ -1,6 +1,6 @@
 using System.Numerics;
 using AsuMech.Core.Game.Party;
-using AsuMech.Scenarios;
+using AsuMech.Core.Scenarios;
 using AsuMech.Scenarios.Fru.P3UltimateRelativity;
 using static AsuMech.Core.Game.Party.PartyRole;
 using static AsuMech.Scenarios.Fru.FruConstants;

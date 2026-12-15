@@ -17,6 +17,7 @@ using AsuMech.Core.Game;
 using AsuMech.Core.Game.Ai;
 using AsuMech.Core.Game.Party;
 using AsuMech.Core.Map;
+using AsuMech.Core.Scenarios;
 using AsuMech.Core.SimObjects;
 
 namespace AsuMech.Scenarios.Umad;

@@ -4,7 +4,7 @@ using System.Linq;
 using System.Numerics;
 using AsuMech.Core.Game.Party;
 using AsuMech.Multiplayer;
-using AsuMech.Scenarios;
+using AsuMech.Windows.ScenarioSettings;
 using Dalamud.Bindings.ImGui;
 using Dalamud.Interface.Utility;
 using Dalamud.Interface.Windowing;

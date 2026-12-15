@@ -7,6 +7,7 @@ using AsuMech.Core.Game;
 using AsuMech.Core.Game.Ai;
 using AsuMech.Core.Game.Party;
 using AsuMech.Core.Native.Interfaces;
+using AsuMech.Core.Scenarios;
 using AsuMech.Core.SimObjects;
 using FFXIVClientStructs.FFXIV.Client.Game.Object;
 using static AsuMech.Scenarios.Fru.FruConstants;

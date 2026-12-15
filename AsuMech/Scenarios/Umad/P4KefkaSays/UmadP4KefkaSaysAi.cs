@@ -2,6 +2,7 @@ using System;
 using System.Numerics;
 using AsuMech.Core;
 using AsuMech.Core.Game.Ai;
+using AsuMech.Core.Scenarios;
 using AsuMech.Core.SimObjects;
 
 namespace AsuMech.Scenarios.Umad.P4KefkaSays;

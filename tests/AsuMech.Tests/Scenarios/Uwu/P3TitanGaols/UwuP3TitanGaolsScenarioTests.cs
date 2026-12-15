@@ -1,5 +1,6 @@
 using System.Numerics;
 using AsuMech.Core.Game.Party;
+using AsuMech.Core.Scenarios;
 using AsuMech.Scenarios;
 using AsuMech.Scenarios.Uwu.P3TitanGaols;
 using static AsuMech.Core.Game.Party.PartyRole;

@@ -1,7 +1,7 @@
 using System.Numerics;
 using AsuMech.Core.EnemyActions;
 using AsuMech.Core.Game.Party;
-using AsuMech.Scenarios;
+using AsuMech.Core.Scenarios;
 using AsuMech.Scenarios.Umad;
 using AsuMech.Scenarios.Umad.P1TeleTrouncing;
 using static AsuMech.Core.Game.Party.PartyRole;

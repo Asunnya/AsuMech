@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Numerics;
 using AsuMech.Core.Game;
+using AsuMech.Core.Scenarios;
 
 namespace AsuMech.Scenarios.Dsr.P7ExaflaresEdge;
 

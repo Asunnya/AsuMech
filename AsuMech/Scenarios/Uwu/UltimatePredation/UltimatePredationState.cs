@@ -4,6 +4,7 @@ using System.Numerics;
 using AsuMech.Core.EnemyActions;
 using AsuMech.Core.Game;
 using AsuMech.Core.Game.Party;
+using AsuMech.Core.Scenarios;
 using static AsuMech.Scenarios.Uwu.UwuConstants;
 
 namespace AsuMech.Scenarios.Uwu.UltimatePredation;

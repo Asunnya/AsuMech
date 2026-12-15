@@ -1,6 +1,7 @@
 using System;
 using System.Numerics;
 using AsuMech.Core.Game.Party;
+using AsuMech.Core.Scenarios;
 using AsuMech.Scenarios.Uwu.UltimateAnnihilation;
 using static AsuMech.Core.Game.Party.PartyRole;
 using static AsuMech.Scenarios.Uwu.UwuConstants;

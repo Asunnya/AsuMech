@@ -1,5 +1,7 @@
 using System;
 using AsuMech.Core.Game.Party;
+using AsuMech.Core.Scenarios;
+using AsuMech.Windows.ScenarioSettings;
 using Dalamud.Bindings.ImGui;
 
 namespace AsuMech.Scenarios.Top.P2PartySynergy;

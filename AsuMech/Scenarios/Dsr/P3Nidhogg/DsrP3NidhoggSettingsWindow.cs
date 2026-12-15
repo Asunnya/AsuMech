@@ -1,6 +1,7 @@
 using System;
 using System.Linq;
 using AsuMech.Core.Game.Party;
+using AsuMech.Windows.ScenarioSettings;
 using Dalamud.Bindings.ImGui;
 
 namespace AsuMech.Scenarios.Dsr.P3Nidhogg;

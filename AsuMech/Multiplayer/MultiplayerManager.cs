@@ -12,6 +12,7 @@ using AsuMech.Core.Game.Ai;
 using AsuMech.Core.Game.Geometry;
 using AsuMech.Core.Game.Party;
 using AsuMech.Core.Map;
+using AsuMech.Core.Scenarios;
 using AsuMech.Core.SimObjects;
 using AsuMech.Network;
 using FFXIVClientStructs.FFXIV.Client.Game.Object;

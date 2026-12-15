@@ -1,5 +1,5 @@
 using AsuMech.Core.Game.Party;
-using AsuMech.Scenarios;
+using AsuMech.Core.Scenarios;
 using AsuMech.Scenarios.Fru.P4CrystallizeTime;
 using static AsuMech.Core.Game.Party.PartyRole;
 using static AsuMech.Scenarios.Fru.FruConstants;

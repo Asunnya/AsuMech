@@ -1,4 +1,5 @@
 using AsuMech.Core.Game.Party;
+using AsuMech.Core.Scenarios;
 using AsuMech.Scenarios;
 using AsuMech.Scenarios.Dsr.P6WrothFlames;
 using static AsuMech.Core.Game.Party.PartyRole;

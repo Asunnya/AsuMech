@@ -1,10 +1,11 @@
 using System;
 using System.Numerics;
 using AsuMech.Core.Game.Party;
+using AsuMech.Scenarios;
 using Dalamud.Bindings.ImGui;
 using Dalamud.Interface.Utility;
 
-namespace AsuMech.Scenarios;
+namespace AsuMech.Windows.ScenarioSettings;
 
 // Two-column "Label : options" layout for scenario config panels. SizingFixedFit
 // makes column 0 fit the widest label, so every option group in column 1 starts at

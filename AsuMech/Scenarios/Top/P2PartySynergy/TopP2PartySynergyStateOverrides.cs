@@ -1,5 +1,6 @@
 using System;
 using System.Linq;
+using AsuMech.Core.Scenarios;
 
 namespace AsuMech.Scenarios.Top.P2PartySynergy;
 

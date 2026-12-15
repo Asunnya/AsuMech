@@ -1,6 +1,7 @@
 using System.Numerics;
 using AsuMech.Core.Game.Party;
 using AsuMech.Core.Native.Interfaces;
+using AsuMech.Core.Scenarios;
 using AsuMech.Core.SimObjects;
 using AsuMech.Scenarios;
 

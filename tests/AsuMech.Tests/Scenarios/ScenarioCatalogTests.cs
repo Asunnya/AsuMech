@@ -1,4 +1,5 @@
 using AsuMech.Core.Game;
+using AsuMech.Core.Scenarios;
 using AsuMech.Scenarios;
 
 namespace AsuMech.Tests;

@@ -1,6 +1,9 @@
 using AsuMech.Core.Game.Party;
+using AsuMech.Core.Scenarios;
+using AsuMech.Core.Scenarios.Rolls;
 using AsuMech.Scenarios;
 using AsuMech.Scenarios.Dsr.P5DeathOfTheHeavens;
+using static AsuMech.Scenarios.Dsr.P5DeathOfTheHeavens.DsrP5DeathOfTheHeavensRolls;
 using static AsuMech.Core.Game.Party.PartyRole;
 using static AsuMech.Tests.NegativeRun;
 using ActionId = AsuMech.Scenarios.Dsr.DsrConstants.ActionId;
@@ -19,19 +22,19 @@ namespace AsuMech.Tests;
 // after its first death.
 public class DsrP5DeathOfTheHeavensScenarioTests
 {
-    internal static void Pin(DsrP5DeathOfTheHeavensStateOverrides o)
+    internal static void Pin(RollPins o)
     {
-        o.Darkscale = Direction.S;
-        o.GuerriqueNearDarkscale = false;
-        o.Thordan = Direction.S;
-        o.EyeOffset = 0;
+        o.Pin(Darkscale, Direction.S);
+        o.Pin(GuerriqueSide, GuerriqueLanding.FarSide);
+        o.Pin(Thordan, Direction.S);
+        o.Pin(EyeOffset, EyeLanding.AcrossThordan);
         foreach (var role in PerRole.All)
-            o.Doomed[role] = role is RegenHealer or ShieldHealer or PhysRangedDps or CasterDps;
+            o.Pin(Doom, role, role is RegenHealer or ShieldHealer or PhysRangedDps or CasterDps);
     }
 
     private static NegativeRun<DsrP5DeathOfTheHeavensScenario> DeathOfTheHeavens(PartyRole player)
         => Negative<DsrP5DeathOfTheHeavensScenario>(player)
-            .Overrides<DsrP5DeathOfTheHeavensStateOverrides>(Pin);
+            .Overrides<RollPins>(Pin);
 
     [Test]
     public void StandingStillThroughTwistingDiveDies()

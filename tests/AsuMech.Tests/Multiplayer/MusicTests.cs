@@ -1,5 +1,5 @@
 using AsuMech.Core.Game.Party;
-using AsuMech.Scenarios;
+using AsuMech.Core.Scenarios;
 using AsuMech.Scenarios.Umad;
 using AsuMech.Scenarios.Umad.P3BlackHole;
 

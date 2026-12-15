@@ -1,7 +1,6 @@
 using AsuMech.Core.Game;
 using AsuMech.Core.Game.Party;
 using AsuMech.Multiplayer;
-using AsuMech.Scenarios;
 
 namespace AsuMech.Tests;
 

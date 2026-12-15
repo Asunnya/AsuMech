@@ -3,8 +3,8 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Numerics;
 using AsuMech.Core.Native.Interfaces;
+using AsuMech.Core.Scenarios;
 using AsuMech.Core.SimObjects;
-using AsuMech.Scenarios;
 
 namespace AsuMech.Core.Game;
 

@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Collections.Immutable;
 using AsuMech.Core.SimObjects;
 
-namespace AsuMech.Scenarios;
+namespace AsuMech.Core.Scenarios;
 
 // A weather + bgm bundle grouping sibling scenarios (e.g. TOP P5's Delta/Sigma/Omega).
 // Weather is the initial weather; a scenario may still change it live via world.SetWeather.

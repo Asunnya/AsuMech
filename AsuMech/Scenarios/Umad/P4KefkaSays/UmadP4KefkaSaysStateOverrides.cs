@@ -1,4 +1,5 @@
 using AsuMech.Core.Game.Party;
+using AsuMech.Core.Scenarios;
 
 namespace AsuMech.Scenarios.Umad.P4KefkaSays;
 

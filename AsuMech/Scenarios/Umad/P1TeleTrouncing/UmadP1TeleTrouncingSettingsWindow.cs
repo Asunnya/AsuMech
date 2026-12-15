@@ -1,5 +1,6 @@
 using System;
 using AsuMech.Core.SimObjects;
+using AsuMech.Windows.ScenarioSettings;
 using Dalamud.Bindings.ImGui;
 
 namespace AsuMech.Scenarios.Umad.P1TeleTrouncing;

@@ -1,3 +1,4 @@
+using AsuMech.Core.Scenarios;
 using Dalamud.Bindings.ImGui;
 
 namespace AsuMech.Scenarios.Uwu.P3TitanGaols;

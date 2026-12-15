@@ -1,6 +1,7 @@
 using System;
 using System.Numerics;
 using AsuMech.Core.Game;
+using AsuMech.Core.Scenarios;
 
 namespace AsuMech.Scenarios.Fru.P5ParadiseRegained;
 

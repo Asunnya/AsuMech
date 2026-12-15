@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using AsuMech.Core.Scenarios;
 
 namespace AsuMech.Scenarios.Ucob.P5Exaflares;
 

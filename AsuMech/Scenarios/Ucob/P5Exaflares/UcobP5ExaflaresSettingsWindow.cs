@@ -1,3 +1,5 @@
+using AsuMech.Core.Scenarios;
+using AsuMech.Windows.ScenarioSettings;
 using Dalamud.Bindings.ImGui;
 
 namespace AsuMech.Scenarios.Ucob.P5Exaflares;

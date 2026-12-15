@@ -1,4 +1,5 @@
 using AsuMech.Core.Game.Party;
+using AsuMech.Windows.ScenarioSettings;
 using Dalamud.Bindings.ImGui;
 
 namespace AsuMech.Scenarios.Fru.P2LightRampant;

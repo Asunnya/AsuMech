@@ -1,5 +1,6 @@
 using System.Text.Json;
 using AsuMech.Core.Game.Party;
+using AsuMech.Core.Scenarios;
 using AsuMech.Multiplayer;
 using AsuMech.Scenarios;
 using AsuMech.Scenarios.Dsr.P3Nidhogg;

@@ -4,8 +4,9 @@ using System.Linq;
 using System.Numerics;
 using AsuMech.Core.Game;
 using AsuMech.Core.Game.Ai;
-using AsuMech.Core.Game.Geometry;
 using AsuMech.Core.Game.Party;
+using AsuMech.Core.Scenarios;
+using AsuMech.Core.Scenarios.Rolls;
 using AsuMech.Core.SimObjects;
 using static AsuMech.Scenarios.Dsr.DsrConstants;
 using Actions = AsuMech.Scenarios.Dsr.DsrActions;
@@ -16,7 +17,7 @@ namespace AsuMech.Scenarios.Dsr.P5DeathOfTheHeavens;
 // rings walking out from Guerrique while Lightning Storm spreads everyone around the dives, the
 // cleansing puddles Wings of Salvation leaves where the non-Dooms stood, then the markers' Burning
 // Chains broken by Faith Unmoving's knockback under the two gazes, and Heavensflame's spreads.
-public sealed class DsrP5DeathOfTheHeavensScenario : IScenario
+public sealed class DsrP5DeathOfTheHeavensScenario : IScenario<DsrP5DeathOfTheHeavensRolls>
 {
     public string Name => "Death of the Heavens";
     public IPhase Phase => DsrZone.P5;
@@ -24,41 +25,31 @@ public sealed class DsrP5DeathOfTheHeavensScenario : IScenario
 
     public IReadOnlyList<IScenarioAi> AiStrats => [new DsrP5DeathOfTheHeavensAi()];
 
-    public void DrawSettings() => settingsWindow.Draw();
-    public object SettingsOverrides => settingsWindow.Overrides;
-    private readonly DsrP5DeathOfTheHeavensSettingsWindow settingsWindow = new();
-
     // UNVERIFIED: both only bounded; a chain holds at 34y and is gone by 36y, set to the strict end,
     // and a puddle cleanses somewhere between 1y and 1.5y.
     private const float ChainBreakDistance = 36f;
     private const float PuddleReach = 1.5f;
     private const float PuddleShowsAfterResolve = 0.78f;
     private const float SpentPuddleFadeOut = 3.2f;
-    private const float TwisterShowsAfterSnapshot = 0.62f;
-    // UNVERIFIED: the spawn packet's radius; players killed stood up to 1.17y off, and one 0.63y off as
-    // it appeared lived, so it may arm a little after it shows.
-    private const float TwisterReach = 1f;
-    private const float TwisterAvoidRadius = 2f;
     private const float ChainsAfterMarkers = 4f;
 
     private SimWorld world = null!;
-    private DsrP5DeathOfTheHeavensState state = null!;
+    private Rolls<DsrP5DeathOfTheHeavensRolls> rolls = null!;
     private SimEnemy? thordan, grinnaux, charibert, noudenet, guerrique, zephirin, vedrfolnir, vidofnir, darkscale;
     private readonly List<SimEnemy> meteorCircles = new();
     private readonly List<SimEventObject> livePuddles = new();
-    private readonly List<(SimEventObject Twister, IObstacle Obstacle)> liveTwisters = new();
+    private Twisters twisters = null!;
 
-    public void Run(SimWorld worldParam, int? selectedAi)
+    public void Run(SimWorld worldParam, Rolls<DsrP5DeathOfTheHeavensRolls> rollsParam, int? selectedAi)
     {
         world = worldParam;
-        state = new DsrP5DeathOfTheHeavensState(world.Rng, world.Party.PlayerRole, settingsWindow.Overrides);
+        rolls = rollsParam;
         meteorCircles.Clear();
         livePuddles.Clear();
-        liveTwisters.Clear();
+        twisters = new Twisters(world, EObjId.Twister, DirectorEventId, TwisterSpec.ShowsAfterSnapshot, TwisterSpec.Reach, TwisterSpec.AvoidRadius);
         if (selectedAi is { } idx && idx < AiStrats.Count)
-            ((IScenarioAi<DsrP5DeathOfTheHeavensState>)AiStrats[idx]).Run(state, world);
+            ((IScenarioAi<Rolls<DsrP5DeathOfTheHeavensRolls>>)AiStrats[idx]).Run(rolls, world);
 
-        world.Events.Add(0.00f, PlacePlayersBesideThordan);
         world.Events.Add(0.00f, SpawnActors);
         world.Events.Add(0.00f, DesignateDoomed);
         world.Events.Add(0.92f, KnightsAppear);
@@ -72,7 +63,7 @@ public sealed class DsrP5DeathOfTheHeavensScenario : IScenario
         world.Events.Add(10.67f, () => Warp([guerrique, zephirin, thordan, vedrfolnir], ActionTimelineId.WarpEnd));
         world.Events.Add(10.67f, () => Warp([vidofnir, darkscale], ActionTimelineId.WarpEnd2));
         world.Events.Add(10.78f, () => ListInEnemyList([vidofnir, zephirin, darkscale, vedrfolnir, guerrique], true));
-        world.Events.Add(12.88f, () => world.Map.AddEffect(MapEffect.EyeOpens, (byte)state.Eye.Index()));
+        world.Events.Add(12.88f, () => world.Map.AddEffect(MapEffect.EyeOpens, (byte)rolls.Eye.Index()));
         world.Events.Add(13.00f, () => darkscale?.Cast(Actions.Deathstorm));
         world.Events.Add(15.20f, () => guerrique?.Cast(ActionId.HeavyImpact, animationLock: 3.1f));
         world.Events.Add(15.20f, () => guerrique?.CastFromHelper(Actions.HeavyImpactHit));
@@ -87,13 +78,13 @@ public sealed class DsrP5DeathOfTheHeavensScenario : IScenario
         world.Events.Add(23.13f, () => HeavyImpactRing(0));
         world.Events.Add(23.20f, WingsOfSalvation);
         world.Events.Add(23.25f, LightningStorm);
-        world.Events.Add(23.75f, LeaveTwistersWhereEveryoneStood);
+        world.Events.Add(23.75f, twisters.LeaveWhereEveryoneStands);
         world.Events.Add(25.00f, () => HeavyImpactRing(1));
         world.Events.Add(26.87f, () => HeavyImpactRing(2));
         world.Events.Add(27.18f, () => Leave(zephirin));
-        world.Events.Add(28.13f, FadeTwisters);
+        world.Events.Add(28.13f, twisters.Fade);
         world.Events.Add(28.77f, () => HeavyImpactRing(3));
-        world.Events.Add(29.20f, () => ForEachTwister(twister => twister.Despawn()));
+        world.Events.Add(29.20f, twisters.Despawn);
         world.Events.Add(29.21f, () => ListInEnemyList([darkscale, vedrfolnir], false));
         world.Events.Add(31.23f, MarkPlaystationAndChainPairs);
         world.Events.Add(31.28f, () => charibert?.Cast(ActionId.Heavensflame, animationLock: 2.1f));
@@ -102,9 +93,9 @@ public sealed class DsrP5DeathOfTheHeavensScenario : IScenario
         world.Events.Add(32.37f, () => grinnaux?.Cast(Actions.FaithUnmoving));
         world.Events.Add(35.42f, () => ListInEnemyList([vidofnir], false));
         world.Events.Add(35.48f, () => Warp([vidofnir], ActionTimelineId.WarpStart2));
-        world.Events.Add(36.37f, () => world.Map.AddEffect(MapEffect.EyeGlares, (byte)state.Eye.Index()));
+        world.Events.Add(36.37f, () => world.Map.AddEffect(MapEffect.EyeGlares, (byte)rolls.Eye.Index()));
         world.Events.Add(36.43f, Gazes);
-        world.Events.Add(37.30f, () => world.Map.AddEffect(MapEffect.EyeCloses, (byte)state.Eye.Index()));
+        world.Events.Add(37.30f, () => world.Map.AddEffect(MapEffect.EyeCloses, (byte)rolls.Eye.Index()));
         world.Events.Add(38.33f, HolyChainOnUnbrokenChains);
         world.Events.Add(38.57f, () => Warp([thordan], ActionTimelineId.WarpStart));
         world.Events.Add(38.85f, Heavensflame);
@@ -125,19 +116,12 @@ public sealed class DsrP5DeathOfTheHeavensScenario : IScenario
     public void Tick(float delta, float elapsed)
     {
         CleanseWhoeverStepsInAPuddle();
-        SetOffTwistersSteppedInto();
-    }
-
-    // P5 picks up where the party left Thordan after Heavenly Heel.
-    private void PlacePlayersBesideThordan()
-    {
-        foreach (var player in world.Party.Players().ToList())
-            if (player.IsAlive()) player.TeleportTo(new Placement(new Vector3(-4f, 0f, 0f), MathF.PI / 2f));
+        twisters.SetOffSteppedInto((stepper, spot) => thordan?.CastFromHelper(Actions.Twister, stepper, at: new Placement(spot, 0f)));
     }
 
     private void DesignateDoomed()
     {
-        foreach (var role in state.Doomed)
+        foreach (var role in rolls.Doom.Holders())
             world.Party.Get(role)?.Designate(Designations.Doomed);
     }
 
@@ -148,7 +132,7 @@ public sealed class DsrP5DeathOfTheHeavensScenario : IScenario
             NameId: BNpcNameId.KingThordan,
             Level: Level,
             Targetable: true,
-            Placement: new Placement(Vector3.Zero, -MathF.PI / 2f),
+            Placement: new Placement(Vector3.Zero, 0f),
             InitialModeAttributeFlags: 0x10,
             LayoutId: LayoutId.KingThordanP5,
             Appearance: Appearance.KingThordan,
@@ -204,15 +188,15 @@ public sealed class DsrP5DeathOfTheHeavensScenario : IScenario
     // with Guerrique; FFLogs shows only Guerrique, Charibert and Grinnaux doing so.
     private void LandForDeathOfTheHeavens()
     {
-        guerrique?.TeleportTo(state.Guerrique.Apply(new Placement(new Vector3(0f, 0f, -9f), 0f)));
-        noudenet?.TeleportTo(state.Guerrique.Apply(new Placement(new Vector3(0f, 0f, 9f), MathF.PI)));
-        charibert?.TeleportTo(state.Guerrique.Apply(new Placement(new Vector3(9f, 0f, 0f), -MathF.PI / 2f)));
-        grinnaux?.TeleportTo(state.Guerrique.Apply(new Placement(Vector3.Zero, 0f)));
-        zephirin?.TeleportTo(state.Darkscale.Apply(new Placement(new Vector3(19.92f, 0f, -11.5f), -1.05f)));
-        vedrfolnir?.TeleportTo(state.Darkscale.Apply(new Placement(new Vector3(19.92f, 0f, 11.5f), -2.09f)));
-        vidofnir?.TeleportTo(state.Darkscale.Apply(new Placement(new Vector3(-23f, 0f, 0f), MathF.PI / 2f)));
-        darkscale?.TeleportTo(state.Darkscale.Apply(new Placement(new Vector3(0f, 0f, -23f), 0f)));
-        thordan?.TeleportTo(state.Thordan.Apply(new Placement(new Vector3(0f, 0f, -25f), 0f)));
+        guerrique?.TeleportTo(rolls.Guerrique.Apply(new Placement(new Vector3(0f, 0f, -9f), 0f)));
+        noudenet?.TeleportTo(rolls.Guerrique.Apply(new Placement(new Vector3(0f, 0f, 9f), MathF.PI)));
+        charibert?.TeleportTo(rolls.Guerrique.Apply(new Placement(new Vector3(9f, 0f, 0f), -MathF.PI / 2f)));
+        grinnaux?.TeleportTo(rolls.Guerrique.Apply(new Placement(Vector3.Zero, 0f)));
+        zephirin?.TeleportTo(rolls.Darkscale.Apply(new Placement(new Vector3(19.92f, 0f, -11.5f), -1.05f)));
+        vedrfolnir?.TeleportTo(rolls.Darkscale.Apply(new Placement(new Vector3(19.92f, 0f, 11.5f), -2.09f)));
+        vidofnir?.TeleportTo(rolls.Darkscale.Apply(new Placement(new Vector3(-23f, 0f, 0f), MathF.PI / 2f)));
+        darkscale?.TeleportTo(rolls.Darkscale.Apply(new Placement(new Vector3(0f, 0f, -23f), 0f)));
+        thordan?.TeleportTo(rolls.Thordan.Apply(new Placement(new Vector3(0f, 0f, -25f), 0f)));
     }
 
     private void HeavyImpactRing(int ring) => guerrique?.CastFromHelper(Actions.HeavyImpactRings[ring]);
@@ -222,7 +206,7 @@ public sealed class DsrP5DeathOfTheHeavensScenario : IScenario
     private void WingsOfSalvation()
     {
         foreach (var member in Alive())
-            if (member is ISimPartyMember { Role: var role } && !state.IsDoomed(role))
+            if (member is ISimPartyMember { Role: var role } && !rolls.Doom.Holds(role))
                 vidofnir?.CastFromHelper(Actions.WingsOfSalvationHit, member.Position, at: new Placement(member.Position, MathF.PI));
     }
 
@@ -272,70 +256,20 @@ public sealed class DsrP5DeathOfTheHeavensScenario : IScenario
             thordan?.CastFromHelper(Actions.LightningStormHit, member);
     }
 
-    // Twisting Dive leaves a twister where each player stood.
-    private void LeaveTwistersWhereEveryoneStood()
-    {
-        var spots = Alive().Select(m => m.Position).ToList();
-        world.Events.Add(TwisterShowsAfterSnapshot, () =>
-        {
-            for (var i = 0; i < spots.Count; i++)
-                if (world.SpawnEventObject(new EventObjectSpawnConfig
-                    {
-                        EObjId = EObjId.Twister,
-                        Placement = new Placement(spots[i], 0f),
-                        EventId = DirectorEventId,
-                        TargetableStatus = 5,
-                        TimelineState = 4,
-                        Arg2 = (0x40u + (uint)i) << 16 | 3,
-                    }) is { } twister)
-                    liveTwisters.Add((twister, world.Obstacles.Add(new CircleObstacle(new Vector2(spots[i].X, spots[i].Z), TwisterAvoidRadius))));
-        });
-    }
-
-    // The first to step into a live twister sets it off, and it's gone.
-    private void SetOffTwistersSteppedInto()
-    {
-        foreach (var (twister, obstacle) in liveTwisters.ToList())
-        {
-            var stepper = Alive().FirstOrDefault(m => Vector3.Distance(m.Position, twister.Position) <= TwisterReach);
-            if (stepper is null) continue;
-            thordan?.CastFromHelper(Actions.Twister, stepper, at: new Placement(twister.Position, 0f));
-            twister.Despawn();
-            world.Obstacles.Remove(obstacle);
-            liveTwisters.Remove((twister, obstacle));
-        }
-    }
-
-    private void FadeTwisters()
-    {
-        foreach (var (twister, obstacle) in liveTwisters)
-        {
-            twister.FadeOut();
-            world.Obstacles.Remove(obstacle);
-        }
-        liveTwisters.Clear();
-    }
-
-    private void ForEachTwister(Action<SimEventObject> act)
-    {
-        foreach (var twister in world.Children.OfType<SimEventObject>().Where(o => o.EObjRowId == EObjId.Twister).ToList())
-            act(twister);
-    }
-
     private void MarkPlaystationAndChainPairs()
     {
-        var markers = state.Markers(Circles(world, state));
+        var markers = rolls.Markers(Circles(world, rolls));
         foreach (var member in Alive())
             if (markers.TryGetValue(((ISimPartyMember)member).Role, out var marker))
-                member.AttachLockonVfx(LockonId.Circle + (uint)marker);
+                member.AttachLockonVfx(marker.Lockon(LockonId.Circle));
         world.Events.Add(ChainsAfterMarkers, () => ChainMarkedPairs(markers));
     }
 
     // The two living Dooms standing farthest apart.
-    public static IReadOnlyCollection<PartyRole> Circles(SimWorld world, DsrP5DeathOfTheHeavensState state)
+    public static IReadOnlyCollection<PartyRole> Circles(SimWorld world, Rolls<DsrP5DeathOfTheHeavensRolls> rolls)
     {
         var doomed = world.Party.ActiveMembers()
-            .Where(m => m.IsAlive() && m is ISimPartyMember { Role: var role } && state.IsDoomed(role))
+            .Where(m => m.IsAlive() && m is ISimPartyMember { Role: var role } && rolls.Doom.Holds(role))
             .Cast<ISimPartyMember>().ToList();
         return doomed.SelectMany(a => doomed.Where(b => a.Role < b.Role).Select(b => (a, b)))
             .OrderByDescending(pair => Vector3.DistanceSquared(pair.a.Position, pair.b.Position))
@@ -365,7 +299,7 @@ public sealed class DsrP5DeathOfTheHeavensScenario : IScenario
     private void Gazes()
     {
         thordan?.CastFromHelper(Actions.DragonsGazeHit);
-        thordan?.CastFromHelper(Actions.DragonsGlory, at: state.Eye.Apply(new Placement(new Vector3(0f, 6.5f, -Geometry.P5EyeRadius), 0f)));
+        thordan?.CastFromHelper(Actions.DragonsGlory, at: rolls.Eye.Apply(new Placement(new Vector3(0f, 6.5f, -Geometry.P5EyeRadius), 0f)));
     }
 
     private void Heavensflame()
