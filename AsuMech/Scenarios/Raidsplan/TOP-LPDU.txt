@@ -1,0 +1,145 @@
+========================================================================
+The Omega Protocol (Ultimate) - TOP
+LPDU (EU Light Party Finder) strats - "TOP Strats by Phases"
+Source:  LPDU Discord (posts by Daddy Siphem, 2023-09-29 and 2024-11-25), pasted 2026-12-20
+         Some links in the original post were Discord link labels; those URLs were not captured.
+========================================================================
+@fight: TOP-LPDU
+@family: Top
+@credits: LPDU
+
+------------------------------------------------------------------------
+General resources
+------------------------------------------------------------------------
+@scenarios: -
+Full LPDU video guide (by Tessan)
+  https://www.youtube.com/watch?v=qNdjZOgCU1I
+Automarker (most use it for P3 Intermission and everything in P5)
+  https://github.com/paissaheavyindustries/Lemegeton
+
+Waymarks
+{"Name":"Omega","MapID":908,
+"A":{"X":100.0,"Y":0.0,"Z":86.0,"ID":0,"Active":true},
+"B":{"X":114.0,"Y":0.0,"Z":100.0,"ID":1,"Active":true},
+"C":{"X":100.0,"Y":0.0,"Z":114.0,"ID":2,"Active":true},
+"D":{"X":86.0,"Y":0.0,"Z":100.0,"ID":3,"Active":true},
+"One":{"X":110.0,"Y":0.0,"Z":90.0,"ID":4,"Active":true},
+"Two":{"X":110.0,"Y":0.0,"Z":110.0,"ID":5,"Active":true},
+"Three":{"X":90.0,"Y":0.0,"Z":110.0,"ID":6,"Active":true},
+"Four":{"X":90.0,"Y":0.0,"Z":90.0,"ID":7,"Active":true}}
+
+Role names (interchangeable, recommended for consistency with the raidplans; communicate before pulling)
+  - H1 = regen healer, H2 = barrier healer
+  - R1 = physical ranged, R2 = magical ranged
+
+Full overview macro (role icons in the original were Discord emoji and did not survive the copy)
+/echo P1:  Loop,  Panto
+/echo P2: BPOG full cross, right side adjusts,
+/echo  on F  on M if NIN/SCH
+/echo P3: RMTHHTMR, stacks north
+/echo P4: TRHM MHRT, melees adjust
+/echo P6:┏ Wave Cannon 1 ┓┏ Wave Cannon 2 ┓
+/echo                                          →   ←
+/echo                               ↓           ↓
+/echo
+/echo                               ↑           ↑
+/echo                                          →   ←
+/echo Meteors: WC1 but  swap with Phys Ranged
+/echo and  and  swap
+
+------------------------------------------------------------------------
+P1: Omega
+------------------------------------------------------------------------
+@scenarios: -
+Raidplan
+  https://raidplan.io/plan/7gDX3dkkPX1kO9u2
+  - Program Loop: CW priority > M1 - M2 - MT - OT - R1 - R2 - H1 - H2 < CCW priority.
+  - Pantokrator: north group MT > M1 > R1 > H1; south group OT > M2 > R2 > H2.
+  - Post-7.0 with a PLD: tanks split and kitchen-sink the tankbusters, MT NW, OT NE.
+
+------------------------------------------------------------------------
+P2: Omega M & Omega F
+------------------------------------------------------------------------
+@scenarios: -
+Toolbox
+  https://ff14.toolboxgaming.space/?id=502396712985961&preview=1
+  - Prepositions: M side MT H1 M1 R1; F side OT H2 M2 R2.
+  - Playstation symbols in the grids below are the original German emoji names: KREUZ = cross, KASTEN = square, MOND = circle, PYRAMIDE = triangle.
+Mid glitch positions               Far glitch positions
+         :KREUZ:    :KREUZ:                                          :KREUZ:    :PYRAMIDE:
+         :KASTEN:    :KASTEN:                                          :KASTEN:    :MOND:
+         :MOND:    :MOND:                                          :MOND:    :KASTEN:
+         :PYRAMIDE:    :PYRAMIDE:                                          :PYRAMIDE:    :KREUZ:
+  - Post-7.0: positions stay the same; MT starts left (male), OT right (female).
+  - PLD setup: the non-PLD tank aggros both bosses with damage and invulns the tankbuster (PLD stance off at the start of P2, back on before the taunt); after the busters MT taunts female, OT taunts male.
+    PLD MT POV: https://www.youtube.com/watch?v=uB5vkSFCcjA
+  - Non-PLD setup: MT aggros both with damage and invulns the buster (OT stance off at the start of P2, back on before the taunt); after/during the busters MT taunts female, OT taunts male.
+
+------------------------------------------------------------------------
+P3: Final Omega
+------------------------------------------------------------------------
+@scenarios: -
+  - Intermission: healers shield before spreading. P3: the tank takes heavy autos; mit properly, healers look after the MT.
+Transition
+  https://raidplan.io/plan/46r495ZATq3kCqz1
+Hello World
+  https://ff14.toolboxgaming.space/?id=702399575985961&preview=1
+Monitors
+  https://ff14.toolboxgaming.space/?id=736282987145761&preview=1
+
+------------------------------------------------------------------------
+P4: Reboot
+------------------------------------------------------------------------
+@scenarios: -
+Toolbox
+  https://ff14.toolboxgaming.space/?id=595188367474761&preview=1
+
+------------------------------------------------------------------------
+P5: Dynamis Omega M & F
+------------------------------------------------------------------------
+@scenarios: -
+Toolbox
+  https://ff14.toolboxgaming.space/?id=955389449416761&preview=1
+  - 90 s raidwide mitigation (phys ranged, tank): use on the second tankbuster hit to cover all three big raidwides.
+  - PLD + GNB: healers help the tanks on the 3rd and 4th busters (3rd: GNB full, PLD needs help; 4th: PLD full, GNB needs help).
+  - Pull the bosses out a bit after the busters so they teleport to the middle, for a little extra uptime.
+  - Sigma: close glitch, stand in the middle of the tower; far glitch, stand on the outer edge of the tower as far as possible.
+
+Sigma tower priority macros
+Mid glitch
+/p               -  MID  -
+/p           ~ 1             2 ~
+/p       ~                            ~
+/p    ~                                 ~
+/p  ~                                     ~
+/p  ~  A, 3                  D, 4  ~
+/p    ~                                 ~
+/p        --     B          C   --
+
+Far glitch
+/p              -    FAR   -
+/p          ~      1,  2        ~
+/p     ~                               ~
+/p  ~                                     ~
+/p  ~  A                           D   ~
+/p  ~                                      ~
+/p    ~   B, 3               C, 4 ~
+/p        --                        --
+
+------------------------------------------------------------------------
+P6: Alpha Omega
+------------------------------------------------------------------------
+@scenarios: -
+Raidplan (spreads for Wave Cannon 1, Wave Cannon 2 and meteors)
+  https://raidplan.io/plan/mh3bX4KJ9d8rT9nk
+  - Cosmo Memory: party starts in front of C, MT between A and middle, OT outside around B (away from the party).
+  - Cosmo Arrow 1 into Cosmo Dive 1: party starts in front of 2 and starts with in/out, ends in front of 2 again. Tanks start on 2 as well; MT ends close to the boss towards marker 4, OT towards marker 1.
+  - Exaflares 1 into Wave Cannon 1: stay a bit outside, see where to go, group middle, dodge to the safe spot and follow the exaflares; then spread per the raidplan for WC1. After the beams, everyone stacks in front of C.
+  - Cosmo Arrow 2 into Wave Cannon 2: positions and dodges by marker and role (raidplan); after the last dodge wait for the spread beams, then in front of C again.
+  - Exaflares 2 into Cosmo Dive 2: the party ends outside the hitbox where the last exaflare exploded; MT goes through the boss to the left, OT through the boss to the right; end position is a Y shape.
+  - Meteors: WC1 spread positions, but MT swaps with phys ranged and H2 swaps with OT (raidplan).
+  - Melee LB on Cosmo Dive 2: check the LB bar; if it isn't full, wait a bit, then LB.
+  - Damage Down in TOP is 90%: walls as soon as mechanics are resolved.
+
+Mitigation and healing resources (URLs not captured)
+  - General mitigation guideline (all jobs), melee LB priority, tank positions, AST full-fight plan, SCH full-fight plan.

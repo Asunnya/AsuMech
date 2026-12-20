@@ -1,0 +1,204 @@
+========================================================================
+Futures Rewritten (Ultimate) - FRU
+LPDU (EU Light Party Finder) strats - "FRU Strats by Phases"
+Source:  LPDU Discord (post by Pijou, 2025-01-04), pasted 2026-12-20
+         Links in the original post were Discord link labels; the URLs were not captured.
+========================================================================
+@fight: FRU-LPDU
+@family: Fru
+@credits: LPDU
+
+------------------------------------------------------------------------
+General resources
+------------------------------------------------------------------------
+@scenarios: -
+Full LPDU video guide
+  tbd (not published when captured)
+
+Waymarks
+{"Name":"Futures Rewritten","MapID":1006,"A":{"X":100.0,"Y":0.0,"Z":90.0,"ID":0,"Active":true},"B":{"X":110.0,"Y":0.0,"Z":100.0,"ID":1,"Active":true},"C":{"X":100.0,"Y":0.0,"Z":110.0,"ID":2,"Active":true},"D":{"X":90.0,"Y":0.0,"Z":100.0,"ID":3,"Active":true},"One":{"X":93.0,"Y":0.0,"Z":93.0,"ID":4,"Active":true},"Two":{"X":107.0,"Y":0.0,"Z":93.0,"ID":5,"Active":true},"Three":{"X":107.0,"Y":0.0,"Z":107.0,"ID":6,"Active":true},"Four":{"X":93.0,"Y":0.0,"Z":107.0,"ID":7,"Active":true}}
+
+Role names (interchangeable, recommended for consistency with the raidplans; communicate before pulling)
+  - H1 = regen healer, H2 = barrier healer
+  - R1 = physical ranged, R2 = magical ranged
+
+Spread positions used through the whole fight (when needed)
+                             MT
+          R1                                   R2
+H1                                                       OT
+          M1                                 M2
+                           H2
+
+Colour pairs (some mechanics resolve inside your colour; these are also your pairs)
+  - MT + R1: Red
+  - H1 + M1: Purple
+  - OT + R2: Yellow
+  - H2 + M2: Blue
+Light parties
+  - Group 1: Red + Purple
+  - Group 2: Yellow + Blue
+  - If not colour coded: G1 left, G2 right
+
+------------------------------------------------------------------------
+P1: Fatebreaker
+------------------------------------------------------------------------
+@scenarios: -
+Full Phase 1 raidplan (URL not captured)
+
+Sinsmoke light parties
+  - Group 1 north, group 2 south.
+  - Shift into your light party before the mid lightning cleave after stack/spread.
+  - For the fire stack, tanks adjust to make the light parties even.
+
+Fall of Faith
+  - Conga line north to south on the west side, between markers 1 and 4.
+  - Closest non-tethered players go north/south by priority: North > H1 - H2 - MT - OT - M1 - M2 - R1 - R2 < South.
+  - Furthest north goes left for lightning (facing boss); furthest south goes right.
+
+Burn Blast towers
+  - North tower: H1 plants, M1 adjusts.
+  - Middle tower: R2 plants, R1 adjusts.
+  - South tower: H2 plants, M2 adjusts.
+
+------------------------------------------------------------------------
+P2: Usurper of Frost
+------------------------------------------------------------------------
+@scenarios: -
+Diamond Dust & Mirrors (URL not captured)
+Light Rampant (URL not captured)
+Intermission (URL not captured)
+
+Tank responsibilities
+  - Invuln tank faces north; the other tank taunts off the invuln tank after the 2nd buster hit and pulls the boss north.
+  - Mirrors: pull the boss away from the blue mirror; go to the closest mirror for the 2nd set of baits, otherwise rotate CW.
+
+Diamond Dust
+  - Bait spots are colour coded: bait at your colour.
+  - Puddle baits always rotate CW, unless she is one marker away from your party; then that party moves CCW. If moving CCW, don't run: leave small breaks between puddle drops (the dot applies very late).
+  - Hallowed Ray: plant where the party stacks after Silence / Stillness.
+
+Mirrors
+  - 1st set: per the raidplan.
+  - 2nd set: MT always faces the ranged mirror, OT always away from it, M1 plants in the middle, M2 away from the ranged mirror between M1 and OT.
+
+Light Rampant
+Initial box positions                       Chain example
+       H2   MT                               / --H2--MT
+H1                   OT                     H1         \ (OT)
+         Boss                               |    Boss  |
+R1                   M2                     R1     /--M2
+       R2   M1                               \ --R2 (M1)
+  - Chains are baited by proximity: stand a little curved around the boss hitbox so tethers don't snap to the other side in the wrong priority. Excluding the 2 AoEs it forms a clean box.
+  - The 3-north / 3-south box doesn't have to be formed physically: read the pattern, then go to your tower (you mostly only have 2 towers to choose from).
+  - Possible towers by position:
+    DPS R1: 4, 2      DPS R2: A, 4      DPS M1: A, 3, 4     DPS M2: A, 3
+    SUP H1: 2, C      SUP H2: 2, C, 1   SUP MT: 1, C        SUP OT: 1, 3
+  - Puddles: if 2 are on the same side, the most CW one rotates to the other side.
+
+Intermission
+  - Pot the second you unfreeze. Focus the light crystal of your colour pair; cleave other light crystals if possible. Help others before attacking mid. Ranged bait the intercardinal dark crystal cleaves.
+
+------------------------------------------------------------------------
+P3: Oracle of Darkness
+------------------------------------------------------------------------
+@scenarios: -
+P3 UR macroless "Runytivity" doc (URL not captured)
+Cheatsheet for UR, balls north (URL not captured; images thprio.png, dpsprio.png not captured)
+Apocalypse raidplan (URL not captured)
+
+Ultimate Relativity
+  - DPS: E to SW. Supports: W to NE.
+  - DPS 10 s fires adjust priority: South west < R1 - M1 - M2 - R2 > South east.
+  - Support 30 s fires adjust priority: North west < H1 - MT - OT - H2 > North east.
+
+Apocalypse
+  - Supports NW (around marker 1), DPS SE (around marker 3).
+  - Water stack debuff swap priority: MT > OT > H1 > H2 and M1 > M2 > R1 > R2.
+  - Spread for Spirit Taker (after 1st water): MT spot A, OT spot D, M1 spot C, M2 spot B.
+  - There can be more than 1 swap: take the spot of the person you swapped with. Always stay in the group you swapped to; never change back.
+  - The enrage cast goes through raise invuln: accept raises responsibly.
+
+------------------------------------------------------------------------
+P4: Enter the Dragon
+------------------------------------------------------------------------
+@scenarios: -
+Mami Darklit (URL not captured)
+Crystallize Time, fast dragons (URL not captured)
+
+Darklit Dragonsong
+  - Healers in the middle towards A; tanks west towards D; DPS between C and B.
+  - DPS: don't form a straight line with other DPS towards the healer stack north, so you can tell who you're tethered to.
+
+Crystallize Time
+  - Red debuffs: DPS east for red ice, SE for red wind; supports west for red ice, SW for red wind.
+  - Two of the same red combo in one group (e.g. 2x red ice): move to the other side by priority M1 > M2 > R1 > R2 and MT > OT > H1 > H2.
+  - Red ice close to dark: move to dark right after popping your head. Red ice far from dark: play it as in the raidplan, or target the dark debuff player and dash to them (sprint + any dash) right after the head pops; makes the following stack safer.
+  - Winds move: after the first traffic light goes off, the wind moves to the middle of the petal near the edge of the explosion; the party moves the same direction, slightly in front of the red wind player at the wall.
+  - Spread after rewind placement: tanks to the wall (don't hit the crystal), healers close to the rewind spots (don't hit the crystal), DPS into the arena (run towards your marker, or dash to the other side).
+
+Blue debuff priority macros
+/p ==========
+/p Stack  -> B
+/p Dark   -> D
+/p Water -> 3
+/p Ice       -> 4
+/p ==========
+
+/e ┏━━━━━━━━━━━━━━━━━━
+/e ┃                           north
+/e ┃
+/e ┃     Dark D                             Stack B
+/e ┃
+/e ┃          Ice 4                        Water 3
+/e ┃
+/e ┃                           south
+/e ┗━━━━━━━━━━━━━━━━━━
+
+Variation 2
+/e ===================================
+/e WATER >>> 3 Blue
+/e STACK >>> B Yellow
+/e DARK >>> D Purple
+/e ICE >>> 4 Good luck
+/e ===================================
+
+Akh Morns
+  - 4-4 (standard): G1 under Ryne, G2 under Gaia. If the HP check isn't met, MT goes south to sacrifice. If the MT thinks it'll be close and doesn't want to sac, don't destroy the crystal, stay in the group and hope the HP check is met at the last second.
+  - 7-1: for recovery when someone died in CT, tanks may opt for 7-1. The tank can only use 120s + external party mit on rewind (in case someone stands wrong), and 90s + short to solo the Akh Morn after; stand away from the crystal / north and middle. Announce it beforehand; the party stacks under the boss / middle. If nothing is said, it's 4-4.
+
+------------------------------------------------------------------------
+P5: Pandora
+------------------------------------------------------------------------
+@scenarios: -
+Echo exaline dodges (URL not captured)
+Easy exa dodges (URL not captured)
+Paradise Regained wings + towers doc (URL not captured)
+
+2-minute window
+  - Hold 2 minutes at the end of P4 and send them here, preferably after the 2nd GCD. DNC techs instantly so it doesn't drift.
+
+Order
+  - Loop 1: Fulgent Blade, Exalines, Akh Morn, Paradise Regained, Polarizing Strikes, Pandora's Box.
+  - Loop 2: Fulgent Blade, Exalines, Akh Morn, Paradise Regained, Polarizing Strikes.
+  - Loop 3: Fulgent Blade, Exalines, Akh Morn, enrage.
+
+Akh Morn
+  - Baited randomly by the players on each side of the boss hitbox. Slide to your side: G1 left looking at the boss, G2 right. Use her hitbox front indicator; don't stand directly in the middle of it, move past it if you have to move over.
+
+Paradise Regained
+  - Dark = party out, tank in. Light = party in, tank out.
+  - The first tower is the new relative south; opposite is the new relative north.
+  - MT stands at the new relative north and moves per the doc. OT taunts mid cast (the 2nd hit locks very late, even the end of the cast works); if MT places it right, OT can stand on the line on the cleaved side.
+  - Healers take the 1st tower that spawns, further in or out depending on dark / light first.
+  - G1 DPS (M1, R1) go left (relative NW), G2 DPS (M2, R2) go right (relative NE); stand close to the edge of the tower, relative north.
+
+Polarizing Strikes
+  - After every mech, tanks can face the boss north again so this plays on markers 3 and 4. It's relative to her hitbox: one group SW, one SE (not always on 3 and 4).
+  - G1 left behind the boss, G2 right behind the boss.
+  - A different role in front after each hit; swap sides after being in front. Order: tank in front > swap; melee in front > swap; ranged in front > swap; healer in front > still move out of it > done.
+
+Pandora's Box
+  - Tank LB gate. Press LB on the "D" of PanDora. Tank LB priority: WAR > DRK > PLD > GNB.
+
+Enrage
+  - DPS LB: agree who LBs (the loss is minor). LB as soon as the LB3 bar is full; about 1 s of leeway.
