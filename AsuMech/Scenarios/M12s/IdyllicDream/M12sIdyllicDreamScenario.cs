@@ -36,7 +36,7 @@ public sealed class M12sIdyllicDreamScenario : IScenario
     public static readonly float[] PlayerClonesShowAt = [15.53f, 17.54f];
     public const float PlayerClonesTetherAt = 19.58f;
     public const float PlayerClonesUntetherAt = 23.6f;
-    public static readonly float[] TwistedVisionCastAt = [25.41f, 69.7f, 98.55f, 129.08f, 165.15f, 180.44f, 187.97f];
+    public static readonly float[] TwistedVisionCastAt = [25.41f, 44.01f, 69.7f, 98.55f, 129.08f, 165.15f, 180.44f, 187.97f];
     public static readonly float[] ReplicationCastAt = [32.56f, 51.14f];
     public const float MemoryClonesShowAt = 38.7f;
     public const float RehearsalAt = 44.01f;
@@ -129,6 +129,7 @@ public sealed class M12sIdyllicDreamScenario : IScenario
         world.Events.Add(ReplicationCastAt[0], () => lindwurm?.Cast(ActionId.Replication, animationLock: 2.1f));
         world.Events.Add(MemoryClonesShowAt, ShowMemoryClones);
         world.Events.Add(43.92f, () => world.Map.AddEffect(MapEffect.VisionEnds, MapEffect.DreamSlot));
+        world.Events.Add(TwistedVisionCastAt[1], TwistedVision);
         world.Events.Add(RehearsalAt, Rehearse);
         world.Events.Add(49.23f, () => world.Map.AddEffect(MapEffect.VisionCleared, MapEffect.DreamSlot));
         world.Events.Add(ReplicationCastAt[1], () => lindwurm?.Cast(ActionId.Replication, animationLock: 2.1f));
@@ -139,7 +140,7 @@ public sealed class M12sIdyllicDreamScenario : IScenario
         }
         world.Events.Add(BossTethersAt, TetherBossClones);
         world.Events.Add(69.61f, () => world.Map.AddEffect(MapEffect.VisionStarts, MapEffect.DreamSlot));
-        world.Events.Add(TwistedVisionCastAt[1], TwistedVision);
+        world.Events.Add(TwistedVisionCastAt[2], TwistedVision);
         world.Events.Add(TethersLockAt, LockTethers);
         world.Events.Add(74.92f, () => world.Map.AddEffect(MapEffect.VisionShows, MapEffect.DreamSlot));
         world.Events.Add(77.1f, () => world.Map.AddEffect(MapEffect.MeteorFalls, MapEffect.FloorSlot));
@@ -157,7 +158,7 @@ public sealed class M12sIdyllicDreamScenario : IScenario
         world.Events.Add(ArcanumCastAt, () => lindwurm?.Cast(ActionId.ArcadianArcanum, animationLock: 2.1f));
         world.Events.Add(ArcanumSpreadAt, LightSpreads);
         world.Events.Add(98.46f, () => world.Map.AddEffect(MapEffect.VisionEnds, MapEffect.DreamSlot));
-        world.Events.Add(TwistedVisionCastAt[2], TwistedVision);
+        world.Events.Add(TwistedVisionCastAt[3], TwistedVision);
         world.Events.Add(RestoreAt[0], RestoreFloor);
         world.Events.Add(RestoreAt[0], HideTowers);
         for (var s = 0; s < SlotAt.Length; s++)
@@ -169,7 +170,7 @@ public sealed class M12sIdyllicDreamScenario : IScenario
             world.Events.Add(SlotAt[slot] + CloneLeavesDelay, () => HideSlotClones(slot));
         }
         world.Events.Add(128.99f, () => world.Map.AddEffect(MapEffect.VisionStarts, MapEffect.DreamSlot));
-        world.Events.Add(TwistedVisionCastAt[3], TwistedVision);
+        world.Events.Add(TwistedVisionCastAt[4], TwistedVision);
         world.Events.Add(SplitAt[1], () => SplitFloor(MapEffect.FloorSplitsAgain));
         world.Events.Add(SplitAt[1], ShowTowers);
         world.Events.Add(SplitAt[1], LightDownAgain);
@@ -179,8 +180,8 @@ public sealed class M12sIdyllicDreamScenario : IScenario
         world.Events.Add(IntoTheTearAt, CloneIntoTheTear);
         world.Events.Add(CloneJumpAt, ClonesJumpToPlatforms);
         world.Events.Add(165.06f, () => world.Map.AddEffect(MapEffect.VisionEnds, MapEffect.DreamSlot));
-        world.Events.Add(TwistedVisionCastAt[4], TwistedVision);
-        world.Events.Add(TwistedVisionCastAt[4], PlatformRehearsal);
+        world.Events.Add(TwistedVisionCastAt[5], TwistedVision);
+        world.Events.Add(TwistedVisionCastAt[5], PlatformRehearsal);
         world.Events.Add(RestoreAt[1], RestoreFloor);
         world.Events.Add(ReenactmentCastAt, () => lindwurm?.Cast(ActionId.Reenactment, animationLock: 2.1f));
         for (var s = 0; s < ReenactAt.Length; s++)
@@ -192,10 +193,10 @@ public sealed class M12sIdyllicDreamScenario : IScenario
             world.Events.Add(ReenactAt[set] + ReenactedHeavySlamDelay, () => Reenact(set, defa: false));
         }
         world.Events.Add(180.35f, () => world.Map.AddEffect(MapEffect.VisionStarts, MapEffect.DreamSlot));
-        world.Events.Add(TwistedVisionCastAt[5], TwistedVision);
+        world.Events.Add(TwistedVisionCastAt[6], TwistedVision);
         world.Events.Add(SplitAt[2], () => SplitFloor(MapEffect.FloorSplitsAgain));
         world.Events.Add(187.88f, () => world.Map.AddEffect(MapEffect.VisionEnds, MapEffect.DreamSlot));
-        world.Events.Add(TwistedVisionCastAt[6], TwistedVision);
+        world.Events.Add(TwistedVisionCastAt[7], TwistedVision);
         world.Events.Add(PlatformReplayAt, PlatformReplayVisuals);
         world.Events.Add(PlatformKickAt, () => Fire(Actions.SnakingKickReplay, state.PlatformKick, 0f));
         world.Events.Add(PlatformConesAt, () => FireCones(state.PlatformCone, state.PlatformConesEastWest));
