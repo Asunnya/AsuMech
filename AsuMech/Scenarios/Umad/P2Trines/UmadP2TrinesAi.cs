@@ -52,8 +52,8 @@ public sealed class UmadP2TrinesAi : IScenarioAi<UmadP2TrinesState>
 
     private IEnumerable<int> LaterTrines => state.Set(1).Concat(state.Set(2));
 
-    private static float ClearanceFrom(IEnumerable<int> trines, Vector2 point)
-        => trines.SelectMany(Circles).Select(c => Vector2.Distance(c, point)).DefaultIfEmpty(float.MaxValue).Min();
+    private float ClearanceFrom(IEnumerable<int> trines, Vector2 point)
+        => trines.SelectMany(state.Circles).Select(c => Vector2.Distance(c, point)).DefaultIfEmpty(float.MaxValue).Min();
 
     private static IEnumerable<Vector2> Grid()
     {

@@ -1,3 +1,4 @@
+using System.Numerics;
 using AsuMech.Scenarios;
 using AsuMech.Scenarios.Umad.P2Trines;
 
@@ -29,5 +30,25 @@ public class UmadP2TrinesStateTests
                 Assert.That(state.CleaveWest, Is.EqualTo(west));
                 Assert.That(state.FirstSet, Is.EquivalentTo(new[] { 2, 4, 6 }));
             }
+    }
+
+    [Test]
+    public void TheMiddleTrineComesBothWaysRoundAndTheOthersNever()
+    {
+        var states = Enumerable.Range(0, 200).Select(seed => new UmadP2TrinesState(new Rng(seed))).ToList();
+        Assert.That(states.Select(s => s.MiddleLoneEast).Distinct().Count(), Is.EqualTo(2));
+        foreach (var state in states)
+            for (var trine = 1; trine < 7; trine++)
+                Assert.That(state.LoneEast(trine), Is.EqualTo(UmadP2TrinesScenario.Trines[trine].LoneEast));
+    }
+
+    [Test]
+    public void TheMiddleTrinesCirclesMirrorAcrossItsAxis()
+    {
+        var east = new UmadP2TrinesState(new Rng(0), new UmadP2TrinesStateOverrides { MiddleLoneEast = true }).Circles(UmadP2TrinesState.Middle).ToList();
+        var west = new UmadP2TrinesState(new Rng(0), new UmadP2TrinesStateOverrides { MiddleLoneEast = false }).Circles(UmadP2TrinesState.Middle).ToList();
+        Assert.That(east[0], Is.EqualTo(new Vector2(5.774f, 0f)));
+        Assert.That(west[0], Is.EqualTo(new Vector2(-5.774f, 0f)));
+        Assert.That(west, Is.EquivalentTo(east.Select(c => new Vector2(-c.X, c.Y))));
     }
 }

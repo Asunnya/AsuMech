@@ -40,7 +40,7 @@ public sealed class UmadP2TrinesScenario : IScenario
 
     public const float CircleRadius = 6f;
 
-    // Each trine's centre, whether its lone circle points east, its layout and Arg2.
+    // Each trine's centre, whether its lone circle points east (the middle one's is rolled), its layout and Arg2.
     public static readonly (Vector2 Centre, bool LoneEast, uint LayoutId, uint Arg2)[] Trines =
     [
         (new(0f, 0f), true, 0xBC17E1U, 0x00470003U),
@@ -52,9 +52,8 @@ public sealed class UmadP2TrinesScenario : IScenario
         (new(-2.89f, 15f), false, 0xBC17E0U, 0x00440003U),
     ];
 
-    public static IEnumerable<Vector2> Circles(int trine)
+    public static IEnumerable<Vector2> Circles(Vector2 centre, bool loneEast)
     {
-        var (centre, loneEast, _, _) = Trines[trine];
         var east = loneEast ? 1f : -1f;
         yield return centre + new Vector2(east * 5.774f, 0f);
         yield return centre + new Vector2(-east * 2.887f, 5f);
@@ -113,10 +112,10 @@ public sealed class UmadP2TrinesScenario : IScenario
     {
         foreach (var trine in state.Set(set))
         {
-            var (centre, loneEast, layoutId, arg2) = Trines[trine];
+            var (centre, _, layoutId, arg2) = Trines[trine];
             trineProps[trine] = world.SpawnEventObject(new EventObjectSpawnConfig
             {
-                EObjId = loneEast ? EObjId.TrineLoneEast : EObjId.TrineLoneWest, LayoutId = layoutId,
+                EObjId = state.LoneEast(trine) ? EObjId.TrineLoneEast : EObjId.TrineLoneWest, LayoutId = layoutId,
                 EventId = EObjId.PropEventId, TargetableStatus = 5, Arg2 = arg2, TimelineState = EObjState.TrineDormant,
                 Placement = new Placement(new Vector3(centre.X, 0f, centre.Y), 0f),
             });
@@ -132,7 +131,7 @@ public sealed class UmadP2TrinesScenario : IScenario
     {
         foreach (var trine in state.Set(set))
         {
-            foreach (var circle in Circles(trine))
+            foreach (var circle in state.Circles(trine))
             {
                 var at = new Vector3(circle.X, 0f, circle.Y);
                 kefka?.CastFromHelper(UmadActions.TrineExplosion, at, at: new Placement(at, 0f));

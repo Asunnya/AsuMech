@@ -78,6 +78,20 @@ public class M12sIdyllicDreamScenarioTests
             .Overrides<M12sIdyllicDreamStateOverrides>(o => o.KickPlatform = -1)
             .TeleportAt(Scenario.SplitAt[2] + 0.5f, to: new Vector2(-14f, 0f))
             .ShouldKill(ActionId.SnakingKickReplay, RegenHealer);
+
+    // Leftovers and multiplayer puppets need room in the client's 100 characters.
+    [Test]
+    public void TheDreamLeavesRoomInTheClientsCharacterTable()
+    {
+        var peak = 0;
+        var run = ScenarioRun.Execute(typeof(Scenario), 0, 1, new ScenarioRunOptions
+        {
+            WriteArtifactsOnFailure = false,
+            Finished = fake => peak = fake.BattleCharas.Peak + 1,
+        });
+        Assert.That(run.Passed, run.ToString);
+        Assert.That(peak, Is.LessThan(75));
+    }
 }
 
 public class M12sIdyllicDreamTowerMarksTests

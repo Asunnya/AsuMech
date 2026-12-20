@@ -12,7 +12,8 @@ namespace AsuMech.Tests;
 // fields the sim reads back.
 internal sealed class FakeBattleCharas : IBattleCharas
 {
-    private const int SlotCount = 100;
+    // The client's CharacterManager has this many, the local player's among them; here the player sits apart.
+    internal const int SlotCount = 100;
     private const uint DoppelEntityIdBase = 0x10FFFE00u;
     private const uint PacketSpawnEntityIdBase = 0x4000FE00u;
     private const uint DoppelMaxHealth = 100_000;
@@ -61,6 +62,9 @@ internal sealed class FakeBattleCharas : IBattleCharas
     // Every character in the table but the local player: doppels and NPCs.
     internal int Live => slots.Count(s => s != null);
 
+    // The most slots held at once, the local player's excluded.
+    internal int Peak { get; private set; }
+
     internal void Free(int slot)
     {
         slots[slot] = null;
@@ -72,13 +76,13 @@ internal sealed class FakeBattleCharas : IBattleCharas
     private void Place(int slot, FakeCharacter actor)
     {
         var frames = PacketSpawnFrames.Max > 0 ? arrivals.Next(PacketSpawnFrames.Min, PacketSpawnFrames.Max + 1) : 0;
-        if (frames == 0)
+        if (frames == 0) slots[slot] = actor;
+        else
         {
-            slots[slot] = actor;
-            return;
+            reserved.Add(slot);
+            arriving.Add((slot, actor, frames));
         }
-        reserved.Add(slot);
-        arriving.Add((slot, actor, frames));
+        Peak = Math.Max(Peak, Enumerable.Range(0, SlotCount).Count(i => slots[i] != null || reserved.Contains(i)));
     }
 
     public IBattleCharaProxy? SpawnBattleNpcFromPacket(EnemySpawnConfig config, Placement placement, out uint entityId)

@@ -1,4 +1,6 @@
+using System.Globalization;
 using System.Numerics;
+using AsuMech.Scenarios.Umad;
 using AsuMech.Scenarios.Umad.P2Trines;
 using static AsuMech.Core.Game.Party.PartyRole;
 using static AsuMech.Tests.NegativeRun;
@@ -25,4 +27,21 @@ public class UmadP2TrinesScenarioTests
             .TeleportAt(Scenario.NearFarSnapshotAt - 0.3f, to: new Vector2(19.9f, 0f))
             .ShouldKill(ActionId.WingsOfDestruction_Buster, PhysRangedDps);
 
+    [TestCase(true, UmadConstants.EObjId.TrineLoneEast, 5.77f)]
+    [TestCase(false, UmadConstants.EObjId.TrineLoneWest, -5.77f)]
+    public void TheMiddleTrineShowsAndExplodesTheWayItWasRolled(bool loneEast, uint eobjId, float loneX)
+    {
+        List<Dictionary<string, string>> rows = [];
+        var run = ScenarioRun.Execute(typeof(Scenario), 0, 1, new ScenarioRunOptions
+        {
+            Overrides = o => ((UmadP2TrinesStateOverrides)o).MiddleLoneEast = loneEast,
+            Finished = fake => rows = fake.Timeline.Rows.ToList(),
+        });
+        Assert.That(run.Passed, run.ToString);
+        var middle = rows.Single(r => r["kind"] == "eobj_spawn" && r["detail"].Contains("layout=0xBC17E1"));
+        Assert.That(middle["id"], Is.EqualTo(eobjId.ToString()));
+        var lone = new Vector2(100f + loneX, 100f);
+        Assert.That(rows.Any(r => r["kind"] == "ability" && r["id"] == ActionId.TrineExplosion.ToString()
+                                  && Vector2.Distance(new Vector2(float.Parse(r["x"], CultureInfo.InvariantCulture), float.Parse(r["z"], CultureInfo.InvariantCulture)), lone) < 0.05f));
+    }
 }
