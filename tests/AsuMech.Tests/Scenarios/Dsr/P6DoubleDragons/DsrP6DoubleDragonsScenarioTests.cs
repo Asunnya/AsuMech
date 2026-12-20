@@ -273,6 +273,21 @@ public class DsrP6DoubleDragonsScenarioTests
             .TeleportAt(84.2f, to: new Vector2(10f, -10f))
             .ShouldKill(ActionId.FlameBlast, CasterDps);
 
+    // An orb dies on its own Flame Blast and fades out; the later sets stay until their own.
+    [Test]
+    public void EachOrbGoesAwayAfterItsFlameBlast()
+    {
+        var firstBlast = DsrP6DoubleDragonsScenario.FlameBlastCasts[0] + DsrP6DoubleDragonsScenario.FlameBlastDelay;
+        int Orbs(ScenarioProbe p) => p.World.Children.OfType<SimEnemy>().Count(e => e.BNpcBaseId == BNpcBaseId.ScarletPrice && !e.Dead);
+        Negative<DsrP6DoubleDragonsScenario>(CasterDps)
+            .Overrides<DsrP6DoubleDragonsStateOverrides>(Pinned)
+            .At(firstBlast - 0.1f, p => Assert.That(Orbs(p), Is.EqualTo(9)))
+            .At(firstBlast + 0.1f, p => Assert.That(Orbs(p), Is.EqualTo(6)))
+            .At(firstBlast + 2.5f, p => Assert.That(p.World.Children.OfType<SimEnemy>().Count(e => e.BNpcBaseId == BNpcBaseId.ScarletPrice), Is.EqualTo(6)))
+            .TeleportAt(84.2f, to: new Vector2(10f, -10f))
+            .ShouldKill(ActionId.FlameBlast, CasterDps);
+    }
+
     [Test]
     public void StandingOnTheSidesDuringHotWingKills()
         => Negative<DsrP6DoubleDragonsScenario>(MeleeDpsB)
