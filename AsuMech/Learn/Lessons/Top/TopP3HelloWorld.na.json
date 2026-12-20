@@ -16,7 +16,7 @@
       "key": {
         "cls": "TopP3HelloWorldAi",
         "time": 1.3,
-        "line": 94
+        "line": 102
       },
       "title": "Hello World clock spots",
       "cue": "Omega starts Hello World",
@@ -55,7 +55,7 @@
         "cls": "TopP3HelloWorldAi",
         "from": 22.56,
         "to": 83.86001,
-        "line": 428
+        "line": 444
       },
       "title": "Local tethers: wait under Omega",
       "rule": "With the Local Regression (green) tether, wait 5.5m from the middle, a quarter turn either side of your partner; on the last round stand together at 3m.",
@@ -94,7 +94,7 @@
         "cls": "TopP3HelloWorldAi",
         "from": 22.56,
         "to": 85.700005,
-        "line": 115
+        "line": 123
       },
       "title": "Defamations: take your towers",
       "tolerance": 2.0,
@@ -107,7 +107,7 @@
         "cls": "TopP3HelloWorldAi",
         "from": 22.56,
         "to": 83.86001,
-        "line": 423
+        "line": 439
       },
       "title": "Remote tethers: wait under Omega",
       "tolerance": 2.0,
@@ -120,7 +120,7 @@
         "cls": "TopP3HelloWorldAi",
         "from": 22.56,
         "to": 85.700005,
-        "line": 116
+        "line": 124
       },
       "title": "Stacks: take the other towers",
       "tolerance": 2.0,
@@ -133,7 +133,7 @@
         "cls": "TopP3HelloWorldAi",
         "from": 23.96,
         "to": 87.100006,
-        "line": 118
+        "line": 126
       },
       "title": "Local: lean toward your defamation",
       "cue": "Latent Defect starts casting",
@@ -160,7 +160,7 @@
         "cls": "TopP3HelloWorldAi",
         "from": 23.96,
         "to": 87.100006,
-        "line": 117
+        "line": 125
       },
       "title": "Remote: lean toward your stack",
       "tolerance": 2.0,
@@ -173,7 +173,7 @@
         "cls": "TopP3HelloWorldAi",
         "from": 29.819998,
         "to": 71.96001,
-        "line": 129
+        "line": 138
       },
       "title": "Local: flank your defamation",
       "cue": "The rots are about to go off",
@@ -203,7 +203,7 @@
         "cls": "TopP3HelloWorldAi",
         "from": 29.819998,
         "to": 93.04,
-        "line": 119
+        "line": 127
       },
       "title": "Remote: meet your stack",
       "tolerance": 2.0,
@@ -216,7 +216,7 @@
         "cls": "TopP3HelloWorldAi",
         "from": 32.469997,
         "to": 75.560005,
-        "line": 132
+        "line": 141
       },
       "title": "Local: take the defamation rot",
       "cue": "Critical Overflow Bug resolves",
@@ -246,7 +246,7 @@
         "cls": "TopP3HelloWorldAi",
         "from": 33.42,
         "to": 75.560005,
-        "line": 133
+        "line": 142
       },
       "title": "Local: break the green tether",
       "cue": "The blue tethers break",
@@ -276,7 +276,7 @@
         "cls": "TopP3HelloWorldAi",
         "from": 33.42,
         "to": 75.560005,
-        "line": 130
+        "line": 139
       },
       "title": "Remote: take the stack rot",
       "tolerance": 2.0,
@@ -289,7 +289,7 @@
         "cls": "TopP3HelloWorldAi",
         "from": 33.42,
         "to": 75.560005,
-        "line": 131
+        "line": 140
       },
       "title": "Remote: step clear with the rot",
       "tolerance": 2.0,
@@ -301,7 +301,7 @@
       "key": {
         "cls": "TopP3HelloWorldAi",
         "time": 93.04,
-        "line": 123
+        "line": 131
       },
       "title": "Local: stand between the stacks",
       "cue": "The last rots are about to go off",
@@ -321,7 +321,7 @@
       "key": {
         "cls": "TopP3HelloWorldAi",
         "time": 96.84,
-        "line": 124
+        "line": 132
       },
       "title": "Last round: remotes spread",
       "cue": "The last rots resolve",
@@ -347,7 +347,7 @@
       "key": {
         "cls": "TopP3HelloWorldAi",
         "time": 96.84,
-        "line": 125
+        "line": 133
       },
       "title": "Last round: locals come in",
       "tolerance": 2.0,
@@ -359,7 +359,7 @@
       "key": {
         "cls": "TopP3HelloWorldAi",
         "time": 106.3,
-        "line": 102
+        "line": 110
       },
       "title": "Gather for the next phase",
       "cue": "Critical Performance Bug resolves",
