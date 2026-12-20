@@ -16,7 +16,7 @@
       "key": {
         "cls": "TopP4BlueScreenAi",
         "time": 0.8,
-        "line": 70
+        "line": 68
       },
       "title": "Spread to your Quickmarch spots",
       "cue": "Debuggers land on the party",
@@ -54,7 +54,7 @@
       "key": {
         "cls": "TopP4BlueScreenAi",
         "time": 24.699999,
-        "line": 71
+        "line": 69
       },
       "title": "Move south for the first stacks",
       "cue": "Wave Cannon resolves",
@@ -80,7 +80,7 @@
       "key": {
         "cls": "TopP4BlueScreenAi",
         "time": 29.75,
-        "line": 72
+        "line": 70
       },
       "title": "Walk back along the ring",
       "cue": "Wave Cannon resolves",
@@ -113,7 +113,7 @@
         "cls": "TopP4BlueScreenAi",
         "from": 34.75,
         "to": 36.2,
-        "line": 73
+        "line": 71
       },
       "title": "Duck inside the repeater, then stack",
       "cue": "Wave Repeater fires its first ring",
@@ -139,7 +139,7 @@
       "key": {
         "cls": "TopP4BlueScreenAi",
         "time": 39.899998,
-        "line": 74
+        "line": 72
       },
       "title": "Back to Quickmarch spots",
       "cue": "Wave Cannon resolves",
@@ -177,7 +177,7 @@
       "key": {
         "cls": "TopP4BlueScreenAi",
         "time": 45.1,
-        "line": 75
+        "line": 73
       },
       "title": "South again for the last stacks",
       "cue": "Wave Cannon resolves",
@@ -203,7 +203,7 @@
       "key": {
         "cls": "TopP4BlueScreenAi",
         "time": 51.55,
-        "line": 76
+        "line": 74
       },
       "title": "Clump south for Blue Screen",
       "cue": "The last Wave Repeater ring hits",

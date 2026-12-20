@@ -30,22 +30,20 @@ public sealed class TopP4BlueScreenAi(TopP4BlueScreenAi.Layout layout) : IScenar
             [PartyRole.ShieldHealer] = new(1.1f, 8.1f), [PartyRole.MeleeDpsB] = new(3.6f, 7.7f),
         });
 
-    public static readonly Layout Lpdu = new("LPDU",
-        [PartyRole.MainTank, PartyRole.PhysRangedDps, PartyRole.RegenHealer, PartyRole.MeleeDpsA],
-        new()
+    public static readonly Layout Lpdu = WithRangedSwapped(Naur, "LPDU");
+
+    private static Layout WithRangedSwapped(Layout from, string name)
+    {
+        static PartyRole Swap(PartyRole role) => role switch
         {
-            [PartyRole.MainTank] = new(-13.4f, -5.5f), [PartyRole.PhysRangedDps] = new(-14.2f, 0.1f),
-            [PartyRole.RegenHealer] = new(-12.3f, 5.4f), [PartyRole.MeleeDpsA] = new(-9.9f, 9.9f),
-            [PartyRole.OffTank] = new(12.8f, -5.2f), [PartyRole.CasterDps] = new(13.8f, 0f),
-            [PartyRole.ShieldHealer] = new(12.3f, 5.3f), [PartyRole.MeleeDpsB] = new(9.4f, 9.4f),
-        },
-        new()
-        {
-            [PartyRole.MainTank] = new(-0.9f, 7.3f), [PartyRole.PhysRangedDps] = new(-3.9f, 9.3f),
-            [PartyRole.RegenHealer] = new(-2.8f, 7.2f), [PartyRole.MeleeDpsA] = new(-3.0f, 8.4f),
-            [PartyRole.OffTank] = new(6.1f, 4.8f), [PartyRole.CasterDps] = new(0f, 8.7f),
-            [PartyRole.ShieldHealer] = new(1.1f, 8.1f), [PartyRole.MeleeDpsB] = new(3.6f, 7.7f),
-        });
+            PartyRole.CasterDps => PartyRole.PhysRangedDps,
+            PartyRole.PhysRangedDps => PartyRole.CasterDps,
+            _ => role,
+        };
+        return new(name, from.West.Select(Swap).ToArray(),
+            from.LineupSpots.ToDictionary(kv => Swap(kv.Key), kv => kv.Value),
+            from.BlueScreenSpots.ToDictionary(kv => Swap(kv.Key), kv => kv.Value));
+    }
 
     public string Name => layout.Name;
 
