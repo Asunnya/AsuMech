@@ -123,7 +123,7 @@ public class UwuP3TitanScenario : IScenario
             ((IScenarioAi<UwuP3TitanState>)AiStrats[idx]).Run(state, world);
 
         world.Events.Add(0f, () => utils.SpawnArenaFloor());
-        world.Events.Add(0f, SpawnTitan);
+        world.Events.Add(0f, () => SpawnTitan(shown: false));
         world.Events.Add(2.56f, () => titan?.SetVisible(true));
         world.Events.Add(2.56f, () => CastSelf(titan, ActionId.GeocrushLanding, 2.7f));
         world.Events.Add(5.55f, () => Geocrush(ActionId.GeocrushLanding, GeocrushLandingDamage, GeocrushLandingFalloff, Geometry.ArenaRadius));
@@ -271,8 +271,8 @@ public class UwuP3TitanScenario : IScenario
     {
         world.Events.KeepWindow(GaolsFrom, GaolsTo);
         world.Events.Add(GaolsFrom, () => utils.SpawnArenaFloor());
-        world.Events.Add(GaolsFrom, SpawnTitan);
-        world.Events.Add(GaolsFrom, () => titan?.SetVisible(true));
+        // Spawned shown: the landing cast that reveals him in the fight is skipped.
+        world.Events.Add(GaolsFrom, () => SpawnTitan(shown: true));
         world.Events.Add(GaolsFrom, () => FaceJump(state.FirstJumpBearing));
         world.Events.Add(GaolsTo, DespawnAll);
     }
@@ -318,8 +318,8 @@ public class UwuP3TitanScenario : IScenario
         helper.Despawn();
     }
 
-    private void SpawnTitan() =>
-        titan = SpawnEnemy(BNpcBaseId.Titan, BNpcNameId.Titan, new Placement(Vector3.Zero, MathF.PI), false, false, EnemyListMode.Always);
+    private void SpawnTitan(bool shown) =>
+        titan = SpawnEnemy(BNpcBaseId.Titan, BNpcNameId.Titan, new Placement(Vector3.Zero, MathF.PI), false, shown, EnemyListMode.Always);
 
     private void TitanTargetable(bool targetable)
     {
