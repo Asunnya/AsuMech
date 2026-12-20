@@ -11,17 +11,31 @@ using static AsuMech.Scenarios.Top.TopConstants.Geometry;
 
 namespace AsuMech.Scenarios.Top.P5Delta;
 
-// First AI strategy for TOP P5 Delta. Reads the shared TopP5DeltaState so its
-// movement decisions stay in sync with the scenario's randomized layout, and
-// schedules movement through World.Events so it can react to fight timestamps.
-public class TopP5DeltaAi : IScenarioAi<TopP5DeltaState>
+public class TopP5DeltaAi(TopP5DeltaAi.Layout layout) : IScenarioAi<TopP5DeltaState>
 {
-    // Tether-resolve positions in scenario-local coords (origin (0,0) = world (100,100)).
-    // Even slots are caller-specified, odd slots are mirrored across the east-west axis
-    // (same X, negated Z) so each pair lands on opposite sides. EyeSpawn==South flips
-    // the entire layout 180° (negate both X and Z).
+    public sealed record Layout(
+        string Name,
+        Vector2[] Lineup,
+        Vector2?[] FistSpots,
+        Vector2?[] FirstPopStacks,
+        float BeyondDefenceStep,
+        float MonitorBeyondDefenceStep);
 
-    public virtual string Name => "Standard";
+    public static readonly Layout Standard = new("Standard",
+        [new(-6f, -3f), new(-6f, 3f), new(-10f, -7f), new(-10f, 7f), new(4f, -6f), new(4f, 6f), new(9.5f, -10f), new(9.5f, 10f)],
+        [new(-10f, -3f), new(-10f, 3f), null, null, new(8.5f, -10f), new(8.5f, 10f), null, null],
+        [null, null, new(-10f, -3f), new(-10f, 3f), null, null, null, null],
+        13f, 13f);
+
+    public static readonly Layout Lpdu = new("LPDU",
+        [new(-7.5f, -3.7f), new(-7.5f, 3.7f), new(-12.2f, -2.2f), new(-12.2f, 2.2f), new(6.7f, -3.7f), new(6.7f, 3.7f), new(11.5f, -9f), new(11.5f, 9f)],
+        [new(-12.2f, -5.5f), new(-12.2f, 5.5f), null, null, new(10.5f, -9f), new(10.5f, 9f), null, null],
+        [new(-12.2f, -2.2f), new(-12.2f, 2.2f), null, null, null, null, null, null],
+        -11f, 13f);
+
+    public TopP5DeltaAi() : this(Standard) { }
+
+    public virtual string Name => layout.Name;
 
     protected TopP5DeltaState state = null!;
 
@@ -74,7 +88,8 @@ public class TopP5DeltaAi : IScenarioAi<TopP5DeltaState>
 
     private void BeyondDefence(IAiPositions move)
     {
-        if (state.BeyondDefenseTarget is { } beyondDefenseTarget) move.AddX(beyondDefenseTarget, 13f);
+        if (state.BeyondDefenseTarget is not { } beyondDefenseTarget) return;
+        move.AddX(beyondDefenseTarget, beyondDefenseTarget == state.PlayerMonitorRole ? layout.MonitorBeyondDefenceStep : layout.BeyondDefenceStep);
     }
 
     private void PlayerMonitorOffset(IAiPositions move)
@@ -139,32 +154,14 @@ public class TopP5DeltaAi : IScenarioAi<TopP5DeltaState>
 
     private IAiMove TetherPrePosition()
     {
-        return AiMove.Create(
-            new(-6f, -3f),
-            new(-6f, 3f),
-            new(-10f, -7f),
-            new(-10f, 7f),
-            new(4f, -6f),
-            new(4f, 6f),
-            new(9.5f, -10f),
-            new(9.5f, 10f)
-        )
+        return AiMove.Create(layout.Lineup.Cast<Vector2?>().ToArray())
         .Assignments(state.TetherOrder)
         .ApplyPositions(AdjustEyePosition);
     }
 
     private IAiMove FistResolveSlots()
     {
-        return AiMove.Create(
-            new Vector2(-10f, -3f),
-            new Vector2(-10f, 3f),
-            null,
-            null,
-            new Vector2(8.5f, -10f),
-            new Vector2(8.5f, 10f),
-            null,
-            null
-        )
+        return AiMove.Create(layout.FistSpots)
         .Assignments(state.TetherOrder)
         .ApplySwaps(Swap01, Swap45)
         .ApplyPositions(AdjustEyePosition);
@@ -172,13 +169,9 @@ public class TopP5DeltaAi : IScenarioAi<TopP5DeltaState>
 
     private IAiMove TetherResolveStep()
     {
-        return AiMove.Create(
-            null, null,
-            new(-10f, -3f),
-            new(-10f, 3f),
-            null, null, null, null
-        )
+        return AiMove.Create(layout.FirstPopStacks)
         .Assignments(state.TetherOrder)
+        .ApplySwaps(Swap01)
         .ApplyPositions(AdjustEyePosition);
     }
 

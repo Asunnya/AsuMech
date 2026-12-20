@@ -158,10 +158,12 @@ All using default NA pf strats unless noted otherwise:
     - P5 Delta
       - Standard
       - Tuufless (Elemental) _by [AppleCronch](https://github.com/AppleCronch)_
+      - LPDU
     - P5 Sigma
-      - Standard
+      - Standard (LPDU runs it the same way)
       - Tuufless (Elemental) _by [AppleCronch](https://github.com/AppleCronch)_
     - P5 Omega
+      - Standard (LPDU runs it the same way)
     - P6 Exasquares / Wave Cannon 2
     - P6 Alpha Omega (whole phase) _by [Evernow](https://github.com/Evernow)_
       - NAUR

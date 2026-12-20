@@ -1,0 +1,197 @@
+{
+  "scenario": "TopP5DeltaScenario",
+  "strat": "LPDU",
+  "sources": [
+    {
+      "label": "LPDU - P5: Dynamis Omega M \u0026 F (Toolbox)",
+      "url": "https://ff14.toolboxgaming.space/?id=955389449416761\u0026preview=1"
+    }
+  ],
+  "steps": [
+    {
+      "key": {
+        "cls": "TopP5DeltaAi",
+        "time": 0.5,
+        "line": 46
+      },
+      "title": "Initial positions",
+      "cue": "Omega-M appears",
+      "rule": "Tanks in front of Omega-M, everyone else stacks behind it to the south.",
+      "roles": {
+        "MainTank": {
+          "rule": "Tank Omega-M 5m north of the centre."
+        },
+        "OffTank": {
+          "rule": "Stand beside the main tank, 5m north of the centre."
+        }
+      },
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TopP5DeltaAi",
+        "time": 13,
+        "line": 47
+      },
+      "title": "Blues to Beetle, greens to Final Omega",
+      "cue": "A tether lands on another player",
+      "rule": "Eye is north. Blue tethers line up north-south of each other on Beetle\u0027s side, green tethers on Final Omega\u0027s side. In each colour the inner pair stands nearer the centre; the outer blue pair stands close together near the west wall so its tether holds, the outer green pair far apart by the corners.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TopP5DeltaAi",
+        "time": 21,
+        "line": 48
+      },
+      "title": "Inner pairs flex for the fists",
+      "cue": "Archive Peripheral resolves",
+      "rule": "Look at the fist behind you and the one behind the outer player on your side. Same colour: swap north and south with your partner. Inner blues then step past the outer blue pair, one above and one below, far enough apart to snap the tether when it goes live. Inner greens join the outer green on their side.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TopP5DeltaAi",
+        "time": 28.8,
+        "line": 49
+      },
+      "title": "Inner blues join the outer pair",
+      "cue": "The tethers go live and the inner blue tether snaps",
+      "rule": "As soon as the inner blue tether pops, each inner blue stacks on the outer blue next to them so every fist has one partner of the other colour. Everyone else holds.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TopP5DeltaAi",
+        "time": 31.2,
+        "line": 50
+      },
+      "title": "Bait the spinning hands, Beyond Defense in the middle",
+      "cue": "Optical Laser sweeps the middle",
+      "rule": "The inner blues, now untethered, go 6m north and south of the centre to bait Beyond Defense. Everyone else stands just in front of a hand, nudged the way its arrow turns: outer blues at the two Beetle-side hands (this pops their tether), inner greens at the north and south hands, outer greens at the two Final Omega-side hands.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TopP5DeltaAi",
+        "time": 36.2,
+        "line": 51
+      },
+      "title": "Stack for Pile Pitch, Beyond Defense target steps out",
+      "cue": "Beyond Defense lands",
+      "rule": "Blues stack just off the centre on the side Final Omega\u0027s monitor does not hit. The Beyond Defense target runs 11m toward Beetle, away from the stack; if the monitor holder took it, they go 13m toward Final Omega instead. Inner greens go 12m north and south, outer greens to the far corners.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TopP5DeltaAi",
+        "time": 38.4,
+        "line": 52
+      },
+      "title": "Greens to the walls",
+      "cue": "Hyper Pulse lasers start turning",
+      "rule": "Green tethers form two north-south lines close to the walls: inner greens on Beetle\u0027s side, outer greens on Final Omega\u0027s side, 12m north and south. Blues hold the stack.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TopP5DeltaAi",
+        "time": 40,
+        "line": 53
+      },
+      "title": "Aim the monitor",
+      "cue": "Monitors charge",
+      "rule": "If you hold the monitor, stand a couple of metres off the stack and face so it fires at the side Final Omega\u0027s monitor is not hitting; everyone else holds.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TopP5DeltaAi",
+        "time": 46,
+        "line": 54
+      },
+      "title": "Swivel Cannon: get to the safe half",
+      "cue": "Swivel Cannon cast starts",
+      "rule": "Get to the half Swivel Cannon leaves safe: Distant World to the wall on the cardinal, Near World 6m out on the middle line, untethered blues together at the intercardinal away from Beetle, green tethers at their spots on that half.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TopP5DeltaAi",
+        "time": 50,
+        "line": 258
+      },
+      "title": "Break the green pair nearest Beetle",
+      "cue": "Swivel Cannon cast starts",
+      "rule": "The inner green whose corner is on the cannon side walks to 9.5m out on Beetle\u0027s side, 3.5m into the safe half, breaking the tether with their partner.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TopP5DeltaAi",
+        "time": 56,
+        "line": 56
+      },
+      "title": "Back to Omega-M",
+      "cue": "Hello World jumps finish",
+      "rule": "Stack back 6m off the centre on the safe half, except the two last green tethers: 8m out on Final Omega\u0027s side and 9m out on Beetle\u0027s side.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TopP5DeltaAi",
+        "time": 56.5,
+        "line": 57
+      },
+      "title": "Off tank picks up Omega-M",
+      "cue": "Hello World jumps finish",
+      "rule": "The off tank steps 8m out toward Omega-M; everyone else holds.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TopP5DeltaAi",
+        "time": 61,
+        "line": 58
+      },
+      "title": "Break the last tether",
+      "cue": "Magic vulnerability falls off",
+      "rule": "The two last green tethers walk in to 4m either side of the stack to break their tether once the vulnerability from the jumps is gone.",
+      "tolerance": 2.5,
+      "skip": false
+    }
+  ],
+  "toolbox": {
+    "planId": "955389449416761",
+    "roleMap": {
+      "MainTank": "tank1",
+      "OffTank": "tank2",
+      "RegenHealer": "healer1",
+      "ShieldHealer": "healer2",
+      "PhysRangedDps": "dps1",
+      "CasterDps": "dps2",
+      "MeleeDpsB": "dps3",
+      "MeleeDpsA": "dps4"
+    },
+    "steps": {
+      "TopP5DeltaAi@0.5": 0,
+      "TopP5DeltaAi@40": 1,
+      "TopP5DeltaAi@61": 62
+    },
+    "exampleSeed": 1,
+    "residual": 3.2266352
+  },
+  "draft": true
+}

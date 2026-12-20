@@ -102,7 +102,8 @@ Toolbox
 ------------------------------------------------------------------------
 P5: Dynamis Omega M & F
 ------------------------------------------------------------------------
-@scenarios: -
+@scenarios: TopP5DeltaScenario
+@strat: LPDU
 Toolbox
   https://ff14.toolboxgaming.space/?id=955389449416761&preview=1
   - 90 s raidwide mitigation (phys ranged, tank): use on the second tankbuster hit to cover all three big raidwides.
