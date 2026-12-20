@@ -151,6 +151,8 @@ All using default NA pf strats unless noted otherwise:
       - NA, NA (automarkers)
       - LPDU, LPDU (automarkers) _by [Venti](https://github.com/taningereksizisler)_
     - P4 Blue Screen _by [Evernow](https://github.com/Evernow)_
+      - NAUR
+      - LPDU
     - P5 Delta
       - Standard
       - Tuufless (Elemental) _by [AppleCronch](https://github.com/AppleCronch)_
