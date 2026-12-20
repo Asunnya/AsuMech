@@ -24,7 +24,7 @@ public sealed class FruP2LightRampantScenario : IMultiplayerReplayable
     // The strat reads each player's Lightsteeped stacks.
     public bool MirrorsHostStatuses => true;
 
-    public IReadOnlyList<IScenarioAi> AiStrats => [new FruP2LightRampantAi(), new FruP2LightRampantJpAi()];
+    public IReadOnlyList<IScenarioAi> AiStrats => [new FruP2LightRampantAi(), new FruP2LightRampantJpAi(), new FruP2LightRampantLpduAi()];
 
     public void DrawSettings() => settingsWindow.Draw();
     public void DrawPerPlayerSettings() => settingsWindow.DrawPerPlayer();

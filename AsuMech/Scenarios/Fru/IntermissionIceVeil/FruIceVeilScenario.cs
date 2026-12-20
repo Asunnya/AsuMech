@@ -17,7 +17,7 @@ public sealed class FruIceVeilScenario : IScenario
     public string Name => "Ice Veil";
     public IPhase Phase => FruZone.P2;
 
-    public IReadOnlyList<IScenarioAi> AiStrats => [new FruIceVeilAi()];
+    public IReadOnlyList<IScenarioAi> AiStrats => [new FruIceVeilAi(), new FruIceVeilLpduAi()];
     public float BgmSecondsAtStart => 177.3f;
 
     private const float RayTetherSeconds = 5.16f;

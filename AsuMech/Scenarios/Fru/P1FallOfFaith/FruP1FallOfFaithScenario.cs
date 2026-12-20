@@ -21,7 +21,7 @@ public sealed class FruP1FallOfFaithScenario : IScenario
     public string Name => "Fall of Faith";
     public IPhase Phase => FruZone.P1;
 
-    public IReadOnlyList<IScenarioAi> AiStrats => [new FruP1FallOfFaithAi()];
+    public IReadOnlyList<IScenarioAi> AiStrats => [new FruP1FallOfFaithAi(), new FruP1FallOfFaithLpduAi()];
 
     public void DrawSettings() => settingsWindow.Draw();
     public void DrawPerPlayerSettings() => settingsWindow.DrawPerPlayer();
@@ -165,6 +165,8 @@ public sealed class FruP1FallOfFaithScenario : IScenario
     private void BurntStrike()
     {
         if (fatebreaker is not { } boss) return;
+        boss.SetTarget(null, follow: false);
+        boss.SetRotation(MathF.PI);
         boss.Cast(state.TowersFire ? ActionId.BurntStrikeFire : ActionId.BurntStrikeLightning, animationLock: 2.1f);
         boss.CastFromHelper(state.TowersFire ? Actions.BurntStrikeFire : Actions.BurntStrikeLightning, at: CentreLine);
         boss.CastFromHelper(state.TowersFire ? Actions.BlastburnTowers : Actions.BurnoutTowers, at: CentreLine);
