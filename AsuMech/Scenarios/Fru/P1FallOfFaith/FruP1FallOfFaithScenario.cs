@@ -57,7 +57,7 @@ public sealed class FruP1FallOfFaithScenario : IScenario
         world.Events.Add(1f, () => fatebreaker?.SetTarget(world.Party.Get(PartyRole.MainTank), follow: false));
         world.Events.Add(5.9f, () => SpawnFaithImage(1));
         world.Events.Add(8.5f, () => SpawnFaithImage(2));
-        world.Events.Add(10.95f, () => SpawnFaithImage(3));
+        world.Events.Add(10.85f, () => SpawnFaithImage(3));
         for (var k = 0; k < 4; k++)
         {
             var faith = k;
@@ -145,8 +145,10 @@ public sealed class FruP1FallOfFaithScenario : IScenario
             caster.CastFromHelper(Actions.FallOfFaithSinsmite, holder, at: new Placement(holder.Position, 0f));
             return;
         }
+        // Cast at the holder's spot rather than at a player: the client draws the cone at the cast
+        // target's position along the helper's facing, so a player target moves or misaims it.
         var aim = NearestTo(holder).FirstOrDefault()?.Position ?? Vector3.Zero;
-        caster.CastFromHelper(Actions.Sinblaze, holder, at: new Placement(holder.Position, 0f).Face(aim));
+        caster.CastFromHelper(Actions.Sinblaze, holder.Position, at: new Placement(holder.Position, 0f).Face(aim));
     }
 
     // A 120° cone from Sinsmite's holder at each of the three nearest.

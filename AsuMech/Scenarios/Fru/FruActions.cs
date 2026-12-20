@@ -194,14 +194,18 @@ public static class FruActions
     public static readonly EnemyAction Sinblaze = new(ActionId.Sinblaze)
     {
         Cast = new() { FaceTarget = false },
-        Area = new() { Size = MathF.PI / 4f, AdjustTargets = WithCastTarget },
+        Area = new() { Size = MathF.PI / 4f, AdjustTargets = WithHolderAtPoint },
         Effects = [Damage(VulnToMagic, split: Stack(4)), ApplyStatus(StatusId.MagicVulnerabilityUp, 3.94f)],
         Timing = new() { DamageDelay = 0.4f },
     };
 
-    private static IReadOnlyList<SimCharacter> WithCastTarget(
+    private const float HolderAtPointRadius = 0.5f;
+
+    private static IReadOnlyList<SimCharacter> WithHolderAtPoint(
         EnemyActionContext ctx, IReadOnlyList<SimCharacter> hits)
-        => ctx.Target is { } holder && holder.IsAlive() && !hits.Contains(holder) ? [holder, .. hits] : hits;
+        => ctx.Party.ActiveMembers().FirstOrDefault(m => m.IsAlive() && !hits.Contains(m)
+               && System.Numerics.Vector2.Distance(new(m.Position.X, m.Position.Z), new(ctx.Origin.Position.X, ctx.Origin.Position.Z)) < HolderAtPointRadius) is { } holder
+            ? [holder, .. hits] : hits;
 
     private static EnemyAction Tower(uint actionId) => new(actionId)
     {
