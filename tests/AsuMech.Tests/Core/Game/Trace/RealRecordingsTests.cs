@@ -1,4 +1,5 @@
 using System.Collections.Concurrent;
+using System.Text.RegularExpressions;
 using AsuMech.Scenarios;
 
 namespace AsuMech.Tests;
@@ -69,10 +70,14 @@ public class RealRecordingsTests
             TestContext.Out.WriteLine($"pull {pull.Pull}, seed {pull.Seed}");
             TestContext.Out.WriteLine(pull.Report);
             problems.AddRange(pull.Problems(territory.Waits[scenarioType], territory.Seen[scenarioType])
-                .Where(p => !accepted.Any(p.Contains)).Select(p => $"pull {pull.Pull}: {p}"));
+                .Where(p => !accepted.Any(a => Accepts(a, p))).Select(p => $"pull {pull.Pull}: {p}"));
         }
         Assert.That(problems, Is.Empty, () => string.Join("\n", problems));
     }
+
+    // A baseline text between slashes is a pattern: a spread the game shows, not one literal value.
+    private static bool Accepts(string text, string problem)
+        => text.Length > 2 && text[0] == '/' && text[^1] == '/' ? Regex.IsMatch(problem, text[1..^1]) : problem.Contains(text);
 
     private static List<(string Scenario, string Text)> Accepted()
     {
