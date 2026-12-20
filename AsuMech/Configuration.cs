@@ -100,6 +100,13 @@ public class Configuration : IPluginConfiguration
     // GuidanceOverlay: where the player dragged the step panel, from its default spot at the top centre.
     public float GuidancePanelOffsetX { get; set; } = 0f;
     public float GuidancePanelOffsetY { get; set; } = 0f;
+    // Where the player moved the timeline, the mitigation strip and the bot inspector, from their default spots.
+    public float TimelinePanelOffsetX { get; set; } = 0f;
+    public float TimelinePanelOffsetY { get; set; } = 0f;
+    public float MitPanelOffsetX { get; set; } = 0f;
+    public float MitPanelOffsetY { get; set; } = 0f;
+    public float BotInspectorOffsetX { get; set; } = 0f;
+    public float BotInspectorOffsetY { get; set; } = 0f;
     // HazardOverlay: the areas about to resolve, drawn on the ground, per lesson level.
     public bool ShowHazardsAssisted { get; set; } = true;
     public bool ShowHazardsGuided { get; set; } = false;
