@@ -143,19 +143,22 @@ public sealed partial class AsuMainWindow
         return plugin.Runs.StartRefusal(Picker.Selection, SoloSelected);
     }
 
-    // A hand restart keeps a running lesson or drill in Learn instead of dropping it to Practice.
-    private bool RestartLearning()
+    private Lesson? SelectedLesson => Selected is { } scenario && Picker.SelectedAi is { } strat ? LessonLoader.For(scenario, strat) : null;
+
+    private void StartRun()
     {
-        var plan = LessonRestart.For(LearnSession.Current, plugin.StepDrill.Active != null);
-        if (plan.Kind == RestartKind.Practice || Selected is not { } scenario || Picker.SelectedAi is not { } strat) return false;
-        mode = Mode.Learn;
-        if (plan.Kind == RestartKind.Drill)
+        var current = LearnSession.Current;
+        var lesson = SelectedLesson;
+        var plan = LearnStart.For(mode == Mode.Learn, lesson != null, learnLevel, LearnRole(), LearnStart.Drilling(current, plugin.StepDrill.Active != null), LearnStart.Running(current));
+        if (plan.Kind == StartKind.Lesson && Selected is { } scenario && Picker.SelectedAi != null)
         {
-            EndWatch();
-            plugin.Runs.Start(Picker.Selection, SoloSelected);
+            mode = Mode.Learn;
+            StartLesson(scenario, lesson, plan.Level, plan.Role);
+            return;
         }
-        else StartLesson(scenario, LessonLoader.For(scenario, strat), plan.Level, plan.Role);
-        return true;
+        mode = plan.Kind == StartKind.Practice ? Mode.Practice : Mode.Learn;
+        EndWatch();
+        plugin.Runs.Start(Picker.Selection, SoloSelected);
     }
 
     private void StartLesson(IScenario scenario, Lesson? lesson, LearnLevel level, PartyRole role)

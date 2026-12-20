@@ -113,7 +113,7 @@ public sealed partial class AsuMainWindow
                 ImGui.SetTooltip($"{refusal}\nClick to fetch the firewall opcodes again." + (OpcodeUpdater.LastFailure is { } failed ? $"\nLast try: {failed}." : ""));
             return;
         }
-        var label = plugin.Runs.StartWaitingOn != null ? "Waiting..." : restart ? "↻ Restart" : mode == Mode.Learn ? "▶ Try it" : "▶ Start";
+        var label = plugin.Runs.StartWaitingOn != null ? "Waiting..." : restart ? "↻ Restart" : mode != Mode.Learn ? "▶ Start" : SelectedLesson != null ? "▶ Start lesson" : "▶ Try it";
         ImGui.BeginDisabled(refusal != null);
         bool clicked;
         using (AsuTheme.PushAccentButton())
@@ -121,10 +121,7 @@ public sealed partial class AsuMainWindow
         ImGui.EndDisabled();
         if (refusal != null && ImGui.IsItemHovered(ImGuiHoveredFlags.AllowWhenDisabled))
             ImGui.SetTooltip(refusal);
-        if (!clicked || restart && RestartLearning()) return;
-        mode = Mode.Practice;
-        EndWatch();
-        plugin.Runs.Start(selection, solo);
+        if (clicked) StartRun();
     }
 
     // Switching scenarios inside a loaded zone skips the zone reload, so another zone's scenario
