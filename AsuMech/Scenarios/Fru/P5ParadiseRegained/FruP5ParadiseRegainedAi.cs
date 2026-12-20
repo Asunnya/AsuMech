@@ -8,10 +8,10 @@ using static AsuMech.Scenarios.Fru.P5ParadiseRegained.FruP5ParadiseRegainedState
 
 namespace AsuMech.Scenarios.Fru.P5ParadiseRegained;
 
-public sealed class FruP5ParadiseRegainedAi : IScenarioAi<FruP5ParadiseRegainedState>
+public sealed class FruP5ParadiseRegainedAi(FruP5ParadiseRegainedLayout layout) : IScenarioAi<FruP5ParadiseRegainedState>
 {
-    public string Name => "H first / M1-R1 NW / M2-R2 NE; lines T-M-R-H";
-    public string Group => "NA";
+    public string Name => layout.Name;
+    public string Group => layout.Group;
 
     private FruP5ParadiseRegainedState state = null!;
 
@@ -44,8 +44,8 @@ public sealed class FruP5ParadiseRegainedAi : IScenarioAi<FruP5ParadiseRegainedS
     {
         PartyRole.MainTank => new(state.DarkFirst ? -6.0622f : 6.0622f, 0f, -3.5f),
         PartyRole.OffTank => state.DarkFirst ? new(0f, 0f, 1f) : new(10f, 0f, 10f),
-        PartyRole.RegenHealer => new(-0.65f, 0f, 7f),
-        PartyRole.ShieldHealer => new(0.65f, 0f, 7f),
+        PartyRole.RegenHealer => new(-0.65f, 0f, layout.FirstTowerHealerDepth(state.DarkFirst)),
+        PartyRole.ShieldHealer => new(0.65f, 0f, layout.FirstTowerHealerDepth(state.DarkFirst)),
         PartyRole.MeleeDpsA => new(-3.5f, 0f, 9.5f),
         PartyRole.PhysRangedDps => new(-3.8f, 0f, 9.7f),
         PartyRole.MeleeDpsB => new(3.5f, 0f, 9.5f),
@@ -58,11 +58,13 @@ public sealed class FruP5ParadiseRegainedAi : IScenarioAi<FruP5ParadiseRegainedS
         PartyRole.OffTank => new(state.DarkFirst ? -6.0622f : 6.0622f, 0f, 3.5f),
         PartyRole.RegenHealer => new(-0.65f, 0f, -7.5f),
         PartyRole.ShieldHealer => new(0.65f, 0f, -7.5f),
-        PartyRole.MeleeDpsA => new(-5f, 0f, -4.5f),
-        PartyRole.PhysRangedDps => new(-5.2f, 0f, -4.7f),
-        PartyRole.MeleeDpsB => new(5f, 0f, -4.5f),
-        _ => new(5.2f, 0f, -4.7f),
+        PartyRole.MeleeDpsA => MirroredWest(layout.SecondTowerMelee),
+        PartyRole.PhysRangedDps => MirroredWest(layout.SecondTowerRanged),
+        PartyRole.MeleeDpsB => layout.SecondTowerMelee,
+        _ => layout.SecondTowerRanged,
     };
+
+    private static Vector3 MirroredWest(Vector3 spot) => spot with { X = -spot.X };
 
     private static int BaitOrder(PartyRole role) => role switch
     {

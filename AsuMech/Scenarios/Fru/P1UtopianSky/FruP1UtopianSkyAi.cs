@@ -1,3 +1,4 @@
+using System.Linq;
 using System.Numerics;
 using AsuMech.Core.Game.Ai;
 using AsuMech.Core.Game.Party;
@@ -6,15 +7,18 @@ using static AsuMech.Scenarios.Fru.FruCyclonicBreakDance;
 
 namespace AsuMech.Scenarios.Fru.P1UtopianSky;
 
-public sealed class FruP1UtopianSkyAi : IScenarioAi<FruP1UtopianSkyState>
+public sealed class FruP1UtopianSkyAi(string name, string group, PartyRole[] spreadsCloseOnTheSafeLine) : IScenarioAi<FruP1UtopianSkyState>
 {
-    public string Name => "NA · LesBin";
-    public string Group => "NA";
+    public static FruP1UtopianSkyAi LesBin => new("NA · LesBin", "NA", [PartyRole.MainTank, PartyRole.OffTank]);
+    public static FruP1UtopianSkyAi Lpdu => new("EU · LPDU", "EU", [PartyRole.RegenHealer, PartyRole.ShieldHealer]);
+
+    public string Name => name;
+    public string Group => group;
 
     private static readonly float[] CheckDegrees = [0f, 41f, 270f, 180f, 225f, 135f, 315f, 90f];
     private static readonly float[] CheckRadius = [18.5f, 17.3f, 17f, 17f, 17f, 17f, 17f, 17f];
     private const float LineEndRadius = 19f;
-    private const float TankLineEndRadius = 13f;
+    private const float CloseLineEndRadius = 13f;
     private const float StackLineEndRadius = 14f;
     private const float FlankDegrees = 17f;
 
@@ -45,10 +49,10 @@ public sealed class FruP1UtopianSkyAi : IScenarioAi<FruP1UtopianSkyState>
     {
         var end = LightPartyOneEndDegrees + (LightPartyOne(role) ? 0f : 180f);
         if (state.UtopianFire) return Point(end, StackLineEndRadius);
+        if (spreadsCloseOnTheSafeLine.Contains(role)) return Point(end, CloseLineEndRadius);
         return role switch
         {
-            PartyRole.MainTank or PartyRole.OffTank => Point(end, TankLineEndRadius),
-            PartyRole.RegenHealer or PartyRole.ShieldHealer => Point(end, LineEndRadius),
+            PartyRole.MainTank or PartyRole.OffTank or PartyRole.RegenHealer or PartyRole.ShieldHealer => Point(end, LineEndRadius),
             PartyRole.MeleeDpsA or PartyRole.MeleeDpsB => Point(end + FlankDegrees, LineEndRadius),
             _ => Point(end - FlankDegrees, LineEndRadius),
         };

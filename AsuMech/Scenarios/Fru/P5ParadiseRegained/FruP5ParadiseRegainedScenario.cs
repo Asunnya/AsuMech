@@ -42,7 +42,7 @@ public class FruP5ParadiseRegainedScenario : IMultiplayerReplayable
     public float BgmSecondsAtStart { get; }
     public bool SupportsMultiplayer => true;
 
-    public IReadOnlyList<IScenarioAi> AiStrats => [new FruP5ParadiseRegainedAi(), new FruP5ParadiseRegainedJpAi(), new FruP5ParadiseRegainedLpduAi()];
+    public IReadOnlyList<IScenarioAi> AiStrats => [new FruP5ParadiseRegainedAi(FruP5ParadiseRegainedLayout.Na), new FruP5ParadiseRegainedJpAi(), new FruP5ParadiseRegainedAi(FruP5ParadiseRegainedLayout.Lpdu)];
 
     public void DrawSettings() => settingsWindow.Draw();
     public object SettingsOverrides => settingsWindow.Overrides;

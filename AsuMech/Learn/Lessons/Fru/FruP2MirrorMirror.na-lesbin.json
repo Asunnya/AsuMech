@@ -16,7 +16,7 @@
       "key": {
         "cls": "FruP2MirrorMirrorAi",
         "time": 3,
-        "line": 28
+        "line": 27
       },
       "title": "Stack for Hallowed Ray",
       "cue": "Hallowed Ray cast starts, marker on a player",
@@ -28,7 +28,7 @@
       "key": {
         "cls": "FruP2MirrorMirrorAi",
         "time": 5.6,
-        "line": 29
+        "line": 28
       },
       "title": "Hold the Hallowed Ray stack",
       "tolerance": 2,
@@ -38,7 +38,7 @@
       "key": {
         "cls": "FruP2MirrorMirrorAi",
         "time": 19,
-        "line": 30
+        "line": 29
       },
       "title": "Scythe Kick baits",
       "cue": "Mirror, Mirror: the blue and red mirrors appear",
@@ -76,7 +76,7 @@
       "key": {
         "cls": "FruP2MirrorMirrorAi",
         "time": 32.3,
-        "line": 31
+        "line": 30
       },
       "title": "Red mirror baits",
       "cue": "The House of Light from the boss and blue mirror resolves",
@@ -114,7 +114,7 @@
       "key": {
         "cls": "FruP2MirrorMirrorAi",
         "time": 42.3,
-        "line": 32
+        "line": 31
       },
       "title": "Banish spreads or pairs",
       "cue": "Banish III cast starts",

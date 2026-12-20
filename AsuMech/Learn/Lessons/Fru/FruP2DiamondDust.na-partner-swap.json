@@ -12,7 +12,7 @@
       "key": {
         "cls": "FruP2DiamondDustAi",
         "time": 15.3,
-        "line": 36
+        "line": 39
       },
       "title": "Partner swap: take your bait spoke",
       "cue": "Axe or Scythe Kick cast, Frigid Stone markers on four players",
@@ -24,7 +24,7 @@
       "key": {
         "cls": "FruP2DiamondDustAi",
         "time": 20.7,
-        "line": 37
+        "line": 40
       },
       "title": "Drop the Frigid Stones",
       "cue": "The second ice circles appear",
@@ -36,7 +36,7 @@
       "key": {
         "cls": "FruP2DiamondDustAi",
         "time": 23.35,
-        "line": 38
+        "line": 41
       },
       "title": "Line up for the knockback",
       "cue": "The Frigid Stones go off",
@@ -48,7 +48,7 @@
       "key": {
         "cls": "FruP2DiamondDustAi",
         "time": 29.05,
-        "line": 39
+        "line": 42
       },
       "title": "Land clear of the needles",
       "cue": "Heavenly Strike knocks you back",
@@ -60,7 +60,7 @@
       "key": {
         "cls": "FruP2DiamondDustAi",
         "time": 30.1,
-        "line": 40
+        "line": 43
       },
       "title": "Stack on your healer",
       "cue": "Frigid Needles go off",
@@ -73,7 +73,7 @@
         "cls": "FruP2DiamondDustAi",
         "from": 31.7,
         "to": 36.4,
-        "line": 45
+        "line": 48
       },
       "title": "Rotate away from the light clone",
       "cue": "Sinbound Holy hits your group",
@@ -85,7 +85,7 @@
       "key": {
         "cls": "FruP2DiamondDustAi",
         "time": 37.966667,
-        "line": 47
+        "line": 50
       },
       "title": "Stop, then look away",
       "cue": "Fourth Sinbound Holy hits",
@@ -97,7 +97,7 @@
       "key": {
         "cls": "FruP2DiamondDustAi",
         "time": 52.75,
-        "line": 53
+        "line": 56
       },
       "title": "Regroup for Hallowed Ray",
       "rule": "Gather 4m south of the centre for the Hallowed Ray line stack.",

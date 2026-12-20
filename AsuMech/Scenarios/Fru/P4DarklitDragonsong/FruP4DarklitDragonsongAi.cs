@@ -5,20 +5,20 @@ using AsuMech.Core.Game.Ai;
 using AsuMech.Core.Game.Party;
 using AsuMech.Core.SimObjects;
 using static AsuMech.Scenarios.Fru.FruConstants;
+using static AsuMech.Scenarios.Fru.P4DarklitDragonsong.FruP4DarklitDragonsongLayout;
 using static AsuMech.Scenarios.Fru.P4DarklitDragonsong.FruP4DarklitDragonsongState;
 
 namespace AsuMech.Scenarios.Fru.P4DarklitDragonsong;
 
-public sealed class FruP4DarklitDragonsongAi(bool playerBaitsSomberDance) : IScenarioAi<FruP4DarklitDragonsongState>
+public sealed class FruP4DarklitDragonsongAi(FruP4DarklitDragonsongLayout layout, bool playerBaitsSomberDance) : IScenarioAi<FruP4DarklitDragonsongState>
 {
-    public string Name => playerBaitsSomberDance ? "NA · you take Somber Dance" : "NA";
-    public string Group => "NA";
-
-    private const float S = 1f / 2.358f;
+    public string Name => playerBaitsSomberDance ? $"{layout.Name} · you take Somber Dance" : layout.Name;
+    public string Group => layout.Group;
 
     private FruP4DarklitDragonsongState state = null!;
     private SimWorld world = null!;
-    private PartyRole[] swapped = [];
+    private PartyRole[] seats = [];
+    private PartyRole[] afterWaterFlex = [];
     private PartyRole somberTank;
     private bool baitEast;
 
@@ -26,14 +26,15 @@ public sealed class FruP4DarklitDragonsongAi(bool playerBaitsSomberDance) : ISce
     {
         state = stateParam;
         world = worldParam;
-        swapped = SwapFreeWaterToItsGroup();
+        seats = layout.Seats(state.LineupOrder);
+        afterWaterFlex = FlexFreeWaterOppositeTheTowerWater();
         somberTank = state.SomberTank ??= ChooseSomberTank();
         var ai = new AiManager(world);
         ai.Move(2f, () => ByRole(Middle), arrivalTime: 6.6f);
         ai.Move(6.65f, () => ByRole(OpeningSpread), arrivalTime: 8.8f);
-        ai.Move(14.5f, () => ByRole(Lineup), arrivalTime: 24.2f);
-        ai.Move(24.2f, () => ByRole(role => Bowtie(role, state.LineupOrder.ToArray())), arrivalTime: 28.2f);
-        ai.Move(28.2f, () => ByRole(role => Bowtie(role, swapped)), arrivalTime: TowersAt);
+        ai.Move(14.5f, () => ByRole(role => layout.Lineup(role)), arrivalTime: 24.2f);
+        ai.Move(24.2f, () => ByRole(role => Formation(role, seats)), arrivalTime: 28.2f);
+        ai.Move(28.2f, () => ByRole(role => Formation(role, afterWaterFlex)), arrivalTime: TowersAt);
         ai.Move(33.1f, () => ByRole(SpiritTakerSpread), arrivalTime: 35.6f);
         ai.Move(35.65f, () => ByRole(WaterStack), arrivalTime: 40f);
         world.Events.Add(40.5f, BaitSomberDanceAwayFromOracle);
@@ -44,11 +45,17 @@ public sealed class FruP4DarklitDragonsongAi(bool playerBaitsSomberDance) : ISce
         ai.Move(61.1f, () => ByRole(MornAfahStack), arrivalTime: 66f);
     }
 
-    private PartyRole[] SwapFreeWaterToItsGroup()
+    private PartyRole[] FlexFreeWaterOppositeTheTowerWater()
     {
-        var after = state.LineupOrder.ToArray();
-        if ((state.TetherWaterIndex < 2) == (state.FreeWaterIndex < 2))
-            (after[4 + state.FreeWaterIndex], after[4 + 3 - state.FreeWaterIndex]) = (after[4 + 3 - state.FreeWaterIndex], after[4 + state.FreeWaterIndex]);
+        var after = seats.ToArray();
+        var free = Array.IndexOf(after, state.FreeWater);
+        var towerWaterNorth = Array.IndexOf(after, state.TetherWater) < 2;
+        var freeWaterNorth = free < 6;
+        if (towerWaterNorth == freeWaterNorth)
+        {
+            var sidePartner = 11 - free;
+            (after[free], after[sidePartner]) = (after[sidePartner], after[free]);
+        }
         return after;
     }
 
@@ -74,13 +81,11 @@ public sealed class FruP4DarklitDragonsongAi(bool playerBaitsSomberDance) : ISce
         baitEast = x < -4f * S || MathF.Abs(x) < 4f * S && state.EastWing;
     }
 
-    private static Vector3 FromSim(float north, float east) => new(east * S, 0, -north * S);
+    private static Vector3 Quadrant(int seat, float north, float east)
+        => FromSim(seat % 4 < 2 ? north : -north, seat % 4 is 1 or 2 ? east : -east);
 
-    private static Vector3 Quadrant(int index, float north, float east)
-        => FromSim(index % 4 < 2 ? north : -north, index % 4 is 1 or 2 ? east : -east);
-
-    private int Index(PartyRole role) => Array.IndexOf(swapped, role);
-    private bool North(PartyRole role) => Index(role) % 4 < 2;
+    private int Seat(PartyRole role) => Array.IndexOf(afterWaterFlex, role);
+    private bool North(PartyRole role) => Seat(role) % 4 < 2;
 
     private static Vector3? Middle(PartyRole role) => FromSim((int)role % 2 * 0.3f, (int)role * 0.08f);
 
@@ -96,34 +101,23 @@ public sealed class FruP4DarklitDragonsongAi(bool playerBaitsSomberDance) : ISce
         _ => FromSim(-16.4f, -10.1f),
     };
 
-    private static Vector3? Lineup(PartyRole role) => role switch
+    private static Vector3? Formation(PartyRole role, PartyRole[] order)
     {
-        PartyRole.MainTank => FromSim(4.5f, 5),
-        PartyRole.OffTank => FromSim(0.2f, 11.3f),
-        PartyRole.RegenHealer => FromSim(0.2f, -11.3f),
-        PartyRole.ShieldHealer => FromSim(4.5f, -5),
-        PartyRole.MeleeDpsA => FromSim(-25.5f, 5),
-        PartyRole.MeleeDpsB => FromSim(-21.2f, 11.3f),
-        PartyRole.PhysRangedDps => FromSim(-21.2f, -11.3f),
-        _ => FromSim(-25.5f, -5),
-    };
-
-    private static Vector3? Bowtie(PartyRole role, PartyRole[] order)
-    {
-        var index = Array.IndexOf(order, role);
-        return index < 4 ? Quadrant(index, 19, 5.2f) : Quadrant(index, 6.7f, 14.6f);
+        var seat = Array.IndexOf(order, role);
+        return seat < 4 ? Quadrant(seat, 19, 5.2f) : Quadrant(seat, 6.7f, 14.6f);
     }
 
     private Vector3? SpiritTakerSpread(PartyRole role)
     {
-        var index = Index(role);
-        if (index < 4) return Quadrant(index, 19, 17.2f);
-        var west = index is 4 or 7;
-        return FromSim(0, west ? ((int)role < 4 ? -38 : -19) : ((int)role < 4 ? 19 : 0));
+        var seat = Seat(role);
+        return seat < 4 ? Quadrant(seat, 19, 17.2f) : FromSim(0, layout.FreeSpiritTakerEast(role, afterWaterFlex));
     }
 
     private Vector3? WaterStack(PartyRole role)
-        => FromSim(North(role) ? 17.3f : -17.3f, state.EastWing ? -15.5f : 15.5f) + Middle(role)!.Value * 0.3f;
+    {
+        var stack = North(role) ? layout.NorthWaterStack : layout.SouthWaterStack;
+        return new Vector3(state.EastWing ? -stack.X : stack.X, 0, stack.Z) + Middle(role)!.Value * 0.3f;
+    }
 
     private Vector3? DanceParty(PartyRole role) => FromSim(North(role) ? 15 : -15, 0) + Middle(role)!.Value * 0.3f;
 

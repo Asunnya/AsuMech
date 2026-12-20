@@ -8,10 +8,10 @@ using static AsuMech.Scenarios.Fru.IntermissionIceVeil.FruIceVeilState;
 
 namespace AsuMech.Scenarios.Fru.IntermissionIceVeil;
 
-public sealed class FruIceVeilAi : IScenarioAi<FruIceVeilState>
+public sealed class FruIceVeilAi(string name, string group) : IScenarioAi<FruIceVeilState>
 {
-    public string Name => "NA · LesBin";
-    public string Group => "NA";
+    public string Name => name;
+    public string Group => group;
 
     private const float MeleeRadius = 17f;
     private const float StormSidestep = 4f;

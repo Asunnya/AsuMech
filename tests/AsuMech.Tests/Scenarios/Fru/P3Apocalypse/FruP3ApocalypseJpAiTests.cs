@@ -13,7 +13,7 @@ public class FruP3ApocalypseJpAiTests
 {
     private static readonly int Mana = new FruP3ApocalypseScenario().AiStrats
         .Select((ai, index) => (ai, index))
-        .Single(s => s.ai is FruP3ApocalypseJpAi)
+        .Single(s => s.ai.Name == "JP · Mana")
         .index;
 
     [Test]

@@ -21,7 +21,7 @@ public sealed class FruP1UtopianSkyScenario : IScenario
     public string Name => "Utopian Sky";
     public IPhase Phase => FruZone.P1;
 
-    public IReadOnlyList<IScenarioAi> AiStrats => [new FruP1UtopianSkyAi(), new FruP1UtopianSkyLpduAi()];
+    public IReadOnlyList<IScenarioAi> AiStrats => [FruP1UtopianSkyAi.LesBin, FruP1UtopianSkyAi.Lpdu];
 
     public void DrawSettings() => settingsWindow.Draw();
     public object SettingsOverrides => settingsWindow.Overrides;

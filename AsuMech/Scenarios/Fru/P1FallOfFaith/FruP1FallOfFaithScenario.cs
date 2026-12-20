@@ -21,7 +21,7 @@ public sealed class FruP1FallOfFaithScenario : IScenario
     public string Name => "Fall of Faith";
     public IPhase Phase => FruZone.P1;
 
-    public IReadOnlyList<IScenarioAi> AiStrats => [new FruP1FallOfFaithAi(), new FruP1FallOfFaithLpduAi()];
+    public IReadOnlyList<IScenarioAi> AiStrats => [FruP1FallOfFaithAi.LesBin, FruP1FallOfFaithAi.Lpdu];
 
     public void DrawSettings() => settingsWindow.Draw();
     public void DrawPerPlayerSettings() => settingsWindow.DrawPerPlayer();

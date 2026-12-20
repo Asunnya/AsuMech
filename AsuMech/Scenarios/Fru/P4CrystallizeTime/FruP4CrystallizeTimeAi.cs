@@ -14,10 +14,10 @@ namespace AsuMech.Scenarios.Fru.P4CrystallizeTime;
 
 internal enum CrystallizeTimeAssignment { AeroWest, IceWest, Eruption, Ice, Darkness, Water, AeroEast, IceEast }
 
-public sealed class FruP4CrystallizeTimeAi : IScenarioAi<FruP4CrystallizeTimeState>
+public sealed class FruP4CrystallizeTimeAi(string name = "NA priority / 7-1 Akh Morn (MT solo)", string group = "NA") : IScenarioAi<FruP4CrystallizeTimeState>
 {
-    public string Name => "NA priority / 7-1 Akh Morn (MT solo)";
-    public string Group => "NA";
+    public string Name => name;
+    public string Group => group;
 
     private const float RunSpeed = 6f;
     private const float ReferenceScale = 10f / 23.74f;

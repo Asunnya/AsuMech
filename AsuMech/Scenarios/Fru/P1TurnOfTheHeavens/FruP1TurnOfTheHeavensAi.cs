@@ -1,3 +1,5 @@
+using System;
+using System.Collections.Generic;
 using System.Linq;
 using System.Numerics;
 using AsuMech.Core.Game.Ai;
@@ -8,10 +10,14 @@ using static AsuMech.Scenarios.Fru.P1TurnOfTheHeavens.FruP1TurnOfTheHeavensState
 
 namespace AsuMech.Scenarios.Fru.P1TurnOfTheHeavens;
 
-public sealed class FruP1TurnOfTheHeavensAi : IScenarioAi<FruP1TurnOfTheHeavensState>
+public sealed class FruP1TurnOfTheHeavensAi(string name, string group, Func<PartyRole, IReadOnlyList<PartyRole>, bool> stacksNorth)
+    : IScenarioAi<FruP1TurnOfTheHeavensState>
 {
-    public string Name => "NA · LesBin";
-    public string Group => "NA";
+    public static FruP1TurnOfTheHeavensAi LesBin => new("NA · LesBin", "NA", SupportsNorthWithTetherSwaps);
+    public static FruP1TurnOfTheHeavensAi Lpdu => new("EU · LPDU", "EU", LightPartyOneNorthWithPrioritySwap);
+
+    public string Name => name;
+    public string Group => group;
 
     private static readonly PartyRole[] NorthOfWestStrikeAfterCyclonic =
         [PartyRole.MainTank, PartyRole.CasterDps, PartyRole.RegenHealer, PartyRole.PhysRangedDps];
@@ -37,9 +43,11 @@ public sealed class FruP1TurnOfTheHeavensAi : IScenarioAi<FruP1TurnOfTheHeavensS
 
     private Vector3 SinsmokeStack(bool north) => new(SafeSide * 5.5f, 0, north ? -4.5f : 4.5f);
 
-    private bool StacksNorth(PartyRole role)
+    private bool StacksNorth(PartyRole role) => stacksNorth(role, state.Tethered);
+
+    public static bool SupportsNorthWithTetherSwaps(PartyRole role, IReadOnlyList<PartyRole> tethered)
     {
-        var tetheredSupports = state.Tethered.Where(IsSupport).ToList();
+        var tetheredSupports = tethered.Where(IsSupport).ToList();
         if (tetheredSupports.Count == 2)
         {
             if (role == tetheredSupports.Max()) return false;
@@ -47,9 +55,32 @@ public sealed class FruP1TurnOfTheHeavensAi : IScenarioAi<FruP1TurnOfTheHeavensS
         }
         if (tetheredSupports.Count == 0)
         {
-            if (role == state.Tethered.Max()) return true;
+            if (role == tethered.Max()) return true;
             if (role == PartyRole.MainTank) return false;
         }
         return IsSupport(role);
     }
+
+    public static bool LightPartyOneNorthWithPrioritySwap(PartyRole role, IReadOnlyList<PartyRole> tethered)
+    {
+        var groupOne = InLightPartyOne(role);
+        if (InLightPartyOne(tethered[0]) != InLightPartyOne(tethered[1])) return groupOne;
+        var crowdedGroupOne = InLightPartyOne(tethered[0]);
+        var swapper = tethered.OrderBy(SwapPriority).First();
+        if (role == swapper) return !groupOne;
+        if (IsTank(role) && groupOne != crowdedGroupOne) return !groupOne;
+        return groupOne;
+    }
+
+    private static bool InLightPartyOne(PartyRole role) => ((int)role & 1) == 0;
+
+    private static int SwapPriority(PartyRole role) => role switch
+    {
+        PartyRole.MainTank or PartyRole.OffTank => 0,
+        PartyRole.MeleeDpsA or PartyRole.MeleeDpsB => 1,
+        PartyRole.PhysRangedDps or PartyRole.CasterDps => 2,
+        _ => 3,
+    };
+
+    private static bool IsTank(PartyRole role) => role is PartyRole.MainTank or PartyRole.OffTank;
 }

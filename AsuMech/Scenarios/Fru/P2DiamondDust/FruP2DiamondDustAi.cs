@@ -9,10 +9,10 @@ using static AsuMech.Scenarios.Fru.P2DiamondDust.FruP2DiamondDustState;
 
 namespace AsuMech.Scenarios.Fru.P2DiamondDust;
 
-public sealed class FruP2DiamondDustAi : IScenarioAi<FruP2DiamondDustState>
+public sealed class FruP2DiamondDustAi(FruP2DiamondDustRim rim) : IScenarioAi<FruP2DiamondDustState>
 {
-    public string Name => "NA · Partner Swap";
-    public string Group => "NA";
+    public string Name => rim.Name;
+    public string Group => rim.Group;
 
     private static readonly int[] Clocks = [0, 2, 6, 4, 5, 3, 7, 1];
     private const float SlideDistance = 32f;
@@ -22,6 +22,9 @@ public sealed class FruP2DiamondDustAi : IScenarioAi<FruP2DiamondDustState>
     private const float NeedleLineHalfWidth = 2.5f;
     private const float EdgeRadius = 19f;
     private const float EdgeSearchOctants = 25f / 45f;
+    private const float HolyRimRadius = 18f;
+    private const float FirstTwinSlideAt = 45.05f;
+    private const float SecondTwinSlideAt = 47.4f;
 
     private FruP2DiamondDustState state = null!;
     private SimWorld world = null!;
@@ -46,14 +49,12 @@ public sealed class FruP2DiamondDustAi : IScenarioAi<FruP2DiamondDustState>
         }
         ai.Move(HolyAt(HolyWaves), () => ByRole(IceSpot), arrivalTime: 39.9f);
         world.Events.Add(39.9f, FaceAwayFromGaze);
-        world.Events.Add(IceStart + 0.2f, () => SlideBots(behind: false, recovery: true));
-        world.Events.Add(45.05f, () => SlideBots(behind: state.Stillness));
-        world.Events.Add(47.4f, () => SlideBots(behind: !state.Stillness));
+        world.Events.Add(IceStart + 0.2f, SlideInFrontWhenBesideTheMirror);
+        world.Events.Add(FirstTwinSlideAt, () => SlideAcrossTheMirror(behind: state.Stillness));
+        world.Events.Add(SecondTwinSlideAt, () => SlideAcrossTheMirror(behind: !state.Stillness));
         world.Events.Add(IceEnd, puddles.Clear);
         ai.Move(IceEnd + 0.3f, () => ByRole(_ => new Vector3(0, 0, 4)));
     }
-
-    private bool Cursed => (state.MirrorOctant - state.FirstIcicle + 8) % 4 == 0;
 
     private static bool GroupOne(PartyRole role) => ((int)role & 1) == 0;
 
@@ -81,7 +82,7 @@ public sealed class FruP2DiamondDustAi : IScenarioAi<FruP2DiamondDustState>
 
     private float NeedleSafeEdgeOctant(PartyRole role)
     {
-        var holyOctant = KnockbackOctant(role) + (Cursed ? 1f / 3 : 0);
+        var holyOctant = KnockbackOctant(role) + RimWalk(role).Start;
         var stars = Enum.GetValues<PartyRole>().Where(state.Marked).Select(r => StoneSpot(r)!.Value).ToList();
         return Enumerable.Range(-50, 101)
             .Select(step => holyOctant + step / 50f * EdgeSearchOctants)
@@ -107,17 +108,14 @@ public sealed class FruP2DiamondDustAi : IScenarioAi<FruP2DiamondDustState>
         return clearance;
     }
 
-    private int RotationAroundRim(PartyRole role)
-    {
-        if (Cursed) return 1;
-        var clockwiseDestination = Point(KnockbackOctant(role) + 2, 1);
-        return Vector3.Dot(clockwiseDestination, state.MirrorPosition) < 0 ? 1 : -1;
-    }
+    private FruP2DiamondDustRimWalk RimWalk(PartyRole role)
+        => rim.WalkByOctantsClockwiseToShiva(((state.MirrorOctant - KnockbackOctant(role)) % 8 + 8) % 8);
 
     private Vector3 HolySpot(PartyRole role, int step)
-        => Point(KnockbackOctant(role) + (Cursed ? 1f / 3 : 0) + RotationAroundRim(role) * step * 0.5f, 18);
+        => Point(KnockbackOctant(role) + RimWalk(role).Start + RimWalk(role).PerPuddle * step, HolyRimRadius);
 
-    private Vector3? IceSpot(PartyRole role) => HolySpot(role, Cursed ? 5 : 4) * (17f / 18);
+    private Vector3? IceSpot(PartyRole role)
+        => rim.PreIceSpotAtOctant(KnockbackOctant(role) + RimWalk(role).Start + RimWalk(role).ToPreIce);
 
     private void RememberHolyPuddles(int wave)
     {
@@ -125,8 +123,8 @@ public sealed class FruP2DiamondDustAi : IScenarioAi<FruP2DiamondDustState>
             if (world.Party.Get(healer) is { } member && member.IsAlive()) puddles.Add((wave, member.Position));
     }
 
-    private IEnumerable<Vector3> LivePuddles()
-        => puddles.Where(p => PuddleFadesAt(p.Wave) > world.Events.Elapsed).Select(p => p.Position);
+    private IEnumerable<Vector3> PuddlesLiveAt(float time)
+        => puddles.Where(p => PuddleFadesAt(p.Wave) > time).Select(p => p.Position);
 
     private IEnumerable<SimCharacter> Bots()
         => world.Party.ActiveMembers().Where(world.Party.IsBotDriven).ToList();
@@ -140,14 +138,27 @@ public sealed class FruP2DiamondDustAi : IScenarioAi<FruP2DiamondDustState>
         }
     }
 
-    private void SlideBots(bool behind, bool recovery = false)
+    private void SlideInFrontWhenBesideTheMirror()
+    {
+        var now = world.Events.Elapsed;
+        var slideBackAt = state.Stillness ? FirstTwinSlideAt : SecondTwinSlideAt;
+        foreach (var bot in Bots())
+        {
+            if (!IsBesideTheMirrorButNotBehind(bot.Position)
+                || SlideDestination(bot.Position, behind: false, now, rim.SlidesBackOnceTheEarlyPuddlesFade ? slideBackAt : now) is not { } destination) continue;
+            bot.IceSlideTo(destination, SlideSeconds);
+        }
+    }
+
+    private bool IsBesideTheMirrorButNotBehind(Vector3 position)
+        => Vector3.Dot(position, state.MirrorPosition) > 0 && !BehindMirror(position);
+
+    private void SlideAcrossTheMirror(bool behind)
     {
         foreach (var bot in Bots())
         {
-            var skip = recovery
-                ? !Cursed || Vector3.Dot(bot.Position, state.MirrorPosition) <= 0
-                : BehindMirror(bot.Position) == behind;
-            if (skip || SlideDestination(bot.Position, behind, prepareNextSlide: recovery) is not { } destination) continue;
+            if (BehindMirror(bot.Position) == behind
+                || SlideDestination(bot.Position, behind, world.Events.Elapsed) is not { } destination) continue;
             bot.IceSlideTo(destination, SlideSeconds);
         }
     }
@@ -159,11 +170,11 @@ public sealed class FruP2DiamondDustAi : IScenarioAi<FruP2DiamondDustState>
             && Vector3.Dot(Vector3.Normalize(offset), Vector3.Normalize(state.MirrorPosition)) > MathF.Sqrt(0.5f);
     }
 
-    private Vector3? SlideDestination(Vector3 from, bool behind, bool prepareNextSlide = false)
+    private Vector3? SlideDestination(Vector3 from, bool behind, float puddlesAt, float? slideBackPuddlesAt = null)
     {
         Vector3? best = null;
         var bestMargin = float.NegativeInfinity;
-        var live = LivePuddles().ToList();
+        var live = PuddlesLiveAt(puddlesAt).ToList();
         for (var degree = 0; degree < 720; degree++)
         {
             var end = from + Point(degree / 90f, SlideDistance);
@@ -174,7 +185,7 @@ public sealed class FruP2DiamondDustAi : IScenarioAi<FruP2DiamondDustState>
             var backDot = Vector3.Dot(Vector3.Normalize(relative), Vector3.Normalize(state.MirrorPosition));
             var coneMargin = (behind ? backDot - MathF.Sqrt(0.5f) : MathF.Sqrt(0.5f) - backDot) * relative.Length();
             var margin = MathF.Min(MathF.Min(20 - end.Length(), clearance), coneMargin);
-            if (margin > bestMargin && (!prepareNextSlide || SlideDestination(end, true) != null))
+            if (margin > bestMargin && (slideBackPuddlesAt is not { } later || SlideDestination(end, true, later) != null))
             {
                 bestMargin = margin;
                 best = end;
