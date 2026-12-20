@@ -1,0 +1,103 @@
+{
+  "scenario": "TopP3MonitorsScenario",
+  "strat": "LPDU (automarkers)",
+  "sources": [
+    {
+      "label": "LPDU - P3: Final Omega (Monitors toolbox)",
+      "url": "https://ff14.toolboxgaming.space/?id=736282987145761&preview=1"
+    }
+  ],
+  "steps": [
+    {
+      "key": {
+        "cls": "TopP3MonitorsAi",
+        "time": 1.3,
+        "line": 49
+      },
+      "title": "Conga west of Omega",
+      "cue": "Debuggers land",
+      "rule": "Line up north to south on the west side, 13m out: H1, H2, MT, OT, M1, M2, R1, R2. Your place in the line decides your spot once the monitors are known.",
+      "tolerance": 1.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TopP3MonitorsAi",
+        "from": 12.017021,
+        "to": 12.991281,
+        "line": 73
+      },
+      "title": "Head for your layout spot",
+      "cue": "Omega starts Oversampled Wave Cannon",
+      "rule": "Your marker picks your spot. Bind 1 goes north on the side away from Omega's cannon; Bind 2 and Bind 3 take the north and south corners of the cannon side. Attack 1 to 5 spread on the safe side in order: north, two along the wall, south-west, south.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TopP3MonitorsAi",
+        "from": 15.807432,
+        "to": 16.698147,
+        "line": 74
+      },
+      "title": "Settle on your spot",
+      "cue": "Oversampled Wave Cannon is about to go off",
+      "rule": "Finish the last steps onto your spot. Monitors face so their beam points away from the party.",
+      "tolerance": 2.0,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TopP3MonitorsAi",
+        "time": 21.099998,
+        "line": 57
+      },
+      "title": "Main tank returns to Omega",
+      "cue": "Oversampled Wave Cannon resolves",
+      "rule": "Everyone else holds.",
+      "roles": {
+        "MainTank": {
+          "rule": "Run back next to Omega, just north of the middle, to pick it up."
+        }
+      },
+      "tolerance": 2.0,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TopP3MonitorsAi",
+        "time": 24.199999,
+        "line": 58
+      },
+      "title": "Main tank pulls Omega north",
+      "cue": "Omega is picked up",
+      "rule": "Everyone else holds.",
+      "roles": {
+        "MainTank": {
+          "rule": "Drag Omega north onto A."
+        }
+      },
+      "tolerance": 2.0,
+      "skip": false
+    }
+  ],
+  "toolbox": {
+    "planId": "736282987145761",
+    "roleMap": {
+      "OffTank": "tank1",
+      "MainTank": "tank2",
+      "RegenHealer": "healer1",
+      "ShieldHealer": "healer2",
+      "PhysRangedDps": "dps1",
+      "MeleeDpsA": "dps2",
+      "MeleeDpsB": "dps3",
+      "CasterDps": "dps4"
+    },
+    "steps": {
+      "TopP3MonitorsAi@1.3": 1
+    },
+    "exampleSeed": 1,
+    "residual": 3.198228
+  },
+  "draft": true
+}

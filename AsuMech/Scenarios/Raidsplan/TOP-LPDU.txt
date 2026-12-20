@@ -50,10 +50,13 @@ Full overview macro (role icons in the original were Discord emoji and did not s
 ------------------------------------------------------------------------
 P1: Omega
 ------------------------------------------------------------------------
-@scenarios: -
+@scenarios: TopP1ProgramLoopScenario
+@strat: LPDU
 Raidplan
   https://raidplan.io/plan/7gDX3dkkPX1kO9u2
   - Program Loop: CW priority > M1 - M2 - MT - OT - R1 - R2 - H1 - H2 < CCW priority.
+@scenarios: -
+@strat: -
   - Pantokrator: north group MT > M1 > R1 > H1; south group OT > M2 > R2 > H2.
   - Post-7.0 with a PLD: tanks split and kitchen-sink the tankbusters, MT NW, OT NE.
 
@@ -80,14 +83,16 @@ P3: Final Omega
 ------------------------------------------------------------------------
 @scenarios: -
   - Intermission: healers shield before spreading. P3: the tank takes heavy autos; mit properly, healers look after the MT.
+@scenarios: TopP3IntermissionScenario
+@strat: LPDU
 Transition
   https://raidplan.io/plan/46r495ZATq3kCqz1
 @scenarios: TopP3HelloWorldScenario
 @strat: LPDU
 Hello World
   https://ff14.toolboxgaming.space/?id=702399575985961&preview=1
-@scenarios: -
-@strat: -
+@scenarios: TopP3MonitorsScenario
+@strat: LPDU
 Monitors
   https://ff14.toolboxgaming.space/?id=736282987145761&preview=1
 
@@ -136,6 +141,8 @@ Far glitch
 P6: Alpha Omega
 ------------------------------------------------------------------------
 @scenarios: -
+@scenarios: TopP6AlphaOmegaScenario
+@strat: LPDU
 Raidplan (spreads for Wave Cannon 1, Wave Cannon 2 and meteors)
   https://raidplan.io/plan/mh3bX4KJ9d8rT9nk
   - Cosmo Memory: party starts in front of C, MT between A and middle, OT outside around B (away from the party).
