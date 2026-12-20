@@ -570,17 +570,29 @@ public class TeaP4PerfectAlexanderScenarioTests
         Assert.That(Deaths(run), dies ? Is.EqualTo(Death(RegenHealer, ActionId.OrdainedStillnessFail)) : Is.Empty, run.ToString);
     }
 
-    // Turning on the spot counts as moving: a quarter turn a second before the check breaks it, one
-    // 2.2s before doesn't, as a real 177-degree turn 2.18s before passed.
-    [TestCase(1.0f, true)]
-    [TestCase(2.2f, false)]
-    public void TurningOnTheSpotInStillnessWindowKills(float beforeTheCheck, bool dies)
+    // Turning on the spot, as a right-click camera drag does, is not a step: a half turn at any point of
+    // the window passes.
+    [TestCase(1.9f)]
+    [TestCase(1.0f)]
+    [TestCase(0.1f)]
+    public void TurningOnTheSpotInStillnessWindowIsFine(float beforeTheCheck)
     {
         var run = Stillness(RegenHealer, p =>
         {
-            if (p.Crossed(StillnessCheck - beforeTheCheck)) p.Member(RegenHealer)!.SetRotation(p.Member(RegenHealer)!.Rotation + MathF.PI / 2f);
+            if (p.Crossed(StillnessCheck - beforeTheCheck)) p.Member(RegenHealer)!.SetRotation(p.Member(RegenHealer)!.Rotation + MathF.PI);
         }, new Takeover(31.8f, null));
-        Assert.That(Deaths(run), dies ? Is.EqualTo(Death(RegenHealer, ActionId.OrdainedStillnessFail)) : Is.Empty, run.ToString);
+        Assert.That(Deaths(run), Is.Empty, run.ToString);
+    }
+
+    // A tenth of a yalm a second before the check is still a step.
+    [Test]
+    public void ATenthOfAYalmInStillnessWindowKills()
+    {
+        var run = Stillness(RegenHealer, p =>
+        {
+            if (p.Crossed(StillnessCheck - 1f)) p.Member(RegenHealer)!.SetPosition(p.Member(RegenHealer)!.Position + new Vector3(0.1f, 0, 0));
+        }, new Takeover(31.8f, null));
+        Assert.That(Deaths(run), Is.EqualTo(Death(RegenHealer, ActionId.OrdainedStillnessFail)), run.ToString);
     }
 
     // Holding a direction keeps the player walking as far as the game can tell, though a wall or a

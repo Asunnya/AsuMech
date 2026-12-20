@@ -744,7 +744,7 @@ public static class TeaActions
     {
         Effects = [Damage(Lethal)],
         Timing = new() { DamageDelay = 0.6f },
-        DeathExplanation = "moved or turned during Ordained Stillness",
+        DeathExplanation = "moved during Ordained Stillness",
     };
 
     public static readonly EnemyAction DivineRetributionLight = new(ActionId.DivineRetributionLight)
