@@ -138,12 +138,18 @@ All using default NA pf strats unless noted otherwise:
     - P5 Paradise Lost (enrage)
 - The Omega Protocol (Ultimate)
     - P1 Program Loop _by [Evernow](https://github.com/Evernow)_
+      - NA, NA (automarkers)
+      - LPDU, LPDU (automarkers) _by [Venti](https://github.com/taningereksizisler)_
     - P2 Party Synergy
       - NA pf
       - LPDU _by [Quantumlyy](https://github.com/Quantumlyy)_
     - P3 Intermission _by [Evernow](https://github.com/Evernow)_
+      - NA, NA (automarkers)
+      - LPDU, LPDU (automarkers) _by [Venti](https://github.com/taningereksizisler)_
     - P3 Hello World _by [Evernow](https://github.com/Evernow)_
     - P3 Monitors _by [Evernow](https://github.com/Evernow)_
+      - NA, NA (automarkers)
+      - LPDU, LPDU (automarkers) _by [Venti](https://github.com/taningereksizisler)_
     - P4 Blue Screen _by [Evernow](https://github.com/Evernow)_
     - P5 Delta
       - Standard
@@ -153,7 +159,9 @@ All using default NA pf strats unless noted otherwise:
       - Tuufless (Elemental) _by [AppleCronch](https://github.com/AppleCronch)_
     - P5 Omega
     - P6 Exasquares / Wave Cannon 2
-    - P6 Alpha Omega (whole phase, NAUR) _by [Evernow](https://github.com/Evernow)_
+    - P6 Alpha Omega (whole phase) _by [Evernow](https://github.com/Evernow)_
+      - NAUR
+      - LPDU _by [Venti](https://github.com/taningereksizisler)_
 - The Epic of Alexander (Ultimate) _by [Evernow](https://github.com/Evernow)_
     - P1 Living Liquid
     - Limit Cut
