@@ -52,7 +52,7 @@ public class RejectedPasswordTests
 
     // There's no password box to send the player to.
     [Test]
-    public void TheDefaultServerAskingSaysToUpdate()
+    public void ABuiltInServerAskingSaysToUpdate()
     {
         relay.RejectsPassword = true;
         client.Do(() => client.Multiplayer.HostSession(DefaultRelay.Url));

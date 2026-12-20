@@ -24,22 +24,47 @@ public class ConfigurationTests
         Assert.That(config.TokenForRelay(url), Is.EqualTo(expected));
     }
 
+    [Test]
+    public void EachBuiltInServerGetsOnlyItsOwnPassword()
+    {
+        var config = new Configuration();
+        Assert.That(config.TokenForRelay(DefaultRelay.Everscloset.Url), Is.EqualTo(""));
+        Assert.That(config.TokenForRelay(DefaultRelay.AsuMech.Url), Is.EqualTo(DefaultRecordingsRelay.Token));
+        Assert.That(config.TokenForRelay("relay.example.com"), Is.EqualTo(""));
+    }
+
     [TestCase("stale-password")]
     [TestCase("")]
-    public void SavedPasswordIsNeverSentToTheDefaultServer(string saved)
+    public void SavedPasswordIsNeverSentToABuiltInServer(string saved)
     {
-        var config = new Configuration { RelayAccessToken = saved, RelayTokenOrigin = Configuration.OriginOf(DefaultRelay.Url) };
-        Assert.That(config.TokenForRelay(DefaultRelay.Url), Is.EqualTo(""));
-        Assert.That(config.TokenForRelay(DefaultRelay.Address), Is.EqualTo(""), "the address typed as a custom server");
+        foreach (var builtIn in DefaultRelay.All)
+        {
+            var config = new Configuration { RelayAccessToken = saved, RelayTokenOrigin = Configuration.OriginOf(builtIn.Url) };
+            Assert.That(config.TokenForRelay(builtIn.Url), Is.EqualTo(builtIn.Token), builtIn.Name);
+            Assert.That(config.TokenForRelay(builtIn.Address), Is.EqualTo(builtIn.Token), $"{builtIn.Name}: the address typed as a custom server");
+        }
     }
 
     [Test]
     public void ActiveServerFollowsTheChoice()
     {
         var config = new Configuration { RelayServerUrl = " relay.example.com " };
-        Assert.That(config.ActiveRelayUrl(), Is.EqualTo(DefaultRelay.Url));
+        Assert.That(config.ActiveRelayUrl(), Is.EqualTo(DefaultRelay.Everscloset.Url), "the default");
+        config.BuiltInRelay = BuiltInRelayChoice.AsuMech;
+        Assert.That(config.ActiveRelayUrl(), Is.EqualTo(DefaultRelay.AsuMech.Url));
         config.UseCustomRelay = true;
         Assert.That(config.ActiveRelayUrl(), Is.EqualTo("relay.example.com"));
+        config.UseCustomRelay = false;
+        Assert.That(config.ActiveRelayUrl(), Is.EqualTo(DefaultRelay.AsuMech.Url), "the built-in pick survives a custom detour");
+    }
+
+    [Test]
+    public void ConfigSavedBeforeTheChoiceLandsOnTheDefaultUnlessCustom()
+    {
+        var builtIn = Newtonsoft.Json.JsonConvert.DeserializeObject<Configuration>("""{ "RelayServerUrl": "relay.example.com" }""")!;
+        Assert.That(builtIn.ActiveRelayUrl(), Is.EqualTo(DefaultRelay.Everscloset.Url));
+        var custom = Newtonsoft.Json.JsonConvert.DeserializeObject<Configuration>("""{ "RelayServerUrl": "relay.example.com", "UseCustomRelay": true }""")!;
+        Assert.That(custom.ActiveRelayUrl(), Is.EqualTo("relay.example.com"));
     }
 
     [Test]

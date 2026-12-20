@@ -119,12 +119,15 @@ public class Configuration : IPluginConfiguration
     public PickMemory Picks { get; set; } = new();
 
     // The player's own multiplayer server (see AsuMech.Relay.Host/README.md), used instead of
-    // DefaultRelay while UseCustomRelay is on. Kept while the default is picked, so switching
+    // the built-in one while UseCustomRelay is on. Kept while a built-in one is picked, so switching
     // back doesn't mean typing it again.
     public string RelayServerUrl { get; set; } = "";
     public bool UseCustomRelay { get; set; }
+    public BuiltInRelayChoice BuiltInRelay { get; set; } = BuiltInRelayChoice.Everscloset;
 
-    public string ActiveRelayUrl() => UseCustomRelay ? RelayServerUrl.Trim() : DefaultRelay.Url;
+    public BuiltInRelay ChosenBuiltInRelay => DefaultRelay.Of(BuiltInRelay);
+
+    public string ActiveRelayUrl() => UseCustomRelay ? RelayServerUrl.Trim() : ChosenBuiltInRelay.Url;
 
     // The servers the active one is grouped with (RelayGroups), as its /info last listed them, so
     // the others stay reachable while it's down. RelayGroupOrigin: the server that listed them.
@@ -146,13 +149,13 @@ public class Configuration : IPluginConfiguration
     {
         // A password saved before it was tied to a relay belongs to the one saved alongside it.
         if (RelayTokenOrigin.Length == 0 && RelayAccessToken.Length != 0) RelayTokenOrigin = OriginOf(RelayServerUrl);
-        // The default server takes no password, so one saved for its address isn't sent.
-        if (IsDefaultRelay(url)) return "";
+        // A built-in server only ever gets its own token, so one saved for its address isn't sent.
+        if (DefaultRelay.ForUrl(url) is { } builtIn) return builtIn.Token;
         var origin = OriginOf(url);
         return origin.Length != 0 && origin == RelayTokenOrigin ? RelayAccessToken : "";
     }
 
-    public static bool IsDefaultRelay(string url) => OriginOf(url) == OriginOf(DefaultRelay.Url);
+    public static bool IsBuiltInRelay(string url) => DefaultRelay.ForUrl(url) != null;
 
     public static string OriginOf(string url)
     {

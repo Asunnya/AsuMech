@@ -468,16 +468,19 @@ public class ConfigWindow : Window, IDisposable
             !valid ? null : ask ? RelayServerStatus.Of(activeUrl) : RelayServerStatus.Known(activeUrl);
         var needsPassword = status?.RequiresPassword ?? false;
 
-        if (ImGui.RadioButton("Default server", !configuration.UseCustomRelay)) UseCustomRelay(false);
-        if (!configuration.UseCustomRelay)
+        foreach (var builtIn in DefaultRelay.All)
         {
-            if (status is { } defaultStatus)
+            var picked = !configuration.UseCustomRelay && configuration.BuiltInRelay == builtIn.Choice;
+            var label = builtIn.Choice == BuiltInRelayChoice.Everscloset ? $"{builtIn.Name} (default)" : builtIn.Name;
+            if (ImGui.RadioButton($"{label}###relay{builtIn.Choice}", picked)) UseBuiltInRelay(builtIn.Choice);
+            if (!picked) continue;
+            if (status is { } builtInStatus)
             {
                 ImGui.SameLine();
-                MultiplayerUi.DrawServerStatus(defaultStatus.State);
+                MultiplayerUi.DrawServerStatus(builtInStatus.State);
             }
             ImGui.Indent();
-            DrawLocations(DefaultRelay.Location);
+            DrawLocations(builtIn.Location);
             DrawHostOn();
             ImGui.Unindent();
         }
@@ -502,7 +505,7 @@ public class ConfigWindow : Window, IDisposable
         if (!valid && !string.IsNullOrWhiteSpace(customRelayUrl))
             ImGui.TextColored(MultiplayerUi.BadColor, "Doesn't look like a valid server address.");
         DrawLocations(null);
-        if (needsPassword && !Configuration.IsDefaultRelay(activeUrl)) DrawPassword();
+        if (needsPassword && !Configuration.IsBuiltInRelay(activeUrl)) DrawPassword();
         DrawHostOn();
         MultiplayerUi.DrawLink("How to run your own server", MultiplayerUi.RelayReadmeUrl);
         ImGui.Unindent();
@@ -561,6 +564,12 @@ public class ConfigWindow : Window, IDisposable
         configuration.UseCustomRelay = custom;
         configuration.Save();
         relayPassword = configuration.TokenForRelay(configuration.ActiveRelayUrl());
+    }
+
+    private void UseBuiltInRelay(BuiltInRelayChoice choice)
+    {
+        configuration.BuiltInRelay = choice;
+        UseCustomRelay(false);
     }
 
     private void DrawPassword()

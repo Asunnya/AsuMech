@@ -93,6 +93,20 @@ public class RelayGroupsTests
         Assert.That(RelayGroups.Known, "but its answer is known: a single location");
     }
 
+    [Test]
+    public void SwitchingBuiltInServerDropsTheOthersList()
+    {
+        var config = new Configuration();
+        DalamudServices.Install(nameof(Plugin.Config), config);
+        var info = new RelayInfo(RelayWire.Version, false, 0, [new(0, DefaultRelay.Everscloset.Url, DefaultRelay.Everscloset.Location), new(1, "wss://de.example.com", "EU Central (Germany)")]) { Encrypted = true };
+        RelayGroups.Learn(DefaultRelay.Everscloset.Url, info);
+        Assert.That(RelayGroups.Current?.Members, Has.Length.EqualTo(2));
+
+        config.BuiltInRelay = BuiltInRelayChoice.AsuMech;
+        Assert.That(RelayGroups.Current, Is.Null, "another server's list doesn't apply");
+        Assert.That(RelayGroups.Known, Is.False);
+    }
+
     [TestCase("203.0.113.9", true)]
     [TestCase("2001:db8::1", true)]
     [TestCase("127.0.0.1", false)]

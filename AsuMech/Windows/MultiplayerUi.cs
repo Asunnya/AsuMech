@@ -161,7 +161,7 @@ internal sealed class MultiplayerUi
         var detailX = ImGui.GetCursorPosX();
         if (valid)
         {
-            ImGui.TextUnformatted(config.UseCustomRelay ? url : "Default server");
+            ImGui.TextUnformatted(config.UseCustomRelay ? url : config.ChosenBuiltInRelay.Name);
             ImGui.SameLine();
             DrawServerStatus(state);
         }
@@ -171,13 +171,13 @@ internal sealed class MultiplayerUi
         if (ImGui.IsItemHovered()) ImGui.SetTooltip("Choose the server in Settings.");
         ImGui.SetCursorPosX(detailX);
         if (group is not null) DrawHostTarget(group);
-        else ImGui.TextDisabled(config.UseCustomRelay ? "Custom server" : DefaultRelay.Location);
+        else ImGui.TextDisabled(config.UseCustomRelay ? "Custom server" : config.ChosenBuiltInRelay.Location);
 
         if (!valid) return "Enter your server's address in Settings first.";
         if (!needsPassword || config.TokenForRelay(url).Length != 0) return null;
-        // Settings has no password box for the default server.
-        var passwordMissing = Configuration.IsDefaultRelay(url)
-            ? RelayPasswordRejectedException.DefaultServerMessage
+        // Settings has no password box for a built-in server.
+        var passwordMissing = Configuration.IsBuiltInRelay(url)
+            ? RelayPasswordRejectedException.BuiltInServerMessage
             : "This server needs a password. Enter it in Settings.";
         ImGui.TextColored(WarnColor, passwordMissing);
         return passwordMissing;
@@ -255,7 +255,7 @@ internal sealed class MultiplayerUi
             if (ImGui.IsItemHovered())
                 ImGui.SetTooltip(Plugin.Config.UseCustomRelay
                     ? "Copy the session code. Others join with it and your server's address."
-                    : "Copy the session code. Anyone on the default server can join with it.");
+                    : $"Copy the session code. Anyone on {Plugin.Config.ChosenBuiltInRelay.Name} can join with it.");
         }
         else
         {
