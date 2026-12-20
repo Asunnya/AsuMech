@@ -42,6 +42,16 @@ public class UwuP3TitanGaolsScenarioTests
     public void TheDrillIsLeftOutOfTheWholePhase()
         => Assert.That(((IScenario)new UwuP3TitanGaolsScenario()).InWholeRun, Is.False);
 
+    // The fight reveals Titan with his landing cast; the drill skips it, so it must spawn him shown.
+    [TestCase(typeof(UwuP3TitanGaolsScenario), "Visible")]
+    [TestCase(typeof(UwuP3TitanScenario), "HiddenUntilShown")]
+    public void TitanSpawnsShownOnlyWhenTheLandingIsSkipped(System.Type scenario, string visibility)
+    {
+        var rows = CastTimelines.SimRows(scenario, 0, 1, out _);
+        var spawn = rows.Single(r => r["kind"] == "spawn" && r["id"] == BNpcBaseId.Titan.ToString());
+        Assert.That(spawn["detail"], Does.Contain($"visibility={visibility} "));
+    }
+
     [Test]
     public void TitanRoarsAsHeWakes()
     {

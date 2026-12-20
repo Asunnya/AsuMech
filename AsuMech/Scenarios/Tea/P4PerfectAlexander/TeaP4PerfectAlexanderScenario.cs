@@ -42,10 +42,9 @@ public sealed class TeaP4PerfectAlexanderScenario : IMultiplayerReplayable, ISec
     // Moving: shifted this far within the last MotionWindow before the check.
     private const float MotionWindow = 0.3f;
     private const float MotionShift = 0.05f;
-    // Stillness fails a step, a turn, a press, a cast bar or an auto-attack swing in its last
-    // StillnessWindow. UNVERIFIED: where the window opens, between 2.06s and 1.5s before the check.
+    // Stillness fails a step, a press, a cast bar or an auto-attack swing in its last StillnessWindow;
+    // turning on the spot is fine. UNVERIFIED: where the window opens, between 2.06s and 1.5s before the check.
     private const float StillnessWindow = 2f;
-    private const float StillnessTurn = 0.035f;
     private const float TrackSeconds = 3f;
     private const float CloneSpeed = 6f;
     // A projection's death follows its fate's fx by this long; the beacon pair's sooner.
@@ -184,7 +183,7 @@ public sealed class TeaP4PerfectAlexanderScenario : IMultiplayerReplayable, ISec
     private (SimCharacter Target, float Until)? punishment;
     private readonly List<(PartyRole Beacon, IReadOnlyList<PartyRole> Followers, EnemyAction Retribution)> beaconBonds = [];
     private readonly List<SimCharacter> marchers = [];
-    private readonly Dictionary<PartyRole, List<(float At, Vector3 Position, float Rotation, bool Acted)>> tracks = new();
+    private readonly Dictionary<PartyRole, List<(float At, Vector3 Position, bool Acted)>> tracks = new();
     private readonly Vector3[] jumpLandings = new Vector3[4];
     private PartyRole tank;
     private bool headingHeld;
@@ -403,7 +402,7 @@ public sealed class TeaP4PerfectAlexanderScenario : IMultiplayerReplayable, ISec
         {
             if (party.Get(role) is not { } member) continue;
             if (!tracks.TryGetValue(role, out var track)) tracks[role] = track = [];
-            track.Add((now, member.Position, member.Rotation, ActedSinceLastTick(role, member)));
+            track.Add((now, member.Position, ActedSinceLastTick(role, member)));
             while (track.Count > 0 && track[0].At < now - TrackSeconds) track.RemoveAt(0);
         }
     }
@@ -775,8 +774,7 @@ public sealed class TeaP4PerfectAlexanderScenario : IMultiplayerReplayable, ISec
         escapeWatch = null;
     }
 
-    // Motion wants everyone moving as it lands; Stillness wants nobody moving, turning or acting for a
-    // while before.
+    // Motion wants everyone moving as it lands; Stillness wants nobody moving or acting for a while before.
     private void JudgeOrdained(bool motion)
     {
         foreach (var role in PerRole.All)
@@ -795,7 +793,7 @@ public sealed class TeaP4PerfectAlexanderScenario : IMultiplayerReplayable, ISec
         => member is SimPlayer { IsMoving: true } || Shift(role, MotionWindow) >= MotionShift;
 
     private bool Still(PartyRole role)
-        => Shift(role, StillnessWindow) < MotionShift && Turn(role, StillnessWindow) < StillnessTurn && !Acted(role, StillnessWindow);
+        => Shift(role, StillnessWindow) < MotionShift && !Acted(role, StillnessWindow);
 
     private bool Acted(PartyRole role, float window)
         => tracks.TryGetValue(role, out var track) && track.Any(s => s.At >= world.Events.Elapsed - window && s.Acted);
@@ -806,14 +804,6 @@ public sealed class TeaP4PerfectAlexanderScenario : IMultiplayerReplayable, ISec
         var since = world.Events.Elapsed - window;
         var last = track[^1].Position;
         return track.Where(s => s.At >= since).Select(s => Vector3.Distance(s.Position, last)).DefaultIfEmpty(0f).Max();
-    }
-
-    private float Turn(PartyRole role, float window)
-    {
-        if (!tracks.TryGetValue(role, out var track) || track.Count == 0) return 0f;
-        var since = world.Events.Elapsed - window;
-        var last = track[^1].Rotation;
-        return track.Where(s => s.At >= since).Select(s => MathF.Abs(MathF.IEEERemainder(s.Rotation - last, MathF.Tau))).DefaultIfEmpty(0f).Max();
     }
 
     // -- Optical Sight -----------------------------------------------------------------------
