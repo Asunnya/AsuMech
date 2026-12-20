@@ -20,7 +20,7 @@
       "key": {
         "cls": "M11sOrbitalOmenAi",
         "time": 0.3,
-        "line": 30
+        "line": 31
       },
       "title": "After the Tyrant appears",
       "cue": "the Tyrant appears",
@@ -40,7 +40,7 @@
       "key": {
         "cls": "M11sOrbitalOmenAi",
         "time": 12.12,
-        "line": 31
+        "line": 32
       },
       "title": "After Great Wall of Fire hits you",
       "cue": "Great Wall of Fire hits you",
@@ -52,7 +52,7 @@
       "key": {
         "cls": "M11sOrbitalOmenAi",
         "time": 15.320001,
-        "line": 32
+        "line": 33
       },
       "title": "After Great Wall of Fire hits you",
       "cue": "Great Wall of Fire hits you",
@@ -63,8 +63,20 @@
     {
       "key": {
         "cls": "M11sOrbitalOmenAi",
+        "time": 16.119999,
+        "line": 34
+      },
+      "title": "After the first wall explodes",
+      "cue": "the first wall explodes",
+      "rule": "Go back to 5m north of the centre, so the Tyrant faces north for Fire and Fury.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "M11sOrbitalOmenAi",
         "time": 29.81,
-        "line": 33
+        "line": 35
       },
       "title": "After Orbital Omen cast starts",
       "cue": "Orbital Omen cast starts",
@@ -76,7 +88,7 @@
       "key": {
         "cls": "M11sOrbitalOmenAi",
         "time": 34.35,
-        "line": 34
+        "line": 36
       },
       "title": "After Orbital Omen resolves",
       "cue": "Orbital Omen resolves",
@@ -88,7 +100,7 @@
       "key": {
         "cls": "M11sOrbitalOmenAi",
         "time": 35.859997,
-        "line": 35
+        "line": 37
       },
       "title": "After Orbital Omen resolves",
       "cue": "Orbital Omen resolves",
