@@ -9,7 +9,7 @@ using static AsuMech.Scenarios.Fru.P2DiamondDust.FruP2DiamondDustState;
 
 namespace AsuMech.Scenarios.Fru.P2DiamondDust;
 
-public sealed class FruP2DiamondDustAi(FruP2DiamondDustRim rim) : IScenarioAi<FruP2DiamondDustState>
+public sealed class FruP2DiamondDustAi(FruP2DiamondDustAi.Layout rim) : IScenarioAi<FruP2DiamondDustState>
 {
     public string Name => rim.Name;
     public string Group => rim.Group;
@@ -108,7 +108,7 @@ public sealed class FruP2DiamondDustAi(FruP2DiamondDustRim rim) : IScenarioAi<Fr
         return clearance;
     }
 
-    private FruP2DiamondDustRimWalk RimWalk(PartyRole role)
+    private RimSteps RimWalk(PartyRole role)
         => rim.WalkByOctantsClockwiseToShiva(((state.MirrorOctant - KnockbackOctant(role)) % 8 + 8) % 8);
 
     private Vector3 HolySpot(PartyRole role, int step)
@@ -205,4 +205,42 @@ public sealed class FruP2DiamondDustAi(FruP2DiamondDustRim rim) : IScenarioAi<Fr
 
     private static IAiMove ByRole(Func<PartyRole, Vector3?> at)
         => AiMove.Create(Enum.GetValues<PartyRole>().Select(role => at(role) is { } p ? new Vector2(p.X, p.Z) : (Vector2?)null).ToArray()).NaturalOrder();
+
+    public readonly record struct RimSteps(float Start, float PerPuddle, float ToPreIce);
+
+    public sealed record Layout(
+        string Name,
+        string Group,
+        Func<int, RimSteps> WalkByOctantsClockwiseToShiva,
+        Func<float, Vector3> PreIceSpotAtOctant,
+        bool SlidesBackOnceTheEarlyPuddlesFade)
+    {
+        private const float WidestOctantsBetweenPuddles = 0.625f;
+        private const float HolyRimRadius = 18f;
+        private const float PreIceRadius = 17f;
+
+        public static Layout PartnerSwap { get; } = new("NA · Partner Swap", "NA", AwayFromShiva,
+            octant => Point(octant, HolyRimRadius) * (PreIceRadius / HolyRimRadius), SlidesBackOnceTheEarlyPuddlesFade: false);
+
+        public static Layout Lpdu { get; } = new("EU · LPDU", "EU", ClockwiseUnlessShivaIsNext,
+            octant => Point(octant, PreIceRadius), SlidesBackOnceTheEarlyPuddlesFade: true);
+
+        private static RimSteps AwayFromShiva(int octantsClockwiseToShiva) => octantsClockwiseToShiva switch
+        {
+            0 or 4 => new(1f / 3, 0.5f, 2.5f),
+            1 or 2 or 3 => new(0, -0.5f, -2),
+            _ => new(0, 0.5f, 2),
+        };
+
+        private static RimSteps ClockwiseUnlessShivaIsNext(int octantsClockwiseToShiva)
+        {
+            var whole = octantsClockwiseToShiva switch
+            {
+                1 => -2,
+                2 or 5 or 6 => 2,
+                _ => 3,
+            };
+            return new(0, Math.Sign(whole) * MathF.Min(MathF.Abs(whole) / (float)HolyWaves, WidestOctantsBetweenPuddles), whole);
+        }
+    }
 }

@@ -8,7 +8,7 @@ using static AsuMech.Scenarios.Fru.P5ParadiseRegained.FruP5ParadiseRegainedState
 
 namespace AsuMech.Scenarios.Fru.P5ParadiseRegained;
 
-public sealed class FruP5ParadiseRegainedAi(FruP5ParadiseRegainedLayout layout) : IScenarioAi<FruP5ParadiseRegainedState>
+public sealed class FruP5ParadiseRegainedAi(FruP5ParadiseRegainedAi.Layout layout) : IScenarioAi<FruP5ParadiseRegainedState>
 {
     public string Name => layout.Name;
     public string Group => layout.Group;
@@ -96,4 +96,29 @@ public sealed class FruP5ParadiseRegainedAi(FruP5ParadiseRegainedLayout layout) 
 
     private static IAiMove ByRole(Func<PartyRole, Vector3?> at)
         => AiMove.Create(Enum.GetValues<PartyRole>().Select(role => at(role) is { } p ? new Vector2(p.X, p.Z) : (Vector2?)null).ToArray()).NaturalOrder();
+
+    public sealed record Layout(
+        string Name,
+        string Group,
+        float FirstTowerHealerDepthLightFirst,
+        float FirstTowerHealerDepthDarkFirst,
+        Vector3 SecondTowerMelee,
+        Vector3 SecondTowerRanged)
+    {
+        public static readonly Layout Na = new(
+            "H first / M1-R1 NW / M2-R2 NE; lines T-M-R-H", "NA",
+            FirstTowerHealerDepthLightFirst: 7f,
+            FirstTowerHealerDepthDarkFirst: 7f,
+            SecondTowerMelee: new(5f, 0f, -4.5f),
+            SecondTowerRanged: new(5.2f, 0f, -4.7f));
+
+        public static readonly Layout Lpdu = new(
+            "EU · LPDU", "EU",
+            FirstTowerHealerDepthLightFirst: 5.5f,
+            FirstTowerHealerDepthDarkFirst: 8.5f,
+            SecondTowerMelee: new(5.16f, 0f, -5.5f),
+            SecondTowerRanged: new(5.66f, 0f, -5.8f));
+
+        public float FirstTowerHealerDepth(bool darkFirst) => darkFirst ? FirstTowerHealerDepthDarkFirst : FirstTowerHealerDepthLightFirst;
+    }
 }

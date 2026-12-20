@@ -7,7 +7,7 @@ namespace AsuMech.Tests;
 
 public class FruP2MirrorMirrorLayoutTests
 {
-    private static readonly FruP2MirrorMirrorLayout Lpdu = FruP2MirrorMirrorLayout.Lpdu;
+    private static readonly FruP2MirrorMirrorAi.Layout Lpdu = FruP2MirrorMirrorAi.Layout.Lpdu;
     private static readonly Vector3 MeleeRed = new(1, 0, 0);
     private static readonly Vector3 RangedRed = new(0, 0, 1);
 

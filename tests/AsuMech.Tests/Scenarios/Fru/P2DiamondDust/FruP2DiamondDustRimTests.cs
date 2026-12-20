@@ -14,7 +14,7 @@ public class FruP2DiamondDustRimTests
     [TestCase(7, 3f)]
     public void LpduWalksClockwiseUnlessShivaIsOneMarkerClockwise(int octantsClockwiseToShiva, float octantsWalked)
     {
-        var walk = FruP2DiamondDustRim.Lpdu.WalkByOctantsClockwiseToShiva(octantsClockwiseToShiva);
+        var walk = FruP2DiamondDustAi.Layout.Lpdu.WalkByOctantsClockwiseToShiva(octantsClockwiseToShiva);
         Assert.Multiple(() =>
         {
             Assert.That(walk.Start, Is.Zero);
@@ -26,5 +26,5 @@ public class FruP2DiamondDustRimTests
 
     [Test]
     public void LpduKeepsItsNameAndGroup()
-        => Assert.That((FruP2DiamondDustRim.Lpdu.Name, FruP2DiamondDustRim.Lpdu.Group), Is.EqualTo(("EU · LPDU", "EU")));
+        => Assert.That((FruP2DiamondDustAi.Layout.Lpdu.Name, FruP2DiamondDustAi.Layout.Lpdu.Group), Is.EqualTo(("EU · LPDU", "EU")));
 }

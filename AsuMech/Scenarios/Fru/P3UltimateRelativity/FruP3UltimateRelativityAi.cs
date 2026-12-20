@@ -8,15 +8,15 @@ using static AsuMech.Scenarios.Fru.P3UltimateRelativity.FruP3UltimateRelativityS
 
 namespace AsuMech.Scenarios.Fru.P3UltimateRelativity;
 
-public sealed class FruP3UltimateRelativityAi(FruP3UltimateRelativityPriority priority) : IScenarioAi<FruP3UltimateRelativityState>
+public sealed class FruP3UltimateRelativityAi(FruP3UltimateRelativityAi.Layout priority) : IScenarioAi<FruP3UltimateRelativityState>
 {
     public string Name => priority.Name;
     public string Group => priority.Group;
 
     private const float S = 1f / 2.358f;
 
-    public FruP3UltimateRelativityAi() : this(FruP3UltimateRelativityPriority.Na) { }
-    public static FruP3UltimateRelativityAi Lpdu => new(FruP3UltimateRelativityPriority.Lpdu);
+    public FruP3UltimateRelativityAi() : this(Layout.Na) { }
+    public static FruP3UltimateRelativityAi Lpdu => new(Layout.Lpdu);
 
     private FruP3UltimateRelativityState state = null!;
 
@@ -98,4 +98,15 @@ public sealed class FruP3UltimateRelativityAi(FruP3UltimateRelativityPriority pr
 
     private static IAiMove ByRole(Func<PartyRole, Vector3?> at)
         => AiMove.Create(Enum.GetValues<PartyRole>().Select(role => at(role) is { } p ? new Vector2(p.X, p.Z) : (Vector2?)null).ToArray()).NaturalOrder();
+
+    public sealed record Layout(string Name, string Group, PartyRole[] ShortDpsWestFirst, PartyRole[] LongSupportWestFirst)
+    {
+        public static readonly Layout Na = new("NA", "NA",
+            [PartyRole.CasterDps, PartyRole.PhysRangedDps, PartyRole.MeleeDpsA, PartyRole.MeleeDpsB],
+            [PartyRole.ShieldHealer, PartyRole.RegenHealer, PartyRole.MainTank, PartyRole.OffTank]);
+
+        public static readonly Layout Lpdu = new("EU · LPDU", "EU",
+            [PartyRole.PhysRangedDps, PartyRole.MeleeDpsA, PartyRole.MeleeDpsB, PartyRole.CasterDps],
+            [PartyRole.RegenHealer, PartyRole.MainTank, PartyRole.OffTank, PartyRole.ShieldHealer]);
+    }
 }

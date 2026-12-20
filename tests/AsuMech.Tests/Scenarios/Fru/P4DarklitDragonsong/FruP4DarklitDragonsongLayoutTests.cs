@@ -17,11 +17,11 @@ public class FruP4DarklitDragonsongLayoutTests
 
     [Test]
     public void NaSeatsTheRolledLineupAsIs()
-        => Assert.That(FruP4DarklitDragonsongLayout.Na.Seats(Rolled), Is.EqualTo(Rolled));
+        => Assert.That(FruP4DarklitDragonsongAi.Layout.Na.Seats(Rolled), Is.EqualTo(Rolled));
 
     [Test]
     public void LpduSeatsTheHealersPartnersSouthAndFreeSupportsWestDpsEast()
-        => Assert.That(FruP4DarklitDragonsongLayout.Lpdu.Seats(Rolled), Is.EqualTo(new[]
+        => Assert.That(FruP4DarklitDragonsongAi.Layout.Lpdu.Seats(Rolled), Is.EqualTo(new[]
         {
             RegenHealer, MainTank, CasterDps, PhysRangedDps,
             ShieldHealer, MeleeDpsB, MeleeDpsA, OffTank,
@@ -30,7 +30,7 @@ public class FruP4DarklitDragonsongLayoutTests
     [Test]
     public void LpduSpreadsFreeSupportsWestAndFreeDpsEastForSpiritTaker()
     {
-        var layout = FruP4DarklitDragonsongLayout.Lpdu;
+        var layout = FruP4DarklitDragonsongAi.Layout.Lpdu;
         var seats = layout.Seats(Rolled);
         Assert.Multiple(() =>
         {
@@ -44,7 +44,7 @@ public class FruP4DarklitDragonsongLayoutTests
     [Test]
     public void LpduLinesUpHealersNorthTanksWestDpsSouthEast()
     {
-        var lineup = FruP4DarklitDragonsongLayout.Lpdu.Lineup;
+        var lineup = FruP4DarklitDragonsongAi.Layout.Lpdu.Lineup;
         Assert.Multiple(() =>
         {
             foreach (var healer in new[] { RegenHealer, ShieldHealer })

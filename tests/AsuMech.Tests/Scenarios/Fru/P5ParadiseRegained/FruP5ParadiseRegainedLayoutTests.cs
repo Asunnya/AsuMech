@@ -8,7 +8,7 @@ public class FruP5ParadiseRegainedLayoutTests
     [Test]
     public void LpduHealersStandDeepOnDarkFirstAndShallowOnLightFirst()
     {
-        var lpdu = FruP5ParadiseRegainedLayout.Lpdu;
+        var lpdu = FruP5ParadiseRegainedAi.Layout.Lpdu;
         Assert.Multiple(() =>
         {
             Assert.That(lpdu.FirstTowerHealerDepth(darkFirst: true), Is.EqualTo(8.5f));
@@ -19,14 +19,14 @@ public class FruP5ParadiseRegainedLayoutTests
     [Test]
     public void NaHealersStandAtTheSameDepthEitherWay()
     {
-        var na = FruP5ParadiseRegainedLayout.Na;
+        var na = FruP5ParadiseRegainedAi.Layout.Na;
         Assert.That(na.FirstTowerHealerDepth(darkFirst: true), Is.EqualTo(na.FirstTowerHealerDepth(darkFirst: false)).And.EqualTo(7f));
     }
 
     [Test]
     public void LpduDpsTakeTheSecondTowerNearerItsNorthEdge()
     {
-        var (na, lpdu) = (FruP5ParadiseRegainedLayout.Na, FruP5ParadiseRegainedLayout.Lpdu);
+        var (na, lpdu) = (FruP5ParadiseRegainedAi.Layout.Na, FruP5ParadiseRegainedAi.Layout.Lpdu);
         Assert.Multiple(() =>
         {
             Assert.That(lpdu.SecondTowerMelee, Is.EqualTo(new Vector3(5.16f, 0f, -5.5f)));

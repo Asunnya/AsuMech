@@ -23,7 +23,7 @@ public sealed class FruP4DarklitDragonsongScenario : IMultiplayerReplayable
     public float BgmSecondsAtStart => 9.25f;
     public bool SupportsMultiplayer => true;
 
-    public IReadOnlyList<IScenarioAi> AiStrats => [new FruP4DarklitDragonsongAi(FruP4DarklitDragonsongLayout.Na, playerBaitsSomberDance: false), new FruP4DarklitDragonsongAi(FruP4DarklitDragonsongLayout.Na, playerBaitsSomberDance: true), new FruP4DarklitDragonsongJpAi(), new FruP4DarklitDragonsongAi(FruP4DarklitDragonsongLayout.Lpdu, playerBaitsSomberDance: false), new FruP4DarklitDragonsongAi(FruP4DarklitDragonsongLayout.Lpdu, playerBaitsSomberDance: true)];
+    public IReadOnlyList<IScenarioAi> AiStrats => [new FruP4DarklitDragonsongAi(FruP4DarklitDragonsongAi.Layout.Na, playerBaitsSomberDance: false), new FruP4DarklitDragonsongAi(FruP4DarklitDragonsongAi.Layout.Na, playerBaitsSomberDance: true), new FruP4DarklitDragonsongJpAi(), new FruP4DarklitDragonsongAi(FruP4DarklitDragonsongAi.Layout.Lpdu, playerBaitsSomberDance: false), new FruP4DarklitDragonsongAi(FruP4DarklitDragonsongAi.Layout.Lpdu, playerBaitsSomberDance: true)];
 
     public void DrawSettings() => settingsWindow.Draw();
     public object SettingsOverrides => settingsWindow.Overrides;

@@ -6,7 +6,7 @@ namespace AsuMech.Tests;
 
 public class FruP1FallOfFaithLayoutTests
 {
-    private static readonly FruP1FallOfFaithLayout Lpdu = FruP1FallOfFaithLayout.NorthSouth;
+    private static readonly FruP1FallOfFaithAi.Layout Lpdu = FruP1FallOfFaithAi.Layout.NorthSouth;
 
     [Test]
     public void TheNorthSouthCongaRunsSupportsThenDps()

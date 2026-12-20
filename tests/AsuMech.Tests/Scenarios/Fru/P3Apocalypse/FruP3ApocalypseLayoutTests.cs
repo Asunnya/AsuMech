@@ -2,7 +2,7 @@ using AsuMech.Scenarios.Fru.P3Apocalypse;
 
 namespace AsuMech.Tests;
 
-public class FruP3ApocalypseLayoutTests
+public class FruP3ApocalypseJpLayoutTests
 {
     private static readonly int[] RedAndPurpleSpokes = [5, 6, 7, 0];
 
@@ -11,8 +11,8 @@ public class FruP3ApocalypseLayoutTests
         [Range(0, 3)] int rotation, [Values] bool clockwise)
     {
         var state = FruP3ApocalypseState.FromNetworkReplay([0, 0, 1, 1, 2, 2, 3, 3], rotation, clockwise)!;
-        var supports = FruP3ApocalypseLayout.LastToExplodeOnTheGroupsWaymarkColors(state, supports: true);
-        var dps = FruP3ApocalypseLayout.LastToExplodeOnTheGroupsWaymarkColors(state, supports: false);
+        var supports = FruP3ApocalypseJpAi.Layout.LastToExplodeOnTheGroupsWaymarkColors(state, supports: true);
+        var dps = FruP3ApocalypseJpAi.Layout.LastToExplodeOnTheGroupsWaymarkColors(state, supports: false);
         Assert.Multiple(() =>
         {
             Assert.That(RedAndPurpleSpokes, Does.Contain(supports));
@@ -24,7 +24,7 @@ public class FruP3ApocalypseLayoutTests
     [Test]
     public void LpduKeepsItsBoxesAndItsMainTankBaitAcrossTheCenter()
     {
-        var lpdu = FruP3ApocalypseLayout.Lpdu;
+        var lpdu = FruP3ApocalypseJpAi.Layout.Lpdu;
         Assert.Multiple(() =>
         {
             Assert.That((lpdu.Name, lpdu.Group), Is.EqualTo(("EU · LPDU", "EU")));

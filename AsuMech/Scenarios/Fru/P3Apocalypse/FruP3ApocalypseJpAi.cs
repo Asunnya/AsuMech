@@ -9,13 +9,13 @@ using static AsuMech.Scenarios.Fru.P3Apocalypse.FruP3ApocalypseState;
 
 namespace AsuMech.Scenarios.Fru.P3Apocalypse;
 
-public sealed class FruP3ApocalypseJpAi(FruP3ApocalypseLayout layout) : IScenarioAi<FruP3ApocalypseState>
+public sealed class FruP3ApocalypseJpAi(FruP3ApocalypseJpAi.Layout layout) : IScenarioAi<FruP3ApocalypseState>
 {
     public string Name => layout.Name;
     public string Group => layout.Group;
 
-    public FruP3ApocalypseJpAi() : this(FruP3ApocalypseLayout.Mana) { }
-    public static FruP3ApocalypseJpAi Lpdu => new(FruP3ApocalypseLayout.Lpdu);
+    public FruP3ApocalypseJpAi() : this(Layout.Mana) { }
+    public static FruP3ApocalypseJpAi Lpdu => new(Layout.Lpdu);
 
     private const float SpiritTakerFront = 6f;
     private const float SpiritTakerBack = 15.5f;
@@ -120,7 +120,7 @@ public sealed class FruP3ApocalypseJpAi(FruP3ApocalypseLayout layout) : IScenari
             spot % 2 == 0 ? SpiritTakerHalfWidth : -SpiritTakerHalfWidth);
     }
 
-    private int AgainstTheLights => FruP3ApocalypseLayout.AgainstTheLights(state);
+    private int AgainstTheLights => Layout.AgainstTheLights(state);
 
     private int SafeSpoke(PartyRole role) => layout.SafeSpoke(state, InTankHealerGroup(role));
 
@@ -170,4 +170,48 @@ public sealed class FruP3ApocalypseJpAi(FruP3ApocalypseLayout layout) : IScenari
 
     private static IAiMove ByRole(Func<PartyRole, Vector3?> at)
         => AiMove.Create(Enum.GetValues<PartyRole>().Select(role => at(role) is { } p ? new Vector2(p.X, p.Z) : (Vector2?)null).ToArray()).NaturalOrder();
+
+    public sealed record Layout(
+        string Name,
+        string Group,
+        float SupportBoxOctant,
+        float BoxCenterRadius,
+        float BoxHalfSize,
+        PartyRole[]? ZOrder,
+        Func<FruP3ApocalypseState, bool, int> SafeSpoke,
+        PartyRole DarkestDanceTank,
+        bool BaitsDarkestDanceAcrossTheCenter)
+    {
+        public static readonly Layout Mana = new("JP · Mana", "JP",
+            SupportBoxOctant: 7.5f, BoxCenterRadius: 11f, BoxHalfSize: 2.25f,
+            ZOrder:
+            [
+                PartyRole.MeleeDpsA, PartyRole.MeleeDpsB, PartyRole.MainTank, PartyRole.OffTank,
+                PartyRole.PhysRangedDps, PartyRole.RegenHealer, PartyRole.CasterDps, PartyRole.ShieldHealer,
+            ],
+            SafeSpoke: OneSpokeAgainstTheFirstLights,
+            DarkestDanceTank: PartyRole.OffTank, BaitsDarkestDanceAcrossTheCenter: false);
+
+        public static readonly Layout Lpdu = new("EU · LPDU", "EU",
+            SupportBoxOctant: 7f, BoxCenterRadius: 10f, BoxHalfSize: 2.5f,
+            ZOrder: null,
+            SafeSpoke: LastToExplodeOnTheGroupsWaymarkColors,
+            DarkestDanceTank: PartyRole.MainTank, BaitsDarkestDanceAcrossTheCenter: true);
+
+        public static int AgainstTheLights(FruP3ApocalypseState state) => state.Clockwise ? -1 : 1;
+
+        public static int OneSpokeAgainstTheFirstLights(FruP3ApocalypseState state, bool supports)
+        {
+            var supportLight = state.Rotation <= 1 ? state.Rotation : state.Rotation + 4;
+            return supportLight + AgainstTheLights(state) + (supports ? 0 : 4);
+        }
+
+        public static int LastToExplodeOnTheGroupsWaymarkColors(FruP3ApocalypseState state, bool supports)
+        {
+            var lastToExplode = state.Spoke(3);
+            return IsRedOrPurpleWaymark(lastToExplode) == supports ? lastToExplode : (lastToExplode + 4) % 8;
+        }
+
+        private static bool IsRedOrPurpleWaymark(int spoke) => spoke is 5 or 6 or 7 or 0;
+    }
 }

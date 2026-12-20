@@ -11,11 +11,11 @@ using static AsuMech.Scenarios.Fru.P1FallOfFaith.FruP1FallOfFaithState;
 namespace AsuMech.Scenarios.Fru.P1FallOfFaith;
 
 public sealed class FruP1FallOfFaithAi(
-    string name, string group, FruP1FallOfFaithLayout layout, Func<PartyRole, IReadOnlyList<int>, int?> flexSoakerTower)
+    string name, string group, FruP1FallOfFaithAi.Layout layout, Func<PartyRole, IReadOnlyList<int>, int?> flexSoakerTower)
     : IScenarioAi<FruP1FallOfFaithState>
 {
-    public static FruP1FallOfFaithAi LesBin => new("NA · LesBin", "NA", FruP1FallOfFaithLayout.WestEast, FlexFillsTowersNorthToSouth);
-    public static FruP1FallOfFaithAi Lpdu => new("EU · LPDU", "EU", FruP1FallOfFaithLayout.NorthSouth, FlexLeavesALoneHomeTowerForTheBiggest);
+    public static FruP1FallOfFaithAi LesBin => new("NA · LesBin", "NA", Layout.WestEast, FlexFillsTowersNorthToSouth);
+    public static FruP1FallOfFaithAi Lpdu => new("EU · LPDU", "EU", Layout.NorthSouth, FlexLeavesALoneHomeTowerForTheBiggest);
 
     public string Name => name;
     public string Group => group;
@@ -117,5 +117,38 @@ public sealed class FruP1FallOfFaithAi(
     {
         var side = IsTank(role) ? -state.TowerSide : state.TowerSide;
         return new(side * 0.5f, 0, IsTank(role) ? (role == PartyRole.MainTank ? -5.5f : 5.5f) : TowerZ[TowerOf(role)!.Value]);
+    }
+
+    public sealed record Layout(
+        PartyRole[] CongaOrder,
+        float CongaSpacing,
+        float CongaAcross,
+        Func<float, float, Vector3> Spot,
+        float[][] FireSpread,
+        float[][] LightningSpread)
+    {
+        public static readonly Layout WestEast = new(
+            CongaOrder:
+            [
+                PartyRole.PhysRangedDps, PartyRole.RegenHealer, PartyRole.MeleeDpsA, PartyRole.MainTank,
+                PartyRole.OffTank, PartyRole.MeleeDpsB, PartyRole.ShieldHealer, PartyRole.CasterDps,
+            ],
+            CongaSpacing: 1.5f,
+            CongaAcross: 1.5f,
+            Spot: (along, across) => new(along, 0, across),
+            FireSpread: [[-0.8f, 0.8f], [0.8f, -0.8f]],
+            LightningSpread: [[-2.5f, 2f], [2f, -2.5f]]);
+
+        public static readonly Layout NorthSouth = new(
+            CongaOrder:
+            [
+                PartyRole.RegenHealer, PartyRole.ShieldHealer, PartyRole.MainTank, PartyRole.OffTank,
+                PartyRole.MeleeDpsA, PartyRole.MeleeDpsB, PartyRole.PhysRangedDps, PartyRole.CasterDps,
+            ],
+            CongaSpacing: 2f,
+            CongaAcross: -5f,
+            Spot: (along, across) => new(across, 0, along),
+            FireSpread: [[0.8f, -0.8f], [-0.8f, 0.8f]],
+            LightningSpread: [[2.5f, -2f], [-2.5f, 2f]]);
     }
 }

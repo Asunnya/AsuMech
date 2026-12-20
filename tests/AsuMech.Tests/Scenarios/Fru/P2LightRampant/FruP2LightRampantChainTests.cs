@@ -17,7 +17,7 @@ public class FruP2LightRampantChainTests
     private const float ChainsGoOnAt = 8.75f;
     private const float ReadChainsAt = ChainsGoOnAt + 0.15f;
 
-    private static readonly int Conga = StratIndex(ai => ai.Name == FruP2LightRampantLayout.Conga.Name);
+    private static readonly int Conga = StratIndex(ai => ai.Name == FruP2LightRampantAi.Layout.Conga.Name);
     private static readonly int Jp = StratIndex(ai => ai is FruP2LightRampantJpAi);
 
     // A conga ring with MT and R marked, RH two yalms east of its spot and OT a little in. Beside MT

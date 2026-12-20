@@ -7,7 +7,7 @@ namespace AsuMech.Tests;
 
 public class FruP2LightRampantLayoutTests
 {
-    private static readonly FruP2LightRampantLayout Lpdu = FruP2LightRampantLayout.Lpdu;
+    private static readonly FruP2LightRampantAi.Layout Lpdu = FruP2LightRampantAi.Layout.Lpdu;
 
     [TestCase(RegenHealer, MeleeDpsA, TestName = "A support starts north of a DPS")]
     [TestCase(OffTank, PhysRangedDps, TestName = "Any support starts north of any DPS")]
@@ -22,8 +22,8 @@ public class FruP2LightRampantLayoutTests
         foreach (var state in new[] { Baiting(north, south), Baiting(south, north) })
             Assert.Multiple(() =>
             {
-                Assert.That(FruP2LightRampantLayout.LpduBaitsStartingNorth(state, north), Is.True);
-                Assert.That(FruP2LightRampantLayout.LpduBaitsStartingNorth(state, south), Is.False);
+                Assert.That(FruP2LightRampantAi.Layout.LpduBaitsStartingNorth(state, north), Is.True);
+                Assert.That(FruP2LightRampantAi.Layout.LpduBaitsStartingNorth(state, south), Is.False);
                 Assert.That(Lpdu.HammerBaiterJoinsTheNorthParty(state, north), Is.False);
                 Assert.That(Lpdu.HammerBaiterJoinsTheNorthParty(state, south), Is.True);
             });
