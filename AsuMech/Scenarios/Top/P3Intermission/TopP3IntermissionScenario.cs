@@ -33,7 +33,10 @@ public sealed class TopP3IntermissionScenario : IMultiplayerReplayable
     public IReadOnlyList<string> SettingsConflicts => settingsWindow.Overrides.Validate().Problems;
     private readonly TopP3IntermissionSettingsWindow settingsWindow = new();
 
-    public IReadOnlyList<IScenarioAi> AiStrats => [new TopP3IntermissionAi(automarkers: true), new TopP3IntermissionAi(automarkers: false), new TopP3IntermissionLpduAi(automarkers: true), new TopP3IntermissionLpduAi(automarkers: false)];
+    public IReadOnlyList<IScenarioAi> AiStrats => [
+        new TopP3IntermissionAi(TopP3IntermissionAi.Na, automarkers: true), new TopP3IntermissionAi(TopP3IntermissionAi.Na, automarkers: false),
+        new TopP3IntermissionAi(TopP3IntermissionAi.Lpdu, automarkers: true), new TopP3IntermissionAi(TopP3IntermissionAi.Lpdu, automarkers: false),
+    ];
 
     private static readonly Placement Centre = new(Vector3.Zero, MathF.PI);
 

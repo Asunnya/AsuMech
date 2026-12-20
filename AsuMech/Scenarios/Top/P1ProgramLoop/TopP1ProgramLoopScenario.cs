@@ -29,7 +29,7 @@ public sealed class TopP1ProgramLoopScenario : IMultiplayerReplayable
     public IReadOnlyList<string> SettingsConflicts => settingsWindow.Overrides.Validate().Problems;
     private readonly TopP1ProgramLoopSettingsWindow settingsWindow = new();
 
-    public IReadOnlyList<IScenarioAi> AiStrats => [new TopP1ProgramLoopAi(automarkers: false), new TopP1ProgramLoopAi(automarkers: true), new TopP1ProgramLoopLpduAi(automarkers: false), new TopP1ProgramLoopLpduAi(automarkers: true)];
+    public IReadOnlyList<IScenarioAi> AiStrats => [new TopP1ProgramLoopAi(automarkers: false), new TopP1ProgramLoopAi(automarkers: true), new TopP1ProgramLoopAi(automarkers: false, "LPDU", TopLightParties.SplitByLpduPriority), new TopP1ProgramLoopAi(automarkers: true, "LPDU", TopLightParties.SplitByLpduPriority)];
 
     private static readonly (ushort Id, string Key)[] GimmickTimelines =
     [

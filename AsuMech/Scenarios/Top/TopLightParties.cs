@@ -34,6 +34,30 @@ public static class TopLightParties
         return left;
     }
 
+    private static readonly PartyRole[] LpduPriority =
+    [
+        PartyRole.MeleeDpsA, PartyRole.MeleeDpsB, PartyRole.MainTank, PartyRole.OffTank,
+        PartyRole.PhysRangedDps, PartyRole.CasterDps, PartyRole.RegenHealer, PartyRole.ShieldHealer,
+    ];
+
+    // P1's LPDU priority, M1 M2 MT OT R1 R2 H1 H2: of the two holders of a number, the earlier
+    // takes the north or clockwise spot and the later the west or counter-clockwise one.
+    public static Dictionary<PartyRole, bool> SplitByLpduPriority(Func<int, IEnumerable<PartyRole>> withNumber)
+        => SplitByPriority(withNumber, LpduPriority);
+
+    // True = west / counter-clockwise.
+    public static Dictionary<PartyRole, bool> SplitByPriority(Func<int, IEnumerable<PartyRole>> withNumber, PartyRole[] clockwiseFirst)
+    {
+        var counterClockwise = new Dictionary<PartyRole, bool>();
+        for (var number = 1; number <= 4; number++)
+        {
+            var pair = withNumber(number).OrderBy(role => Array.IndexOf(clockwiseFirst, role)).ToArray();
+            counterClockwise[pair[0]] = false;
+            counterClockwise[pair[1]] = true;
+        }
+        return counterClockwise;
+    }
+
     // Those of the role's own light party it swaps for, outermost first.
     public static IReadOnlyList<PartyRole> FlexesFor(PartyRole role)
         => Enum.GetValues<PartyRole>()

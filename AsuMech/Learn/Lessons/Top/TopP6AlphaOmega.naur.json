@@ -16,7 +16,7 @@
       "key": {
         "cls": "TopP6AlphaOmegaAi",
         "time": 0.8,
-        "line": 85
+        "line": 165
       },
       "title": "Main tank takes Alpha Omega north",
       "cue": "Alpha Omega appears",
@@ -28,7 +28,7 @@
       "key": {
         "cls": "TopP6AlphaOmegaAi",
         "time": 0.8,
-        "line": 86
+        "line": 166
       },
       "title": "Off tank waits at waymark 2",
       "cue": "Alpha Omega appears",
@@ -40,7 +40,7 @@
       "key": {
         "cls": "TopP6AlphaOmegaAi",
         "time": 0.8,
-        "line": 89
+        "line": 170
       },
       "title": "Party gathers south-west",
       "cue": "Alpha Omega appears",
@@ -52,7 +52,7 @@
       "key": {
         "cls": "TopP6AlphaOmegaAi",
         "time": 16.3,
-        "line": 92
+        "line": 179
       },
       "title": "Off tank baits from waymark 2",
       "cue": "Cosmo Memory resolves",
@@ -64,7 +64,7 @@
       "key": {
         "cls": "TopP6AlphaOmegaAi",
         "time": 22.869999,
-        "line": 112
+        "line": 201
       },
       "title": "In first: start 9m south-west",
       "cue": "Cosmo Arrow, the cross fires in the middle first",
@@ -76,7 +76,7 @@
       "key": {
         "cls": "TopP6AlphaOmegaAi",
         "time": 22.869999,
-        "line": 118
+        "line": 207
       },
       "title": "Out first: start on waymark 3",
       "cue": "Cosmo Arrow, the outer pinwheel fires first",
@@ -88,7 +88,7 @@
       "key": {
         "cls": "TopP6AlphaOmegaAi",
         "time": 29.939999,
-        "line": 113
+        "line": 202
       },
       "title": "In first: step in behind the cross",
       "cue": "First Exasquares fire",
@@ -100,7 +100,7 @@
       "key": {
         "cls": "TopP6AlphaOmegaAi",
         "time": 29.939999,
-        "line": 119
+        "line": 208
       },
       "title": "Out first: run out to the wall",
       "cue": "First Exasquares fire",
@@ -112,7 +112,7 @@
       "key": {
         "cls": "TopP6AlphaOmegaAi",
         "time": 33.989998,
-        "line": 114
+        "line": 203
       },
       "title": "In first: run out to the wall",
       "cue": "Third pulse of Exasquares",
@@ -124,7 +124,7 @@
       "key": {
         "cls": "TopP6AlphaOmegaAi",
         "time": 34.039997,
-        "line": 120
+        "line": 209
       },
       "title": "Out first: back to waymark 3",
       "cue": "Third pulse of Exasquares",
@@ -136,7 +136,7 @@
       "key": {
         "cls": "TopP6AlphaOmegaAi",
         "time": 36.039997,
-        "line": 121
+        "line": 210
       },
       "title": "Out first: out to the wall again",
       "cue": "Fourth pulse of Exasquares",
@@ -148,7 +148,7 @@
       "key": {
         "cls": "TopP6AlphaOmegaAi",
         "time": 38.05,
-        "line": 122
+        "line": 211
       },
       "title": "Out first: settle on waymark 3",
       "cue": "Fifth pulse of Exasquares",
@@ -161,7 +161,7 @@
         "cls": "TopP6AlphaOmegaAi",
         "from": 39.25,
         "to": 41.25,
-        "line": 102
+        "line": 190
       },
       "title": "Left dive tank goes north",
       "cue": "Cosmo Dive cast",
@@ -174,7 +174,7 @@
         "cls": "TopP6AlphaOmegaAi",
         "from": 39.25,
         "to": 41.25,
-        "line": 103
+        "line": 191
       },
       "title": "Right dive tank goes east",
       "cue": "Cosmo Dive cast",
@@ -186,7 +186,7 @@
       "key": {
         "cls": "TopP6AlphaOmegaAi",
         "time": 40.05,
-        "line": 115
+        "line": 204
       },
       "title": "In first: settle on waymark 3",
       "cue": "Last Exasquares fire",
@@ -198,7 +198,7 @@
       "key": {
         "cls": "TopP6AlphaOmegaAi",
         "time": 45.8,
-        "line": 127
+        "line": 217
       },
       "title": "Main tank back north",
       "cue": "Cosmo Dive resolves",
@@ -210,7 +210,7 @@
       "key": {
         "cls": "TopP6AlphaOmegaAi",
         "time": 45.8,
-        "line": 128
+        "line": 218
       },
       "title": "Off tank baits by the wall",
       "cue": "Cosmo Dive resolves",
@@ -223,7 +223,7 @@
         "cls": "TopP6AlphaOmegaAi",
         "from": 57.202778,
         "to": 135.49423,
-        "line": 140
+        "line": 230
       },
       "title": "Gather in the middle",
       "cue": "Unlimited Wave Cannon cast",
@@ -235,7 +235,7 @@
       "key": {
         "cls": "TopP6AlphaOmegaAi",
         "time": 66.083,
-        "line": 152
+        "line": 242
       },
       "title": "Puddle 1 dropped: step toward the free octant",
       "cue": "Your puddle lands",
@@ -247,7 +247,7 @@
       "key": {
         "cls": "TopP6AlphaOmegaAi",
         "time": 68.088,
-        "line": 152
+        "line": 242
       },
       "title": "Puddle 2: out to the wall",
       "cue": "Your puddle lands",
@@ -259,7 +259,7 @@
       "key": {
         "cls": "TopP6AlphaOmegaAi",
         "time": 70.093,
-        "line": 152
+        "line": 242
       },
       "title": "Puddle 3: follow the exaflares along the wall",
       "cue": "Your puddle lands",
@@ -271,7 +271,7 @@
       "key": {
         "cls": "TopP6AlphaOmegaAi",
         "time": 72.098,
-        "line": 152
+        "line": 242
       },
       "title": "Puddle 4: keep walking",
       "cue": "Your puddle lands",
@@ -283,7 +283,7 @@
       "key": {
         "cls": "TopP6AlphaOmegaAi",
         "time": 74.103,
-        "line": 152
+        "line": 242
       },
       "title": "Puddle 5: last step along the wall",
       "cue": "Your puddle lands",
@@ -295,7 +295,7 @@
       "key": {
         "cls": "TopP6AlphaOmegaAi",
         "time": 142.753,
-        "line": 152
+        "line": 242
       },
       "title": "Puddle 1 dropped: step toward the free octant",
       "cue": "Your puddle lands",
@@ -307,7 +307,7 @@
       "key": {
         "cls": "TopP6AlphaOmegaAi",
         "time": 144.758,
-        "line": 152
+        "line": 242
       },
       "title": "Puddle 2: out to the wall",
       "cue": "Your puddle lands",
@@ -319,7 +319,7 @@
       "key": {
         "cls": "TopP6AlphaOmegaAi",
         "time": 146.763,
-        "line": 152
+        "line": 242
       },
       "title": "Puddle 3: follow the exaflares along the wall",
       "cue": "Your puddle lands",
@@ -331,7 +331,7 @@
       "key": {
         "cls": "TopP6AlphaOmegaAi",
         "time": 148.768,
-        "line": 152
+        "line": 242
       },
       "title": "Puddle 4: keep walking",
       "cue": "Your puddle lands",
@@ -343,7 +343,7 @@
       "key": {
         "cls": "TopP6AlphaOmegaAi",
         "time": 150.773,
-        "line": 152
+        "line": 242
       },
       "title": "Puddle 5: last step along the wall",
       "cue": "Your puddle lands",
@@ -355,7 +355,7 @@
       "key": {
         "cls": "TopP6AlphaOmegaAi",
         "time": 76.10801,
-        "line": 173
+        "line": 264
       },
       "title": "Head for your clock spot",
       "cue": "Last puddle drops",
@@ -367,7 +367,7 @@
       "key": {
         "cls": "TopP6AlphaOmegaAi",
         "time": 79.158005,
-        "line": 288
+        "line": 379
       },
       "title": "Protean on your clock spot",
       "cue": "Wave Cannon cast",
@@ -380,7 +380,7 @@
         "cls": "TopP6AlphaOmegaAi",
         "from": 84.600006,
         "to": 119.100006,
-        "line": 544
+        "line": 618
       },
       "title": "Wild Charge: second tank behind",
       "cue": "Wave Cannon resolves",
@@ -393,7 +393,7 @@
         "cls": "TopP6AlphaOmegaAi",
         "from": 84.600006,
         "to": 119.100006,
-        "line": 543
+        "line": 617
       },
       "title": "Wild Charge: invuln tank in front",
       "cue": "Wave Cannon resolves",
@@ -406,7 +406,7 @@
         "cls": "TopP6AlphaOmegaAi",
         "from": 84.600006,
         "to": 119.100006,
-        "line": 544
+        "line": 618
       },
       "title": "Wild Charge: party in the line",
       "cue": "Wave Cannon resolves",
@@ -419,7 +419,7 @@
         "cls": "TopP6AlphaOmegaAi",
         "from": 91.3,
         "to": 125.3,
-        "line": 553
+        "line": 627
       },
       "title": "Main tank back north",
       "cue": "Wild Charge resolves",
@@ -432,7 +432,7 @@
         "cls": "TopP6AlphaOmegaAi",
         "from": 91.8,
         "to": 125.8,
-        "line": 554
+        "line": 628
       },
       "title": "Off tank baits south-east",
       "cue": "Wild Charge resolves",
@@ -444,7 +444,7 @@
       "key": {
         "cls": "TopP6AlphaOmegaAi",
         "time": 99.87,
-        "line": 596
+        "line": 667
       },
       "title": "In first: supports beside your partner",
       "cue": "Cosmo Arrow, the cross fires in the middle first",
@@ -456,7 +456,7 @@
       "key": {
         "cls": "TopP6AlphaOmegaAi",
         "time": 99.87,
-        "line": 574
+        "line": 648
       },
       "title": "In first: DPS 9m on your diagonal",
       "cue": "Cosmo Arrow, the cross fires in the middle first",
@@ -468,7 +468,7 @@
       "key": {
         "cls": "TopP6AlphaOmegaAi",
         "time": 99.87,
-        "line": 603
+        "line": 674
       },
       "title": "Out first: supports beside your partner",
       "cue": "Cosmo Arrow, the outer pinwheel fires first",
@@ -480,7 +480,7 @@
       "key": {
         "cls": "TopP6AlphaOmegaAi",
         "time": 99.87,
-        "line": 580
+        "line": 654
       },
       "title": "Out first: DPS on your waymark",
       "cue": "Cosmo Arrow, the outer pinwheel fires first",
@@ -492,7 +492,7 @@
       "key": {
         "cls": "TopP6AlphaOmegaAi",
         "time": 106.94,
-        "line": 597
+        "line": 668
       },
       "title": "In first: supports step in with your DPS",
       "cue": "First Exasquares fire",
@@ -504,7 +504,7 @@
       "key": {
         "cls": "TopP6AlphaOmegaAi",
         "time": 106.94,
-        "line": 575
+        "line": 649
       },
       "title": "In first: DPS step in",
       "cue": "First Exasquares fire",
@@ -516,7 +516,7 @@
       "key": {
         "cls": "TopP6AlphaOmegaAi",
         "time": 106.94,
-        "line": 604
+        "line": 675
       },
       "title": "Out first: supports to the corner",
       "cue": "First Exasquares fire",
@@ -528,7 +528,7 @@
       "key": {
         "cls": "TopP6AlphaOmegaAi",
         "time": 106.94,
-        "line": 581
+        "line": 655
       },
       "title": "Out first: DPS out to the wall",
       "cue": "First Exasquares fire",
@@ -540,7 +540,7 @@
       "key": {
         "cls": "TopP6AlphaOmegaAi",
         "time": 110.990005,
-        "line": 598
+        "line": 669
       },
       "title": "In first: supports out to the wall",
       "cue": "Third pulse of Exasquares",
@@ -552,7 +552,7 @@
       "key": {
         "cls": "TopP6AlphaOmegaAi",
         "time": 110.990005,
-        "line": 576
+        "line": 650
       },
       "title": "In first: DPS out to the wall",
       "cue": "Third pulse of Exasquares",
@@ -564,7 +564,7 @@
       "key": {
         "cls": "TopP6AlphaOmegaAi",
         "time": 111.04,
-        "line": 605
+        "line": 676
       },
       "title": "Out first: supports back in",
       "cue": "Third pulse of Exasquares",
@@ -576,7 +576,7 @@
       "key": {
         "cls": "TopP6AlphaOmegaAi",
         "time": 111.04,
-        "line": 582
+        "line": 656
       },
       "title": "Out first: DPS back to your waymark",
       "cue": "Third pulse of Exasquares",
@@ -588,7 +588,7 @@
       "key": {
         "cls": "TopP6AlphaOmegaAi",
         "time": 113.04,
-        "line": 606
+        "line": 677
       },
       "title": "Out first: supports onto your cardinal",
       "cue": "Fourth pulse of Exasquares",
@@ -600,7 +600,7 @@
       "key": {
         "cls": "TopP6AlphaOmegaAi",
         "time": 113.04,
-        "line": 583
+        "line": 657
       },
       "title": "Out first: DPS out again",
       "cue": "Fourth pulse of Exasquares",
@@ -612,7 +612,7 @@
       "key": {
         "cls": "TopP6AlphaOmegaAi",
         "time": 115.05,
-        "line": 599
+        "line": 670
       },
       "title": "In first: supports onto your cardinal",
       "cue": "Fifth pulse of Exasquares",
@@ -624,7 +624,7 @@
       "key": {
         "cls": "TopP6AlphaOmegaAi",
         "time": 116.060005,
-        "line": 607
+        "line": 678
       },
       "title": "Out first: supports in for the protean",
       "cue": "Wave Cannon resolves",
@@ -636,7 +636,7 @@
       "key": {
         "cls": "TopP6AlphaOmegaAi",
         "time": 116.060005,
-        "line": 584
+        "line": 658
       },
       "title": "Out first: DPS in for the protean",
       "cue": "Wave Cannon resolves",
@@ -648,7 +648,7 @@
       "key": {
         "cls": "TopP6AlphaOmegaAi",
         "time": 117.05,
-        "line": 600
+        "line": 671
       },
       "title": "In first: supports in for the protean",
       "cue": "Last Exasquares fire",
@@ -660,7 +660,7 @@
       "key": {
         "cls": "TopP6AlphaOmegaAi",
         "time": 117.05,
-        "line": 577
+        "line": 651
       },
       "title": "In first: DPS onto your waymark",
       "cue": "Last Exasquares fire",
@@ -672,7 +672,7 @@
       "key": {
         "cls": "TopP6AlphaOmegaAi",
         "time": 152.798,
-        "line": 302
+        "line": 393
       },
       "title": "Party to the second Cosmo Dive spot",
       "cue": "Last puddle drops",
@@ -684,7 +684,7 @@
       "key": {
         "cls": "TopP6AlphaOmegaAi",
         "time": 153.728,
-        "line": 304
+        "line": 395
       },
       "title": "Dive tanks to their sides",
       "cue": "Last puddle drops",
@@ -696,7 +696,7 @@
       "key": {
         "cls": "TopP6AlphaOmegaAi",
         "time": 159.6,
-        "line": 326
+        "line": 417
       },
       "title": "Main tank opposite the party",
       "cue": "Cosmo Dive resolves",
@@ -709,7 +709,7 @@
         "cls": "TopP6AlphaOmegaAi",
         "from": 160.02571,
         "to": 161.36568,
-        "line": 334
+        "line": 425
       },
       "title": "Healers step in toward the party",
       "cue": "Cosmo Dive resolves",
@@ -721,7 +721,7 @@
       "key": {
         "cls": "TopP6AlphaOmegaAi",
         "time": 160.1,
-        "line": 327
+        "line": 418
       },
       "title": "Off tank baits by the wall",
       "cue": "Cosmo Dive resolves",
@@ -734,7 +734,7 @@
         "cls": "TopP6AlphaOmegaAi",
         "from": 171.53098,
         "to": 172.28209,
-        "line": 340
+        "line": 431
       },
       "title": "Healers gather in the middle",
       "cue": "Cosmo Meteor is coming",
@@ -747,7 +747,7 @@
         "cls": "TopP6AlphaOmegaAi",
         "from": 173.30508,
         "to": 174.49582,
-        "line": 346
+        "line": 437
       },
       "title": "Everyone gathers in the middle",
       "cue": "Cosmo Meteor cast",
@@ -760,7 +760,7 @@
         "cls": "TopP6AlphaOmegaAi",
         "from": 178.1,
         "to": 178.59947,
-        "line": 348
+        "line": 439
       },
       "title": "Spread for Cosmo Meteor",
       "cue": "Cosmo Meteor cast",
@@ -772,7 +772,7 @@
       "key": {
         "cls": "TopP6AlphaOmegaAi",
         "time": 184.5,
-        "line": 349
+        "line": 440
       },
       "title": "Middle healer steps in",
       "cue": "Cosmo Meteor hits",
@@ -784,7 +784,7 @@
       "key": {
         "cls": "TopP6AlphaOmegaAi",
         "time": 191.1,
-        "line": 351
+        "line": 442
       },
       "title": "Other healer steps in",
       "cue": "Cosmo Meteor hits",
@@ -796,7 +796,7 @@
       "key": {
         "cls": "TopP6AlphaOmegaAi",
         "time": 193.8,
-        "line": 386
+        "line": 472
       },
       "title": "Stack north, or south if R1 is a flare",
       "cue": "Flare markers land",
@@ -808,7 +808,7 @@
       "key": {
         "cls": "TopP6AlphaOmegaAi",
         "time": 193.8,
-        "line": 381
+        "line": 467
       },
       "title": "Flares to a free cardinal",
       "cue": "Flare marker on you",
@@ -821,7 +821,7 @@
         "cls": "TopP6AlphaOmegaAi",
         "from": 201.80267,
         "to": 204.27199,
-        "line": 446
+        "line": 532
       },
       "title": "Clump under Alpha Omega",
       "cue": "Cosmo Meteor ends",
