@@ -82,8 +82,12 @@ P3: Final Omega
   - Intermission: healers shield before spreading. P3: the tank takes heavy autos; mit properly, healers look after the MT.
 Transition
   https://raidplan.io/plan/46r495ZATq3kCqz1
+@scenarios: TopP3HelloWorldScenario
+@strat: LPDU
 Hello World
   https://ff14.toolboxgaming.space/?id=702399575985961&preview=1
+@scenarios: -
+@strat: -
 Monitors
   https://ff14.toolboxgaming.space/?id=736282987145761&preview=1
 

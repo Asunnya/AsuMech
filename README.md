@@ -147,6 +147,8 @@ All using default NA pf strats unless noted otherwise:
       - NA, NA (automarkers)
       - LPDU, LPDU (automarkers) _by [Venti](https://github.com/taningereksizisler)_
     - P3 Hello World _by [Evernow](https://github.com/Evernow)_
+      - NA
+      - LPDU
     - P3 Monitors _by [Evernow](https://github.com/Evernow)_
       - NA, NA (automarkers)
       - LPDU, LPDU (automarkers) _by [Venti](https://github.com/taningereksizisler)_
