@@ -17,8 +17,8 @@ public class UcobP3HeavensfallAi : IScenarioAi<UcobP3HeavensfallState>
 {
     public virtual string Name => "R1 tower under Nael, R towers clockwise, L towers counter-clockwise";
 
-    private static readonly PartyRole[] RightTowersInOrder = [OffTank, ShieldHealer, CasterDps, MeleeDpsB];
-    private static readonly PartyRole[] LeftTowersInOrder = [MainTank, RegenHealer, PhysRangedDps, MeleeDpsA];
+    private static readonly PartyRole[] RightTowersInOrder = [OffTank, ShieldHealer, MeleeDpsB, CasterDps];
+    private static readonly PartyRole[] LeftTowersInOrder = [MainTank, RegenHealer, MeleeDpsA, PhysRangedDps];
     protected virtual PartyRole[] ClockwiseTowersFromNael => RightTowersInOrder;
     protected virtual PartyRole[] CounterClockwiseTowersFromNael => LeftTowersInOrder;
     private const float DiveSpreadRadius = 19f;
