@@ -11,7 +11,7 @@ public class LessonTextTests
 {
     public const int MaxRuleLength = 600;
 
-    private static IEnumerable<(string Where, string Text)> Texts(Lesson lesson)
+    internal static IEnumerable<(string Where, string Text)> Texts(Lesson lesson)
     {
         for (var i = 0; i < lesson.Steps.Count; i++)
         {

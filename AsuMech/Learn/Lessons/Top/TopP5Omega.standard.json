@@ -20,7 +20,7 @@
       },
       "title": "After Diffuse Wave Cannon cast starts",
       "cue": "Diffuse Wave Cannon cast starts",
-      "rule": "The spot follows a rule the rolls alone don\u0027t show; read the strat (closest roll: OmegaAttacks).",
+      "rule": "Stack on the side the Diffuse Wave Cannon leaves open: 2.5m from the centre when Omega-F shows legs; with the staff, 17m out away from Omega-M\u0027s sword or 10m out away from its shield.",
       "tolerance": 2.5,
       "skip": false
     },
@@ -32,7 +32,7 @@
       },
       "title": "After Diffuse Wave Cannon cast starts",
       "cue": "Diffuse Wave Cannon cast starts",
-      "rule": "The spot follows a rule the rolls alone don\u0027t show; read the strat (closest roll: AttackDirections).",
+      "rule": "Stack on the side the Diffuse Wave Cannon leaves open: 2.5m from the centre when Omega-F shows legs; with the staff, 17m out away from Omega-M\u0027s sword or 10m out away from its shield.",
       "tolerance": 2.5,
       "skip": false
     },
@@ -44,7 +44,7 @@
       },
       "title": "Hello world1 pos",
       "cue": "Oversampled Wave Cannon cast starts",
-      "rule": "Read the strat\u0027s HelloWorld1Pos: the spot follows a rule the rolls alone don\u0027t show (closest roll: AttackDirections).",
+      "rule": "Monitor targets go 14m out on the two diagonals of the side the monitor fires at, Near World 10m out on the other side, Distant World 10m out on the north-south axis, the four others to the edge in jump order: north, two on the far side, then south.",
       "tolerance": 2.5,
       "skip": false
     },
@@ -68,13 +68,13 @@
       },
       "title": "Hello world2 pos",
       "cue": "A tether lands on ",
-      "rule": "Read the strat\u0027s HelloWorld2Pos: the spot follows a rule the rolls alone don\u0027t show (closest roll: AttackDirections).",
+      "rule": "Positions turn with the beetle: Near World 10m out opposite it, Distant World 10m out to its side, the two tethered players at the wall on either side of it, the other four at the wall on the two sides and the far end.",
       "roles": {
         "MainTank": {
-          "rule": "Read the strat\u0027s HelloWorld2Pos: the spot follows a rule the rolls alone don\u0027t show (closest roll: OmegaAttacks)."
+          "rule": "Positions turn with the beetle: Near World 10m out opposite it, Distant World 10m out to its side, the two tethered players at the wall on either side of it, the other four at the wall on the two sides and the far end."
         },
         "PhysRangedDps": {
-          "rule": "Read the strat\u0027s HelloWorld2Pos: the spot follows a rule the rolls alone don\u0027t show (closest roll: BettleSpawnDirection)."
+          "rule": "Positions turn with the beetle: Near World 10m out opposite it, Distant World 10m out to its side, the two tethered players at the wall on either side of it, the other four at the wall on the two sides and the far end."
         }
       },
       "tolerance": 2.5,

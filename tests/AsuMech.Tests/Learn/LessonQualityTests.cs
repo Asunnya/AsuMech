@@ -44,6 +44,22 @@ public class LessonQualityTests
 
     // The key's line in the strat source holds the call the step was cut from (its time literal);
     // a strat edit that moves lines shows up here, and `rekey` follows the lines.
+    // The draft chain's stand-in for a rule it couldn't read off the rolls; players see it as is.
+    // Lessons still carrying it are listed in placeholder-rules-left.txt, which may only shrink.
+    [Test]
+    public void NoLessonShowsTheDraftPlaceholderRule()
+    {
+        static bool IsPlaceholder(string text) => text.Contains("Read the strat's") || text.Contains("rolls alone don't show");
+        var left = File.ReadAllLines(Baseline("placeholder-rules-left.txt")).Where(l => l.Length > 0 && !l.StartsWith('#')).Select(l => l.Split('\t')).ToList();
+        bool Listed(Lesson l) => left.Any(b => b[0] == l.Scenario && b[1] == l.Strat);
+        var carrying = LessonLoader.All.Where(l => LessonTextTests.Texts(l).Any(t => IsPlaceholder(t.Text))).ToList();
+        var bad = carrying.Where(l => !Listed(l) || LessonTextTests.Texts(l).Any(t => t.Text.Contains("Read the strat's")))
+            .SelectMany(l => LessonTextTests.Texts(l).Where(t => IsPlaceholder(t.Text)).Select(t => t.Where)).ToList();
+        Assert.That(bad, Is.Empty, "write the strat's real rule instead of the draft placeholder:\n" + string.Join("\n", bad));
+        var cleaned = left.Where(b => !carrying.Any(l => l.Scenario == b[0] && l.Strat == b[1])).Select(b => $"{b[0]} / {b[1]}").ToList();
+        Assert.That(cleaned, Is.Empty, "no placeholder left in these; drop them from placeholder-rules-left.txt");
+    }
+
     [Test]
     public void StepKeysStillPointAtTheirStratLines()
     {

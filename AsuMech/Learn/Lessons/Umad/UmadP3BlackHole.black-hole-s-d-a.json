@@ -49,7 +49,7 @@
       },
       "title": "After Earth Resistance Down II on you",
       "cue": "Earth Resistance Down II on you",
-      "rule": "The spot follows a rule the rolls alone don't show; read the strat (closest roll: SlapAttacks).",
+      "rule": "Slap Happy: go to the side of the arena away from Kefka's slap circles, 9m out; a left slap is one shared cone for everyone, a right slap splits tanks, healers and DPS into three spots along that side.",
       "tolerance": 2.5,
       "skip": false
     },
@@ -179,7 +179,7 @@
       },
       "title": "Dodge edict",
       "cue": "Thunder III hits you",
-      "rule": "Read the strat's DodgeEdict: the spot follows a rule the rolls alone don't show (closest roll: SlapAttacks).",
+      "rule": "Tuck just behind Chaos, as close to the centre as his Damning Edict allows, so the slap dodge after it is short.",
       "tolerance": 2.5,
       "skip": false
     },
@@ -191,7 +191,7 @@
       },
       "title": "After Lightning Resistance Down II on you",
       "cue": "Lightning Resistance Down II on you",
-      "rule": "The spot follows a rule the rolls alone don't show; read the strat (closest roll: SlapAttacks).",
+      "rule": "Slap Happy: go to the side of the arena away from Kefka's slap circles, 9m out; a left slap is one shared cone for everyone, a right slap splits tanks, healers and DPS into three spots along that side. Sprint: it can be far.",
       "tolerance": 2.5,
       "skip": false
     },
@@ -284,7 +284,7 @@
       },
       "title": "Dodge edict and look upon",
       "cue": "Earth Resistance Down II on you",
-      "rule": "Read the strat's DodgeEdictAndLookUpon: the spot follows a rule the rolls alone don't show (closest roll: SlapAttacks).",
+      "rule": "Edict and Look Upon Me land together: stand behind Chaos and at least 11m to the side of Look Upon Me's line through Kefka.",
       "tolerance": 2.5,
       "skip": false
     },
@@ -332,10 +332,10 @@
       },
       "title": "Swap second thunder tanks",
       "cue": "Thunder III hits you",
-      "rule": "Read the strat's SwapSecondThunderTanks: the spot follows a rule the rolls alone don't show (closest roll: KefkaPosition has SW).",
+      "rule": "Thunder III tanks trade places after the first hit: the first tank slides to the second's seat and the second takes the hit spot; everyone else holds.",
       "roles": {
         "OffTank": {
-          "rule": "Read the strat's SwapSecondThunderTanks: the spot follows a rule the rolls alone don't show (closest roll: SlapAttacks)."
+          "rule": "Thunder III tanks trade places after the first hit: the first tank slides to the second's seat and the second takes the hit spot; everyone else holds."
         }
       },
       "tolerance": 2.5,
@@ -498,7 +498,7 @@
       },
       "title": "After Slap Happy cast starts",
       "cue": "Slap Happy cast starts",
-      "rule": "The spot follows a rule the rolls alone don't show; read the strat (closest roll: SlapAttacks).",
+      "rule": "Implosion: go to the diagonal between Chaos's two shockwave cones that is nearest your coming Slap Happy spot and clear of the slap circles.",
       "tolerance": 2.5,
       "skip": false
     },
@@ -510,7 +510,7 @@
       },
       "title": "After Shockwave resolves",
       "cue": "Shockwave resolves",
-      "rule": "The spot follows a rule the rolls alone don't show; read the strat (closest roll: SlapAttacks).",
+      "rule": "The second shockwave turns 90°: stay on your diagonal, leaning a little away from the new cone's edge.",
       "tolerance": 2.5,
       "skip": false
     },
@@ -522,7 +522,7 @@
       },
       "title": "After Slap Happy resolves",
       "cue": "Slap Happy resolves",
-      "rule": "The spot follows a rule the rolls alone don't show; read the strat (closest roll: SlapAttacks).",
+      "rule": "Slap Happy: go to the side of the arena away from Kefka's slap circles, 9m out; a left slap is one shared cone for everyone, a right slap splits tanks, healers and DPS into three spots along that side.",
       "tolerance": 2.5,
       "skip": false
     },
@@ -604,13 +604,13 @@
       },
       "title": "After a tether lands on you",
       "cue": "A tether lands on you",
-      "rule": "The spot follows a rule the rolls alone don't show; read the strat (closest roll: SlapAttacks).",
+      "rule": "If someone walked through your last tether, step back into the beam between its black hole and the holder to take it back.",
       "roles": {
         "PhysRangedDps": {
-          "rule": "The spot follows a rule the rolls alone don't show; read the strat (closest roll: KefkaPosition has S)."
+          "rule": "If someone walked through your last tether, step back into the beam between its black hole and the holder to take it back."
         },
         "MeleeDpsA": {
-          "rule": "The spot follows a rule the rolls alone don't show; read the strat (closest roll: KefkaPosition has N)."
+          "rule": "If someone walked through your last tether, step back into the beam between its black hole and the holder to take it back."
         }
       },
       "tolerance": 2.5,
@@ -654,7 +654,7 @@
       },
       "title": "Preposition for stomp",
       "cue": "Nothingness hits you",
-      "rule": "Read the strat's PrepositionForStomp: the spot follows a rule the rolls alone don't show (closest roll: SlapAttacks).",
+      "rule": "Supports gather 5m in front of the centre on the side Kefka faces, DPS 5m behind it, ready for the first Blizzard III spread.",
       "tolerance": 2.5,
       "skip": false
     },
@@ -666,7 +666,7 @@
       },
       "title": "Stomp blizzard corners",
       "cue": "Earth Resistance Down II on you",
-      "rule": "Read the strat's StompBlizzardCorners: the spot follows a rule the rolls alone don't show (closest roll: SlapAttacks).",
+      "rule": "Spread to the corners two per corner: supports in front, DPS behind; MT, H1, M1 and R1 on Kefka's left, OT, H2, M2 and R2 on his right.",
       "tolerance": 2.5,
       "skip": false
     },
@@ -678,7 +678,7 @@
       },
       "title": "Stomp stack and towers",
       "cue": "Blizzard III cast starts",
-      "rule": "Read the strat's StompStackAndTowers: the spot follows a rule the rolls alone don't show (closest roll: SlapAttacks).",
+      "rule": "The group holding the first stack marker stacks in the centre; the other group pairs onto the two towers at Kefka's sides, each pair on its own side.",
       "tolerance": 2.5,
       "skip": false
     },
@@ -690,7 +690,7 @@
       },
       "title": "Stomp swap west",
       "cue": "Knock Down hits you",
-      "rule": "Read the strat's StompSwapWest: the spot follows a rule the rolls alone don't show (closest roll: SlapAttacks).",
+      "rule": "Once the left tower resolves, the left pairs trade: the old stackers soak the left tower and the old soakers stack in the centre.",
       "tolerance": 2.5,
       "skip": false
     },
@@ -702,7 +702,7 @@
       },
       "title": "Stomp swap east",
       "cue": "Stomp-a-Mole resolves",
-      "rule": "Read the strat's StompSwapEast: the spot follows a rule the rolls alone don't show (closest roll: SlapAttacks).",
+      "rule": "Once the right tower resolves, the right pairs trade the same way.",
       "tolerance": 2.5,
       "skip": false
     }

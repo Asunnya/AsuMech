@@ -40,13 +40,13 @@
       },
       "title": "Tether pre position",
       "cue": "A tether lands on another player",
-      "rule": "Read the strat\u0027s TetherPrePosition: the spot follows a rule the rolls alone don\u0027t show (closest roll: ArmHandedness).",
+      "rule": "Close tethers on the west half (east when the eye is south), far tethers on the other half; in each group the inner pair stands nearer the centre and the outer pair further out, partners north and south of the line.",
       "roles": {
         "MeleeDpsA": {
-          "rule": "Read the strat\u0027s TetherPrePosition: the spot follows a rule the rolls alone don\u0027t show (closest roll: PlayerMonitorRole)."
+          "rule": "Close tethers on the west half (east when the eye is south), far tethers on the other half; in each group the inner pair stands nearer the centre and the outer pair further out, partners north and south of the line."
         },
         "CasterDps": {
-          "rule": "Read the strat\u0027s TetherPrePosition: the spot follows a rule the rolls alone don\u0027t show (closest roll: PlayerMonitorRole)."
+          "rule": "Close tethers on the west half (east when the eye is south), far tethers on the other half; in each group the inner pair stands nearer the centre and the outer pair further out, partners north and south of the line."
         }
       },
       "tolerance": 2.5,
@@ -60,22 +60,22 @@
       },
       "title": "Fist resolve slots",
       "cue": "Archive Peripheral resolves",
-      "rule": "Read the strat\u0027s FistResolveSlots: the spot follows a rule the rolls alone don\u0027t show (closest roll: EyeSpawn).",
+      "rule": "Inner tethers take the punch slots: close inner 10m out on the close side, far inner 8.5m out by the far corners; swap north and south with your partner when the two punches on your side share a colour.",
       "roles": {
         "ShieldHealer": {
-          "rule": "Read the strat\u0027s FistResolveSlots: the spot follows a rule the rolls alone don\u0027t show (closest roll: PlayerMonitorIndex)."
+          "rule": "Inner tethers take the punch slots: close inner 10m out on the close side, far inner 8.5m out by the far corners; swap north and south with your partner when the two punches on your side share a colour."
         },
         "MeleeDpsA": {
-          "rule": "Read the strat\u0027s FistResolveSlots: the spot follows a rule the rolls alone don\u0027t show (closest roll: PlayerMonitorIndex)."
+          "rule": "Inner tethers take the punch slots: close inner 10m out on the close side, far inner 8.5m out by the far corners; swap north and south with your partner when the two punches on your side share a colour."
         },
         "MainTank": {
-          "rule": "Read the strat\u0027s FistResolveSlots: the spot follows a rule the rolls alone don\u0027t show (closest roll: BeyondDefenseTarget)."
+          "rule": "Inner tethers take the punch slots: close inner 10m out on the close side, far inner 8.5m out by the far corners; swap north and south with your partner when the two punches on your side share a colour."
         },
         "OffTank": {
           "rule": "Depends on EyeSpawn: North \u2192 W 10m; South \u2192 E 10m."
         },
         "MeleeDpsB": {
-          "rule": "Read the strat\u0027s FistResolveSlots: the spot follows a rule the rolls alone don\u0027t show (closest roll: PlayerMonitorIndex)."
+          "rule": "Inner tethers take the punch slots: close inner 10m out on the close side, far inner 8.5m out by the far corners; swap north and south with your partner when the two punches on your side share a colour."
         }
       },
       "tolerance": 2.5,
@@ -101,7 +101,7 @@
           "rule": "Go to 10m west of the centre."
         },
         "RegenHealer": {
-          "rule": "Read the strat\u0027s TetherResolveStep: the spot follows a rule the rolls alone don\u0027t show."
+          "rule": "Close outer tethers step to 10m out on the close side, just off the middle line; everyone else holds."
         },
         "MeleeDpsA": {
           "rule": "Go to 10m west of the centre."
@@ -118,13 +118,13 @@
       },
       "title": "Hyper pulse bait arms",
       "cue": "Thrice-come Ruin on you",
-      "rule": "Read the strat\u0027s HyperPulseBaitArms: the spot follows a rule the rolls alone don\u0027t show (closest roll: ArmHandedness).",
+      "rule": "Close inner tethers wait 6m north and south of the centre; everyone else stands just in front of their arm unit, nudged the way its arrow turns: close outer at the close-side arms, far inner at the north and south arms, far outer at the far-side arms.",
       "roles": {
         "MeleeDpsA": {
-          "rule": "Read the strat\u0027s HyperPulseBaitArms: the spot follows a rule the rolls alone don\u0027t show (closest roll: PlayerMonitorRole)."
+          "rule": "Close inner tethers wait 6m north and south of the centre; everyone else stands just in front of their arm unit, nudged the way its arrow turns: close outer at the close-side arms, far inner at the north and south arms, far outer at the far-side arms."
         },
         "PhysRangedDps": {
-          "rule": "Read the strat\u0027s HyperPulseBaitArms: the spot follows a rule the rolls alone don\u0027t show (closest roll: NearWorldRole)."
+          "rule": "Close inner tethers wait 6m north and south of the centre; everyone else stands just in front of their arm unit, nudged the way its arrow turns: close outer at the close-side arms, far inner at the north and south arms, far outer at the far-side arms."
         }
       },
       "tolerance": 2.5,
@@ -138,13 +138,13 @@
       },
       "title": "Hyper pulse dodge",
       "cue": "Thrice-come Ruin on you",
-      "rule": "Read the strat\u0027s HyperPulseDodge: the spot follows a rule the rolls alone don\u0027t show (closest roll: ArmHandedness).",
+      "rule": "Close tethers stack just off the centre on the side Omega\u0027s monitor does not hit, the Beyond Defence target runs 13m out to the close side, far inner tethers go 12m north and south, far outer tethers to the far corners.",
       "roles": {
         "MainTank": {
-          "rule": "Read the strat\u0027s HyperPulseDodge: the spot follows a rule the rolls alone don\u0027t show (closest roll: BeyondDefenseTarget)."
+          "rule": "Close tethers stack just off the centre on the side Omega\u0027s monitor does not hit, the Beyond Defence target runs 13m out to the close side, far inner tethers go 12m north and south, far outer tethers to the far corners."
         },
         "PhysRangedDps": {
-          "rule": "Read the strat\u0027s HyperPulseDodge: the spot follows a rule the rolls alone don\u0027t show (closest roll: NearWorldRole)."
+          "rule": "Close tethers stack just off the centre on the side Omega\u0027s monitor does not hit, the Beyond Defence target runs 13m out to the close side, far inner tethers go 12m north and south, far outer tethers to the far corners."
         }
       },
       "tolerance": 2.5,
@@ -161,28 +161,28 @@
       "rule": "Each role has its own spot.",
       "roles": {
         "MainTank": {
-          "rule": "Read the strat\u0027s MonitorPositions: the spot follows a rule the rolls alone don\u0027t show (closest roll: PlayerMonitorIndex)."
+          "rule": "Far tethers spread to the four corners, 10m out east-west and 12m north-south: inner pair on the close side, outer pair on the far side; close tethers hold."
         },
         "OffTank": {
-          "rule": "Read the strat\u0027s MonitorPositions: the spot follows a rule the rolls alone don\u0027t show (closest roll: EyeSpawn)."
+          "rule": "Far tethers spread to the four corners, 10m out east-west and 12m north-south: inner pair on the close side, outer pair on the far side; close tethers hold."
         },
         "RegenHealer": {
-          "rule": "Read the strat\u0027s MonitorPositions: the spot follows a rule the rolls alone don\u0027t show (closest roll: FarWorldRole)."
+          "rule": "Far tethers spread to the four corners, 10m out east-west and 12m north-south: inner pair on the close side, outer pair on the far side; close tethers hold."
         },
         "ShieldHealer": {
-          "rule": "Read the strat\u0027s MonitorPositions: the spot follows a rule the rolls alone don\u0027t show (closest roll: ArmHandedness)."
+          "rule": "Far tethers spread to the four corners, 10m out east-west and 12m north-south: inner pair on the close side, outer pair on the far side; close tethers hold."
         },
         "MeleeDpsA": {
-          "rule": "Read the strat\u0027s MonitorPositions: the spot follows a rule the rolls alone don\u0027t show (closest roll: OmegaMonitorSide)."
+          "rule": "Far tethers spread to the four corners, 10m out east-west and 12m north-south: inner pair on the close side, outer pair on the far side; close tethers hold."
         },
         "PhysRangedDps": {
-          "rule": "Read the strat\u0027s MonitorPositions: the spot follows a rule the rolls alone don\u0027t show (closest roll: PlayerMonitorRole)."
+          "rule": "Far tethers spread to the four corners, 10m out east-west and 12m north-south: inner pair on the close side, outer pair on the far side; close tethers hold."
         },
         "MeleeDpsB": {
-          "rule": "Read the strat\u0027s MonitorPositions: the spot follows a rule the rolls alone don\u0027t show."
+          "rule": "Far tethers spread to the four corners, 10m out east-west and 12m north-south: inner pair on the close side, outer pair on the far side; close tethers hold."
         },
         "CasterDps": {
-          "rule": "Read the strat\u0027s MonitorPositions: the spot follows a rule the rolls alone don\u0027t show (closest roll: NearWorldTetherIndex)."
+          "rule": "Far tethers spread to the four corners, 10m out east-west and 12m north-south: inner pair on the close side, outer pair on the far side; close tethers hold."
         }
       },
       "tolerance": 2.5,
@@ -199,10 +199,10 @@
       "rule": "Stand near waymark B, 15m east of the centre.",
       "roles": {
         "MeleeDpsB": {
-          "rule": "Read the strat\u0027s MonitorAdjustment: the spot follows a rule the rolls alone don\u0027t show (closest roll: SwivelCannonSide)."
+          "rule": "If you hold the monitor, step 2m further out from the close stack and a little sideways so it faces away from the party; everyone else holds."
         },
         "ShieldHealer": {
-          "rule": "Read the strat\u0027s MonitorAdjustment: the spot follows a rule the rolls alone don\u0027t show."
+          "rule": "If you hold the monitor, step 2m further out from the close stack and a little sideways so it faces away from the party; everyone else holds."
         },
         "MeleeDpsA": {
           "rule": "Stand near waymark D, 12m west of the centre."
@@ -219,7 +219,7 @@
       },
       "title": "Swivel dodge",
       "cue": "Twice-come Ruin on you",
-      "rule": "Read the strat\u0027s SwivelDodge: the spot follows a rule the rolls alone don\u0027t show (closest roll: ArmHandedness).",
+      "rule": "Get to the half Swivel Cannon leaves safe: Distant World 19m out and Near World 6m out on the middle line, the other tethers at their spots on that half, far inner tethers holding their corners.",
       "tolerance": 2.5,
       "skip": false
     },
@@ -231,7 +231,7 @@
       },
       "title": "Rescue unsafe",
       "cue": "Swivel Cannon cast starts",
-      "rule": "Read the strat\u0027s RescueUnsafe: the spot follows a rule the rolls alone don\u0027t show.",
+      "rule": "The far inner tether whose corner is on the Swivel Cannon side walks to 9.5m out on the close side, 3.5m into the safe half.",
       "roles": {
         "MainTank": {
           "rule": "Go to 10m west of the centre."
@@ -257,16 +257,16 @@
       },
       "title": "Return to middle",
       "cue": "Thrice-come Ruin on you",
-      "rule": "Read the strat\u0027s ReturnToMiddle: the spot follows a rule the rolls alone don\u0027t show (closest roll: ArmHandedness).",
+      "rule": "Back to the stack 6m off the centre on the safe half, except the two last tethers: 8m out on the far side and 9m out on the close side.",
       "roles": {
         "MainTank": {
-          "rule": "Read the strat\u0027s ReturnToMiddle: the spot follows a rule the rolls alone don\u0027t show (closest roll: OmegaMonitorSide)."
+          "rule": "Back to the stack 6m off the centre on the safe half, except the two last tethers: 8m out on the far side and 9m out on the close side."
         },
         "OffTank": {
-          "rule": "Read the strat\u0027s ReturnToMiddle: the spot follows a rule the rolls alone don\u0027t show (closest roll: PlayerMonitorIndex)."
+          "rule": "Back to the stack 6m off the centre on the safe half, except the two last tethers: 8m out on the far side and 9m out on the close side."
         },
         "ShieldHealer": {
-          "rule": "Read the strat\u0027s ReturnToMiddle: the spot follows a rule the rolls alone don\u0027t show (closest roll: OmegaMonitorSide)."
+          "rule": "Back to the stack 6m off the centre on the safe half, except the two last tethers: 8m out on the far side and 9m out on the close side."
         },
         "MeleeDpsB": {
           "rule": "Depends on OmegaMonitorSide: Right \u2192 N 7m; Left \u2192 S 6m."
@@ -295,7 +295,7 @@
       },
       "title": "Break last tether",
       "cue": "Quickening Dynamis  on you",
-      "rule": "Read the strat\u0027s BreakLastTether: the spot follows a rule the rolls alone don\u0027t show (closest roll: OmegaMonitorSide).",
+      "rule": "The two last tethers walk in to 4m either side of the stack to break their tethers.",
       "roles": {
         "MainTank": {
           "rule": "Go to 5m north-west of the centre."
@@ -304,10 +304,10 @@
           "rule": "Depends on OmegaMonitorSide: Right \u2192 NW 5m; Left \u2192 SE 5m."
         },
         "MeleeDpsA": {
-          "rule": "Read the strat\u0027s BreakLastTether: the spot follows a rule the rolls alone don\u0027t show."
+          "rule": "The two last tethers walk in to 4m either side of the stack to break their tethers."
         },
         "CasterDps": {
-          "rule": "Read the strat\u0027s BreakLastTether: the spot follows a rule the rolls alone don\u0027t show."
+          "rule": "The two last tethers walk in to 4m either side of the stack to break their tethers."
         },
         "ShieldHealer": {
           "rule": "Go to 5m north-east of the centre."
