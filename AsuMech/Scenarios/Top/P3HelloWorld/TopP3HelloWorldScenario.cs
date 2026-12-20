@@ -30,7 +30,7 @@ public sealed class TopP3HelloWorldScenario : IMultiplayerReplayable
     public IReadOnlyList<string> SettingsConflicts => settingsWindow.Overrides.Validate().Problems;
     private readonly TopP3HelloWorldSettingsWindow settingsWindow = new();
 
-    public IReadOnlyList<IScenarioAi> AiStrats => [new TopP3HelloWorldAi()];
+    public IReadOnlyList<IScenarioAi> AiStrats => [new TopP3HelloWorldAi(TopP3HelloWorldAi.Na), new TopP3HelloWorldAi(TopP3HelloWorldAi.Lpdu)];
 
     private static readonly (ushort Id, string Key)[] GimmickTimelines =
     [

@@ -10,9 +10,17 @@ using static AsuMech.Scenarios.Top.TopConstants;
 
 namespace AsuMech.Scenarios.Top.P3HelloWorld;
 
-public sealed class TopP3HelloWorldAi : IScenarioAi<TopP3HelloWorldState>
+public sealed class TopP3HelloWorldAi(TopP3HelloWorldAi.Layout layout) : IScenarioAi<TopP3HelloWorldState>
 {
-    public string Name => "NA";
+    public sealed record LastSpread(float Radius, float OffStackSide, float AfterResolve, float Jitter);
+
+    public sealed record Layout(string Name, LastSpread Remotes, LastSpread? Locals, LastSpread? Stacks);
+
+    public static readonly Layout Na = new("NA", new(8f, 70f, 1.2f, 0f), new(3f, 20f, 1.2f, 0.2f), null);
+
+    public static readonly Layout Lpdu = new("LPDU", new(13.5f, 30f, 2.4f, 0f), null, new(14.5f, 60f, 1.2f, 0.2f));
+
+    public string Name => layout.Name;
 
     private static readonly float[] Resolves = [32.12f, 53.19f, 74.26f, 95.34f];
     private static readonly float[] TowerCasts = [22.16f, 43.21f, 64.26f, 85.30f];
@@ -121,8 +129,9 @@ public sealed class TopP3HelloWorldAi : IScenarioAi<TopP3HelloWorldState>
         if (patch == 3)
         {
             Meet(resolve - MeetFrom, resolve - MeetUntil, HelloWorldRole.Local, HelloWorldRole.Stack, patch, BetweenTheStacks);
-            PairUp(resolve + 1.2f, HelloWorldRole.Remote, patch, () => Either(stackSide, 70f), (_, bearing) => [TopCompass.Point(8f, bearing)], 0f);
-            PairUp(resolve + 1.2f, HelloWorldRole.Local, patch, () => Either(stackSide, 20f), (_, bearing) => [TopCompass.Point(3f, bearing)], 0.2f);
+            SpreadForTheLastRots(resolve, HelloWorldRole.Remote, stackSide, layout.Remotes);
+            SpreadForTheLastRots(resolve, HelloWorldRole.Local, stackSide, layout.Locals);
+            SpreadForTheLastRots(resolve, HelloWorldRole.Stack, stackSide, layout.Stacks);
             return;
         }
 
@@ -132,6 +141,13 @@ public sealed class TopP3HelloWorldAi : IScenarioAi<TopP3HelloWorldState>
         TakeTheRots(resolve + WalkUpAfter, resolve + PickUpAfter, patch, HelloWorldRole.Local, HelloWorldRole.Defamation, state.DefamationColor,
             local => ComeTogetherOnceTheBlueTetherBreaks(local, patch, Either(defamationSide, 15f), resolve + PickUpAfter));
         WaitUnderOmega(patch + 1, resolve + 9.3f);
+    }
+
+    private void SpreadForTheLastRots(float resolve, HelloWorldRole kind, float stackSide, LastSpread? spread, [CallerLineNumber] int line = 0)
+    {
+        if (spread is null) return;
+        PairUp(resolve + spread.AfterResolve, kind, 3, () => Either(stackSide, spread.OffStackSide),
+            (_, bearing) => [TopCompass.Point(spread.Radius, bearing)], spread.Jitter, line: line);
     }
 
     private void LeanUnderOmega(int patch, HelloWorldRole tetherRole, HelloWorldRole holderRole, float radius, [CallerLineNumber] int line = 0)
