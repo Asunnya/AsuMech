@@ -121,7 +121,7 @@ public sealed partial class AsuMainWindow
         ImGui.EndDisabled();
         if (refusal != null && ImGui.IsItemHovered(ImGuiHoveredFlags.AllowWhenDisabled))
             ImGui.SetTooltip(refusal);
-        if (!clicked) return;
+        if (!clicked || restart && RestartLearning()) return;
         mode = Mode.Practice;
         EndWatch();
         plugin.Runs.Start(selection, solo);
