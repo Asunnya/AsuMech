@@ -35,9 +35,11 @@ public class TopP5DeltaScenarioTests
 
     private static readonly Vector2 OutsideArena = new(0, 20.5f);
 
+    private const int LpduStrat = 2;
 
-    private static NegativeRun<TopP5DeltaScenario> Delta(PartyRole player, Action<TopP5DeltaStateOverrides>? tweak = null)
-        => Negative<TopP5DeltaScenario>(player)
+
+    private static NegativeRun<TopP5DeltaScenario> Delta(PartyRole player, Action<TopP5DeltaStateOverrides>? tweak = null, int strat = 0)
+        => Negative<TopP5DeltaScenario>(player, strat)
             .Overrides<TopP5DeltaStateOverrides>(o =>
             {
                 o.EyeSpawn = NorthSouth.North;
@@ -79,6 +81,25 @@ public class TopP5DeltaScenarioTests
     public void BreakingBothBlueTethersAtOnceWipes()
         => Delta(MainTank)
             .TeleportAt(28.3f, to: new(0, -6))
+            .ShouldKill(ActionId.HwTetherBreak, PerRole.All);
+
+    [Test]
+    public void LpduPopsTheInnerBluePairFirstAndStandardTheOuter()
+    {
+        var breaks = Geometry.HwTetherBreakDistance;
+        var lpdu = TopP5DeltaAi.Lpdu;
+        Assert.That(Vector2.Distance(lpdu.FistSpots[0]!.Value, lpdu.FistSpots[1]!.Value), Is.GreaterThan(breaks));
+        Assert.That(Vector2.Distance(lpdu.Lineup[2], lpdu.Lineup[3]), Is.LessThan(breaks));
+        var standard = TopP5DeltaAi.Standard;
+        Assert.That(Vector2.Distance(standard.FistSpots[0]!.Value, standard.FistSpots[1]!.Value), Is.LessThan(breaks));
+        Assert.That(Vector2.Distance(standard.Lineup[2], standard.Lineup[3]), Is.GreaterThan(breaks));
+    }
+
+    // LPDU: RH, the outer blue, steps out with the inner pair instead of holding its tether.
+    [Test]
+    public void LpduOuterBlueSteppingOutWithTheInnerPairWipes()
+        => Delta(RegenHealer, strat: LpduStrat)
+            .TeleportAt(27.5f, to: new(-12.2f, -9f))
             .ShouldKill(ActionId.HwTetherBreak, PerRole.All);
 
     [Test]

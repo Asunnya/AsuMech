@@ -91,6 +91,7 @@ public class TopWholePhaseTests
     [TestCase(0, 1)]
     [TestCase(0, 4)]
     [TestCase(1, 2)]
+    [TestCase(2, 3)]
     public void P5PlaysTheSolarRaysBetweenItsTriosOnTheFightsBeat(int strat, int seed)
     {
         var rays = new List<(uint Action, PartyRole[] Hits, float At)>();

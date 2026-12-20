@@ -16,7 +16,7 @@
       "key": {
         "cls": "TopP5DeltaAi",
         "time": 0.5,
-        "line": 32
+        "line": 46
       },
       "title": "Tanks north, party south",
       "cue": "Omega-M appears",
@@ -36,7 +36,7 @@
       "key": {
         "cls": "TopP5DeltaAi",
         "time": 13,
-        "line": 33
+        "line": 47
       },
       "title": "Blues to Beetle, red-greens to Final",
       "cue": "Blue and green tethers land",
@@ -48,7 +48,7 @@
       "key": {
         "cls": "TopP5DeltaAi",
         "time": 21,
-        "line": 34
+        "line": 48
       },
       "title": "Fist check: inner tethers swap",
       "cue": "Rocket punches appear",
@@ -60,7 +60,7 @@
       "key": {
         "cls": "TopP5DeltaAi",
         "time": 28.8,
-        "line": 35
+        "line": 49
       },
       "title": "Outer blues: break, then stack fists",
       "cue": "The outer blue tether breaks",
@@ -72,7 +72,7 @@
       "key": {
         "cls": "TopP5DeltaAi",
         "time": 31.2,
-        "line": 36
+        "line": 50
       },
       "title": "Bait the arm units",
       "cue": "Beyond Defense cast starts",
@@ -84,7 +84,7 @@
       "key": {
         "cls": "TopP5DeltaAi",
         "time": 36.2,
-        "line": 37
+        "line": 51
       },
       "title": "Pile Pitch and monitor lanes",
       "cue": "Hyper Pulse cast starts on the arms",
@@ -96,7 +96,7 @@
       "key": {
         "cls": "TopP5DeltaAi",
         "time": 38.4,
-        "line": 38
+        "line": 52
       },
       "title": "Red-greens to the walls for the monitors",
       "cue": "Hyper Pulse resolves",
@@ -108,7 +108,7 @@
       "key": {
         "cls": "TopP5DeltaAi",
         "time": 40,
-        "line": 39
+        "line": 53
       },
       "title": "Monitor: aim away from the party",
       "cue": "Twice-come Ruin on you",
@@ -120,7 +120,7 @@
       "key": {
         "cls": "TopP5DeltaAi",
         "time": 46,
-        "line": 40
+        "line": 54
       },
       "title": "Swivel Cannon positions",
       "cue": "Swivel Cannon cast starts",
@@ -156,7 +156,7 @@
       "key": {
         "cls": "TopP5DeltaAi",
         "time": 56,
-        "line": 42
+        "line": 56
       },
       "title": "Back in after Hello World",
       "cue": "Hello World resolves",
@@ -168,7 +168,7 @@
       "key": {
         "cls": "TopP5DeltaAi",
         "time": 56.5,
-        "line": 43
+        "line": 57
       },
       "title": "Off tank steps forward",
       "cue": "Party regroups",
@@ -180,7 +180,7 @@
       "key": {
         "cls": "TopP5DeltaAi",
         "time": 61,
-        "line": 44
+        "line": 58
       },
       "title": "Break the last tether",
       "cue": "Quickening Dynamis on you",

@@ -16,7 +16,7 @@
       "key": {
         "cls": "TopP5DeltaAi",
         "time": 0.5,
-        "line": 32
+        "line": 46
       },
       "title": "Initial positions",
       "cue": "Omega-M appears",
@@ -36,7 +36,7 @@
       "key": {
         "cls": "TopP5DeltaAi",
         "time": 13,
-        "line": 33
+        "line": 47
       },
       "title": "Tether pre position",
       "cue": "A tether lands on another player",
@@ -56,7 +56,7 @@
       "key": {
         "cls": "TopP5DeltaAi",
         "time": 21,
-        "line": 34
+        "line": 48
       },
       "title": "Fist resolve slots",
       "cue": "Archive Peripheral resolves",
@@ -85,7 +85,7 @@
       "key": {
         "cls": "TopP5DeltaAi",
         "time": 28.8,
-        "line": 35
+        "line": 49
       },
       "title": "Tether resolve step",
       "cue": "Thrice-come Ruin on you",
@@ -114,7 +114,7 @@
       "key": {
         "cls": "TopP5DeltaAi",
         "time": 31.2,
-        "line": 36
+        "line": 50
       },
       "title": "Hyper pulse bait arms",
       "cue": "Thrice-come Ruin on you",
@@ -134,7 +134,7 @@
       "key": {
         "cls": "TopP5DeltaAi",
         "time": 36.2,
-        "line": 37
+        "line": 51
       },
       "title": "Hyper pulse dodge",
       "cue": "Thrice-come Ruin on you",
@@ -154,7 +154,7 @@
       "key": {
         "cls": "TopP5DeltaAi",
         "time": 38.4,
-        "line": 38
+        "line": 52
       },
       "title": "Monitor positions",
       "cue": "Thrice-come Ruin on you",
@@ -192,7 +192,7 @@
       "key": {
         "cls": "TopP5DeltaAi",
         "time": 40,
-        "line": 39
+        "line": 53
       },
       "title": "Monitor adjustment",
       "cue": "Twice-come Ruin on you",
@@ -215,7 +215,7 @@
       "key": {
         "cls": "TopP5DeltaAi",
         "time": 46,
-        "line": 40
+        "line": 54
       },
       "title": "Swivel dodge",
       "cue": "Twice-come Ruin on you",
@@ -227,7 +227,7 @@
       "key": {
         "cls": "TopP5DeltaAi",
         "time": 50,
-        "line": 265
+        "line": 258
       },
       "title": "Rescue unsafe",
       "cue": "Swivel Cannon cast starts",
@@ -253,7 +253,7 @@
       "key": {
         "cls": "TopP5DeltaAi",
         "time": 56,
-        "line": 42
+        "line": 56
       },
       "title": "Return to middle",
       "cue": "Thrice-come Ruin on you",
@@ -279,7 +279,7 @@
       "key": {
         "cls": "TopP5DeltaAi",
         "time": 56.5,
-        "line": 43
+        "line": 57
       },
       "title": "Tank forward",
       "cue": "Thrice-come Ruin on you",
@@ -291,7 +291,7 @@
       "key": {
         "cls": "TopP5DeltaAi",
         "time": 61,
-        "line": 44
+        "line": 58
       },
       "title": "Break last tether",
       "cue": "Quickening Dynamis  on you",
