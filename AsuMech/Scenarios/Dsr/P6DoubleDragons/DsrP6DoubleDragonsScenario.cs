@@ -658,6 +658,7 @@ public sealed class DsrP6DoubleDragonsScenario : IScenario
             PlayEffect(orb, ActionId.FlameBlast, 1.1f, 0f);
             foreach (var hit in party.Find.InsideCross(new Placement(orb.Position, 0f), FlameBlastHalfWidth, FlameBlastHalfLength).Where(m => m.IsAlive()).ToList())
                 hit.Die(ActionId.FlameBlast, "stood in a Flame Blast cross");
+            orb.Defeat(corpseFadeDelay: 0f);
         }
     }
 

@@ -110,6 +110,34 @@ public class DsrP7DragonKingScenarioTests
             })
             .ShouldKillNoOneElse();
 
+    // Each Edge is laid out around his facing at its cast start: the strat turns him north, south for Gigaflare.
+    [TestCaseSource(nameof(Seeds))]
+    public void TheTopEnmityTankHasHimFacedBeforeEachEdgeCast(int seed)
+    {
+        var casts = DsrP7DragonKingScenario.ExaflareCasts.Select(t => (t, MathF.PI))
+            .Concat(DsrP7DragonKingScenario.AkhMornCasts.Select(t => (t, MathF.PI)))
+            .Concat(DsrP7DragonKingScenario.GigaflareCasts.Select(t => (t, 0f)))
+            .ToList();
+        var off = new System.Collections.Generic.List<string>();
+        var run = ScenarioRun.Execute(typeof(DsrP7DragonKingScenario), 0, seed, new ScenarioRunOptions
+        {
+            Probe = p =>
+            {
+                foreach (var (at, heading) in casts)
+                {
+                    if (!p.Crossed(at - 0.05f)) continue;
+                    var thordan = p.World.Children.OfType<SimEnemy>().Single(e => e.BNpcBaseId == BNpcBaseId.DragonKingThordan);
+                    var error = MathF.Abs(MathF.IEEERemainder(thordan.Rotation - heading, MathF.Tau));
+                    if (error > 0.05f) off.Add($"{at}: {thordan.Rotation:F3}");
+                }
+            },
+        });
+        Assert.That(run.Failure, Is.Null, run.ToString);
+        Assert.That(off, Is.Empty);
+    }
+
+    private static System.Collections.Generic.IEnumerable<int> Seeds() => Enumerable.Range(0, 8);
+
     private static readonly Vector2 SecondAkhMornSideTower = new(7.8f, -4.5f);
 
     [Test]
@@ -133,7 +161,7 @@ public class DsrP7DragonKingScenarioTests
                 p.Member(OffTank)!.AddStatus(3832, 20f);
             })
             .TeleportAt(DsrP7DragonKingScenario.AkhMornLastHit(1) + 0.3f, to: new Vector2(7.8f, -7.8f))
-            .ShouldKill(ActionId.GigaflaresEdgeFirst, OffTank);
+            .ShouldKill(ActionId.GigaflaresEdgeSecond, OffTank);
 
     [Test]
     public void TheBotsClearWithTheOffTankInvulningFirst()

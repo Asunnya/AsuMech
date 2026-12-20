@@ -59,7 +59,7 @@ public sealed class DsrP7DragonKingAi : IScenarioAi<DsrP7DragonKingState>
             var gigaflarePair = exaflarePair + 2;
             var firstHit = Scenario.ExaflareFirstHits[c];
 
-            var waitAtTheRearLeft = c == 0 ? Scenario.ExaflareCasts[0] + 1.3f : Scenario.TrinityHits[2 * (gigaflarePair - 3) + 1] + AfterTrinity;
+            var waitAtTheRearLeft = c == 0 ? Scenario.ExaflareCasts[0] + 1.3f : Scenario.TrinityHits[2 * (gigaflarePair - 3)] + StepAfterHit;
             if (c > 0)
                 ai.Move(waitAtTheRearLeft, () => AiMove.Create(TopEnmityTankFacesHimNorth(new Vector2?[8], exaflarePair - 1)).NaturalOrder(), jitter: 0f, sprint: true);
             ai.Move(c == 0 ? waitAtTheRearLeft : Scenario.ExaflareCasts[c] + AfterTheCastLocks, () => AiMove.Create(Cluster(ExaflareStart(c), Everyone)).NaturalOrder(), jitter: 0f, sprint: true);
@@ -68,14 +68,14 @@ public sealed class DsrP7DragonKingAi : IScenarioAi<DsrP7DragonKingState>
             ai.Move(firstHit + StepForwardDelay, () => AiMove.Create(TrinitySpots(exaflarePair, 0)).NaturalOrder(), jitter: 0f, sprint: true);
             ai.Move(firstHit + State.ExaflareDelays[^1] + 0.2f, () => AiMove.Create(TrinitySpots(exaflarePair, 1)).NaturalOrder(), jitter: 0f);
 
-            ai.Move(Scenario.TrinityHits[2 * exaflarePair + 1] + AfterTrinity, () => AiMove.Create(TopEnmityTankFacesHimNorth(new Vector2?[8], exaflarePair)).NaturalOrder(), jitter: 0f, sprint: true);
+            ai.Move(Scenario.TrinityHits[2 * exaflarePair] + StepAfterHit, () => AiMove.Create(TopEnmityTankFacesHimNorth(new Vector2?[8], exaflarePair)).NaturalOrder(), jitter: 0f, sprint: true);
             ai.Move(Scenario.AkhMornCasts[c] + AfterTheCastLocks, () => AiMove.Create(AkhMornSpots(c)).NaturalOrder(), jitter: 0f, sprint: true);
             world.Events.Add(Scenario.AkhMornFirstHits[c] + 0.3f, () => InvulnTheRearTowerTank(c));
             ai.Move(Scenario.AkhMornLastHit(c) + AfterTrinity, () => AiMove.Create(TrinitySpots(akhMornPair, 0)).NaturalOrder(), jitter: 0f);
             ai.Move(Scenario.TrinityHits[2 * akhMornPair] + AfterTrinity, () => AiMove.Create(TrinitySpots(akhMornPair, 1)).NaturalOrder(), jitter: 0f);
 
             if (c >= State.GigaflareCycles) continue;
-            ai.Move(Scenario.TrinityHits[2 * akhMornPair + 1] + AfterTrinity, () => AiMove.Create(TopEnmityTankFacesHimSouth(new Vector2?[8], akhMornPair)).NaturalOrder(), jitter: 0f, sprint: true);
+            ai.Move(Scenario.TrinityHits[2 * akhMornPair] + StepAfterHit, () => AiMove.Create(TopEnmityTankFacesHimSouth(new Vector2?[8], akhMornPair)).NaturalOrder(), jitter: 0f, sprint: true);
             ai.Move(Scenario.GigaflareCasts[c] + GigaflareReadTime, () => AiMove.Create(Cluster(OppositeGigaflare(c, 0), Everyone)).NaturalOrder(), jitter: 0f, sprint: true);
             ai.Move(Scenario.GigaflareHits[c][0] + StepAfterHit, () => AiMove.Create(Cluster(OppositeGigaflare(c, 1), Everyone)).NaturalOrder(), jitter: 0f, sprint: true);
             ai.Move(Scenario.GigaflareHits[c][1] + StepAfterHit, () => AiMove.Create(Cluster(OppositeGigaflare(c, 2), Everyone)).NaturalOrder(), jitter: 0f, sprint: true);
@@ -83,7 +83,7 @@ public sealed class DsrP7DragonKingAi : IScenarioAi<DsrP7DragonKingState>
             ai.Move(Scenario.TrinityHits[2 * gigaflarePair] + AfterTrinity, () => AiMove.Create(TrinitySpots(gigaflarePair, 1)).NaturalOrder(), jitter: 0f);
         }
         var lastPair = Scenario.TrinityHits.Length / 2 - 1;
-        ai.Move(Scenario.TrinityHits[^1] + AfterTrinity, () => AiMove.Create(TopEnmityTankFacesHimNorth(new Vector2?[8], lastPair)).NaturalOrder(), jitter: 0f, sprint: true);
+        ai.Move(Scenario.TrinityHits[^2] + StepAfterHit, () => AiMove.Create(TopEnmityTankFacesHimNorth(new Vector2?[8], lastPair)).NaturalOrder(), jitter: 0f, sprint: true);
         ai.Move(Scenario.MornAfahsEdgeCast + 0.5f, () => AiMove.Create(HealersAndMainTankTakeTheFirstTowers()).NaturalOrder(), jitter: 0f);
     }
 
@@ -117,6 +117,7 @@ public sealed class DsrP7DragonKingAi : IScenarioAi<DsrP7DragonKingState>
         spots[(int)bait] = MiddleOfTheDragonKing;
         spots[(int)MainTank] = state.Turned(MainTankFrontLeft);
         spots[(int)OffTank] = state.Turned(OffTankFrontRight);
+        if (trinity == 1) spots[(int)State.TopEnmityTank(pair)] = null;
         return spots;
     }
 

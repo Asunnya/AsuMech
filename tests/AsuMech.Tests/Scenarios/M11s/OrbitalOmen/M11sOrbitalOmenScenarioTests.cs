@@ -1,4 +1,5 @@
 using System.Numerics;
+using AsuMech.Core.SimObjects;
 using AsuMech.Scenarios;
 using AsuMech.Scenarios.M11s.OrbitalOmen;
 using static AsuMech.Core.Game.Party.PartyRole;
@@ -80,4 +81,45 @@ public class M11sOrbitalOmenScenarioTests
             .At(Scenario.PairCastAt[^1] + Scenario.PairResolves + 0.8f, p => Assert.That(p.Member(MeleeDpsA)!.HasStatus(StatusId.DamageDown), Is.True))
             .MoveBotAt(Scenario.LineAt[1] - 0.5f, MainTank, InTheSecondLine)
             .ShouldKill(ActionId.GreatWallOfFireLine, MainTank);
+}
+
+public class M11sOrbitalOmenFacingTests
+{
+    private static SimEnemy Tyrant(ScenarioProbe p)
+        => p.World.Children.OfType<SimEnemy>().First(e => e.SpawnConfig.BNpcBaseId == BNpcBaseId.Tyrant);
+
+    private static float RotationAtFury(int seed, ScenarioRunOptions options)
+    {
+        var rotation = float.NaN;
+        var run = ScenarioRun.Execute(typeof(Scenario), 0, seed, options with
+        {
+            StopAt = Scenario.FuryCastAt + 0.5f,
+            Probe = p =>
+            {
+                if (p.Crossed(Scenario.FuryCastAt + 0.05f)) rotation = Tyrant(p).Rotation;
+            },
+        });
+        Assert.That(run.Failure, Is.Null);
+        return rotation;
+    }
+
+    private static float Off(float rotation, float heading)
+        => MathF.Abs(MathF.IEEERemainder(rotation - heading, 2f * MathF.PI));
+
+    [TestCaseSource(nameof(Seeds))]
+    public void TheMainTankHoldsTheBossNorthForFireAndFury(int seed)
+        => Assert.That(Off(RotationAtFury(seed, new ScenarioRunOptions()), MathF.PI), Is.LessThan(0.1f));
+
+    [Test]
+    public void AMainTankLeftNorthwestTurnsFireAndFury()
+    {
+        var rotation = RotationAtFury(1, new ScenarioRunOptions
+        {
+            PlayerRole = MainTank,
+            Takeovers = [new Takeover(Scenario.WallExplodesCastAt[0] + Scenario.WallExplosionResolves + 1f, new Vector2(-4.5f, -4.5f))],
+        });
+        Assert.That(Off(rotation, -3f * MathF.PI / 4f), Is.LessThan(0.1f));
+    }
+
+    private static IEnumerable<int> Seeds() => Enumerable.Range(0, 8);
 }
