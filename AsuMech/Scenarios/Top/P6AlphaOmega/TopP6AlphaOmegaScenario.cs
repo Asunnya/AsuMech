@@ -42,7 +42,7 @@ public sealed class TopP6AlphaOmegaScenario : IMultiplayerReplayable, IPartyLimi
     public IReadOnlyList<string> SettingsConflicts => settingsWindow.Overrides.Validate().Problems;
     private readonly TopP6AlphaOmegaSettingsWindow settingsWindow = new();
 
-    public IReadOnlyList<IScenarioAi> AiStrats => [new TopP6AlphaOmegaAi()];
+    public IReadOnlyList<IScenarioAi> AiStrats => [new TopP6AlphaOmegaAi(), new TopP6AlphaOmegaLpduAi()];
 
     private SimWorld world = null!;
     private SimParty party = null!;
