@@ -1,4 +1,5 @@
 using System.Collections.Concurrent;
+using System.Text.RegularExpressions;
 using AsuMech.Scenarios;
 
 namespace AsuMech.Tests;
@@ -69,10 +70,14 @@ public class RealRecordingsTests
             TestContext.Out.WriteLine($"pull {pull.Pull}, seed {pull.Seed}");
             TestContext.Out.WriteLine(pull.Report);
             problems.AddRange(pull.Problems(territory.Waits[scenarioType], territory.Seen[scenarioType])
-                .Where(p => !accepted.Any(p.Contains)).Select(p => $"pull {pull.Pull}: {p}"));
+                .Where(p => !accepted.Any(a => Accepts(a, p))).Select(p => $"pull {pull.Pull}: {p}"));
         }
         Assert.That(problems, Is.Empty, () => string.Join("\n", problems));
     }
+
+    // A baseline text between slashes is a pattern: a spread the game shows, not one literal value.
+    private static bool Accepts(string text, string problem)
+        => text.Length > 2 && text[0] == '/' && text[^1] == '/' ? Regex.IsMatch(problem, text[1..^1]) : problem.Contains(text);
 
     private static List<(string Scenario, string Text)> Accepted()
     {
@@ -120,6 +125,8 @@ public class RealRecordingsTests
         ("777_20261206_180557", 2, "timestamps squeezed and stretched: Predation 2.8 s after Homing Lasers"),
         ("1363_20261205_222301", 7, "Stray Spray set off by players walking into the orbs while the party wiped"),
         ("1122_20261204_221501", 10, "casts scatter up to 5 s off their beats: Wave Repeater +5.14 after Wave Cannon +0.86"),
+        ("1327_20261219_091057", 1, "the client stalled before Ravenous Reach: Act 1's cast row lands 0.68 s late, 2.30 s before its hit"),
+        ("1363_20261210_190511", 7, "the client stalled 6 s: Graven Image's cast row lands with Mystery Magic's, 22.6 s after Revolting Ruin III"),
         ("1238_20261209_000952", 8, "a duty recording played back with seeks: a whole P1 rotation lands in 2 s and Crystallize Time repeats every few seconds"),
     ];
 
@@ -143,11 +150,18 @@ public class RealRecordingsTests
                     if (Play(scenario, split[i]) is { } run) pulls.Add(run with { File = file, Pull = i + 1 });
             }
         }
+        pulls.RemoveAll(p => pulls.Any(o => IsOtherStretch(p, o)));
         var waits = scenarios.ToDictionary(s => s, s => pulls.Where(p => p.Scenario == s).SelectMany(p => p.EveryWait)
             .GroupBy(w => w.Key).ToDictionary(g => g.Key, g => (g.Min(w => w.Real), g.Max(w => w.Real))));
         var seen = scenarios.ToDictionary(s => s, s => pulls.Where(p => p.Scenario == s).SelectMany(p => p.Matched).Select(m => BeatKey(m.Sim)).ToHashSet());
         return new TerritoryRun(pulls, waits, seen);
     }
+
+    // A short pull of one stretch also reads as another that opens alike (both Vamp Stomps on Hardcore).
+    private static bool IsOtherStretch(PullRun p, PullRun o)
+        => p.Missing.Count > 0 && o.Scenario != p.Scenario && o.File == p.File && o.Pull == p.Pull
+            && o.Missing.Count < p.Missing.Count && o.Matched.Any(m => m.Real == p.Matched[0].Real)
+            && p.Missing.All(c => !Sim(o.Scenario, o.Seed).Any(s => SameAction(s, c)));
 
     private static string BeatKey(CastRow c) => $"{c.T:0.0}:{c.ActionId}";
 

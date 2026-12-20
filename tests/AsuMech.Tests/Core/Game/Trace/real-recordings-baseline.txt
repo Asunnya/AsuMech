@@ -1,4 +1,4 @@
-# RealRecordingsTests: problems accepted with a reason, one per line: <Scenario>\t<text the problem contains>\t<why>
+# RealRecordingsTests: problems accepted with a reason, one per line: <Scenario>\t<text the problem contains, or /pattern/ it matches>\t<why>
 TopP4BlueScreenScenario	Ion Efflux -> Wave Cannon	The clear log has 18.93 s; only one relay pull reaches it, at 19.41 s.
 M10sAlleyOopTwoScenario	Steam Burst -> Divers' Dare	The clear log has Steam Burst +2.00 Deep Impact +13.28 Divers' Dare; the one relay pull that reaches it differs.
 UltimateAnnihilationScenario	Ultimate Suppression (11597) the recording never had	Suppression comes when Ultima's HP is pushed, 60-95 s in; the clear log has 80.22 s.
@@ -6,4 +6,4 @@ UltimateAnnihilationScenario	Eye of the Storm -> Ultimate Suppression	Suppressio
 TeaP2BjCcScenario	-> Final Sentence	Final Sentence is the robots' death cast, so it comes when the party kills them; the sim plays the enrage time.
 TeaP3AlexanderPrimeScenario	Divine Judgment -> 	What follows Divine Judgment comes when Alexander Prime reaches 1 HP: 41.0 and 42.6 s in the clear logs, up to 66.5 s in relay pulls.
 TopP4BlueScreenScenario	Wave Cannon (31617) the recording never had	P3 dies anywhere in Ion Efflux's cast and Wave Cannon follows the kill: 18.93 s in the clear log, 23.9-24.4 s in relay pulls.
-UmadP2ForsakenScenario	All Things Ending -0.41 off the casts it comes with	The fourth All Things Ending of a set lands 0.17-0.41 s off the other three in relay pulls; the sim keeps it inside that spread.
+UmadP2ForsakenScenario	/All Things Ending [+-]0\.[0-5]\d off the casts it comes with/	The four All Things Endings of a set start up to 0.56 s apart: any one lands up to 0.56 s before or 0.48 s after the set's median.
