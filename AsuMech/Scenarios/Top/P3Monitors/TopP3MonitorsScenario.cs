@@ -30,7 +30,11 @@ public sealed class TopP3MonitorsScenario : IMultiplayerReplayable
     public IReadOnlyList<string> SettingsConflicts => settingsWindow.Overrides.Validate().Problems;
     private readonly TopP3MonitorsSettingsWindow settingsWindow = new();
 
-    public IReadOnlyList<IScenarioAi> AiStrats => [new TopP3MonitorsAi(automarkers: true), new TopP3MonitorsAi(automarkers: false)];
+    public IReadOnlyList<IScenarioAi> AiStrats =>
+    [
+        new TopP3MonitorsAi(TopP3MonitorsAi.Na, automarkers: true), new TopP3MonitorsAi(TopP3MonitorsAi.Na, automarkers: false),
+        new TopP3MonitorsAi(TopP3MonitorsAi.Lpdu, automarkers: true), new TopP3MonitorsAi(TopP3MonitorsAi.Lpdu, automarkers: false),
+    ];
 
     private static readonly (ushort Id, string Key)[] GimmickTimelines = [(6738, "mon_sp/gimmick/z3of_boss_gimmick06")];
 

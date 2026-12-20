@@ -10,20 +10,26 @@ using AsuMech.Core.Native.Interfaces;
 
 namespace AsuMech.Scenarios.Top.P3Monitors;
 
-public sealed class TopP3MonitorsAi(bool automarkers) : IScenarioAi<TopP3MonitorsState>
+public sealed class TopP3MonitorsAi(TopP3MonitorsAi.Layout layout, bool automarkers) : IScenarioAi<TopP3MonitorsState>
 {
-    public string Name => automarkers ? "NA (automarkers)" : "NA";
+    public sealed record Layout(string Name, PartyRole[] Conga, Vector2[] MonitorSpots, Vector2[] OtherSpots, float[] MonitorCleaves);
+
+    public static readonly Layout Na = new("NA",
+        [PartyRole.RegenHealer, PartyRole.CasterDps, PartyRole.MeleeDpsA, PartyRole.MainTank, PartyRole.OffTank, PartyRole.MeleeDpsB, PartyRole.PhysRangedDps, PartyRole.ShieldHealer],
+        [new(9.5f, -8.4f), new(9.5f, 8.4f), new(-9.9f, 11.6f)],
+        [new(-1.4f, -18.3f), new(-8f, -12f), new(-16.5f, -4.2f), new(-16.8f, 5f), new(-1.7f, 18.3f)],
+        [0f, 180f, 270f]);
+
+    public static readonly Layout Lpdu = new("LPDU",
+        [PartyRole.RegenHealer, PartyRole.ShieldHealer, PartyRole.MainTank, PartyRole.OffTank, PartyRole.MeleeDpsA, PartyRole.MeleeDpsB, PartyRole.PhysRangedDps, PartyRole.CasterDps],
+        [new(-9.2f, -12f), new(9.2f, -7.5f), new(9.2f, 7.8f)],
+        [new(-1.5f, -18f), new(-14.5f, -4.5f), new(-14.5f, 4.5f), new(-6.5f, 11f), new(-1.5f, 18.5f)],
+        [270f, 0f, 180f]);
+
+    public string Name => automarkers ? $"{layout.Name} (automarkers)" : layout.Name;
 
     private const float MovePrompt = 0.3f;
 
-    private static readonly PartyRole[] Conga =
-    [
-        PartyRole.RegenHealer, PartyRole.CasterDps, PartyRole.MeleeDpsA, PartyRole.MainTank,
-        PartyRole.OffTank, PartyRole.MeleeDpsB, PartyRole.PhysRangedDps, PartyRole.ShieldHealer,
-    ];
-
-    private static readonly Vector2[] MonitorSpots = [new(9.5f, -8.4f), new(9.5f, 8.4f), new(-9.9f, 11.6f)];
-    private static readonly Vector2[] OtherSpots = [new(-1.4f, -18.3f), new(-8f, -12f), new(-16.5f, -4.2f), new(-16.8f, 5f), new(-1.7f, 18.3f)];
     private static readonly Vector2 MainTankBesideOmega = new(-1.5f, -11f);
     private static readonly Vector2 MainTankNorth = new(0f, -15.5f);
 
@@ -56,9 +62,9 @@ public sealed class TopP3MonitorsAi(bool automarkers) : IScenarioAi<TopP3Monitor
         ai.Automarker(20.4f, () => new Dictionary<PartyRole, Sign>());
     }
 
-    private static IAiMove CongaWestOfOmega()
+    private IAiMove CongaWestOfOmega()
         => AiMove.Create(Enumerable.Range(0, 8).Select(i => (Vector2?)new Vector2(-12.8f, -9.8f + 2.8f * i)).ToArray())
-                 .Assignments(Conga);
+                 .Assignments(layout.Conga);
 
     private void HeadForTheLayout(PartyRole role, float leave, float settle)
     {
@@ -68,12 +74,12 @@ public sealed class TopP3MonitorsAi(bool automarkers) : IScenarioAi<TopP3Monitor
         ai.Move(settle + MovePrompt + noise.NextFloat(0f, SettleSpread), () => AiMove.Single(role, spot));
     }
 
-    private static Vector2 CongaSpot(PartyRole role) => new(-12.8f, -9.8f + 2.8f * Array.IndexOf(Conga, role));
+    private Vector2 CongaSpot(PartyRole role) => new(-12.8f, -9.8f + 2.8f * Array.IndexOf(layout.Conga, role));
 
     private Vector2 LayoutSpot(PartyRole role)
     {
         var monitors = MonitorsNorthToSouth();
-        var spot = monitors.Contains(role) ? MonitorSpots[monitors.IndexOf(role)] : OtherSpots[OthersNorthToSouth().IndexOf(role)];
+        var spot = monitors.Contains(role) ? layout.MonitorSpots[monitors.IndexOf(role)] : layout.OtherSpots[OthersNorthToSouth().IndexOf(role)];
         return state.BossSide == CleaveSide.Left ? spot with { X = -spot.X } : spot;
     }
 
@@ -81,9 +87,9 @@ public sealed class TopP3MonitorsAi(bool automarkers) : IScenarioAi<TopP3Monitor
 
     private static IAiMove MainTankPullsOmegaNorth() => AiMove.Single(PartyRole.MainTank, MainTankNorth);
 
-    private List<PartyRole> MonitorsNorthToSouth() => Conga.Where(role => state.Monitors.Contains(role)).ToList();
+    private List<PartyRole> MonitorsNorthToSouth() => layout.Conga.Where(role => state.Monitors.Contains(role)).ToList();
 
-    private List<PartyRole> OthersNorthToSouth() => Conga.Where(role => !state.Monitors.Contains(role)).ToList();
+    private List<PartyRole> OthersNorthToSouth() => layout.Conga.Where(role => !state.Monitors.Contains(role)).ToList();
 
     private static void TurnInPlace(SimWorld world, float time, PartyRole role, float rotation)
         => world.Events.Add(time, () =>
@@ -94,16 +100,14 @@ public sealed class TopP3MonitorsAi(bool automarkers) : IScenarioAi<TopP3Monitor
 
     private float FacingToCleave(int monitor)
     {
-        var cleave = monitor switch
-        {
-            0 => 0f,
-            1 => 180f,
-            _ => state.BossSide == CleaveSide.Left ? 90f : 270f,
-        };
+        var cleave = CleaveMirroredToOmegasSide(layout.MonitorCleaves[monitor]);
         var side = state.MonitorSides[state.Monitors.ToList().IndexOf(MonitorsNorthToSouth()[monitor])];
         var facing = side == CleaveSide.Right ? cleave - 90f : cleave + 90f;
         return MathF.PI - facing * MathF.PI / 180f;
     }
+
+    private float CleaveMirroredToOmegasSide(float cleaveForOmegaCleavingEast)
+        => state.BossSide == CleaveSide.Left ? (360f - cleaveForOmegaCleavingEast) % 360f : cleaveForOmegaCleavingEast;
 
     private Dictionary<PartyRole, Sign> MonitorMarkers()
     {

@@ -25,7 +25,12 @@ public sealed class TopP6AlphaOmegaSettingsWindow
     private static readonly string[] MeleeOrderLabels = ["M1 first + enrage (NAUR)", "M2 first + enrage"];
     private static readonly string[] HealerOrderLabels = ["H1 first", "H2 first"];
     private static readonly string[] MiddleHealerLabels = ["H1", "H2"];
-    private static readonly string[] DiveSideLabels = ["Auto (NAUR: MT left, OT right)", "Left", "Right"];
+    private static readonly string[] DiveSideLabels = ["Auto (MT left, OT right)", "Left", "Right"];
+    private const string DiveSideTooltip =
+        "Left and right as the party stack sees them, looking at Alpha Omega.\n"
+        + "Cosmo Dive 1, NAUR: left is north, right is east.\n"
+        + "Cosmo Dive 1, LPDU: left is north-west (4), right is north-east (1).\n"
+        + "Cosmo Dive 2, both: the far side of the boss, to the party's left or right.";
     private static readonly string[] MeleeLabels =
         ["", "First at Cosmo Dive 2", "First + enrage", "Second at Cosmo Dive 2", "Second + enrage"];
 
@@ -162,11 +167,14 @@ public sealed class TopP6AlphaOmegaSettingsWindow
             {
                 SettingsGrid.PlayerRow("Cosmo Dive side:");
                 var side = Overrides.CosmoDiveSide.Effective(role);
+                ImGui.BeginGroup();
                 if (ImGui.RadioButton($"{DiveSideLabels[0]}##p6side", side == null)) Overrides.CosmoDiveSide.Set(role, null);
                 ImGui.SameLine();
                 if (ImGui.RadioButton($"{DiveSideLabels[1]}##p6side", side == DiveSide.Left)) Overrides.CosmoDiveSide.Set(role, DiveSide.Left);
                 ImGui.SameLine();
                 if (ImGui.RadioButton($"{DiveSideLabels[2]}##p6side", side == DiveSide.Right)) Overrides.CosmoDiveSide.Set(role, DiveSide.Right);
+                ImGui.EndGroup();
+                if (ImGui.IsItemHovered()) ImGui.SetTooltip(DiveSideTooltip);
             }
         }
         else if (role is PartyRole.MeleeDpsA or PartyRole.MeleeDpsB)

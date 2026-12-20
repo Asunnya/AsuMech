@@ -16,7 +16,7 @@
       "key": {
         "cls": "TopP3MonitorsAi",
         "time": 1.3,
-        "line": 43
+        "line": 49
       },
       "title": "Conga west of Omega",
       "cue": "Debuggers land",
@@ -46,7 +46,7 @@
         "cls": "TopP3MonitorsAi",
         "from": 12.017021,
         "to": 12.991281,
-        "line": 67
+        "line": 73
       },
       "title": "Head for your layout spot",
       "cue": "Omega starts Oversampled Wave Cannon",
@@ -59,7 +59,7 @@
         "cls": "TopP3MonitorsAi",
         "from": 15.807432,
         "to": 16.698147,
-        "line": 68
+        "line": 74
       },
       "title": "Settle on your spot",
       "cue": "Oversampled Wave Cannon is about to go off",
@@ -71,7 +71,7 @@
       "key": {
         "cls": "TopP3MonitorsAi",
         "time": 21.099998,
-        "line": 51
+        "line": 57
       },
       "title": "Main tank returns to Omega",
       "cue": "Oversampled Wave Cannon resolves",
@@ -88,7 +88,7 @@
       "key": {
         "cls": "TopP3MonitorsAi",
         "time": 24.199999,
-        "line": 52
+        "line": 58
       },
       "title": "Main tank pulls Omega north",
       "cue": "Omega is picked up",
