@@ -150,11 +150,18 @@ public class RealRecordingsTests
                     if (Play(scenario, split[i]) is { } run) pulls.Add(run with { File = file, Pull = i + 1 });
             }
         }
+        pulls.RemoveAll(p => pulls.Any(o => IsOtherStretch(p, o)));
         var waits = scenarios.ToDictionary(s => s, s => pulls.Where(p => p.Scenario == s).SelectMany(p => p.EveryWait)
             .GroupBy(w => w.Key).ToDictionary(g => g.Key, g => (g.Min(w => w.Real), g.Max(w => w.Real))));
         var seen = scenarios.ToDictionary(s => s, s => pulls.Where(p => p.Scenario == s).SelectMany(p => p.Matched).Select(m => BeatKey(m.Sim)).ToHashSet());
         return new TerritoryRun(pulls, waits, seen);
     }
+
+    // A short pull of one stretch also reads as another that opens alike (both Vamp Stomps on Hardcore).
+    private static bool IsOtherStretch(PullRun p, PullRun o)
+        => p.Missing.Count > 0 && o.Scenario != p.Scenario && o.File == p.File && o.Pull == p.Pull
+            && o.Missing.Count < p.Missing.Count && o.Matched.Any(m => m.Real == p.Matched[0].Real)
+            && p.Missing.All(c => !Sim(o.Scenario, o.Seed).Any(s => SameAction(s, c)));
 
     private static string BeatKey(CastRow c) => $"{c.T:0.0}:{c.ActionId}";
 
