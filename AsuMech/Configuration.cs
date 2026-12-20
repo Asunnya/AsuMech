@@ -28,7 +28,7 @@ public class Configuration : IPluginConfiguration
     // PullRecorder: a real savage, ultimate or extreme pull, written as a SimTimeline CSV. Zoning
     // into one asks in chat unless the territory is in RecordAlwaysTerritories. The folder is the
     // repo's datalogs/replays when set; empty means the plugin config folder's replays/. A
-    // finished recording is also sent to the active relay's /recordings when UploadRecordings is on.
+    // finished recording also goes to RecordingsDestination's /recordings with UploadRecordings on.
     public bool AskToRecordPulls { get; set; } = true;
     public List<uint> RecordAlwaysTerritories { get; set; } = [];
     // Waymark presets pasted in the setup's Waymarks row, kept as pasted and listed after the zone's own.
@@ -146,8 +146,8 @@ public class Configuration : IPluginConfiguration
     {
         // A password saved before it was tied to a relay belongs to the one saved alongside it.
         if (RelayTokenOrigin.Length == 0 && RelayAccessToken.Length != 0) RelayTokenOrigin = OriginOf(RelayServerUrl);
-        // Ahead of the saved password: one stored for this origin would lock the player out.
-        if (IsDefaultRelay(url)) return DefaultRelay.Token;
+        // The default server takes no password, so one saved for its address isn't sent.
+        if (IsDefaultRelay(url)) return "";
         var origin = OriginOf(url);
         return origin.Length != 0 && origin == RelayTokenOrigin ? RelayAccessToken : "";
     }

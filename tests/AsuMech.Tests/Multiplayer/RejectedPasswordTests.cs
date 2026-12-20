@@ -50,6 +50,18 @@ public class RejectedPasswordTests
         Assert.That(relay.ConnectionCount, Is.EqualTo(1), "connection attempts");
     }
 
+    // There's no password box to send the player to.
+    [Test]
+    public void TheDefaultServerAskingSaysToUpdate()
+    {
+        relay.RejectsPassword = true;
+        client.Do(() => client.Multiplayer.HostSession(DefaultRelay.Url));
+        Run(Later);
+
+        Assert.That(client.Multiplayer.InSession, Is.False);
+        Assert.That(client.Multiplayer.ConnectionError, Does.Contain("update AsuMech"));
+    }
+
     [Test]
     public void APasswordRefusedOnReconnectingEndsTheSession()
     {

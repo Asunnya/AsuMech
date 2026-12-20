@@ -29,8 +29,11 @@ internal class RelaySessionRejectedException(string reason, string? movedTo = nu
 // The relay answered the upgrade with 401. The default server has no password box to point at.
 internal sealed class RelayPasswordRejectedException(string relayUrl) : RelaySessionRejectedException(
     Configuration.IsDefaultRelay(relayUrl)
-        ? "The default server rejected AsuMech's built-in password -- update AsuMech."
-        : "The server rejected the password -- check it in Settings.");
+        ? DefaultServerMessage
+        : "The server rejected the password -- check it in Settings.")
+{
+    public const string DefaultServerMessage = "The default server asked for a password -- update AsuMech.";
+}
 
 // A server's /info. Server and Group are set on a relay run as one of a group (RelayGroups).
 internal sealed record RelayInfo(int RelayVersion, bool RequiresToken, int? Server, RelayGroupMember[]? Group)
