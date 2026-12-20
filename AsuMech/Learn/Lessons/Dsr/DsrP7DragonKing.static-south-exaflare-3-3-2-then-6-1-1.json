@@ -110,8 +110,8 @@
     {
       "key": {
         "cls": "DsrP7DragonKingAi",
-        "from": 59.75,
-        "to": 218.56,
+        "from": 55.65,
+        "to": 214.5,
         "line": 71
       },
       "title": "After Trinity hits you",
@@ -191,8 +191,8 @@
     {
       "key": {
         "cls": "DsrP7DragonKingAi",
-        "from": 84.21001,
-        "to": 164.15001,
+        "from": 80.1,
+        "to": 160.05,
         "line": 78
       },
       "title": "After Trinity hits you",
@@ -313,8 +313,8 @@
       "PhysRangedDps": "dps4"
     },
     "steps": {
-      "DsrP7DragonKingAi@59.75-218.56": 0,
-      "DsrP7DragonKingAi@84.21-164.15": 4
+      "DsrP7DragonKingAi@55.65-214.5": 0,
+      "DsrP7DragonKingAi@80.1-160.05": 4
     },
     "exampleSeed": 1,
     "residual": 1.0362875
