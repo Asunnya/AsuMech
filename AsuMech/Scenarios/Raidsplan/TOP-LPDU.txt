@@ -90,7 +90,8 @@ Monitors
 ------------------------------------------------------------------------
 P4: Reboot
 ------------------------------------------------------------------------
-@scenarios: -
+@scenarios: TopP4BlueScreenScenario
+@strat: LPDU
 Toolbox
   https://ff14.toolboxgaming.space/?id=595188367474761&preview=1
 
