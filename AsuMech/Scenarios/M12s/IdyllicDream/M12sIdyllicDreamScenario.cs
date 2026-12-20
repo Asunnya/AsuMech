@@ -91,8 +91,6 @@ public sealed class M12sIdyllicDreamScenario : IScenario
     private SimEnemy? eastWestClone;
     private SimEnemy? northSouthClone;
     private SimEnemy? tear;
-    private readonly List<SimEnemy?> helpers = [];
-    private int nextHelper;
     private readonly List<SimTether> cloneTethers = [];
     private readonly SimTether?[] bossTethers = new SimTether?[State.Directions];
     // Who held each boss clone's tether when it locked: the Reenactment replays it from their clone.
@@ -108,7 +106,6 @@ public sealed class M12sIdyllicDreamScenario : IScenario
         Array.Clear(bossTethers);
         Array.Clear(lockedHolders);
         hotBlooded.Clear();
-        helpers.Clear();
         if (selectedAi is { } idx && idx < AiStrats.Count)
             ((IScenarioAi<State>)AiStrats[idx]).Run(state, world);
 
@@ -244,13 +241,6 @@ public sealed class M12sIdyllicDreamScenario : IScenario
         eastWestClone = SpawnHidden(BNpcBaseId.Lindschrat, BNpcNameId.Lindschrat, new Placement(state.EastWestConesClone, 0f));
         northSouthClone = SpawnHidden(BNpcBaseId.Lindschrat, BNpcNameId.Lindschrat, new Placement(state.NorthSouthConesClone, 0f));
         tear = SpawnHidden(BNpcBaseId.TemporalTear, BNpcNameId.TemporalTear, new Placement(new Vector3(0f, 0f, TearZ), 0f));
-        for (var i = 0; i < 24; i++)
-            helpers.Add(world.SpawnEnemy(new EnemySpawnConfig(
-                BNpcBaseId: BNpcBaseId.Helper,
-                NameId: BNpcNameId.LindwurmP2,
-                Level: 1,
-                EnemyList: EnemyListMode.Never,
-                Visibility: SpawnVisibility.InvisibleHelper)));
     }
 
     private SimEnemy? SpawnHidden(uint baseId, uint nameId, Placement at)
@@ -276,13 +266,7 @@ public sealed class M12sIdyllicDreamScenario : IScenario
     private void TwistedVision() => lindwurm?.Cast(ActionId.TwistedVision, animationLock: 2.1f);
 
     private void Fire(EnemyAction action, Vector3 at, float heading, CastTarget target = default)
-    {
-        if (helpers.Count == 0) return;
-        var helper = helpers[nextHelper];
-        nextHelper = (nextHelper + 1) % helpers.Count;
-        helper?.SetPosition(new Placement(at, heading));
-        helper?.Cast(action, target);
-    }
+        => lindwurm?.CastFromHelper(action, target, at: new Placement(at, heading));
 
     private void FireCones(Vector3 clone, bool eastWest)
     {
