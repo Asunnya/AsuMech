@@ -127,6 +127,9 @@ public class RealRecordingsTests
         ("1122_20261204_221501", 10, "casts scatter up to 5 s off their beats: Wave Repeater +5.14 after Wave Cannon +0.86"),
         ("1327_20261219_091057", 1, "the client stalled before Ravenous Reach: Act 1's cast row lands 0.68 s late, 2.30 s before its hit"),
         ("1363_20261210_190511", 7, "the client stalled 6 s: Graven Image's cast row lands with Mystery Magic's, 22.6 s after Revolting Ruin III"),
+        ("777_20261217_232030", 19, "the client stalled for 3 s during Ifrit's first Eruptions and caught up in a burst: 4.8 s between volleys instead of 2"),
+        ("777_20261215_002357", 6, "wiped at Ultima right after Primal Roulette's Tank Purge; its Ultimate Predation absorbs and Eruptions pass for the roulette's"),
+        ("777_20261215_060413", 5, "wiped in Ultimate Annihilation, before Primal Roulette; its Ultimate Predation absorbs and Eruptions pass for the roulette's"),
         ("1238_20261209_000952", 8, "a duty recording played back with seeks: a whole P1 rotation lands in 2 s and Crystallize Time repeats every few seconds"),
     ];
 
@@ -172,7 +175,8 @@ public class RealRecordingsTests
         var real = Casts(rows);
         if (!real.Any(c => c.ActionId == sim1[0].ActionId)) return null;
         var wipe = rows.Where(r => r.GetValueOrDefault("kind") == "duty" && r.GetValueOrDefault("id") == "wipe").Select(SimTimeline.Time).Cast<float?>().FirstOrDefault();
-        var deaths = rows.Where(r => r.GetValueOrDefault("kind") == "death").Select(SimTimeline.Time).ToList();
+        var deaths = rows.Where(r => r.GetValueOrDefault("kind") == "death")
+            .Select(r => (SimTimeline.Time(r), uint.TryParse(r.GetValueOrDefault("actor"), System.Globalization.NumberStyles.HexNumber, null, out var a) ? a : 0u)).ToList();
         var best = Openings(real, sim1)
             .SelectMany(t0 => Seeds.Select(seed => Align(scenario, seed, Sim(scenario, seed), real, t0, wipe, deaths)))
             .Where(p => !p.CasterNeverSeen)
@@ -228,7 +232,7 @@ public class RealRecordingsTests
     // Beat by beat: casts the sim makes at one time pair with the real casts nearest where the last
     // beat put them; once a few beats line up, a beat none of whose casts shows there is looked for
     // further on, a stretch the party's play moved. What a beat landed on carries to the next.
-    private static PullRun Align(Type scenario, int seed, List<CastRow> sim, List<CastRow> real, float t0, float? wipe, List<float> deaths)
+    private static PullRun Align(Type scenario, int seed, List<CastRow> sim, List<CastRow> real, float t0, float? wipe, List<(float T, uint Actor)> deaths)
     {
         var rolled = RolledAt(scenario);
         bool Same(CastRow s, CastRow r) => SameAction(s, r) || Rolled(s, r);
@@ -313,7 +317,9 @@ public class RealRecordingsTests
             // The pull took another variant of it earlier (Titan's Landslide unawakened): its follow-ups are that branch's.
             if (matched.Any(m => m.Sim.T < s.T && SameName(m.Sim.ActionId, s.ActionId) && m.Real.ActionId != m.Sim.ActionId)) continue;
             // One per living target (Light Pillar): with the party dying, fewer come.
-            if (deaths.Any(d => d < expected) && matched.Any(m => m.Sim.ActionId == s.ActionId)) continue;
+            if (deaths.Any(d => d.T < expected) && matched.Any(m => m.Sim.ActionId == s.ActionId)) continue;
+            // Its caster, or the boss it volleys with, was killed first (Living Liquid pushed before its proteans).
+            if (sim.Where(c => Math.Abs(c.T - s.T) <= SameVolley).Any(c => actors.TryGetValue(c.Actor, out var a) && deaths.Any(d => d.Actor == a && d.T < expected))) continue;
             // The bosses did something the sim never does instead, between the beats around it: a branch
             // their HP picked (Bull's Steel for a dimension, Brutal Rain for Hardcore, an enrage).
             var before = matched.Where(m => m.Sim.T < s.T).Select(m => m.Real.T).DefaultIfEmpty(float.MinValue).Max();
