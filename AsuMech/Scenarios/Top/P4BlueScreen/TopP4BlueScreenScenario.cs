@@ -28,7 +28,7 @@ public sealed class TopP4BlueScreenScenario : IMultiplayerReplayable, IPartyLimi
     public object SettingsOverrides => settingsWindow.Overrides;
     private readonly TopP4BlueScreenSettingsWindow settingsWindow = new();
 
-    public IReadOnlyList<IScenarioAi> AiStrats => [new TopP4BlueScreenAi()];
+    public IReadOnlyList<IScenarioAi> AiStrats => [new TopP4BlueScreenAi(TopP4BlueScreenAi.Naur), new TopP4BlueScreenAi(TopP4BlueScreenAi.Lpdu)];
 
     // Every Wave Cannon line and repeater ring is cast from the arena centre.
     private static readonly Placement Centre = new(Vector3.Zero, MathF.PI);

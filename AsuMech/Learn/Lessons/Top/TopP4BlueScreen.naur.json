@@ -4,7 +4,7 @@
   "sources": [
     {
       "label": "NAUR - P4: Blue Screen (Toolbox)",
-      "url": "https://ff14.toolboxgaming.space/?id=142998596798471&preview=1"
+      "url": "https://ff14.toolboxgaming.space/?id=142998596798471\u0026preview=1"
     },
     {
       "label": "NAUR - P4: Blue Screen (Slides)",
@@ -16,7 +16,7 @@
       "key": {
         "cls": "TopP4BlueScreenAi",
         "time": 0.8,
-        "line": 50
+        "line": 68
       },
       "title": "Spread to your Quickmarch spots",
       "cue": "Debuggers land on the party",
@@ -47,18 +47,18 @@
           "rule": "Stand on waymark D."
         }
       },
-      "tolerance": 2.0,
+      "tolerance": 2,
       "skip": false
     },
     {
       "key": {
         "cls": "TopP4BlueScreenAi",
         "time": 24.699999,
-        "line": 51
+        "line": 69
       },
       "title": "Move south for the first stacks",
       "cue": "Wave Cannon resolves",
-      "rule": "Walk south along your side and stand in your half's stack: west half on the west stack, east half on the east one, about 5m either side of C. If both stack markers are on the same half, the lower of the two in the lineup swaps sides and the melee from the other half swaps with them.",
+      "rule": "Walk south along your side and stand in your half\u0027s stack: west half on the west stack, east half on the east one, about 5m either side of C. If both stack markers are on the same half, the lower of the two in the lineup swaps sides and the melee from the other half swaps with them.",
       "roles": {
         "ShieldHealer": {
           "rule": "Go to 15m south of the centre."
@@ -70,7 +70,7 @@
           "rule": "Go to 15m south of the centre."
         },
         "PhysRangedDps": {
-          "rule": "The spot follows a rule the rolls alone don't show; read the strat (closest roll: Rng)."
+          "rule": "The spot follows a rule the rolls alone don\u0027t show; read the strat (closest roll: Rng)."
         }
       },
       "tolerance": 1.5,
@@ -80,7 +80,7 @@
       "key": {
         "cls": "TopP4BlueScreenAi",
         "time": 29.75,
-        "line": 52
+        "line": 70
       },
       "title": "Walk back along the ring",
       "cue": "Wave Cannon resolves",
@@ -96,16 +96,16 @@
           "rule": "Go to 13m south-west of the centre."
         },
         "ShieldHealer": {
-          "rule": "The spot follows a rule the rolls alone don't show; read the strat (closest roll: StackTargets has ShieldHealer)."
+          "rule": "The spot follows a rule the rolls alone don\u0027t show; read the strat (closest roll: StackTargets has ShieldHealer)."
         },
         "MeleeDpsA": {
-          "rule": "The spot follows a rule the rolls alone don't show; read the strat (closest roll: StackTargets has MeleeDpsA)."
+          "rule": "The spot follows a rule the rolls alone don\u0027t show; read the strat (closest roll: StackTargets has MeleeDpsA)."
         },
         "CasterDps": {
           "rule": "Stand near waymark 3, 14m south-west of the centre."
         }
       },
-      "tolerance": 2.0,
+      "tolerance": 2,
       "skip": false
     },
     {
@@ -113,11 +113,11 @@
         "cls": "TopP4BlueScreenAi",
         "from": 34.75,
         "to": 36.2,
-        "line": 53
+        "line": 71
       },
       "title": "Duck inside the repeater, then stack",
       "cue": "Wave Repeater fires its first ring",
-      "rule": "Cut in to about 9-10m between your spot and your stack to dodge the outer repeater ring, then step out onto your half's stack as soon as it passes. Same swap rule as before if both markers are on one half.",
+      "rule": "Cut in to about 9-10m between your spot and your stack to dodge the outer repeater ring, then step out onto your half\u0027s stack as soon as it passes. Same swap rule as before if both markers are on one half.",
       "roles": {
         "MainTank": {
           "rule": "Go to 9m south-west of the centre."
@@ -132,14 +132,14 @@
           "rule": "Go to 10m south-west of the centre."
         }
       },
-      "tolerance": 2.0,
+      "tolerance": 2,
       "skip": false
     },
     {
       "key": {
         "cls": "TopP4BlueScreenAi",
         "time": 39.899998,
-        "line": 54
+        "line": 72
       },
       "title": "Back to Quickmarch spots",
       "cue": "Wave Cannon resolves",
@@ -170,18 +170,18 @@
           "rule": "Stand on waymark D."
         }
       },
-      "tolerance": 2.0,
+      "tolerance": 2,
       "skip": false
     },
     {
       "key": {
         "cls": "TopP4BlueScreenAi",
         "time": 45.1,
-        "line": 55
+        "line": 73
       },
       "title": "South again for the last stacks",
       "cue": "Wave Cannon resolves",
-      "rule": "Walk south to your half's stack while staying on the outer ring until the exa-rings resolve. Same swap rule if both markers are on one half.",
+      "rule": "Walk south to your half\u0027s stack while staying on the outer ring until the exa-rings resolve. Same swap rule if both markers are on one half.",
       "roles": {
         "ShieldHealer": {
           "rule": "Go to 15m south of the centre."
@@ -193,7 +193,7 @@
           "rule": "Go to 15m south of the centre."
         },
         "PhysRangedDps": {
-          "rule": "The spot follows a rule the rolls alone don't show; read the strat (closest roll: Rng)."
+          "rule": "The spot follows a rule the rolls alone don\u0027t show; read the strat (closest roll: Rng)."
         }
       },
       "tolerance": 1.5,
@@ -203,7 +203,7 @@
       "key": {
         "cls": "TopP4BlueScreenAi",
         "time": 51.55,
-        "line": 56
+        "line": 74
       },
       "title": "Clump south for Blue Screen",
       "cue": "The last Wave Repeater ring hits",
@@ -216,7 +216,7 @@
           "rule": "Go to 9m south-east of the centre."
         }
       },
-      "tolerance": 2.0,
+      "tolerance": 2,
       "skip": false
     }
   ],

@@ -9,27 +9,45 @@ using AsuMech.Core.SimObjects;
 
 namespace AsuMech.Scenarios.Top.P4BlueScreen;
 
-public sealed class TopP4BlueScreenAi : IScenarioAi<TopP4BlueScreenState>
+public sealed class TopP4BlueScreenAi(TopP4BlueScreenAi.Layout layout) : IScenarioAi<TopP4BlueScreenState>
 {
-    public string Name => "NAUR";
+    public sealed record Layout(string Name, PartyRole[] West, Dictionary<PartyRole, Vector2> LineupSpots, Dictionary<PartyRole, Vector2> BlueScreenSpots);
+
+    public static readonly Layout Naur = new("NAUR",
+        [PartyRole.MainTank, PartyRole.CasterDps, PartyRole.RegenHealer, PartyRole.MeleeDpsA],
+        new()
+        {
+            [PartyRole.MainTank] = new(-13.4f, -5.5f), [PartyRole.CasterDps] = new(-14.2f, 0.1f),
+            [PartyRole.RegenHealer] = new(-12.3f, 5.4f), [PartyRole.MeleeDpsA] = new(-9.9f, 9.9f),
+            [PartyRole.OffTank] = new(12.8f, -5.2f), [PartyRole.PhysRangedDps] = new(13.8f, 0f),
+            [PartyRole.ShieldHealer] = new(12.3f, 5.3f), [PartyRole.MeleeDpsB] = new(9.4f, 9.4f),
+        },
+        new()
+        {
+            [PartyRole.MainTank] = new(-0.9f, 7.3f), [PartyRole.CasterDps] = new(-3.9f, 9.3f),
+            [PartyRole.RegenHealer] = new(-2.8f, 7.2f), [PartyRole.MeleeDpsA] = new(-3.0f, 8.4f),
+            [PartyRole.OffTank] = new(6.1f, 4.8f), [PartyRole.PhysRangedDps] = new(0f, 8.7f),
+            [PartyRole.ShieldHealer] = new(1.1f, 8.1f), [PartyRole.MeleeDpsB] = new(3.6f, 7.7f),
+        });
+
+    public static readonly Layout Lpdu = WithRangedSwapped(Naur, "LPDU");
+
+    private static Layout WithRangedSwapped(Layout from, string name)
+    {
+        static PartyRole Swap(PartyRole role) => role switch
+        {
+            PartyRole.CasterDps => PartyRole.PhysRangedDps,
+            PartyRole.PhysRangedDps => PartyRole.CasterDps,
+            _ => role,
+        };
+        return new(name, from.West.Select(Swap).ToArray(),
+            from.LineupSpots.ToDictionary(kv => Swap(kv.Key), kv => kv.Value),
+            from.BlueScreenSpots.ToDictionary(kv => Swap(kv.Key), kv => kv.Value));
+    }
+
+    public string Name => layout.Name;
 
     private const float MovePrompt = 0.3f;
-
-    private static readonly Dictionary<PartyRole, Vector2> LineupSpots = new()
-    {
-        [PartyRole.MainTank] = new(-13.4f, -5.5f), [PartyRole.CasterDps] = new(-14.2f, 0.1f),
-        [PartyRole.RegenHealer] = new(-12.3f, 5.4f), [PartyRole.MeleeDpsA] = new(-9.9f, 9.9f),
-        [PartyRole.OffTank] = new(12.8f, -5.2f), [PartyRole.PhysRangedDps] = new(13.8f, 0f),
-        [PartyRole.ShieldHealer] = new(12.3f, 5.3f), [PartyRole.MeleeDpsB] = new(9.4f, 9.4f),
-    };
-
-    private static readonly Dictionary<PartyRole, Vector2> BlueScreenSpots = new()
-    {
-        [PartyRole.MainTank] = new(-0.9f, 7.3f), [PartyRole.CasterDps] = new(-3.9f, 9.3f),
-        [PartyRole.RegenHealer] = new(-2.8f, 7.2f), [PartyRole.MeleeDpsA] = new(-3.0f, 8.4f),
-        [PartyRole.OffTank] = new(6.1f, 4.8f), [PartyRole.PhysRangedDps] = new(0f, 8.7f),
-        [PartyRole.ShieldHealer] = new(1.1f, 8.1f), [PartyRole.MeleeDpsB] = new(3.6f, 7.7f),
-    };
 
     private static readonly Vector2 WestStack = new(-4.8f, 13.5f);
     private static readonly Vector2 EastStack = new(4.8f, 13.5f);
@@ -59,7 +77,7 @@ public sealed class TopP4BlueScreenAi : IScenarioAi<TopP4BlueScreenState>
     private void LineUp(float time, [CallerLineNumber] int line = 0)
     {
         foreach (var role in PerRole.All)
-            Go(time, role, LineupSpots[role], time, line);
+            Go(time, role, layout.LineupSpots[role], time, line);
     }
 
     private void TakeStacks(float time, int set, [CallerLineNumber] int line = 0)
@@ -74,7 +92,7 @@ public sealed class TopP4BlueScreenAi : IScenarioAi<TopP4BlueScreenState>
         {
             var from = StackCentre(set, role);
             var at = time;
-            foreach (var step in RingPath(from, LineupSpots[role]))
+            foreach (var step in RingPath(from, layout.LineupSpots[role]))
             {
                 Go(at, role, step, time, line);
                 at += Vector2.Distance(from, step) / AiManager.RunSpeed + StepSlack;
@@ -87,7 +105,7 @@ public sealed class TopP4BlueScreenAi : IScenarioAi<TopP4BlueScreenState>
     {
         foreach (var role in PerRole.All)
         {
-            Go(duck, role, InsideTheRepeater(LineupSpots[role], StackCentre(set, role)), duck, line);
+            Go(duck, role, InsideTheRepeater(layout.LineupSpots[role], StackCentre(set, role)), duck, line);
             Go(stack, role, () => StackSpot(set, role), stack, line);
         }
     }
@@ -95,7 +113,7 @@ public sealed class TopP4BlueScreenAi : IScenarioAi<TopP4BlueScreenState>
     private void ClumpSouthForBlueScreen(float time, [CallerLineNumber] int line = 0)
     {
         foreach (var role in PerRole.All)
-            Go(time, role, BlueScreenSpots[role], time, line);
+            Go(time, role, layout.BlueScreenSpots[role], time, line);
     }
 
     private Vector2 StackSpot(int set, PartyRole role)
@@ -103,15 +121,16 @@ public sealed class TopP4BlueScreenAi : IScenarioAi<TopP4BlueScreenState>
 
     private Vector2 StackCentre(int set, PartyRole role) => StacksWest(set, role) ? WestStack : EastStack;
 
-    private bool StacksWest(int set, PartyRole role)
+    private bool StacksWest(int set, PartyRole role) => StacksWest(layout, state.StackTargets[set], role);
+
+    internal static bool StacksWest(Layout layout, IReadOnlyList<PartyRole> targets, PartyRole role)
     {
-        var targets = state.StackTargets[set];
-        var westTargets = targets.Count(TopP4BlueScreenState.IsWest);
-        if (westTargets == 1) return TopP4BlueScreenState.IsWest(role);
+        var westTargets = targets.Count(layout.West.Contains);
+        if (westTargets == 1) return layout.West.Contains(role);
         var crossing = targets.MaxBy(LineupRow);
         if (role == crossing) return westTargets == 0;
         if (role == (westTargets == 2 ? PartyRole.MeleeDpsB : PartyRole.MeleeDpsA)) return westTargets == 2;
-        return TopP4BlueScreenState.IsWest(role);
+        return layout.West.Contains(role);
     }
 
     private static int LineupRow(PartyRole role) => role switch
