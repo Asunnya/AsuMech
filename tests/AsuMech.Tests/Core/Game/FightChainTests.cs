@@ -5,6 +5,8 @@ using AsuMech.Scenarios.Tea.P3AlexanderPrime;
 using AsuMech.Scenarios.Top.P1ProgramLoop;
 using AsuMech.Scenarios.Top.P3Monitors;
 using AsuMech.Scenarios.Top.P5Omega;
+using AsuMech.Scenarios.Ucob.P3Quickmarch;
+using AsuMech.Scenarios.Ucob.P3SeventhUmbralEra;
 
 namespace AsuMech.Tests.Core.Game;
 
@@ -103,6 +105,21 @@ public class FightChainTests
         loop.WholePhase = true;
         loop.RunToEnd = true;
         Assert.That(loop.WholePhase, Is.False);
+    }
+
+    [Test]
+    public void APartSetToContinueGoesOnToTheNextPartOnly()
+    {
+        var game = new AsuMech.Core.Game.Game();
+        var loop = new PracticeLoop(game);
+        var seventh = game.Catalog.Scenarios.OfType<UcobP3SeventhUmbralEraScenario>().Single();
+        Assert.That(loop.Following(Params(seventh, 1)), Is.Null);
+
+        ((UcobP3SeventhUmbralEraStateOverrides)seventh.SettingsOverrides).ContinueIntoQuickmarch = true;
+        var next = loop.Following(Params(seventh, 1));
+        Assert.That(next?.Scenario, Is.InstanceOf<UcobP3QuickmarchScenario>());
+        Assert.That(next!.Continued && next.SelectedAi == 1);
+        Assert.That(loop.Following(next), Is.Null);
     }
 
     [TestCaseSource(nameof(SplitPhases))]

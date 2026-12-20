@@ -12,14 +12,20 @@ using Actions = AsuMech.Scenarios.Ucob.UcobActions;
 namespace AsuMech.Scenarios.Ucob.P3SeventhUmbralEra;
 
 // Bahamut Prime lands after Nael leaves: Seventh Umbral Era, the Calamitous raidwides, then the main
-// tank picks him up for Flare Breath and Flatten, up to the Quickmarch Trio. t=0 is 2.7s before
-// Seventh Umbral Era lands, where P2 ends. The raidwides' HP cost is not simulated.
+// tank picks him up for Flare Breath and Flatten. Ends there: the dragons come in Quickmarch Trio, which
+// the settings can chain on. t=0 is 2.7s before Seventh Umbral Era lands, where P2 ends. The raidwides'
+// HP cost is not simulated.
 public sealed class UcobP3SeventhUmbralEraScenario : IScenario
 {
     public string Name => "Seventh Umbral Era";
     public IPhase Phase => UcobZone.P3;
 
     public IReadOnlyList<IScenarioAi> AiStrats => [new UcobP3SeventhUmbralEraAi(), new UcobP3SeventhUmbralEraAi(tuufless: true)];
+
+    private readonly UcobP3SeventhUmbralEraSettingsWindow settingsWindow = new();
+    public void DrawSettings() => settingsWindow.Draw();
+    public object SettingsOverrides => settingsWindow.Overrides;
+    public bool ContinuesIntoNextPart => settingsWindow.Overrides.ContinueIntoQuickmarch;
 
     private const float BahamutAppears = 1.30f;
     private const float BahamutLands = 1.67f;
