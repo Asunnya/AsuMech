@@ -65,11 +65,7 @@ public sealed partial class AsuMainWindow
             bool restart;
             using (failed ? AsuTheme.PushAccentButton() : null)
                 restart = ImGui.Button("↻ Restart##strip-restart", size);
-            if (restart)
-            {
-                EndWatch();
-                plugin.Runs.Start(Picker.Selection, SoloSelected);
-            }
+            if (restart) StartRun();
             ImGui.SameLine();
         }
         bool stop;

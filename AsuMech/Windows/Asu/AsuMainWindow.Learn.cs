@@ -83,7 +83,7 @@ public sealed partial class AsuMainWindow
         ImGui.EndDisabled();
         if (ImGui.IsItemHovered(ImGuiHoveredFlags.AllowWhenDisabled))
             ImGui.SetTooltip(why ?? (learnLevel == LearnLevel.Exam ? "Counts toward your streak." : "Doesn't count toward your streak."));
-        if (start) StartLesson(scenario, lesson);
+        if (start) StartLesson(scenario, lesson, learnLevel, LearnRole());
 
         DrawArenaPreview(scenario);
         ImGui.SameLine();
@@ -91,7 +91,7 @@ public sealed partial class AsuMainWindow
         if (lesson is { } l)
         {
             var role = LearnRole();
-            Muted($"{l.Steps.Count} steps · {Plugin.Mastery.MasteredCount(l, role)} mastered as {ScenarioSetupUi.RoleLabels[(int)role + 1]}{(l.Toolbox != null ? " · toolbox synced" : "")}{(ReplaySeed(l, role) is { } replay ? $" · replays the toolbox's roll (seed {replay})" : "")} · sources:");
+            Muted($"{l.Steps.Count} steps · {Plugin.Mastery.MasteredCount(l, role)} mastered as {ScenarioSetupUi.RoleLabels[(int)role + 1]}{(l.Toolbox != null ? " · toolbox synced" : "")}{(ReplaySeed(l, role, learnLevel) is { } replay ? $" · replays the toolbox's roll (seed {replay})" : "")} · sources:");
             foreach (var source in l.Sources)
                 if (ImGui.SmallButton($"{source.Label} ↗##{source.Url}")) Util.OpenLink(source.Url);
             if (LearnSession.LastReport is { } report)
@@ -143,7 +143,25 @@ public sealed partial class AsuMainWindow
         return plugin.Runs.StartRefusal(Picker.Selection, SoloSelected);
     }
 
-    private void StartLesson(IScenario scenario, Lesson? lesson)
+    private Lesson? SelectedLesson => Selected is { } scenario && Picker.SelectedAi is { } strat ? LessonLoader.For(scenario, strat) : null;
+
+    private void StartRun()
+    {
+        var current = LearnSession.Current;
+        var lesson = SelectedLesson;
+        var plan = LearnStart.For(mode == Mode.Learn, lesson != null, learnLevel, LearnRole(), LearnStart.Drilling(current, plugin.StepDrill.Active != null), LearnStart.Running(current));
+        if (plan.Kind == StartKind.Lesson && Selected is { } scenario && Picker.SelectedAi != null)
+        {
+            mode = Mode.Learn;
+            StartLesson(scenario, lesson, plan.Level, plan.Role);
+            return;
+        }
+        mode = plan.Kind == StartKind.Practice ? Mode.Practice : Mode.Learn;
+        EndWatch();
+        plugin.Runs.Start(Picker.Selection, SoloSelected);
+    }
+
+    private void StartLesson(IScenario scenario, Lesson? lesson, LearnLevel level, PartyRole role)
     {
         EndWatch();
         Plugin.Practice.AutoRestart = false;
@@ -155,10 +173,9 @@ public sealed partial class AsuMainWindow
             strat = scenario.AiStrats[first];
             lesson = LessonLoader.For(scenario, strat);
         }
-        var role = LearnRole();
-        var session = new LearnSession(Plugin.Game, scenario, strat, lesson, role, learnLevel);
+        var session = new LearnSession(Plugin.Game, scenario, strat, lesson, role, level);
         var selection = Picker.Selection;
-        if (selection != null && ReplaySeed(lesson, role) is { } seed)
+        if (selection != null && ReplaySeed(lesson, role, level) is { } seed)
         {
             selection = selection with { Seed = seed };
             if (lesson?.Toolbox?.Example is { Count: > 0 } example && scenario.SettingsOverrides is { } overrides)
@@ -169,10 +186,10 @@ public sealed partial class AsuMainWindow
 
     // The roll the toolbox draws, so the viewer and the run agree: every Observe, and Guided until
     // the first step is mastered. Later runs roll freely, since the rule is what has to be learnt.
-    private int? ReplaySeed(Lesson? lesson, PartyRole role)
+    private int? ReplaySeed(Lesson? lesson, PartyRole role, LearnLevel level)
     {
         if (lesson?.Toolbox?.ExampleSeed is not { } seed || Picker.Seed != null) return null;
-        return learnLevel == LearnLevel.Observe || learnLevel == LearnLevel.Guided && Plugin.Mastery.MasteredCount(lesson, role) == 0 ? seed : null;
+        return level == LearnLevel.Observe || level == LearnLevel.Guided && Plugin.Mastery.MasteredCount(lesson, role) == 0 ? seed : null;
     }
 
     // The arena and the selected waymark layout, north up.

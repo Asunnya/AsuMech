@@ -37,11 +37,18 @@ internal sealed class MitOverlay : Window
         IsOpen = training?.Session != null && assist != MitAssist.None;
     }
 
+    private static readonly PanelDrag Drag = new("AsuMechMitStrip",
+        () => new Vector2(Plugin.Config.MitPanelOffsetX, Plugin.Config.MitPanelOffsetY),
+        v => (Plugin.Config.MitPanelOffsetX, Plugin.Config.MitPanelOffsetY) = (v.X, v.Y));
+    private Vector2 home;
+    private Vector2 size;
+
     public override void PreDraw()
     {
         var display = ImGui.GetIO().DisplaySize;
         var scale = ImGuiHelpers.GlobalScale;
-        Position = new Vector2((display.X - WidthPx * scale) * 0.5f, display.Y - BottomMarginPx * scale);
+        home = new Vector2((display.X - WidthPx * scale) * 0.5f, display.Y - BottomMarginPx * scale);
+        Position = Drag.Place(home, size);
         PositionCondition = ImGuiCond.Always;
     }
 
@@ -56,15 +63,21 @@ internal sealed class MitOverlay : Window
         var items = session.Upcoming(now).Take(Upcoming).ToList();
         var feedback = training.Feedback.Where(f => DateTime.UtcNow < f.Until).ToList();
         training.Feedback.RemoveAll(f => DateTime.UtcNow >= f.Until);
-        var rows = Math.Max(1, items.Count) + feedback.Count + 1;
+        var rows = Math.Max(1, items.Count) + feedback.Count;
         var pos = ImGui.GetCursorScreenPos();
         var padding = new Vector2(12f, 8f) * scale;
-        var height = padding.Y * 2 + lineHeight * rows;
+        var button = ImGui.GetFrameHeight();
+        var gap = 4f * scale;
+        var header = PanelDrag.HeaderHeight(lineHeight, button);
+        var handle = PanelDrag.HandleAt(pos, width, padding, button, gap);
+        var height = padding.Y * 2 + header + lineHeight * rows;
         draw.AddRectFilled(pos, pos + new Vector2(width, height), AsuTheme.U32(AsuTheme.Window with { W = 0.9f }), 8f * scale);
         draw.AddRect(pos, pos + new Vector2(width, height), AsuTheme.U32(AsuTheme.Line), 8f * scale);
         var cursor = pos + padding;
+        draw.PushClipRect(pos, new Vector2(handle.X - gap, pos.Y + height), true);
         draw.AddText(cursor, AsuTheme.U32(AsuTheme.Muted), $"Mit · {training.Column} ({training.Job}) · {training.Plan?.Plan}");
-        cursor.Y += lineHeight;
+        draw.PopClipRect();
+        cursor.Y += header;
         if (items.Count == 0) draw.AddText(cursor, AsuTheme.U32(AsuTheme.Muted), "No more items in this phase.");
         foreach (var (item, i) in items.Select((it, i) => (it, i)))
         {
@@ -89,5 +102,7 @@ internal sealed class MitOverlay : Window
             cursor.Y += lineHeight;
         }
         ImGui.Dummy(new Vector2(width, height));
+        size = ImGui.GetWindowSize();
+        Drag.DrawHandle(handle, ImGui.GetWindowPos(), home);
     }
 }

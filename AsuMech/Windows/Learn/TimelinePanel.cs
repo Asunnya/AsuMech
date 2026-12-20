@@ -48,11 +48,18 @@ internal sealed class TimelinePanel : Window
         IsOpen = timeline != null;
     }
 
+    private static readonly PanelDrag Drag = new("AsuMechTimeline",
+        () => new Vector2(Plugin.Config.TimelinePanelOffsetX, Plugin.Config.TimelinePanelOffsetY),
+        v => (Plugin.Config.TimelinePanelOffsetX, Plugin.Config.TimelinePanelOffsetY) = (v.X, v.Y));
+    private Vector2 home;
+    private Vector2 size;
+
     public override void PreDraw()
     {
         var display = ImGui.GetIO().DisplaySize;
         var scale = ImGuiHelpers.GlobalScale;
-        Position = new Vector2(display.X - (WidthPx + RightMarginPx) * scale, TopMarginPx * scale);
+        home = new Vector2(display.X - (WidthPx + RightMarginPx) * scale, TopMarginPx * scale);
+        Position = Drag.Place(home, size);
         PositionCondition = ImGuiCond.Always;
     }
 
@@ -67,12 +74,18 @@ internal sealed class TimelinePanel : Window
         var lineHeight = ImGui.GetTextLineHeightWithSpacing();
         var padding = new Vector2(12f, 8f) * scale;
         var pos = ImGui.GetCursorScreenPos();
-        var height = padding.Y * 2 + lineHeight * (Math.Max(1, items.Count) + 1);
+        var button = ImGui.GetFrameHeight();
+        var gap = 4f * scale;
+        var header = PanelDrag.HeaderHeight(lineHeight, button);
+        var handle = PanelDrag.HandleAt(pos, width, padding, button, gap);
+        var height = padding.Y * 2 + header + lineHeight * Math.Max(1, items.Count);
         draw.AddRectFilled(pos, pos + new Vector2(width, height), AsuTheme.U32(AsuTheme.Window with { W = 0.9f }), 8f * scale);
         draw.AddRect(pos, pos + new Vector2(width, height), AsuTheme.U32(AsuTheme.Line), 8f * scale);
         var cursor = pos + padding;
+        draw.PushClipRect(pos, new Vector2(handle.X - gap, pos.Y + height), true);
         draw.AddText(cursor, AsuTheme.U32(AsuTheme.Muted), $"Timeline · {now:0.0}s");
-        cursor.Y += lineHeight;
+        draw.PopClipRect();
+        cursor.Y += header;
         if (items.Count == 0) draw.AddText(cursor, AsuTheme.U32(AsuTheme.Muted), "Nothing more on the timeline.");
         foreach (var item in items)
         {
@@ -90,5 +103,7 @@ internal sealed class TimelinePanel : Window
             cursor.Y += lineHeight;
         }
         ImGui.Dummy(new Vector2(width, height));
+        size = ImGui.GetWindowSize();
+        Drag.DrawHandle(handle, ImGui.GetWindowPos(), home);
     }
 }

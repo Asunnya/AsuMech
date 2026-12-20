@@ -24,6 +24,9 @@ internal sealed class BotInspector : Window
                 | ImGuiWindowFlags.NoSavedSettings;
         RespectCloseHotkey = false;
         ShowCloseButton = false;
+        // A right-click on the title puts the window back, so Dalamud's title context menu stays off.
+        AllowPinning = false;
+        AllowClickthrough = false;
     }
 
     private (ISimPartyMember Member, SimCharacter Character)? Targeted()
@@ -37,18 +40,49 @@ internal sealed class BotInspector : Window
         return null;
     }
 
-    public override void PreOpenCheck() => IsOpen = Targeted() is not null;
+    private static readonly PanelDrag Drag = new("AsuMechBotInspector",
+        () => new Vector2(Plugin.Config.BotInspectorOffsetX, Plugin.Config.BotInspectorOffsetY),
+        v => (Plugin.Config.BotInspectorOffsetX, Plugin.Config.BotInspectorOffsetY) = (v.X, v.Y));
+    private Vector2 home;
+    private Vector2 size;
+    private Vector2? placed;
 
+    public override void PreOpenCheck()
+    {
+        IsOpen = Targeted() is not null;
+        if (!IsOpen) placed = null;
+    }
+
+    // Placed when it appears or is put back; between those the title bar moves it like any window.
     public override void PreDraw()
     {
         var display = ImGui.GetIO().DisplaySize;
         var scale = ImGuiHelpers.GlobalScale;
-        Position = new Vector2(display.X - (WidthPx + RightMarginPx) * scale, TopPx * scale);
+        home = new Vector2(display.X - (WidthPx + RightMarginPx) * scale, TopPx * scale);
+        Position = placed == null ? Drag.Place(home, size) : null;
         PositionCondition = ImGuiCond.Always;
+    }
+
+    private void TrackMove()
+    {
+        var pos = ImGui.GetWindowPos();
+        size = ImGui.GetWindowSize();
+        if (placed is { } last && last != pos && !ImGui.IsMouseDown(ImGuiMouseButton.Left)) Drag.MovedTo(pos, home);
+        if (placed is null || !ImGui.IsMouseDown(ImGuiMouseButton.Left)) placed = pos;
+        var mouse = ImGui.GetMousePos();
+        var onTitle = ImGui.IsWindowHovered() && mouse.Y < pos.Y + ImGui.GetFrameHeight();
+        if (!onTitle) return;
+        if (ImGui.IsMouseClicked(ImGuiMouseButton.Right))
+        {
+            Drag.Reset();
+            placed = null;
+        }
+        else if (!ImGui.IsMouseDown(ImGuiMouseButton.Left)) ImGui.SetTooltip("Drag the title to move · right-click it to put it back");
     }
 
     public override void Draw()
     {
+        TrackMove();
         if (Targeted() is not { } targeted) return;
         var world = Plugin.Game.World;
         var role = targeted.Member.Role;
