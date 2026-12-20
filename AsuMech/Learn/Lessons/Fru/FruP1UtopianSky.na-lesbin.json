@@ -32,7 +32,7 @@
       },
       "title": "Dodge the repeat (spread or pairs)",
       "cue": "First Cyclonic Break cones go off",
-      "rule": "The cones fire again where they first hit. Lightning: slide one cone-width clockwise and spread. Fire: meet your partner 8m out between your spots for Sinsmoke pairs: MT with R1, OT with R2, H2 with M2, H1 with M1.",
+      "rule": "The cones fire again where they first hit. Lightning: slide one cone-width aside and spread, supports counter-clockwise and DPS clockwise, so each support shares a line with a DPS, one in and one out. Fire: meet your partner 8m out between your spots for Sinsmoke pairs: MT with R1, OT with R2, H2 with M2, H1 with M1.",
       "tolerance": 1.5,
       "skip": false
     },
@@ -44,7 +44,7 @@
       },
       "title": "Back to your clock spot",
       "cue": "Sinsmite or Sinsmoke goes off",
-      "rule": "Return to your original spot: the next set of cones turns one cone-width clockwise, onto the gap you just used.",
+      "rule": "Return to your original spot: the next set of cones turns one cone-width clockwise, so your spot is safe again.",
       "tolerance": 1.5,
       "skip": false
     },
@@ -54,9 +54,9 @@
         "time": 14.170001,
         "line": 22
       },
-      "title": "Slide clockwise again",
+      "title": "Everyone slides clockwise",
       "cue": "Turned Cyclonic Break cones go off",
-      "rule": "Once the turned cones go off, slide one cone-width clockwise again; the last set turns one more width past you.",
+      "rule": "Once the turned cones go off, everyone slides one cone-width clockwise; the last set turns one more width past you.",
       "tolerance": 1.5,
       "skip": false
     },
