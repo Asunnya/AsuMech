@@ -1,4 +1,7 @@
 using System.Numerics;
+using AsuMech.Core.SimObjects;
+using AsuMech.Scenarios;
+using AsuMech.Scenarios.Ucob.P3Quickmarch;
 using AsuMech.Scenarios.Ucob.P3SeventhUmbralEra;
 using static AsuMech.Core.Game.Party.PartyRole;
 using static AsuMech.Scenarios.Ucob.UcobConstants;
@@ -30,4 +33,27 @@ public class UcobP3SeventhUmbralEraScenarioTests
         => Negative<Scenario>(OffTank, strat)
             .Seed(seed)
             .ShouldKillNoOneElse();
+
+    [TestCase(false)]
+    [TestCase(true)]
+    public void ContinuingIntoQuickmarchBringsTheDragons(bool carryOn)
+    {
+        var started = new List<IScenario>();
+        var dragons = new HashSet<uint>();
+        var run = ScenarioRun.Execute(typeof(Scenario), 0, 1, new ScenarioRunOptions
+        {
+            PlayerRole = OffTank,
+            Overrides = o => ((UcobP3SeventhUmbralEraStateOverrides)o).ContinueIntoQuickmarch = carryOn,
+            Started = started.Add,
+            Probe = p =>
+            {
+                foreach (var enemy in p.World.Children.OfType<SimEnemy>())
+                    if (enemy.BNpcBaseId is BNpcBaseId.NaelDeusDarnus or BNpcBaseId.Twintania) dragons.Add(enemy.BNpcBaseId);
+            },
+        });
+        Assert.That(run.Passed, run.ToString());
+        Assert.That(started.Select(s => s.GetType()),
+            Is.EqualTo(carryOn ? new[] { typeof(Scenario), typeof(UcobP3QuickmarchScenario) } : new[] { typeof(Scenario) }));
+        Assert.That(dragons, Has.Count.EqualTo(carryOn ? 2 : 0));
+    }
 }

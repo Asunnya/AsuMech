@@ -11,6 +11,7 @@ public sealed class PracticeLoop
 {
     private readonly Game game;
     private RunScenarioParams? lastRun;
+    private RunScenarioParams? firstRun;
     private IScenario? lastScenario;
     private bool autoRestart;
     private bool runToEnd;
@@ -40,6 +41,13 @@ public sealed class PracticeLoop
 
     private IReadOnlyList<IScenario> Chain(IScenario scenario)
         => wholePhase ? game.Catalog.PartsOf(scenario) : game.Catalog.FightOf(scenario.Phase.Zone);
+
+    // The run that goes straight on from `played`, or null when it ends there.
+    public RunScenarioParams? Following(RunScenarioParams played)
+    {
+        if (Chaining) return FightChain.Next(Chain(played.Scenario), played);
+        return played.Scenario.ContinuesIntoNextPart ? FightChain.Next(game.Catalog.PartsOf(played.Scenario), played) : null;
+    }
     public int Streak { get; private set; }
 
     // Run to end is about to start the fight's next scenario, before it is set up.
@@ -75,29 +83,31 @@ public sealed class PracticeLoop
         // Restarting the same scenario is the normal way to extend a streak.
         if (Counting && p.Scenario != lastScenario && !p.Continued)
             Streak = 0;
-        lastScenario = p.Scenario;
+        if (!p.Continued) lastScenario = p.Scenario;
         // A host rerunning on its own would desync the session.
         lastRun = local ? p : null;
+        if (!p.Continued) firstRun = lastRun;
     }
 
     private void OnRunFinished(bool clean)
     {
         if (clean && Counting) Streak++;
-        if (Chaining && lastRun is { } played)
+        if (lastRun is { } played && Following(played) is { } next)
         {
-            if (FightChain.Next(Chain(played.Scenario), played) is { } next)
-            {
-                Whole(next.Scenario);
-                Advancing?.Invoke(next);
-                game.StartScenario(next);
-            }
-            else
-                Plugin.ChatGui.Print(new XivChatEntry { Type = XivChatType.SystemMessage, Message = wholePhase
-                    ? $"[AsuMech] Whole phase: {played.Scenario.Phase.Zone.Name} {played.Scenario.Phase.Name} cleared."
-                    : $"[AsuMech] Run to end: {played.Scenario.Phase.Zone.Name} cleared." });
+            Whole(next.Scenario);
+            Advancing?.Invoke(next);
+            game.StartScenario(next);
             return;
         }
-        if (AutoRestart && lastRun is { } p)
+        if (Chaining && lastRun is { } cleared)
+        {
+            Plugin.ChatGui.Print(new XivChatEntry { Type = XivChatType.SystemMessage, Message = wholePhase
+                ? $"[AsuMech] Whole phase: {cleared.Scenario.Phase.Zone.Name} {cleared.Scenario.Phase.Name} cleared."
+                : $"[AsuMech] Run to end: {cleared.Scenario.Phase.Zone.Name} cleared." });
+            return;
+        }
+        // A part that went on into the next one restarts from where it began.
+        if (AutoRestart && firstRun is { } p)
             game.StartScenario(Restart(p));
     }
 
