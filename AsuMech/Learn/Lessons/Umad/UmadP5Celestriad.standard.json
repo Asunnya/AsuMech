@@ -23,13 +23,13 @@
       "rule": "Soak your tower for this set: the tower of your element, or with no element the second tower of the doubled element. Stand beside your partner, one on each side of it.",
       "roles": {
         "OffTank": {
-          "rule": "Read the strat's PlaceAtTower: the spot follows a rule the rolls alone don't show (closest roll: TowerElementOrder)."
+          "rule": "First set: with an element, take the tower one sector clockwise of your element's sector; with no element, the second tower of the doubled element. Share it with your partner, one on each side."
         },
         "PhysRangedDps": {
-          "rule": "Read the strat's PlaceAtTower: the spot follows a rule the rolls alone don't show (closest roll: DoubleElement)."
+          "rule": "First set: with an element, take the tower one sector clockwise of your element's sector; with no element, the second tower of the doubled element. Share it with your partner, one on each side."
         },
         "CasterDps": {
-          "rule": "Read the strat's PlaceAtTower: the spot follows a rule the rolls alone don't show (closest roll: DoubleElement)."
+          "rule": "First set: with an element, take the tower one sector clockwise of your element's sector; with no element, the second tower of the doubled element. Share it with your partner, one on each side."
         }
       },
       "tolerance": 2.5,
@@ -46,10 +46,10 @@
       "rule": "Catastrophic Choice: stay in your tower and take the safe half. Green (Aero) means step toward the boss, brown (Earth) means step away from it.",
       "roles": {
         "OffTank": {
-          "rule": "Read the strat's PlaceAtTower: the spot follows a rule the rolls alone don't show (closest roll: TowerElementOrder)."
+          "rule": "Stay in your first-set tower beside your partner: green (Aero) safe half, step 2m toward the boss; brown (Earth), step 2m away from it."
         },
         "CasterDps": {
-          "rule": "Read the strat's PlaceAtTower: the spot follows a rule the rolls alone don't show (closest roll: DoubleElement)."
+          "rule": "Stay in your first-set tower beside your partner: green (Aero) safe half, step 2m toward the boss; brown (Earth), step 2m away from it."
         }
       },
       "tolerance": 2.5,
@@ -66,16 +66,16 @@
       "rule": "Soak your tower for this set: the tower of your element, or with no element the second tower of the doubled element. Stand beside your partner, one on each side of it.",
       "roles": {
         "MainTank": {
-          "rule": "Read the strat's PlaceAtTower: the spot follows a rule the rolls alone don't show (closest roll: DoubleElement)."
+          "rule": "Second set: with an element, take the tower two sectors clockwise of your element's sector; with no element, the second tower of the doubled element. Share it with your partner, one on each side."
         },
         "RegenHealer": {
-          "rule": "Read the strat's PlaceAtTower: the spot follows a rule the rolls alone don't show (closest roll: TowerElementOrder)."
+          "rule": "Second set: with an element, take the tower two sectors clockwise of your element's sector; with no element, the second tower of the doubled element. Share it with your partner, one on each side."
         },
         "MeleeDpsB": {
-          "rule": "Read the strat's PlaceAtTower: the spot follows a rule the rolls alone don't show (closest roll: DoubleElement)."
+          "rule": "Second set: with an element, take the tower two sectors clockwise of your element's sector; with no element, the second tower of the doubled element. Share it with your partner, one on each side."
         },
         "CasterDps": {
-          "rule": "Read the strat's PlaceAtTower: the spot follows a rule the rolls alone don't show (closest roll: DoubleElement)."
+          "rule": "Second set: with an element, take the tower two sectors clockwise of your element's sector; with no element, the second tower of the doubled element. Share it with your partner, one on each side."
         }
       },
       "tolerance": 2.5,
@@ -92,16 +92,16 @@
       "rule": "Soak your tower for this set: the tower of your element, or with no element the second tower of the doubled element. Stand beside your partner, one on each side of it.",
       "roles": {
         "MainTank": {
-          "rule": "Read the strat's PlaceAtTower: the spot follows a rule the rolls alone don't show (closest roll: TowerElementOrder)."
+          "rule": "Third set: with an element, take your own element's tower; with no element, the second tower of the doubled element. Share it with your partner, one on each side."
         },
         "OffTank": {
-          "rule": "Read the strat's PlaceAtTower: the spot follows a rule the rolls alone don't show (closest roll: TowerElementOrder)."
+          "rule": "Third set: with an element, take your own element's tower; with no element, the second tower of the doubled element. Share it with your partner, one on each side."
         },
         "RegenHealer": {
-          "rule": "Read the strat's PlaceAtTower: the spot follows a rule the rolls alone don't show (closest roll: DoubleElement)."
+          "rule": "Third set: with an element, take your own element's tower; with no element, the second tower of the doubled element. Share it with your partner, one on each side."
         },
         "MeleeDpsA": {
-          "rule": "Read the strat's PlaceAtTower: the spot follows a rule the rolls alone don't show (closest roll: TowerElementOrder)."
+          "rule": "Third set: with an element, take your own element's tower; with no element, the second tower of the doubled element. Share it with your partner, one on each side."
         }
       },
       "tolerance": 2.5,
@@ -118,13 +118,13 @@
       "rule": "Catastrophic Choice: stay in your tower and take the safe half. Green (Aero) means step toward the boss, brown (Earth) means step away from it.",
       "roles": {
         "MainTank": {
-          "rule": "Read the strat's PlaceAtTower: the spot follows a rule the rolls alone don't show (closest roll: TowerElementOrder)."
+          "rule": "Stay in your third-set tower (your own element's, or with no element the doubled element's second one) beside your partner, then step 2m toward the boss on green (Aero) or 2m away on brown (Earth)."
         },
         "RegenHealer": {
-          "rule": "Read the strat's PlaceAtTower: the spot follows a rule the rolls alone don't show (closest roll: DoubleElement)."
+          "rule": "Stay in your third-set tower (your own element's, or with no element the doubled element's second one) beside your partner, then step 2m toward the boss on green (Aero) or 2m away on brown (Earth)."
         },
         "MeleeDpsA": {
-          "rule": "Read the strat's PlaceAtTower: the spot follows a rule the rolls alone don't show (closest roll: TowerElementOrder)."
+          "rule": "Stay in your third-set tower (your own element's, or with no element the doubled element's second one) beside your partner, then step 2m toward the boss on green (Aero) or 2m away on brown (Earth)."
         }
       },
       "tolerance": 2.5,

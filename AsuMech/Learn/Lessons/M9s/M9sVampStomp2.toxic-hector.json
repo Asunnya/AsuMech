@@ -83,7 +83,7 @@
       },
       "title": "Wait near markers clear of pulses and stomp",
       "cue": "Hardcore hits you",
-      "rule": "Read the strat's WaitNearMarkersClearOfPulsesAndStomp: the spot follows a rule the rolls alone don't show (closest roll: PulpingPulses).",
+      "rule": "Wait as close to your bat-dodge marker spot as you can while staying at least 11m out from the centre, clear of the stomp, and out of every Pulping Pulse.",
       "roles": {
         "OffTank": {
           "rule": "Stand on waymark C."

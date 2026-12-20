@@ -40,7 +40,7 @@
       },
       "title": "Lineup next to omega M",
       "cue": "A tether lands on another player",
-      "rule": "Read the strat\u0027s LineupNextToOmegaM: the spot follows a rule the rolls alone don\u0027t show (closest roll: NewNorthA).",
+      "rule": "Line up toward Omega-M in tether pairs, partners side by side: cross pair nearest it, then square, circle, and triangle at 11m.",
       "tolerance": 2.5,
       "skip": false
     },
@@ -52,13 +52,13 @@
       },
       "title": "Wave cannon spread",
       "cue": "A tether lands on you",
-      "rule": "Read the strat\u0027s WaveCannonSpread: the spot follows a rule the rolls alone don\u0027t show (closest roll: NewNorthA).",
+      "rule": "Spread on the clock around Omega-M\u0027s side, 12.5m out (at the wall for the far glitch), partners opposite each other: the two pairs without a Wave Cannon mark on the cardinals, the two pairs with one on the intercardinals.",
       "roles": {
         "RegenHealer": {
-          "rule": "Read the strat\u0027s WaveCannonSpread: the spot follows a rule the rolls alone don\u0027t show (closest roll: NewNorthB)."
+          "rule": "Spread on the clock around Omega-M\u0027s side, 12.5m out (at the wall for the far glitch), partners opposite each other: the two pairs without a Wave Cannon mark on the cardinals, the two pairs with one on the intercardinals."
         },
         "MeleeDpsA": {
-          "rule": "Read the strat\u0027s WaveCannonSpread: the spot follows a rule the rolls alone don\u0027t show (closest roll: FirstMissing)."
+          "rule": "Spread on the clock around Omega-M\u0027s side, 12.5m out (at the wall for the far glitch), partners opposite each other: the two pairs without a Wave Cannon mark on the cardinals, the two pairs with one on the intercardinals."
         }
       },
       "tolerance": 2.5,
@@ -72,16 +72,16 @@
       },
       "title": "Knockback pre position",
       "cue": "Looper on you",
-      "rule": "Read the strat\u0027s KnockbackPrePosition: the spot follows a rule the rolls alone don\u0027t show (closest roll: NewNorthA).",
+      "rule": "Come in to 4m from the centre on your Wave Cannon clock spot.",
       "roles": {
         "MeleeDpsA": {
           "rule": "Depends on TowerNorthFlipped and SpinnerRotation: false \u0026 CounterClockwise \u2192 E 4m; true \u0026 CounterClockwise \u2192 S 4m; true \u0026 Clockwise \u2192 NW 4m; false \u0026 Clockwise \u2192 NW 4m."
         },
         "MeleeDpsB": {
-          "rule": "Read the strat\u0027s KnockbackPrePosition: the spot follows a rule the rolls alone don\u0027t show (closest roll: SpinnerRotation)."
+          "rule": "Come in to 4m from the centre on your Wave Cannon clock spot."
         },
         "PhysRangedDps": {
-          "rule": "Read the strat\u0027s KnockbackPrePosition: the spot follows a rule the rolls alone don\u0027t show (closest roll: NewNorthB)."
+          "rule": "Come in to 4m from the centre on your Wave Cannon clock spot."
         }
       },
       "tolerance": 2.5,
@@ -107,16 +107,16 @@
       },
       "title": "Tower positions",
       "cue": "Discharger resolves",
-      "rule": "Read the strat\u0027s TowerPositions: the spot follows a rule the rolls alone don\u0027t show (closest roll: NewNorthA).",
+      "rule": "The knockback throws you out to your tower: two players on each pair tower, one on each solo tower, set by your clock spot.",
       "roles": {
         "OffTank": {
           "rule": "Depends on TowerNorthFlipped and SpinnerRotation: false \u0026 CounterClockwise \u2192 SE wall; true \u0026 CounterClockwise \u2192 NE wall; true \u0026 Clockwise \u2192 NE wall; false \u0026 Clockwise \u2192 W wall."
         },
         "MeleeDpsA": {
-          "rule": "Read the strat\u0027s TowerPositions: the spot follows a rule the rolls alone don\u0027t show (closest roll: NewNorthB)."
+          "rule": "The knockback throws you out to your tower: two players on each pair tower, one on each solo tower, set by your clock spot."
         },
         "PhysRangedDps": {
-          "rule": "Read the strat\u0027s TowerPositions: the spot follows a rule the rolls alone don\u0027t show (closest roll: SecondMissing)."
+          "rule": "The knockback throws you out to your tower: two players on each pair tower, one on each solo tower, set by your clock spot."
         }
       },
       "tolerance": 2.5,
@@ -150,10 +150,10 @@
       },
       "title": "Rear lasers pre position",
       "cue": "Twice-come Ruin on you",
-      "rule": "Read the strat\u0027s RearLasersPrePosition: the spot follows a rule the rolls alone don\u0027t show (closest roll: NewNorthB).",
+      "rule": "Bind 1, Attack 1 and Bind 2 go 17m out toward Omega-M, everyone else 17m out on the opposite side; both groups sit 6.5m off the line, to your right as you face out when the lasers turn counter-clockwise, to your left when clockwise.",
       "roles": {
         "ShieldHealer": {
-          "rule": "Read the strat\u0027s RearLasersPrePosition: the spot follows a rule the rolls alone don\u0027t show (closest roll: SecondMissing)."
+          "rule": "Bind 1, Attack 1 and Bind 2 go 17m out toward Omega-M, everyone else 17m out on the opposite side; both groups sit 6.5m off the line, to your right as you face out when the lasers turn counter-clockwise, to your left when clockwise."
         }
       },
       "tolerance": 2.5,
@@ -167,7 +167,7 @@
       },
       "title": "Adjust for legs",
       "cue": "Rear Lasers resolves",
-      "rule": "Read the strat\u0027s AdjustForLegs: the spot follows a rule the rolls alone don\u0027t show (closest roll: NewNorthB).",
+      "rule": "If Omega-F shows legs, both groups move to 18m out, 2m off the line; with the staff, stay put.",
       "tolerance": 2.5,
       "skip": false
     },
@@ -179,22 +179,22 @@
       },
       "title": "Hello world positions",
       "cue": "Rear Lasers resolves",
-      "rule": "Read the strat\u0027s HelloWorldPositions: the spot follows a rule the rolls alone don\u0027t show (closest roll: NewNorthA).",
+      "rule": "By marker around Omega-M\u0027s side: Bind 1 and Bind 2 on the front diagonals, Attack 1 at the front wall, Attack 2 and 3 at the side wall, Attack 4 at the back wall, Near World 10m out to the side and Distant World 10m out behind; the side flips with the lasers\u0027 rotation.",
       "roles": {
         "OffTank": {
-          "rule": "Read the strat\u0027s HelloWorldPositions: the spot follows a rule the rolls alone don\u0027t show (closest roll: NewNorthB)."
+          "rule": "By marker around Omega-M\u0027s side: Bind 1 and Bind 2 on the front diagonals, Attack 1 at the front wall, Attack 2 and 3 at the side wall, Attack 4 at the back wall, Near World 10m out to the side and Distant World 10m out behind; the side flips with the lasers\u0027 rotation."
         },
         "RegenHealer": {
-          "rule": "Read the strat\u0027s HelloWorldPositions: the spot follows a rule the rolls alone don\u0027t show (closest roll: NewNorthB)."
+          "rule": "By marker around Omega-M\u0027s side: Bind 1 and Bind 2 on the front diagonals, Attack 1 at the front wall, Attack 2 and 3 at the side wall, Attack 4 at the back wall, Near World 10m out to the side and Distant World 10m out behind; the side flips with the lasers\u0027 rotation."
         },
         "MeleeDpsA": {
-          "rule": "Read the strat\u0027s HelloWorldPositions: the spot follows a rule the rolls alone don\u0027t show (closest roll: FirstMissing)."
+          "rule": "By marker around Omega-M\u0027s side: Bind 1 and Bind 2 on the front diagonals, Attack 1 at the front wall, Attack 2 and 3 at the side wall, Attack 4 at the back wall, Near World 10m out to the side and Distant World 10m out behind; the side flips with the lasers\u0027 rotation."
         },
         "MeleeDpsB": {
-          "rule": "Read the strat\u0027s HelloWorldPositions: the spot follows a rule the rolls alone don\u0027t show (closest roll: FirstMissing)."
+          "rule": "By marker around Omega-M\u0027s side: Bind 1 and Bind 2 on the front diagonals, Attack 1 at the front wall, Attack 2 and 3 at the side wall, Attack 4 at the back wall, Near World 10m out to the side and Distant World 10m out behind; the side flips with the lasers\u0027 rotation."
         },
         "CasterDps": {
-          "rule": "Read the strat\u0027s HelloWorldPositions: the spot follows a rule the rolls alone don\u0027t show (closest roll: NewNorthB)."
+          "rule": "By marker around Omega-M\u0027s side: Bind 1 and Bind 2 on the front diagonals, Attack 1 at the front wall, Attack 2 and 3 at the side wall, Attack 4 at the back wall, Near World 10m out to the side and Distant World 10m out behind; the side flips with the lasers\u0027 rotation."
         }
       },
       "tolerance": 2.5,

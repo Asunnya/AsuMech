@@ -14,9 +14,9 @@
         "time": 15.3,
         "line": 36
       },
-      "title": "Partner swap: take your bait spoke",
+      "title": "Partner swap: take your bait spot",
       "cue": "Axe or Scythe Kick cast, Frigid Stone markers on four players",
-      "rule": "Your spoke: MT north, OT east, H2 south, H1 west, R2 north-east, M2 south-east, M1 south-west, R1 north-west. Marked players go on the other kind of spoke than the first ice circles (circles on cardinals: marked on intercards), unmarked on the same kind. If your spoke is the wrong kind, swap with your partner: supports one spoke counter-clockwise, DPS one spoke clockwise. Axe Kick: get out past it, marked at the wall, unmarked just inside it. Scythe Kick: stay in, unmarked hugging the centre to bait the cones, marked 3m out.",
+      "rule": "Your spot: MT north, OT east, H2 south, H1 west, R2 north-east, M2 south-east, M1 south-west, R1 north-west. Marked players go on the other kind of spot than the first ice circles (circles on cardinals: marked on intercards), unmarked on the same kind. If your spot is the wrong kind, swap with your partner: supports one spot counter-clockwise, DPS one spot clockwise. Axe Kick: get out past it, marked at the wall, unmarked just inside it. Scythe Kick: stay in, unmarked hugging the centre to bait the cones, marked 3m out.",
       "tolerance": 2.5,
       "skip": false
     },
@@ -28,7 +28,7 @@
       },
       "title": "Drop the Frigid Stones",
       "cue": "The second ice circles appear",
-      "rule": "Stay on your spoke. Marked: drop your stone where the strat puts it, at the wall after Axe Kick or 8m out after Scythe Kick, then come back in. Unmarked: after Axe Kick walk in to 4m as soon as the kick ends; after Scythe Kick stay at the centre.",
+      "rule": "Stay on your spot. Marked: drop your stone where the strat puts it, at the wall after Axe Kick or 8m out after Scythe Kick, then come back in. Unmarked: after Axe Kick walk in to 4m as soon as the kick ends; after Scythe Kick stay at the centre.",
       "tolerance": 2.5,
       "skip": false
     },

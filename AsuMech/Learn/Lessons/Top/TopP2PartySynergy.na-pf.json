@@ -49,7 +49,7 @@
       },
       "title": "Attack dodge",
       "cue": "A tether lands on another player",
-      "rule": "Read the strat's AttackDodge: the spot follows a rule the rolls alone don't show (closest roll: AttackDir).",
+      "rule": "Stand on the diagonal 45 degrees clockwise of an Omega: with Omega-F on legs, 2.5m from the centre on Omega-F's side against the sword or Omega-M's side against the shield; with Omega-F on staff, on Omega-M's side, 17m out against the sword or 10m out against the shield.",
       "tolerance": 2.5,
       "skip": false
     },
@@ -61,13 +61,13 @@
       },
       "title": "Spread positions",
       "cue": "Superfluid on Omega",
-      "rule": "Read the strat's SpreadPositions: the spot follows a rule the rolls alone don't show (closest roll: NewNorthA).",
+      "rule": "With the eye as north, take your symbol's row (Cross nearest the eye, then Square, Circle, Triangle) 11m out: of each pair, the one earlier in the line H1, caster, D1, MT, OT, D2, ranged, H2 goes west. Far glitch: the east Cross and east Triangle players trade places and the Square and Circle rows widen to 18m.",
       "roles": {
         "MeleeDpsA": {
-          "rule": "Read the strat's SpreadPositions: the spot follows a rule the rolls alone don't show (closest roll: AttackDir)."
+          "rule": "With the eye as north, take your symbol's row (Cross nearest the eye, then Square, Circle, Triangle) 11m out: of each pair, the one earlier in the line H1, caster, D1, MT, OT, D2, ranged, H2 goes west. Far glitch: the east Cross and east Triangle players trade places and the Square and Circle rows widen to 18m."
         },
         "CasterDps": {
-          "rule": "Read the strat's SpreadPositions: the spot follows a rule the rolls alone don't show (closest roll: AttackDir)."
+          "rule": "With the eye as north, take your symbol's row (Cross nearest the eye, then Square, Circle, Triangle) 11m out: of each pair, the one earlier in the line H1, caster, D1, MT, OT, D2, ranged, H2 goes west. Far glitch: the east Cross and east Triangle players trade places and the Square and Circle rows widen to 18m."
         }
       },
       "tolerance": 2.5,
@@ -81,22 +81,22 @@
       },
       "title": "Knockback positions",
       "cue": "Optimized Fire III hits you",
-      "rule": "Read the strat's KnockbackPositions: the spot follows a rule the rolls alone don't show (closest roll: NewNorthA).",
+      "rule": "With Omega-F as north, the west side stands 2m west of the centre and the east side 2m south (mid glitch) or 2.5m east (far glitch, west at 2.5m too). If both stack markers ended on one side, the marked player in the row nearer the eye swaps sides with their tether partner.",
       "roles": {
         "MainTank": {
-          "rule": "Read the strat's KnockbackPositions: the spot follows a rule the rolls alone don't show (closest roll: Order)."
+          "rule": "With Omega-F as north, the west side stands 2m west of the centre and the east side 2m south (mid glitch) or 2.5m east (far glitch, west at 2.5m too). If both stack markers ended on one side, the marked player in the row nearer the eye swaps sides with their tether partner."
         },
         "OffTank": {
-          "rule": "Read the strat's KnockbackPositions: the spot follows a rule the rolls alone don't show (closest roll: AttackDir)."
+          "rule": "With Omega-F as north, the west side stands 2m west of the centre and the east side 2m south (mid glitch) or 2.5m east (far glitch, west at 2.5m too). If both stack markers ended on one side, the marked player in the row nearer the eye swaps sides with their tether partner."
         },
         "RegenHealer": {
           "rule": "Go to 3m west of the centre."
         },
         "ShieldHealer": {
-          "rule": "Read the strat's KnockbackPositions: the spot follows a rule the rolls alone don't show (closest roll: Glitch)."
+          "rule": "With Omega-F as north, the west side stands 2m west of the centre and the east side 2m south (mid glitch) or 2.5m east (far glitch, west at 2.5m too). If both stack markers ended on one side, the marked player in the row nearer the eye swaps sides with their tether partner."
         },
         "MeleeDpsA": {
-          "rule": "Read the strat's KnockbackPositions: the spot follows a rule the rolls alone don't show (closest roll: Glitch)."
+          "rule": "With Omega-F as north, the west side stands 2m west of the centre and the east side 2m south (mid glitch) or 2.5m east (far glitch, west at 2.5m too). If both stack markers ended on one side, the marked player in the row nearer the eye swaps sides with their tether partner."
         }
       },
       "tolerance": 2.5,
@@ -110,13 +110,13 @@
       },
       "title": "Stack positions",
       "cue": "Discharger resolves",
-      "rule": "Read the strat's StackPositions: the spot follows a rule the rolls alone don't show (closest roll: AttackDir).",
+      "rule": "With Omega-F as north, the west side stacks 15m west and the east side 15m south on mid glitch; on far glitch the sides stack 19m out west and east.",
       "roles": {
         "MainTank": {
-          "rule": "Read the strat's StackPositions: the spot follows a rule the rolls alone don't show (closest roll: NewNorthA)."
+          "rule": "With Omega-F as north, the west side stacks 15m west and the east side 15m south on mid glitch; on far glitch the sides stack 19m out west and east."
         },
         "PhysRangedDps": {
-          "rule": "Read the strat's StackPositions: the spot follows a rule the rolls alone don't show (closest roll: NewNorthA)."
+          "rule": "With Omega-F as north, the west side stacks 15m west and the east side 15m south on mid glitch; on far glitch the sides stack 19m out west and east."
         }
       },
       "tolerance": 2.5,

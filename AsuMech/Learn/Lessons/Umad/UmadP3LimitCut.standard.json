@@ -114,25 +114,25 @@
       },
       "title": "Charge spots",
       "cue": "Cyclone hits you",
-      "rule": "Read the strat's ChargeSpots: the spot follows a rule the rolls alone don't show (closest roll: BossSpot).",
+      "rule": "Find the clone that charges on your number and stand at the wall straight across from it, half a spot further along the way the charges walk.",
       "roles": {
         "MainTank": {
-          "rule": "Read the strat's ChargeSpots: the spot follows a rule the rolls alone don't show (closest roll: Winds has (OffTank,Tailwind))."
+          "rule": "Find the clone that charges on your number and stand at the wall straight across from it, half a spot further along the way the charges walk."
         },
         "OffTank": {
-          "rule": "Read the strat's ChargeSpots: the spot follows a rule the rolls alone don't show (closest roll: Clockwise)."
+          "rule": "Find the clone that charges on your number and stand at the wall straight across from it, half a spot further along the way the charges walk."
         },
         "ShieldHealer": {
-          "rule": "Read the strat's ChargeSpots: the spot follows a rule the rolls alone don't show (closest roll: StartSpot)."
+          "rule": "Find the clone that charges on your number and stand at the wall straight across from it, half a spot further along the way the charges walk."
         },
         "MeleeDpsB": {
-          "rule": "Read the strat's ChargeSpots: the spot follows a rule the rolls alone don't show (closest roll: Winds has (CasterDps,Headwind))."
+          "rule": "Find the clone that charges on your number and stand at the wall straight across from it, half a spot further along the way the charges walk."
         },
         "PhysRangedDps": {
           "rule": "Depends on Clockwise and Winds has (PhysRangedDps,Headwind): true \u0026 yes \u2192 N wall; false \u0026 no \u2192 NE wall; false \u0026 yes \u2192 N wall; true \u0026 no \u2192 E wall."
         },
         "CasterDps": {
-          "rule": "Read the strat's ChargeSpots: the spot follows a rule the rolls alone don't show (closest roll: StartSpot)."
+          "rule": "Find the clone that charges on your number and stand at the wall straight across from it, half a spot further along the way the charges walk."
         }
       },
       "tolerance": 2.5,

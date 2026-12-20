@@ -9,9 +9,10 @@ namespace AsuMech.Tests;
 
 // Pinned: Cyclonic Break and Utopian Sky lightning, the N-S line safe, Sinbound Fire III on the tanks.
 //
-//   10.05 Cyclonic Break cones at each player on the clock: MT N 5y, R2 NE 16y, SH E 15y, M2 SE 6y,
-//         OT S 12y, M1 SW 8y, RH W 13y, R NW 12y; the same cones 2s later, then turned 22.5° and 45°
-//         clockwise. 12.19 Sinsmite on everyone, a half-cone clockwise of their spoke.
+//   10.05 Cyclonic Break cones at each player on the clock: MT N 7y, R2 NE 16y, OT E 6y, M2 SE 6y,
+//         SH S 17y, M1 SW 5y, RH W 16y, R NW 16y; the same cones 2s later, then turned 22.5° and 45°
+//         clockwise. 12.19 Sinsmite on everyone, supports 22.5° counter-clockwise of their spoke, DPS
+//         22.5° clockwise, so RH (-14.8,6.1) and M1 (-4.6,1.9) share a line.
 //   36.1  Burn Mark on MT (0,-17) and the nearest, OT (9.9,-9.9).
 //   44.9  Blasting Zone from the images on the NE-SW, E-W and NW-SE lines.
 //   45.58 Sinbound Thunder III: MT's light party at the north end, OT's at the south.
@@ -43,7 +44,7 @@ public class FruP1UtopianSkyScenarioTests
     [Test]
     public void SinsmiteSpreadsOverlappingDie()
         => UtopianSky(MeleeDpsA)
-            .TeleportAt(11.9f, to: new(-11f, -4.6f))
+            .TeleportAt(11.9f, to: new(-13.5f, 5.6f))
             .ShouldKill(ActionId.CyclonicSinsmite, MeleeDpsA, RegenHealer);
 
     [Test]
