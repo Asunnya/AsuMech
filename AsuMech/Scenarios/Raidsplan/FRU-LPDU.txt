@@ -2,7 +2,7 @@
 Futures Rewritten (Ultimate) - FRU
 LPDU (EU Light Party Finder) strats - "FRU Strats by Phases"
 Source:  LPDU Discord (post by Pijou, 2025-01-04), pasted 2026-12-20
-         Links in the original post were Discord link labels; the URLs were not captured.
+         Links in the original post were Discord link labels; the plan URLs below were added later, the rest were not captured.
 ========================================================================
 @fight: FRU-LPDU
 @family: Fru
@@ -42,8 +42,12 @@ Light parties
 ------------------------------------------------------------------------
 P1: Fatebreaker
 ------------------------------------------------------------------------
+@scenarios: FruP1TurnOfTheHeavensScenario, FruP1FallOfFaithScenario, FruP1UtopianSkyScenario
+@strat: EU · LPDU
+Full Phase 1 raidplan
+  https://raidplan.io/plan/VDACL8AfJQ485AxD
 @scenarios: -
-Full Phase 1 raidplan (URL not captured)
+@strat: -
 
 Sinsmoke light parties
   - Group 1 north, group 2 south.
@@ -63,10 +67,20 @@ Burn Blast towers
 ------------------------------------------------------------------------
 P2: Usurper of Frost
 ------------------------------------------------------------------------
+@scenarios: FruP2DiamondDustScenario, FruP2MirrorMirrorScenario
+@strat: EU · LPDU
+Diamond Dust & Mirrors
+  https://raidplan.io/plan/mi0w4jnkggWnOTDT
+@scenarios: FruP2LightRampantScenario
+@strat: EU · LPDU
+Light Rampant
+  https://raidplan.io/plan/VI5eMECB1_yN4u8G
+@scenarios: FruIceVeilScenario
+@strat: EU · LPDU
+Intermission
+  https://raidplan.io/plan/5HlBHfcjcqn2TjpY
 @scenarios: -
-Diamond Dust & Mirrors (URL not captured)
-Light Rampant (URL not captured)
-Intermission (URL not captured)
+@strat: -
 
 Tank responsibilities
   - Invuln tank faces north; the other tank taunts off the invuln tank after the 2nd buster hit and pulls the boss north.
@@ -101,10 +115,21 @@ Intermission
 ------------------------------------------------------------------------
 P3: Oracle of Darkness
 ------------------------------------------------------------------------
+@scenarios: FruP3UltimateRelativityScenario
+@strat: EU · LPDU
+@plans: -
+P3 UR macroless "Runytivity" doc
+  https://docs.google.com/presentation/d/1gvAR5l6ZaKIR1DAgs9N-5mgNY28ii_jLZJDQvTk1iMU/edit?slide=id.g31ad137a9fc_0_12#slide=id.g31ad137a9fc_0_12
 @scenarios: -
-P3 UR macroless "Runytivity" doc (URL not captured)
+@strat: -
 Cheatsheet for UR, balls north (URL not captured; images thprio.png, dpsprio.png not captured)
-Apocalypse raidplan (URL not captured)
+@scenarios: FruP3ApocalypseScenario
+@strat: EU · LPDU
+@plans: +
+Apocalypse raidplan
+  https://raidplan.io/plan/OCGsXXXpUHCT5QiH
+@scenarios: -
+@strat: -
 
 Ultimate Relativity
   - DPS: E to SW. Supports: W to NE.
@@ -121,8 +146,12 @@ Apocalypse
 ------------------------------------------------------------------------
 P4: Enter the Dragon
 ------------------------------------------------------------------------
+@scenarios: FruP4DarklitDragonsongScenario
+@strat: EU · LPDU
+Mami Darklit
+  https://raidplan.io/plan/scWeh81_SDmJyOsn
 @scenarios: -
-Mami Darklit (URL not captured)
+@strat: -
 Crystallize Time, fast dragons (URL not captured)
 
 Darklit Dragonsong
@@ -173,6 +202,13 @@ P5: Pandora
 Echo exaline dodges (URL not captured)
 Easy exa dodges (URL not captured)
 Paradise Regained wings + towers doc (URL not captured)
+@scenarios: FruP5ParadiseRegainedScenario, FruP5ParadiseRegained2Scenario
+@strat: EU · LPDU
+@plans: -
+Paradise Regained wings + towers
+  https://x.com/Lial_Varia/status/1862933327734288672
+@scenarios: -
+@strat: -
 
 2-minute window
   - Hold 2 minutes at the end of P4 and send them here, preferably after the 2nd GCD. DNC techs instantly so it doesn't drift.

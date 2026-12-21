@@ -304,18 +304,33 @@
     {
       "url": "https://raidplan.io/plan/PPYgcTqAr4DXZE50",
       "credits": "Materia Raiding (materiaraiding.pages.dev/ultimate/fru)"
+    },
+    {
+      "url": "https://raidplan.io/plan/mi0w4jnkggWnOTDT",
+      "credits": "LPDU (Diamond Dust & Mirrors)",
+      "strat": "EU · LPDU"
     }
   ],
   "FruP2LightRampantScenario": [
     {
       "url": "https://raidplan.io/plan/pgz322Znkd_Srn8n",
       "credits": "Materia Raiding (materiaraiding.pages.dev/ultimate/fru)"
+    },
+    {
+      "url": "https://raidplan.io/plan/VI5eMECB1_yN4u8G",
+      "credits": "LPDU (Light Rampant)",
+      "strat": "EU · LPDU"
     }
   ],
   "FruP2MirrorMirrorScenario": [
     {
       "url": "https://raidplan.io/plan/gFwpXMjpVgxgcnpi",
       "credits": "Materia Raiding (materiaraiding.pages.dev/ultimate/fru)"
+    },
+    {
+      "url": "https://raidplan.io/plan/mi0w4jnkggWnOTDT",
+      "credits": "LPDU (Diamond Dust & Mirrors)",
+      "strat": "EU · LPDU"
     }
   ],
   "FruP3UltimateRelativityScenario": [
@@ -328,12 +343,22 @@
     {
       "url": "https://raidplan.io/plan/gU44027CtpmKs-sC",
       "credits": "NAUR LesBin (Sextuple Apoc, G1 adjust static spreads)"
+    },
+    {
+      "url": "https://raidplan.io/plan/OCGsXXXpUHCT5QiH",
+      "credits": "LPDU (Apocalypse raidplan)",
+      "strat": "EU · LPDU"
     }
   ],
   "FruP4DarklitDragonsongScenario": [
     {
       "url": "https://raidplan.io/plan/pcrbL0iqrAYMKFV3",
       "credits": "Materia Raiding (materiaraiding.pages.dev/ultimate/fru)"
+    },
+    {
+      "url": "https://raidplan.io/plan/scWeh81_SDmJyOsn",
+      "credits": "LPDU (Mami Darklit)",
+      "strat": "EU · LPDU"
     }
   ],
   "FruP4CrystallizeTimeScenario": [
@@ -698,6 +723,34 @@
       "url": "https://raidplan.io/plan/apkh6ytq72w8pt3v",
       "credits": "NAUR Kefkabin (Strat: Trines (party N CW, tanks NW CCW) (Raidplan))",
       "strat": "Party first CW, tanks near and far"
+    }
+  ],
+  "FruP1TurnOfTheHeavensScenario": [
+    {
+      "url": "https://raidplan.io/plan/VDACL8AfJQ485AxD",
+      "credits": "LPDU (Full Phase 1 raidplan)",
+      "strat": "EU · LPDU"
+    }
+  ],
+  "FruP1FallOfFaithScenario": [
+    {
+      "url": "https://raidplan.io/plan/VDACL8AfJQ485AxD",
+      "credits": "LPDU (Full Phase 1 raidplan)",
+      "strat": "EU · LPDU"
+    }
+  ],
+  "FruP1UtopianSkyScenario": [
+    {
+      "url": "https://raidplan.io/plan/VDACL8AfJQ485AxD",
+      "credits": "LPDU (Full Phase 1 raidplan)",
+      "strat": "EU · LPDU"
+    }
+  ],
+  "FruIceVeilScenario": [
+    {
+      "url": "https://raidplan.io/plan/5HlBHfcjcqn2TjpY",
+      "credits": "LPDU (Intermission)",
+      "strat": "EU · LPDU"
     }
   ]
 }

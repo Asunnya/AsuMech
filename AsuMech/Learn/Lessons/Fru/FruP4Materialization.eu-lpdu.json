@@ -1,0 +1,28 @@
+{
+  "scenario": "FruP4MaterializationScenario",
+  "strat": "EU · LPDU",
+  "sources": [],
+  "steps": [
+    {
+      "key": {
+        "cls": "FruP4MaterializationAi",
+        "time": 0.5,
+        "line": 19
+      },
+      "title": "Gather on the Usurper in the south",
+      "cue": "The Usurper of Frost reappears south of the middle",
+      "rule": "Run to the Usurper as she comes back: MT tanks her from the north side with OT beside him, melee on her east and west flanks, healers and ranged spread between her and the middle.",
+      "roles": {
+        "MainTank": {
+          "rule": "Pick her up from the north side, about 4 m in front of her, so she faces the middle."
+        },
+        "OffTank": {
+          "rule": "Stand next to the MT on her north side."
+        }
+      },
+      "tolerance": 2.5,
+      "skip": false
+    }
+  ],
+  "draft": true
+}

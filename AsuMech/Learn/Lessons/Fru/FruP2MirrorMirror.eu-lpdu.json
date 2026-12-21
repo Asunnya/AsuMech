@@ -1,0 +1,165 @@
+{
+  "scenario": "FruP2MirrorMirrorScenario",
+  "strat": "EU · LPDU",
+  "sources": [
+    {
+      "label": "LPDU Diamond Dust and Mirror, Mirror raidplan",
+      "url": "https://raidplan.io/plan/mi0w4jnkggWnOTDT"
+    }
+  ],
+  "steps": [
+    {
+      "key": {
+        "cls": "FruP2MirrorMirrorAi",
+        "time": 3,
+        "line": 27
+      },
+      "tolerance": 2,
+      "skip": false,
+      "title": "Stack for Hallowed Ray",
+      "cue": "Hallowed Ray cast starts, marker on a player",
+      "rule": "Stack 4m north of the centre for the Hallowed Ray line stack. If the marker is on you, hold still: the party comes to you."
+    },
+    {
+      "key": {
+        "cls": "FruP2MirrorMirrorAi",
+        "time": 5.6,
+        "line": 28
+      },
+      "tolerance": 2,
+      "skip": true,
+      "title": "Hold the Hallowed Ray stack"
+    },
+    {
+      "key": {
+        "cls": "FruP2MirrorMirrorAi",
+        "time": 19,
+        "line": 29
+      },
+      "tolerance": 2,
+      "skip": false,
+      "title": "Scythe Kick baits",
+      "cue": "Mirror, Mirror: the blue and red mirrors appear",
+      "rule": "The Usurper walks to 7.5m opposite the blue mirror. Tanks and melee hug her, healers and ranged hug the blue mirror: Scythe Kick is a donut from both, so stay inside it, and your angle spreads the House of Light cones that follow. At the blue mirror, facing the centre, left to right: R1, H1, H2, R2.",
+      "roles": {
+        "MainTank": {
+          "rule": "Behind the boss on the wall side, a little left as seen from the centre."
+        },
+        "OffTank": {
+          "rule": "Behind the boss on the wall side, a little right as seen from the centre."
+        },
+        "MeleeDpsA": {
+          "rule": "Beside the boss, to her left as seen from the centre, slightly on the centre side."
+        },
+        "MeleeDpsB": {
+          "rule": "Beside the boss, to her right as seen from the centre, slightly on the centre side."
+        },
+        "PhysRangedDps": {
+          "rule": "Just inside the blue mirror, well off to its left as you face the centre."
+        },
+        "RegenHealer": {
+          "rule": "Just inside the blue mirror, a little to its left as you face the centre."
+        },
+        "ShieldHealer": {
+          "rule": "Just inside the blue mirror, a little to its right as you face the centre."
+        },
+        "CasterDps": {
+          "rule": "Just inside the blue mirror, well off to its right as you face the centre."
+        }
+      }
+    },
+    {
+      "key": {
+        "cls": "FruP2MirrorMirrorAi",
+        "time": 32.3,
+        "line": 30
+      },
+      "tolerance": 2.5,
+      "skip": false,
+      "title": "Red mirror baits",
+      "cue": "The House of Light from the boss and blue mirror resolves",
+      "rule": "Split to the two red mirrors and hug the one you take for its Scythe Kick and House of Light. Healers and ranged take the red mirror nearer the blue one (if both are equally near, the one clockwise of blue); tanks and melee take the other. Your angle at the mirror is fixed by where the other red mirror is.",
+      "roles": {
+        "MainTank": {
+          "rule": "At the melee red mirror, angled well toward the ranged mirror."
+        },
+        "MeleeDpsA": {
+          "rule": "At the melee red mirror, straight in toward the centre."
+        },
+        "MeleeDpsB": {
+          "rule": "At the melee red mirror, a little away from the ranged mirror, between M1 and OT."
+        },
+        "OffTank": {
+          "rule": "At the melee red mirror, angled well away from the ranged mirror."
+        },
+        "PhysRangedDps": {
+          "rule": "At the ranged red mirror, well to the left as you face the centre."
+        },
+        "CasterDps": {
+          "rule": "At the ranged red mirror, well to the right as you face the centre."
+        },
+        "RegenHealer": {
+          "rule": "At the ranged red mirror: straight in toward the centre when the melee mirror is on your left facing the centre, else angled halfway left."
+        },
+        "ShieldHealer": {
+          "rule": "At the ranged red mirror: straight in toward the centre when the melee mirror is on your right facing the centre, else angled halfway right."
+        }
+      }
+    },
+    {
+      "key": {
+        "cls": "FruP2MirrorMirrorAi",
+        "time": 42.3,
+        "line": 31
+      },
+      "tolerance": 2,
+      "skip": false,
+      "title": "Banish between the red mirrors",
+      "cue": "Banish III cast starts",
+      "rule": "Banish is played in the half of the arena between the two red mirrors: tanks and melee toward the melee mirror, healers and ranged toward the ranged one. Spread (Banish III): fan out over that half, ranged and tanks out near the wall, healers and melee nearer the centre. Pairs: OT with M1 and MT with M2 toward the melee mirror, H2 with R2 and H1 with R1 toward the ranged mirror.",
+      "roles": {
+        "OffTank": {
+          "rule": "Spread: out by the wall, furthest toward the melee mirror. Pairs: with M1, nearest the melee mirror."
+        },
+        "MainTank": {
+          "rule": "Spread: out by the wall, toward the melee mirror, inside OT. Pairs: with M2, between M1 and the middle."
+        },
+        "MeleeDpsB": {
+          "rule": "Spread: halfway in, toward the melee mirror. Pairs: with MT."
+        },
+        "MeleeDpsA": {
+          "rule": "Spread: close in, a little toward the melee mirror. Pairs: with OT, nearest the melee mirror."
+        },
+        "ShieldHealer": {
+          "rule": "Spread: close to the centre, a little toward the ranged mirror. Pairs: with R2, out near the wall in the middle of the two mirrors."
+        },
+        "CasterDps": {
+          "rule": "Spread: out by the wall, in the middle of the two mirrors. Pairs: with H2."
+        },
+        "RegenHealer": {
+          "rule": "Spread: halfway in, toward the ranged mirror. Pairs: with R1, close in on the ranged side."
+        },
+        "PhysRangedDps": {
+          "rule": "Spread: out by the wall, furthest toward the ranged mirror. Pairs: with H1."
+        }
+      }
+    }
+  ],
+  "toolbox": {
+    "planId": "mi0w4jnkggWnOTDT",
+    "roleMap": {
+      "MainTank": "tank1",
+      "OffTank": "tank2",
+      "RegenHealer": "healer1",
+      "ShieldHealer": "healer2",
+      "MeleeDpsA": "dps1",
+      "MeleeDpsB": "dps2",
+      "PhysRangedDps": "dps3",
+      "CasterDps": "dps4"
+    },
+    "steps": {},
+    "exampleSeed": 1,
+    "residual": 0
+  },
+  "draft": true
+}

@@ -1,0 +1,165 @@
+{
+  "scenario": "FruP2LightRampantScenario",
+  "strat": "EU · LPDU",
+  "sources": [
+    {
+      "label": "LPDU Light Rampant raidplan",
+      "url": "https://raidplan.io/plan/VI5eMECB1_yN4u8G"
+    }
+  ],
+  "steps": [
+    {
+      "key": {
+        "cls": "FruP2LightRampantAi",
+        "time": 3,
+        "line": 30
+      },
+      "tolerance": 2.0,
+      "skip": false,
+      "title": "Box up around the boss",
+      "cue": "Light Rampant cast starts",
+      "rule": "Stand about 6m out in the box, a little curved round her hitbox: north row west to east H1, H2, MT, OT; south row west to east R1, R2, M1, M2. Tethers snap by proximity, so keep the shape."
+    },
+    {
+      "key": {
+        "cls": "FruP2LightRampantAi",
+        "time": 9.75,
+        "line": 59
+      },
+      "tolerance": 2.5,
+      "skip": false,
+      "title": "Puddle players out, tethers hold the box",
+      "cue": "Chain tethers and the purple puddle markers appear",
+      "rule": "The six tethered players close the box at 4.4m, three north and three south in chain order. Puddle players: if one is a support and one a DPS, the support starts 8m north and the DPS 8m south; otherwise the one further left in their own row starts north."
+    },
+    {
+      "key": {
+        "cls": "FruP2LightRampantAi",
+        "time": 11.2,
+        "line": 60
+      },
+      "tolerance": 2.5,
+      "skip": false,
+      "title": "Go to your tower",
+      "cue": "The box is formed",
+      "rule": "Read the chain pattern and walk to the outer half of your tower. Going round the tether loop, players alternate between a north tower and a south tower; you mostly have only two towers to choose from."
+    },
+    {
+      "key": {
+        "cls": "FruP2LightRampantAi",
+        "from": 15.55,
+        "to": 20.289999,
+        "line": 36
+      },
+      "tolerance": 2.5,
+      "skip": false,
+      "title": "Drop the puddles clockwise",
+      "cue": "Luminous Hammer puddles start dropping on you",
+      "rule": "Drop your five puddles walking clockwise round the boss from your north or south spot: each one about a tenth of a turn further round and a step further out, from 8m to 15m."
+    },
+    {
+      "key": {
+        "cls": "FruP2LightRampantAi",
+        "time": 19.1,
+        "line": 41
+      },
+      "tolerance": 2.5,
+      "skip": false,
+      "title": "Towers done: light party stacks",
+      "cue": "Towers go off",
+      "rule": "The three who took north towers go to the north wall, a little east of north; the three in south towers to the south wall, a little west of south."
+    },
+    {
+      "key": {
+        "cls": "FruP2LightRampantAi",
+        "time": 21.869999,
+        "line": 39
+      },
+      "tolerance": 2.5,
+      "skip": false,
+      "title": "Puddles done: join your group",
+      "cue": "Your last puddle drops",
+      "rule": "The puddle player who started north ends south-east and joins the south stack; the one who started south joins the north stack."
+    },
+    {
+      "key": {
+        "cls": "FruP2LightRampantAi",
+        "time": 25.05,
+        "line": 43
+      },
+      "tolerance": 2.5,
+      "skip": false,
+      "title": "Dodge the first orbs",
+      "cue": "The first set of orbs explodes",
+      "rule": "If the orb on your cardinal is in the first set, your group moves fast, about three wall notches clockwise of the cardinal. If it isn't, your group holds about two notches clockwise."
+    },
+    {
+      "key": {
+        "cls": "FruP2LightRampantAi",
+        "time": 27.2,
+        "line": 44
+      },
+      "tolerance": 2.5,
+      "skip": false,
+      "title": "Dodge the second orbs",
+      "cue": "The first orbs go off",
+      "rule": "Swap paces: the group whose orb went first steps back into where it exploded (about two notches clockwise), the other group moves on to three notches clockwise before its own orb goes off."
+    },
+    {
+      "key": {
+        "cls": "FruP2LightRampantAi",
+        "time": 30.15,
+        "line": 45
+      },
+      "tolerance": 2.5,
+      "skip": false,
+      "title": "Two stacks: soak the centre tower",
+      "cue": "The second orbs go off",
+      "rule": "Check your Lightsteeped. With two stacks, go into the centre tower. Everyone else waits about 6m out: the group whose orb went first on its cardinal, the other group a little clockwise of its own."
+    },
+    {
+      "key": {
+        "cls": "FruP2LightRampantAi",
+        "time": 33.85,
+        "line": 46
+      },
+      "tolerance": 2.5,
+      "skip": false,
+      "title": "Banish spreads or pairs",
+      "cue": "Banish III cast starts",
+      "rule": "Four orbs: spread to your clock spot about 8m out, MT north, OT east, H2 south, H1 west, R1 north-west, R2 north-east, M2 south-east, M1 south-west. One orb: DPS keep their intercard and each support joins one: MT with R1, OT with R2, H1 with M1, H2 with M2."
+    },
+    {
+      "key": {
+        "cls": "FruP2LightRampantAi",
+        "time": 37.15,
+        "line": 47
+      },
+      "tolerance": 2.5,
+      "skip": false,
+      "title": "Clock spots for the proteans",
+      "cue": "Banish III goes off",
+      "rule": "Everyone back to their own clock spot, about 8m out, for the eight protean cones."
+    }
+  ],
+  "toolbox": {
+    "planId": "VI5eMECB1_yN4u8G",
+    "roleMap": {
+      "CasterDps": "dps4",
+      "ShieldHealer": "healer2",
+      "RegenHealer": "healer1",
+      "MainTank": "tank1",
+      "OffTank": "tank2",
+      "MeleeDpsA": "dps1",
+      "MeleeDpsB": "dps2",
+      "PhysRangedDps": "dps3"
+    },
+    "steps": {
+      "FruP2LightRampantAi@3": 0,
+      "FruP2LightRampantAi@9.75": 1
+    },
+    "exampleSeed": 6,
+    "residual": 2.0001547
+  },
+  "draft": true
+}
