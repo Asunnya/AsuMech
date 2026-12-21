@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Generic;
 using System.Linq;
 using System.Numerics;
 using AsuMech.Core.Game.Ai;
@@ -17,7 +16,7 @@ public sealed class UmadP3DecisiveBattleAi : IScenarioAi<UmadP3DecisiveBattleSta
     private const float ConeMargin = 0.21f;
 
     private static readonly PartyRole[] ChaosGroup = [PartyRole.MainTank, PartyRole.RegenHealer, PartyRole.MeleeDpsA, PartyRole.MeleeDpsB];
-    private static readonly PartyRole[] BaiterPreference = [PartyRole.PhysRangedDps, PartyRole.CasterDps, PartyRole.MeleeDpsA, PartyRole.MeleeDpsB];
+    private static readonly PartyRole[] CrystalBaiters = [PartyRole.PhysRangedDps, PartyRole.CasterDps];
 
     private UmadP3DecisiveBattleState state = null!;
     private SimWorld world = null!;
@@ -55,16 +54,12 @@ public sealed class UmadP3DecisiveBattleAi : IScenarioAi<UmadP3DecisiveBattleSta
         return new Vector2(outward.Y, -outward.X);
     }
 
-    private IReadOnlyList<PartyRole> CrystalBaiters(bool fire)
-        => BaiterPreference.Where(r => !state.HoldsElement(fire, r)).Take(2).ToList();
-
     private Vector2 ElementSpot(PartyRole role, bool fire, bool holdExdeath)
     {
-        var baiters = CrystalBaiters(fire);
         var crystal = fire ? state.FireSpot : state.WaterSpot;
-        if (baiters.Contains(role))
+        if (CrystalBaiters.Contains(role))
         {
-            var across = LeftLookingIn(crystal) * (fire ? 0.3f : 3.5f) * (baiters[0] == role ? 1f : -1f);
+            var across = LeftLookingIn(crystal) * CrystalBaiterSpread(fire) * (CrystalBaiters[0] == role ? 1f : -1f);
             return Toward(crystal, OutsideThePbaoe) + across;
         }
         if (holdExdeath && role == PartyRole.OffTank) return new Vector2(-1f, 1.6f);
@@ -73,6 +68,9 @@ public sealed class UmadP3DecisiveBattleAi : IScenarioAi<UmadP3DecisiveBattleSta
             return group + LeftLookingIn(state.WindSpot) * (role.IsDps() ? -7f : 7f);
         return Cluster(group, role);
     }
+
+    private float CrystalBaiterSpread(bool fire)
+        => fire && !CrystalBaiters.Any(state.HoldsEntropy) ? 0.3f : 6f;
 
     private Vector2 TakeTheBusterOrSwapCrystals(PartyRole role)
         => role == PartyRole.OffTank ? new Vector2(-1f, 1.6f) : ElementSpot(role, !state.FireShort, holdExdeath: false);

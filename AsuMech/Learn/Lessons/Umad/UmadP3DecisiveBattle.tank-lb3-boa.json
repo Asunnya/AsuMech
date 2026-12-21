@@ -16,7 +16,7 @@
       "key": {
         "cls": "UmadP3DecisiveBattleAi",
         "time": 0.3,
-        "line": 31
+        "line": 30
       },
       "title": "Split for the Decisive Battle",
       "cue": "Kefka appears",
@@ -42,7 +42,7 @@
       "key": {
         "cls": "UmadP3DecisiveBattleAi",
         "time": 13.63,
-        "line": 32
+        "line": 31
       },
       "title": "Stack for Bowels of Agony",
       "cue": "Epic Hero or Fated Hero on you",
@@ -54,23 +54,20 @@
       "key": {
         "cls": "UmadP3DecisiveBattleAi",
         "time": 32.39,
-        "line": 33
+        "line": 32
       },
       "title": "Go to the wind crystal",
       "cue": "Bowels of Agony: Entropy or Dynamic Fluid, Headwind or Tailwind",
-      "rule": "Stack at the wall by the wind crystal, where Chaos gets dragged. If the short debuff is Entropy (fire) and you hold it, spread 7m to the side of the group, supports to the left and DPS to the right as you face the crystal from the centre. If the short element is on someone else, the first two of R1, R2, M1, M2 without that debuff bait its crystal instead: stand at the wall by that crystal, outside the Thunder III circle, side by side (a few metres apart for water).",
+      "rule": "Melee, healers and the MT stack at the wall by the wind crystal, where Chaos gets dragged; the OT holds Exdeath in the middle. R1 and R2 always bait the short element's crystal, at the wall outside the Thunder III circle, even when one of them holds that debuff. If the short debuff is Entropy (fire) and you hold it at the wind stack, spread 7m to the side: supports left, DPS right as you face the crystal from the centre.",
       "roles": {
         "OffTank": {
           "rule": "Hold Exdeath in the middle for now."
         },
-        "MeleeDpsA": {
-          "rule": "Wind crystal stack, unless you are called to bait the short crystal."
-        },
         "PhysRangedDps": {
-          "rule": "First choice to bait the short element's crystal; otherwise the wind crystal stack."
+          "rule": "Bait the short crystal with R2: side by side for fire, about 12m apart for water or when one of you holds Entropy, so your donuts and spreads miss each other."
         },
         "CasterDps": {
-          "rule": "Second choice to bait the short element's crystal; otherwise the wind crystal stack."
+          "rule": "Bait the short crystal with R1: side by side for fire, about 12m apart for water or when one of you holds Entropy, so your donuts and spreads miss each other."
         }
       },
       "tolerance": 2.5,
@@ -80,7 +77,7 @@
       "key": {
         "cls": "UmadP3DecisiveBattleAi",
         "time": 44.5,
-        "line": 34
+        "line": 33
       },
       "title": "Out of Thunder III",
       "cue": "Thunder III cast starts",
@@ -89,14 +86,11 @@
         "OffTank": {
           "rule": "Leave Exdeath in the middle and join the wind crystal stack."
         },
-        "MeleeDpsA": {
-          "rule": "Same spot as before: wind stack or short crystal."
-        },
         "PhysRangedDps": {
-          "rule": "Same spot as before: short crystal or wind stack."
+          "rule": "Same spot as before, at the short crystal."
         },
         "CasterDps": {
-          "rule": "Same spot as before: short crystal or wind stack."
+          "rule": "Same spot as before, at the short crystal."
         }
       },
       "tolerance": 2.5,
@@ -106,23 +100,20 @@
       "key": {
         "cls": "UmadP3DecisiveBattleAi",
         "time": 52.5,
-        "line": 35
+        "line": 34
       },
       "title": "Swap to the long element",
       "cue": "The short debuffs and their crystal go off",
-      "rule": "Once the short crystal fires, set up for the long debuff: stack at the wind crystal (a long Entropy holder spreads 7m to the side), and the first two of R1, R2, M1, M2 without the long debuff bait the long element's crystal.",
+      "rule": "Once the short crystal fires, set up for the long debuff: everyone but R1 and R2 stacks at the wind crystal (a long Entropy holder spreads 7m to the side), and R1 and R2 move to the long element's crystal.",
       "roles": {
         "OffTank": {
           "rule": "Run back to Exdeath in the middle and take both Thunder III busters."
         },
-        "MeleeDpsA": {
-          "rule": "Wind stack, unless you are called to bait the long crystal."
-        },
         "PhysRangedDps": {
-          "rule": "First choice to bait the long element's crystal."
+          "rule": "Swap to the long element's crystal with R2; don't pass close to Exdeath or you take his buster."
         },
         "CasterDps": {
-          "rule": "Second choice to bait the long element's crystal."
+          "rule": "Swap to the long element's crystal with R1; don't pass close to Exdeath or you take his buster."
         }
       },
       "tolerance": 2.5,
@@ -132,7 +123,7 @@
       "key": {
         "cls": "UmadP3DecisiveBattleAi",
         "time": 68.4,
-        "line": 36
+        "line": 35
       },
       "title": "Dodge the first Implosion",
       "cue": "Latitudinal or Longitudinal Implosion cast starts",
@@ -149,7 +140,7 @@
       "key": {
         "cls": "UmadP3DecisiveBattleAi",
         "time": 74.1,
-        "line": 37
+        "line": 36
       },
       "title": "Dodge the second Implosion",
       "cue": "The first Shockwave goes off",
@@ -166,20 +157,17 @@
       "key": {
         "cls": "UmadP3DecisiveBattleAi",
         "time": 76.11,
-        "line": 38
+        "line": 37
       },
       "title": "Long debuffs and crystal",
       "cue": "The second Shockwave goes off",
-      "rule": "Settle into your long-element spot: wind crystal stack, the Entropy spread spot beside it, or the long crystal bait.",
+      "rule": "Settle into your long-element spot: the wind crystal stack, the Entropy spread spot beside it, or, for R1 and R2, the long crystal.",
       "roles": {
-        "MeleeDpsA": {
-          "rule": "Wind stack, unless you are called to bait the long crystal."
-        },
         "PhysRangedDps": {
-          "rule": "First choice to bait the long element's crystal."
+          "rule": "Bait the long crystal with R2."
         },
         "CasterDps": {
-          "rule": "Second choice to bait the long element's crystal."
+          "rule": "Bait the long crystal with R1."
         }
       },
       "tolerance": 2.5,

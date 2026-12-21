@@ -1,5 +1,6 @@
 using System.Numerics;
 using AsuMech.Core.Game;
+using AsuMech.Core.Game.Party;
 using AsuMech.Scenarios.Umad.P3DecisiveBattle;
 using static AsuMech.Core.Game.Party.PartyRole;
 using static AsuMech.Tests.NegativeRun;
@@ -30,9 +31,9 @@ public class UmadP3DecisiveBattleScenarioTests
 
     [Test]
     public void TwoEntropyHoldersStandingTogetherBothDie()
-        => Negative<Scenario>(RegenHealer)
-            .Overrides<UmadP3DecisiveBattleStateOverrides>(o => { WindNorthWest(o); o.FireShort = true; o.EntropyOn = RegenHealer; })
-            .TeleportAt(Scenario.ShortDebuffsAt - 0.3f, to: new Vector2(-7.4f, -17.3f))
+        => Negative<Scenario>(MeleeDpsA)
+            .Overrides<UmadP3DecisiveBattleStateOverrides>(o => { WindNorthWest(o); o.FireShort = true; o.EntropyOn = MeleeDpsA; })
+            .TeleportAt(Scenario.ShortDebuffsAt - 0.3f, to: new Vector2(-17.3f, -7.4f))
             .ShouldKillSomeone(ActionId.StrayFlames_Entropy);
 
     [Test]
@@ -66,4 +67,39 @@ public class UmadP3DecisiveBattleScenarioTests
             AoeQuery.Evaluated -= Capture;
         }
     }
+
+    [Test]
+    public void BothRangedBaitEachCrystalEvenWhenOneHoldsItsElement(
+        [Values(PhysRangedDps, CasterDps)] PartyRole holder, [Values] bool entropy, [Values] bool fireShort)
+    {
+        var fireCrystal = Scenario.Wall(0, Scenario.CrystalRadius);
+        var waterCrystal = Scenario.Wall(2, Scenario.CrystalRadius);
+        for (var seed = 0; seed < 4; seed++)
+        {
+            var closest = new List<string>();
+            var run = ScenarioRun.Execute(typeof(Scenario), 0, seed, new ScenarioRunOptions
+            {
+                Overrides = o =>
+                {
+                    var overrides = (UmadP3DecisiveBattleStateOverrides)o;
+                    WindNorthWest(overrides);
+                    overrides.FireClockwiseOfWind = true;
+                    overrides.FireShort = fireShort;
+                    if (entropy) overrides.EntropyOn = holder;
+                    else overrides.DynamicFluidOn = holder;
+                },
+                Probe = p =>
+                {
+                    if (p.Crossed(Scenario.ShortCrystalAt - 0.05f)) closest.Add(TwoClosest(p, fireShort ? fireCrystal : waterCrystal));
+                    if (p.Crossed(Scenario.LongCrystalAt - 0.05f)) closest.Add(TwoClosest(p, fireShort ? waterCrystal : fireCrystal));
+                },
+            });
+            Assert.That(run.Passed, run.ToString());
+            Assert.That(closest, Is.EqualTo(new[] { "PhysRangedDps,CasterDps", "PhysRangedDps,CasterDps" }), $"seed {seed}");
+        }
+    }
+
+    private static string TwoClosest(ScenarioProbe p, Vector3 crystal)
+        => string.Join(",", Enum.GetValues<PartyRole>()
+            .OrderBy(r => Vector3.Distance(p.Member(r)!.Position, crystal)).Take(2).OrderBy(r => r));
 }
