@@ -328,7 +328,7 @@ public class UcobP2NaelAi : IScenarioAi<UcobP2NaelState>
     {
         var go = cast + Scenario.WingsCastSeconds + 0.08f;
         for (var i = 0; i < Scenario.ThunderMarks.Length; i++)
-            if (ThunderSplash(i) is var splash && splash >= go - 1f && splash <= go + 1.2f) go = splash + 0.15f;
+            if (ThunderSplash(i) is var splash && splash >= go - 1f && splash <= go + 1.2f) go = MathF.Max(go, splash + 0.15f);
         return go;
     }
 
