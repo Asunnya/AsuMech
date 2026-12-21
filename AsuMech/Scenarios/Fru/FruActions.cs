@@ -194,18 +194,19 @@ public static class FruActions
     public static readonly EnemyAction Sinblaze = new(ActionId.Sinblaze)
     {
         Cast = new() { FaceTarget = false },
-        Area = new() { Size = MathF.PI / 4f, AdjustTargets = WithHolderAtPoint },
+        Area = new() { Size = MathF.PI / 4f },
         Effects = [Damage(VulnToMagic, split: Stack(4)), ApplyStatus(StatusId.MagicVulnerabilityUp, 3.94f)],
         Timing = new() { DamageDelay = 0.4f },
     };
 
-    private const float HolderAtPointRadius = 0.5f;
-
-    private static IReadOnlyList<SimCharacter> WithHolderAtPoint(
-        EnemyActionContext ctx, IReadOnlyList<SimCharacter> hits)
-        => ctx.Party.ActiveMembers().FirstOrDefault(m => m.IsAlive() && !hits.Contains(m)
-               && System.Numerics.Vector2.Distance(new(m.Position.X, m.Position.Z), new(ctx.Origin.Position.X, ctx.Origin.Position.Z)) < HolderAtPointRadius) is { } holder
-            ? [holder, .. hits] : hits;
+    // The cast targets the holder's spot, not the holder, so the tethered player is passed in.
+    public static EnemyAction SinblazeHeldBy(SimCharacter holder) => Sinblaze with
+    {
+        Area = Sinblaze.Area with
+        {
+            AdjustTargets = (_, hits) => holder.IsAlive() && !hits.Contains(holder) ? [holder, .. hits] : hits,
+        },
+    };
 
     private static EnemyAction Tower(uint actionId) => new(actionId)
     {

@@ -74,6 +74,7 @@ public sealed class FruP1FallOfFaithScenario : IScenario
         world.Events.Add(35.47f, () => fatebreaker?.Cast(Actions.PowderMarkTrail, world.Party.Get(PartyRole.OffTank)));
         world.Events.Add(45.34f, BurntStrike);
         world.Events.Add(45.34f, SpawnTowers);
+        world.Events.Add(53.94f, () => fatebreaker?.SetTarget(world.Party.Get(PartyRole.MainTank), follow: false));
         world.Events.Add(60.93f, SayBattleTalk);
         world.Events.Add(61.09f, () => fatebreaker?.Cast(Actions.BurnishedGloryEnrage));
         world.Events.Add(Clear, () => fatebreaker?.Defeat(corpseFadeDelay: 3f));
@@ -148,7 +149,7 @@ public sealed class FruP1FallOfFaithScenario : IScenario
         // Cast at the holder's spot rather than at a player: the client draws the cone at the cast
         // target's position along the helper's facing, so a player target moves or misaims it.
         var aim = NearestTo(holder).FirstOrDefault()?.Position ?? Vector3.Zero;
-        caster.CastFromHelper(Actions.Sinblaze, holder.Position, at: new Placement(holder.Position, 0f).Face(aim));
+        caster.CastFromHelper(Actions.SinblazeHeldBy(holder), holder.Position, at: new Placement(holder.Position, 0f).Face(aim));
     }
 
     // A 120° cone from Sinsmite's holder at each of the three nearest.
