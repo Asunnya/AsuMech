@@ -10,15 +10,19 @@ using static AsuMech.Scenarios.Umad.UmadConstants;
 
 namespace AsuMech.Scenarios.Umad.P3BlackHole;
 
-public sealed class UmadP3BlackHoleAi(UmadP3BlackHoleAi.TetherOrder tetherOrder) : IScenarioAi<UmadP3BlackHoleState>
+public sealed class UmadP3BlackHoleAi(UmadP3BlackHoleAi.TetherOrder tetherOrder, UmadP3BlackHoleAi.StompSplit stompSplit = UmadP3BlackHoleAi.StompSplit.LightParties) : IScenarioAi<UmadP3BlackHoleState>
 {
     public enum TetherOrder { DpsSupportAccretion, SupportDpsAccretion }
+    public enum StompSplit { LightParties, Roles }
 
-    public string Name => tetherOrder switch
+    public static UmadP3BlackHoleAi Lpdu => new(TetherOrder.DpsSupportAccretion, StompSplit.Roles);
+
+    public string Name => stompSplit == StompSplit.Roles ? "EU · LPDU" : tetherOrder switch
     {
         TetherOrder.SupportDpsAccretion => "Black Hole: S>D>A",
         _ => "Black Hole: D>S>A",
     };
+    public string Group => stompSplit == StompSplit.Roles ? "EU" : "NA";
 
     // The timeline below is written in D>S>A seats. S>D>A is the same choreography with the
     // three support seats and the three DPS seats trading places, line position kept; the two
@@ -710,11 +714,22 @@ public sealed class UmadP3BlackHoleAi(UmadP3BlackHoleAi.TetherOrder tetherOrder)
     // The x=±10 seats are 7.5y from the nearer tower spot: Blizzard's r=6 puddle plus two
     // seats' jitter ruled out the 6.5y a symmetric corner gave.
     private IAiMove StompBlizzardCorners() =>
-        AiMove.Create(
-                  new(-8f, -10f), new(8f, -10f), new(-10f, -9f), new(10f, -9f),
-                  new(-8f, 10f), new(8f, 10f), new(-10f, 9f), new(10f, 9f))
+        (stompSplit == StompSplit.Roles ? StompCornersByRole() : StompCornersByLightParty())
               .NaturalOrder()
               .ApplyPositions(state.KefkaPosition[4].Apply);
+
+    private static IAssignStep StompCornersByLightParty() =>
+        AiMove.Create(
+            new(-8f, -10f), new(8f, -10f), new(-10f, -9f), new(10f, -9f),
+            new(-8f, 10f), new(8f, 10f), new(-10f, 9f), new(10f, 9f));
+
+    private static IAssignStep StompCornersByRole() =>
+        AiMove.Create(
+            new(-8f, -10f), new(-10f, -9f), new(8f, -10f), new(10f, -9f),
+            new(-8f, 10f), new(-10f, 9f), new(8f, 10f), new(10f, 9f));
+
+    private (int A, int B) WestTowerPair => stompSplit == StompSplit.Roles ? (0, 1) : (0, 2);
+    private (int A, int B) EastTowerPair => stompSplit == StompSplit.Roles ? (2, 3) : (1, 3);
 
     // Second spread has dropped on the corners: the stacking group collapses to centre
     // for the first knockback stack, the other group pairs onto the two towers.
@@ -730,8 +745,8 @@ public sealed class UmadP3BlackHoleAi(UmadP3BlackHoleAi.TetherOrder tetherOrder)
     // the west pairs trade the moment the first stack and the west tower are done, the east
     // pairs only once the east tower has resolved (StompSwapEast). Each half sends the old
     // tower pair back to centre for the second stack and the old stack pair out to its tower.
-    private IAiMove StompSwapWest() => StompSwapHalf(0, 2, -StompTowerX);
-    private IAiMove StompSwapEast() => StompSwapHalf(1, 3, StompTowerX);
+    private IAiMove StompSwapWest() => StompSwapHalf(WestTowerPair.A, WestTowerPair.B, -StompTowerX);
+    private IAiMove StompSwapEast() => StompSwapHalf(EastTowerPair.A, EastTowerPair.B, StompTowerX);
 
     // pairA/pairB are the two group-array indices making up this side's pair; towerX is
     // the tower they trade onto/off of.
@@ -747,11 +762,11 @@ public sealed class UmadP3BlackHoleAi(UmadP3BlackHoleAi.TetherOrder tetherOrder)
         return AiMove.Create(coords).NaturalOrder().ApplyPositions(state.KefkaPosition[4].Apply);
     }
 
-    private static void PlaceOnTowers(Vector2?[] coords, int[] group)
+    private void PlaceOnTowers(Vector2?[] coords, int[] group)
     {
-        coords[group[0]] = new Vector2(-StompTowerX, -StompTowerPairGap);
-        coords[group[2]] = new Vector2(-StompTowerX, StompTowerPairGap);
-        coords[group[1]] = new Vector2(StompTowerX, -StompTowerPairGap);
-        coords[group[3]] = new Vector2(StompTowerX, StompTowerPairGap);
+        coords[group[WestTowerPair.A]] = new Vector2(-StompTowerX, -StompTowerPairGap);
+        coords[group[WestTowerPair.B]] = new Vector2(-StompTowerX, StompTowerPairGap);
+        coords[group[EastTowerPair.A]] = new Vector2(StompTowerX, -StompTowerPairGap);
+        coords[group[EastTowerPair.B]] = new Vector2(StompTowerX, StompTowerPairGap);
     }
 }

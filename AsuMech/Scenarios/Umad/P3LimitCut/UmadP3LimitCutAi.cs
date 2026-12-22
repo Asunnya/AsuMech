@@ -8,9 +8,12 @@ using static AsuMech.Scenarios.Umad.P3LimitCut.UmadP3LimitCutState;
 
 namespace AsuMech.Scenarios.Umad.P3LimitCut;
 
-public sealed class UmadP3LimitCutAi : IScenarioAi<UmadP3LimitCutState>
+public sealed class UmadP3LimitCutAi(string name = "Standard", string group = "NA") : IScenarioAi<UmadP3LimitCutState>
 {
-    public string Name => "Standard";
+    public static UmadP3LimitCutAi Lpdu => new("EU · LPDU", "EU");
+
+    public string Name => name;
+    public string Group => group;
 
     private UmadP3LimitCutState state = null!;
     private SimWorld world = null!;

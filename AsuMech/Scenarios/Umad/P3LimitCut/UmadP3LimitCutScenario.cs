@@ -26,7 +26,7 @@ public sealed class UmadP3LimitCutScenario : IMultiplayerReplayable
     public float BgmSecondsAtStart => 108.67f;
     public bool SupportsSolo => true;
     public bool SupportsMultiplayer => true;
-    public IReadOnlyList<IScenarioAi> AiStrats => [new UmadP3LimitCutAi()];
+    public IReadOnlyList<IScenarioAi> AiStrats => [new UmadP3LimitCutAi(), UmadP3LimitCutAi.Lpdu];
     public void DrawSettings() => settingsWindow.Draw();
     public bool HasPerPlayerSettings => true;
     public void DrawPerPlayerSettings() => settingsWindow.DrawPerPlayer();

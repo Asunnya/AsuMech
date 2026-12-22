@@ -8,15 +8,25 @@ using static AsuMech.Scenarios.Umad.P3DecisiveBattle.UmadP3DecisiveBattleScenari
 
 namespace AsuMech.Scenarios.Umad.P3DecisiveBattle;
 
-public sealed class UmadP3DecisiveBattleAi : IScenarioAi<UmadP3DecisiveBattleState>
+public sealed class UmadP3DecisiveBattleAi(UmadP3DecisiveBattleAi.Layout layout = UmadP3DecisiveBattleAi.Layout.TankLb3) : IScenarioAi<UmadP3DecisiveBattleState>
 {
-    public string Name => "Tank LB3 BoA";
+    public enum Layout { TankLb3, Middeath }
+
+    public static UmadP3DecisiveBattleAi Lpdu => new(Layout.Middeath);
+
+    public string Name => layout == Layout.Middeath ? "EU · LPDU" : "Tank LB3 BoA";
+    public string Group => layout == Layout.Middeath ? "EU" : "NA";
 
     private const float OutsideThePbaoe = 17.5f;
     private const float ConeMargin = 0.21f;
 
     private static readonly PartyRole[] ChaosGroup = [PartyRole.MainTank, PartyRole.RegenHealer, PartyRole.MeleeDpsA, PartyRole.MeleeDpsB];
     private static readonly PartyRole[] CrystalBaiters = [PartyRole.PhysRangedDps, PartyRole.CasterDps];
+    private static readonly PartyRole[] WaterBaiters = [PartyRole.RegenHealer, PartyRole.ShieldHealer];
+    private const float FireBaitersApart = 0.5f;
+    private const float WaterBaitersApart = 6.5f;
+    private const float FireHolderStepAside = 7f;
+    private static readonly Vector2 ExdeathTankSpot = new(-1f, 1.6f);
 
     private UmadP3DecisiveBattleState state = null!;
     private SimWorld world = null!;
@@ -55,6 +65,28 @@ public sealed class UmadP3DecisiveBattleAi : IScenarioAi<UmadP3DecisiveBattleSta
     }
 
     private Vector2 ElementSpot(PartyRole role, bool fire, bool holdExdeath)
+        => layout == Layout.Middeath ? MiddeathSpot(role, fire, holdExdeath) : WindGroupSpot(role, fire, holdExdeath);
+
+    private Vector2 MiddeathSpot(PartyRole role, bool fire, bool holdExdeath)
+    {
+        if (CrystalBaiters.Contains(role))
+            return Toward(state.FireSpot, OutsideThePbaoe) + LeftLookingIn(state.FireSpot) * (CrystalBaiters[0] == role ? FireBaitersApart : -FireBaitersApart);
+        if (WaterBaiters.Contains(role))
+            return Toward(state.WaterSpot, OutsideThePbaoe) + LeftLookingIn(state.WaterSpot) * (WaterBaiters[0] == role ? WaterBaitersApart : -WaterBaitersApart);
+        if (holdExdeath && role == PartyRole.OffTank) return ExdeathTankSpot;
+        var wind = Toward(state.WindSpot, OutsideThePbaoe);
+        if (fire && state.HoldsEntropy(role))
+            return wind + EastOfWind() * (role.IsDps() ? -FireHolderStepAside : FireHolderStepAside);
+        return Cluster(wind, role);
+    }
+
+    private Vector2 EastOfWind()
+    {
+        var north = UmadP3DecisiveBattleState.Intercardinal(state.WindSpot);
+        return new Vector2(-north.Y, north.X);
+    }
+
+    private Vector2 WindGroupSpot(PartyRole role, bool fire, bool holdExdeath)
     {
         var crystal = fire ? state.FireSpot : state.WaterSpot;
         if (CrystalBaiters.Contains(role))

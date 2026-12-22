@@ -1,0 +1,198 @@
+{
+  "scenario": "UmadP3LimitCutScenario",
+  "strat": "EU · LPDU",
+  "sources": [
+    {
+      "label": "WTFDIG (lpdu), MIT",
+      "url": "https://github.com/mczub/wtfdig/blob/main/src/routes/ultimates/umad/data.ts"
+    },
+    {
+      "label": "LPDU - LPDU P3 Bowels of Agony + Limit Cut (Middeath)",
+      "url": "https://raidplan.io/plan/-j_AAEyx6yACuTve"
+    }
+  ],
+  "steps": [
+    {
+      "key": {
+        "cls": "UmadP3LimitCutAi",
+        "time": 0.5,
+        "line": 27
+      },
+      "title": "Stack at bosses",
+      "cue": "Tailwind on another player",
+      "rule": "Depends on BossSpot: 3 → at 2; 1 → at 3; 7 → at 4; 5 → at 1.",
+      "roles": {
+        "OffTank": {
+          "rule": "Depends on BossSpot: 3 → near 2 (NE 9m); 1 → near 3 (SE 9m); 7 → near 4 (SW 9m); 5 → near 1 (NW 9m)."
+        },
+        "RegenHealer": {
+          "rule": "Depends on BossSpot: 3 → near 2 (NE 6m); 1 → near 3 (SE 6m); 7 → near 4 (SW 6m); 5 → near 1 (NW 6m)."
+        },
+        "ShieldHealer": {
+          "rule": "Depends on BossSpot: 3 → near 2 (NE 6m); 1 → near 3 (SE 6m); 7 → near 4 (SW 6m); 5 → near 1 (NW 6m)."
+        },
+        "MeleeDpsA": {
+          "rule": "Depends on BossSpot: 3 → near 2 (NE 7m); 1 → near 3 (SE 7m); 7 → near 4 (SW 7m); 5 → near 1 (NW 7m)."
+        },
+        "CasterDps": {
+          "rule": "Depends on BossSpot: 3 → near 2 (NE 7m); 1 → near 3 (SE 7m); 7 → near 4 (SW 7m); 5 → near 1 (NW 7m)."
+        }
+      },
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UmadP3LimitCutAi",
+        "time": 4.5,
+        "line": 28
+      },
+      "title": "Bait out",
+      "cue": "Headwind on you",
+      "rule": "Depends on BossSpot: 3 → SW wall; 1 → NW wall; 7 → NE wall; 5 → SE wall.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UmadP3LimitCutAi",
+        "time": 8.3,
+        "line": 29
+      },
+      "title": "Tanks into stack",
+      "cue": "Vacuum Wave cast starts",
+      "rule": "Depends on BossSpot: 3 → near 2 (NE 6m); 1 → near 3 (SE 6m); 7 → near 4 (SW 6m); 5 → near 1 (NW 6m).",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UmadP3LimitCutAi",
+        "time": 8.4,
+        "line": 30
+      },
+      "title": "Bait back",
+      "cue": "Vacuum Wave cast starts",
+      "rule": "Depends on BossSpot: 3 → at 2; 1 → at 3; 7 → at 4; 5 → at 1.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UmadP3LimitCutAi",
+        "time": 17.5,
+        "line": 33
+      },
+      "title": "Stack for cyclones",
+      "cue": "Ultima Blaster resolves",
+      "rule": "Depends on BossSpot: 3 → near 4 (SW 5m); 1 → near 1 (NW 5m); 7 → near 2 (NE 5m); 5 → near 3 (SE 5m).",
+      "roles": {
+        "MainTank": {
+          "rule": "Depends on BossSpot: 3 → SW 4m; 1 → NW 4m; 7 → NE 4m; 5 → SE 4m."
+        },
+        "OffTank": {
+          "rule": "Depends on BossSpot: 3 → SW 4m; 1 → NW 4m; 7 → NE 4m; 5 → E 4m."
+        },
+        "RegenHealer": {
+          "rule": "Depends on BossSpot: 3 → SW 4m; 1 → NW 4m; 7 → N 4m; 5 → E 4m."
+        },
+        "PhysRangedDps": {
+          "rule": "Depends on BossSpot: 3 → near 4 (SW 6m); 1 → near 1 (NW 6m); 7 → near 2 (NE 6m); 5 → near 3 (SE 6m)."
+        },
+        "CasterDps": {
+          "rule": "Depends on BossSpot: 3 → near 4 (SW 6m); 1 → near 1 (NW 6m); 7 → near 2 (NE 6m); 5 → near 3 (SE 6m)."
+        }
+      },
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UmadP3LimitCutAi",
+        "time": 20.6,
+        "line": 34
+      },
+      "title": "Charge spots",
+      "cue": "Cyclone hits you",
+      "rule": "Find the clone that charges on your number and stand at the wall straight across from it, half a spot further along the way the charges walk.",
+      "roles": {
+        "MainTank": {
+          "rule": "Find the clone that charges on your number and stand at the wall straight across from it, half a spot further along the way the charges walk."
+        },
+        "OffTank": {
+          "rule": "Find the clone that charges on your number and stand at the wall straight across from it, half a spot further along the way the charges walk."
+        },
+        "ShieldHealer": {
+          "rule": "Find the clone that charges on your number and stand at the wall straight across from it, half a spot further along the way the charges walk."
+        },
+        "MeleeDpsB": {
+          "rule": "Find the clone that charges on your number and stand at the wall straight across from it, half a spot further along the way the charges walk."
+        },
+        "PhysRangedDps": {
+          "rule": "Depends on Clockwise and Winds has (PhysRangedDps,Headwind): true & yes → N wall; false & no → NE wall; false & yes → N wall; true & no → E wall."
+        },
+        "CasterDps": {
+          "rule": "Find the clone that charges on your number and stand at the wall straight across from it, half a spot further along the way the charges walk."
+        }
+      },
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UmadP3LimitCutAi",
+        "time": 32.7,
+        "line": 35
+      },
+      "title": "Clear for thunder",
+      "cue": "Ultima Blaster resolves",
+      "rule": "Depends on BossSpot: 3 → near 4 (SW 6m); 1 → near 1 (NW 6m); 7 → near 2 (NE 6m); 5 → near 3 (SE 6m).",
+      "roles": {
+        "OffTank": {
+          "rule": "Depends on BossSpot: 3 → near 2 (NE 11m); 1 → near 3 (SE 11m); 7 → near 4 (SW 11m); 5 → near 1 (NW 11m)."
+        },
+        "RegenHealer": {
+          "rule": "Depends on BossSpot: 3 → SW 4m; 1 → NW 4m; 7 → NE 4m; 5 → SE 4m."
+        },
+        "PhysRangedDps": {
+          "rule": "Depends on BossSpot: 3 → near 4 (SW 7m); 1 → near 1 (NW 7m); 7 → near 2 (NE 7m); 5 → near 3 (SE 7m)."
+        },
+        "CasterDps": {
+          "rule": "Depends on BossSpot: 3 → at 4; 1 → at 1; 7 → at 2; 5 → at 3."
+        }
+      },
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UmadP3LimitCutAi",
+        "time": 47,
+        "line": 39
+      },
+      "title": "Stack at bosses",
+      "cue": "Epic Hero on you",
+      "rule": "Depends on BossSpot: 3 → at 2; 1 → at 3; 7 → at 4; 5 → at 1.",
+      "roles": {
+        "OffTank": {
+          "rule": "Depends on BossSpot: 3 → near 2 (NE 9m); 1 → near 3 (SE 9m); 7 → near 4 (SW 9m); 5 → near 1 (NW 9m)."
+        },
+        "RegenHealer": {
+          "rule": "Depends on BossSpot: 3 → near 2 (NE 6m); 1 → near 3 (SE 6m); 7 → near 4 (SW 6m); 5 → near 1 (NW 6m)."
+        },
+        "ShieldHealer": {
+          "rule": "Depends on BossSpot: 3 → near 2 (NE 6m); 1 → near 3 (SE 6m); 7 → near 4 (SW 6m); 5 → near 1 (NW 6m)."
+        },
+        "MeleeDpsA": {
+          "rule": "Depends on BossSpot: 3 → near 2 (NE 7m); 1 → near 3 (SE 7m); 7 → near 4 (SW 7m); 5 → near 1 (NW 7m)."
+        },
+        "CasterDps": {
+          "rule": "Depends on BossSpot: 3 → near 2 (NE 7m); 1 → near 3 (SE 7m); 7 → near 4 (SW 7m); 5 → near 1 (NW 7m)."
+        }
+      },
+      "tolerance": 2,
+      "skip": false
+    }
+  ],
+  "draft": true
+}
