@@ -333,16 +333,65 @@ public class TopP5DeltaScenarioTests
         Assert.That(marks.Where(m => m.T > 50f && m.Role == null).Select(m => m.Sign), Is.SupersetOf(new[] { Sign.Circle, Sign.Cross }));
     }
 
+    [TestCase(0)]
+    [TestCase(1)]
+    [TestCase(2)]
+    public void UntouchedSettingsMarkNearWorldTriangleAndDistantWorldCross(int strat)
+    {
+        var ids = new Dictionary<uint, PartyRole>();
+        var placed = new List<(PartyRole Role, Sign Sign)>();
+        var run = ScenarioRun.Execute(typeof(TopP5DeltaScenario), strat, 3, new ScenarioRunOptions
+        {
+            WriteArtifactsOnFailure = false,
+            PlayerRole = MeleeDpsA,
+            Overrides = o =>
+            {
+                var delta = (TopP5DeltaStateOverrides)o;
+                delta.HelloWorld[MainTank] = HelloWorldOption.Far;
+                delta.HelloWorld[OffTank] = HelloWorldOption.Near;
+            },
+            Probe = p =>
+            {
+                if (!p.Crossed(1f)) return;
+                foreach (var role in PerRole.All)
+                    if (p.Member(role) is { } member) ids[member.GameObjectId.ObjectId] = role;
+            },
+            Finished = fake =>
+            {
+                foreach (var row in fake.Timeline.Rows.Where(r => r["kind"] == "ac_target" && r["id"] == "0x1F6" && r["target"] != ""))
+                    if (ids.TryGetValue(uint.Parse(row["target"], System.Globalization.NumberStyles.HexNumber), out var role))
+                        placed.Add((role, (Sign)Convert.ToUInt32(row["p"].Split(',')[0], 16)));
+            },
+        });
+        Assert.That(run.Failure, Is.Null);
+        Assert.That(placed, Is.EquivalentTo(new[] { (OffTank, Sign.Triangle), (MainTank, Sign.Cross) }));
+    }
+
     [Test]
-    public void NoMarksUnlessPicked()
+    public void NoMarksWhenBothSetToNone()
     {
         var marks = 0;
         var run = ScenarioRun.Execute(typeof(TopP5DeltaScenario), 0, 3, new ScenarioRunOptions
         {
             WriteArtifactsOnFailure = false,
+            Overrides = o =>
+            {
+                var delta = (TopP5DeltaStateOverrides)o;
+                delta.NearWorldMarker = null;
+                delta.DistantWorldMarker = null;
+            },
             Finished = fake => marks = fake.Timeline.Rows.Count(r => r["kind"] == "ac_target" && r["id"] == "0x1F6"),
         });
         Assert.That(run.Failure, Is.Null);
         Assert.That(marks, Is.Zero);
+    }
+
+    [Test]
+    public void NoneSurvivesTheHostSettingsSync()
+    {
+        var host = new TopP5DeltaStateOverrides { NearWorldMarker = null, DistantWorldMarker = Sign.Circle };
+        var peer = new TopP5DeltaStateOverrides();
+        Assert.That(ScenarioSettingsSync.Apply(peer, ScenarioSettingsSync.Serialize(host)!), Is.True);
+        Assert.That((peer.NearWorldMarker, peer.DistantWorldMarker), Is.EqualTo(((Sign?)null, (Sign?)Sign.Circle)));
     }
 }

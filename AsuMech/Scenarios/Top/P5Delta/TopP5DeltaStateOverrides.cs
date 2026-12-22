@@ -16,9 +16,9 @@ public sealed class TopP5DeltaStateOverrides
     // --- Fight-wide: one roll the whole sim shares -------------------------------------
     public NorthSouth? EyeSpawn { get; set; }
     public Side? SwivelCannonSide { get; set; }
-    // Groups mark the Hello World tethers their own way, so the player picks the signs; none leaves them unmarked.
-    public Sign? NearWorldMarker { get; set; }
-    public Sign? DistantWorldMarker { get; set; }
+    // Defaults are the signs PF automarkers put on the Hello World debuffs; None leaves them unmarked.
+    public Sign? NearWorldMarker { get; set; } = Sign.Triangle;
+    public Sign? DistantWorldMarker { get; set; } = Sign.Cross;
 
     // --- Per player: everyone has their own ---------------------------------------------
     public PerRoleSetting<PlayerTetherAssignment> Tether { get; set; } = new();

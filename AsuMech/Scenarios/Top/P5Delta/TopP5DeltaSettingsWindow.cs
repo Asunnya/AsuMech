@@ -105,7 +105,7 @@ public sealed class TopP5DeltaSettingsWindow
         SettingsGrid.ItemWidth(160);
         if (ImGui.Combo(id, ref idx, MarkLabels, MarkLabels.Length) && idx >= 0) set(Marks[idx]);
         if (ImGui.IsItemHovered())
-            ImGui.SetTooltip("Marked on whoever gets the debuff, until the puddles drop. None leaves it unmarked.");
+            ImGui.SetTooltip("Marked on whoever gets the debuff, until the puddles drop. PF marks Near World with Triangle and Distant World with Cross. None leaves it unmarked.");
     }
 
     private void ResetFight()
