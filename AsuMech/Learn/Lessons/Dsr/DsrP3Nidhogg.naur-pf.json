@@ -4,7 +4,7 @@
   "sources": [
     {
       "label": "NAUR - Toolbox: Nidhogg",
-      "url": "https://ff14.toolboxgaming.space/?id=267799249146271\u0026preview=1"
+      "url": "https://ff14.toolboxgaming.space/?id=267799249146271&preview=1"
     }
   ],
   "steps": [
@@ -308,10 +308,10 @@
       "rule": "The north-east and south-east tower groups go to the east wall, the south-west and north-west groups to the west wall.",
       "roles": {
         "MainTank": {
-          "rule": "Take a Soul Tether: one comes from Nidhogg in the middle, one from the clone of the tower nobody needed. Split them so neither tank walks far, and stand a few metres from the tether\u0027s source, on the line to whoever holds it."
+          "rule": "Take a Soul Tether: one comes from Nidhogg in the middle, one from the clone of the tower nobody needed. Split them so neither tank walks far, and stand a few metres from the tether's source, on the line to whoever holds it."
         },
         "OffTank": {
-          "rule": "Take a Soul Tether: one comes from Nidhogg in the middle, one from the clone of the tower nobody needed. Split them so neither tank walks far, and stand a few metres from the tether\u0027s source, on the line to whoever holds it."
+          "rule": "Take a Soul Tether: one comes from Nidhogg in the middle, one from the clone of the tower nobody needed. Split them so neither tank walks far, and stand a few metres from the tether's source, on the line to whoever holds it."
         },
         "PhysRangedDps": {
           "rule": "East wall."
@@ -334,7 +334,7 @@
         "cls": "DsrP3NidhoggAi",
         "from": 87.6,
         "to": 89.6,
-        "line": 80
+        "line": 100
       },
       "title": "Tanks keep the tethers",
       "rule": "Stay on your east or west spot until the tethers resolve.",

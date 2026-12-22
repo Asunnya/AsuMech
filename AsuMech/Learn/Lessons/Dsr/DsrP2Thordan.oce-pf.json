@@ -18,12 +18,12 @@
         "time": 0.3,
         "line": 56
       },
-      "title": "After King Thordan appears",
+      "title": "Thordan north, party south",
       "cue": "King Thordan appears",
-      "rule": "Go to 5m south of the centre.",
+      "rule": "Stack just south of the centre while the main tank picks Thordan up to the north.",
       "roles": {
         "MainTank": {
-          "rule": "Go to 6m north of the centre."
+          "rule": "Hold Thordan 6m north of the centre."
         }
       },
       "tolerance": 2,
@@ -35,24 +35,12 @@
         "time": 14,
         "line": 57
       },
-      "title": "After King Thordan appears",
+      "title": "Fan out of the Mercy cones",
       "cue": "King Thordan appears",
-      "rule": "Go to 7m west of the centre.",
+      "rule": "As Ascalon's Mercy Concealed finishes, step a few metres out of the stack so each protean gets its own lane: both healers and M2 to the west, the off tank, M1 and both ranged to the south-east.",
       "roles": {
         "MainTank": {
-          "rule": "Go to 7m north-east of the centre."
-        },
-        "OffTank": {
-          "rule": "Go to 4m south-east of the centre."
-        },
-        "MeleeDpsA": {
-          "rule": "Go to 6m east of the centre."
-        },
-        "PhysRangedDps": {
-          "rule": "Go to 7m south-east of the centre."
-        },
-        "CasterDps": {
-          "rule": "Go to 6m south-east of the centre."
+          "rule": "Step out 7m to the north-east."
         }
       },
       "tolerance": 2,
@@ -64,11 +52,16 @@
         "time": 16.2,
         "line": 58
       },
-      "title": "After Ascalon's Mercy Concealed resolves",
+      "title": "Main tank back north",
       "cue": "Ascalon's Mercy Concealed resolves",
-      "rule": "Go to 6m north of the centre.",
+      "rule": "Hold your spot while the main tank takes Thordan back to the north for Ascalon's Might.",
       "tolerance": 2,
-      "skip": false
+      "skip": false,
+      "roles": {
+        "MainTank": {
+          "rule": "Hold Thordan 6m north of the centre."
+        }
+      }
     },
     {
       "key": {
@@ -197,18 +190,15 @@
         "time": 68.05,
         "line": 76
       },
-      "title": "After Holy Bladedance hits you",
+      "title": "Tanks south and west, party north",
       "cue": "Holy Bladedance hits you",
-      "rule": "Go to 6m north of the centre.",
+      "rule": "Once the tethers are done, gather 5-8m north of the centre while the tanks hold Thordan.",
       "roles": {
         "MainTank": {
-          "rule": "Go to 6m south of the centre."
+          "rule": "Hold Thordan from 6m south of the centre."
         },
         "OffTank": {
-          "rule": "Go to 6m west of the centre."
-        },
-        "PhysRangedDps": {
-          "rule": "Go to 6m north-east of the centre."
+          "rule": "Stand 6m west of the centre."
         }
       },
       "tolerance": 2,
@@ -328,12 +318,12 @@
         "time": 150.67,
         "line": 94
       },
-      "title": "After Conviction resolves",
+      "title": "Stack for Ultimate End",
       "cue": "Conviction resolves",
-      "rule": "Go to 4m north of the centre.",
+      "rule": "Thordan drops at the north wall: stack in a short line 4m north of the centre, well in front of him.",
       "roles": {
         "MainTank": {
-          "rule": "Go to 13m north of the centre."
+          "rule": "Pick Thordan up 13m north of the centre."
         }
       },
       "tolerance": 2,

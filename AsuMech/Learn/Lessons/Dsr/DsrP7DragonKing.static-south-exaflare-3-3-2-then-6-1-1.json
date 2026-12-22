@@ -4,7 +4,7 @@
   "sources": [
     {
       "label": "NAUR - Toolbox: Dragon-King Thordan",
-      "url": "https://ff14.toolboxgaming.space/?id=448767858029561\u0026preview=1"
+      "url": "https://ff14.toolboxgaming.space/?id=448767858029561&preview=1"
     }
   ],
   "steps": [
@@ -30,10 +30,10 @@
         "cls": "DsrP7DragonKingAi",
         "from": 41.53,
         "to": 199.25,
-        "line": 66
+        "line": 67
       },
-      "title": "Exaflare\u0027s Edge: wait at the rear-left exaflare",
-      "cue": "Exaflare\u0027s Edge cast starts",
+      "title": "Exaflare's Edge: wait at the rear-left exaflare",
+      "cue": "Exaflare's Edge cast starts",
       "rule": "Stack at the start of his rear-left exaflare (south-west of him): just inside it for Ice of Ascalon, a little farther out for Flames of Ascalon.",
       "tolerance": 1.5,
       "skip": false
@@ -43,11 +43,11 @@
         "cls": "DsrP7DragonKingAi",
         "from": 47.37,
         "to": 206.16,
-        "line": 66
+        "line": 68
       },
       "title": "Step into the rear exaflare",
       "cue": "Ice or Flames of Ascalon resolves",
-      "rule": "As the first exaflares and the sword hit go off, step into the middle of the rear exaflare\u0027s start, 8m behind him.",
+      "rule": "As the first exaflares and the sword hit go off, step into the middle of the rear exaflare's start, 8m behind him.",
       "tolerance": 1.5,
       "skip": false
     },
@@ -56,7 +56,7 @@
         "cls": "DsrP7DragonKingAi",
         "from": 49.139996,
         "to": 207.93001,
-        "line": 67
+        "line": 69
       },
       "title": "Step back out of every exaflare",
       "cue": "The second row of exaflares explodes",
@@ -69,10 +69,10 @@
         "cls": "DsrP7DragonKingAi",
         "from": 52.87,
         "to": 211.66,
-        "line": 68
+        "line": 70
       },
       "title": "First Trinity: melee 1",
-      "cue": "Exaflare\u0027s Edge resolves",
+      "cue": "Exaflare's Edge resolves",
       "rule": "Stack 10m behind the Dragon-king while one player takes Trinity inside him.",
       "roles": {
         "MainTank": {
@@ -93,11 +93,11 @@
         "cls": "DsrP7DragonKingAi",
         "from": 55.65,
         "to": 214.5,
-        "line": 71
+        "line": 73
       },
-      "title": "Turn him north for Akh Morn\u0027s Edge",
+      "title": "Turn him north for Akh Morn's Edge",
       "cue": "The first Trinity hits",
-      "rule": "The tank who holds him for Akh Morn\u0027s Edge leaves right after the first Trinity and faces him north from 6m north of the centre.",
+      "rule": "The tank who holds him for Akh Morn's Edge leaves right after the first Trinity and faces him north from 6m north of the centre.",
       "tolerance": 2,
       "skip": false
     },
@@ -106,7 +106,7 @@
         "cls": "DsrP7DragonKingAi",
         "from": 56.71,
         "to": 215.5,
-        "line": 69
+        "line": 71
       },
       "title": "Second Trinity: melee 2",
       "cue": "Trinity hits",
@@ -130,10 +130,10 @@
         "cls": "DsrP7DragonKingAi",
         "from": 61.61,
         "to": 220.42,
-        "line": 71
+        "line": 74
       },
-      "title": "Akh Morn\u0027s Edge: towers 3/3/2, then 6/1/1",
-      "cue": "Akh Morn\u0027s Edge cast starts",
+      "title": "Akh Morn's Edge: towers 3/3/2, then 6/1/1",
+      "cue": "Akh Morn's Edge cast starts",
       "rule": "Three towers sit at his front-left, front-right and rear. The first time, light party 1 (H1, M1, R1) takes the front-left tower, light party 2 (H2, M2, R2) the front-right one and both tanks the rear one. After that all six take the front-left tower, one tank invulns the rear tower and the other takes the front-right one alone; the tanks trade each time. Stand a little closer for Ice of Ascalon, a little farther out for Flames.",
       "tolerance": 1.5,
       "skip": false
@@ -143,10 +143,10 @@
         "cls": "DsrP7DragonKingAi",
         "from": 73.79,
         "to": 234.73,
-        "line": 74
+        "line": 76
       },
       "title": "First Trinity: ranged 1",
-      "cue": "Akh Morn\u0027s Edge resolves",
+      "cue": "Akh Morn's Edge resolves",
       "rule": "Stack 10m behind the Dragon-king while one player takes Trinity inside him.",
       "roles": {
         "MainTank": {
@@ -167,11 +167,11 @@
         "cls": "DsrP7DragonKingAi",
         "from": 80.1,
         "to": 160.05,
-        "line": 77
+        "line": 80
       },
-      "title": "Turn him south for Gigaflare\u0027s Edge",
+      "title": "Turn him south for Gigaflare's Edge",
       "cue": "The first Trinity hits",
-      "rule": "The tank who holds him for Gigaflare\u0027s Edge leaves right after the first Trinity and faces him south from 6m south of the centre.",
+      "rule": "The tank who holds him for Gigaflare's Edge leaves right after the first Trinity and faces him south from 6m south of the centre.",
       "tolerance": 2,
       "skip": false
     },
@@ -180,7 +180,7 @@
         "cls": "DsrP7DragonKingAi",
         "from": 80.15,
         "to": 241.2,
-        "line": 75
+        "line": 77
       },
       "title": "Second Trinity: ranged 2",
       "cue": "Trinity hits",
@@ -204,10 +204,10 @@
         "cls": "DsrP7DragonKingAi",
         "from": 88.36,
         "to": 168.31,
-        "line": 80
+        "line": 81
       },
-      "title": "Gigaflare\u0027s Edge: opposite the first marker",
-      "cue": "Gigaflare\u0027s Edge markers appear",
+      "title": "Gigaflare's Edge: opposite the first marker",
+      "cue": "Gigaflare's Edge markers appear",
       "rule": "Watch which of the three markers came first and stack on the opposite side of him: inside his hitbox for Ice of Ascalon, just outside it for Flames of Ascalon.",
       "tolerance": 2.5,
       "skip": false
@@ -217,9 +217,9 @@
         "cls": "DsrP7DragonKingAi",
         "from": 95.07,
         "to": 175.06,
-        "line": 80
+        "line": 82
       },
-      "title": "Gigaflare\u0027s Edge: opposite the second marker",
+      "title": "Gigaflare's Edge: opposite the second marker",
       "cue": "The first Gigaflare goes off",
       "rule": "Move round to the side opposite the second marker, about 10m from him.",
       "tolerance": 2.5,
@@ -230,9 +230,9 @@
         "cls": "DsrP7DragonKingAi",
         "from": 99.08,
         "to": 179.02,
-        "line": 81
+        "line": 83
       },
-      "title": "Gigaflare\u0027s Edge: opposite the third marker",
+      "title": "Gigaflare's Edge: opposite the third marker",
       "cue": "The second Gigaflare goes off",
       "rule": "Move round to the side opposite the third marker, about 10m from him.",
       "tolerance": 2.5,
@@ -243,10 +243,10 @@
         "cls": "DsrP7DragonKingAi",
         "from": 103.14,
         "to": 183.08,
-        "line": 82
+        "line": 84
       },
       "title": "First Trinity: healer 1",
-      "cue": "Gigaflare\u0027s Edge resolves",
+      "cue": "Gigaflare's Edge resolves",
       "rule": "Stack 10m behind the Dragon-king while one player takes Trinity inside him.",
       "roles": {
         "MainTank": {
@@ -269,9 +269,9 @@
         "to": 193.28,
         "line": 66
       },
-      "title": "Turn him north for the next Exaflare\u0027s Edge",
+      "title": "Turn him north for the next Exaflare's Edge",
       "cue": "The first Trinity hits",
-      "rule": "The tank who holds him for the next Exaflare\u0027s Edge leaves right after the first Trinity and faces him north from 6m north of the centre.",
+      "rule": "The tank who holds him for the next Exaflare's Edge leaves right after the first Trinity and faces him north from 6m north of the centre.",
       "tolerance": 2,
       "skip": false
     },
@@ -280,7 +280,7 @@
         "cls": "DsrP7DragonKingAi",
         "from": 113.39,
         "to": 193.33,
-        "line": 83
+        "line": 85
       },
       "title": "Second Trinity: healer 2",
       "cue": "Trinity hits",
@@ -305,7 +305,7 @@
         "time": 241.15,
         "line": 88
       },
-      "title": "Turn him north for Morn Afah\u0027s Edge",
+      "title": "Turn him north for Morn Afah's Edge",
       "cue": "The first Trinity hits",
       "rule": "The tank who holds him for the end leaves right after the first Trinity and faces him north from 6m north of the centre.",
       "tolerance": 2,
@@ -317,8 +317,8 @@
         "time": 247.41,
         "line": 89
       },
-      "title": "Morn Afah\u0027s Edge: first towers",
-      "cue": "Morn Afah\u0027s Edge cast starts",
+      "title": "Morn Afah's Edge: first towers",
+      "cue": "Morn Afah's Edge cast starts",
       "rule": "Wait just south of the centre, out of every tower.",
       "roles": {
         "MainTank": {

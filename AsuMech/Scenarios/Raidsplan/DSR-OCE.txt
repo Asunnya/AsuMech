@@ -46,7 +46,9 @@ Phase 2 onwards preset (on the walls, not in the middle like NA):
 ------------------------------------------------------------------------
 P1: Adelphel, Grinnaux and Charibert
 ------------------------------------------------------------------------
-@scenarios: -
+@scenarios: DsrP1KnightsScenario
+@strat: OCE (PF)
+@layout: OCE P1
 Toolbox: Phase 1: Knights
   https://ff14.toolboxgaming.space/?id=199680719834861&preview=1
 

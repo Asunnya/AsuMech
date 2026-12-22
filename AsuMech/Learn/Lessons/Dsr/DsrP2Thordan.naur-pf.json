@@ -3,7 +3,7 @@
   "strat": "NAUR (PF)",
   "sources": [
     {
-      "label": "NAUR - Start \u002B Strength of the Ward",
+      "label": "NAUR - Start + Strength of the Ward",
       "url": "https://raidplan.io/plan/NDX-6bF2djrDMB-v"
     },
     {
@@ -68,8 +68,8 @@
         "time": 16.2,
         "line": 58
       },
-      "title": "After Ascalon\u0027s Mercy Concealed resolves",
-      "cue": "Ascalon\u0027s Mercy Concealed resolves",
+      "title": "After Ascalon's Mercy Concealed resolves",
+      "cue": "Ascalon's Mercy Concealed resolves",
       "rule": "Stand near waymark 2, 6m north of the centre.",
       "tolerance": 2,
       "skip": false
@@ -81,7 +81,7 @@
         "line": 60
       },
       "title": "Spread on the safe line",
-      "rule": "Spread on the safe line, the one no knight dashes along: light party 1 at the numbered end, light party 2 at the lettered end. Healers on the line at the wall, tanks in front of them, melee a little to the healer\u0027s left and ranged to the right (facing in).",
+      "rule": "Spread on the safe line, the one no knight dashes along: light party 1 at the numbered end, light party 2 at the lettered end. Healers on the line at the wall, tanks in front of them, melee a little to the healer's left and ranged to the right (facing in).",
       "roles": {
         "MainTank": {
           "rule": "Stand on the line in front of your healer, about 12m out."
@@ -109,9 +109,8 @@
     {
       "key": {
         "cls": "DsrP2ThordanAi",
-        "from": 47.329998,
-        "to": 49.19,
-        "line": 66
+        "time": 45.6,
+        "line": 68
       },
       "title": "After Lightning Storm hits you",
       "tolerance": 2,
@@ -125,7 +124,7 @@
       },
       "title": "After Lightning Resistance Down II on you",
       "cue": "Lightning Resistance Down II on you",
-      "rule": "Ascalon\u0027s Mercy Concealed: step sideways out of the cone you baited, clockwise round the centre, staying inside the quake rings that already went off. If you\u0027re still out on the last ring, slide along it instead: melee clockwise, ranged counter-clockwise.",
+      "rule": "Ascalon's Mercy Concealed: step sideways out of the cone you baited, clockwise round the centre, staying inside the quake rings that already went off. If you're still out on the last ring, slide along it instead: melee clockwise, ranged counter-clockwise.",
       "tolerance": 2.5,
       "skip": false
     },
@@ -133,10 +132,10 @@
       "key": {
         "cls": "DsrP2ThordanAi",
         "time": 52.05,
-        "line": 68
+        "line": 70
       },
       "title": "Leave the outer ring",
-      "rule": "If you\u0027re still out past the last quake ring, walk straight in to about 14m from the centre once it has gone off.",
+      "rule": "If you're still out past the last quake ring, walk straight in to about 14m from the centre once it has gone off.",
       "tolerance": 2.5,
       "skip": false
     },
@@ -168,7 +167,7 @@
       },
       "title": "Tanks take the tethers",
       "cue": "A tether lands on another player",
-      "rule": "Tanks: take your knight\u0027s tether by stepping between the knight and the player holding it (MT Adelphel\u0027s, OT Janlenoux\u0027s).",
+      "rule": "Tanks: take your knight's tether by stepping between the knight and the player holding it (MT Adelphel's, OT Janlenoux's).",
       "tolerance": 2,
       "skip": false
     },
@@ -191,8 +190,8 @@
         "line": 75
       },
       "title": "Soak the towers",
-      "cue": "the Dragon\u0027s Rage resolves",
-      "rule": "Towers: each defamation takes the tower just in front of it (west, south and east of Thordan); the three stackers take the three towers on Thordan\u0027s side, in party order from his left to his right.",
+      "cue": "the Dragon's Rage resolves",
+      "rule": "Towers: each defamation takes the tower just in front of it (west, south and east of Thordan); the three stackers take the three towers on Thordan's side, in party order from his left to his right.",
       "tolerance": 2.5,
       "skip": false
     },
@@ -300,7 +299,7 @@
         "cls": "DsrP2ThordanAi",
         "from": 137.02,
         "to": 144.15,
-        "line": 85
+        "line": 89
       },
       "title": "Meteors sweep clockwise",
       "cue": "Ice Resistance Down II on you",
@@ -316,7 +315,7 @@
       },
       "title": "Line up for the knockback",
       "cue": "Ice Resistance Down II on you",
-      "rule": "Once the ice fades, the non-meteor role lines up for the intercardinal tower clockwise of its cardinal: at the wall if you\u0027re out there (knockback immunity on Conviction), or just off the centre to ride the knockback out into it.",
+      "rule": "Once the ice fades, the non-meteor role lines up for the intercardinal tower clockwise of its cardinal: at the wall if you're out there (knockback immunity on Conviction), or just off the centre to ride the knockback out into it.",
       "tolerance": 2,
       "skip": false
     },
@@ -324,7 +323,7 @@
       "key": {
         "cls": "DsrP2ThordanAi",
         "time": 145.58,
-        "line": 89
+        "line": 91
       },
       "title": "Meteors to the opposite cardinal",
       "cue": "holy comet appears",
@@ -379,7 +378,7 @@
       },
       "title": "Dodge into the first slash",
       "cue": "Broad Swing resolves",
-      "rule": "Thordan\u0027s first slash is left or right: as soon as it lands, move with the group into the side it just hit, staying close to him.",
+      "rule": "Thordan's first slash is left or right: as soon as it lands, move with the group into the side it just hit, staying close to him.",
       "tolerance": 2,
       "skip": false
     },
@@ -409,7 +408,7 @@
     }
   ],
   "toolbox": {
-    "planId": "NDX-6bF2djrDMB-v\u002B2CYKJu6IHzBdolZu\u002BSrc8CpFxCAUUuZEM",
+    "planId": "NDX-6bF2djrDMB-v+2CYKJu6IHzBdolZu+Src8CpFxCAUUuZEM",
     "roleMap": {
       "RegenHealer": "healer1",
       "ShieldHealer": "healer2",

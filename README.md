@@ -203,6 +203,8 @@ All using default NA pf strats unless noted otherwise:
     - Exaflares
 - Dragonsong's Reprise (Ultimate) _by [Asunnya](https://github.com/Asunnya)_
     - P1 Knights (pull to Thordan: Hyperdimensional Slash, Shining Blade, Playstation, Holiest Hallowing interrupts, Pure of Heart)
+      - PF toolbox
+      - OCE
     - P2 Thordan (Strength of the Ward, Sanctity of the Ward with its meteors, Broad Swing)
       - NAUR
       - OCE

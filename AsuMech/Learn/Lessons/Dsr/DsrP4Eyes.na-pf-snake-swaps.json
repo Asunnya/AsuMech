@@ -4,7 +4,7 @@
   "sources": [
     {
       "label": "NAUR - Toolbox: The Eyes",
-      "url": "https://ff14.toolboxgaming.space/?id=613699253336171\u0026preview=1"
+      "url": "https://ff14.toolboxgaming.space/?id=613699253336171&preview=1"
     }
   ],
   "steps": [
@@ -57,11 +57,11 @@
         "cls": "DsrP4EyesAi",
         "from": 35.5,
         "to": 74.93,
-        "line": 116
+        "line": 124
       },
       "title": "Trade colours, pass red, snake into the dived corners",
       "cue": "Clawbound or Fangbound on you",
-      "rule": "Tanks and melee want red (Clawbound), healers and ranged blue: trade a wrong colour on Estinien in the middle. Tanks and melee pop a gilded orb, then hand red to their partner (MT to H1, OT to H2, M1 to R1, M2 to R2), who pops an azure orb and goes to their corner (H1 NE, H2 SE, R1 NW, R2 SW). Without red, huddle at the blue eye. After each dive the swappers (tanks, then melee, then the first dive\u0027s targets) snake into the dived corners: group one NW, SW, SE, NE, group two the reverse.",
+      "rule": "Tanks and melee want red (Clawbound), healers and ranged blue: trade a wrong colour on Estinien in the middle. Tanks and melee pop a gilded orb, then hand red to their partner (MT to H1, OT to H2, M1 to R1, M2 to R2), who pops an azure orb and goes to their corner (H1 NE, H2 SE, R1 NW, R2 SW). Without red, huddle at the blue eye. After each dive the swappers (tanks, then melee, then the first dive's targets) snake into the dived corners: group one NW, SW, SE, NE, group two the reverse.",
       "tolerance": 2,
       "skip": false
     }
