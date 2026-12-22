@@ -202,7 +202,7 @@ public unsafe class MainWindow : Window, IDisposable, IPanelHost
         WindowName = Title(Plugin.Game.LastRun is { } lastRun && IsFailed(lastRun.Status));
         if (scenarioActive && !_wasScenarioActive)
         {
-            if (Plugin.Config.AutoCollapseWhileRunning || Plugin.Config.MinimizeWhenFightStarts)
+            if (Plugin.Config.AutoCollapseWhileRunning)
                 RequestCollapsed(true);
         }
         // Not on a failure the run plays on from: expanding mid-fight gets in the way.

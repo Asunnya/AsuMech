@@ -28,7 +28,7 @@ public sealed partial class AsuMainWindow
     {
         runStartedAt = DateTime.UtcNow;
         runElapsed = TimeSpan.Zero;
-        if (Plugin.Config.MinimizeWhenFightStarts) minimized = true;
+        if (RunState.MinimizesOnStart(Plugin.Config.MinimizeWhenFightStarts, Plugin.Practice.StartedItself(p), minimized)) minimized = true;
     }
 
     private void OnRunFinished(bool clean)

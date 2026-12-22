@@ -133,16 +133,16 @@ public class ConfigWindow : Window, IDisposable
         {
             DrawAccentColor();
             DrawWindowScale();
-        }
 
-        var minimizeOnStart = configuration.MinimizeWhenFightStarts;
-        if (Pills.Checkbox("Minimize when the fight starts", ref minimizeOnStart))
-        {
-            configuration.MinimizeWhenFightStarts = minimizeOnStart;
-            configuration.Save();
+            var minimizeOnStart = configuration.MinimizeWhenFightStarts;
+            if (Pills.Checkbox("Minimize when the fight starts", ref minimizeOnStart))
+            {
+                configuration.MinimizeWhenFightStarts = minimizeOnStart;
+                configuration.Save();
+            }
+            if (ImGui.IsItemHovered())
+                ImGui.SetTooltip("When you start a run, the main window shrinks to one line, as if you had pressed Minimize.\nLoop restarts and parts that go on into the next leave it as you have it.");
         }
-        if (ImGui.IsItemHovered())
-            ImGui.SetTooltip("Each time a run starts, the main window shrinks to one line, as if you had pressed Minimize.");
 
         var suppressBgm = configuration.SuppressBgm;
         if (Pills.Checkbox("Suppress scenario BGM", ref suppressBgm))
