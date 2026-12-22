@@ -25,7 +25,7 @@ public sealed class M12sIdyllicDreamScenario : IScenario
     public string Name => "Idyllic Dream";
     public IPhase Phase => M12sZone.P2;
 
-    public IReadOnlyList<IScenarioAi> AiStrats => [new M12sIdyllicDreamAi()];
+    public IReadOnlyList<IScenarioAi> AiStrats => [new M12sIdyllicDreamAi(), new M12sIdyllicDreamAi(uptime: true)];
 
     public void DrawSettings() => settingsWindow.Draw();
     public object SettingsOverrides => settingsWindow.Overrides;

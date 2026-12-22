@@ -11,9 +11,9 @@ using State = AsuMech.Scenarios.M12s.IdyllicDream.M12sIdyllicDreamState;
 
 namespace AsuMech.Scenarios.M12s.IdyllicDream;
 
-public sealed class M12sIdyllicDreamAi : IScenarioAi<State>
+public sealed class M12sIdyllicDreamAi(bool uptime = false) : IScenarioAi<State>
 {
-    public string Name => "DN";
+    public string Name => uptime ? "Uptime" : "DN";
 
     private const float NearTheBoss = 4f;
     private const float QuadrantWait = 6f;
@@ -37,6 +37,9 @@ public sealed class M12sIdyllicDreamAi : IScenarioAi<State>
     private const float PlatformSafeX = 8.5f;
     private const float TearSafeX = 8f;
     private const float TearSafeZ = -1f;
+    private const float UptimeDefaDiagonal = 12.7f;
+    private const float UptimeWaitX = 2.5f;
+    private const float UptimeWaitZ = 8.25f;
 
     private State state = null!;
 
@@ -128,6 +131,20 @@ public sealed class M12sIdyllicDreamAi : IScenarioAi<State>
     private Vector2? SwapOffATripleIfTheLightHitYou(PartyRole role) => Flat(FinalTower(role).Centre);
 
     private Vector2? TetherSlotSpot(int slot, PartyRole role)
+        => uptime ? UptimeTetherSlotSpot(slot, role) : DnTetherSlotSpot(slot, role);
+
+    private Vector2? UptimeTetherSlotSpot(int slot, PartyRole role)
+    {
+        var east = InGroupA(role) ? 1f : -1f;
+        var mine = BossCloneOf(role) % 4 == slot;
+        if (state.IsDefaClone(slot))
+            return mine
+                ? new Vector2(east, -1f) * UptimeDefaDiagonal
+                : new Vector2(east * UptimeWaitX, UptimeWaitZ) + Offset(role) * 0.8f;
+        return new Vector2(east * NumberMarker, 0f) + Offset(role) * 0.8f;
+    }
+
+    private Vector2? DnTetherSlotSpot(int slot, PartyRole role)
     {
         var north = InGroupA(role) ? -1f : 1f;
         var mine = BossCloneOf(role) % 4 == slot;
