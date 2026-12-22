@@ -57,14 +57,6 @@
       "title": "Column south by number",
       "cue": "Your In Line number lands",
       "rule": "The two #3s stand just south of the middle (4.5m and 6m out) to take the first tethers. Everyone else lines up behind them, straight south from 12.5m out.",
-      "roles": {
-        "OffTank": {
-          "rule": "Stand on waymark C."
-        },
-        "PhysRangedDps": {
-          "rule": "The spot follows a rule the rolls alone don't show; read the strat (closest roll: Towers)."
-        }
-      },
       "tolerance": 1.5,
       "skip": false
     },
@@ -77,17 +69,6 @@
       "title": "#4: wait to take the tether",
       "cue": "Tethers appear",
       "rule": "Wait beside the tower closest to your side's tether drop. You take the tether from your side's #3 right after the first Blaster.",
-      "roles": {
-        "MainTank": {
-          "rule": "Stand on waymark C."
-        },
-        "MeleeDpsA": {
-          "rule": "The spot follows a rule the rolls alone don't show; read the strat."
-        },
-        "MeleeDpsB": {
-          "rule": "Stand on waymark 3."
-        }
-      },
       "tolerance": 2.0,
       "skip": false
     },
@@ -138,20 +119,6 @@
       "title": "Walk the tether out",
       "cue": "You are at your cardinal",
       "rule": "Walk straight out to 15m on your cardinal and hold the tether there until Blaster goes off.",
-      "roles": {
-        "RegenHealer": {
-          "rule": "The spot follows a rule the rolls alone don't show; read the strat (closest roll: FirstTetherHolders)."
-        },
-        "MeleeDpsB": {
-          "rule": "The spot follows a rule the rolls alone don't show; read the strat (closest roll: FirstTetherHolders has MainTank)."
-        },
-        "PhysRangedDps": {
-          "rule": "The spot follows a rule the rolls alone don't show; read the strat."
-        },
-        "CasterDps": {
-          "rule": "Stand on waymark D."
-        }
-      },
       "tolerance": 1.5,
       "skip": false
     },
@@ -165,23 +132,6 @@
       "title": "Take the next tether",
       "cue": "Blaster resolves",
       "rule": "The next holders (#4 after the first Blaster, then #1, then #2) step to 3m from the middle toward their side's tether holder and take the tether, then carry it out like before.",
-      "roles": {
-        "MainTank": {
-          "rule": "Go to 3m south of the centre."
-        },
-        "OffTank": {
-          "rule": "The spot follows a rule the rolls alone don't show; read the strat (closest roll: Rng)."
-        },
-        "PhysRangedDps": {
-          "rule": "When FirstTetherHolders leaves out OT, go to 3m south of the centre; when FirstTetherHolders includes OT, go to 3m north of the centre."
-        },
-        "CasterDps": {
-          "rule": "The spot follows a rule the rolls alone don't show; read the strat (closest roll: FirstTetherHolders)."
-        },
-        "RegenHealer": {
-          "rule": "Go to 3m west of the centre."
-        }
-      },
       "tolerance": 2.0,
       "skip": false
     },
@@ -195,23 +145,6 @@
       "title": "Next soaker: take your tower",
       "cue": "Blaster resolves",
       "rule": "If you soak this set (#2 after the first Blaster, then #3, then #4), walk around the outside into your side's new tower, on the side away from the tether drop.",
-      "roles": {
-        "RegenHealer": {
-          "rule": "The spot follows a rule the rolls alone don't show; read the strat (closest roll: FirstTetherHolders has RegenHealer)."
-        },
-        "ShieldHealer": {
-          "rule": "The spot follows a rule the rolls alone don't show; read the strat (closest roll: FirstTetherHolders has RegenHealer)."
-        },
-        "CasterDps": {
-          "rule": "When FirstTetherHolders leaves out R1, stand on waymark 3; when FirstTetherHolders includes R1, stand on waymark B."
-        },
-        "MeleeDpsA": {
-          "rule": "Stand near waymark 3, 13m south-west of the centre."
-        },
-        "PhysRangedDps": {
-          "rule": "The spot follows a rule the rolls alone don't show; read the strat (closest roll: Towers)."
-        }
-      },
       "tolerance": 1.5,
       "skip": false
     },
@@ -225,20 +158,6 @@
       "title": "Just soaked: get ready to take a tether",
       "cue": "Blaster resolves",
       "rule": "After soaking, wait beside the tower closest to your side's tether drop: you take the tether after the next Blaster. After the last set, just stand beside your tower.",
-      "roles": {
-        "MeleeDpsA": {
-          "rule": "The spot follows a rule the rolls alone don't show; read the strat (closest roll: FirstTetherHolders)."
-        },
-        "MeleeDpsB": {
-          "rule": "The spot follows a rule the rolls alone don't show; read the strat."
-        },
-        "MainTank": {
-          "rule": "The spot follows a rule the rolls alone don't show; read the strat (closest roll: Towers)."
-        },
-        "OffTank": {
-          "rule": "The spot follows a rule the rolls alone don't show; read the strat."
-        }
-      },
       "tolerance": 2.0,
       "skip": false
     },
@@ -252,17 +171,6 @@
       "title": "Tether passed: step beside a tower",
       "cue": "Your tether was taken",
       "rule": "Once your tether is taken, walk to the side of the nearest tower of the new set, out of its circle and away from the new tether drops.",
-      "roles": {
-        "PhysRangedDps": {
-          "rule": "The spot follows a rule the rolls alone don't show; read the strat."
-        },
-        "CasterDps": {
-          "rule": "The spot follows a rule the rolls alone don't show; read the strat."
-        },
-        "MeleeDpsB": {
-          "rule": "The spot follows a rule the rolls alone don't show; read the strat (closest roll: FirstTetherHolders has MainTank)."
-        }
-      },
       "tolerance": 2.0,
       "skip": false
     },

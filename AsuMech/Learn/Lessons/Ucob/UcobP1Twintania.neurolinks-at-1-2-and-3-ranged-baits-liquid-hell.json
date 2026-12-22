@@ -261,26 +261,9 @@
         "time": 70.060005,
         "line": 98
       },
-      "title": "After Neurolink on you",
-      "cue": "Neurolink on you",
-      "rule": "Go to 8m south-west of the centre.",
-      "roles": {
-        "MainTank": {
-          "rule": "Go to 13m west of the centre."
-        },
-        "MeleeDpsA": {
-          "rule": "If you are in LiquidHellTarget: Stand on waymark 1; otherwise: Stand near waymark D, 8m south-west of the centre."
-        },
-        "MeleeDpsB": {
-          "rule": "When TwisterTargets includes M2 and FireballTargets leaves out H2, go to 9m south-west of the centre; when TwisterTargets includes M2 and FireballTargets includes H2, stand on waymark 1; when TwisterTargets leaves out M2 and FireballTargets includes H2, go to 9m south-west of the centre."
-        },
-        "PhysRangedDps": {
-          "rule": "The spot follows a rule the rolls alone don't show; read the strat (closest roll: LiquidHellTarget)."
-        },
-        "CasterDps": {
-          "rule": "When HatchTargets includes PhysRangedDps] and HatchTargets leaves out [PhysRangedDps, stand near waymark D, 8m south-west of the centre; when HatchTargets includes PhysRangedDps] and HatchTargets includes [PhysRangedDps, stand on waymark 1; when HatchTargets leaves out PhysRangedDps] and HatchTargets includes [PhysRangedDps, stand near waymark D, 8m south-west of the centre."
-        }
-      },
+      "title": "Second Twisters: Hatch into the Neurolink",
+      "cue": "The Twisters drop",
+      "rule": "Step off your Twister as it drops. The Hatch target walks into the Neurolink on 1 from behind it; everyone else regroups in the stack beside Twintania, and the tanks sidestep with her.",
       "tolerance": 2.5,
       "skip": false
     },
@@ -337,29 +320,9 @@
         "time": 86.42,
         "line": 104
       },
-      "title": "After a marker lands on you",
+      "title": "Generate: two Hatches and the Liquid Hell chase",
       "cue": "A marker lands on you",
-      "rule": "If you are in LiquidHellTarget: Go to the south-east wall; otherwise: Stand near waymark 3, 7m south-east of the centre.",
-      "roles": {
-        "MeleeDpsA": {
-          "rule": "When HatchTargets includes PhysRangedDps] and HatchTargets leaves out [PhysRangedDps, stand on waymark 1; when HatchTargets includes PhysRangedDps] and HatchTargets includes [PhysRangedDps, stand near waymark 3, 8m south-east of the centre; when HatchTargets leaves out PhysRangedDps] and HatchTargets includes [PhysRangedDps, go to the south-east wall."
-        },
-        "MeleeDpsB": {
-          "rule": "The spot follows a rule the rolls alone don't show; read the strat (closest roll: LiquidHellTarget)."
-        },
-        "PhysRangedDps": {
-          "rule": "The spot follows a rule the rolls alone don't show; read the strat (closest roll: LiquidHellTarget)."
-        },
-        "CasterDps": {
-          "rule": "The spot follows a rule the rolls alone don't show; read the strat (closest roll: LiquidHellTarget)."
-        },
-        "MainTank": {
-          "rule": "Go to the south-east wall."
-        },
-        "OffTank": {
-          "rule": "Go to the south-east wall."
-        }
-      },
+      "rule": "Both Hatch targets go straight into their Neurolinks: the one earlier in party order (melee before ranged) takes 1, the other takes 2. The Liquid Hell target drags the puddles around the east edge, starting south-east; with a Hatch as well, they wait on Twintania\u0027s side of their Neurolink and leave after the first puddle. Everyone else stacks south-west of Twintania, off the Hatch paths.",
       "tolerance": 2.5,
       "skip": false
     },
@@ -431,20 +394,9 @@
         "time": 116.16,
         "line": 110
       },
-      "title": "After a marker lands on you",
+      "title": "Last Generate: Hatches wait beside their Neurolinks",
       "cue": "A marker lands on you",
-      "rule": "Each role has its own spot.",
-      "roles": {
-        "MeleeDpsB": {
-          "rule": "Stand near waymark 1, 11m north of the centre."
-        },
-        "CasterDps": {
-          "rule": "Stand near waymark 2, 12m south-west of the centre."
-        },
-        "PhysRangedDps": {
-          "rule": "The spot follows a rule the rolls alone don't show; read the strat (closest roll: FireballTargets has CasterDps)."
-        }
-      },
+      "rule": "The two Hatch targets wait just outside their Neurolink, on the side away from Twintania (earlier in party order on 1, the other on 2), and step in after the Twisters. Everyone else stays where they are.",
       "tolerance": 2,
       "skip": false
     },
@@ -477,26 +429,9 @@
         "time": 122.35,
         "line": 112
       },
-      "title": "After Neurolink on you",
-      "cue": "Neurolink on you",
-      "rule": "Stand near waymark 3, 7m south-east of the centre.",
-      "roles": {
-        "MainTank": {
-          "rule": "Go to the south-east wall."
-        },
-        "OffTank": {
-          "rule": "Go to 14m east of the centre."
-        },
-        "MeleeDpsB": {
-          "rule": "When FireballTargets leaves out R2, stand on waymark 1; when FireballTargets includes R2, go to the west wall."
-        },
-        "PhysRangedDps": {
-          "rule": "The spot follows a rule the rolls alone don't show; read the strat (closest roll: HatchTargets has [MeleeDpsB,CasterDps])."
-        },
-        "CasterDps": {
-          "rule": "When TwisterTargets includes R2 and HatchTargets includes R2, stand on waymark 2; when TwisterTargets includes R2 and HatchTargets leaves out R2, go to the west wall; when TwisterTargets leaves out R2 and HatchTargets includes R2, go to the west wall."
-        }
-      },
+      "title": "Last Twisters: Hatches in, baiter out",
+      "cue": "The Twisters drop",
+      "rule": "Step off your Twister as it drops. The Hatch targets step into their Neurolinks; the Liquid Hell baiter (physical ranged, the caster if the ranged has a Hatch, then M2) heads for the west edge to start the last bait; everyone else stacks south-west of Twintania, off the Hatch paths.",
       "tolerance": 2,
       "skip": false
     },

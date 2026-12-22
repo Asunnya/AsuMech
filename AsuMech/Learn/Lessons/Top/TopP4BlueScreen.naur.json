@@ -59,20 +59,6 @@
       "title": "Move south for the first stacks",
       "cue": "Wave Cannon resolves",
       "rule": "Walk south along your side and stand in your half\u0027s stack: west half on the west stack, east half on the east one, about 5m either side of C. If both stack markers are on the same half, the lower of the two in the lineup swaps sides and the melee from the other half swaps with them.",
-      "roles": {
-        "ShieldHealer": {
-          "rule": "Go to 15m south of the centre."
-        },
-        "MeleeDpsA": {
-          "rule": "Go to 15m south of the centre."
-        },
-        "MeleeDpsB": {
-          "rule": "Go to 15m south of the centre."
-        },
-        "PhysRangedDps": {
-          "rule": "The spot follows a rule the rolls alone don\u0027t show; read the strat (closest roll: Rng)."
-        }
-      },
       "tolerance": 1.5,
       "skip": false
     },
@@ -85,26 +71,6 @@
       "title": "Walk back along the ring",
       "cue": "Wave Cannon resolves",
       "rule": "After the stacks go off, walk back to your Quickmarch spot along the outer ring, not through the middle where the Wave Repeater rings land.",
-      "roles": {
-        "MainTank": {
-          "rule": "Go to 14m south-west of the centre."
-        },
-        "OffTank": {
-          "rule": "Go to 14m south-east of the centre."
-        },
-        "RegenHealer": {
-          "rule": "Go to 13m south-west of the centre."
-        },
-        "ShieldHealer": {
-          "rule": "The spot follows a rule the rolls alone don\u0027t show; read the strat (closest roll: StackTargets has ShieldHealer)."
-        },
-        "MeleeDpsA": {
-          "rule": "The spot follows a rule the rolls alone don\u0027t show; read the strat (closest roll: StackTargets has MeleeDpsA)."
-        },
-        "CasterDps": {
-          "rule": "Stand near waymark 3, 14m south-west of the centre."
-        }
-      },
       "tolerance": 2,
       "skip": false
     },
@@ -182,20 +148,6 @@
       "title": "South again for the last stacks",
       "cue": "Wave Cannon resolves",
       "rule": "Walk south to your half\u0027s stack while staying on the outer ring until the exa-rings resolve. Same swap rule if both markers are on one half.",
-      "roles": {
-        "ShieldHealer": {
-          "rule": "Go to 15m south of the centre."
-        },
-        "MeleeDpsA": {
-          "rule": "Go to 15m south of the centre."
-        },
-        "MeleeDpsB": {
-          "rule": "Go to 15m south of the centre."
-        },
-        "PhysRangedDps": {
-          "rule": "The spot follows a rule the rolls alone don\u0027t show; read the strat (closest roll: Rng)."
-        }
-      },
       "tolerance": 1.5,
       "skip": false
     },

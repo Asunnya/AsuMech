@@ -56,9 +56,9 @@
         "time": 10.16,
         "line": 47
       },
-      "title": "After Forsaken resolves",
+      "title": "Towers 1: group 1 soaks",
       "cue": "Forsaken resolves",
-      "rule": "The spot follows a rule the rolls alone don't show; read the strat (closest roll: NewNorth).",
+      "rule": "Group 1 = both stack markers and their buddies (MT+H1, OT+H2, M1+physical ranged, M2+caster): towers 1-3 and 8; the other four: towers 4-7. Left/right = facing Kefka from the towers. Odd towers: left tower = a stack on the inner edge + the cone on the far edge; right tower = the other stack on the inner edge + the spread on the far edge. Helpers: the healer baits the cone past the left tower, the tank joins the left stack from inside, both DPS join the right stack. Same marker: healer > tank > melee > ranged, the first goes left.",
       "tolerance": 2.5,
       "skip": false
     },
@@ -68,17 +68,9 @@
         "time": 25.17,
         "line": 48
       },
-      "title": "After Spellscatter hits you",
-      "cue": "Spellscatter hits you",
-      "rule": "The spot follows a rule the rolls alone don't show; read the strat (closest roll: EndAttacks).",
-      "roles": {
-        "OffTank": {
-          "rule": "The spot follows a rule the rolls alone don't show; read the strat (closest roll: NewNorth)."
-        },
-        "ShieldHealer": {
-          "rule": "The spot follows a rule the rolls alone don't show; read the strat (closest roll: NewNorth)."
-        }
-      },
+      "title": "Towers 2: group 1 soaks",
+      "cue": "Towers 2 appear",
+      "rule": "Group 1 soaks. Even towers: each tower = a cone on the inner edge + a spread on the far edge. Helpers: the healer and the ranged bait the cones just outside the left and right tower; the tank (left) and the melee (right) bait the clones on Kefka's ring, away from the towers. Same marker: healer > tank > melee > ranged, the first goes left.",
       "tolerance": 2.5,
       "skip": false
     },
@@ -88,9 +80,9 @@
         "time": 33.3,
         "line": 49
       },
-      "title": "After Spellwave resolves",
-      "cue": "Spellwave resolves",
-      "rule": "The spot follows a rule the rolls alone don't show; read the strat (closest roll: NewNorth).",
+      "title": "Bait Past's or Future's End (1)",
+      "cue": "Kefka casts Past's End or Future's End",
+      "rule": "Read Kefka's cast. Past's End: everyone at max melee between where the next two towers spawn (one more step around); Future's End: everyone at max melee on the opposite side, away from them.",
       "tolerance": 2.5,
       "skip": false
     },
@@ -100,17 +92,9 @@
         "time": 39.21,
         "line": 50
       },
-      "title": "After All Things Ending cast starts",
-      "cue": "All Things Ending cast starts",
-      "rule": "The spot follows a rule the rolls alone don't show; read the strat (closest roll: NewNorth).",
-      "roles": {
-        "OffTank": {
-          "rule": "The spot follows a rule the rolls alone don't show; read the strat (closest roll: EndAttacks)."
-        },
-        "MeleeDpsA": {
-          "rule": "The spot follows a rule the rolls alone don't show; read the strat (closest roll: EndAttacks)."
-        }
-      },
+      "title": "Towers 3: group 1 soaks",
+      "cue": "Towers 3 appear",
+      "rule": "Group 1 soaks. Odd towers: left tower = a stack on the inner edge + the cone on the far edge; right tower = the other stack on the inner edge + the spread on the far edge. Helpers: the healer baits the cone past the left tower, the tank joins the left stack from inside, both DPS join the right stack. Same marker: healer > tank > melee > ranged, the first goes left.",
       "tolerance": 2.5,
       "skip": false
     },
@@ -120,9 +104,9 @@
         "time": 47.22,
         "line": 51
       },
-      "title": "After Spelldriver resolves",
-      "cue": "Spelldriver resolves",
-      "rule": "The spot follows a rule the rolls alone don't show; read the strat (closest roll: NewNorth).",
+      "title": "Towers 4: group 2 soaks",
+      "cue": "Towers 4 appear",
+      "rule": "Group 2 (not group 1) soaks. Even towers: each tower = a cone on the inner edge + a spread on the far edge. Helpers: the healer and the ranged bait the cones just outside the left and right tower; the tank (left) and the melee (right) bait the clones on Kefka's ring, away from the towers. Same marker: healer > tank > melee > ranged, the first goes left.",
       "tolerance": 2.5,
       "skip": false
     },
@@ -132,9 +116,9 @@
         "time": 54.35,
         "line": 52
       },
-      "title": "After Spellscatter hits you",
-      "cue": "Spellscatter hits you",
-      "rule": "The spot follows a rule the rolls alone don't show; read the strat (closest roll: NewNorth).",
+      "title": "Bait Past's or Future's End (2)",
+      "cue": "Kefka casts Past's End or Future's End",
+      "rule": "Read Kefka's cast. Past's End: everyone at max melee between where the next two towers spawn (one more step around); Future's End: everyone at max melee on the opposite side, away from them.",
       "tolerance": 2.5,
       "skip": false
     },
@@ -144,9 +128,9 @@
         "time": 59.26,
         "line": 53
       },
-      "title": "After a marker lands on you",
-      "cue": "A marker lands on you",
-      "rule": "The spot follows a rule the rolls alone don't show; read the strat (closest roll: NewNorth).",
+      "title": "Towers 5: group 2 soaks",
+      "cue": "Towers 5 appear",
+      "rule": "Group 2 (not group 1) soaks. Odd towers: left tower = a stack on the inner edge + the cone on the far edge; right tower = the other stack on the inner edge + the spread on the far edge. Helpers: the healer baits the cone past the left tower, the tank joins the left stack from inside, both DPS join the right stack. Same marker: healer > tank > melee > ranged, the first goes left.",
       "tolerance": 2.5,
       "skip": false
     },
@@ -156,9 +140,9 @@
         "time": 65.4,
         "line": 54
       },
-      "title": "After Spelldriver resolves",
-      "cue": "Spelldriver resolves",
-      "rule": "The spot follows a rule the rolls alone don't show; read the strat (closest roll: EndAttacks).",
+      "title": "Towers 6: group 2 soaks",
+      "cue": "Towers 6 appear",
+      "rule": "Group 2 (not group 1) soaks. Even towers: each tower = a cone on the inner edge + a spread on the far edge. Helpers: the healer and the ranged bait the cones just outside the left and right tower; the tank (left) and the melee (right) bait the clones on Kefka's ring, away from the towers. Same marker: healer > tank > melee > ranged, the first goes left.",
       "tolerance": 2.5,
       "skip": false
     },
@@ -168,9 +152,9 @@
         "time": 75.4,
         "line": 55
       },
-      "title": "After Spellscatter hits you",
-      "cue": "Spellscatter hits you",
-      "rule": "The spot follows a rule the rolls alone don't show; read the strat (closest roll: NewNorth).",
+      "title": "Bait Past's or Future's End (3)",
+      "cue": "Kefka casts Past's End or Future's End",
+      "rule": "Read Kefka's cast. Past's End: everyone at max melee between where the next two towers spawn (one more step around); Future's End: everyone at max melee on the opposite side, away from them.",
       "tolerance": 2.5,
       "skip": false
     },
@@ -180,9 +164,9 @@
         "time": 81.31,
         "line": 56
       },
-      "title": "After All Things Ending cast starts",
-      "cue": "All Things Ending cast starts",
-      "rule": "The spot follows a rule the rolls alone don't show; read the strat (closest roll: NewNorth).",
+      "title": "Towers 7: group 2 soaks",
+      "cue": "Towers 7 appear",
+      "rule": "Group 2 (not group 1) soaks. Odd towers: left tower = a stack on the inner edge + the cone on the far edge; right tower = the other stack on the inner edge + the spread on the far edge. Helpers: the healer baits the cone past the left tower, the tank joins the left stack from inside, both DPS join the right stack. Same marker: healer > tank > melee > ranged, the first goes left.",
       "tolerance": 2.5,
       "skip": false
     },
@@ -192,10 +176,11 @@
         "time": 90.32,
         "line": 57
       },
-      "title": "Move at 90.3s",
-      "rule": "The spot follows a rule the rolls alone don't show; read the strat (closest roll: NewNorth).",
+      "title": "Towers 8: group 1 soaks",
+      "rule": "Group 1 soaks. Even towers: each tower = a cone on the inner edge + a spread on the far edge. Helpers: the healer and the ranged bait the cones just outside the left and right tower; the tank (left) and the melee (right) bait the clones on Kefka's ring, away from the towers. Same marker: healer > tank > melee > ranged, the first goes left.",
       "tolerance": 2.5,
-      "skip": false
+      "skip": false,
+      "cue": "Towers 8 appear"
     },
     {
       "key": {
@@ -203,9 +188,9 @@
         "time": 96.45,
         "line": 61
       },
-      "title": "After Spellscatter hits you",
-      "cue": "Spellscatter hits you",
-      "rule": "Stand near waymark A, 10m north of the centre.",
+      "title": "Gather at A",
+      "cue": "The last towers resolve",
+      "rule": "Everyone gathers at max melee north of Kefka, on the A side, for the final Past's or Future's End.",
       "tolerance": 1.5,
       "skip": false
     },
@@ -215,10 +200,11 @@
         "time": 101.16,
         "line": 62
       },
-      "title": "Move at 101.2s",
-      "rule": "The spot follows a rule the rolls alone don't show; read the strat (closest roll: EndAttacks).",
+      "title": "Last Past's or Future's End",
+      "rule": "Past's End: stay at A. Future's End: move straight through to the south side of Kefka, max melee.",
       "tolerance": 2.5,
-      "skip": false
+      "skip": false,
+      "cue": "Kefka turns to face the party"
     }
   ],
   "toolbox": {

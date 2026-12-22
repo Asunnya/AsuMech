@@ -34,9 +34,9 @@
         "time": 11.6,
         "line": 53
       },
-      "title": "After Grand Cross cast starts",
-      "cue": "Grand Cross cast starts",
-      "rule": "The spot follows a rule the rolls alone don't show; read the strat (closest roll: NeoExdeathDirection).",
+      "title": "First Mystery Magic: stack in the safe gap",
+      "cue": "Kefka casts Mystery Magic",
+      "rule": "Read Kefka\u0027s orbs: a real Blizzard or Thunder hits the cones and lines it shows, a fake one hits the others. Stack with everyone a couple of metres off the middle, in the gap between the real cones and clear of the real lines.",
       "tolerance": 2.5,
       "skip": false
     },
@@ -46,9 +46,9 @@
         "time": 26.4,
         "line": 54
       },
-      "title": "After Compressed Water on you",
-      "cue": "Compressed Water on you",
-      "rule": "The spot follows a rule the rolls alone don't show; read the strat (closest roll: ChaosMysteries).",
+      "title": "Second Mystery Magic: stack in the safe gap",
+      "cue": "Kefka casts Mystery Magic",
+      "rule": "Read Kefka\u0027s orbs: a real Blizzard or Thunder hits the cones and lines it shows, a fake one hits the others. Stack with everyone a couple of metres off the middle, in the gap between the real cones and clear of the real lines.",
       "tolerance": 2,
       "skip": false
     },
@@ -58,9 +58,9 @@
         "time": 41.5,
         "line": 55
       },
-      "title": "After Entropy on you",
-      "cue": "Entropy on you",
-      "rule": "The spot follows a rule the rolls alone don't show; read the strat (closest roll: Wave1First).",
+      "title": "Third Mystery Magic: stack in the safe gap",
+      "cue": "Kefka casts Mystery Magic",
+      "rule": "Read Kefka\u0027s orbs: a real Blizzard or Thunder hits the cones and lines it shows, a fake one hits the others. Stack with everyone a couple of metres off the middle, in the gap between the real cones and clear of the real lines.",
       "tolerance": 2.5,
       "skip": false
     },
@@ -70,14 +70,9 @@
         "time": 57.6,
         "line": 57
       },
-      "title": "After Flood of Naught cast starts",
+      "title": "Flood of Naught: pick your colour",
       "cue": "Flood of Naught cast starts",
-      "rule": "The spot follows a rule the rolls alone don't show; read the strat (closest roll: NeoExdeathDirection).",
-      "roles": {
-        "MeleeDpsA": {
-          "rule": "The spot follows a rule the rolls alone don't show; read the strat (closest roll: ChaosMysteries)."
-        }
-      },
+      "rule": "Neo Exdeath covers the arena with a white and a black Antilight, split by a thin Edge of Death line through the middle. Beyond Death: stand in the same colour as your wound; Allagan Field: the opposite colour. A fake orb on Flood of Naught swaps the colours. Stay a few metres off the centre line.",
       "tolerance": 2.5,
       "skip": false
     },
@@ -87,35 +82,9 @@
         "time": 63,
         "line": 58
       },
-      "title": "After Edge of Death resolves",
+      "title": "First Lightning and Water",
       "cue": "Edge of Death resolves",
-      "rule": "Each role has its own spot.",
-      "roles": {
-        "MainTank": {
-          "rule": "Depends on Wave1First and Wave1True: false \u0026 false \u2192 at A; false \u0026 true \u2192 at A; true \u0026 false \u2192 at D; true \u0026 true \u2192 at A."
-        },
-        "OffTank": {
-          "rule": "Depends on Wave1First and Wave1True: false \u0026 false \u2192 at D; false \u0026 true \u2192 at A; true \u0026 false \u2192 at A; true \u0026 true \u2192 at A."
-        },
-        "RegenHealer": {
-          "rule": "The spot follows a rule the rolls alone don't show; read the strat (closest roll: ChaosMysteries)."
-        },
-        "ShieldHealer": {
-          "rule": "The spot follows a rule the rolls alone don't show; read the strat (closest roll: Wave1True)."
-        },
-        "MeleeDpsA": {
-          "rule": "The spot follows a rule the rolls alone don't show; read the strat (closest roll: ChaosMysteries)."
-        },
-        "MeleeDpsB": {
-          "rule": "The spot follows a rule the rolls alone don't show; read the strat (closest roll: ChaosMysteries)."
-        },
-        "PhysRangedDps": {
-          "rule": "Depends on Wave1True and Wave3True: false \u0026 true \u2192 at B; true \u0026 false \u2192 at C; true \u0026 true \u2192 at C; false \u0026 false \u2192 at C."
-        },
-        "CasterDps": {
-          "rule": "Depends on Wave1First and Wave2True: false \u0026 true \u2192 at C; true \u0026 true \u2192 at C; false \u0026 false \u2192 at B; true \u0026 false \u2192 at C."
-        }
-      },
+      "rule": "The short-timer Lightning and Water go off. Supports gather north, DPS south: Water (or a fake Lightning) stacks with the rest of your half, Lightning (or a fake Water) stands alone, supports west and DPS east.",
       "tolerance": 2.5,
       "skip": false
     },
@@ -125,26 +94,9 @@
         "time": 72,
         "line": 129
       },
-      "title": "After Mana Charge on Kefka",
+      "title": "First Death Shriek: supports north, DPS south",
       "cue": "Mana Charge on Kefka",
-      "rule": "The spot follows a rule the rolls alone don't show; read the strat (closest roll: Antilights).",
-      "roles": {
-        "MainTank": {
-          "rule": "Depends on Wave1First and Wave1True: false \u0026 false \u2192 at 1; false \u0026 true \u2192 at 2; true \u0026 false \u2192 at 2; true \u0026 true \u2192 at 1."
-        },
-        "OffTank": {
-          "rule": "The spot follows a rule the rolls alone don't show; read the strat (closest roll: NeoExdeathDirection)."
-        },
-        "ShieldHealer": {
-          "rule": "The spot follows a rule the rolls alone don't show; read the strat (closest roll: NeoExdeathDirection)."
-        },
-        "MeleeDpsA": {
-          "rule": "The spot follows a rule the rolls alone don't show; read the strat (closest roll: ChaosMysteries)."
-        },
-        "MeleeDpsB": {
-          "rule": "The spot follows a rule the rolls alone don't show; read the strat (closest roll: ChaosMysteries)."
-        }
-      },
+      "rule": "Line up along the edge of the lane the real Thunder lines leave safe, supports north and DPS south: the two Cursed Shriek players closest to the middle (about 2m), the others 7.5-10m out behind them. Then a small step sets your facing: out (look away) on a real Shriek, in (look at the middle) on a fake one.",
       "tolerance": 2.5,
       "skip": false
     },
@@ -176,35 +128,9 @@
         "time": 88,
         "line": 64
       },
-      "title": "After Stray Flames cast starts",
+      "title": "Stray Flames: out or in",
       "cue": "Stray Flames cast starts",
-      "rule": "Each role has its own spot.",
-      "roles": {
-        "MainTank": {
-          "rule": "The spot follows a rule the rolls alone don't show; read the strat (closest roll: InfernoMystery)."
-        },
-        "OffTank": {
-          "rule": "The spot follows a rule the rolls alone don't show; read the strat (closest roll: InfernoMystery)."
-        },
-        "RegenHealer": {
-          "rule": "The spot follows a rule the rolls alone don't show; read the strat (closest roll: InfernoMystery)."
-        },
-        "ShieldHealer": {
-          "rule": "The spot follows a rule the rolls alone don't show; read the strat (closest roll: InfernoMystery)."
-        },
-        "MeleeDpsA": {
-          "rule": "The spot follows a rule the rolls alone don't show; read the strat (closest roll: InfernoMystery)."
-        },
-        "MeleeDpsB": {
-          "rule": "The spot follows a rule the rolls alone don't show; read the strat (closest roll: InfernoMystery)."
-        },
-        "PhysRangedDps": {
-          "rule": "The spot follows a rule the rolls alone don't show; read the strat (closest roll: InfernoMystery)."
-        },
-        "CasterDps": {
-          "rule": "The spot follows a rule the rolls alone don't show; read the strat (closest roll: InfernoMystery)."
-        }
-      },
+      "rule": "Entropy goes off first, baited with everyone stacked in the middle. Real Entropy is an AoE on the bait: run out to about 11m. Fake Entropy is a donut: stay in the middle.",
       "tolerance": 2,
       "skip": false
     },
@@ -214,35 +140,9 @@
         "time": 92.5,
         "line": 68
       },
-      "title": "After Blizzard III Blowout cast starts",
+      "title": "Second Lightning and Water under Blizzard",
       "cue": "Blizzard III Blowout cast starts",
-      "rule": "Each role has its own spot.",
-      "roles": {
-        "MainTank": {
-          "rule": "Depends on Wave1First and Wave1True: false \u0026 false \u2192 at D; false \u0026 true \u2192 at A; true \u0026 false \u2192 at A; true \u0026 true \u2192 at A."
-        },
-        "OffTank": {
-          "rule": "The spot follows a rule the rolls alone don't show; read the strat (closest roll: ChaosMysteries)."
-        },
-        "RegenHealer": {
-          "rule": "The spot follows a rule the rolls alone don't show; read the strat (closest roll: ChaosMysteries)."
-        },
-        "ShieldHealer": {
-          "rule": "Depends on Wave1First and Wave1True: false \u0026 false \u2192 at A; false \u0026 true \u2192 at A; true \u0026 false \u2192 at D; true \u0026 true \u2192 at A."
-        },
-        "MeleeDpsA": {
-          "rule": "The spot follows a rule the rolls alone don't show; read the strat (closest roll: ChaosMysteries)."
-        },
-        "MeleeDpsB": {
-          "rule": "The spot follows a rule the rolls alone don't show; read the strat (closest roll: Antilights)."
-        },
-        "PhysRangedDps": {
-          "rule": "The spot follows a rule the rolls alone don't show; read the strat (closest roll: Wave1True)."
-        },
-        "CasterDps": {
-          "rule": "The spot follows a rule the rolls alone don't show; read the strat (closest roll: ChaosMysteries)."
-        }
-      },
+      "rule": "The long-timer Lightning and Water go off with the same layout as before (supports north, DPS south, the lone ones west and east), each spot shifted a step sideways out of the real Blizzard cones.",
       "tolerance": 2.5,
       "skip": false
     },
@@ -252,35 +152,9 @@
         "time": 98,
         "line": 141
       },
-      "title": "After Blizzard III Blowout resolves",
+      "title": "Second Death Shriek: supports north, DPS south",
       "cue": "Blizzard III Blowout resolves",
-      "rule": "Each role has its own spot.",
-      "roles": {
-        "MainTank": {
-          "rule": "Depends on Wave4True: false \u2192 N 8m; true \u2192 N 2m."
-        },
-        "OffTank": {
-          "rule": "Depends on ManaReleaseBlizzardLockon and ManaReleaseLightningLockon: 675 \u0026 678 \u2192 N 8m; 676 \u0026 677 \u2192 N 8m; 676 \u0026 678 \u2192 N 2m."
-        },
-        "RegenHealer": {
-          "rule": "Depends on Wave1True and ElemTrue has true: false \u0026 yes \u2192 N 2m; true \u0026 yes \u2192 N 8m; false \u0026 no \u2192 N 8m."
-        },
-        "ShieldHealer": {
-          "rule": "Depends on Wave1True and ManaReleaseLightningLockon: false \u0026 678 \u2192 near A (N 9m); true \u0026 678 \u2192 near A (N 9m); false \u0026 677 \u2192 near A (N 9m); true \u0026 677 \u2192 N 2m."
-        },
-        "MeleeDpsA": {
-          "rule": "The spot follows a rule the rolls alone don't show; read the strat (closest roll: ChaosMysteries)."
-        },
-        "MeleeDpsB": {
-          "rule": "Depends on Wave2True and ManaReleaseBlizzardLockon: true \u0026 675 \u2192 near C (S 9m); true \u0026 676 \u2192 S 2m; false \u0026 676 \u2192 near C (S 9m)."
-        },
-        "PhysRangedDps": {
-          "rule": "The spot follows a rule the rolls alone don't show; read the strat (closest roll: ChaosMysteries)."
-        },
-        "CasterDps": {
-          "rule": "The spot follows a rule the rolls alone don't show; read the strat (closest roll: Antilights)."
-        }
-      },
+      "rule": "The support Shriek stands 2m north of the middle and the DPS Shriek 2m south; the other supports gather 7.5-9m north, the other DPS 7.5-9m south. Then step out to look away on a real Shriek, or in to look at the middle on a fake one.",
       "tolerance": 2.5,
       "skip": false
     },
@@ -312,9 +186,9 @@
         "time": 111,
         "line": 78
       },
-      "title": "After Thrumming Thunder III cast starts",
+      "title": "Stray Spray and the last Mystery Magic",
       "cue": "Thrumming Thunder III cast starts",
-      "rule": "The spot follows a rule the rolls alone don't show; read the strat (closest roll: NeoExdeathDirection).",
+      "rule": "Dynamic Fluid goes off together with the last Mystery Magic, whose real cones and lines include what Mana Charge banked (two fakes make a real). Real Fluid is a donut: stay close, on the near spot clear of the cones and lines. Fake Fluid is an AoE: go 8-12m out to a spot clear of them.",
       "tolerance": 2.5,
       "skip": false
     }

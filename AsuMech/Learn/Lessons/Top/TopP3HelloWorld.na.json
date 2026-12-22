@@ -138,20 +138,6 @@
       "title": "Local: lean toward your defamation",
       "cue": "Latent Defect starts casting",
       "rule": "Stay 5.5m from the middle on the side of the defamation player you will pair with (on the last round, the stack at 3m).",
-      "roles": {
-        "MainTank": {
-          "rule": "The spot follows a rule the rolls alone don't show; read the strat."
-        },
-        "ShieldHealer": {
-          "rule": "The spot follows a rule the rolls alone don't show; read the strat (closest roll: Towers)."
-        },
-        "MeleeDpsA": {
-          "rule": "Go to 6m south of the centre."
-        },
-        "MeleeDpsB": {
-          "rule": "Go to 6m south of the centre."
-        }
-      },
       "tolerance": 2.0,
       "skip": false
     },
@@ -178,23 +164,6 @@
       "title": "Local: flank your defamation",
       "cue": "The rots are about to go off",
       "rule": "Go out to the flank of your defamation player's tower, about 30 degrees off it at 15m, clear of the defamation and the other towers but close enough to take the rot.",
-      "roles": {
-        "OffTank": {
-          "rule": "The spot follows a rule the rolls alone don't show; read the strat (closest roll: Towers)."
-        },
-        "ShieldHealer": {
-          "rule": "The spot follows a rule the rolls alone don't show; read the strat (closest roll: Towers)."
-        },
-        "MeleeDpsB": {
-          "rule": "Stand near waymark D, 15m west of the centre."
-        },
-        "CasterDps": {
-          "rule": "The spot follows a rule the rolls alone don't show; read the strat (closest roll: DefamationColor)."
-        },
-        "PhysRangedDps": {
-          "rule": "The spot follows a rule the rolls alone don't show; read the strat (closest roll: Towers)."
-        }
-      },
       "tolerance": 2.0,
       "skip": false
     },
@@ -221,23 +190,6 @@
       "title": "Local: take the defamation rot",
       "cue": "Critical Overflow Bug resolves",
       "rule": "Walk up to your defamation player as it goes off and step onto them to pick up the rot.",
-      "roles": {
-        "OffTank": {
-          "rule": "The spot follows a rule the rolls alone don't show; read the strat (closest roll: DefamationColor)."
-        },
-        "ShieldHealer": {
-          "rule": "The spot follows a rule the rolls alone don't show; read the strat (closest roll: Towers)."
-        },
-        "MeleeDpsB": {
-          "rule": "Stand near waymark 4, 15m north-west of the centre."
-        },
-        "CasterDps": {
-          "rule": "The spot follows a rule the rolls alone don't show; read the strat (closest roll: DefamationColor)."
-        },
-        "PhysRangedDps": {
-          "rule": "The spot follows a rule the rolls alone don't show; read the strat (closest roll: Towers)."
-        }
-      },
       "tolerance": 2.0,
       "skip": false
     },
@@ -251,23 +203,6 @@
       "title": "Local: break the green tether",
       "cue": "The blue tethers break",
       "rule": "Once the blue tethers have broken, go to 15.5m about 15 degrees off the defamation side, then move toward your partner until the green tether breaks.",
-      "roles": {
-        "MainTank": {
-          "rule": "The spot follows a rule the rolls alone don't show; read the strat."
-        },
-        "OffTank": {
-          "rule": "The spot follows a rule the rolls alone don't show; read the strat (closest roll: DefamationColor)."
-        },
-        "MeleeDpsB": {
-          "rule": "Go to the north wall."
-        },
-        "CasterDps": {
-          "rule": "The spot follows a rule the rolls alone don't show; read the strat (closest roll: DefamationColor)."
-        },
-        "MeleeDpsA": {
-          "rule": "The spot follows a rule the rolls alone don't show; read the strat."
-        }
-      },
       "tolerance": 2.5,
       "skip": false
     },
@@ -306,14 +241,6 @@
       "title": "Local: stand between the stacks",
       "cue": "The last rots are about to go off",
       "rule": "On the last round, stand between the two stacks, a little toward the middle, clear of the towers and defamations.",
-      "roles": {
-        "CasterDps": {
-          "rule": "Go to 10m north of the centre."
-        },
-        "MainTank": {
-          "rule": "The spot follows a rule the rolls alone don't show; read the strat (closest roll: DefamationColor)."
-        }
-      },
       "tolerance": 2.0,
       "skip": false
     },
@@ -326,20 +253,6 @@
       "title": "Last round: remotes spread",
       "cue": "The last rots resolve",
       "rule": "Remote players move to 8m about 70 degrees off the stack side, one on each side.",
-      "roles": {
-        "RegenHealer": {
-          "rule": "The spot follows a rule the rolls alone don't show; read the strat (closest roll: DefamationColor)."
-        },
-        "MainTank": {
-          "rule": "The spot follows a rule the rolls alone don't show; read the strat (closest roll: Towers)."
-        },
-        "MeleeDpsA": {
-          "rule": "The spot follows a rule the rolls alone don't show; read the strat (closest roll: DefamationColor)."
-        },
-        "MeleeDpsB": {
-          "rule": "The spot follows a rule the rolls alone don't show; read the strat (closest roll: Towers)."
-        }
-      },
       "tolerance": 2.0,
       "skip": false
     },

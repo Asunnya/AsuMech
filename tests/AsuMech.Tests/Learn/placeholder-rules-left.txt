@@ -22,20 +22,3 @@ M11sUltimateWeaponsScenario	Hector (Toxic)
 M9sCoffinmakerScenario	Toxic / Hector
 M9sDeathmatchScenario	Toxic / Hector
 M9sHellInACellScenario	Toxic / Hector
-TopP1ProgramLoopScenario	NA (automarkers)
-TopP1ProgramLoopScenario	NA
-TopP3HelloWorldScenario	NA
-TopP3IntermissionScenario	NA (automarkers)
-TopP3IntermissionScenario	NA
-TopP4BlueScreenScenario	NAUR
-UcobP1TwintaniaScenario	Neurolinks at 1, 2 and 3, ranged baits Liquid Hell
-UcobP2NaelScenario	Stack north of Nael, rotate clockwise, fire in-out-in-in
-UmadP1TeleTrouncingScenario	Tele-trouncing
-UmadP2ForsakenScenario	Kroxy-Rinon 341 (melee flex)
-UmadP2ForsakenScenario	[LPDU] Buddies
-UmadP2ForsakenScenario	[Old] p3Z Buddy Meow
-UmadP2ForsakenScenario	[Old] zP6 South adjust
-UmadP2ForsakenScenario	South Flex 341
-UmadP2ForsakenScenario	Yan
-UmadP4KefkaSaysScenario	Kefka Says, gazes: supports N / DPS S
-UmadP4KefkaSaysScenario	Kefka Says

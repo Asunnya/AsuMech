@@ -18,29 +18,9 @@
         "time": 7.5,
         "line": 33
       },
-      "title": "After Tele-portent on you",
+      "title": "Place your first arrow (7s)",
       "cue": "Tele-portent on you",
-      "rule": "The spot follows a rule the rolls alone don't show; read the strat (closest roll: FireStackDps).",
-      "roles": {
-        "OffTank": {
-          "rule": "The spot follows a rule the rolls alone don't show; read the strat (closest roll: DifferentPolarity has (CasterDps,false))."
-        },
-        "RegenHealer": {
-          "rule": "The spot follows a rule the rolls alone don't show; read the strat (closest roll: ConfettiStackSupport)."
-        },
-        "ShieldHealer": {
-          "rule": "The spot follows a rule the rolls alone don't show; read the strat."
-        },
-        "MeleeDpsA": {
-          "rule": "The spot follows a rule the rolls alone don't show; read the strat (closest roll: ConfettiStackDps)."
-        },
-        "MeleeDpsB": {
-          "rule": "The spot follows a rule the rolls alone don't show; read the strat (closest roll: ConfettiStackDps)."
-        },
-        "CasterDps": {
-          "rule": "The spot follows a rule the rolls alone don't show; read the strat (closest roll: ThunderRealOffset)."
-        }
-      },
+      "rule": "Arrows go around a square, each side pointing clockwise: Right arrows on the north side, Down on the east, Left on the south, Up on the west. Drop your 7-second arrow first. Two matching arrows take the middle two spots of their side; two different arrows sit on either side of the corner where their sides meet.",
       "tolerance": 2.5,
       "skip": false
     },
@@ -50,20 +30,9 @@
         "time": 14.4,
         "line": 34
       },
-      "title": "After Tele-trouncing hits you",
-      "cue": "Tele-trouncing hits you",
-      "rule": "The spot follows a rule the rolls alone don't show; read the strat (closest roll: ConfettiStackDps).",
-      "roles": {
-        "MainTank": {
-          "rule": "The spot follows a rule the rolls alone don't show; read the strat."
-        },
-        "ShieldHealer": {
-          "rule": "The spot follows a rule the rolls alone don't show; read the strat."
-        },
-        "CasterDps": {
-          "rule": "The spot follows a rule the rolls alone don't show; read the strat."
-        }
-      },
+      "title": "Place your second arrow (10s)",
+      "cue": "Your first arrow goes off",
+      "rule": "Move to your 10-second arrow's spot on the same square, right next to the first one: the other middle spot for matching arrows, the other side of your corner for different ones.",
       "tolerance": 2.5,
       "skip": false
     },
@@ -137,33 +106,33 @@
         "time": 34.6,
         "line": 44
       },
-      "title": "After Bind on you",
-      "cue": "Bind on you",
-      "rule": "Each role has its own spot.",
+      "title": "Mystery Magic: stack or spread, dodge the lines",
+      "cue": "Kefka starts Mystery Magic",
+      "rule": "Flagrant Fire is a stack or a spread; a fake orb on Kefka's cast flips what the marker shows. Stack: supports on marker 3, DPS on marker 1. Spread: hold your fixed spot. If a real Thunder line covers your spot, step just off it. Then face the gaze: away from the statue for Indolent Will, toward it for Ave Maria.",
       "roles": {
         "MainTank": {
-          "rule": "Depends on FireIsStack and DifferentPolarity has (ShieldHealer,false): true & no → near 3 (SE 9m); true & yes → near 3 (SE 9m); false & no → at 2; false & yes → centre."
+          "rule": "Spread: marker 2 (north-east). Stack: with the supports on 3."
         },
         "OffTank": {
-          "rule": "Depends on DpsGetsDifferent and FireIsLie: true & true → near 3 (SE 9m); false & false → near 3 (SE 9m); false & true → at 3."
+          "rule": "Spread: marker 3 (south-east). Stack: with the supports on 3."
         },
         "RegenHealer": {
-          "rule": "Depends on FireIsStack: true → near 3 (SE 9m); false → S wall."
+          "rule": "Spread: the south wall. Stack: with the supports on 3."
         },
         "ShieldHealer": {
-          "rule": "Depends on FireIsStack: true → near 3 (SE 9m); false → E wall."
+          "rule": "Spread: the east wall. Stack: with the supports on 3."
         },
         "MeleeDpsA": {
-          "rule": "The spot follows a rule the rolls alone don't show; read the strat (closest roll: ThunderRealOffset)."
+          "rule": "Spread: marker 1 (north-west). Stack: with the DPS on 1."
         },
         "MeleeDpsB": {
-          "rule": "Depends on FireIsStack and ThunderRealOffset: true & 1 → near 1 (NW 9m); true & 0 → near 1 (NW 12m); false & 0 → at 4; false & 1 → E 2m."
+          "rule": "Spread: marker 4 (south-west). Stack: with the DPS on 1."
         },
         "PhysRangedDps": {
-          "rule": "Depends on FireIsStack and ThunderRealOffset: true & 1 → near 1 (NW 9m); true & 0 → near 1 (NW 12m); false & 0 → N wall; false & 1 → N wall."
+          "rule": "Spread: the north wall. Stack: with the DPS on 1."
         },
         "CasterDps": {
-          "rule": "Depends on FireIsStack and ThunderRealOffset: true & 1 → near 1 (NW 9m); true & 0 → near 1 (NW 12m); false & 0 → W wall; false & 1 → W wall."
+          "rule": "Spread: the west wall. Stack: with the DPS on 1."
         }
       },
       "tolerance": 2.5,
