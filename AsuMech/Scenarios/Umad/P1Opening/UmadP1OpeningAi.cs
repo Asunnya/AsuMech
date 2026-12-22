@@ -35,17 +35,17 @@ public sealed class UmadP1OpeningAi(UmadP1OpeningAi.Layout layout = UmadP1Openin
 
     private static readonly Dictionary<PartyRole, Vector2> FirstRockSpots = new()
     {
-        [PartyRole.MainTank] = new(-7.5f, 3f), [PartyRole.OffTank] = new(7.5f, 3f),
-        [PartyRole.RegenHealer] = new(-13.5f, -9f), [PartyRole.ShieldHealer] = new(13.5f, -9f),
-        [PartyRole.MeleeDpsA] = new(-7.5f, 3f), [PartyRole.MeleeDpsB] = new(7.5f, 3f),
-        [PartyRole.PhysRangedDps] = new(-13.5f, -9f), [PartyRole.CasterDps] = new(13.5f, -9f),
+        [PartyRole.MainTank] = new(7.5f, 3f), [PartyRole.OffTank] = new(-7.5f, 3f),
+        [PartyRole.RegenHealer] = new(13.5f, -9f), [PartyRole.ShieldHealer] = new(-13.5f, -9f),
+        [PartyRole.MeleeDpsA] = new(7.5f, 3f), [PartyRole.MeleeDpsB] = new(-7.5f, 3f),
+        [PartyRole.PhysRangedDps] = new(13.5f, -9f), [PartyRole.CasterDps] = new(-13.5f, -9f),
     };
     private static readonly Dictionary<PartyRole, Vector2> SecondRockSpots = new()
     {
-        [PartyRole.MainTank] = new(8f, -1f), [PartyRole.OffTank] = new(-8f, -1f),
-        [PartyRole.RegenHealer] = new(14.5f, 8.5f), [PartyRole.ShieldHealer] = new(-14.5f, 8.5f),
-        [PartyRole.MeleeDpsA] = new(8f, -1f), [PartyRole.MeleeDpsB] = new(-8f, -1f),
-        [PartyRole.PhysRangedDps] = new(14.5f, 8.5f), [PartyRole.CasterDps] = new(-14.5f, 8.5f),
+        [PartyRole.MainTank] = new(-8f, -1f), [PartyRole.OffTank] = new(8f, -1f),
+        [PartyRole.RegenHealer] = new(-14.5f, 8.5f), [PartyRole.ShieldHealer] = new(14.5f, 8.5f),
+        [PartyRole.MeleeDpsA] = new(-8f, -1f), [PartyRole.MeleeDpsB] = new(8f, -1f),
+        [PartyRole.PhysRangedDps] = new(-14.5f, 8.5f), [PartyRole.CasterDps] = new(14.5f, 8.5f),
     };
 
     private static readonly Vector2 TankSpotNorth = new(0f, -5f);
@@ -180,11 +180,8 @@ public sealed class UmadP1OpeningAi(UmadP1OpeningAi.Layout layout = UmadP1Openin
         return Cluster(new Vector2(0f, round == 0 ? 3.5f : 3f), role);
     }
 
-    private Vector2 RockSpot(PartyRole role, int round)
-    {
-        var spot = (round == 0 ? FirstRockSpots : SecondRockSpots)[role];
-        return layout == Layout.Lpdu ? new Vector2(-spot.X, spot.Y) : spot;
-    }
+    private static Vector2 RockSpot(PartyRole role, int round)
+        => (round == 0 ? FirstRockSpots : SecondRockSpots)[role];
 
     private static Vector2 GatherSouthOfTheRuinBait(PartyRole role)
         => role == PartyRole.OffTank ? RuinBaitNorth : Cluster(new Vector2(0f, 4f), role);

@@ -228,31 +228,31 @@
       },
       "title": "First rocks spread",
       "cue": "Gravitas drops the first puddles",
-      "rule": "The gravity group gathers 3.5m south of the centre. The rock group spreads by light party, group 1 west and group 2 east: tanks and melee 7.5m out level with the centre, healers and ranged far out to the north.",
+      "rule": "The gravity group gathers 3.5m south of the centre. The rock group splits by light party, group 1 on the left and group 2 on the right as you face Kefka from the north (so group 1 east): tanks and melee 7.5m out level with the centre, healers and ranged far out to the north.",
       "roles": {
         "OffTank": {
           "rule": "Keep Kefka 5.5m north of the centre and bait Revolting Ruin III there."
         },
         "MainTank": {
-          "rule": "Rocks: 7.5m west. Gravity: stack south of the centre."
-        },
-        "MeleeDpsA": {
-          "rule": "Rocks: 7.5m west. Gravity: stack south of the centre."
-        },
-        "MeleeDpsB": {
           "rule": "Rocks: 7.5m east. Gravity: stack south of the centre."
         },
+        "MeleeDpsA": {
+          "rule": "Rocks: 7.5m east. Gravity: stack south of the centre."
+        },
+        "MeleeDpsB": {
+          "rule": "Rocks: 7.5m west. Gravity: stack south of the centre."
+        },
         "RegenHealer": {
-          "rule": "Rocks: far west, north. Gravity: stack south of the centre."
+          "rule": "Rocks: far east, north. Gravity: stack south of the centre."
         },
         "PhysRangedDps": {
-          "rule": "Rocks: far west, north. Gravity: stack south of the centre."
+          "rule": "Rocks: far east, north. Gravity: stack south of the centre."
         },
         "ShieldHealer": {
-          "rule": "Rocks: far east, north. Gravity: stack south of the centre."
+          "rule": "Rocks: far west, north. Gravity: stack south of the centre."
         },
         "CasterDps": {
-          "rule": "Rocks: far east, north. Gravity: stack south of the centre."
+          "rule": "Rocks: far west, north. Gravity: stack south of the centre."
         }
       },
       "tolerance": 2,
@@ -312,31 +312,31 @@
       },
       "title": "Second rocks spread",
       "cue": "Gravitas drops the second puddles",
-      "rule": "The gravity group gathers 3m south of the centre. The rock group spreads by light party, sides swapped from the first rocks: group 1 east, group 2 west, tanks and melee 8m out level with the centre, healers and ranged far out to the south.",
+      "rule": "The gravity group gathers 3m south of the centre. The rock group splits by light party again, group 1 on the left facing Kefka, which from the south means west: tanks and melee 8m out level with the centre, healers and ranged far out to the south.",
       "roles": {
         "MainTank": {
-          "rule": "Rocks: 8m east. Gravity: stack south of the centre."
+          "rule": "Rocks: 8m west. Gravity: stack south of the centre."
         },
         "MeleeDpsA": {
-          "rule": "Rocks: 8m east. Gravity: stack south of the centre."
+          "rule": "Rocks: 8m west. Gravity: stack south of the centre."
         },
         "OffTank": {
-          "rule": "Rocks: 8m west. Gravity: stack south of the centre."
+          "rule": "Rocks: 8m east. Gravity: stack south of the centre."
         },
         "MeleeDpsB": {
-          "rule": "Rocks: 8m west. Gravity: stack south of the centre."
+          "rule": "Rocks: 8m east. Gravity: stack south of the centre."
         },
         "RegenHealer": {
-          "rule": "Rocks: far east, south. Gravity: stack south of the centre."
+          "rule": "Rocks: far west, south. Gravity: stack south of the centre."
         },
         "PhysRangedDps": {
-          "rule": "Rocks: far east, south. Gravity: stack south of the centre."
+          "rule": "Rocks: far west, south. Gravity: stack south of the centre."
         },
         "ShieldHealer": {
-          "rule": "Rocks: far west, south. Gravity: stack south of the centre."
+          "rule": "Rocks: far east, south. Gravity: stack south of the centre."
         },
         "CasterDps": {
-          "rule": "Rocks: far west, south. Gravity: stack south of the centre."
+          "rule": "Rocks: far east, south. Gravity: stack south of the centre."
         }
       },
       "tolerance": 2,
