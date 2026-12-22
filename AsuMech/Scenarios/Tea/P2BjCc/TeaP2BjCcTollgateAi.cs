@@ -19,6 +19,8 @@ public sealed class TeaP2BjCcTollgateAi : IScenarioAi<TeaP2BjCcState>
     private const float LastLook = 185f;
     private const float Arrived = 0.15f;
     private const float Clearance = 1.9f;
+    private const float ClearanceOfStanding = 1.55f;
+    private const float Standing = 0.5f;
     private const float StandingSlack = 0.4f;
     private const float LooksAhead = 0.9f;
     private const float NoticedWithin = 7f;
@@ -71,7 +73,7 @@ public sealed class TeaP2BjCcTollgateAi : IScenarioAi<TeaP2BjCcState>
 
         Go(1.0f, 5f, StartingSpread);
         Go(25.4f, 31f, OutOfTheChakrams);
-        Go(32.4f, 36f, () => Spread(offTank: new(-0.3f, -2.3f), mainTank: new(5.6f, 1.8f)));
+        Go(32.4f, 36.2f, () => Spread(offTank: new(-0.3f, -2.3f), mainTank: new(5.6f, 1.8f)));
         Go(35.6f, 38.4f, () => [(MainTank, new(-5.7f, 1.2f))]);
         Go(38.9f, 41f, TanksCentreTheRobots);
         Pass(39.6f, 44.5f, FirstPassPairs, FirstPassSpot);
@@ -79,7 +81,7 @@ public sealed class TeaP2BjCcTollgateAi : IScenarioAi<TeaP2BjCcState>
         Meet(46.1f, MeleeDpsA, MainTank);
         Go(46.2f, 52f, FirstWaterAndLightning);
         Go(49.2f, 52f, MainTankBackWestAndHisPartnerOut);
-        Go(53.7f, 57f, BackSouthOrToTheWalls);
+        Go(53.7f, 60f, BackSouthOrToTheWalls);
         Go(55.6f, 60f, IntoTheSouthSector);
         Go(61.9f, 63.4f, () => [(RegenHealer, new(-13.1f, 0f)), (ShieldHealer, new(13.1f, 0f))]);
         world.Events.Add(63.67f, SeeTheMinefields);
@@ -87,30 +89,30 @@ public sealed class TeaP2BjCcTollgateAi : IScenarioAi<TeaP2BjCcState>
         Go(65.0f, 68f, FlexMeleeIntoTheirSide);
         Go(67.2f, 68.7f, () => TankMine(OtherTank(state.IceTank)));
         Go(69.0f, 71.5f, () => TankMine(state.IceTank));
-        Go(69.2f, 71f, () => TankPassSpot(OtherTank(state.IceTank)));
-        Go(71.2f, 73.2f, () => TankPassSpot(state.IceTank));
+        Go(69.2f, 71.8f, () => TankPassSpot(OtherTank(state.IceTank)));
+        Go(71.0f, 73.5f, () => TankPassSpot(state.IceTank));
         Pass(69.2f, 73.4f, SecondPassPairs, SecondPassSpot);
-        Go(75.6f, 81f, SecondWater);
-        Go(79.6f, 82.2f, SecondLightning);
-        Go(83.5f, 87.3f, () =>
+        Go(74.6f, 81f, SecondWater);
+        Go(79.6f, 82.8f, SecondLightning);
+        Go(83.5f, 89f, () =>
         [
             (MainTank, WestOfCruiseChaser()), (PhysRangedDps, new(-17.4f, -2.1f)), (MeleeDpsA, new(-14.1f, -2.1f)),
         ]);
-        Go(84.1f, 87.5f, () => [(CasterDps, new(-17.4f, 1.7f)), (MeleeDpsB, new(-14.1f, 1.7f))]);
+        Go(84.1f, 90f, () => [(CasterDps, new(-17.4f, 1.7f)), (MeleeDpsB, new(-14.1f, 1.7f))]);
         Go(83.6f, 87f, () => [(ShieldHealer, new(14f, 1.5f))]);
         Go(87.9f, 91f, () => [(OffTank, SouthOfBruteJustice()), (RegenHealer, new(0f, -9.8f))]);
         Go(92.4f, 95f, () => [(MainTank, GateSpot(MainTank))]);
-        Go(93.2f, 95.5f, () => [(OffTank, GateSpot(OffTank)), (ShieldHealer, GateSpot(ShieldHealer))]);
+        Go(93.2f, 97f, () => [(OffTank, GateSpot(OffTank)), (ShieldHealer, GateSpot(ShieldHealer))]);
         Go(104.6f, 110f, ThirdLightningAndTheHealer);
         Go(113.4f, 121f, LineUpBesideTheIce);
-        Go(113.4f, 118.5f, () => SouthOfInLine(ShieldHealer));
-        Go(113.9f, 118.5f, () => SouthOfInLine(OffTank));
-        Go(114.4f, 118.5f, () => SouthOfInLine(RegenHealer));
-        Go(114.9f, 118.5f, () => SouthOfInLine(MainTank));
-        Go(117.6f, 119f, () => [(ShieldHealer, LineSpot(ShieldHealer))]);
-        Pass(119.2f, 124f, JudgmentPairs, partner => LineSpot(partner) + new Vector2(0f, 0.6f));
-        Go(125.5f, 126.5f, () => [(MainTank, new(0f, -17.4f))]);
-        Go(126.7f, 129f, () => [(MainTank, LineSpot(MainTank))]);
+        Go(113.4f, 120.5f, () => SouthOfInLine(ShieldHealer));
+        Go(113.9f, 120.5f, () => SouthOfInLine(OffTank));
+        Go(114.4f, 120.5f, () => SouthOfInLine(RegenHealer));
+        Go(114.9f, 120.5f, () => SouthOfInLine(MainTank));
+        Go(118.2f, 120.5f, () => [(ShieldHealer, LineSpot(ShieldHealer))]);
+        Pass(120.8f, 124f, JudgmentPairs, partner => LineSpot(partner) + new Vector2(0f, 0.6f));
+        Go(125.5f, 127f, () => [(MainTank, new(0f, -17.4f))]);
+        Go(126.9f, 130f, () => [(MainTank, LineSpot(MainTank))]);
         Go(135.6f, 142f, AfterGavel);
         Go(148.0f, 157f, () => [(PhysRangedDps, new(0f, 16f))]);
         Go(159.2f, 160.8f, () => [(PhysRangedDps, new(0.3f, 18.9f))]);
@@ -432,7 +434,7 @@ public sealed class TeaP2BjCcTollgateAi : IScenarioAi<TeaP2BjCcState>
             var offset = At(other) - from;
             var closing = seats[(int)other].Velocity - velocity;
             var nearest = closing.LengthSquared() < 1e-3f ? 0f : Math.Clamp(-Vector2.Dot(offset, closing) / closing.LengthSquared(), 0f, ahead);
-            return (offset + closing * nearest).Length() - MathF.Min(Clearance, offset.Length() - 0.01f);
+            return (offset + closing * nearest).Length() - MathF.Min(seats[(int)other].Velocity.Length() < Standing ? ClearanceOfStanding : Clearance, offset.Length() - 0.01f);
         });
 
     private bool Harmful(PartyRole role, PartyRole other)
