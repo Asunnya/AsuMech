@@ -17,7 +17,7 @@ public sealed class FruP2QuadrupleSlapScenario : IScenario
     public string Name => "Quadruple Slap";
     public IPhase Phase => FruZone.P2;
 
-    public IReadOnlyList<IScenarioAi> AiStrats => [new FruP2QuadrupleSlapAi()];
+    public IReadOnlyList<IScenarioAi> AiStrats => [new FruP2QuadrupleSlapAi("NA · MT invuln", "NA"), new FruP2QuadrupleSlapAi("EU · LPDU", "EU")];
 
     private SimWorld world = null!;
     private SimEnemy? usurper;

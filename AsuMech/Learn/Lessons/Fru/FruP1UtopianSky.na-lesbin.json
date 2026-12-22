@@ -64,7 +64,7 @@
       "key": {
         "cls": "FruP1UtopianSkyAi",
         "time": 27,
-        "line": 31
+        "line": 34
       },
       "title": "Check your image",
       "cue": "Utopian Sky cast, Powder Mark Trail on the main tank",
@@ -81,7 +81,7 @@
       "key": {
         "cls": "FruP1UtopianSkyAi",
         "time": 37.1,
-        "line": 32
+        "line": 35
       },
       "title": "Raised gunblade: step in",
       "cue": "Your image raises its gunblade",
@@ -93,7 +93,7 @@
       "key": {
         "cls": "FruP1UtopianSkyAi",
         "time": 37.9,
-        "line": 33
+        "line": 36
       },
       "title": "Partner stepped in: follow",
       "cue": "The player at the far end of your line steps in",
@@ -105,7 +105,7 @@
       "key": {
         "cls": "FruP1UtopianSkyAi",
         "time": 39.8,
-        "line": 34
+        "line": 37
       },
       "title": "Line up on the safe axis",
       "cue": "Six players stepped in, one line stayed out",

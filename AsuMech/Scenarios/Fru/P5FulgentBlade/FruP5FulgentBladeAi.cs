@@ -7,10 +7,10 @@ using AsuMech.Core.SimObjects;
 
 namespace AsuMech.Scenarios.Fru.P5FulgentBlade;
 
-public sealed class FruP5FulgentBladeAi : IScenarioAi<FruP5FulgentBladeState>
+public sealed class FruP5FulgentBladeAi(string name = "Standard", string group = "NA") : IScenarioAi<FruP5FulgentBladeState>
 {
-    public string Name => "Standard";
-    public string Group => "NA";
+    public string Name => name;
+    public string Group => group;
 
     private const float FruSimUnitsToYalms = 5f / 11.855f;
 

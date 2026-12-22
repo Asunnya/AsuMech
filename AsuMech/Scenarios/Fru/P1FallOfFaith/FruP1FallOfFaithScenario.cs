@@ -21,7 +21,7 @@ public sealed class FruP1FallOfFaithScenario : IScenario
     public string Name => "Fall of Faith";
     public IPhase Phase => FruZone.P1;
 
-    public IReadOnlyList<IScenarioAi> AiStrats => [new FruP1FallOfFaithAi()];
+    public IReadOnlyList<IScenarioAi> AiStrats => [FruP1FallOfFaithAi.LesBin, FruP1FallOfFaithAi.Lpdu];
 
     public void DrawSettings() => settingsWindow.Draw();
     public void DrawPerPlayerSettings() => settingsWindow.DrawPerPlayer();
@@ -57,7 +57,7 @@ public sealed class FruP1FallOfFaithScenario : IScenario
         world.Events.Add(1f, () => fatebreaker?.SetTarget(world.Party.Get(PartyRole.MainTank), follow: false));
         world.Events.Add(5.9f, () => SpawnFaithImage(1));
         world.Events.Add(8.5f, () => SpawnFaithImage(2));
-        world.Events.Add(10.95f, () => SpawnFaithImage(3));
+        world.Events.Add(10.85f, () => SpawnFaithImage(3));
         for (var k = 0; k < 4; k++)
         {
             var faith = k;
@@ -74,6 +74,7 @@ public sealed class FruP1FallOfFaithScenario : IScenario
         world.Events.Add(35.47f, () => fatebreaker?.Cast(Actions.PowderMarkTrail, world.Party.Get(PartyRole.OffTank)));
         world.Events.Add(45.34f, BurntStrike);
         world.Events.Add(45.34f, SpawnTowers);
+        world.Events.Add(53.94f, () => fatebreaker?.SetTarget(world.Party.Get(PartyRole.MainTank), follow: false));
         world.Events.Add(60.93f, SayBattleTalk);
         world.Events.Add(61.09f, () => fatebreaker?.Cast(Actions.BurnishedGloryEnrage));
         world.Events.Add(Clear, () => fatebreaker?.Defeat(corpseFadeDelay: 3f));
@@ -145,8 +146,10 @@ public sealed class FruP1FallOfFaithScenario : IScenario
             caster.CastFromHelper(Actions.FallOfFaithSinsmite, holder, at: new Placement(holder.Position, 0f));
             return;
         }
+        // Cast at the holder's spot rather than at a player: the client draws the cone at the cast
+        // target's position along the helper's facing, so a player target moves or misaims it.
         var aim = NearestTo(holder).FirstOrDefault()?.Position ?? Vector3.Zero;
-        caster.CastFromHelper(Actions.Sinblaze, holder, at: new Placement(holder.Position, 0f).Face(aim));
+        caster.CastFromHelper(Actions.SinblazeHeldBy(holder), holder.Position, at: new Placement(holder.Position, 0f).Face(aim));
     }
 
     // A 120° cone from Sinsmite's holder at each of the three nearest.
@@ -165,6 +168,8 @@ public sealed class FruP1FallOfFaithScenario : IScenario
     private void BurntStrike()
     {
         if (fatebreaker is not { } boss) return;
+        boss.SetTarget(null, follow: false);
+        boss.SetRotation(MathF.PI);
         boss.Cast(state.TowersFire ? ActionId.BurntStrikeFire : ActionId.BurntStrikeLightning, animationLock: 2.1f);
         boss.CastFromHelper(state.TowersFire ? Actions.BurntStrikeFire : Actions.BurntStrikeLightning, at: CentreLine);
         boss.CastFromHelper(state.TowersFire ? Actions.BlastburnTowers : Actions.BurnoutTowers, at: CentreLine);

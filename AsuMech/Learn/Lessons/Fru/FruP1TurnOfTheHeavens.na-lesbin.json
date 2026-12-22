@@ -64,7 +64,7 @@
       "key": {
         "cls": "FruP1TurnOfTheHeavensAi",
         "time": 16.8,
-        "line": 26
+        "line": 32
       },
       "title": "Out of both Burnt Strikes",
       "cue": "Turn of the Heavens and the west Burnt Strike cast",
@@ -76,7 +76,7 @@
       "key": {
         "cls": "FruP1TurnOfTheHeavensAi",
         "time": 20.8,
-        "line": 27
+        "line": 33
       },
       "title": "Sinsmoke groups",
       "cue": "Bound of Faith tethers and Prey on two players",
@@ -88,7 +88,7 @@
       "key": {
         "cls": "FruP1TurnOfTheHeavensAi",
         "time": 24.75,
-        "line": 28
+        "line": 34
       },
       "title": "Hug the north line",
       "cue": "North Burnt Strike goes off",
@@ -100,7 +100,7 @@
       "key": {
         "cls": "FruP1TurnOfTheHeavensAi",
         "time": 29.15,
-        "line": 29
+        "line": 35
       },
       "title": "Stack for Sinsmoke",
       "cue": "Brightfire halos explode",

@@ -1,4 +1,5 @@
 using System.Numerics;
+using AsuMech.Core.Game.Ai;
 using AsuMech.Core.Game.Party;
 using AsuMech.Core.SimObjects;
 using AsuMech.Scenarios;
@@ -16,8 +17,8 @@ public class FruP2LightRampantChainTests
     private const float ChainsGoOnAt = 8.75f;
     private const float ReadChainsAt = ChainsGoOnAt + 0.15f;
 
-    private static readonly int Conga = StratIndex<FruP2LightRampantAi>();
-    private static readonly int Jp = StratIndex<FruP2LightRampantJpAi>();
+    private static readonly int Conga = StratIndex(ai => ai.Name == FruP2LightRampantAi.Layout.Conga.Name);
+    private static readonly int Jp = StratIndex(ai => ai is FruP2LightRampantJpAi);
 
     // A conga ring with MT and R marked, RH two yalms east of its spot and OT a little in. Beside MT
     // the loop starts at SH, runs to RH and then across to OT; beside R it starts at C and keeps to
@@ -133,8 +134,8 @@ public class FruP2LightRampantChainTests
         Assert.That(chains, Does.Contain(Link(weights[0], weights[1])));
     }
 
-    private static int StratIndex<T>() => new FruP2LightRampantScenario().AiStrats
-        .Select((ai, index) => (ai, index)).Single(s => s.ai is T).index;
+    private static int StratIndex(Func<IScenarioAi, bool> strat) => new FruP2LightRampantScenario().AiStrats
+        .Select((ai, index) => (ai, index)).Single(s => strat(s.ai)).index;
 
     private static void Mark(FruP2LightRampantStateOverrides o, PartyRole[] hammers, PartyRole startsBeside)
     {

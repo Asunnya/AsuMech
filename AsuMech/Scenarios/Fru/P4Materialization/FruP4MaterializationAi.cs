@@ -8,10 +8,10 @@ using static AsuMech.Scenarios.Fru.P4Materialization.FruP4MaterializationState;
 
 namespace AsuMech.Scenarios.Fru.P4Materialization;
 
-public sealed class FruP4MaterializationAi : IScenarioAi<FruP4MaterializationState>
+public sealed class FruP4MaterializationAi(string name = "NA", string group = "NA") : IScenarioAi<FruP4MaterializationState>
 {
-    public string Name => "NA";
-    public string Group => "NA";
+    public string Name => name;
+    public string Group => group;
 
     public void Run(FruP4MaterializationState state, SimWorld world)
     {

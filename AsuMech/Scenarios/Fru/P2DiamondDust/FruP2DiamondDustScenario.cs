@@ -20,7 +20,7 @@ public sealed class FruP2DiamondDustScenario : IMultiplayerReplayable
     public bool SupportsMultiplayer => true;
     public float BgmSecondsAtStart => 23.9f;
 
-    public IReadOnlyList<IScenarioAi> AiStrats => [new FruP2DiamondDustAi(), new FruP2DiamondDustJpAi()];
+    public IReadOnlyList<IScenarioAi> AiStrats => [new FruP2DiamondDustAi(FruP2DiamondDustAi.Layout.PartnerSwap), new FruP2DiamondDustJpAi(), new FruP2DiamondDustAi(FruP2DiamondDustAi.Layout.Lpdu)];
 
     public void DrawSettings() => settingsWindow.Draw();
     public object SettingsOverrides => settingsWindow.Overrides;

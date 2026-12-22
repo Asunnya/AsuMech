@@ -10,10 +10,10 @@ using static AsuMech.Scenarios.Fru.P2QuadrupleSlap.FruP2QuadrupleSlapState;
 
 namespace AsuMech.Scenarios.Fru.P2QuadrupleSlap;
 
-public sealed class FruP2QuadrupleSlapAi : IScenarioAi<FruP2QuadrupleSlapState>
+public sealed class FruP2QuadrupleSlapAi(string name, string group) : IScenarioAi<FruP2QuadrupleSlapState>
 {
-    public string Name => "NA · MT invuln";
-    public string Group => "NA";
+    public string Name => name;
+    public string Group => group;
 
     private SimWorld world = null!;
 

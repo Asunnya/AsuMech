@@ -8,13 +8,12 @@ using static AsuMech.Scenarios.Fru.P2MirrorMirror.FruP2MirrorMirrorState;
 
 namespace AsuMech.Scenarios.Fru.P2MirrorMirror;
 
-public sealed class FruP2MirrorMirrorAi : IScenarioAi<FruP2MirrorMirrorState>
+public sealed class FruP2MirrorMirrorAi(FruP2MirrorMirrorAi.Layout layout) : IScenarioAi<FruP2MirrorMirrorState>
 {
-    public string Name => "NA · LesBin";
-    public string Group => "NA";
+    public string Name => layout.Name;
+    public string Group => layout.Group;
 
     private const float BaitDistance = 2.2f;
-    private const float S = 1f / 2.358f;
     private static readonly Vector3 RayStackSpot = new(0, 0, -4);
 
     private FruP2MirrorMirrorState state = null!;
@@ -45,13 +44,7 @@ public sealed class FruP2MirrorMirrorAi : IScenarioAi<FruP2MirrorMirrorState>
             PartyRole.MeleeDpsA => -100,
             _ => 100,
         })
-        : Around(state.Blue, -Vector3.Normalize(state.Blue), role switch
-        {
-            PartyRole.RegenHealer => 78,
-            PartyRole.ShieldHealer => -78,
-            PartyRole.PhysRangedDps => 45,
-            _ => -45,
-        });
+        : Around(state.Blue, -Vector3.Normalize(state.Blue), layout.BlueMirrorKickBaitDegrees(role));
 
     private int RangedRed()
     {
@@ -59,21 +52,18 @@ public sealed class FruP2MirrorMirrorAi : IScenarioAi<FruP2MirrorMirrorState>
         return reds.OrderBy(r => OctantGap(r, state.BlueOctant)).ThenBy(r => (r - state.BlueOctant + 8) % 8).First();
     }
 
+    private int MeleeRed() => state.RedOctants.First(r => r != RangedRed());
+
     private static int OctantGap(int a, int b) => Math.Min((a - b + 8) % 8, (b - a + 8) % 8);
 
     private Vector3? RedMirrorBait(PartyRole role)
     {
-        var ranged = RangedRed();
-        var mine = BaitsWithBoss(role) ? state.RedOctants.First(r => r != ranged) : ranged;
-        var other = state.RedOctants.First(r => r != mine);
+        var mine = BaitsWithBoss(role) ? MeleeRed() : RangedRed();
+        var other = BaitsWithBoss(role) ? RangedRed() : MeleeRed();
         var red = Point(mine, MirrorRadius);
         var inward = -Vector3.Normalize(red);
-        var otherOnTheLeftFacingOut = Vector3.Dot(Point(other, MirrorRadius) - red, Right(inward)) > 0;
-        var leftToRightFacingOut = BaitsWithBoss(role)
-            ? role switch { PartyRole.MainTank => 0, PartyRole.MeleeDpsA => 1, PartyRole.MeleeDpsB => 2, _ => 3 }
-            : role switch { PartyRole.RegenHealer => 0, PartyRole.PhysRangedDps => 1, PartyRole.CasterDps => 2, _ => 3 };
-        float[] middlePairShiftedAwayFromOtherRed = otherOnTheLeftFacingOut ? [75, 0, -40, -75] : [75, 40, 0, -75];
-        return Around(red, inward, middlePairShiftedAwayFromOtherRed[leftToRightFacingOut]);
+        var towardsTheOtherRed = Vector3.Dot(Point(other, MirrorRadius) - red, Right(inward)) > 0 ? 1 : -1;
+        return Around(red, inward, layout.RedMirrorBaitDegrees(role, towardsTheOtherRed));
     }
 
     private static Vector3 Right(Vector3 facing) => new(-facing.Z, 0, facing.X);
@@ -84,30 +74,124 @@ public sealed class FruP2MirrorMirrorAi : IScenarioAi<FruP2MirrorMirrorState>
         return source + BaitDistance * (MathF.Cos(a) * facing + MathF.Sin(a) * Right(facing));
     }
 
-    private static Vector3 FromSim(float north, float east) => new(east * S, 0, -north * S);
-
-    private Vector3? BanishSpot(PartyRole role) => state.Pairs && (int)role < 4
-        ? ClockSpot(role switch
-        {
-            PartyRole.MainTank => PartyRole.PhysRangedDps,
-            PartyRole.OffTank => PartyRole.CasterDps,
-            PartyRole.RegenHealer => PartyRole.MeleeDpsA,
-            _ => PartyRole.MeleeDpsB,
-        })
-        : ClockSpot(role);
-
-    private static Vector3? ClockSpot(PartyRole role) => role switch
-    {
-        PartyRole.MainTank => FromSim(18, 0),
-        PartyRole.OffTank => FromSim(0, 18),
-        PartyRole.RegenHealer => FromSim(0, -18),
-        PartyRole.ShieldHealer => FromSim(-18, 0),
-        PartyRole.MeleeDpsA => FromSim(-12, -12),
-        PartyRole.MeleeDpsB => FromSim(-12, 12),
-        PartyRole.PhysRangedDps => FromSim(12, -12),
-        _ => FromSim(12, 12),
-    };
+    private Vector3? BanishSpot(PartyRole role)
+        => layout.BanishSpot(role, state.Pairs, Point(MeleeRed(), 1), Point(RangedRed(), 1));
 
     private static IAiMove ByRole(Func<PartyRole, Vector3?> at)
         => AiMove.Create(Enum.GetValues<PartyRole>().Select(role => at(role) is { } p ? new Vector2(p.X, p.Z) : (Vector2?)null).ToArray()).NaturalOrder();
+
+    public delegate Vector3 FruP2MirrorMirrorBanishSpot(PartyRole role, bool pairs, Vector3 meleeRed, Vector3 rangedRed);
+
+    public sealed record Layout(
+        string Name,
+        string Group,
+        Func<PartyRole, float> BlueMirrorKickBaitDegrees,
+        Func<PartyRole, int, float> RedMirrorBaitDegrees,
+        FruP2MirrorMirrorBanishSpot BanishSpot)
+    {
+        private const float S = 1f / 2.358f;
+
+        public static Layout LesBin { get; } = new("NA · LesBin", "NA",
+            role => role switch
+            {
+                PartyRole.RegenHealer => 78,
+                PartyRole.ShieldHealer => -78,
+                PartyRole.PhysRangedDps => 45,
+                _ => -45,
+            },
+            MiddlePairShiftedAwayFromTheOtherRed,
+            (role, pairs, _, _) => pairs && (int)role < 4
+                ? ClockSpot(role switch
+                {
+                    PartyRole.MainTank => PartyRole.PhysRangedDps,
+                    PartyRole.OffTank => PartyRole.CasterDps,
+                    PartyRole.RegenHealer => PartyRole.MeleeDpsA,
+                    _ => PartyRole.MeleeDpsB,
+                })
+                : ClockSpot(role));
+
+        public static Layout Lpdu { get; } = new("EU · LPDU", "EU",
+            role => role switch
+            {
+                PartyRole.PhysRangedDps => -78,
+                PartyRole.RegenHealer => -45,
+                PartyRole.ShieldHealer => 45,
+                _ => 78,
+            },
+            (role, towardsTheOtherRed) => role is PartyRole.MainTank or PartyRole.OffTank or PartyRole.MeleeDpsA or PartyRole.MeleeDpsB
+                ? MeleeFanTowardsTheRanged(role, towardsTheOtherRed)
+                : RangedFanAwayFromTheMelee(role, meleeOnGroupTwoSide: towardsTheOtherRed > 0),
+            (role, pairs, meleeRed, rangedRed) => pairs ? PairBetweenTheReds(role, meleeRed, rangedRed) : SpreadBetweenTheReds(role, meleeRed, rangedRed));
+
+        private static float MiddlePairShiftedAwayFromTheOtherRed(PartyRole role, int towardsTheOtherRed)
+        {
+            var leftToRightFacingOut = role switch
+            {
+                PartyRole.MainTank or PartyRole.RegenHealer => 0,
+                PartyRole.MeleeDpsA or PartyRole.PhysRangedDps => 1,
+                PartyRole.MeleeDpsB or PartyRole.CasterDps => 2,
+                _ => 3,
+            };
+            float[] degrees = towardsTheOtherRed > 0 ? [75, 0, -40, -75] : [75, 40, 0, -75];
+            return degrees[leftToRightFacingOut];
+        }
+
+        private static Vector3 FromSim(float north, float east) => new(east * S, 0, -north * S);
+
+        private static Vector3 ClockSpot(PartyRole role) => role switch
+        {
+            PartyRole.MainTank => FromSim(18, 0),
+            PartyRole.OffTank => FromSim(0, 18),
+            PartyRole.RegenHealer => FromSim(0, -18),
+            PartyRole.ShieldHealer => FromSim(-18, 0),
+            PartyRole.MeleeDpsA => FromSim(-12, -12),
+            PartyRole.MeleeDpsB => FromSim(-12, 12),
+            PartyRole.PhysRangedDps => FromSim(12, -12),
+            _ => FromSim(12, 12),
+        };
+
+        private static float MeleeFanTowardsTheRanged(PartyRole role, int towardsRanged) => role switch
+        {
+            PartyRole.MainTank => towardsRanged * 80,
+            PartyRole.MeleeDpsA => 0,
+            PartyRole.MeleeDpsB => -towardsRanged * 45,
+            _ => -towardsRanged * 85,
+        };
+
+        private static float RangedFanAwayFromTheMelee(PartyRole role, bool meleeOnGroupTwoSide) => role switch
+        {
+            PartyRole.PhysRangedDps => -85,
+            PartyRole.CasterDps => 85,
+            PartyRole.RegenHealer => meleeOnGroupTwoSide ? -50 : 0,
+            _ => meleeOnGroupTwoSide ? 0 : 50,
+        };
+
+        private static Vector3 SpreadBetweenTheReds(PartyRole role, Vector3 meleeRed, Vector3 rangedRed)
+        {
+            var (outward, towardsMelee) = role switch
+            {
+                PartyRole.OffTank => (7.7f, 15.8f),
+                PartyRole.MainTank => (12.7f, 9.1f),
+                PartyRole.MeleeDpsB => (2f, 11.6f),
+                PartyRole.MeleeDpsA => (6.3f, 5.1f),
+                PartyRole.ShieldHealer => (4f, -2.7f),
+                PartyRole.CasterDps => (16.1f, -4.6f),
+                PartyRole.RegenHealer => (0.8f, -11f),
+                _ => (7.2f, -17.8f),
+            };
+            return outward * Vector3.Normalize(meleeRed + rangedRed) + towardsMelee * Vector3.Normalize(meleeRed - rangedRed);
+        }
+
+        private static Vector3 PairBetweenTheReds(PartyRole role, Vector3 meleeRed, Vector3 rangedRed)
+        {
+            var (outward, towardsMelee) = role switch
+            {
+                PartyRole.OffTank or PartyRole.MeleeDpsA => (4.8f, 13.7f),
+                PartyRole.MainTank or PartyRole.MeleeDpsB => (9.1f, 6.3f),
+                PartyRole.ShieldHealer or PartyRole.CasterDps => (14.8f, -2.8f),
+                _ => (1.9f, -6.6f),
+            };
+            return outward * Vector3.Normalize(meleeRed + rangedRed) + towardsMelee * Vector3.Normalize(meleeRed - rangedRed);
+        }
+    }
 }

@@ -16,7 +16,7 @@
       "key": {
         "cls": "FruP4DarklitDragonsongAi",
         "time": 2,
-        "line": 32
+        "line": 34
       },
       "title": "Stack in the middle",
       "cue": "The Usurper turns into her dragon form",
@@ -28,7 +28,7 @@
       "key": {
         "cls": "FruP4DarklitDragonsongAi",
         "time": 6.65,
-        "line": 33
+        "line": 35
       },
       "title": "Dodge Akh Rhai into your role quadrant",
       "cue": "Akh Rhai puddles appear under the party",
@@ -40,7 +40,7 @@
       "key": {
         "cls": "FruP4DarklitDragonsongAi",
         "time": 14.5,
-        "line": 34
+        "line": 36
       },
       "title": "Line up for Darklit Dragonsong",
       "cue": "The Akh Rhai puddles finish",
@@ -52,7 +52,7 @@
       "key": {
         "cls": "FruP4DarklitDragonsongAi",
         "time": 24.2,
-        "line": 35
+        "line": 37
       },
       "title": "Chains make the bowtie",
       "cue": "Refulgent Chain links four players",
@@ -64,7 +64,7 @@
       "key": {
         "cls": "FruP4DarklitDragonsongAi",
         "time": 28.2,
-        "line": 36
+        "line": 38
       },
       "title": "One Dark Water north, one south",
       "cue": "The Path of Light cast starts",
@@ -76,7 +76,7 @@
       "key": {
         "cls": "FruP4DarklitDragonsongAi",
         "time": 33.1,
-        "line": 37
+        "line": 39
       },
       "title": "Spread for Spirit Taker",
       "cue": "The Path of Light resolves",
@@ -88,7 +88,7 @@
       "key": {
         "cls": "FruP4DarklitDragonsongAi",
         "time": 35.65,
-        "line": 38
+        "line": 40
       },
       "title": "Stack for Dark Water away from the wing",
       "cue": "Hallowed Wings cast starts: one wing glows",
@@ -100,7 +100,7 @@
       "key": {
         "cls": "FruP4DarklitDragonsongAi",
         "time": 40.6,
-        "line": 40
+        "line": 42
       },
       "title": "Bait Somber Dance far",
       "cue": "Hallowed Wings resolves",
@@ -112,7 +112,7 @@
       "key": {
         "cls": "FruP4DarklitDragonsongAi",
         "time": 42.4,
-        "line": 41
+        "line": 43
       },
       "title": "Group up north and south",
       "cue": "The Dark Water stacks resolve",
@@ -124,7 +124,7 @@
       "key": {
         "cls": "FruP4DarklitDragonsongAi",
         "time": 45,
-        "line": 42
+        "line": 44
       },
       "title": "Take the close hit too",
       "cue": "Somber Dance's first slam hits",
@@ -136,7 +136,7 @@
       "key": {
         "cls": "FruP4DarklitDragonsongAi",
         "time": 50.15,
-        "line": 43
+        "line": 45
       },
       "title": "Akh Morn: MT solo, party stacks",
       "cue": "Somber Dance resolves",
@@ -153,7 +153,7 @@
       "key": {
         "cls": "FruP4DarklitDragonsongAi",
         "time": 61.1,
-        "line": 44
+        "line": 46
       },
       "title": "Stack for Morn Afah",
       "cue": "Morn Afah cast starts",

@@ -8,15 +8,15 @@ using static AsuMech.Scenarios.Fru.P3UltimateRelativity.FruP3UltimateRelativityS
 
 namespace AsuMech.Scenarios.Fru.P3UltimateRelativity;
 
-public sealed class FruP3UltimateRelativityAi : IScenarioAi<FruP3UltimateRelativityState>
+public sealed class FruP3UltimateRelativityAi(FruP3UltimateRelativityAi.Layout priority) : IScenarioAi<FruP3UltimateRelativityState>
 {
-    public string Name => "NA";
-    public string Group => "NA";
+    public string Name => priority.Name;
+    public string Group => priority.Group;
 
     private const float S = 1f / 2.358f;
 
-    private static readonly PartyRole[] DpsPriority = [PartyRole.CasterDps, PartyRole.PhysRangedDps, PartyRole.MeleeDpsA, PartyRole.MeleeDpsB];
-    private static readonly PartyRole[] SupportPriority = [PartyRole.ShieldHealer, PartyRole.RegenHealer, PartyRole.MainTank, PartyRole.OffTank];
+    public FruP3UltimateRelativityAi() : this(Layout.Na) { }
+    public static FruP3UltimateRelativityAi Lpdu => new(Layout.Lpdu);
 
     private FruP3UltimateRelativityState state = null!;
 
@@ -60,17 +60,17 @@ public sealed class FruP3UltimateRelativityAi : IScenarioAi<FruP3UltimateRelativ
         var debuff = state.Debuff(role);
         return debuff switch
         {
-            RelativityDebuff.ShortDps => IsWestOfPair(role, DpsPriority) ? 5 : 3,
+            RelativityDebuff.ShortDps => IsWestOfPair(role, priority.ShortDpsWestFirst) ? 5 : 3,
             RelativityDebuff.ShortSupport => 0,
             RelativityDebuff.MediumDps => 2,
             RelativityDebuff.MediumSupport => 6,
-            RelativityDebuff.LongSupport => IsWestOfPair(role, SupportPriority) ? 7 : 1,
+            RelativityDebuff.LongSupport => IsWestOfPair(role, priority.LongSupportWestFirst) ? 7 : 1,
             _ => 4,
         };
     }
 
-    private bool IsWestOfPair(PartyRole role, PartyRole[] priority)
-        => priority.First(r => state.Debuff(r) == state.Debuff(role)) == role;
+    private bool IsWestOfPair(PartyRole role, PartyRole[] westFirst)
+        => westFirst.First(r => state.Debuff(r) == state.Debuff(role)) == role;
 
     private Vector3 Direction(PartyRole role) => state.Direction(Clock(role));
     private Vector3 At(PartyRole role, float radius) => Direction(role) * radius;
@@ -98,4 +98,15 @@ public sealed class FruP3UltimateRelativityAi : IScenarioAi<FruP3UltimateRelativ
 
     private static IAiMove ByRole(Func<PartyRole, Vector3?> at)
         => AiMove.Create(Enum.GetValues<PartyRole>().Select(role => at(role) is { } p ? new Vector2(p.X, p.Z) : (Vector2?)null).ToArray()).NaturalOrder();
+
+    public sealed record Layout(string Name, string Group, PartyRole[] ShortDpsWestFirst, PartyRole[] LongSupportWestFirst)
+    {
+        public static readonly Layout Na = new("NA", "NA",
+            [PartyRole.CasterDps, PartyRole.PhysRangedDps, PartyRole.MeleeDpsA, PartyRole.MeleeDpsB],
+            [PartyRole.ShieldHealer, PartyRole.RegenHealer, PartyRole.MainTank, PartyRole.OffTank]);
+
+        public static readonly Layout Lpdu = new("EU · LPDU", "EU",
+            [PartyRole.PhysRangedDps, PartyRole.MeleeDpsA, PartyRole.MeleeDpsB, PartyRole.CasterDps],
+            [PartyRole.RegenHealer, PartyRole.MainTank, PartyRole.OffTank, PartyRole.ShieldHealer]);
+    }
 }

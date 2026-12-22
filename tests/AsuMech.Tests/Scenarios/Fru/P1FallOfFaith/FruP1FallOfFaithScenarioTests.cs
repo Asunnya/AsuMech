@@ -50,6 +50,14 @@ public class FruP1FallOfFaithScenarioTests
             .TeleportAt(18.8f, to: new(12, 8))
             .ShouldKill(ActionId.Sinblaze, MeleeDpsB, CasterDps, OffTank);
 
+    // SH stands on M2 behind the cone, C in front: the stack is M2, C and OT, one short.
+    [Test]
+    public void SinblazeHitsItsHolderNotWhoeverStandsOnThem()
+        => Faith(ShieldHealer)
+            .MoveBotAt(18.8f, CasterDps, to: new(5.7f, 0))
+            .TeleportAt(18.8f, to: new(5.1f, 0))
+            .ShouldKill(ActionId.Sinblaze, MeleeDpsB, CasterDps, OffTank);
+
     [Test]
     public void StandingOnTheCentreLineDies()
         => Faith(RegenHealer)
