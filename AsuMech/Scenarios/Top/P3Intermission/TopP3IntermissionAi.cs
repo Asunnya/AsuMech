@@ -22,7 +22,7 @@ public sealed class TopP3IntermissionAi(TopP3IntermissionAi.Layout layout, bool 
         float[] SpreadHomes, float[] PairHomes,
         Exit Spreads, Exit Stacks, Exit Unmarked,
         float CrossingDeparture = 0f, float UnhurriedDeparture = 0f,
-        float CountOffStep = 0f);
+        float SpreadCountOffStep = 0f, float StackCountOffStep = 0f);
 
     private const float MovePrompt = 0.3f;
 
@@ -80,7 +80,7 @@ public sealed class TopP3IntermissionAi(TopP3IntermissionAi.Layout layout, bool 
         ai.Automarker(29.5f, () => new Dictionary<PartyRole, Sign>());
     }
 
-    private bool CountsOffWithoutMarkers => !automarkers && layout.CountOffStep != 0f;
+    private bool CountsOffWithoutMarkers => !automarkers && (layout.SpreadCountOffStep != 0f || layout.StackCountOffStep != 0f);
 
     private float LeaveTheConga(Plan plan)
     {
@@ -93,7 +93,7 @@ public sealed class TopP3IntermissionAi(TopP3IntermissionAi.Layout layout, bool 
     {
         foreach (var role in layout.Conga)
         {
-            var step = state.Spreads.Contains(role) ? -layout.CountOffStep : state.Stacks.Contains(role) ? layout.CountOffStep : 0f;
+            var step = state.Spreads.Contains(role) ? -layout.SpreadCountOffStep : state.Stacks.Contains(role) ? layout.StackCountOffStep : 0f;
             if (step == 0f) continue;
             var spot = planned[role] + new Vector2(0f, step);
             ai.Move(CountOffAt, () => AiMove.Single(role, spot));
@@ -218,7 +218,7 @@ public sealed class TopP3IntermissionAi(TopP3IntermissionAi.Layout layout, bool 
         SpreadHomes: [270f, 330f, 30f, 90f], PairHomes: [204f, 156f],
         Spreads: new Exit(10.5f), Stacks: new Exit(11.1f), Unmarked: new Exit(12.9f),
         CrossingDeparture: 0.5f, UnhurriedDeparture: 2f,
-        CountOffStep: 1.5f);
+        SpreadCountOffStep: 3.3f, StackCountOffStep: 2.7f);
 
     public static readonly Layout Lpdu = new(
         "LPDU",
