@@ -17,9 +17,9 @@ internal static class RunState
     public static bool Live(Game game)
         => game.Status is SessionStatus.Running or SessionStatus.RunningWithMistake or SessionStatus.Failed;
 
-    // Only the player's own Start, so a restore holds through loops and chained parts.
-    public static bool MinimizesOnStart(bool setting, bool startedByLoop, bool minimized)
-        => setting && !startedByLoop && !minimized;
+    // Only the stay's first start: a window restored after it stays restored until the player leaves.
+    public static bool MinimizesOnStart(bool setting, bool firstStartOfStay, bool minimized)
+        => setting && firstStartOfStay && !minimized;
 
     public static bool IsFailed(SessionStatus status)
         => status is SessionStatus.Failed or SessionStatus.Frozen or SessionStatus.CompletedFailed;

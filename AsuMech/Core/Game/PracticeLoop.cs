@@ -13,7 +13,6 @@ public sealed class PracticeLoop
     private RunScenarioParams? lastRun;
     private RunScenarioParams? firstRun;
     private IScenario? lastScenario;
-    private RunScenarioParams? ownStart;
     private bool autoRestart;
     private bool runToEnd;
     private bool wholePhase;
@@ -50,9 +49,6 @@ public sealed class PracticeLoop
         return played.Scenario.ContinuesIntoNextPart ? FightChain.Next(game.Catalog.PartsOf(played.Scenario), played) : null;
     }
     public int Streak { get; private set; }
-
-    // A restart or a chain going on to its next scenario, not a Start the player gave.
-    public bool StartedItself(RunScenarioParams p) => ReferenceEquals(p, ownStart);
 
     // Run to end is about to start the fight's next scenario, before it is set up.
     public event Action<RunScenarioParams>? Advancing;
@@ -100,7 +96,6 @@ public sealed class PracticeLoop
         {
             Whole(next.Scenario);
             Advancing?.Invoke(next);
-            ownStart = next;
             game.StartScenario(next);
             return;
         }
@@ -113,7 +108,7 @@ public sealed class PracticeLoop
         }
         // A part that went on into the next one restarts from where it began.
         if (AutoRestart && firstRun is { } p)
-            game.StartScenario(ownStart = Restart(p));
+            game.StartScenario(Restart(p));
     }
 
     // The run kept the seed it was zoned in with; a restart rolls the mechanic again.

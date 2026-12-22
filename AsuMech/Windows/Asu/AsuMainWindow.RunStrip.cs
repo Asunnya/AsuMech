@@ -21,6 +21,7 @@ public sealed partial class AsuMainWindow
     private DateTime runStartedAt;
     private TimeSpan runElapsed;
     private bool expandedDuringRun;
+    private readonly StayStarts stayStarts = new();
     private float stripRightWidth;
     private readonly HashSet<IScenario> clearedThisSession = [];
 
@@ -28,7 +29,7 @@ public sealed partial class AsuMainWindow
     {
         runStartedAt = DateTime.UtcNow;
         runElapsed = TimeSpan.Zero;
-        if (RunState.MinimizesOnStart(Plugin.Config.MinimizeWhenFightStarts, Plugin.Practice.StartedItself(p), minimized)) minimized = true;
+        if (RunState.MinimizesOnStart(Plugin.Config.MinimizeWhenFightStarts, stayStarts.Start(), minimized)) minimized = true;
     }
 
     private void OnRunFinished(bool clean)

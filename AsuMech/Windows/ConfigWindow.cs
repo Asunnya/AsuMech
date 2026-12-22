@@ -141,7 +141,7 @@ public class ConfigWindow : Window, IDisposable
                 configuration.Save();
             }
             if (ImGui.IsItemHovered())
-                ImGui.SetTooltip("When you start a run, the main window shrinks to one line, as if you had pressed Minimize.\nLoop restarts and parts that go on into the next leave it as you have it.");
+                ImGui.SetTooltip("When you start a run, the main window shrinks to one line, as if you had pressed Minimize.\nOnly the first start after entering the arena: later starts there leave it as you have it.");
         }
 
         var suppressBgm = configuration.SuppressBgm;

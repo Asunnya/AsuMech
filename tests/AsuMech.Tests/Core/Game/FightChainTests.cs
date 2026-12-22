@@ -137,22 +137,6 @@ public class FightChainTests
         Assert.That(started, Is.EqualTo(parts.Where(s => s.AiStrats.Count > 0 && s.InWholeRun).Select(s => s.Name).ToList()));
     }
 
-    [Test]
-    public void OnlyTheFirstStartOfAWholePhaseIsThePlayers()
-    {
-        var picked = SplitPhases().First();
-        var byLoop = new List<bool>();
-        var run = ScenarioRun.Execute(picked.GetType(), 0, 1, new ScenarioRunOptions
-        {
-            WholePhase = true,
-            PlayerRole = PartyRole.MainTank,
-            StartedByLoop = (_, loop) => byLoop.Add(loop),
-        });
-        Assert.That(run.Passed, run.ToString());
-        Assert.That(byLoop.Count, Is.GreaterThan(1));
-        Assert.That(byLoop, Is.EqualTo(byLoop.Select((_, i) => i > 0).ToList()));
-    }
-
     private static IEnumerable<IScenario> SplitPhases()
         => Catalog.Zones.SelectMany(Catalog.PhaseGroupsOf).Where(g => g.Count > 1).Select(g => g.Last(s => s.AiStrats.Count > 0 && s.InWholeRun));
 

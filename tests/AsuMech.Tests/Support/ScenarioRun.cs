@@ -33,9 +33,6 @@ internal sealed record ScenarioRunOptions
     // Every scenario a Run to end started, in order.
     public Action<IScenario>? Started { get; init; }
 
-    // Every start with whether the PracticeLoop gave it rather than the first Start.
-    public Action<RunScenarioParams, bool>? StartedByLoop { get; init; }
-
     // The fake game as the run ended, before it's torn down.
     public Action<FakeGame>? Finished { get; init; }
 
@@ -147,13 +144,12 @@ internal sealed record ScenarioRun(
             game.ZoneIn(scenario.Phase.Zone, SessionMode.Local);
             var start = new RunScenarioParams(scenario, new LocalPartyProvider { RoleOverride = role }, strat, 0, seed);
             RunScenarioParams? current = null;
-            PracticeLoop? practice = null;
             game.RunStarted += (p, _) =>
             {
                 current = p;
                 options.Started?.Invoke(p.Scenario);
-                options.StartedByLoop?.Invoke(p, practice?.StartedItself(p) ?? false);
             };
+            PracticeLoop? practice = null;
             if (options.RunToEnd || options.WholePhase || scenario.ContinuesIntoNextPart)
             {
                 practice = new PracticeLoop(game) { RunToEnd = options.RunToEnd, WholePhase = options.WholePhase };

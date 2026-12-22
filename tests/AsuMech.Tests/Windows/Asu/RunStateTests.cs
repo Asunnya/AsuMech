@@ -5,11 +5,40 @@ namespace AsuMech.Tests.Windows.Asu;
 
 public class RunStateTests
 {
-    [TestCase(true, false, false, true, TestName = "The player's start minimizes an expanded window")]
-    [TestCase(false, false, false, false, TestName = "Setting off never minimizes")]
-    [TestCase(true, true, false, false, TestName = "A loop restart leaves a restored window restored")]
-    [TestCase(true, false, true, false, TestName = "An already minimized window is left alone")]
-    [TestCase(true, true, true, false, TestName = "A loop restart while minimized changes nothing")]
-    public void MinimizesOnlyOnThePlayersOwnStart(bool setting, bool startedByLoop, bool minimized, bool expected)
-        => Assert.That(RunState.MinimizesOnStart(setting, startedByLoop, minimized), Is.EqualTo(expected));
+    [TestCase(true, true, false, true, TestName = "The stay's first start minimizes an expanded window")]
+    [TestCase(false, true, false, false, TestName = "Setting off never minimizes")]
+    [TestCase(true, false, false, false, TestName = "A later start leaves a restored window restored")]
+    [TestCase(true, true, true, false, TestName = "An already minimized window is left alone")]
+    public void MinimizesOnlyOnTheFirstStartOfAStay(bool setting, bool firstStartOfStay, bool minimized, bool expected)
+        => Assert.That(RunState.MinimizesOnStart(setting, firstStartOfStay, minimized), Is.EqualTo(expected));
+
+    [Test]
+    public void RestartAfterThePlayerRestoredDoesNotMinimize()
+    {
+        var stay = new StayStarts();
+        stay.Tick(inInstance: true);
+        Assert.That(RunState.MinimizesOnStart(true, stay.Start(), minimized: false), Is.True);
+        stay.Tick(inInstance: true);
+        Assert.That(RunState.MinimizesOnStart(true, stay.Start(), minimized: false), Is.False);
+    }
+
+    [Test]
+    public void SecondStartInTheSameStayDoesNotMinimize()
+    {
+        var stay = new StayStarts();
+        Assert.That(stay.Start(), Is.True);
+        stay.Tick(inInstance: true);
+        Assert.That(stay.Start(), Is.False);
+        Assert.That(stay.Start(), Is.False);
+    }
+
+    [Test]
+    public void FirstStartOfANewStayMinimizesAgain()
+    {
+        var stay = new StayStarts();
+        stay.Start();
+        stay.Tick(inInstance: false);
+        stay.Tick(inInstance: true);
+        Assert.That(RunState.MinimizesOnStart(true, stay.Start(), minimized: false), Is.True);
+    }
 }
