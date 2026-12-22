@@ -71,4 +71,12 @@ public class M12sReplication2BananaCodexAiTests
             .Overrides<M12sReplication2StateOverrides>(o => o.PlayerSpot = 7)
             .TeleportAt(Scenario.ReplayAt[2] - 0.3f, to: new Vector2(-15f, 0f))
             .ShouldKill(ActionId.FirefallSplashReplay, MainTank);
+
+    // The first Firefall line-up spot on the wall is inside the west clone's replay.
+    [Test]
+    public void TheFirstWallSpotIsTooCloseForTheReplay()
+        => Negative<Scenario>(MainTank, BananaCodex)
+            .Overrides<M12sReplication2StateOverrides>(o => o.PlayerSpot = 7)
+            .TeleportAt(Scenario.ReplayAt[2] - 0.3f, to: new Vector2(-16.6f, -1.9f))
+            .ShouldKill(ActionId.FirefallSplashReplay, MainTank);
 }

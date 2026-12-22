@@ -16,7 +16,7 @@
       "key": {
         "cls": "M12sReplication2BananaCodexAi",
         "time": 0.3,
-        "line": 50
+        "line": 52
       },
       "title": "Gather south of the boss",
       "cue": "Lindwurm appears",
@@ -28,7 +28,7 @@
       "key": {
         "cls": "M12sReplication2BananaCodexAi",
         "time": 29.37,
-        "line": 51
+        "line": 53
       },
       "title": "Grab your tether",
       "cue": "Six lindschrat appear around the boss",
@@ -40,11 +40,11 @@
       "key": {
         "cls": "M12sReplication2BananaCodexAi",
         "time": 39.59,
-        "line": 52
+        "line": 54
       },
       "title": "Line up for Firefall Splash",
       "cue": "Firefall Splash cast starts",
-      "rule": "Boss tether stands on D so Lindwurm lands in the west. Defamations go out to A (north) or C (south), the untethered player stays on the east wall. Cones and stacks line up on the west wall, northern clones on the north half and southern clones on the south half, stacks nearest the middle of the wall and cones further out.",
+      "rule": "Boss tether stands on D so Lindwurm lands in the west. Defamations go out past A (north) or C (south), close to the wall; the untethered player stands near the east wall, past B. Cones and stacks line up on the west wall, northern clones on the north half and southern clones on the south half, stacks nearest the middle of the wall and cones further out.",
       "tolerance": 2.0,
       "skip": false
     },
@@ -52,11 +52,11 @@
       "key": {
         "cls": "M12sReplication2BananaCodexAi",
         "time": 47.7,
-        "line": 53
+        "line": 55
       },
       "title": "Light party stacks",
       "cue": "Mana Burst resolves",
-      "rule": "Two stacks east of the boss: the northern clones plus the boss tether stack north-west on their stack holder, the southern clones plus the untethered player stack south-west on theirs. Cones stand on the boss side of their stack, inside the boss ring, and face Lindwurm so the cone goes through it and out the back.",
+      "rule": "Two stacks east of the boss: the northern clones plus the boss tether stack on their stack holder between marker 4 and the boss, the southern clones plus the untethered player stack between marker 3 and the boss. Cones stand on the boss side of their stack, inside the boss ring, and face Lindwurm so the cone goes through it and out the back.",
       "tolerance": 1.5,
       "skip": false
     },
@@ -64,7 +64,7 @@
       "key": {
         "cls": "M12sReplication2BananaCodexAi",
         "time": 54.960003,
-        "line": 55
+        "line": 57
       },
       "title": "Get behind the kick",
       "cue": "Hemorrhagic Projection resolves",
@@ -76,7 +76,7 @@
       "key": {
         "cls": "M12sReplication2BananaCodexAi",
         "time": 58.82,
-        "line": 56
+        "line": 58
       },
       "title": "Netherwrath spots",
       "cue": "Snaking Kick resolves",
@@ -88,11 +88,11 @@
       "key": {
         "cls": "M12sReplication2BananaCodexAi",
         "time": 78.57,
-        "line": 57
+        "line": 59
       },
       "title": "Proteans or first clone stack",
       "cue": "Timeless Spite resolves",
-      "rule": "Cones and stacks go back to their Firefall spots on the west wall for the protean replay, clear of the west clone itself. Defamations, the boss tether and the untethered player run to the south-west clone and share its stack.",
+      "rule": "Cones and stacks go back to the west wall for the protean replay, in the same order but right against the wall: the west clone replays Firefall Splash, so stay more than 5 yalms from it. Defamations, the boss tether and the untethered player run to the south-west clone and share its stack.",
       "tolerance": 2.0,
       "skip": false
     },
@@ -100,7 +100,7 @@
       "key": {
         "cls": "M12sReplication2BananaCodexAi",
         "time": 82.71001,
-        "line": 58
+        "line": 60
       },
       "title": "Second clone stack",
       "cue": "Heavy Slam resolves",
@@ -112,7 +112,7 @@
       "key": {
         "cls": "M12sReplication2BananaCodexAi",
         "time": 91.14,
-        "line": 59
+        "line": 61
       },
       "title": "Regroup",
       "cue": "Heavy Slam resolves",

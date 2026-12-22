@@ -25,12 +25,14 @@ public sealed class M12sReplication2BananaCodexAi : IScenarioAi<M12sReplication2
     private static readonly Vector2 WaitSouthOfTheBoss = new(0f, 4f);
     private static readonly Vector2 BossTetherWestOfTheBoss = new(-1.5f, 0f);
     public static readonly Vector2 BossLandsOnD = new(-10f, 0f);
-    private static readonly Vector2 NothingOnB = new(18.8f, 0f);
-    private static readonly Vector2 DefamationOnANorth = new(0f, -18.8f);
-    private static readonly Vector2 InnerStackOnTheWestWallNorth = new(-19.3f, -2.5f);
-    private static readonly Vector2 OuterConeOnTheWestWallNorth = new(-17.5f, -6f);
-    public static readonly Vector2 StackOnFourNorthwest = new(-6.17f, -6.17f);
-    private static readonly Vector2 ConeInsideTheBossRingNorth = new(-7f, -3.8f);
+    private static readonly Vector2 NothingOnTheEastWall = new(16.9f, 0f);
+    private static readonly Vector2 DefamationOutPastANorth = new(0f, -18.8f);
+    private static readonly Vector2 InnerStackOnTheWestWallNorth = new(-16.6f, -1.9f);
+    private static readonly Vector2 OuterConeOnTheWestWallNorth = new(-16.2f, -5.8f);
+    private static readonly Vector2 InnerProteanClearOfTheWestCloneNorth = new(-19.3f, -2.5f);
+    private static readonly Vector2 OuterProteanClearOfTheWestCloneNorth = new(-17.5f, -6f);
+    public static readonly Vector2 StackBetweenFourAndTheBossNorth = new(-4.9f, -4.3f);
+    private static readonly Vector2 ConeInsideTheBossRingNorth = new(-6.2f, -3.7f);
     private static readonly Vector2 BehindTheKickNorth = new(-9.5f, -5f);
     private static readonly Vector2 StackOnTheInnerRingNorth = new(-8.6f, -3.2f);
     private static readonly Vector2 ConeAtMaxMeleeNorth = new(-9.8f, -6.8f);
@@ -50,7 +52,7 @@ public sealed class M12sReplication2BananaCodexAi : IScenarioAi<M12sReplication2
         ai.Move(0.3f, () => ByRole(role => WaitSouthOfTheBoss + Spread(role, 1.5f)));
         ai.Move(BossClonesShowAt + 0.1f, () => ByRole(TakeYourTether), jitter: 0f, sprint: true);
         ai.Move(TethersLockAt + 0.2f, () => ByRole(LineUpForFirefall), arrivalTime: JumpAt - 0.4f);
-        ai.Move(ManaBurstAt + 0.2f, () => ByRole(StackOnThreeOrFour));
+        ai.Move(ManaBurstAt + 0.2f, () => ByRole(StackBetweenThreeOrFourAndTheBoss));
         world.Events.Add(ProjectionAt - 0.5f, LookAtTheBoss);
         ai.Move(ProjectionAt + 0.15f, () => ByRole(role => BehindTheKick() + Spread(role, 1f)), sprint: true);
         ai.Move(SnakingKickCastAt + SnakingKickResolves + 0.3f, () => ByRole(BaitNetherwrath), jitter: 0f);
@@ -85,7 +87,7 @@ public sealed class M12sReplication2BananaCodexAi : IScenarioAi<M12sReplication2
     {
         var job = JobOf(role);
         if (job == Job.Boss) return BossTetherWestOfTheBoss;
-        if (job == Job.Nothing) return NothingOnB;
+        if (job == Job.Nothing) return NothingOnTheEastWall;
         var mechanic = MechanicOf(job)!.Value;
         var search = GrabsClockwise(job) ? ClockwiseFromD : CounterClockwiseFromD;
         var clone = search.First(i => state.CloneMechanics[i] == mechanic);
@@ -99,21 +101,21 @@ public sealed class M12sReplication2BananaCodexAi : IScenarioAi<M12sReplication2
         return job switch
         {
             Job.Boss => BossLandsOnD,
-            Job.Nothing => NothingOnB,
+            Job.Nothing => NothingOnTheEastWall,
             Job.ConeClockwise or Job.ConeCounterClockwise => OnYourStack(OuterConeOnTheWestWallNorth, job),
             Job.StackClockwise or Job.StackCounterClockwise => OnYourStack(InnerStackOnTheWestWallNorth, job),
-            _ => OnYourStack(DefamationOnANorth, job),
+            _ => OnYourStack(DefamationOutPastANorth, job),
         };
     }
 
-    private Vector2? StackOnThreeOrFour(PartyRole role)
+    private Vector2? StackBetweenThreeOrFourAndTheBoss(PartyRole role)
     {
         var job = JobOf(role);
         return job switch
         {
-            Job.StackClockwise or Job.StackCounterClockwise => OnYourStack(StackOnFourNorthwest, job),
+            Job.StackClockwise or Job.StackCounterClockwise => OnYourStack(StackBetweenFourAndTheBossNorth, job),
             Job.ConeClockwise or Job.ConeCounterClockwise => OnYourStack(ConeInsideTheBossRingNorth, job),
-            _ => OnYourStack(StackOnFourNorthwest, job) + Spread(role, 1f),
+            _ => OnYourStack(StackBetweenFourAndTheBossNorth, job) + Spread(role, 1f),
         };
     }
 
@@ -146,7 +148,12 @@ public sealed class M12sReplication2BananaCodexAi : IScenarioAi<M12sReplication2
     private Vector2? ProteansOrFirstCloneStack(PartyRole role)
     {
         var job = JobOf(role);
-        return TakesTheProteans(job) ? LineUpForFirefall(role) : SouthwestCloneStack + Spread(role, 1f);
+        return job switch
+        {
+            Job.ConeClockwise or Job.ConeCounterClockwise => OnYourStack(OuterProteanClearOfTheWestCloneNorth, job),
+            Job.StackClockwise or Job.StackCounterClockwise => OnYourStack(InnerProteanClearOfTheWestCloneNorth, job),
+            _ => SouthwestCloneStack + Spread(role, 1f),
+        };
     }
 
     private static Vector2 Spread(PartyRole role, float radius)

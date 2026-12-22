@@ -33,10 +33,17 @@ public class M12sWaymarksTests
     }
 
     [Test]
-    public void BananaCodexLandsTheBossOnDAndStacksOnFour()
+    public void BananaCodexLandsTheBossOnD()
+        => Assert.That(Vector2.Distance(M12sReplication2BananaCodexAi.BossLandsOnD, Marker(WaymarkSlot.D)), Is.LessThan(0.01f));
+
+    // The light party stack sits inside Four, nearer the middle than the marker itself.
+    [Test]
+    public void BananaCodexStacksBetweenFourAndTheMiddle()
     {
-        Assert.That(Vector2.Distance(M12sReplication2BananaCodexAi.BossLandsOnD, Marker(WaymarkSlot.D)), Is.LessThan(0.01f));
-        Assert.That(Vector2.Distance(M12sReplication2BananaCodexAi.StackOnFourNorthwest, Marker(WaymarkSlot.Four)), Is.LessThan(0.01f));
+        var stack = M12sReplication2BananaCodexAi.StackBetweenFourAndTheBossNorth;
+        var four = Marker(WaymarkSlot.Four);
+        Assert.That(stack.Length(), Is.LessThan(four.Length()));
+        Assert.That(Vector2.Dot(Vector2.Normalize(stack), Vector2.Normalize(four)), Is.GreaterThan(0.95f));
     }
 
     [TestCase(0)]
