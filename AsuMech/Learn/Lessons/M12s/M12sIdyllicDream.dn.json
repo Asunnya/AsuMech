@@ -16,7 +16,7 @@
       "key": {
         "cls": "M12sIdyllicDreamAi",
         "time": 0.5,
-        "line": 48
+        "line": 51
       },
       "title": "Ring around the boss",
       "cue": "Lindwurm appears",
@@ -28,22 +28,22 @@
       "key": {
         "cls": "M12sIdyllicDreamAi",
         "time": 52.14,
-        "line": 49
+        "line": 52
       },
-      "title": "Wait in your number's quadrant",
+      "title": "Wait in your number\u0027s quadrant",
       "cue": "The second Replication cast starts",
-      "rule": "The clone that tethered you sets your job and number. N, NE, E and SE clones take a stack tether, S, SW, W and NW clones a defamation; N/S clones are 1, NE/SW 2, E/W 3, SE/NW 4. Wait about 6m out in your number's quadrant: 1 between N and NE, 2 between E and SE, 3 between S and SW, 4 between W and NW.",
-      "tolerance": 2.0,
+      "rule": "The clone that tethered you sets your job and number. N, NE, E and SE clones take a stack tether, S, SW, W and NW clones a defamation; N/S clones are 1, NE/SW 2, E/W 3, SE/NW 4. Wait about 6m out in your number\u0027s quadrant: 1 between N and NE, 2 between E and SE, 3 between S and SW, 4 between W and NW.",
+      "tolerance": 2,
       "skip": false
     },
     {
       "key": {
         "cls": "M12sIdyllicDreamAi",
         "time": 65.700005,
-        "line": 50
+        "line": 53
       },
-      "title": "Grab your boss clone's tether",
-      "cue": "The boss clones' tethers appear",
+      "title": "Grab your boss clone\u0027s tether",
+      "cue": "The boss clones\u0027 tethers appear",
       "rule": "Your quadrant holds one defamation clone and one stack clone: take the tether of your kind by standing next to that lindschrat.",
       "tolerance": 1.5,
       "skip": false
@@ -56,7 +56,7 @@
       },
       "title": "Dodge the remembered cleaves",
       "cue": "Twisted Vision resolves and the tethers lock",
-      "rule": "Go about 12m out on your light party's side (MT, regen, M1, physical ranged west; OT, shield, M2, caster east), on the north or south half away from the clone that showed east-west cones. Tanks and melee stand a step inside the healers and ranged.",
+      "rule": "Go about 12m out on your light party\u0027s side (MT, regen, M1, physical ranged west; OT, shield, M2, caster east), on the north or south half away from the clone that showed east-west cones. Tanks and melee stand a step inside the healers and ranged.",
       "tolerance": 1.5,
       "skip": false
     },
@@ -68,7 +68,7 @@
       },
       "title": "Take your tower spot",
       "cue": "Downfall splits the floor",
-      "rule": "On your light party's platform, tanks and melee take the inner pair of towers, healers and ranged the outer pair. Supports take the north tower on the west platform and the south tower on the east one; DPS the other.",
+      "rule": "On your light party\u0027s platform, tanks and melee take the inner pair of towers, healers and ranged the outer pair. Supports take the north tower on the west platform and the south tower on the east one; DPS the other.",
       "tolerance": 1.5,
       "skip": false
     },
@@ -92,8 +92,8 @@
       },
       "title": "First tethers resolve",
       "cue": "Twisted Vision resolves and the floor comes back",
-      "rule": "The tethers go off in pairs by their clone: N/S, then NE/SW, E/W, SE/NW. Numbers 1 and 2 play north, 3 and 4 south. On a stack pair, the north group stacks on waymark 1 and the south group on waymark 3. On a defamation pair, the north group's holder runs to the east wall and the south group's to the west wall, while everyone else goes far north or far south with their group.",
-      "tolerance": 2.0,
+      "rule": "The tethers go off in pairs by their clone: N/S, then NE/SW, E/W, SE/NW. Numbers 1 and 2 play north, 3 and 4 south. On a stack pair, the north group stacks on waymark 1 and the south group on waymark 3. On a defamation pair, the north group\u0027s holder runs to the east wall and the south group\u0027s to the west wall, while everyone else goes far north or far south with their group.",
+      "tolerance": 2,
       "skip": false
     },
     {
@@ -101,25 +101,25 @@
         "cls": "M12sIdyllicDreamAi",
         "from": 110.45,
         "to": 120.45,
-        "line": 58
+        "line": 61
       },
       "title": "Next three tethers",
-      "rule": "Same for each remaining pair: on a stack, your group stacks on waymark 1 (north) or 3 (south); on a defamation, the holder runs to their wall (north group east, south group west) and the rest go to their group's far edge.",
+      "cue": "The previous tether pair resolves",
+      "rule": "Same for each remaining pair: on a stack, your group stacks on waymark 1 (north) or 3 (south); on a defamation, the holder runs to their wall (north group east, south group west) and the rest go to their group\u0027s far edge.",
       "tolerance": 2.5,
-      "skip": false,
-      "cue": "The previous tether pair resolves"
+      "skip": false
     },
     {
       "key": {
         "cls": "M12sIdyllicDreamAi",
         "time": 125.45,
-        "line": 60
+        "line": 63
       },
       "title": "Soak your tower",
-      "rule": "Go back to your final tower before the floor splits again. Earth and fire: stand in the middle. Doom: stand on its north or south edge, away from the party, so the dark line points out. Wind: stand on the edge facing the arena's middle so the blast throws you onto the other platform.",
+      "cue": "The last defamation resolves",
+      "rule": "Go back to your final tower before the floor splits again. Earth and fire: stand in the middle. Doom: stand on its north or south edge, away from the party, so the dark line points out. Wind: stand on the edge facing the arena\u0027s middle so the blast throws you onto the other platform.",
       "tolerance": 1.5,
-      "skip": false,
-      "cue": "The last defamation resolves"
+      "skip": false
     },
     {
       "key": {
@@ -129,31 +129,31 @@
       },
       "title": "Earth soaker out",
       "cue": "The towers resolve",
-      "rule": "The earth tower soaker steps out to the platform's centre (B or D) before Lindwurm's Stone III. Everyone else holds still; the fire soaker is Hot-blooded and must not move.",
-      "tolerance": 2.0,
+      "rule": "The earth tower soaker steps out to the platform\u0027s centre (B or D) before Lindwurm\u0027s Stone III. Everyone else holds still; the fire soaker is Hot-blooded and must not move.",
+      "tolerance": 2,
       "skip": false
     },
     {
       "key": {
         "cls": "M12sIdyllicDreamAi",
         "time": 139.59999,
-        "line": 62
+        "line": 65
       },
       "title": "Wind soaker lands",
-      "cue": "Lindwurm's Portent on you",
+      "cue": "Lindwurm\u0027s Portent on you",
       "rule": "The wind soaker lands on the other platform and holds its inner edge, just north of the middle, to aim Faraway Portent.",
-      "tolerance": 2.0,
+      "tolerance": 2,
       "skip": false
     },
     {
       "key": {
         "cls": "M12sIdyllicDreamAi",
         "time": 143.2,
-        "line": 65
+        "line": 68
       },
       "title": "Portent spots",
-      "cue": "Lindwurm's Stone III resolves",
-      "rule": "Doom soaker (Nearby Portent, Esuna'd by a healer): inner north corner of your platform. Inner earth or fire soaker: just outside them, to take their line. Outer earth or fire soaker: the outer south part of your platform, to take the line of the wind soaker who left it. The wind soaker stays where it landed.",
+      "cue": "Lindwurm\u0027s Stone III resolves",
+      "rule": "Doom soaker (Nearby Portent, Esuna\u0027d by a healer): inner north corner of your platform. Inner earth or fire soaker: just outside them, to take their line. Outer earth or fire soaker: the outer south part of your platform, to take the line of the wind soaker who left it. The wind soaker stays where it landed.",
       "tolerance": 1.5,
       "skip": false
     },
@@ -183,7 +183,7 @@
         "time": 179.08,
         "line": 67
       },
-      "title": "To the cone clone's platform",
+      "title": "To the cone clone\u0027s platform",
       "cue": "The first reenacted Heavy Slams resolve",
       "rule": "Go to the platform the Snaking Kick clone did not jump to. If its clone fires east-west cones, stand on the north end of the platform; if north-south cones, on its inner edge.",
       "roles": {
@@ -194,7 +194,7 @@
           "rule": "Go to the platform the Snaking Kick clone did not jump to. If its clone fires east-west cones, stand on the south end of the platform; if north-south cones, on its inner edge."
         }
       },
-      "tolerance": 2.0,
+      "tolerance": 2,
       "skip": false
     },
     {
@@ -225,8 +225,8 @@
       },
       "title": "Dodge the tear clone",
       "cue": "The second reenacted Heavy Slams resolve",
-      "rule": "The clone that went into the tear comes back north of the middle with its cones. If they fire east-west, stand in the middle, just south of it; if north-south, stand level with it on your light party's side (west or east).",
-      "tolerance": 2.0,
+      "rule": "The clone that went into the tear comes back north of the middle with its cones. If they fire east-west, stand in the middle, just south of it; if north-south, stand level with it on your light party\u0027s side (west or east).",
+      "tolerance": 2,
       "skip": false
     }
   ],
