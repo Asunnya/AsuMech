@@ -83,9 +83,9 @@
         "time": 44.2,
         "line": 77
       },
-      "title": "3s bait clones out, 2s to dive spots",
+      "title": "3s bait clones out",
       "cue": "Towers soaked",
-      "rule": "The 3s step 4m past their tower toward the wall so the clone aims outward. The 2s go to their dive spots facing east: down arrow north-east, up arrow north-west.",
+      "rule": "The 3s step 4m past their tower toward the wall so the clone aims outward.",
       "tolerance": 2.5,
       "skip": false
     },
@@ -95,9 +95,11 @@
         "time": 44.2,
         "line": 78
       },
-      "title": "After Lashing Wheel resolves",
+      "title": "2s to their dive spots",
+      "cue": "Towers soaked",
+      "rule": "The 2s go to their dive spots facing east: down arrow north-east, up arrow north-west.",
       "tolerance": 2.5,
-      "skip": true
+      "skip": false
     },
     {
       "key": {
@@ -119,7 +121,7 @@
       },
       "title": "2s join the north stack",
       "cue": "Dark Spineshatter Dive hits you",
-      "rule": "After your dive, join the stack north of the centre. The down-arrow 1 soaks the east tower, the up-arrow 1 the west tower.",
+      "rule": "After your dive, join the stack north of the centre.",
       "tolerance": 1.5,
       "skip": false
     },
@@ -129,19 +131,11 @@
         "time": 47.5,
         "line": 83
       },
-      "title": "After Fire Resistance Down II on another player",
+      "title": "1s soak the second towers",
+      "cue": "Dark Spineshatter Dive hits the 2s",
+      "rule": "The down-arrow 1 soaks the east tower, the up-arrow 1 the west tower.",
       "tolerance": 2.5,
-      "skip": true
-    },
-    {
-      "key": {
-        "cls": "DsrP3NidhoggAi",
-        "time": 53.95,
-        "line": 85
-      },
-      "title": "After Fire Resistance Down II on you",
-      "tolerance": 2.5,
-      "skip": true
+      "skip": false
     },
     {
       "key": {
@@ -149,11 +143,23 @@
         "time": 53.95,
         "line": 84
       },
-      "title": "1s bait clones out, 3s to dive spots",
-      "tolerance": 2.5,
-      "skip": false,
+      "title": "1s bait clones out",
       "cue": "Second towers soaked",
-      "rule": "The 1s who soaked east and west step 4m past their tower to aim the clone outward. The 3s go to the inner ring by arrow, facing east: down arrow east, circle south, up arrow west."
+      "rule": "The 1s who soaked east and west step 4m past their tower to aim the clone outward.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "DsrP3NidhoggAi",
+        "time": 53.95,
+        "line": 85
+      },
+      "title": "3s to their dive spots",
+      "cue": "Second towers soaked",
+      "rule": "The 3s go to the inner ring by arrow, facing east: down arrow east, circle south, up arrow west.",
+      "tolerance": 2.5,
+      "skip": false
     },
     {
       "key": {

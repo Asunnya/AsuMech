@@ -47,21 +47,19 @@
     {
       "key": {
         "cls": "FruP3UltimateRelativityAi",
-        "from": 28.6,
-        "to": 49.1,
+        "time": 28.6,
         "line": 43
       },
-      "title": "Next wave: fires out, baiters in",
-      "cue": "The previous lasers finish sweeping",
-      "rule": "Each wave repeats the pattern: the next fires walk out toward their spot, the next laser baiters go to their hourglass (10s fires and a support ice for the second wave, 20s fires for the third) and everyone else holds the middle. 30s fires drop their Return in the middle, where Shadoweye needs it.",
+      "title": "20s fires step out",
+      "cue": "The first lasers go off",
+      "rule": "With a 20s Dark Fire, walk out on your side (support west, DPS east) and stop just short of your hourglass. Everyone else gathers in the middle.",
       "tolerance": 2.5,
       "skip": false
     },
     {
       "key": {
         "cls": "FruP3UltimateRelativityAi",
-        "from": 28.6,
-        "to": 49.1,
+        "time": 28.6,
         "line": 42
       },
       "title": "Back to the middle after your laser",
@@ -84,11 +82,23 @@
       "key": {
         "cls": "FruP3UltimateRelativityAi",
         "time": 34,
-        "line": 32
+        "line": 43
       },
       "title": "10s fires bait the second lasers",
       "cue": "The plain hourglasses start Sinbound Meltdown",
-      "rule": "10s fires and a support with Dark Blizzard go to their hourglass for the second lasers, stepping off to the side it doesn't spin toward; the 20s fires come back in and everyone else waits in the middle.",
+      "rule": "10s fires and a support with Dark Blizzard go to their hourglass for the second lasers, stepping off to the side it doesn't spin toward; the 20s fires come back in and everyone else waits in the middle. 30s fires drop their Return there, where Shadoweye needs it.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "FruP3UltimateRelativityAi",
+        "time": 38.7,
+        "line": 43
+      },
+      "title": "30s fires spread out",
+      "cue": "The second lasers go off",
+      "rule": "With a 30s Dark Fire, go all the way out past your hourglass: supports north-west and north-east, the DPS south. The players who baited the second lasers come back in, and everyone else stacks in the middle for Unholy Darkness.",
       "tolerance": 2.5,
       "skip": false
     },
@@ -102,6 +112,18 @@
       "cue": "The purple-tethered hourglasses start Sinbound Meltdown",
       "rule": "The 20s fires take the purple hourglasses' lasers (support west, DPS east); everyone else waits in the middle. Before the stun, everyone turns to face out toward their own hourglass so Shadoweye looks away from the group.",
       "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "FruP3UltimateRelativityAi",
+        "time": 49.1,
+        "line": 43
+      },
+      "title": "Middle before the stun",
+      "cue": "The last lasers go off",
+      "rule": "The 20s fires leave their hourglass, and everyone waits in the middle for the stun.",
+      "tolerance": 1.5,
       "skip": false
     },
     {
