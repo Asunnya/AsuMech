@@ -26,14 +26,19 @@ public sealed class TeaP2BjCcTollgateAi : IScenarioAi<TeaP2BjCcState>
     private const float LatestStart = 0.4f;
     private const float Scatter = 0.2f;
     private const float EdgeRadius = 18.3f;
+    private const float WallSpot = 18.9f;
     private const float ClearOfDash = 5f;
     private const float EdgeSpacing = 11f;
-    private const float FromMineCentre = 1.2f;
+    private const float TollgateOpens = 97.4f;
+    private const float FromMineCentre = 1.6f;
 
     private static readonly float[] Headings = [0f, 20f, -20f, 40f, -40f, 65f, -65f, 90f, -90f, 125f, -125f];
     private static readonly PartyRole[] Dps = [MeleeDpsA, MeleeDpsB, PhysRangedDps, CasterDps];
     private static readonly PartyRole[] Supports = [MainTank, OffTank, RegenHealer, ShieldHealer];
     private static readonly PartyRole[] ClockwiseFromNorth = [PhysRangedDps, CasterDps, ShieldHealer, MainTank, MeleeDpsB, MeleeDpsA, OffTank, RegenHealer];
+
+    private static readonly Vector2 FirstLightningSpot = new(9f, 4.1f);
+    private static readonly Vector2 SouthOfTheLine = new(0f, 3.7f);
 
     private TeaP2BjCcState state = null!;
     private SimWorld world = null!;
@@ -73,14 +78,14 @@ public sealed class TeaP2BjCcTollgateAi : IScenarioAi<TeaP2BjCcState>
         Go(46.1f, 48.3f, () => [(MainTank, new(-1.1f, 7.2f)), (MeleeDpsA, new(0.3f, 6.9f))]);
         Meet(46.1f, MeleeDpsA, MainTank);
         Go(46.2f, 52f, FirstWaterAndLightning);
-        Go(49.2f, 52f, () => [(MainTank, new(-7.6f, 0f))]);
+        Go(49.2f, 52f, MainTankBackWestAndHisPartnerOut);
         Go(53.7f, 57f, BackSouthOrToTheWalls);
         Go(55.6f, 60f, IntoTheSouthSector);
-        Go(61.9f, 63.4f, () => [(RegenHealer, new(-13.2f, 0f)), (ShieldHealer, new(13.2f, 0f))]);
+        Go(61.9f, 63.4f, () => [(RegenHealer, new(-13.1f, 0f)), (ShieldHealer, new(13.1f, 0f))]);
         world.Events.Add(63.67f, SeeTheMinefields);
         Go(63.9f, 68f, EnumerationsAndIce);
         Go(65.0f, 68f, FlexMeleeIntoTheirSide);
-        Go(66.9f, 68.5f, () => TankMine(OtherTank(state.IceTank)));
+        Go(67.2f, 68.7f, () => TankMine(OtherTank(state.IceTank)));
         Go(69.0f, 71.5f, () => TankMine(state.IceTank));
         Go(69.2f, 71f, () => TankPassSpot(OtherTank(state.IceTank)));
         Go(71.2f, 73.2f, () => TankPassSpot(state.IceTank));
@@ -90,15 +95,20 @@ public sealed class TeaP2BjCcTollgateAi : IScenarioAi<TeaP2BjCcState>
         Go(83.5f, 87.3f, () =>
         [
             (MainTank, WestOfCruiseChaser()), (PhysRangedDps, new(-17.4f, -2.1f)), (MeleeDpsA, new(-14.1f, -2.1f)),
-            (CasterDps, new(-17.4f, 1.7f)), (MeleeDpsB, new(-14.1f, 1.7f)),
         ]);
+        Go(84.1f, 87.5f, () => [(CasterDps, new(-17.4f, 1.7f)), (MeleeDpsB, new(-14.1f, 1.7f))]);
         Go(83.6f, 87f, () => [(ShieldHealer, new(14f, 1.5f))]);
         Go(87.9f, 91f, () => [(OffTank, SouthOfBruteJustice()), (RegenHealer, new(0f, -9.8f))]);
         Go(92.4f, 95f, () => [(MainTank, GateSpot(MainTank))]);
         Go(93.2f, 95.5f, () => [(OffTank, GateSpot(OffTank)), (ShieldHealer, GateSpot(ShieldHealer))]);
         Go(104.6f, 110f, ThirdLightningAndTheHealer);
         Go(113.4f, 121f, LineUpBesideTheIce);
-        Pass(113.4f, 124f, JudgmentPairs, partner => LineSpot(partner) + new Vector2(0f, 0.6f));
+        Go(113.4f, 118.5f, () => SouthOfInLine(ShieldHealer));
+        Go(113.9f, 118.5f, () => SouthOfInLine(OffTank));
+        Go(114.4f, 118.5f, () => SouthOfInLine(RegenHealer));
+        Go(114.9f, 118.5f, () => SouthOfInLine(MainTank));
+        Go(117.6f, 119f, () => [(ShieldHealer, LineSpot(ShieldHealer))]);
+        Pass(119.2f, 124f, JudgmentPairs, partner => LineSpot(partner) + new Vector2(0f, 0.6f));
         Go(125.5f, 126.5f, () => [(MainTank, new(0f, -17.4f))]);
         Go(126.7f, 129f, () => [(MainTank, LineSpot(MainTank))]);
         Go(135.6f, 142f, AfterGavel);
@@ -158,28 +168,31 @@ public sealed class TeaP2BjCcTollgateAi : IScenarioAi<TeaP2BjCcState>
     {
         var carrier = state.FirstWater;
         yield return (carrier, new(0f, -12.4f));
-        yield return carrier == RegenHealer ? (ShieldHealer, new(EdgeRadius, 0f)) : (RegenHealer, new(-EdgeRadius, 0f));
+        yield return carrier == RegenHealer ? (ShieldHealer, new(WallSpot, 0f)) : (RegenHealer, new(-WallSpot, 0f));
         yield return (OffTank, new(6.5f, 0f));
-        foreach (var dps in Dps)
-            if (dps == state.FirstLightning) yield return (dps, new(9f, 4.1f));
+        foreach (var dps in Dps.Where(d => d != MeleeDpsA))
+            if (dps == state.FirstLightning) yield return (dps, FirstLightningSpot);
             else if (dps == MeleeDpsB) yield return (dps, new(0.3f, -7.9f));
             else if (dps == PhysRangedDps) yield return (dps, new(-5f, -11.4f));
             else if (dps == CasterDps) yield return (dps, new(5.3f, -11.6f));
     }
 
+    private IEnumerable<(PartyRole, Vector2)> MainTankBackWestAndHisPartnerOut()
+        => [(MainTank, new(-7.3f, 0f)), (MeleeDpsA, state.FirstLightning == MeleeDpsA ? FirstLightningSpot : new(-0.5f, 6.2f))];
+
     private IEnumerable<(PartyRole, Vector2)> BackSouthOrToTheWalls()
     {
-        yield return (RegenHealer, new(-EdgeRadius, 0f));
-        yield return (ShieldHealer, new(EdgeRadius, 0f));
-        yield return (OffTank, new(7.8f, 0f));
+        yield return (RegenHealer, new(-WallSpot, 0f));
+        yield return (ShieldHealer, new(WallSpot, 0f));
+        yield return (OffTank, new(7.3f, 0f));
         yield return (MeleeDpsA, new(-4f, 7f));
         yield return (MeleeDpsB, new(4f, 7f));
-        yield return (PhysRangedDps, state.FirstLightning == PhysRangedDps ? new(-2.8f, 10.2f) : new(-11.8f, 1f));
-        yield return (CasterDps, state.FirstLightning == CasterDps ? new(2.8f, 10.2f) : new(11.8f, 1f));
+        yield return (PhysRangedDps, state.FirstLightning == PhysRangedDps ? new(-2.8f, 9.8f) : new(-11.8f, 1f));
+        yield return (CasterDps, state.FirstLightning == CasterDps ? new(2.8f, 9.8f) : new(11.8f, 1f));
     }
 
     private static IEnumerable<(PartyRole, Vector2)> IntoTheSouthSector()
-        => [(PhysRangedDps, new(-2.8f, 10.2f)), (CasterDps, new(2.8f, 10.2f))];
+        => [(PhysRangedDps, new(-2.8f, 9.8f)), (CasterDps, new(2.8f, 9.8f))];
 
     private void SeeTheMinefields()
     {
@@ -293,7 +306,10 @@ public sealed class TeaP2BjCcTollgateAi : IScenarioAi<TeaP2BjCcState>
     };
 
     private static IEnumerable<(PartyRole, Vector2)> LineUpBesideTheIce()
-        => [(MainTank, new(5.2f, -17.4f)), (RegenHealer, LineSpot(RegenHealer)), (OffTank, LineSpot(OffTank)), (ShieldHealer, LineSpot(ShieldHealer))];
+        => [(MainTank, new(5.2f, -17.4f)), (RegenHealer, LineSpot(RegenHealer)), (OffTank, LineSpot(OffTank)), (ShieldHealer, LineSpot(ShieldHealer) + SouthOfTheLine)];
+
+    private IEnumerable<(PartyRole, Vector2)> SouthOfInLine(PartyRole support)
+        => JudgmentPairs().Where(pair => pair.Item2 == support).Select(pair => (pair.Item1, LineSpot(support) + SouthOfTheLine));
 
     private static IEnumerable<(PartyRole, Vector2)> AfterGavel() =>
     [
@@ -396,17 +412,18 @@ public sealed class TeaP2BjCcTollgateAi : IScenarioAi<TeaP2BjCcState>
         var straight = toGoal / distance;
         if (Room(from, straight * AiManager.RunSpeed, ahead, threats) >= 0f)
         {
-            if (seat.Steered || member.MoveDestination is not { } headed || Vector2.Distance(Flat(headed), goal) > 0.1f) Head(member, goal);
+            if (seat.Steered || member.MoveDestination is not { } headed || Vector2.Distance(Flat(headed), goal) > 0.1f) Head(role, member, goal);
             seat.Steered = false;
             return;
         }
         seat.Steered = true;
         var ways = Headings.Select(turn => Rotate(straight, turn))
+            .Where(way => (from + way * 1.5f).Length() < WallSpot || from.Length() >= WallSpot && Vector2.Dot(way, from) < 0f)
             .Select(way => (Way: way, Room: Room(from, way * AiManager.RunSpeed, LooksAhead, threats))).ToList();
-        var clear = ways.Where(w => w.Room >= 0f && (from + w.Way * 1.5f).Length() < EdgeRadius).ToList();
-        if (clear.Count > 0) Head(member, from + clear[0].Way * 1.5f);
-        else if (Room(from, Vector2.Zero, LooksAhead, threats) >= -StandingSlack) member.StopMoving();
-        else Head(member, from + ways.MaxBy(w => w.Room).Way * 1.5f);
+        var clear = ways.Where(w => w.Room >= 0f).ToList();
+        if (clear.Count > 0) Head(role, member, from + clear[0].Way * 1.5f);
+        else if (ways.Count == 0 || Room(from, Vector2.Zero, LooksAhead, threats) >= -StandingSlack) Halt(role, member);
+        else Head(role, member, from + ways.MaxBy(w => w.Room).Way * 1.5f);
     }
 
     private float Room(Vector2 from, Vector2 velocity, float ahead, List<PartyRole> threats)
@@ -421,11 +438,25 @@ public sealed class TeaP2BjCcTollgateAi : IScenarioAi<TeaP2BjCcState>
     private bool Harmful(PartyRole role, PartyRole other)
     {
         var (mine, theirs) = (NisiOf(role), NisiOf(other));
-        if (mine == theirs) return false;
+        if (mine == theirs || CopyLastsToGavel(role, mine, theirs) || CopyLastsToGavel(other, theirs, mine)) return false;
         return mine is not null && theirs is not null || seats[(int)role].Partner != other;
     }
 
-    private void Head(SimCharacter member, Vector2 to) => member.MoveTo(new Vector3(to.X, 0f, to.Y), AiManager.RunSpeed);
+    private bool CopyLastsToGavel(PartyRole taker, NisiLetter? held, NisiLetter? offered)
+        => world.Events.Elapsed > TollgateOpens && held is null && offered == state.Judgment[taker];
+
+    private void Head(PartyRole role, SimCharacter member, Vector2 to)
+    {
+        member.MoveTo(new Vector3(to.X, 0f, to.Y), AiManager.RunSpeed);
+        var way = to - At(role);
+        if (way.LengthSquared() > 1e-4f) seats[(int)role].Velocity = Vector2.Normalize(way) * AiManager.RunSpeed;
+    }
+
+    private void Halt(PartyRole role, SimCharacter member)
+    {
+        member.StopMoving();
+        seats[(int)role].Velocity = Vector2.Zero;
+    }
 
     private bool IsUp(PartyRole role) => world.Party.Get(role) is { } member && member.IsAlive();
 
