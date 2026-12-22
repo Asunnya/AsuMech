@@ -1,0 +1,47 @@
+{
+  "scenario": "TeaI2TemporalStasisScenario",
+  "strat": "Tuufless (Elemental)",
+  "sources": [
+    {
+      "label": "Tuufless - Alexander Prime (Temporal Stasis)",
+      "url": "https://ffxiv.tuufless.com/elemental/tea/03_alex_prime/"
+    }
+  ],
+  "steps": [
+    {
+      "key": {
+        "cls": "TeaI2TemporalStasisAi",
+        "time": 0.3,
+        "line": 31
+      },
+      "title": "Gather south of the centre",
+      "cue": "Alexander Prime appears",
+      "rule": "Wait together just south of the middle until the debuffs and tethers land.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TeaI2TemporalStasisAi",
+        "time": 8.4,
+        "line": 32
+      },
+      "title": "Split by debuff",
+      "cue": "A tether or Aggravated Assault lands on you",
+      "rule": "Red/green tether: the robot on the west side, tanks and healers on its north side, DPS on its south side. No debuff: the robot on the east side, same north/south split. Blue tether: tanks and healers go to the west wall, DPS to the east wall; whoever is on Cruise Chaser's side stops a few steps short of the wall. Aggravated Assault: the far wall on Brute Justice's side.",
+      "tolerance": 1.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TeaI2TemporalStasisAi",
+        "time": 10.5,
+        "line": 33
+      },
+      "title": "Take stasis spots",
+      "tolerance": 2.5,
+      "skip": true
+    }
+  ],
+  "draft": true
+}

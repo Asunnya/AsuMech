@@ -88,3 +88,5 @@ UmadP5FloodScenario	Rotate
 UwuP1GarudaScenario	Zeal / The Balance
 UwuP2IfritScenario	Zeal / The Balance
 UwuP3TitanScenario	Zeal / The Balance
+TeaI1LimitCutScenario	Tuufless (Elemental) 1211
+TeaI2TemporalStasisScenario	Tuufless (Elemental)

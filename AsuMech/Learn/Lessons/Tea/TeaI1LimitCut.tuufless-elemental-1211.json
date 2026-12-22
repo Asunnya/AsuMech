@@ -1,0 +1,25 @@
+{
+  "scenario": "TeaI1LimitCutScenario",
+  "strat": "Tuufless (Elemental) 1211",
+  "sources": [
+    {
+      "label": "Tuufless - Limit Cut",
+      "url": "https://ffxiv.tuufless.com/elemental/tea/02a_limit_cut/"
+    }
+  ],
+  "steps": [
+    {
+      "key": {
+        "cls": "TeaI1LimitCutAi",
+        "time": 0.3,
+        "line": 102
+      },
+      "title": "Stack in the centre, then chase the blasts",
+      "cue": "Cruise Chaser appears and the numbers land",
+      "rule": "Start stacked in the middle. After the first pair of blasts, run into the one between west and north-east and keep following the blasts clockwise around the edge, always stepping in right behind the last one. When your pair is up, go to the wall ahead of the party: the odd number in front (clockwise), facing out on the diagonal, the even number behind; both use Arm's Length or Surecast. Stay out of the middle until the last blast.",
+      "tolerance": 2.5,
+      "skip": false
+    }
+  ],
+  "draft": true
+}
