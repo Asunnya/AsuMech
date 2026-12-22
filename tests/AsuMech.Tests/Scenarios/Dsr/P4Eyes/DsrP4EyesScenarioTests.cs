@@ -84,4 +84,22 @@ public class DsrP4EyesScenarioTests
             })
             .FreezeAt(59f)
             .ShouldKill(ActionId.MirageDive, RegenHealer);
+
+    // OCE: the off tank picks up the blue eye first, then joins the supports at the red eye for Hatebound.
+    [Test]
+    public void OceOffTankTouchesTheBlueEyeBeforeHatebound()
+    {
+        var checkedAt = 0;
+        var run = ScenarioRun.Execute(typeof(DsrP4EyesScenario), 1, 3, new ScenarioRunOptions
+        {
+            PlayerRole = CasterDps,
+            Probe = p =>
+            {
+                if (p.Crossed(23f)) { Assert.That(p.Member(OffTank)!.Position.X, Is.LessThan(-3f)); checkedAt++; }
+                if (p.Crossed(30f)) { Assert.That(p.Member(OffTank)!.Position.X, Is.GreaterThan(3f)); checkedAt++; }
+            },
+        });
+        Assert.That(run.Passed, run.ToString());
+        Assert.That(checkedAt, Is.EqualTo(2));
+    }
 }
