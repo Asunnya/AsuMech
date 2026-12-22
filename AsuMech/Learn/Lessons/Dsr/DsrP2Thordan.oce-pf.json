@@ -212,7 +212,7 @@
       },
       "title": "Plunge groups on the wall",
       "cue": "A marker lands on another player",
-      "rule": "Sword markers pick the groups: the light party with the one-sword marker goes to the wall across from the Dark Knight, the other light party to the wall behind him. If the two-sword marker is in the one-sword party, that player swaps with their partner. Stand a little round the wall in the direction the knights face.",
+      "rule": "Light party 1 goes to the wall across from the Dark Knight, light party 2 to the wall behind him. One sword has to be across from him and two swords behind him: if a marked player is on the wrong side, they trade with the same role of the other light party. Stand a little round the wall in the direction the knights charge.",
       "tolerance": 2.5,
       "skip": false
     },

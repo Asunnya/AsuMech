@@ -147,6 +147,7 @@ public class DsrP2ThordanScenarioTests
         });
     }
 
+    private const int Oce = 1;
     private const int Lpdu = 2;
 
     // LPDU spread: tanks on the wall with their healer inside; the other strats have it the other way round.
@@ -250,12 +251,12 @@ public class DsrP2ThordanScenarioTests
         Assert.That(DsrP2ThordanAi.LightPartyOneAwaySwappingByRole(MainTank, ShieldHealer), Is.EquivalentTo(DsrP2ThordanState.LightPartyOne));
     }
 
-    [TestCase(OffTank, ShieldHealer)]
-    [TestCase(MeleeDpsB, MainTank)]
-    public void LpduClearsWithTheSwordsOnTheWrongLightParties(AsuMech.Core.Game.Party.PartyRole one, AsuMech.Core.Game.Party.PartyRole two)
+    [Test]
+    public void OceAndLpduSwapByRoleWithTheSwordsOnTheWrongLightParties([Values(Oce, Lpdu)] int strat, [Values(OffTank, MeleeDpsB)] AsuMech.Core.Game.Party.PartyRole one)
     {
+        var two = one == OffTank ? ShieldHealer : MainTank;
         var seen = false;
-        var run = ScenarioRun.Execute(typeof(DsrP2ThordanScenario), Lpdu, 4, new ScenarioRunOptions
+        var run = ScenarioRun.Execute(typeof(DsrP2ThordanScenario), strat, 4, new ScenarioRunOptions
         {
             Overrides = o =>
             {

@@ -160,7 +160,7 @@ public sealed class DsrP2ThordanAi(DsrStrat strat = DsrStrat.Naur) : IScenarioAi
     {
         var spots = new Vector2?[8];
         var sign = state.SanctitySign;
-        var away = Lpdu ? LightPartyOneAwaySwappingByRole(state.FirstPlungeTarget, state.SecondPlungeTarget) : state.AwayGroup;
+        var away = strat == DsrStrat.Naur ? state.AwayGroup : LightPartyOneAwaySwappingByRole(state.FirstPlungeTarget, state.SecondPlungeTarget);
         PlaceGroup(spots, away, state.DarkKnightBearing + 180f + sign * offsetDegrees);
         PlaceGroup(spots, Enum.GetValues<PartyRole>().Except(away).ToList(), state.DarkKnightBearing + sign * offsetDegrees);
         return spots;
