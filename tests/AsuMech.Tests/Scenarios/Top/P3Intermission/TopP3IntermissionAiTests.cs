@@ -30,14 +30,14 @@ public class TopP3IntermissionAiTests
 
     private static float SouthOf(ScenarioProbe p, PartyRole role) => p.Member(role)!.Position.Z;
 
-    [TestCase(10.8f)]
-    [TestCase(11.3f)]
+    [TestCase(11.1f)]
+    [TestCase(11.4f)]
     public void WithoutMarkersSpreadsStepForwardStacksBackAndUnmarkedStay(float at)
         => Intermission(NaNoMarkers)
             .At(at, p =>
             {
-                foreach (var role in Spreads) Assert.That(SouthOf(p, role), Is.EqualTo(CongaRow - 1.5f).Within(0.3f), $"{role} at {at}");
-                foreach (var role in Stacks) Assert.That(SouthOf(p, role), Is.EqualTo(CongaRow + 1.5f).Within(0.3f), $"{role} at {at}");
+                foreach (var role in Spreads) Assert.That(SouthOf(p, role), Is.EqualTo(CongaRow - 3.3f).Within(0.3f), $"{role} at {at}");
+                foreach (var role in Stacks) Assert.That(SouthOf(p, role), Is.EqualTo(CongaRow + 2.7f).Within(0.3f), $"{role} at {at}");
                 foreach (var role in Unmarked) Assert.That(SouthOf(p, role), Is.EqualTo(CongaRow).Within(0.3f), $"{role} at {at}");
             })
             .Play();

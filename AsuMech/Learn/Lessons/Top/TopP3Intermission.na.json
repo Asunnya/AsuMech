@@ -49,7 +49,7 @@
       },
       "title": "Count off in the line",
       "cue": "Sniper Cannon debuffs land",
-      "rule": "Without markers, show your debuff by stepping out of the line: spreads take a small step forward toward the middle, stacks a small step back, no debuff stays put. Hold it a moment so everyone can count, then head out.",
+      "rule": "Without markers, show your debuff by stepping out of the line: spreads take a big step forward toward the middle (about 3 yalms), stacks a slightly shorter step back, no debuff stays put. Hold it a moment so everyone can count, then head out.",
       "tolerance": 1.0,
       "skip": false
     },
