@@ -157,6 +157,8 @@ public class ConfigWindow : Window, IDisposable
             configuration.HideDutyCommenced = hideCommenced;
             configuration.Save();
         }
+        if (ImGui.IsItemHovered())
+            ImGui.SetTooltip("Starts runs without the \"Duty Commenced\" text. The duty timer doesn't show either.");
 
         var resultMarks = configuration.EnableMechanicResultMarks;
         if (Pills.Checkbox("Show mechanic success/failure marks", ref resultMarks))
