@@ -50,33 +50,7 @@
       },
       "title": "After Firesnaking resolves",
       "cue": "Firesnaking resolves",
-      "rule": "Each role has its own spot.",
-      "roles": {
-        "MainTank": {
-          "rule": "Depends on FireOnTheNearest: true \u2192 near D (W 11m); false \u2192 E 13m."
-        },
-        "OffTank": {
-          "rule": "Depends on FireOnTheNearest: true \u2192 E 13m; false \u2192 near D (W 11m)."
-        },
-        "RegenHealer": {
-          "rule": "Depends on FireOnTheNearest: true \u2192 W 11m; false \u2192 E wall."
-        },
-        "ShieldHealer": {
-          "rule": "Depends on FireOnTheNearest: true \u2192 E wall; false \u2192 near D (W 11m)."
-        },
-        "MeleeDpsA": {
-          "rule": "Depends on FireOnTheNearest: true \u2192 near D (W 11m); false \u2192 near B (E 13m)."
-        },
-        "MeleeDpsB": {
-          "rule": "Depends on FireOnTheNearest: true \u2192 near B (E 13m); false \u2192 W 11m."
-        },
-        "PhysRangedDps": {
-          "rule": "Depends on FireOnTheNearest: true \u2192 near D (W 11m); false \u2192 E wall."
-        },
-        "CasterDps": {
-          "rule": "Depends on FireOnTheNearest: true \u2192 E wall; false \u2192 W 11m."
-        }
-      },
+      "rule": "Firesnaking: spread in a box 12 to 19m east of the centre, tank inner-south, healer at the wall south, melee inner-north, ranged at the wall north. Watersnaking: wait 11m west of the centre.",
       "tolerance": 2,
       "skip": false
     },
@@ -88,21 +62,7 @@
       },
       "title": "After Watersnaking on you",
       "cue": "Watersnaking on you",
-      "rule": "Go to the west wall.",
-      "roles": {
-        "MeleeDpsA": {
-          "rule": "Go 0\u00B0 from DeepBlueCorner, 24m out."
-        },
-        "PhysRangedDps": {
-          "rule": "Go 0\u00B0 from DeepBlueCorner, 22m out."
-        },
-        "MeleeDpsB": {
-          "rule": "Go 0\u00B0 from DeepBlueCorner, 24m out."
-        },
-        "CasterDps": {
-          "rule": "Go 0\u00B0 from DeepBlueCorner, 22m out."
-        }
-      },
+      "rule": "Watersnaking: take your protean spot 4.5m around Deep Blue in her west-wall corner: tank on the side towards the middle of the wall, healer the same side but further in, melee on the corner side, ranged the corner side further in.",
       "tolerance": 2,
       "skip": false
     },
@@ -114,7 +74,7 @@
       },
       "title": "After Alley-oop Inferno hits you",
       "cue": "Alley-oop Inferno hits you",
-      "rule": "Go E wall of DeepBlueCorner.",
+      "rule": "Firesnaking: Stack in the east lane on Deep Blue's half, 9m from the centre line: tanks 6m east of the middle for the buster, everyone else 14m east.",
       "tolerance": 2,
       "skip": false
     },
@@ -126,7 +86,7 @@
       },
       "title": "After Alley-oop Double-dip resolves",
       "cue": "Alley-oop Double-dip resolves",
-      "rule": "Go to the south-west wall.",
+      "rule": "Watersnaking: on Alley-oop Double-dip the same cones fire again, so slide a small step round Deep Blue, away from the centre side; on Reverse Alley-oop, hold your spot.",
       "tolerance": 2,
       "skip": false
     },
@@ -138,7 +98,7 @@
       },
       "title": "After Alley-oop Double-dip resolves",
       "cue": "Alley-oop Double-dip resolves",
-      "rule": "Go E wall of DeepBlueCorner.",
+      "rule": "Everyone: Stack in the east lane on Deep Blue's half, 9m from the centre line: tanks 6m east of the middle for the buster, everyone else 14m east.",
       "tolerance": 2,
       "skip": false
     },

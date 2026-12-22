@@ -55,27 +55,7 @@
       },
       "title": "After Explosion cast starts",
       "cue": "Explosion cast starts",
-      "rule": "Stand near waymark 1, the north-west wall.",
-      "roles": {
-        "OffTank": {
-          "rule": "Go to the north-east wall."
-        },
-        "RegenHealer": {
-          "rule": "Go to the south-west wall."
-        },
-        "ShieldHealer": {
-          "rule": "Stand near waymark 3, the south-east wall."
-        },
-        "MeleeDpsA": {
-          "rule": "Go to the south-west wall."
-        },
-        "MeleeDpsB": {
-          "rule": "Go to the south-east wall."
-        },
-        "CasterDps": {
-          "rule": "Stand near waymark 2, the north-east wall."
-        }
-      },
+      "rule": "Soak your tower on its edge so the knockback lands you on your platform for this Meteowrath round: tethered players go to the platform across from their shade, the others stay unless their platform already has two untethered players. To cross, stand on the tower's inner edge; to stay, on its edge towards the middle of the platform.",
       "tolerance": 2,
       "skip": false
     },
@@ -88,24 +68,7 @@
       },
       "title": "After Explosion resolves",
       "cue": "Explosion resolves",
-      "rule": "The spot follows a rule the rolls alone don\u0027t show; read the strat (closest roll: WestShadesNear has true).",
-      "roles": {
-        "MainTank": {
-          "rule": "Depends on WestShadesNear and AvalancheSafeSide: [true,false] \u0026 1 \u2192 near B (E 8m); [true,false] \u0026 -1 \u2192 near D (W 8m); [false,true] \u0026 -1 \u2192 near D (W 8m); [false,true] \u0026 1 \u2192 near D (W 8m)."
-        },
-        "MeleeDpsA": {
-          "rule": "The spot follows a rule the rolls alone don\u0027t show; read the strat (closest roll: Avalanche)."
-        },
-        "MeleeDpsB": {
-          "rule": "Depends on WestShadesNear: [true,false] \u2192 near B (E 8m); [false,true] \u2192 at D."
-        },
-        "PhysRangedDps": {
-          "rule": "The spot follows a rule the rolls alone don\u0027t show; read the strat (closest roll: LinesWestOuter has false)."
-        },
-        "CasterDps": {
-          "rule": "The spot follows a rule the rolls alone don\u0027t show; read the strat (closest roll: LinesWestOuter has true)."
-        }
-      },
+      "rule": "Once you land, wait at the inner edge of your platform, level with its middle, side by side with the player who shares your end. Tethered players take the end away from their shade; the free players fill the other spots so each end holds two.",
       "tolerance": 2.5,
       "skip": false
     },
@@ -118,27 +81,7 @@
       },
       "title": "After a marker lands on you",
       "cue": "A marker lands on you",
-      "rule": "The spot follows a rule the rolls alone don\u0027t show; read the strat (closest roll: Avalanche).",
-      "roles": {
-        "OffTank": {
-          "rule": "The spot follows a rule the rolls alone don\u0027t show; read the strat (closest roll: WestShadesNear has true)."
-        },
-        "ShieldHealer": {
-          "rule": "The spot follows a rule the rolls alone don\u0027t show; read the strat (closest roll: AvalancheSafeZ)."
-        },
-        "MeleeDpsA": {
-          "rule": "The spot follows a rule the rolls alone don\u0027t show; read the strat (closest roll: LinesWestOuter)."
-        },
-        "MeleeDpsB": {
-          "rule": "The spot follows a rule the rolls alone don\u0027t show; read the strat (closest roll: WestShadesNear)."
-        },
-        "PhysRangedDps": {
-          "rule": "The spot follows a rule the rolls alone don\u0027t show; read the strat (closest roll: LinesWestOuter)."
-        },
-        "CasterDps": {
-          "rule": "The spot follows a rule the rolls alone don\u0027t show; read the strat (closest roll: LinesWestOuter has true)."
-        }
-      },
+      "rule": "Each time a puddle drops, step 7m further towards your end of the platform. After the third, take your spot in the gap the meteor lines leave: tethered players at the far corner to stretch the tether, the others level with the number marker.",
       "tolerance": 2.5,
       "skip": false
     },
@@ -150,24 +93,7 @@
       },
       "title": "After Fire Breath hits you",
       "cue": "Fire Breath hits you",
-      "rule": "The spot follows a rule the rolls alone don\u0027t show; read the strat (closest roll: LinesWestOuter has false).",
-      "roles": {
-        "MainTank": {
-          "rule": "The spot follows a rule the rolls alone don\u0027t show; read the strat (closest roll: WestShadesNear)."
-        },
-        "OffTank": {
-          "rule": "Depends on LinesWestOuter has true and AvalancheSafeSide: yes \u0026 1 \u2192 at B; yes \u0026 -1 \u2192 at D; no \u0026 1 \u2192 at D; no \u0026 -1 \u2192 at B."
-        },
-        "MeleeDpsA": {
-          "rule": "The spot follows a rule the rolls alone don\u0027t show; read the strat (closest roll: LinesWestOuter)."
-        },
-        "MeleeDpsB": {
-          "rule": "The spot follows a rule the rolls alone don\u0027t show; read the strat (closest roll: LinesWestOuter has true)."
-        },
-        "PhysRangedDps": {
-          "rule": "The spot follows a rule the rolls alone don\u0027t show; read the strat (closest roll: LinesWestOuter has true)."
-        }
-      },
+      "rule": "Stack in the middle of your platform, 9m from the centre, for Massive Meteor.",
       "tolerance": 2.5,
       "skip": false
     },
@@ -179,27 +105,7 @@
       },
       "title": "After Massive Meteor hits you",
       "cue": "Massive Meteor hits you",
-      "rule": "The spot follows a rule the rolls alone don\u0027t show; read the strat (closest roll: WestShadesNear).",
-      "roles": {
-        "OffTank": {
-          "rule": "Depends on LinesWestOuter has true and AvalancheSafeSide: yes \u0026 1 \u2192 near 2 (NE wall); yes \u0026 -1 \u2192 near 1 (NW wall); no \u0026 1 \u2192 near 1 (NW wall); no \u0026 -1 \u2192 near 2 (NE wall)."
-        },
-        "RegenHealer": {
-          "rule": "The spot follows a rule the rolls alone don\u0027t show; read the strat (closest roll: LinesWestOuter has false)."
-        },
-        "ShieldHealer": {
-          "rule": "The spot follows a rule the rolls alone don\u0027t show; read the strat (closest roll: LinesWestOuter has false)."
-        },
-        "MeleeDpsA": {
-          "rule": "The spot follows a rule the rolls alone don\u0027t show; read the strat (closest roll: LinesWestOuter)."
-        },
-        "MeleeDpsB": {
-          "rule": "The spot follows a rule the rolls alone don\u0027t show; read the strat (closest roll: LinesWestOuter has true)."
-        },
-        "PhysRangedDps": {
-          "rule": "The spot follows a rule the rolls alone don\u0027t show; read the strat (closest roll: LinesWestOuter has true)."
-        }
-      },
+      "rule": "Last towers: on your platform the tanks and ranged take the north tower and the healers and melee the south one, two per tower. If Arcadion Avalanche spares the other platform, stand on the tower's inner edge to be knocked across; if it spares yours, stand on its edge towards the platform's middle.",
       "tolerance": 2.5,
       "skip": false
     },
@@ -211,7 +117,7 @@
       },
       "title": "After Arcadion Avalanche resolves",
       "cue": "Arcadion Avalanche resolves",
-      "rule": "Depends on Avalanche: 0 \u2192 NE wall; 3 \u2192 NW wall; 2 \u2192 SW wall; 1 \u2192 SE wall.",
+      "rule": "Stack in the far corner of the platform Arcadion Avalanche spares.",
       "tolerance": 2,
       "skip": false
     },
@@ -223,13 +129,13 @@
       },
       "title": "After Arcadion Avalanche resolves",
       "cue": "Arcadion Avalanche resolves",
-      "rule": "Depends on Avalanche: 0 \u2192 near 2 (NE wall); 3 \u2192 near 1 (NW wall); 2 \u2192 near 4 (SW wall); 1 \u2192 near 3 (SE wall).",
+      "rule": "As Crown of Arcadia brings the arena back, step in from that corner to 16m out, 15m along, inside the crown.",
       "tolerance": 2,
       "skip": false
     }
   ],
   "toolbox": {
-    "planId": "HJAbE7fuWodELUSB\u002BB82fx_zDqUMr5KFC",
+    "planId": "HJAbE7fuWodELUSB+B82fx_zDqUMr5KFC",
     "roleMap": {
       "CasterDps": "dps4",
       "MainTank": "tank1",

@@ -50,19 +50,19 @@
       },
       "title": "After a marker lands on you",
       "cue": "A marker lands on you",
-      "rule": "Stand at the centre.",
+      "rule": "Stay under the boss.",
       "roles": {
         "RegenHealer": {
-          "rule": "The spot follows a rule the rolls alone don\u0027t show; read the strat (closest roll: ShadeForTower)."
+          "rule": "If you get Atomic Impact, drop its puddles along your wall (ranged north, healers south; if both marked players share a wall, the one on the Mammoth Meteor's side takes the other), starting at the end away from the Mammoth Meteor and walking across. If not, come back under the boss."
         },
         "ShieldHealer": {
-          "rule": "The spot follows a rule the rolls alone don\u0027t show; read the strat (closest roll: ShadeForTower)."
+          "rule": "If you get Atomic Impact, drop its puddles along your wall (ranged north, healers south; if both marked players share a wall, the one on the Mammoth Meteor's side takes the other), starting at the end away from the Mammoth Meteor and walking across. If not, come back under the boss."
         },
         "PhysRangedDps": {
-          "rule": "Depends on PairTetherFirst: [false,true] \u2192 NW wall; [true,true] \u2192 centre; [true,false] \u2192 centre; [false,false] \u2192 NE wall."
+          "rule": "If you get Atomic Impact, drop its puddles along your wall (ranged north, healers south; if both marked players share a wall, the one on the Mammoth Meteor's side takes the other), starting at the end away from the Mammoth Meteor and walking across. If not, come back under the boss."
         },
         "CasterDps": {
-          "rule": "The spot follows a rule the rolls alone don\u0027t show; read the strat (closest roll: ShadeForTower)."
+          "rule": "If you get Atomic Impact, drop its puddles along your wall (ranged north, healers south; if both marked players share a wall, the one on the Mammoth Meteor's side takes the other), starting at the end away from the Mammoth Meteor and walking across. If not, come back under the boss."
         }
       },
       "tolerance": 2.5,
@@ -77,7 +77,7 @@
       },
       "title": "After Mammoth Meteor resolves",
       "cue": "Mammoth Meteor resolves",
-      "rule": "Stand on waymark A.",
+      "rule": "Unmarked players bait the meteors together 8.5m from the centre, moving a sixth of a turn per meteor: north first, then round through east to south and on to south-west.",
       "tolerance": 1.5,
       "skip": false
     },
@@ -112,25 +112,19 @@
       },
       "title": "After Majestic Meteor resolves",
       "cue": "Majestic Meteor resolves",
-      "rule": "When SingleTowers includes 3, go to 11m south-east of the centre; when SingleTowers leaves out 3, go to 11m north-west of the centre.",
+      "rule": "Towers: unmarked healers and ranged take the first two-player tower clockwise from north-east.",
       "roles": {
         "MainTank": {
-          "rule": "When SingleTowers includes 3, go to 11m south-west of the centre; when SingleTowers leaves out 3, go to 11m north-east of the centre."
+          "rule": "Towers: take the first one-player tower clockwise from north-east."
         },
         "OffTank": {
-          "rule": "Depends on SingleTowers: [2,3] \u2192 NW 11m; [0,1] \u2192 SE 11m; [0,2] \u2192 SW 11m."
+          "rule": "Towers: take the first one-player tower counter-clockwise from north-west."
         },
-        "ShieldHealer": {
-          "rule": "The spot follows a rule the rolls alone don\u0027t show; read the strat (closest roll: SingleTowers)."
+        "MeleeDpsA": {
+          "rule": "Towers: take the first two-player tower counter-clockwise from north-west."
         },
-        "CasterDps": {
-          "rule": "Depends on SingleTowers: [2,3] \u2192 NE 11m; [0,1] \u2192 SW 11m."
-        },
-        "PhysRangedDps": {
-          "rule": "Depends on SingleTowers: [2,3] \u2192 NE 10m; [0,2] \u2192 SE 11m."
-        },
-        "RegenHealer": {
-          "rule": "Go to 12m north-east of the centre."
+        "MeleeDpsB": {
+          "rule": "Towers: take the first two-player tower counter-clockwise from north-west."
         }
       },
       "tolerance": 2.5,
@@ -156,21 +150,7 @@
       },
       "title": "After a tether lands on you",
       "cue": "A tether lands on you",
-      "rule": "The spot follows a rule the rolls alone don\u0027t show; read the strat (closest roll: ShadeForTower).",
-      "roles": {
-        "MainTank": {
-          "rule": "The spot follows a rule the rolls alone don\u0027t show; read the strat (closest roll: SingleTowers has 3)."
-        },
-        "RegenHealer": {
-          "rule": "The spot follows a rule the rolls alone don\u0027t show; read the strat (closest roll: ShadeForTower has 3)."
-        },
-        "ShieldHealer": {
-          "rule": "Depends on SingleTowers: [2,3] \u2192 centre; [0,1] \u2192 centre; [0,2] \u2192 SW wall."
-        },
-        "PhysRangedDps": {
-          "rule": "When SingleTowers includes 3 and PairTetherFirst includes false, stand at the centre; when SingleTowers includes 3 and PairTetherFirst leaves out false, go to the north-east wall; when SingleTowers leaves out 3 and PairTetherFirst includes false, stand at the centre; when SingleTowers leaves out 3 and PairTetherFirst leaves out false, stand at the centre."
-        }
-      },
+      "rule": "If your tower's shade tethers you (the one-player soaker, or the soaker its pair picks), start taking it to the corner: slide sideways along your tower's row towards the corner across from the shade, one step clockwise (north shade: south-west, east: north-west, south: north-east, west: south-east). Everyone else goes under the boss.",
       "tolerance": 2.5,
       "skip": false
     },
@@ -182,24 +162,7 @@
       },
       "title": "After a tether lands on you",
       "cue": "A tether lands on you",
-      "rule": "The spot follows a rule the rolls alone don\u0027t show; read the strat (closest roll: ShadeForTower).",
-      "roles": {
-        "MeleeDpsA": {
-          "rule": "The spot follows a rule the rolls alone don\u0027t show; read the strat (closest roll: SingleTowers)."
-        },
-        "PhysRangedDps": {
-          "rule": "Go to the north-east wall."
-        },
-        "ShieldHealer": {
-          "rule": "The spot follows a rule the rolls alone don\u0027t show; read the strat."
-        },
-        "RegenHealer": {
-          "rule": "Go to the south-east wall."
-        },
-        "MeleeDpsB": {
-          "rule": "The spot follows a rule the rolls alone don\u0027t show; read the strat (closest roll: MammothNortheast)."
-        }
-      },
+      "rule": "Tethered players: go into that corner to stretch the tether.",
       "tolerance": 2.5,
       "skip": false
     },
@@ -211,24 +174,7 @@
       },
       "title": "After Majestic Meteowrath hits you",
       "cue": "Majestic Meteowrath hits you",
-      "rule": "The spot follows a rule the rolls alone don\u0027t show; read the strat (closest roll: ShadeForTower).",
-      "roles": {
-        "RegenHealer": {
-          "rule": "The spot follows a rule the rolls alone don\u0027t show; read the strat (closest roll: ShadeForTower has 3)."
-        },
-        "ShieldHealer": {
-          "rule": "The spot follows a rule the rolls alone don\u0027t show; read the strat (closest roll: SingleTowers)."
-        },
-        "MeleeDpsB": {
-          "rule": "Depends on PairTetherFirst: [false,true] \u2192 E 2m; [true,true] \u2192 E 2m; [true,false] \u2192 W wall; [false,false] \u2192 E wall."
-        },
-        "PhysRangedDps": {
-          "rule": "When SingleTowers includes 3 and PairTetherFirst includes false, go to 5m east of the centre; when SingleTowers includes 3 and PairTetherFirst leaves out false, go to the east wall; when SingleTowers leaves out 3 and PairTetherFirst includes false, go to 5m east of the centre; when SingleTowers leaves out 3 and PairTetherFirst leaves out false, go to 5m east of the centre."
-        },
-        "CasterDps": {
-          "rule": "Depends on PairTetherFirst: [false,true] \u2192 E wall; [true,true] \u2192 E 2m; [true,false] \u2192 E 2m; [false,false] \u2192 W wall."
-        }
-      },
+      "rule": "Two-way Fireball fires lines east and west: tethered players hold 16m out on their corner's side, level with the centre; the two other tower players bait 2m either side of the boss and the two Atomic Impact players 4.5m either side, the earlier role on the west.",
       "tolerance": 2.5,
       "skip": false
     },
@@ -264,7 +210,7 @@
     }
   ],
   "toolbox": {
-    "planId": "HJAbE7fuWodELUSB\u002BB82fx_zDqUMr5KFC",
+    "planId": "HJAbE7fuWodELUSB+B82fx_zDqUMr5KFC",
     "roleMap": {
       "CasterDps": "dps4",
       "MainTank": "tank1",

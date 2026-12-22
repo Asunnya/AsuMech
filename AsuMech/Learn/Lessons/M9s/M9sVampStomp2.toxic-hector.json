@@ -174,7 +174,7 @@
       },
       "title": "After Blast Beat hits you",
       "cue": "Blast Beat hits you",
-      "rule": "Depends on HalfMoon: LeftFirst → E 5m; RightFirst → W 5m.",
+      "rule": "Stack 5m to the side of the boss that the first Half Moon cleave misses.",
       "tolerance": 2,
       "skip": false
     },
@@ -186,7 +186,7 @@
       },
       "title": "After Half Moon resolves",
       "cue": "Half Moon resolves",
-      "rule": "Depends on HalfMoon: LeftFirst → W 5m; RightFirst → E 5m.",
+      "rule": "Cross to the other side as the first cleave lands; the second one covers where you stood.",
       "tolerance": 2,
       "skip": false
     },

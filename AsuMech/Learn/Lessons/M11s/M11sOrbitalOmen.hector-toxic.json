@@ -80,7 +80,7 @@
       },
       "title": "After Orbital Omen cast starts",
       "cue": "Orbital Omen cast starts",
-      "rule": "The spot follows a rule the rolls alone don\u0027t show; read the strat (closest roll: NorthLines).",
+      "rule": "Stack beside the boss, 4m to the side and 2m out, in the quadrant where the second pair of portal lines will cross.",
       "tolerance": 2.5,
       "skip": false
     },
@@ -92,7 +92,7 @@
       },
       "title": "After Orbital Omen resolves",
       "cue": "Orbital Omen resolves",
-      "rule": "The spot follows a rule the rolls alone don\u0027t show; read the strat (closest roll: NorthLines).",
+      "rule": "The first pair of lines is done: cross to the opposite quadrant beside the boss before the second pair fires.",
       "tolerance": 2.5,
       "skip": false
     },
@@ -104,13 +104,13 @@
       },
       "title": "After Orbital Omen resolves",
       "cue": "Orbital Omen resolves",
-      "rule": "The spot follows a rule the rolls alone don\u0027t show; read the strat (closest roll: NorthLines).",
+      "rule": "The second pair is done: go back to the first quadrant beside the boss.",
       "tolerance": 2.5,
       "skip": false
     }
   ],
   "toolbox": {
-    "planId": "HJAbE7fuWodELUSB\u002BB82fx_zDqUMr5KFC",
+    "planId": "HJAbE7fuWodELUSB+B82fx_zDqUMr5KFC",
     "roleMap": {
       "CasterDps": "dps4",
       "OffTank": "tank1",

@@ -37,7 +37,7 @@
       },
       "title": "After Sickest Take-off cast starts",
       "cue": "Sickest Take-off cast starts",
-      "rule": "The spot follows a rule the rolls alone don't show; read the strat (closest roll: LaneStart).",
+      "rule": "Deep Blue's wave rides one of three lanes. Group 1 (MT, H1, M1, R1) takes the free lane further left as you face the wave, group 2 the other, on the wave's side of the arena. Two orbs: stack 7m from the centre towards the wave. Eight orbs: spread in a square on that side, tanks and melee 4m from the centre, healers and ranged 10m, tanks and healers on the right as you face the wave.",
       "tolerance": 2.5,
       "skip": false
     },
@@ -49,7 +49,7 @@
       },
       "title": "After Sickest Take-off resolves",
       "cue": "Sickest Take-off resolves",
-      "rule": "The spot follows a rule the rolls alone don't show; read the strat (closest roll: LaneStart).",
+      "rule": "The wave carries you 10m: keep the same lane and formation where it drops you.",
       "tolerance": 2.5,
       "skip": false
     },

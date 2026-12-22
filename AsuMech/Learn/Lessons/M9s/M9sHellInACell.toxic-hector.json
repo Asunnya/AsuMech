@@ -32,7 +32,7 @@
       },
       "title": "After Pulping Pulse cast starts",
       "cue": "Pulping Pulse cast starts",
-      "rule": "The spot follows a rule the rolls alone don't show; read the strat (closest roll: PulpingPulses).",
+      "rule": "Step out of the Pulping Pulse puddles to the nearest clear ground, staying close to the group south of the centre.",
       "tolerance": 2.5,
       "skip": false
     },
@@ -44,25 +44,25 @@
       },
       "title": "After Hell in a Cell cast starts",
       "cue": "Hell in a Cell cast starts",
-      "rule": "The spot follows a rule the rolls alone don't show; read the strat (closest roll: TowerBearings).",
+      "rule": "Ultrasonic group: on Ultrasonic Spread, pair up with the other DPS 6m out on the last tower-free spot; on Ultrasonic Amp, stack on the tank.",
       "roles": {
         "MainTank": {
-          "rule": "Stand on waymark A."
+          "rule": "Tower group: soak the north tower."
         },
         "OffTank": {
-          "rule": "When TowerBearings includes 225, go to 6m east of the centre; when TowerBearings leaves out 225, go to 6m west of the centre."
+          "rule": "Ultrasonic group: stand 6m out in the middle of the wide gap, where two tower-free spots sit side by side."
         },
         "RegenHealer": {
-          "rule": "Depends on TowerBearings: [[0,45,180,270],[90,135,225,315]] → near 2 (NE 12m); [[0,90,180,225],[45,135,270,315]] → at B; [[0,135,225,315],[45,90,180,270]] → near 3 (SE 12m)."
+          "rule": "Tower group: soak the second tower clockwise from north."
         },
         "ShieldHealer": {
-          "rule": "The spot follows a rule the rolls alone don't show; read the strat (closest roll: TowerBearings has 45)."
+          "rule": "Ultrasonic group: on Ultrasonic Spread, stand 6m out on the next tower-free spot clockwise from the tank's gap; on Ultrasonic Amp, stack on the tank."
         },
         "MeleeDpsA": {
-          "rule": "Depends on TowerBearings: [[0,45,180,270],[90,135,225,315]] → at C; [[0,90,180,225],[45,135,270,315]] → at C; [[0,135,225,315],[45,90,180,270]] → near 4 (SW 12m)."
+          "rule": "Tower group: soak the third tower clockwise from north."
         },
         "PhysRangedDps": {
-          "rule": "Depends on TowerBearings: [[0,45,180,270],[90,135,225,315]] → at D; [[0,90,180,225],[45,135,270,315]] → near 4 (SW 12m); [[0,135,225,315],[45,90,180,270]] → near 1 (NW 12m)."
+          "rule": "Tower group: soak the fourth tower clockwise from north."
         }
       },
       "tolerance": 2.5,
@@ -75,14 +75,14 @@
         "line": 25
       },
       "title": "After Charnel cell appears",
-      "cue": "charnel cell appears",
-      "rule": "Depends on TowerBearings has [0,90,180,225] and UltrasonicOrder: no & [[Spread,Amp],[Spread,Amp]] → E 6m; yes & [[Spread,Amp],[Spread,Amp]] → W 6m; no & [[Amp,Spread],[Amp,Spread]] → W 6m.",
+      "cue": "Ultrasonic resolves",
+      "rule": "Re-form for the second Ultrasonic: on Ultrasonic Spread, pair up with the other DPS 6m out on the last tower-free spot; on Ultrasonic Amp, stack on the tank.",
       "roles": {
         "OffTank": {
-          "rule": "When TowerBearings includes 225, go to 6m east of the centre; when TowerBearings leaves out 225, go to 6m west of the centre."
+          "rule": "Stay in the middle of the wide gap for the second Ultrasonic."
         },
         "ShieldHealer": {
-          "rule": "The spot follows a rule the rolls alone don't show; read the strat (closest roll: UltrasonicOrder)."
+          "rule": "Re-form for the second Ultrasonic: on Ultrasonic Spread, stand 6m out on the next tower-free spot clockwise from the tank's gap; on Ultrasonic Amp, stack on the tank."
         }
       },
       "tolerance": 2.5,
@@ -96,22 +96,25 @@
       },
       "title": "After Hell in a Cell cast starts",
       "cue": "Hell in a Cell cast starts",
-      "rule": "The spot follows a rule the rolls alone don't show; read the strat (closest roll: UltrasonicOrder).",
+      "rule": "Ultrasonic group: on Ultrasonic Spread, pair up with the other DPS 6m out on the last tower-free spot; on Ultrasonic Amp, stack on the tank.",
       "roles": {
         "MainTank": {
-          "rule": "When TowerBearings includes 225, go to 6m north of the centre; when TowerBearings leaves out 225, go to 6m south-west of the centre."
+          "rule": "Ultrasonic group: stand 6m out in the middle of the wide gap, where two tower-free spots sit side by side."
         },
         "OffTank": {
-          "rule": "When TowerBearings includes 45, stand on waymark B; when TowerBearings leaves out 45, stand near waymark 2, 12m north-east of the centre."
+          "rule": "Tower group: soak the first tower clockwise from north."
+        },
+        "RegenHealer": {
+          "rule": "Ultrasonic group: on Ultrasonic Spread, stand 6m out on the next tower-free spot clockwise from the tank's gap; on Ultrasonic Amp, stack on the tank."
         },
         "ShieldHealer": {
-          "rule": "Depends on TowerBearings: [[0,45,180,270],[90,135,225,315]] → near 3 (SE 12m); [[0,90,180,225],[45,135,270,315]] → near 3 (SE 12m); [[0,135,225,315],[45,90,180,270]] → at B."
+          "rule": "Tower group: soak the second tower clockwise from north."
         },
         "MeleeDpsB": {
-          "rule": "Depends on TowerBearings: [[0,45,180,270],[90,135,225,315]] → near 4 (SW 12m); [[0,90,180,225],[45,135,270,315]] → at D; [[0,135,225,315],[45,90,180,270]] → at C."
+          "rule": "Tower group: soak the third tower clockwise from north."
         },
         "CasterDps": {
-          "rule": "Depends on TowerBearings: [[0,45,180,270],[90,135,225,315]] → near 1 (NW 12m); [[0,90,180,225],[45,135,270,315]] → near 1 (NW 12m); [[0,135,225,315],[45,90,180,270]] → at D."
+          "rule": "Tower group: soak the fourth tower clockwise from north."
         }
       },
       "tolerance": 2.5,
@@ -124,14 +127,14 @@
         "line": 28
       },
       "title": "After Charnel cell appears",
-      "cue": "charnel cell appears",
-      "rule": "The spot follows a rule the rolls alone don't show; read the strat (closest roll: TowerBearings has 45).",
+      "cue": "Ultrasonic resolves",
+      "rule": "Re-form for the second Ultrasonic: on Ultrasonic Spread, pair up with the other DPS 6m out on the last tower-free spot; on Ultrasonic Amp, stack on the tank.",
       "roles": {
         "MainTank": {
-          "rule": "When TowerBearings includes 225, go to 6m north of the centre; when TowerBearings leaves out 225, go to 6m south-west of the centre."
+          "rule": "Stay in the middle of the wide gap for the second Ultrasonic."
         },
         "RegenHealer": {
-          "rule": "The spot follows a rule the rolls alone don't show; read the strat (closest roll: UltrasonicOrder)."
+          "rule": "Re-form for the second Ultrasonic: on Ultrasonic Spread, stand 6m out on the next tower-free spot clockwise from the tank's gap; on Ultrasonic Amp, stack on the tank."
         }
       },
       "tolerance": 2.5,
@@ -145,7 +148,7 @@
       },
       "title": "After Pulping Pulse cast starts",
       "cue": "Pulping Pulse cast starts",
-      "rule": "The spot follows a rule the rolls alone don't show; read the strat (closest roll: TowerBearings has [0,45,180,270]).",
+      "rule": "Step out of the Pulping Pulse puddles to the nearest clear ground, staying close to the group south of the centre.",
       "tolerance": 2.5,
       "skip": false
     },
@@ -157,7 +160,7 @@
       },
       "title": "After Pulping Pulse resolves",
       "cue": "Pulping Pulse resolves",
-      "rule": "The spot follows a rule the rolls alone don't show; read the strat (closest roll: TowerBearings has [0,90,180,225]).",
+      "rule": "Step out of the Pulping Pulse puddles to the nearest clear ground, staying close to the group south of the centre.",
       "tolerance": 2.5,
       "skip": false
     }

@@ -32,7 +32,7 @@
       },
       "title": "After Half Moon cast starts",
       "cue": "Half Moon cast starts",
-      "rule": "The spot follows a rule the rolls alone don't show; read the strat.",
+      "rule": "Stack in one of the two saw lanes the first Coffinfiller wave leaves clear, on the half the first Half Moon cleave misses; take the spot closest to the group.",
       "tolerance": 2.5,
       "skip": false
     },
@@ -44,7 +44,7 @@
       },
       "title": "After Half Moon resolves",
       "cue": "Half Moon resolves",
-      "rule": "Depends on SawKill: Fast → NE 3m; Average → near B (E 8m); Slow → near B (E 8m).",
+      "rule": "The first saw lanes have fired: slide into one of them, on the half the second Half Moon cleave misses, as close as you can to where you stand.",
       "tolerance": 2,
       "skip": false
     },
@@ -68,7 +68,7 @@
       },
       "title": "After Half Moon cast starts",
       "cue": "Half Moon cast starts",
-      "rule": "The spot follows a rule the rolls alone don't show; read the strat (closest roll: Cycles).",
+      "rule": "Stack in one of the two saw lanes the first Coffinfiller wave leaves clear, on the half the first Half Moon cleave misses; take the spot closest to the group.",
       "tolerance": 2,
       "skip": false
     },
@@ -80,7 +80,7 @@
       },
       "title": "After Half Moon resolves",
       "cue": "Half Moon resolves",
-      "rule": "The spot follows a rule the rolls alone don't show; read the strat (closest roll: Cycles).",
+      "rule": "The first saw lanes have fired: slide into one of them, on the half the second Half Moon cleave misses, as close as you can to where you stand.",
       "tolerance": 2,
       "skip": false
     },
@@ -104,7 +104,7 @@
       },
       "title": "After Half Moon cast starts",
       "cue": "Half Moon cast starts",
-      "rule": "The spot follows a rule the rolls alone don't show; read the strat (closest roll: Cycles).",
+      "rule": "Stack in one of the two saw lanes the first Coffinfiller wave leaves clear, on the half the first Half Moon cleave misses; take the spot closest to the group.",
       "tolerance": 2.5,
       "skip": false
     },
@@ -116,7 +116,7 @@
       },
       "title": "After Half Moon resolves",
       "cue": "Half Moon resolves",
-      "rule": "The spot follows a rule the rolls alone don't show; read the strat (closest roll: Cycles).",
+      "rule": "The first saw lanes have fired: slide into one of them, on the half the second Half Moon cleave misses, as close as you can to where you stand.",
       "tolerance": 2.5,
       "skip": false
     },
@@ -128,7 +128,7 @@
       },
       "title": "After Half Moon cast starts",
       "cue": "Half Moon cast starts",
-      "rule": "The spot follows a rule the rolls alone don't show; read the strat (closest roll: Cycles).",
+      "rule": "Stack in one of the two saw lanes the first Coffinfiller wave leaves clear, on the half the first Half Moon cleave misses; take the spot closest to the group.",
       "tolerance": 2.5,
       "skip": false
     },
@@ -140,7 +140,7 @@
       },
       "title": "After Half Moon resolves",
       "cue": "Half Moon resolves",
-      "rule": "The spot follows a rule the rolls alone don't show; read the strat (closest roll: Satisfied).",
+      "rule": "The first saw lanes have fired: slide into one of them, on the half the second Half Moon cleave misses, as close as you can to where you stand.",
       "tolerance": 2.5,
       "skip": false
     },

@@ -50,15 +50,7 @@
       },
       "title": "After Xtreme Watersnaking on you",
       "cue": "Xtreme Watersnaking on you",
-      "rule": "The spot follows a rule the rolls alone don't show; read the strat (closest roll: Fire).",
-      "roles": {
-        "PhysRangedDps": {
-          "rule": "If you are in Fire: Go to the south wall; otherwise: Go to the north wall."
-        },
-        "CasterDps": {
-          "rule": "If you are in Fire: Go to the south wall; otherwise: Go to the north wall."
-        }
-      },
+      "rule": "Firesnaking players start at Red Hot's board and Watersnaking players at Deep Blue's, except healers, who play the other board from the first stop. Tanks switch boards on the Vertical stop, melee on the first other stop, ranged on the last. At the board: Snap, fan out 4.5m outside it in tank, healer, melee, ranged order; Re-entry, stack 3.5m outside it; Vertical, the tank stands 2m outside and the rest 7m to the side away from the other board.",
       "tolerance": 2.5,
       "skip": false
     },
@@ -71,21 +63,7 @@
       },
       "title": "After Bailout cast starts",
       "cue": "Bailout cast starts",
-      "rule": "The spot follows a rule the rolls alone don't show; read the strat (closest roll: Fire).",
-      "roles": {
-        "RegenHealer": {
-          "rule": "If you are in Fire: Go to the north-east wall; otherwise: Go to the south-west wall."
-        },
-        "ShieldHealer": {
-          "rule": "If you are in Fire: Go to the north-east wall; otherwise: Go to the south-west wall."
-        },
-        "PhysRangedDps": {
-          "rule": "If you are in Fire: Go to the south-west wall; otherwise: Go to the north-east wall."
-        },
-        "CasterDps": {
-          "rule": "If you are in Fire: Go to the south-west wall; otherwise: Go to the north-east wall."
-        }
-      },
+      "rule": "Firesnaking players start at Red Hot's board and Watersnaking players at Deep Blue's, except healers, who play the other board from the first stop. Tanks switch boards on the Vertical stop, melee on the first other stop, ranged on the last. At the board: Snap, fan out 4.5m outside it in tank, healer, melee, ranged order; Re-entry, stack 3.5m outside it; Vertical, the tank stands 2m outside and the rest 7m to the side away from the other board.",
       "tolerance": 2.5,
       "skip": false
     },

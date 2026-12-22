@@ -24,7 +24,7 @@
       },
       "title": "After Red Hot appears",
       "cue": "Red Hot appears",
-      "rule": "Depends on Side: -1 \u2192 N 8m; 1 \u2192 S 8m.",
+      "rule": "Stack 8m from the centre on the brothers' side: north when they start on the north intercardinals, south otherwise.",
       "roles": {
         "RegenHealer": {
           "rule": "Stand at the centre."
@@ -45,18 +45,7 @@
       },
       "title": "After a tether lands on you",
       "cue": "A tether lands on you",
-      "rule": "The spot follows a rule the rolls alone don't show; read the strat.",
-      "roles": {
-        "MeleeDpsB": {
-          "rule": "The spot follows a rule the rolls alone don't show; read the strat (closest roll: BossesNorth)."
-        },
-        "PhysRangedDps": {
-          "rule": "The spot follows a rule the rolls alone don't show; read the strat (closest roll: BossesNorth)."
-        },
-        "CasterDps": {
-          "rule": "The spot follows a rule the rolls alone don't show; read the strat (closest roll: BossesNorth)."
-        }
-      },
+      "rule": "With a tether, stretch it across the arena, keeping both tethers parallel. Rounds alternate sides, starting on the side away from the brothers: the fire tether goes straight out to the wall (a little west on the first round), the water tether 13m west of it, 16m out.",
       "tolerance": 2.5,
       "skip": false
     },
@@ -87,7 +76,7 @@
     }
   ],
   "toolbox": {
-    "planId": "syjvfhacdxz7awet\u002BqWue79_md0YHCrnW",
+    "planId": "syjvfhacdxz7awet+qWue79_md0YHCrnW",
     "roleMap": {
       "CasterDps": "dps4",
       "OffTank": "tank1",

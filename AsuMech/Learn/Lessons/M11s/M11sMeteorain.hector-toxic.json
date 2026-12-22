@@ -61,7 +61,7 @@
       },
       "title": "After Fearsome Fireball resolves",
       "cue": "Fearsome Fireball resolves",
-      "rule": "The spot follows a rule the rolls alone don\u0027t show; read the strat (closest roll: ShadeSides has (1,2)).",
+      "rule": "Tanks take the shades' Meteowrath tethers, MT the more northern tethered meteor and OT the more southern: stand on the line from the meteor to its shade, as far towards the shade as you can without reaching the wall.",
       "tolerance": 2.5,
       "skip": false
     },
@@ -113,7 +113,7 @@
       },
       "title": "After a tether lands on you",
       "cue": "A tether lands on you",
-      "rule": "The spot follows a rule the rolls alone don\u0027t show; read the strat (closest roll: ShadeSides has (1,2)).",
+      "rule": "Tanks take the shades' Meteowrath tethers, MT the more northern tethered meteor and OT the more southern: stand on the line from the meteor to its shade, as far towards the shade as you can without reaching the wall.",
       "tolerance": 2.5,
       "skip": false
     },
@@ -125,12 +125,7 @@
       },
       "title": "After Foregone Fatality hits you",
       "cue": "Foregone Fatality hits you",
-      "rule": "The spot follows a rule the rolls alone don\u0027t show; read the strat (closest roll: ShadeSides has (1,2)).",
-      "roles": {
-        "OffTank": {
-          "rule": "The spot follows a rule the rolls alone don\u0027t show; read the strat (closest roll: ShadeSides has (0,2))."
-        }
-      },
+      "rule": "Tanks take the shades' Meteowrath tethers, MT the more northern tethered meteor and OT the more southern: stand on the line from the meteor to its shade, as far towards the shade as you can without reaching the wall.",
       "tolerance": 2.5,
       "skip": false
     },
@@ -191,12 +186,7 @@
       },
       "title": "After Foregone Fatality hits you",
       "cue": "Foregone Fatality hits you",
-      "rule": "When ShadeSides leaves out (3,1), go to the north wall; when ShadeSides includes (3,1), go to the east wall.",
-      "roles": {
-        "OffTank": {
-          "rule": "When ShadeSides includes (1,2) and ShadeSides includes (3,0), go to the west wall; when ShadeSides includes (1,2) and ShadeSides leaves out (3,0), go to the south wall; when ShadeSides leaves out (1,2) and ShadeSides includes (3,0), go to the west wall; when ShadeSides leaves out (1,2) and ShadeSides leaves out (3,0), go to the west wall."
-        }
-      },
+      "rule": "Tanks take the shades' Meteowrath tethers, MT the more northern tethered meteor and OT the more southern: stand on the line from the meteor to its shade, as far towards the shade as you can without reaching the wall.",
       "tolerance": 2,
       "skip": false
     },
@@ -238,7 +228,7 @@
     }
   ],
   "toolbox": {
-    "planId": "HJAbE7fuWodELUSB\u002BB82fx_zDqUMr5KFC",
+    "planId": "HJAbE7fuWodELUSB+B82fx_zDqUMr5KFC",
     "roleMap": {
       "MeleeDpsA": "dps4",
       "MainTank": "tank1",

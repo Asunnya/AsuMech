@@ -1,16 +1,1 @@
 # scenario<TAB>strat of every lesson still showing the draft placeholder rule; LessonQualityTests fails when one is added or cleaned and still listed.
-M10sDeepAerialScenario	Hector (Parallel)
-M10sDeepVarialScenario	Hector (Toxic)
-M10sInsaneAirScenario	Hector (Toxic)
-M10sOpenerScenario	Hector (Toxic)
-M10sSickestTakeoffScenario	Hector (Toxic)
-M10sXtremeSnakingScenario	Hector (Toxic)
-M11sArenaSplitScenario	Hector
-M11sEclipticScenario	Toxic (Tank Tank Party)
-M11sMeteorainScenario	Hector (Toxic)
-M11sOpenerScenario	Hector (Toxic)
-M11sOrbitalOmenScenario	Hector (Toxic)
-M11sUltimateWeaponsScenario	Hector (Toxic)
-M9sCoffinmakerScenario	Toxic / Hector
-M9sDeathmatchScenario	Toxic / Hector
-M9sHellInACellScenario	Toxic / Hector

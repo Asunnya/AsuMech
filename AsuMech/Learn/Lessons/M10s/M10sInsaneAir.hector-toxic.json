@@ -44,22 +44,19 @@
       },
       "title": "After Insane Air cast starts",
       "cue": "Insane Air cast starts",
-      "rule": "Stand near waymark A, the north wall.",
+      "rule": "Group 1 (MT, H1, M1, R1) plays Deep Blue's surfboard. At each stop of your board: Blasting/Plunging Snap, fan out 4.5m outside it in tank, healer, melee, ranged order; Re-entry, stack 3.5m outside it; Vertical, the tank stands 2m outside and the other three line up side by side 6.5m inside it.",
       "roles": {
         "OffTank": {
-          "rule": "Go to the south wall."
+          "rule": "Group 2 (OT, H2, M2, R2) plays Red Hot's surfboard. At each stop of your board: Blasting/Plunging Snap, fan out 4.5m outside it in tank, healer, melee, ranged order; Re-entry, stack 3.5m outside it; Vertical, the tank stands 2m outside and the other three line up side by side 6.5m inside it."
         },
         "ShieldHealer": {
-          "rule": "Stand near waymark C, the south wall."
+          "rule": "Group 2 (OT, H2, M2, R2) plays Red Hot's surfboard. At each stop of your board: Blasting/Plunging Snap, fan out 4.5m outside it in tank, healer, melee, ranged order; Re-entry, stack 3.5m outside it; Vertical, the tank stands 2m outside and the other three line up side by side 6.5m inside it."
         },
         "MeleeDpsB": {
-          "rule": "Stand near waymark C, the south wall."
-        },
-        "PhysRangedDps": {
-          "rule": "The spot follows a rule the rolls alone don't show; read the strat (closest roll: Variant)."
+          "rule": "Group 2 (OT, H2, M2, R2) plays Red Hot's surfboard. At each stop of your board: Blasting/Plunging Snap, fan out 4.5m outside it in tank, healer, melee, ranged order; Re-entry, stack 3.5m outside it; Vertical, the tank stands 2m outside and the other three line up side by side 6.5m inside it."
         },
         "CasterDps": {
-          "rule": "Go to the south wall."
+          "rule": "Group 2 (OT, H2, M2, R2) plays Red Hot's surfboard. At each stop of your board: Blasting/Plunging Snap, fan out 4.5m outside it in tank, healer, melee, ranged order; Re-entry, stack 3.5m outside it; Vertical, the tank stands 2m outside and the other three line up side by side 6.5m inside it."
         }
       },
       "tolerance": 2,
@@ -74,22 +71,19 @@
       },
       "title": "After Blasting Snap resolves",
       "cue": "Blasting Snap resolves",
-      "rule": "The spot follows a rule the rolls alone don't show; read the strat (closest roll: Variant).",
+      "rule": "Group 1 (MT, H1, M1, R1) plays Deep Blue's surfboard. At each stop of your board: Blasting/Plunging Snap, fan out 4.5m outside it in tank, healer, melee, ranged order; Re-entry, stack 3.5m outside it; Vertical, the tank stands 2m outside and the other three line up side by side 6.5m inside it.",
       "roles": {
-        "MainTank": {
-          "rule": "Go to the north-east wall."
-        },
         "OffTank": {
-          "rule": "Stand near waymark 4, the south-west wall."
+          "rule": "Group 2 (OT, H2, M2, R2) plays Red Hot's surfboard. At each stop of your board: Blasting/Plunging Snap, fan out 4.5m outside it in tank, healer, melee, ranged order; Re-entry, stack 3.5m outside it; Vertical, the tank stands 2m outside and the other three line up side by side 6.5m inside it."
         },
         "ShieldHealer": {
-          "rule": "The spot follows a rule the rolls alone don't show; read the strat (closest roll: Variant)."
+          "rule": "Group 2 (OT, H2, M2, R2) plays Red Hot's surfboard. At each stop of your board: Blasting/Plunging Snap, fan out 4.5m outside it in tank, healer, melee, ranged order; Re-entry, stack 3.5m outside it; Vertical, the tank stands 2m outside and the other three line up side by side 6.5m inside it."
         },
         "MeleeDpsB": {
-          "rule": "The spot follows a rule the rolls alone don't show; read the strat (closest roll: Variant)."
+          "rule": "Group 2 (OT, H2, M2, R2) plays Red Hot's surfboard. At each stop of your board: Blasting/Plunging Snap, fan out 4.5m outside it in tank, healer, melee, ranged order; Re-entry, stack 3.5m outside it; Vertical, the tank stands 2m outside and the other three line up side by side 6.5m inside it."
         },
         "CasterDps": {
-          "rule": "The spot follows a rule the rolls alone don't show; read the strat (closest roll: Variant)."
+          "rule": "Group 2 (OT, H2, M2, R2) plays Red Hot's surfboard. At each stop of your board: Blasting/Plunging Snap, fan out 4.5m outside it in tank, healer, melee, ranged order; Re-entry, stack 3.5m outside it; Vertical, the tank stands 2m outside and the other three line up side by side 6.5m inside it."
         }
       },
       "tolerance": 2,
