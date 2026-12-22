@@ -346,30 +346,56 @@
     {
       "url": "[stgy:a4VbkvnqedaYql1cKgYD-v1TGR8hYES6gNvOqPYBgBS4rzWTDCbQq0Fkgp+QrWZmNIWoXepYorhK7rKChN-6pvrE2DaytcrTEN41bceJvArBk8N3uqtP4vu620iBV9xjVTPOUrEZvk4MJx3JGVXxpKANohPTVA6DJNOJl3zrHpP0kGLHvxortEtsgi0G3y5ljsSRUvw1TW6Q0iEGrQFOs1pWCu+Gw4nqjsH3JFHrET4hg6V-lIFqOz+q2+MnkSzKRbLwh+Bpb9j9bUm8ARogXrZqm0aidRdmmQsKYfrcr4n3uZhJDA0UqxiMo7VRzx9xvWuwdMBQxGeq4oTxa0AC7PhilxWwyAXy+SXaEQ9v6xGgz1TiCOkGY1IJt7+wOEP4EtF-Yev4+ekB7JwBKnxYfZyTIj2RiYpXGNQm1KzGOopDMX95EtI8Cxcp7OFoFjb4TfY9uLAApZu7ST3hLY8KFHR1CHGLNXjC5Xs0mXAq4jJwrjw6am6G0cnPrD2+uy5ADYRvfe40GNFwuq9Mel]",
       "credits": "NAUR Kefkabin P1 Strategy Board"
+    },
+    {
+      "url": "https://raidplan.io/plan/saC2CjTaXmSApm6y",
+      "layout": "[LPDU] Big Box",
+      "credits": "LPDU (Tele-trouncing raidplan (box arrows))",
+      "strat": "EU · LPDU"
     }
   ],
   "UmadP3LimitCutScenario": [
     {
       "url": "[stgy:aLWDb60HlUsNdEvWZViOgFvmgP4MN3i9XxfTXTLUKtD9cmF6ubfC3NF3xBvh3Qeth4TbTlzUhjnkOXACq9b0XXSdE07XOgV0C8EWE1rM5nF9V5iKu8dC5ogmeUmRWzZZVh+myTPmI8IJYrQ8aXp0QriSwi4xyXeH2gaCGSYOVnqX6OZm+UpuNua3SnNudPUw5g9XDrYXlyQtj6oKEXOMa-O5sl2msgkYzg2AYymswV7KDk4vFPF-lcg6sZPo8of4HsK65L7cYL6uIHds+aja2QJ0y-swOG6SlJoFmsQ+Jv9Y8fN091eT3xyq8tyE7abOAPXyTlApUl-MBsJpwzdMCqoLMW4YC+holj+g3XaivmFXibufUxQKBQ0fLjWQJ51MoxQZVXh520vns6gqv8woRAqPoQFZ5wIjTt+RmGb73pzzWMTfo6GodFX1Mn2qGH60aldGjXlstR1Dd44cyk2jWu3q8ZH5tXFsZncJZntQJ9aJJlb-YDaerguY8ZXiHD1zjCA6ESA2zisB+7oZ5TSiR1fmhMPAJMdrI+E8J7cW00XocZbLbDahgGaKmOBeN-0y8VU+ldZveGGS3ypGqoEi3vX4lInyXsf+ufkOy7BX6y-H7KIcdKPmdCB3vKBWFWYG8+l5HnqqHgTj4zSJRmHWosJFEKwuAlCjvySRVaST2wTuJ3]",
       "credits": "NAUR Kefkabin P3 Strategy Board"
+    },
+    {
+      "url": "https://raidplan.io/plan/-j_AAEyx6yACuTve",
+      "credits": "LPDU (LPDU P3 Bowels of Agony + Limit Cut (Middeath))",
+      "strat": "EU · LPDU"
     }
   ],
   "UmadP5FloodScenario": [
     {
       "url": "https://raidplan.io/plan/3wODYtApXBtYAdu0",
       "credits": "Kefkabin P5 (via WTFDIG)"
+    },
+    {
+      "url": "https://raidplan.io/plan/oUzw_Lko7EgVVn4a",
+      "credits": "LPDU (LPDU P5)",
+      "strat": "EU · LPDU"
     }
   ],
   "UmadP5CelestriadScenario": [
     {
       "url": "https://raidplan.io/plan/3wODYtApXBtYAdu0",
       "credits": "Kefkabin P5 (via WTFDIG)"
+    },
+    {
+      "url": "https://raidplan.io/plan/oUzw_Lko7EgVVn4a",
+      "credits": "LPDU (LPDU P5)",
+      "strat": "EU · LPDU"
     }
   ],
   "UmadP5ExaflaresScenario": [
     {
       "url": "https://raidplan.io/plan/3wODYtApXBtYAdu0",
       "credits": "Kefkabin P5 (via WTFDIG)"
+    },
+    {
+      "url": "https://raidplan.io/plan/oUzw_Lko7EgVVn4a",
+      "credits": "LPDU (LPDU P5)",
+      "strat": "EU · LPDU"
     }
   ],
   "TopP2PartySynergyScenario": [
@@ -480,6 +506,11 @@
     {
       "url": "[stgy:aLWDb60HlUsNdEvWZViOgFvmgP4MN3i9XxfTXTLUKtD9cmF6ubfC3NF3xBvh3Qeth4TbTlzUhjnkOXACq9b0XXSdE07XOgV0C8EWE1rM5nF9V5iKu8dC5ogmeUmRWzZZVh+myTPmI8IJYrQ8aXp0QriSwi4xyXeH2gaCGSYOVnqX6OZm+UpuNua3SnNudPUw5g9XDrYXlyQtj6oKEXOMa-O5sl2msgkYzg2AYymswV7KDk4vFPF-lcg6sZPo8of4HsK65L7cYL6uIHds+aja2QJ0y-swOG6SlJoFmsQ+Jv9Y8fN091eT3xyq8tyE7abOAPXyTlApUl-MBsJpwzdMCqoLMW4YC+holj+g3XaivmFXibufUxQKBQ0fLjWQJ51MoxQZVXh520vns6gqv8woRAqPoQFZ5wIjTt+RmGb73pzzWMTfo6GodFX1Mn2qGH60aldGjXlstR1Dd44cyk2jWu3q8ZH5tXFsZncJZntQJ9aJJlb-YDaerguY8ZXiHD1zjCA6ESA2zisB+7oZ5TSiR1fmhMPAJMdrI+E8J7cW00XocZbLbDahgGaKmOBeN-0y8VU+ldZveGGS3ypGqoEi3vX4lInyXsf+ufkOy7BX6y-H7KIcdKPmdCB3vKBWFWYG8+l5HnqqHgTj4zSJRmHWosJFEKwuAlCjvySRVaST2wTuJ3]",
       "credits": "NAUR Kefkabin P3 Strategy Board"
+    },
+    {
+      "url": "https://raidplan.io/plan/vO5T6KpnHKV4tOXo",
+      "credits": "LPDU (LPDU P3 Earthquake (D>S>A black holes, role stomps))",
+      "strat": "EU · LPDU"
     }
   ],
   "UmadP2ForsakenScenario": [
@@ -500,7 +531,7 @@
     {
       "url": "https://raidplan.io/plan/142oXOZpPc_jh3dd",
       "credits": "LPDU P2",
-      "strat": "[LPDU] Buddies"
+      "strat": "EU · LPDU"
     },
     {
       "url": "https://raidplan.io/plan/lZWqxfxvyhF9sp3Z",
@@ -512,6 +543,16 @@
     {
       "url": "https://raidplan.io/plan/ChcTBFAcFMZKFVKo",
       "credits": "Kefka Says Gazes Mid by Dank"
+    },
+    {
+      "url": "https://raidplan.io/plan/guufe9q559evt7pj",
+      "credits": "LPDU (LPDU P4 overview)",
+      "strat": "EU · LPDU"
+    },
+    {
+      "url": "https://raidplan.io/plan/VvVCuABdEYe1LnGO",
+      "credits": "LPDU (LPDU P4 debuffs)",
+      "strat": "EU · LPDU"
     }
   ],
   "TeaP1LivingLiquidScenario": [
@@ -698,6 +739,26 @@
       "url": "https://raidplan.io/plan/apkh6ytq72w8pt3v",
       "credits": "NAUR Kefkabin (Strat: Trines (party N CW, tanks NW CCW) (Raidplan))",
       "strat": "Party first CW, tanks near and far"
+    },
+    {
+      "url": "https://raidplan.io/plan/9aBIH3XPTrBlP2H9",
+      "credits": "LPDU (LPDU Trines)",
+      "strat": "EU · LPDU"
+    }
+  ],
+  "UmadP1OpeningScenario": [
+    {
+      "url": "https://raidplan.io/plan/_5FyPYATLhNYkq8S",
+      "layout": "[LPDU] Big Box",
+      "credits": "LPDU (LPDU P1 raidplan)",
+      "strat": "EU · LPDU"
+    }
+  ],
+  "UmadP3DecisiveBattleScenario": [
+    {
+      "url": "https://raidplan.io/plan/-j_AAEyx6yACuTve",
+      "credits": "LPDU (LPDU P3 Bowels of Agony + Limit Cut (Middeath))",
+      "strat": "EU · LPDU"
     }
   ]
 }

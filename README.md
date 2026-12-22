@@ -89,6 +89,7 @@ As this feature is still in beta, some edge cases and less common interactions m
 ## Currently implemented 
 All using default NA pf strats unless noted otherwise:
 - Dancing Mad (Ultimate)
+    - EU · LPDU strats for every phase ([LPDU raidplans](https://raidplan.io/plan/_5FyPYATLhNYkq8S)); P2 Trines, P3 Limit Cut, P4 and P5 run the same way as the default strat
     - P1 Opening _merry-go-round_
     - P1 Tele-trouncing _by [Evernow](https://github.com/Evernow)_
     - P2 Forsaken
@@ -97,7 +98,7 @@ All using default NA pf strats unless noted otherwise:
         - [South Adjust 341](https://raidplan.io/plan/uq7zdjvuu7uuw8fj)
         - diamond markers or week one positions
       - EU _by [Wydox](https://github.com/Wydox)_
-        - [\[LPDU\] Buddies](https://raidplan.io/plan/142oXOZpPc_jh3dd)
+        - [EU · LPDU (Buddies)](https://raidplan.io/plan/142oXOZpPc_jh3dd)
         - [\[Old\] p3Z Buddy Meow](https://raidplan.io/plan/lZWqxfxvyhF9sp3Z)
         - [\[Old\] zP6 South adjust](https://raidplan.io/plan/rtc1FcuZFMuyBzP6)
       - JP _by [altair9x](https://github.com/altair9x)_
