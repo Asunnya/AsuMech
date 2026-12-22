@@ -9,9 +9,12 @@ using static AsuMech.Scenarios.Tea.TeaConstants;
 
 namespace AsuMech.Scenarios.Tea.I2TemporalStasis;
 
-public sealed class TeaI2TemporalStasisAi(bool tuufless = false) : IScenarioAi<TeaI2TemporalStasisState>
+public sealed class TeaI2TemporalStasisAi(bool tuufless = false, bool lpdu = false) : IScenarioAi<TeaI2TemporalStasisState>
 {
-    public string Name => tuufless ? "Tuufless (Elemental)" : "NAUR";
+    public static TeaI2TemporalStasisAi Lpdu => new(lpdu: true);
+
+    public string Name => lpdu ? "EU · LPDU" : tuufless ? "Tuufless (Elemental)" : "NAUR";
+    public string Group => lpdu ? "EU" : tuufless ? "JP" : "NA";
 
     private const float RobotX = 6f;
     private const float NorthOfRobot = -1.4f;
@@ -66,6 +69,7 @@ public sealed class TeaI2TemporalStasisAi(bool tuufless = false) : IScenarioAi<T
     private bool TakesWestRestrainingOrder(PartyRole role)
     {
         if (tuufless) return !role.IsDps();
+        if (lpdu) return role.IsDps();
         var partner = PerRole.All.Where(r => r != role && DebuffSeenOn(r) == StasisDebuff.RestrainingOrder).Cast<PartyRole?>().FirstOrDefault();
         if (partner is not { } other || world.Party.Get(role) is not { } me || world.Party.Get(other) is not { } them) return !role.IsDps();
         var westward = them.Position.X - me.Position.X;

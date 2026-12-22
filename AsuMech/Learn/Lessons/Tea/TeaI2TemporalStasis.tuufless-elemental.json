@@ -12,7 +12,7 @@
       "key": {
         "cls": "TeaI2TemporalStasisAi",
         "time": 0.3,
-        "line": 31
+        "line": 34
       },
       "title": "Gather south of the centre",
       "cue": "Alexander Prime appears",
@@ -24,7 +24,7 @@
       "key": {
         "cls": "TeaI2TemporalStasisAi",
         "time": 8.4,
-        "line": 32
+        "line": 35
       },
       "title": "Split by debuff",
       "cue": "A tether or Aggravated Assault lands on you",
@@ -36,7 +36,7 @@
       "key": {
         "cls": "TeaI2TemporalStasisAi",
         "time": 10.5,
-        "line": 33
+        "line": 36
       },
       "title": "Take stasis spots",
       "tolerance": 2.5,
