@@ -9,13 +9,16 @@ using AsuMech.Core.Game;
 using AsuMech.Core.Game.Trace;
 using AsuMech.Scenarios;
 using AsuMech.Tests;
+using AsuMech.Tests.Learn.Tools;
 using System.Text.Json;
 
 namespace AsuMech.LessonTools;
 
 // record   --scenario <TypeName> [--strat N] [--seeds 1,2,3] --out dump.json [--example "Prop=value;Prop=value" | --lesson lesson.json]   --example/--lesson pin the rolls
 // skeleton --dump dump.json --out lesson.json
-// rekey    --lesson lesson.json --dump dump.json [--out lesson.json]
+// rekey    --lesson lesson.json [--dump dump.json] [--out lesson.json] [--since <commit>] [--force] [--no-run]   keys follow their calls from the strat file they were
+//          taken from (git); --since: start from that commit's lesson and strat; --force: first candidate of every ambiguous step; --no-run: no recording to confirm with
+// rekey-all [--write] [--family Dsr] [--since <commit>] [--force] [--no-run]   the same for every embedded lesson, only reporting without --write
 // check    --lesson lesson.json --dump dump.json
 // toolbox-import --plan <id|file.json> --zone <ZoneType> [--layout <name>] --lesson lesson.json --dump dump.json --out-plan plans/<id>.json [--write]
 // mit-timeline --scenario <TypeName> --out Timelines/<TypeName>.json         cast timeline from a headless run
@@ -156,15 +159,81 @@ internal static class Cli
         return 0;
     }
 
+    private const int RekeySeeds = 12;
+
     private static int Rekey(Dictionary<string, string> opts)
     {
         var path = Need(opts, "lesson");
+        var history = OpenHistory();
+        var dump = opts.TryGetValue("dump", out var d) && d.Length > 0 ? OrderDump.Parse(File.ReadAllText(d)) : null;
+        var target = opts.TryGetValue("out", out var o) && o.Length > 0 ? o : path;
+        return RekeyOne(path, Path.GetFileName(path), target, dump, opts, history, new LineMapCache()).Clean ? 0 : 3;
+    }
+
+    private static LessonHistory OpenHistory()
+    {
+        var history = new LessonHistory(RepoRoot());
+        if (history.Unavailable is { } why) Console.WriteLine($"no history to follow ({why}): keys are matched by time only, and anything two calls could answer is refused");
+        var built = File.GetLastWriteTimeUtc(typeof(Game).Assembly.Location);
+        var newer = Directory.EnumerateFiles(Path.Combine(RepoRoot(), "AsuMech", "Scenarios"), "*Ai.cs", SearchOption.AllDirectories).Where(f => File.GetLastWriteTimeUtc(f) > built).Select(Path.GetFileName).ToList();
+        if (newer.Count > 0) Console.WriteLine($"warning: edited after this tool was built, rebuild it or the recorded lines are the old ones: {string.Join(", ", newer.Take(5))}{(newer.Count > 5 ? ", ..." : "")}");
+        return history;
+    }
+
+    // Follows one lesson's keys; `target` null only reports. Steps the first seed leaves open are
+    // looked for on more seeds before anything is said about them.
+    private static (int Moved, bool Written, bool Clean) RekeyOne(string path, string name, string? target, OrderDump? dump, Dictionary<string, string> opts, LessonHistory history, LineMapCache maps)
+    {
+        var bytes = File.ReadAllBytes(path);
         var lesson = LessonLoader.Parse(File.ReadAllText(path));
-        var dump = OrderDump.Parse(File.ReadAllText(Need(opts, "dump")));
-        var (rekeyed, orphans) = LessonSkeleton.Rekey(lesson, dump, StratSource());
-        File.WriteAllText(opts.TryGetValue("out", out var o) && o.Length > 0 ? o : path, LessonSkeleton.ToJson(rekeyed));
-        foreach (var step in orphans) Console.WriteLine($"orphan: {step.Title} ({step.Key.Time ?? step.Key.From})");
-        return orphans.Count == 0 ? 0 : 3;
+        var versions = history.Versions(path, lesson, opts.TryGetValue("since", out var since) && since.Length > 0 ? since : null);
+        RekeyResult Follow() => LessonRekey.Follow(lesson, versions, history.StratFiles, dump, maps);
+        if (dump is null && !opts.ContainsKey("no-run"))
+        {
+            var scenario = ScenarioCatalog.Create().Scenarios.FirstOrDefault(s => s.GetType().Name == lesson.Scenario);
+            var strat = scenario?.AiStrats.ToList().FindIndex(a => a.Name == lesson.Strat) ?? -1;
+            if (strat < 0) { Console.WriteLine($"{name}: no scenario/strat {lesson.Scenario} / {lesson.Strat}"); return (0, false, false); }
+            var first = lesson.Toolbox?.ExampleSeed ?? 1;
+            dump = OrderRecorder.Record(lesson.Scenario, strat, [first], TextWriter.Null);
+            foreach (var seeds in Enumerable.Range(1, RekeySeeds).Where(s => s != first).Chunk(3))
+            {
+                if (Follow().Steps.All(s => s.Triggered == true)) break;
+                dump.Orders.AddRange(OrderRecorder.Record(lesson.Scenario, strat, seeds, TextWriter.Null).Orders);
+            }
+        }
+
+        var result = Follow();
+        var ambiguous = result.Of(RekeyStatus.Ambiguous).ToList();
+        if (opts.ContainsKey("force") && ambiguous.Count > 0) result = result.Forced();
+        var open = result.Of(RekeyStatus.Ambiguous).ToList();
+        var orphans = result.Of(RekeyStatus.Orphan).ToList();
+        var twins = LessonRekey.UnclaimedTwins(lesson with { Steps = result.Steps.Select(s => s.Step with { Key = s.Key }).ToList() }, history.StratFiles, dump).ToList();
+
+        string At(LessonStepKey key) => $"{(key.Time is { } t ? $"{t:0.##}" : $"{key.From:0.##}-{key.To:0.##}")} line {key.Line}";
+        string Label(RekeyedStep s) => $"step {s.Index} \"{s.Step.Title}\" ({At(s.Step.Key)})";
+        string Source(LessonStepKey key) => history.StratFiles(key.Cls).Select(f => key.Line is { } l && l <= f.Lines.Length ? f.Lines[l - 1].Trim() : null).FirstOrDefault(l => l != null && LessonSkeleton.LooksLikeCall(l)) ?? "";
+        var untriggered = result.Untriggered.ToList();
+        if (result.Moved + ambiguous.Count + orphans.Count + untriggered.Count + twins.Count > 0)
+            Console.WriteLine($"{name}: {result.Moved} key(s) moved, {orphans.Count} orphan(s), {ambiguous.Count} ambiguous, {untriggered.Count} not run by the recorded seeds");
+        foreach (var s in result.Steps.Where(s => s.Moved)) Console.WriteLine($"  moved      {Label(s)} -> {At(s.Key)}: {Source(s.Key)}{(ambiguous.Any(a => a.Index == s.Index) ? "   (forced)" : s.Note is { } note ? $"   ({note})" : "")}");
+        foreach (var s in orphans) Console.WriteLine($"  orphan     {Label(s)}: {s.Note}");
+        foreach (var s in open)
+        {
+            Console.WriteLine($"  ambiguous  {Label(s)}: {s.Note}");
+            foreach (var c in s.Candidates) Console.WriteLine($"               {At(c)}: {Source(c)}");
+        }
+        foreach (var s in untriggered) Console.WriteLine($"  not run    {Label(s)}: its call is still there, no recorded seed takes it");
+        foreach (var (key, line, text) in twins) Console.WriteLine($"  shared key {At(key)}: one of its steps may be line {line}: {text}");
+
+        if (target is null) return (result.Moved, false, open.Count + orphans.Count == 0);
+        if (open.Count > 0)
+        {
+            Console.WriteLine($"  not written: settle the ambiguous step(s) by hand, with --since <commit whose keys were right>, or take the first candidates with --force");
+            return (result.Moved, false, false);
+        }
+        var write = result.Moved > 0 || Path.GetFullPath(target) != Path.GetFullPath(path);
+        if (write) File.WriteAllBytes(target, LessonFile.WithKeys(bytes, result.Steps.Select(s => s.Key).ToList()));
+        return (result.Moved, write, orphans.Count == 0);
     }
 
     // Deterministic part of a lesson for every strat in the catalog: dump + skeleton per strat,
@@ -362,20 +431,6 @@ internal static class Cli
         return 0;
     }
 
-    // A strat class's source line, read from AsuMech/Scenarios/**/<Class>.cs.
-    private static Func<string, int, string?> StratSource()
-    {
-        var files = Directory.EnumerateFiles(Path.Combine(RepoRoot(), "AsuMech", "Scenarios"), "*.cs", SearchOption.AllDirectories)
-            .GroupBy(Path.GetFileNameWithoutExtension).ToDictionary(g => g.Key!, g => g.First());
-        var lines = new Dictionary<string, string[]>();
-        return (cls, line) =>
-        {
-            if (!files.TryGetValue(cls, out var file)) return null;
-            if (!lines.TryGetValue(file, out var text)) lines[file] = text = File.ReadAllLines(file);
-            return line >= 1 && line <= text.Length ? text[line - 1] : null;
-        };
-    }
-
     private static string RepoRoot()
     {
         var dir = new DirectoryInfo(AppContext.BaseDirectory);
@@ -383,31 +438,18 @@ internal static class Cli
         return dir?.FullName ?? Directory.GetCurrentDirectory();
     }
 
-    // After a strat edit: every embedded lesson's keys follow the moved lines; a key whose call is
-    // gone is an orphan and needs a human.
+    // After a strat edit: every embedded lesson's keys follow the moved lines.
     private static int RekeyAll(Dictionary<string, string> opts)
     {
-        var write = opts.ContainsKey("write");
         var lessonsDir = Path.Combine(RepoRoot(), "AsuMech", "Learn", "Lessons");
-        var files = Directory.EnumerateFiles(lessonsDir, "*.json", SearchOption.AllDirectories).Where(f => !f.EndsWith(Glossary.FileName, StringComparison.OrdinalIgnoreCase)).ToList();
-        var orphans = 0;
-        var changed = 0;
-        var source = StratSource();
-        foreach (var file in files)
-        {
-            var lesson = LessonLoader.Parse(File.ReadAllText(file));
-            var scenario = ScenarioCatalog.Create().Scenarios.FirstOrDefault(s => s.GetType().Name == lesson.Scenario);
-            var strat = scenario?.AiStrats.ToList().FindIndex(a => a.Name == lesson.Strat) ?? -1;
-            if (scenario is null || strat < 0) { Console.WriteLine($"{Path.GetFileName(file)}: no scenario/strat {lesson.Scenario} / {lesson.Strat}"); orphans++; continue; }
-            var dump = OrderRecorder.Record(lesson.Scenario, strat, [lesson.Toolbox?.ExampleSeed ?? 1], TextWriter.Null);
-            var (rekeyed, lost) = LessonSkeleton.Rekey(lesson, dump, source);
-            var moved = rekeyed.Steps.Zip(lesson.Steps).Count(p => p.First.Key != p.Second.Key);
-            if (lost.Count > 0 || moved > 0) Console.WriteLine($"{Path.GetRelativePath(lessonsDir, file)}: {moved} key(s) moved, {lost.Count} orphan(s){(lost.Count > 0 ? ": " + string.Join(", ", lost.Select(o => o.Title ?? MasteryStore.StepId(o.Key))) : "")}");
-            orphans += lost.Count;
-            if (moved > 0 && write) { File.WriteAllText(file, LessonSkeleton.ToJson(rekeyed)); changed++; }
-        }
-        Console.WriteLine($"{files.Count} lessons, {changed} rewritten, {orphans} orphan(s)");
-        return orphans == 0 ? 0 : 3;
+        var files = Directory.EnumerateFiles(lessonsDir, "*.json", SearchOption.AllDirectories).Where(f => !f.EndsWith(Glossary.FileName, StringComparison.OrdinalIgnoreCase))
+            .Where(f => !opts.TryGetValue("family", out var family) || family.Length == 0 || Path.GetFileName(Path.GetDirectoryName(f)!).Equals(family, StringComparison.OrdinalIgnoreCase))
+            .OrderBy(f => f, StringComparer.Ordinal).ToList();
+        var history = OpenHistory();
+        var maps = new LineMapCache();
+        var results = files.Select(f => RekeyOne(f, Path.GetRelativePath(lessonsDir, f), opts.ContainsKey("write") ? f : null, null, opts, history, maps)).ToList();
+        Console.WriteLine($"{files.Count} lessons, {results.Count(r => r.Moved > 0)} with moved keys, {results.Count(r => r.Written)} rewritten, {results.Count(r => !r.Clean)} need a look");
+        return results.All(r => r.Clean) ? 0 : 3;
     }
 
     // Re-picks the cues drafted from events CueExtractor now rules out (the party's own Sprint,

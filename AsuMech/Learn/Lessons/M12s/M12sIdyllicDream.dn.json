@@ -52,7 +52,7 @@
       "key": {
         "cls": "M12sIdyllicDreamAi",
         "time": 73.82,
-        "line": 51
+        "line": 54
       },
       "title": "Dodge the remembered cleaves",
       "cue": "Twisted Vision resolves and the tethers lock",
@@ -64,7 +64,7 @@
       "key": {
         "cls": "M12sIdyllicDreamAi",
         "time": 88.35,
-        "line": 52
+        "line": 55
       },
       "title": "Take your tower spot",
       "cue": "Downfall splits the floor",
@@ -76,7 +76,7 @@
       "key": {
         "cls": "M12sIdyllicDreamAi",
         "time": 96.29,
-        "line": 53
+        "line": 56
       },
       "title": "Swap towers by the light",
       "cue": "Arcadian Arcanum resolves",
@@ -88,7 +88,7 @@
       "key": {
         "cls": "M12sIdyllicDreamAi",
         "time": 103.92,
-        "line": 54
+        "line": 57
       },
       "title": "First tethers resolve",
       "cue": "Twisted Vision resolves and the floor comes back",
@@ -125,7 +125,7 @@
       "key": {
         "cls": "M12sIdyllicDreamAi",
         "time": 138.18999,
-        "line": 61
+        "line": 64
       },
       "title": "Earth soaker out",
       "cue": "The towers resolve",
@@ -161,7 +161,7 @@
       "key": {
         "cls": "M12sIdyllicDreamAi",
         "time": 170.51,
-        "line": 66
+        "line": 69
       },
       "title": "Stack on the first replays",
       "cue": "The floor comes back after Snaking Kick",
@@ -181,7 +181,7 @@
       "key": {
         "cls": "M12sIdyllicDreamAi",
         "time": 179.08,
-        "line": 67
+        "line": 70
       },
       "title": "To the cone clone\u0027s platform",
       "cue": "The first reenacted Heavy Slams resolve",
@@ -201,7 +201,7 @@
       "key": {
         "cls": "M12sIdyllicDreamAi",
         "time": 193.34,
-        "line": 68
+        "line": 71
       },
       "title": "Stack on the second replays",
       "cue": "Twisted Vision resolves and the floor comes back",
@@ -221,7 +221,7 @@
       "key": {
         "cls": "M12sIdyllicDreamAi",
         "time": 200.03,
-        "line": 69
+        "line": 72
       },
       "title": "Dodge the tear clone",
       "cue": "The second reenacted Heavy Slams resolve",
