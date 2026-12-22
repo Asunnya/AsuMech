@@ -19,7 +19,7 @@ public sealed class DsrP5WrathScenario : IScenario
     public string Name => "Wrath of the Heavens";
     public IPhase Phase => DsrZone.DarkThordan;
 
-    public IReadOnlyList<IScenarioAi> AiStrats => [new DsrP5WrathAi(), new DsrP5WrathAi(oce: true)];
+    public IReadOnlyList<IScenarioAi> AiStrats => [new DsrP5WrathAi(), new DsrP5WrathAi(DsrStrat.Oce), new DsrP5WrathAi(DsrStrat.Lpdu)];
 
     private readonly DsrP5WrathSettingsWindow settingsWindow = new();
     private DsrP5WrathStateOverrides overrides => settingsWindow.Overrides;
