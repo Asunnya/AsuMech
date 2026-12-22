@@ -34,6 +34,8 @@ public sealed class M9sDeathmatchScenario : IScenario
     private const float DamageDownSeconds = 30f;
     private const int ShapeCircle = 0x426;
     private const int ShapeDonut = 0x427;
+    // Outlasts a tower's 5s wait for its soak check and lets each effect play out, then frees the slot.
+    private const float HelperLingers = 8f;
 
     private M9sDeathmatchState state = null!;
     private SimWorld world = null!;
@@ -134,7 +136,9 @@ public sealed class M9sDeathmatchScenario : IScenario
             EnemyList: EnemyListMode.Never,
             // Drawn so its action timelines play; the helper's ModelChara has no mesh.
             Placement: placement));
-        if (helper != null) helpers.Add(helper);
+        if (helper == null) return null;
+        helpers.Add(helper);
+        world.Events.Add(HelperLingers, helper.Despawn);
         return helper;
     }
 
@@ -174,7 +178,6 @@ public sealed class M9sDeathmatchScenario : IScenario
                 EnemyList: EnemyListMode.Never,
                 Placement: new Placement(state.TowerPosition(group), M9sDeathmatchState.FacingAlongRim(bearing, state.Cycles[0].Spin))));
             if (bats[group] is not { } bat) continue;
-            helpers.Add(bat);
             foreach (var role in M9sDeathmatchState.Groups[group])
                 if (world.Party.Get(role) is { } member && member.IsAlive())
                     leashes[role] = new Leash(member, group) { Tether = world.Tether(member, bat, TetherId.BatLeash) };
