@@ -94,4 +94,14 @@ public class ConfigurationTests
         config.RecordingsRelayToken = "pw";
         Assert.That(config.RecordingsDestination(), Is.EqualTo(("wss://mine.example", (string?)"pw")));
     }
+
+    [Test]
+    public void MinimizeWhenFightStartsIsOffForNewAndOlderConfigs()
+    {
+        Assert.That(new Configuration().MinimizeWhenFightStarts, Is.False);
+        var older = Newtonsoft.Json.JsonConvert.DeserializeObject<Configuration>("""{ "AutoCollapseWhileRunning": true }""")!;
+        Assert.That(older.MinimizeWhenFightStarts, Is.False);
+        var saved = Newtonsoft.Json.JsonConvert.SerializeObject(new Configuration { MinimizeWhenFightStarts = true });
+        Assert.That(Newtonsoft.Json.JsonConvert.DeserializeObject<Configuration>(saved)!.MinimizeWhenFightStarts, Is.True);
+    }
 }
