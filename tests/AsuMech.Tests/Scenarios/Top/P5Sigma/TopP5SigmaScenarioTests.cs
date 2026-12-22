@@ -233,4 +233,49 @@ public class TopP5SigmaScenarioTests
             .TeleportAt(67.5f, to: new(-8, 13))
             .ShouldKill(ActionId.HelloDistantWorldJump, MainTank)
             .ShouldKill(ActionId.HelloWorldFail, AllBut(MainTank));
+
+    // MT is Bind 1 and RH Bind 2; both wait with Attack 1 on the lasers' spot, 6.5 off the line.
+    [TestCase(false)]
+    [TestCase(true)]
+    public void BindsStepTowardTheirSideOnceTheFirstLaserFires(bool clockwise)
+    {
+        var rotation = clockwise ? Rotation.Clockwise : Rotation.CounterClockwise;
+        var group = 6.5f * rotation.Mul;
+        Sigma(CasterDps, o => o.SpinnerRotation = rotation)
+            .At(57.9f, p => AssertX(p, (MainTank, group), (RegenHealer, group)))
+            .At(59.2f, p => AssertX(p, (MainTank, group - 2 * rotation.Mul), (RegenHealer, group + 2 * rotation.Mul)))
+            .At(60.3f, p => AssertX(p, (MainTank, group), (RegenHealer, group)))
+            .Play();
+    }
+
+    [Test]
+    public void BindsHugTheLegsLineAfterSignalling()
+        => Sigma(CasterDps, o => o.OmegaFForm = OmegaAttack.Legs)
+            .At(59.2f, p => AssertX(p, (MainTank, -4.5f), (RegenHealer, -8.5f)))
+            .At(60.9f, p => AssertX(p, (MainTank, -2f), (RegenHealer, -2f)))
+            .Play();
+
+    [Test]
+    public void TuuflessBindsDoNotSignalTheirSide()
+    {
+        var before = new Dictionary<PartyRole, Vector3>();
+        Negative<TopP5SigmaScenario>(CasterDps, strat: 1)
+            .Overrides<TopP5SigmaStateOverrides>(o => o.OmegaFForm = OmegaAttack.Staff)
+            .At(57.9f, p => { foreach (var r in PerRole.All) before[r] = p.Member(r)!.Position; })
+            .At(59.2f, p => Assert.That(PerRole.All.Max(r => Vector3.Distance(before[r], p.Member(r)!.Position)), Is.LessThan(0.1f)))
+            .Play();
+    }
+
+    // The step toward the sweep's side is only safe once the first laser has gone off.
+    [Test]
+    public void SteppingTowardTheSideBeforeTheFirstLaserKills()
+        => Sigma(MainTank)
+            .TeleportAt(57.5f, to: new(-4.5f, -17))
+            .ShouldKill(ActionId.RearLasersCharging, MainTank);
+
+    private static void AssertX(ScenarioProbe p, params (PartyRole Role, float X)[] expected)
+    {
+        foreach (var (role, x) in expected)
+            Assert.That(p.Member(role)!.Position.X, Is.EqualTo(x).Within(0.6f), $"{role} at {p.Time:F1}s");
+    }
 }

@@ -174,8 +174,32 @@
     {
       "key": {
         "cls": "TopP5SigmaAi",
+        "time": 58.2,
+        "line": 54
+      },
+      "title": "Binds show their side",
+      "cue": "The first Rear Lasers beam goes off",
+      "rule": "Once the first beam has fired, Bind 1 and Bind 2 take a short step toward the side they'll take for Hello World and hold it for a second, so the party sees who goes where. Don't step early: before that beam the spot is inside it.",
+      "tolerance": 1.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TopP5SigmaAi",
+        "time": 59.4,
+        "line": 55
+      },
+      "title": "Binds rejoin and hug the line",
+      "cue": "Omega-F starts its attack",
+      "rule": "Bind 1 and Bind 2 step back next to Attack 1: with the legs, 2m off the line to hug it; with the staff, back on the lasers' spot. Then go to your Hello World spot behind the sweep.",
+      "tolerance": 1.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TopP5SigmaAi",
         "time": 62,
-        "line": 46
+        "line": 47
       },
       "title": "Hello world positions",
       "cue": "Rear Lasers resolves",
@@ -204,7 +228,7 @@
       "key": {
         "cls": "TopP5SigmaAi",
         "time": 73,
-        "line": 47
+        "line": 48
       },
       "title": "Initial positions",
       "cue": "Quickening Dynamis  on you",

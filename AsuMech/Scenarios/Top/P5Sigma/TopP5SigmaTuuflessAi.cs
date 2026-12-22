@@ -23,6 +23,8 @@ public sealed class TopP5SigmaTuuflessAi : TopP5SigmaAi
 
     private IReadOnlyList<PartyRole> omegaFGroup = [];
 
+    protected override void SignalTheBindSides(AiManager ai) { }
+
     protected override IAiMove Lineup()
     {
         const float armsLineZ = 7.07f;

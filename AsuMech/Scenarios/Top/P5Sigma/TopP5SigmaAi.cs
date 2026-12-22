@@ -43,9 +43,16 @@ public class TopP5SigmaAi : IScenarioAi<TopP5SigmaState>
         ai.Move(44f, InitialPositions, jitter: 3f);
         ai.Move(50f, RearLasersPrePosition, arrivalTime: 56.5f);
         ai.Move(58f, AdjustForLegs, arrivalTime: 60.5f);
+        SignalTheBindSides(ai);
         ai.Move(62f, HelloWorldPositions, arrivalTime: 67f);
         ai.Move(73f, InitialPositions);
         return ai;
+    }
+
+    protected virtual void SignalTheBindSides(AiManager ai)
+    {
+        ai.Move(58.2f, BindsStepTowardTheirSide);
+        ai.Move(59.4f, BindsBackToTheRearLasersSpot);
     }
 
     protected virtual RoleList BuildMarkingsOrder(SimParty party)
@@ -238,6 +245,23 @@ public class TopP5SigmaAi : IScenarioAi<TopP5SigmaState>
             .ApplyPositions(SpinnerRotation, state.NewNorthB.Apply);
     }
 
+
+    private IAiMove BindsStepTowardTheirSide()
+    {
+        const float step = 2f;
+        return AiMove.Create(new(6.5f - step, -17), null, new(6.5f + step, -17))
+            .Assignments(OmegaFOrder())
+            .ApplyPositions(SpinnerRotation, state.NewNorthB.Apply);
+    }
+
+    private IAiMove BindsBackToTheRearLasersSpot()
+    {
+        return (state.OmegaFAttack == OmegaAttack.Staff
+                    ? AiMove.Create(new(6.5f, -17), null, new(6.5f, -17))
+                    : AiMove.Create(new(2f, -18f), null, new(2f, -18f)))
+            .Assignments(OmegaFOrder())
+            .ApplyPositions(SpinnerRotation, state.NewNorthB.Apply);
+    }
 
     private IAiMove HelloWorldPositions()
     {
