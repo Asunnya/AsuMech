@@ -9,11 +9,16 @@ using static AsuMech.Scenarios.Dsr.DsrConstants;
 
 namespace AsuMech.Scenarios.Dsr.P4Eyes;
 
-public sealed class DsrP4EyesAi(bool oce = false) : IScenarioAi<DsrP4EyesState>, IDsrStrat
+public sealed class DsrP4EyesAi(DsrStrat strat = DsrStrat.Naur) : IScenarioAi<DsrP4EyesState>, IDsrStrat
 {
-    public string Name => oce ? "OCE (snake swaps)" : "NA PF (snake swaps)";
+    public string Name => strat switch
+    {
+        DsrStrat.Oce => "OCE (snake swaps)",
+        DsrStrat.Lpdu => "LPDU (group 1 swaps north)",
+        _ => "NA PF (snake swaps)",
+    };
 
-    public DsrWaymarks Waymarks => oce ? DsrWaymarks.Oce : DsrWaymarks.Naur;
+    public DsrWaymarks Waymarks => DsrWaymarks.For(strat);
 
     public enum Corner { NorthWest, SouthWest, SouthEast, NorthEast }
 
@@ -25,6 +30,13 @@ public sealed class DsrP4EyesAi(bool oce = false) : IScenarioAi<DsrP4EyesState>,
     private static readonly PartyRole[] Swappers = [PartyRole.MainTank, PartyRole.OffTank, PartyRole.MeleeDpsA, PartyRole.MeleeDpsB];
     private static readonly Corner[] GroupOneSnake = [Corner.NorthWest, Corner.SouthWest, Corner.SouthEast, Corner.NorthEast];
     private static readonly Corner[] GroupTwoSnake = [Corner.NorthEast, Corner.SouthEast, Corner.SouthWest, Corner.NorthWest];
+
+    private static readonly Corner[] GroupOneNorth = [Corner.NorthWest, Corner.NorthEast, Corner.SouthEast, Corner.SouthWest];
+    private static readonly Corner[] GroupTwoSouth = [Corner.SouthWest, Corner.SouthEast, Corner.NorthEast, Corner.NorthWest];
+
+    private Corner[] GroupOneOrder => strat == DsrStrat.Lpdu ? GroupOneNorth : GroupOneSnake;
+
+    private Corner[] GroupTwoOrder => strat == DsrStrat.Lpdu ? GroupTwoSouth : GroupTwoSnake;
 
     private static readonly Dictionary<PartyRole, Vector2> EyeSpread = new()
     {
@@ -101,7 +113,7 @@ public sealed class DsrP4EyesAi(bool oce = false) : IScenarioAi<DsrP4EyesState>,
 
         ai.Move(0.3f, () => AiMove.Create(Stacked(AlphinaudStack)).NaturalOrder());
         ai.Move(18.0f, () => AiMove.Create(SupportsToRedEyeDpsToBlueEye()).NaturalOrder(), jitter: 0f);
-        if (oce)
+        if (strat == DsrStrat.Oce)
         {
             ai.Move(18.0f, () => AiMove.Single(PartyRole.OffTank, OffTankOnTheBlueEye), jitter: 0f);
             ai.Move(26.0f, () => AiMove.Single(PartyRole.OffTank, EyeSpread[PartyRole.OffTank]), jitter: 0f);
@@ -187,9 +199,9 @@ public sealed class DsrP4EyesAi(bool oce = false) : IScenarioAi<DsrP4EyesState>,
             .ToList();
         if (dived.Count == 0) return;
         var (groupOne, groupTwo) = SwappersFor(dive);
-        if (groupOne is { } one) plan[one] = GroupOneSnake.First(dived.Contains);
+        if (groupOne is { } one) plan[one] = GroupOneOrder.First(dived.Contains);
         if (groupTwo is { } two && dived.Count > 1)
-            plan[two] = GroupTwoSnake.First(c => dived.Contains(c) && !plan.ContainsValue(c));
+            plan[two] = GroupTwoOrder.First(c => dived.Contains(c) && !plan.ContainsValue(c));
     }
 
     private (PartyRole?, PartyRole?) SwappersFor(int dive)
@@ -200,7 +212,7 @@ public sealed class DsrP4EyesAi(bool oce = false) : IScenarioAi<DsrP4EyesState>,
             case 1: return (PartyRole.MeleeDpsA, PartyRole.MeleeDpsB);
             default:
             {
-                var firsts = firstDiveCorners.OrderBy(kv => Array.IndexOf(GroupOneSnake, kv.Value)).Select(kv => (PartyRole?)kv.Key).ToList();
+                var firsts = firstDiveCorners.OrderBy(kv => Array.IndexOf(GroupOneOrder, kv.Value)).Select(kv => (PartyRole?)kv.Key).ToList();
                 return (firsts.ElementAtOrDefault(0), firsts.ElementAtOrDefault(1));
             }
         }
@@ -216,7 +228,17 @@ public sealed class DsrP4EyesAi(bool oce = false) : IScenarioAi<DsrP4EyesState>,
         return spots;
     }
 
-    public static Vector2 CornerSpot(Corner corner) => corner switch
+    public Vector2 CornerSpot(Corner corner) => strat == DsrStrat.Lpdu ? CornerCloseToTheEye(corner) : BoxCorner(corner);
+
+    private static Vector2 CornerCloseToTheEye(Corner corner) => corner switch
+    {
+        Corner.NorthWest => new Vector2(-10.5f, -7f),
+        Corner.SouthWest => new Vector2(-11f, 6.5f),
+        Corner.SouthEast => new Vector2(-4.5f, 4.5f),
+        _ => new Vector2(-4.5f, -4.7f),
+    };
+
+    private static Vector2 BoxCorner(Corner corner) => corner switch
     {
         Corner.NorthWest => new Vector2(-15f, -5f),
         Corner.SouthWest => new Vector2(-15f, 5f),
@@ -224,7 +246,7 @@ public sealed class DsrP4EyesAi(bool oce = false) : IScenarioAi<DsrP4EyesState>,
         _ => new Vector2(-5f, -5f),
     };
 
-    private static Corner NearestCorner(Vector3 at) =>
+    private Corner NearestCorner(Vector3 at) =>
         Enum.GetValues<Corner>().OrderBy(c => Vector2.Distance(CornerSpot(c), new Vector2(at.X, at.Z))).First();
 
     private static Vector2 TowardsCentreLine(Vector2 orb, float distance) => orb - new Vector2(0f, MathF.Sign(orb.Y) * distance);

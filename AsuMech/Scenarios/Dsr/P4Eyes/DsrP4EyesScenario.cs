@@ -20,7 +20,7 @@ public sealed class DsrP4EyesScenario : IScenario
     public string Name => "The Eyes";
     public IPhase Phase => DsrZone.Eyes;
 
-    public IReadOnlyList<IScenarioAi> AiStrats => [new DsrP4EyesAi(), new DsrP4EyesAi(oce: true)];
+    public IReadOnlyList<IScenarioAi> AiStrats => [new DsrP4EyesAi(), new DsrP4EyesAi(DsrStrat.Oce), new DsrP4EyesAi(DsrStrat.Lpdu)];
 
     private readonly DsrP4EyesStateOverrides overrides = new();
     public object SettingsOverrides => overrides;
