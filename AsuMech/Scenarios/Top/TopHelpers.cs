@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using AsuMech.Core;
 using AsuMech.Core.Game;
 using AsuMech.Core.SimObjects;
@@ -14,8 +15,8 @@ public sealed class TopHelpers
     private readonly SimWorld world;
     private readonly EnemySpawnConfig plain;
     private readonly string tag;
-    private readonly SimEnemy?[] helpers;
-    private readonly Placement[] placements;
+    private readonly List<SimEnemy?> helpers = [];
+    private readonly List<Placement> placements = [];
     private int next;
 
     public TopHelpers(SimWorld world, uint nameId, int count, string tag)
@@ -29,25 +30,44 @@ public sealed class TopHelpers
             Targetable: false,
             EnemyList: EnemyListMode.Never,
             Visibility: SpawnVisibility.InvisibleHelper);
-        helpers = new SimEnemy?[count];
-        placements = new Placement[count];
         for (var i = 0; i < count; i++)
-            helpers[i] = world.SpawnEnemy(plain with { NpcSpawnTemplate = TopRealPackets.HelperNpcSpawn })
-                ?? world.SpawnEnemy(plain);
+        {
+            helpers.Add(world.SpawnEnemy(plain with { NpcSpawnTemplate = TopRealPackets.HelperNpcSpawn })
+                ?? world.SpawnEnemy(plain));
+            placements.Add(default);
+        }
+        world.Events.Add(1f, RespawnDropped);
+        world.Events.Add(2f, RespawnDropped);
     }
 
-    // Round-robin past any helper still casting or playing its last hit, so none is moved
-    // mid-effect, or dropped by the engine (its plain stand-in plays no hit); none free takes the next anyway.
+    // The engine drops part of a pool now and then; asked again, it builds the rest.
+    private void RespawnDropped()
+    {
+        for (var i = 0; i < helpers.Count; i++)
+        {
+            if (helpers[i] is { PacketSpawnFailed: false, IsActive: true }) continue;
+            helpers[i]?.Despawn();
+            helpers[i] = world.SpawnEnemy(plain with { NpcSpawnTemplate = TopRealPackets.HelperNpcSpawn, Placement = placements[i] });
+        }
+    }
+
+    // Round-robin past any helper still casting or playing its last hit, or dropped by the engine (its
+    // plain stand-in plays no hit). None free, one more is spawned: moving a busy one would send its
+    // pending hit off from the new spot.
     public SimEnemy? Next(Placement placement)
     {
-        for (var i = 0; i < helpers.Length; i++)
+        for (var i = 0; i < helpers.Count; i++)
         {
-            var index = (next + i) % helpers.Length;
+            var index = (next + i) % helpers.Count;
             if (helpers[index] is not { AnimationLock: false, PacketSpawnPending: false, PacketSpawnFailed: false, IsActive: true }) continue;
             next = index + 1;
             return At(index, placement);
         }
-        return At(next++ % helpers.Length, placement);
+        DiagnosticLog.Warn($"[{tag}] all {helpers.Count} helpers are busy -- spawning one more.");
+        var extra = world.SpawnEnemy(plain with { NpcSpawnTemplate = TopRealPackets.HelperNpcSpawn, Placement = placement });
+        helpers.Add(extra);
+        placements.Add(placement);
+        return extra;
     }
 
     public SimEnemy? At(int index, Placement placement)

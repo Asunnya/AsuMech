@@ -1,5 +1,6 @@
 using System.Numerics;
 using AsuMech.Core.Game.Party;
+using AsuMech.Core.Native.Interfaces;
 using AsuMech.Scenarios;
 using AsuMech.Scenarios.Top;
 using AsuMech.Scenarios.Top.P1Pantokrator;
@@ -32,6 +33,25 @@ public class TopP1PantokratorScenarioTests
     {
         var left = TopLightParties.SplitByInLine(state.WithNumber);
         return PerRole.All.Where(role => left[role] == left[player] && numbers.Contains(state.NumberOf(role))).ToArray();
+    }
+
+    // Short of helpers, one was moved for a puddle mid-cast and its Flame Thrower went off from there.
+    [Test]
+    public void HelpersTheClientDroppedAreBackBeforeTheFlameThrowers([Values(0, 1)] int strat)
+    {
+        var dropped = false;
+        var run = ScenarioRun.Execute(typeof(TopP1PantokratorScenario), strat, 1785928956, new ScenarioRunOptions
+        {
+            WriteArtifactsOnFailure = false,
+            Probe = p =>
+            {
+                var fake = (FakeBattleCharas)Natives.BattleCharas;
+                fake.DropsPacketSpawnsFromSlot = p.Time < 0.5f ? 28 : int.MaxValue;
+                dropped |= p.Time < 0.1f;
+            },
+        });
+        Assert.That(dropped);
+        Assert.That(run.Passed, run.ToString());
     }
 
     [Test]

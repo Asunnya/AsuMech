@@ -36,6 +36,9 @@ internal sealed class FakeBattleCharas : IBattleCharas
     // by default.
     public (int Min, int Max) PacketSpawnFrames { get; set; }
 
+    // Packet actors meant for this slot or a later one never arrive, as when the client is out of room.
+    public int DropsPacketSpawnsFromSlot { get; set; } = int.MaxValue;
+
     public FakeCharacter Player { get; } = new(0x10000001u, "Player") { MaxHealth = 100_000, Health = 100_000, HitboxRadius = 0.5f, HasDrawObject = true, IsDrawObjectVisible = true };
 
     public IBattleCharaProxy LocalPlayer { get; }
@@ -104,6 +107,11 @@ internal sealed class FakeBattleCharas : IBattleCharas
             HasDrawObject = true,
             IsDrawObjectVisible = config.Visibility == SpawnVisibility.Visible,
         };
+        if (slot >= DropsPacketSpawnsFromSlot)
+        {
+            reserved.Add(slot);
+            return new FakeBattleChara(this, slot);
+        }
         Place(slot, actor);
         Timeline.Add("spawn", entityId, name, config.BNpcBaseId.ToString(), "BNpcBase", position: placement.Position,
             rotation: placement.Rotation,
