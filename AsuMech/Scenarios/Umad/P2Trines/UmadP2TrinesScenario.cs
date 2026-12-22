@@ -129,16 +129,30 @@ public sealed class UmadP2TrinesScenario : IScenario
 
     private void ExplodeTrines(int set)
     {
+        var circleHits = new List<SimCharacter>();
         foreach (var trine in state.Set(set))
         {
             foreach (var circle in state.Circles(trine))
             {
                 var at = new Vector3(circle.X, 0f, circle.Y);
+                circleHits.AddRange(party.Find.InsideActionAoe(ActionId.TrineExplosion, new Placement(at, 0f)));
                 kefka?.CastFromHelper(UmadActions.TrineExplosion, at, at: new Placement(at, 0f));
             }
             trineProps[trine]?.Despawn();
             trineProps[trine] = null;
         }
+        KillWhoStoodInOverlappingCircles(circleHits);
+    }
+
+    // UNVERIFIED: no real pull has anyone hit by two circles at once; their stacked damage outweighs a non-tank's HP.
+    private void KillWhoStoodInOverlappingCircles(List<SimCharacter> circleHits)
+    {
+        var overlapped = circleHits.GroupBy(hit => hit).Where(hits => hits.Count() >= 2).Select(hits => hits.Key).ToList();
+        world.Events.Add(UmadActions.TrineExplosion.Timing.DamageDelay, () =>
+        {
+            foreach (var member in overlapped)
+                member.Die(ActionId.TrineExplosion, "stood where two Trine circles overlap");
+        });
     }
 
     // The wings sweep from the south wall over one half of the arena.

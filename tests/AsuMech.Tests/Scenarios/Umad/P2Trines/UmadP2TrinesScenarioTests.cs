@@ -46,7 +46,23 @@ public class UmadP2TrinesScenarioTests
             .At(Scenario.TrineExplodeAt[0] - 0.2f, p => p.Member(CasterDps)!.AddStatus(StatusId.MagicVulnerabilityUp, 2f))
             .ShouldKill(ActionId.TrineExplosion, CasterDps);
 
+    [Test]
+    public void StandingWhereTwoTrineCirclesOverlapKills()
+        => Negative<Scenario>(CasterDps)
+            .Overrides<UmadP2TrinesStateOverrides>(o => o.FirstSet = [1, 2, 3])
+            .TeleportAt(Scenario.TrineExplodeAt[0] - 0.5f, to: FirstSetTwoCircleOverlap)
+            .ShouldKill(ActionId.TrineExplosion, CasterDps);
+
+    [Test]
+    public void StandingInTheMiddleOfATrineKills()
+        => Negative<Scenario>(CasterDps)
+            .Overrides<UmadP2TrinesStateOverrides>(o => o.FirstSet = [1, 2, 3])
+            .TeleportAt(Scenario.TrineExplodeAt[0] - 0.5f, to: Scenario.Trines[1].Centre)
+            .ShouldKill(ActionId.TrineExplosion, CasterDps);
+
     private static readonly Vector2 FirstSetLoneCircle = Scenario.Trines[1].Centre + new Vector2(5.774f, 0f);
+    // 5y from both west circles of the trine, 8.7y from its lone one.
+    private static readonly Vector2 FirstSetTwoCircleOverlap = Scenario.Trines[1].Centre + new Vector2(-2.887f, 0f);
 
     [TestCase(true, UmadConstants.EObjId.TrineLoneEast, 5.77f)]
     [TestCase(false, UmadConstants.EObjId.TrineLoneWest, -5.77f)]
