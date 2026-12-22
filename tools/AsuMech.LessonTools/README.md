@@ -13,8 +13,18 @@ dotnet $TOOL learn-ready --scenario UwuP2IfritScenario [--strat 0] [--no-run]
 dotnet $TOOL overrides-check --scenario UwuP1GarudaScenario [--strat 0] [--seed 1]
 # the scenario x strat matrix: lesson, draft, steps, registered plan, toolbox block, embedded plan, example seed/example, glossary, mit timeline/plan
 dotnet $TOOL status [--family Uwu] [--metrics] [--write-baseline]   # --metrics per family; --write-baseline refreshes the CI list of lessons that may not disappear
-# after a strat edit: follow the moved lines in every embedded lesson (CI's static key check says when); orphans need a human
-dotnet $TOOL rekey-all [--write]
+# after a strat edit (and a rebuild of this tool): every embedded lesson's keys follow their calls. Each key is looked up in the strat file as it was in the
+# commit that last changed the lesson's keys, then confirmed with recordings (up to 12 seeds). Only the numbers in the keys are rewritten. It tells apart
+#   moved      the call is on another line, or has another time
+#   orphan     the call is gone: a human decides (exit 3)
+#   ambiguous  several calls fit; the lesson is not written and the candidates are listed (exit 3)
+#   not run    the call is there, but no recorded seed takes it; the key is right
+#   shared key two steps on one call while a call at the same time has no step
+# --since <commit>  start from that commit's lesson and strat, when the keys went wrong after it
+# --force           take the first candidate of every ambiguous step (never one that makes two steps share a key)
+# --no-run          no recordings: seconds instead of minutes, but a key that was already wrong goes unnoticed
+# Without git history (no git, shallow clone) keys are matched by time only, and it says so.
+dotnet $TOOL rekey-all [--write] [--family Dsr] [--since <commit>] [--force] [--no-run]
 
 # one command per strat: record -> skeleton -> rule miner -> cue extractor -> draft(glossary) [-> raidplan import -> oracle -> example pinned]
 # writes <out>/<Scenario>.<strat>.{dump.json,lesson.json,context.md}; the plan link and layout come from AsuMech/Learn/Toolbox/plans.json
@@ -33,7 +43,7 @@ dotnet $TOOL oracle   --plan AsuMech/Learn/Toolbox/Plans/122994122467471.json --
 # an embedded plan against a lesson whose toolbox block has no step map: links the plan's steps by the lesson's role map
 dotnet $TOOL align    --plan AsuMech/Learn/Toolbox/Plans/802461081524561.json --lesson AsuMech/Learn/Lessons/Dsr/DsrP1Knights.toolbox-pf.json --dump knights.dump.json [--write]
 dotnet $TOOL skeleton --dump garuda.dump.json --out lesson.json
-dotnet $TOOL rekey    --lesson AsuMech/Learn/Lessons/Uwu/P1Garuda.zeal-the-balance.json --dump garuda.dump.json
+dotnet $TOOL rekey    --lesson AsuMech/Learn/Lessons/Uwu/P1Garuda.zeal-the-balance.json [--dump garuda.dump.json] [--out lesson.json] [--since <commit>] [--force] [--no-run]   # records by itself without --dump
 dotnet $TOOL check    --lesson AsuMech/Learn/Lessons/Uwu/P1Garuda.zeal-the-balance.json --dump garuda.dump.json
 dotnet $TOOL context  --dump x.dump.json --lesson x.lesson.json --out x.context.md [--plan plans/<id>.json]
 # the plan's roll as the lesson's example: adds -> spot lists / bearings, buffs -> role lists; --write stores it (author does this when the lesson has none)
