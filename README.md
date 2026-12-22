@@ -226,6 +226,7 @@ All using default NA pf strats unless noted otherwise:
     - P6 Wyrmsbreath to Wroth Flames (fire/ice tether pairs, tank breaths, Mortal Vow passes, Akh Afah, Hallowed Wings with Nidhogg's dive, orb crosses with Akh Morn and Hraesvelgr's dive, Hot Wing/Tail spreads and stacks)
     - P6 Hallowed Wings 2 to Cauterize (second Akh Afah, Hallowed Wings with Hot Wing/Tail, static Wyrmsbreath 2, Pyretic/Deep Freeze cleansed by the dragons' dives, Touchdown, last Mortal Vow passes)
       - NA PF, LPDU, OCE (both P6 parts)
+      - NA PF (automarkers) for Wroth Flames
     - P7 Dragon-king Thordan (Exaflare's, Akh Morn's and Gigaflare's Edge with Flames/Ice of Ascalon, Trinity tank swaps and nearest baits, up to Morn Afah's Edge)
       - Static south exaflare, 3/3/2 then 6/1/1
       - OCE (3/3/2 every Akh Morn)

@@ -4,7 +4,7 @@
   "sources": [
     {
       "label": "LPDU - Toolbox: P6 - Light vs Dark LPDU Edit",
-      "url": "https://ff14.toolboxgaming.space/?id=375681351422861\u0026preview=1"
+      "url": "https://ff14.toolboxgaming.space/?id=375681351422861&preview=1"
     },
     {
       "label": "Ultimate Uncoiled - DSR PUG strats (EU Light)",
@@ -16,7 +16,7 @@
       "key": {
         "cls": "DsrP6DoubleDragonsAi",
         "time": 0.3,
-        "line": 80
+        "line": 82
       },
       "title": "Wait in the triangle south",
       "cue": "Nidhogg appears",
@@ -28,7 +28,7 @@
       "key": {
         "cls": "DsrP6DoubleDragonsAi",
         "time": 15.049999,
-        "line": 81
+        "line": 83
       },
       "title": "Pair up so each spot holds fire and ice",
       "cue": "Dread Wyrmsbreath cast starts",
@@ -48,7 +48,7 @@
       "key": {
         "cls": "DsrP6DoubleDragonsAi",
         "time": 22.33,
-        "line": 82
+        "line": 84
       },
       "title": "After Fire Resistance Down II on you",
       "cue": "Fire Resistance Down II on you",
@@ -86,7 +86,7 @@
       "key": {
         "cls": "DsrP6DoubleDragonsAi",
         "time": 29.4,
-        "line": 83
+        "line": 85
       },
       "title": "After Wyrmclaw hits you",
       "cue": "Wyrmclaw hits you",
@@ -112,7 +112,7 @@
       "key": {
         "cls": "DsrP6DoubleDragonsAi",
         "time": 40.96,
-        "line": 84
+        "line": 86
       },
       "title": "After Akh Afah hits you",
       "cue": "Akh Afah hits you",
@@ -124,29 +124,29 @@
       "key": {
         "cls": "DsrP6DoubleDragonsAi",
         "time": 46.38,
-        "line": 85
+        "line": 87
       },
       "title": "After Hallowed Wings cast starts",
       "cue": "Hallowed Wings cast starts",
-      "rule": "Depends on WingsNorth: true \u2192 near B (S 6m); false \u2192 near 2 (N 7m).",
+      "rule": "Depends on WingsNorth: true → near B (S 6m); false → near 2 (N 7m).",
       "roles": {
         "RegenHealer": {
-          "rule": "Depends on WingsNorth: true \u2192 near C (S 6m); false \u2192 near 3 (N 7m)."
+          "rule": "Depends on WingsNorth: true → near C (S 6m); false → near 3 (N 7m)."
         },
         "ShieldHealer": {
-          "rule": "Depends on WingsNorth: true \u2192 near B (S 6m); false \u2192 near 2 (N 6m)."
+          "rule": "Depends on WingsNorth: true → near B (S 6m); false → near 2 (N 6m)."
         },
         "MeleeDpsA": {
-          "rule": "Depends on WingsNorth: true \u2192 near B (S 6m); false \u2192 near 2 (N 6m)."
+          "rule": "Depends on WingsNorth: true → near B (S 6m); false → near 2 (N 6m)."
         },
         "MeleeDpsB": {
-          "rule": "Depends on WingsNorth: true \u2192 near C (S 6m); false \u2192 near 3 (N 6m)."
+          "rule": "Depends on WingsNorth: true → near C (S 6m); false → near 3 (N 6m)."
         },
         "PhysRangedDps": {
-          "rule": "Depends on WingsNorth: true \u2192 near B (S 7m); false \u2192 near 2 (N 6m)."
+          "rule": "Depends on WingsNorth: true → near B (S 7m); false → near 2 (N 6m)."
         },
         "CasterDps": {
-          "rule": "Depends on WingsNorth: true \u2192 near B (S 7m); false \u2192 near 2 (N 6m)."
+          "rule": "Depends on WingsNorth: true → near B (S 7m); false → near 2 (N 6m)."
         }
       },
       "tolerance": 2,
@@ -156,17 +156,17 @@
       "key": {
         "cls": "DsrP6DoubleDragonsAi",
         "time": 49.829998,
-        "line": 86
+        "line": 88
       },
       "title": "Find the open square for Hallowed Wings",
       "cue": "Cauterize cast starts",
-      "rule": "Nidhogg\u0027s dive closes one half east or west and the wing closes one half north or south; go to the square left open. Head down: tanks take the edge of the square nearest Hraesvelgr and the party the far edge. Head up: tanks take the far edge and the party the edge nearest him.",
+      "rule": "Nidhogg's dive closes one half east or west and the wing closes one half north or south; go to the square left open. Head down: tanks take the edge of the square nearest Hraesvelgr and the party the far edge. Head up: tanks take the far edge and the party the edge nearest him.",
       "roles": {
         "MainTank": {
-          "rule": "Stand on the tanks\u0027 edge of the square next to the middle line."
+          "rule": "Stand on the tanks' edge of the square next to the middle line."
         },
         "OffTank": {
-          "rule": "Stand on the tanks\u0027 edge of the square against the north or south wall."
+          "rule": "Stand on the tanks' edge of the square against the north or south wall."
         }
       },
       "tolerance": 2.5,
@@ -176,7 +176,7 @@
       "key": {
         "cls": "DsrP6DoubleDragonsAi",
         "time": 55.059998,
-        "line": 87
+        "line": 89
       },
       "title": "After Hallowed Plume hits you",
       "cue": "Hallowed Plume hits you",
@@ -205,7 +205,7 @@
       "key": {
         "cls": "DsrP6DoubleDragonsAi",
         "time": 63.370003,
-        "line": 88
+        "line": 90
       },
       "title": "After Mortal Vow hits you",
       "cue": "Mortal Vow hits you",
@@ -217,11 +217,11 @@
       "key": {
         "cls": "DsrP6DoubleDragonsAi",
         "time": 74.71,
-        "line": 89
+        "line": 91
       },
       "title": "Start the J for Akh Morn",
       "cue": "Akh Morn cast starts",
-      "rule": "Facing Nidhogg, start on the north or south wall opposite the second orb set, on Nidhogg\u0027s side; if Hraesvelgr dives through Nidhogg, start on the east side instead.",
+      "rule": "Facing Nidhogg, start on the north or south wall opposite the second orb set, on Nidhogg's side; if Hraesvelgr dives through Nidhogg, start on the east side instead.",
       "tolerance": 2.5,
       "skip": false
     },
@@ -230,7 +230,7 @@
         "cls": "DsrP6DoubleDragonsAi",
         "from": 79.41,
         "to": 84.18,
-        "line": 93
+        "line": 95
       },
       "title": "Walk the J",
       "cue": "Akh Morn hits you",
@@ -242,7 +242,7 @@
       "key": {
         "cls": "DsrP6DoubleDragonsAi",
         "time": 87.74,
-        "line": 95
+        "line": 97
       },
       "title": "Line up for Wroth Flames",
       "cue": "Wyrmclaw hits you",
@@ -271,7 +271,7 @@
       "key": {
         "cls": "DsrP6DoubleDragonsAi",
         "time": 93.310005,
-        "line": 96
+        "line": 98
       },
       "title": "After Spreading Flames hits you",
       "cue": "Spreading Flames hits you",
@@ -291,7 +291,7 @@
       "key": {
         "cls": "DsrP6DoubleDragonsAi",
         "time": 97.43,
-        "line": 97
+        "line": 99
       },
       "title": "After Mortal Atonement on you",
       "cue": "Mortal Atonement on you",
@@ -303,7 +303,7 @@
       "key": {
         "cls": "DsrP6DoubleDragonsAi",
         "time": 99.3,
-        "line": 99
+        "line": 101
       },
       "title": "After Wyrmclaw hits you",
       "tolerance": 1.5,

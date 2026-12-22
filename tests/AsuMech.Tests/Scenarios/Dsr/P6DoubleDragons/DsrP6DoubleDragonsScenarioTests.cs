@@ -1,7 +1,12 @@
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using System.Numerics;
+using AsuMech.Core.Game;
+using AsuMech.Core.Game.Party;
+using AsuMech.Core.Native.Interfaces;
 using AsuMech.Core.SimObjects;
+using AsuMech.Scenarios;
 using AsuMech.Scenarios.Dsr.P6DoubleDragons;
 using static AsuMech.Core.Game.Party.PartyRole;
 using static AsuMech.Scenarios.Dsr.DsrConstants;
@@ -12,6 +17,11 @@ namespace AsuMech.Tests;
 // Times are the scenario's absolute timeline; the player follows the strat until taken over.
 public class DsrP6DoubleDragonsScenarioTests
 {
+    private const int NaPf = 0;
+    private const int NaPfAutomarkers = 1;
+    private const int Lpdu = 2;
+    private const int Oce = 3;
+
     // Fire on M1, H1 and the caster: pairs front M1+M2, west H1+R, east H2+C, no swap. Nidhogg glows,
     // so Hraesvelgr's Staggering Breath lands on the OT. North wing, tanks close, Nidhogg dives the
     // east half. Spreads M2 R H1 MT line up west to east; stacks C (near) + M1 and OT (wall) + H2.
@@ -120,7 +130,7 @@ public class DsrP6DoubleDragonsScenarioTests
     public void LpduPairsHealersSouthWestAndRangedSouthEast()
     {
         var checkedIt = false;
-        var run = ScenarioRun.Execute(typeof(DsrP6DoubleDragonsScenario), 1, 3, new ScenarioRunOptions
+        var run = ScenarioRun.Execute(typeof(DsrP6DoubleDragonsScenario), Lpdu, 3, new ScenarioRunOptions
         {
             Overrides = o => Pinned((DsrP6DoubleDragonsStateOverrides)o),
             Probe = p =>
@@ -340,7 +350,7 @@ public class DsrP6DoubleDragonsScenarioTests
     {
         var checkedPairs = false;
         var checkedVow = false;
-        var run = ScenarioRun.Execute(typeof(DsrP6DoubleDragonsScenario), 2, 3, new ScenarioRunOptions
+        var run = ScenarioRun.Execute(typeof(DsrP6DoubleDragonsScenario), Oce, 3, new ScenarioRunOptions
         {
             Overrides = o => Pinned((DsrP6DoubleDragonsStateOverrides)o),
             Probe = p =>
@@ -365,5 +375,103 @@ public class DsrP6DoubleDragonsScenarioTests
         });
         Assert.That(run.Passed, run.ToString());
         Assert.That(checkedPairs && checkedVow, Is.True);
+    }
+
+    private static readonly Dictionary<Sign, float> LineupX = new()
+    {
+        [Sign.Attack1] = -20f, [Sign.Attack2] = -13.5f, [Sign.Attack3] = -7f, [Sign.Attack4] = -0.5f,
+        [Sign.Ignore1] = 7.5f, [Sign.Ignore2] = 8f, [Sign.Bind1] = 17f, [Sign.Bind2] = 17.5f,
+    };
+
+    private static readonly Dictionary<Sign, ushort> DebuffUnder = new()
+    {
+        [Sign.Attack1] = StatusId.SpreadingFlames, [Sign.Attack2] = StatusId.SpreadingFlames,
+        [Sign.Attack3] = StatusId.SpreadingFlames, [Sign.Attack4] = StatusId.SpreadingFlames,
+        [Sign.Ignore1] = StatusId.EntangledFlames, [Sign.Ignore2] = 0,
+        [Sign.Bind1] = StatusId.EntangledFlames, [Sign.Bind2] = 0,
+    };
+
+    // Every seat is the player's once in each eight seeds.
+    [Test]
+    public void AutomarkersFollowTheDebuffsAndEveryoneTakesTheSpotOfTheirMark([Range(0, 23)] int seed)
+    {
+        var debuffs = new Dictionary<PartyRole, ushort>();
+        var atResolve = new Dictionary<PartyRole, float>();
+        var (run, marks) = RunReadingMarks(NaPfAutomarkers, seed, (PartyRole)(seed % 8), p =>
+        {
+            if (p.Crossed(72f))
+                foreach (var role in PerRole.All)
+                    debuffs[role] = p.Member(role)!.HasStatus(StatusId.SpreadingFlames) ? StatusId.SpreadingFlames
+                        : p.Member(role)!.HasStatus(StatusId.EntangledFlames) ? StatusId.EntangledFlames : (ushort)0;
+            if (p.Crossed(DsrP6DoubleDragonsScenario.FlamesResolve - 0.05f))
+                foreach (var role in PerRole.All) atResolve[role] = p.Member(role)!.Position.X;
+        });
+        Assert.That(run.Passed, run.ToString());
+        var placed = marks.Where(m => m.Role != null).ToList();
+        Assert.That(placed.Select(m => m.Sign), Is.EquivalentTo(LineupX.Keys));
+        Assert.That(placed.Select(m => m.Role!.Value), Is.EquivalentTo(PerRole.All));
+        Assert.That(placed.Select(m => m.Time), Is.All.InRange(70.09f, 73f));
+        foreach (var (_, role, sign) in placed)
+        {
+            Assert.That(debuffs[role!.Value], Is.EqualTo(DebuffUnder[sign]), $"{role} under {sign}");
+            Assert.That(atResolve[role.Value], Is.EqualTo(LineupX[sign]).Within(0.6f), $"{role} at {sign}");
+        }
+        Assert.That(marks.Where(m => m.Role == null && m.Time > DsrP6DoubleDragonsScenario.FlamesResolve).Select(m => m.Sign), Is.SupersetOf(LineupX.Keys));
+    }
+
+    [TestCase(NaPf)]
+    [TestCase(Lpdu)]
+    [TestCase(Oce)]
+    public void WithoutAutomarkersNobodyIsMarked(int strat)
+    {
+        var (run, marks) = RunReadingMarks(strat, 3, MainTank, _ => { });
+        Assert.That(run.Passed, run.ToString());
+        Assert.That(marks.Where(m => m.Role != null), Is.Empty);
+    }
+
+    // Nothing is marked in the second half, so it goes on with the plain NA strat.
+    [Test]
+    public void TheSecondHalfCarriesOnWithThePlainStrat()
+    {
+        var firstHalf = new DsrP6DoubleDragonsScenario();
+        var next = new DsrP6CauterizeScenario();
+        Assert.That(firstHalf.AiStrats[NaPfAutomarkers].Name, Is.EqualTo(firstHalf.AiStrats[NaPf].Name + " (automarkers)"));
+        var strat = FightChain.StratFor(next, firstHalf.AiStrats[NaPfAutomarkers]);
+        Assert.That(next.AiStrats[strat!.Value].Name, Is.EqualTo(firstHalf.AiStrats[NaPf].Name));
+    }
+
+    [Test]
+    public void AutomarkersPlayTheWholePhase()
+    {
+        var started = new List<string>();
+        var run = ScenarioRun.Execute(typeof(DsrP6DoubleDragonsScenario), NaPfAutomarkers, 4,
+            new ScenarioRunOptions { WholePhase = true, Started = s => started.Add(s.Name) });
+        Assert.That(run.Passed, run.ToString());
+        Assert.That(started, Has.Count.EqualTo(2));
+    }
+
+    private static (ScenarioRun Run, List<(float Time, PartyRole? Role, Sign Sign)> Marks) RunReadingMarks(int strat, int seed, PartyRole player, Action<ScenarioProbe> probe)
+    {
+        var ids = new Dictionary<uint, PartyRole>();
+        var marks = new List<(float, PartyRole?, Sign)>();
+        var run = ScenarioRun.Execute(typeof(DsrP6DoubleDragonsScenario), strat, seed, new ScenarioRunOptions
+        {
+            PlayerRole = player,
+            Probe = p =>
+            {
+                if (p.Crossed(1f))
+                    foreach (var role in PerRole.All) ids[p.Member(role)!.GameObjectId.ObjectId] = role;
+                probe(p);
+            },
+            Finished = fake =>
+            {
+                foreach (var row in fake.Timeline.Rows.Where(r => r["kind"] == "ac_target" && r["id"] == "0x1F6"))
+                {
+                    PartyRole? role = row["target"] == "" ? null : ids[uint.Parse(row["target"], System.Globalization.NumberStyles.HexNumber)];
+                    marks.Add((SimTimeline.Time(row), role, (Sign)Convert.ToUInt32(row["p"].Split(',')[0], 16)));
+                }
+            },
+        });
+        return (run, marks);
     }
 }

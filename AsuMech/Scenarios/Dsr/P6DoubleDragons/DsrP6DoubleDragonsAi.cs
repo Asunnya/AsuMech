@@ -4,17 +4,19 @@ using System.Linq;
 using System.Numerics;
 using AsuMech.Core.Game.Ai;
 using AsuMech.Core.Game.Party;
+using AsuMech.Core.Native.Interfaces;
 using AsuMech.Core.SimObjects;
 using AsuMech.Scenarios.Legacy;
 using static AsuMech.Core.Game.Party.PartyRole;
 
 namespace AsuMech.Scenarios.Dsr.P6DoubleDragons;
 
-public sealed class DsrP6DoubleDragonsAi(DsrP6DoubleDragonsAi.Layout layout = DsrP6DoubleDragonsAi.Layout.NaPf) : IScenarioAi<DsrP6DoubleDragonsState>, IDsrStrat
+public sealed class DsrP6DoubleDragonsAi(DsrP6DoubleDragonsAi.Layout layout = DsrP6DoubleDragonsAi.Layout.NaPf, bool automarkers = false) : IScenarioAi<DsrP6DoubleDragonsState>, IDsrStrat
 {
     public enum Layout { NaPf, Lpdu, Oce }
 
-    public string Name => layout switch
+    public string Name => LayoutName + (automarkers ? " (automarkers)" : "");
+    private string LayoutName => layout switch
     {
         Layout.NaPf => "NA PF (Light vs Dark)",
         Layout.Lpdu => "LPDU (Light vs Dark)",
@@ -109,6 +111,10 @@ public sealed class DsrP6DoubleDragonsAi(DsrP6DoubleDragonsAi.Layout layout = Ds
         ai.Move(DsrP6DoubleDragonsScenario.CauterizeLands + 0.4f, () => AiMove.Create(Cluster(NorthWallSpot, Enum.GetValues<PartyRole>())).NaturalOrder(), jitter: 0f, sprint: true);
         ai.Move(DsrP6DoubleDragonsScenario.RevengeOfTheHorde - 0.6f, () => AiMove.Create(VowHolderMeetsTank(ThirdVowHolder, LastVowTaker, new Vector2(8f, -19f), new Vector2(-5f, -19f))).NaturalOrder(), jitter: 0f);
         ai.Move(DsrP6DoubleDragonsScenario.VowPasses[3] + 0.4f, () => AiMove.Create(Cluster(new Vector2(0f, -19f), Enum.GetValues<PartyRole>())).NaturalOrder(), jitter: 0f);
+
+        if (!automarkers) return;
+        ai.Automarker(72.1f, WrothFlamesMarkers);
+        ai.Automarker(93.4f, () => new Dictionary<PartyRole, Sign>());
     }
 
     private PartyRole LastVowTaker => layout == Layout.Oce ? PhysRangedDps : CasterDps;
@@ -346,15 +352,32 @@ public sealed class DsrP6DoubleDragonsAi(DsrP6DoubleDragonsAi.Layout layout = Ds
     {
         var z = state.HotWing ? 0f : HotTailLineZ;
         var spots = new Vector2?[8];
-        var spreads = LineupPriority.Where(state.Spreads.Contains).ToList();
-        for (var i = 0; i < spreads.Count; i++) spots[(int)spreads[i]] = new Vector2(SpreadLineX[i], z);
-        var stacks = LineupPriority.Where(state.Stacks.Contains).ToList();
-        var partners = LineupPriority.Where(r => !state.Spreads.Contains(r) && !state.Stacks.Contains(r)).ToList();
-        var stackX = new[] { NearStackX, WallStackX };
-        for (var i = 0; i < stacks.Count; i++) spots[(int)stacks[i]] = new Vector2(stackX[i], z);
-        for (var i = 0; i < partners.Count && i < stackX.Length; i++) spots[(int)partners[i]] = new Vector2(stackX[i] + 0.5f, z);
+        foreach (var (role, sign) in WrothFlamesMarkers()) spots[(int)role] = new Vector2(LineupXOf(sign), z);
         return spots;
     }
+
+    private Dictionary<PartyRole, Sign> WrothFlamesMarkers()
+    {
+        var markers = new Dictionary<PartyRole, Sign>();
+        HandOut(LineupPriority.Where(state.Spreads.Contains), Sign.Attack1, Sign.Attack2, Sign.Attack3, Sign.Attack4);
+        HandOut(LineupPriority.Where(state.Stacks.Contains), Sign.Ignore1, Sign.Bind1);
+        HandOut(LineupPriority.Where(r => !state.Spreads.Contains(r) && !state.Stacks.Contains(r)), Sign.Ignore2, Sign.Bind2);
+        return markers;
+
+        void HandOut(IEnumerable<PartyRole> roles, params Sign[] signs)
+        {
+            foreach (var (role, sign) in roles.Zip(signs)) markers[role] = sign;
+        }
+    }
+
+    private static float LineupXOf(Sign sign) => sign switch
+    {
+        Sign.Ignore1 => NearStackX,
+        Sign.Ignore2 => NearStackX + 0.5f,
+        Sign.Bind1 => WallStackX,
+        Sign.Bind2 => WallStackX + 0.5f,
+        _ => SpreadLineX[sign - Sign.Attack1],
+    };
 
     private static void Place(Vector2?[] spots, Vector2 at, params PartyRole[] roles)
     {

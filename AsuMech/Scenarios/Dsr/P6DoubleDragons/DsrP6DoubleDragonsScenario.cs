@@ -29,8 +29,13 @@ public sealed class DsrP6DoubleDragonsScenario : IScenario
     public float BgmSecondsAtStart => startsAt;
     public IPhase Phase => DsrZone.DoubleDragons;
 
-    public IReadOnlyList<IScenarioAi> AiStrats =>
-        [new DsrP6DoubleDragonsAi(DsrP6DoubleDragonsAi.Layout.NaPf), new DsrP6DoubleDragonsAi(DsrP6DoubleDragonsAi.Layout.Lpdu), new DsrP6DoubleDragonsAi(DsrP6DoubleDragonsAi.Layout.Oce)];
+    // Only Wroth Flames gets marked, so the second half has nothing to mark.
+    public IReadOnlyList<IScenarioAi> AiStrats => secondHalf ? [NaPf, Lpdu, Oce] : [NaPf, NaPfAutomarkers, Lpdu, Oce];
+
+    private static DsrP6DoubleDragonsAi NaPf => new(DsrP6DoubleDragonsAi.Layout.NaPf);
+    private static DsrP6DoubleDragonsAi NaPfAutomarkers => new(DsrP6DoubleDragonsAi.Layout.NaPf, automarkers: true);
+    private static DsrP6DoubleDragonsAi Lpdu => new(DsrP6DoubleDragonsAi.Layout.Lpdu);
+    private static DsrP6DoubleDragonsAi Oce => new(DsrP6DoubleDragonsAi.Layout.Oce);
 
     private readonly DsrP6DoubleDragonsStateOverrides overrides = new();
     public object SettingsOverrides => overrides;

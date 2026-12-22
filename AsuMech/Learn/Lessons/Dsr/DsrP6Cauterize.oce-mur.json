@@ -16,7 +16,7 @@
       "key": {
         "cls": "DsrP6DoubleDragonsAi",
         "time": 99.3,
-        "line": 99
+        "line": 101
       },
       "title": "After Mortal Atonement on you",
       "cue": "Mortal Atonement on you",
@@ -28,7 +28,7 @@
       "key": {
         "cls": "DsrP6DoubleDragonsAi",
         "time": 101.770004,
-        "line": 100
+        "line": 102
       },
       "title": "Light parties north and south",
       "cue": "Mortal Atonement on you",
@@ -40,7 +40,7 @@
       "key": {
         "cls": "DsrP6DoubleDragonsAi",
         "time": 110.159996,
-        "line": 101
+        "line": 103
       },
       "title": "After Akh Afah hits you",
       "cue": "Akh Afah hits you",
@@ -52,7 +52,7 @@
       "key": {
         "cls": "DsrP6DoubleDragonsAi",
         "time": 116.4,
-        "line": 102
+        "line": 104
       },
       "title": "Hallowed Wings 2: tanks take the plumes",
       "cue": "Nidhogg casts Hot Wing or Hot Tail",
@@ -72,7 +72,7 @@
       "key": {
         "cls": "DsrP6DoubleDragonsAi",
         "time": 123.119995,
-        "line": 103
+        "line": 105
       },
       "title": "Pass Mortal Vow to the next melee",
       "cue": "Hallowed Plume hits you",
@@ -95,7 +95,7 @@
       "key": {
         "cls": "DsrP6DoubleDragonsAi",
         "time": 131.45999,
-        "line": 104
+        "line": 106
       },
       "title": "Stack north of the centre",
       "cue": "Mortal Atonement on you",
@@ -107,7 +107,7 @@
       "key": {
         "cls": "DsrP6DoubleDragonsAi",
         "time": 135.4,
-        "line": 105
+        "line": 107
       },
       "title": "Second Wyrmsbreath: fixed spots",
       "cue": "Mortal Atonement on you",
@@ -139,7 +139,7 @@
       "key": {
         "cls": "DsrP6DoubleDragonsAi",
         "time": 142.67,
-        "line": 106
+        "line": 108
       },
       "title": "Wait north for the dives",
       "cue": "Ice Breath hits you",
@@ -151,7 +151,7 @@
       "key": {
         "cls": "DsrP6DoubleDragonsAi",
         "time": 149.8,
-        "line": 107
+        "line": 109
       },
       "title": "Cauterize: stand in the other dragon's lane",
       "cue": "Cauterize cast starts",
@@ -171,7 +171,7 @@
       "key": {
         "cls": "DsrP6DoubleDragonsAi",
         "time": 155.09999,
-        "line": 109
+        "line": 111
       },
       "title": "Stack at the north wall",
       "cue": "Frostbite on you",
@@ -183,7 +183,7 @@
       "key": {
         "cls": "DsrP6DoubleDragonsAi",
         "time": 162.34,
-        "line": 110
+        "line": 112
       },
       "title": "Last Mortal Vow pass to R1",
       "cue": "Frostbite on you",
@@ -200,7 +200,7 @@
       "key": {
         "cls": "DsrP6DoubleDragonsAi",
         "time": 165.5,
-        "line": 111
+        "line": 113
       },
       "title": "After Mortal Vow hits you",
       "cue": "Mortal Vow hits you",
