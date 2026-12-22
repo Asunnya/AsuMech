@@ -1,0 +1,589 @@
+{
+  "scenario": "TeaP2BjCcScenario",
+  "strat": "Tuufless (Elemental)",
+  "sources": [
+    {
+      "label": "Tuufless - Brute Justice + Cruise Chaser",
+      "url": "https://ffxiv.tuufless.com/elemental/tea/02b_bjcc/"
+    }
+  ],
+  "steps": [
+    {
+      "key": {
+        "cls": "TeaP2BjCcTollgateAi",
+        "time": 1,
+        "line": 78
+      },
+      "title": "Opening spread",
+      "cue": "J Kick",
+      "rule": "Stand close to the centre, but never touching: Judgment Nisi, Compressed Water and Compressed Lightning are coming. D3 and D4 north, D1 and D2 south, healers and tanks on the sides. MT takes Cruise Chaser on the east, ST takes Brute Justice on the west.",
+      "tolerance": 2,
+      "skip": false,
+      "roles": {
+        "MainTank": {
+          "rule": "East, on Cruise Chaser."
+        },
+        "OffTank": {
+          "rule": "West, on Brute Justice."
+        }
+      }
+    },
+    {
+      "key": {
+        "cls": "TeaP2BjCcTollgateAi",
+        "time": 25.4,
+        "line": 79
+      },
+      "title": "Out of the chakrams",
+      "cue": "Two Steam Chakrams appear on opposite walls",
+      "rule": "Run to the wall on your own side, clear of both chakram paths. Keep the order you stood in, so nobody crosses another Nisi.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TeaP2BjCcTollgateAi",
+        "time": 32.4,
+        "line": 80
+      },
+      "title": "Back to the centre",
+      "cue": "The chakrams dash and Optical Sight ends",
+      "rule": "Go back to your spot by the centre: a blast is about to hit where you stood on the wall.",
+      "tolerance": 2,
+      "skip": false,
+      "roles": {
+        "OffTank": {
+          "rule": "Go in first, but stop just north of the middle and leave the MT room to pass."
+        },
+        "MainTank": {
+          "rule": "Wait on the east side; you cross when Cruise Chaser starts Photon."
+        }
+      }
+    },
+    {
+      "key": {
+        "cls": "TeaP2BjCcTollgateAi",
+        "time": 35.6,
+        "line": 81
+      },
+      "title": "MT crosses to the west",
+      "cue": "Cruise Chaser starts casting Photon",
+      "rule": "MT walks across to the west side, south of the ST. Cruise Chaser stays put until the cast ends.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TeaP2BjCcTollgateAi",
+        "time": 38.9,
+        "line": 82
+      },
+      "title": "Stack the robots in the middle",
+      "cue": "Photon hits",
+      "rule": "MT holds Cruise Chaser from the west and ST holds Brute Justice from the east, so both robots sit in the centre. Healers go north, D1 waits south with their Nisi.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TeaP2BjCcTollgateAi",
+        "time": 39.6,
+        "line": 83
+      },
+      "title": "First Nisi pass",
+      "cue": "Photon hits",
+      "rule": "D2 passes with the ST, D3 with H1 and D4 with H2. Whoever has no Nisi takes the partner's. D1 and the MT wait.",
+      "tolerance": 1.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TeaP2BjCcTollgateAi",
+        "time": 46.1,
+        "line": 84
+      },
+      "title": "MT and D1 pass",
+      "cue": "Cruise Chaser starts casting Spin Crusher",
+      "rule": "MT steps south out of the cone and passes Nisi with D1 there.",
+      "tolerance": 1.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TeaP2BjCcTollgateAi",
+        "time": 46.2,
+        "line": 86
+      },
+      "title": "First Water north, Lightning east",
+      "cue": "Cruise Chaser starts casting Spin Crusher",
+      "rule": "The healer with Water goes to A, and D2, D3 and D4 stack there, minus whoever has Lightning. A DPS with Lightning goes south-east, close to the ST, to hand it over. The other healer goes to the wall on their own side.",
+      "tolerance": 2,
+      "skip": false,
+      "roles": {
+        "OffTank": {
+          "rule": "Stay on the east side: Lightning comes to you."
+        },
+        "MeleeDpsA": {
+          "rule": "You are never in the first Water."
+        }
+      }
+    },
+    {
+      "key": {
+        "cls": "TeaP2BjCcTollgateAi",
+        "time": 49.2,
+        "line": 87
+      },
+      "title": "MT back west",
+      "cue": "Spin Crusher goes off",
+      "rule": "MT returns to the west side. D1 stays south, or goes south-east next to the ST when holding the first Lightning.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TeaP2BjCcTollgateAi",
+        "time": 53.7,
+        "line": 88
+      },
+      "title": "Away from the first tornado",
+      "cue": "The first Water and Lightning go off",
+      "rule": "Leave the tornado at once. H1 goes to the west wall and H2 to the east wall to bait the fire. The DPS go south of the robots: D1 and D3 to the west half, D2 and D4 to the east half.",
+      "tolerance": 2,
+      "skip": false,
+      "roles": {
+        "OffTank": {
+          "rule": "You now hold Lightning. Stay east."
+        }
+      }
+    },
+    {
+      "key": {
+        "cls": "TeaP2BjCcTollgateAi",
+        "time": 55.6,
+        "line": 89
+      },
+      "title": "South, between the robots",
+      "cue": "The tornado appears",
+      "rule": "D3 and D4 finish in the south slice behind D1 and D2. Stay inside it, or you steal a healer's bait.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TeaP2BjCcTollgateAi",
+        "time": 61.9,
+        "line": 90
+      },
+      "title": "Healers step in for the mines",
+      "cue": "Fire lands on your wall spot",
+      "rule": "Healers walk in towards their tank, out of the fire, and drop a Hidden Mine there.",
+      "tolerance": 1.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TeaP2BjCcTollgateAi",
+        "time": 63.9,
+        "line": 92
+      },
+      "title": "Enumerations and ice",
+      "cue": "Enumeration and ice markers",
+      "rule": "H1 and D3 always stand west, H2 and D4 east. D1 is west and D2 east; they swap when one side has both Enumerations or neither.",
+      "tolerance": 1.5,
+      "skip": false,
+      "roles": {
+        "MainTank": {
+          "rule": "With the ice marker, drop it on the north-west side, just short of the tornado. Without it, hold your spot."
+        },
+        "OffTank": {
+          "rule": "With the ice marker, drop it on the north-east side, just short of the tornado. Without it, hold your spot."
+        },
+        "MeleeDpsA": {
+          "rule": "If you swap, go round on the robots' side."
+        },
+        "MeleeDpsB": {
+          "rule": "If you swap, go round on the south side."
+        }
+      }
+    },
+    {
+      "key": {
+        "cls": "TeaP2BjCcTollgateAi",
+        "time": 65,
+        "line": 93
+      },
+      "title": "Melee finish the swap",
+      "cue": "Both Enumerations are on one side",
+      "rule": "D1 ends on the east half and D2 on the west half.",
+      "tolerance": 1.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TeaP2BjCcTollgateAi",
+        "time": 67.2,
+        "line": 94
+      },
+      "title": "Free tank pops a mine",
+      "cue": "The mines land",
+      "rule": "The tank without ice steps onto the mine on their side once it has landed, with mitigation up. Everyone else stays in the south slice.",
+      "tolerance": 1.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TeaP2BjCcTollgateAi",
+        "time": 69,
+        "line": 95
+      },
+      "title": "Ice tank pops the other mine",
+      "cue": "Your ice lands",
+      "rule": "Leave the ice and step onto the mine on your side.",
+      "tolerance": 1.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TeaP2BjCcTollgateAi",
+        "time": 69.2,
+        "line": 96
+      },
+      "title": "Free tank to the Nisi pass",
+      "cue": "Your mine went off",
+      "rule": "Come back to the south side of your robot and wait for the melee on your half.",
+      "tolerance": 1.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TeaP2BjCcTollgateAi",
+        "time": 69.2,
+        "line": 98
+      },
+      "title": "Second Nisi pass",
+      "tolerance": 1.5,
+      "skip": false,
+      "cue": "The Enumerations go off",
+      "rule": "H1 passes with D3 and H2 with D4. Each melee passes with the tank on the half they are on now, even after a swap."
+    },
+    {
+      "key": {
+        "cls": "TeaP2BjCcTollgateAi",
+        "time": 71,
+        "line": 97
+      },
+      "title": "Ice tank to the Nisi pass",
+      "cue": "Your mine went off",
+      "rule": "Join the melee south of your robot before the ice grows.",
+      "tolerance": 1.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TeaP2BjCcTollgateAi",
+        "time": 74.6,
+        "line": 99
+      },
+      "title": "Second Water south",
+      "cue": "The ice freezes the tornado",
+      "rule": "All four DPS stack at C, spaced so nobody touches. The healers stay out: H1 west, H2 east.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TeaP2BjCcTollgateAi",
+        "time": 79.6,
+        "line": 100
+      },
+      "title": "Lightning to the MT",
+      "rule": "The tanks meet north of the middle and the ST hands Lightning to the MT. H1 goes far to the north-west, out of its range.",
+      "tolerance": 1.5,
+      "skip": false,
+      "cue": "The ice melts"
+    },
+    {
+      "key": {
+        "cls": "TeaP2BjCcTollgateAi",
+        "time": 83.5,
+        "line": 101
+      },
+      "title": "Set up for the Plasma Shield",
+      "cue": "The second Water and Lightning go off",
+      "rule": "The MT stands straight west of Cruise Chaser to turn him west. D1 and D3 go west, facing him.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TeaP2BjCcTollgateAi",
+        "time": 83.6,
+        "line": 105
+      },
+      "title": "H2 waits east",
+      "cue": "The second Lightning goes off",
+      "rule": "H2 stays east, out of Brute Justice's fire.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TeaP2BjCcTollgateAi",
+        "time": 84.1,
+        "line": 106
+      },
+      "title": "D2 and D4 to the shield",
+      "cue": "The second tornado appears",
+      "rule": "D2 and D4 follow to the west side. The shield only takes damage from the front.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TeaP2BjCcTollgateAi",
+        "time": 87.9,
+        "line": 107
+      },
+      "title": "ST aims the fire south",
+      "cue": "Brute Justice starts casting Flarethrower",
+      "rule": "ST stands just south of Brute Justice, closer to him than anyone, so the fire burns the south tornado. H1 takes the north end of the tollgate, south of the ice.",
+      "tolerance": 1.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TeaP2BjCcTollgateAi",
+        "time": 92.4,
+        "line": 108
+      },
+      "title": "MT joins the tollgate",
+      "cue": "Flarethrower goes off",
+      "rule": "MT stands just north of the middle, between H1 and the ST.",
+      "tolerance": 1.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TeaP2BjCcTollgateAi",
+        "time": 93.2,
+        "line": 109
+      },
+      "title": "ST and H2 close the tollgate",
+      "cue": "Flarethrower goes off",
+      "rule": "From north to south the line is H1, MT, ST, H2. Stand still and let the DPS come to you.",
+      "tolerance": 1.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TeaP2BjCcTollgateAi",
+        "time": 97,
+        "line": 286
+      },
+      "title": "Through the tollgate",
+      "cue": "The Plasma Shield breaks",
+      "rule": "Match Nisi with Final Judgment. If you hold a Nisi, bring it to the tank or healer whose Final Judgment has that letter. If you have none, take the letter of your own Final Judgment. Don't touch anyone else.",
+      "tolerance": 1.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TeaP2BjCcTollgateAi",
+        "time": 100,
+        "line": 288
+      },
+      "title": "On to the third Water",
+      "cue": "Your Nisi has passed",
+      "rule": "Keep going to 3, in the south-east. The DPS who had the second Water goes back to the west side instead.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TeaP2BjCcTollgateAi",
+        "time": 104.6,
+        "line": 110
+      },
+      "title": "Third Water and Lightning",
+      "cue": "Whirlwind goes off",
+      "rule": "H2 joins three DPS at 3 for Water. The MT brings Lightning to H1, next to the ice, and the ST waits west, out of range.",
+      "tolerance": 1.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TeaP2BjCcTollgateAi",
+        "time": 113.4,
+        "line": 111
+      },
+      "title": "Line up behind the ice",
+      "cue": "The third Water and Lightning go off",
+      "rule": "Tanks and healers line up west of the ice: MT nearest to it, then H1, ST and H2.",
+      "tolerance": 2,
+      "skip": false,
+      "roles": {
+        "MainTank": {
+          "rule": "First pull Cruise Chaser to the east of the ice."
+        }
+      }
+    },
+    {
+      "key": {
+        "cls": "TeaP2BjCcTollgateAi",
+        "time": 113.4,
+        "line": 112
+      },
+      "title": "Behind your last partner",
+      "tolerance": 2,
+      "skip": false,
+      "cue": "The third Water goes off",
+      "rule": "Before the last pass, line up a few steps south of the tank or healer whose Final Judgment matches yours. Leave the third tornado right away."
+    },
+    {
+      "key": {
+        "cls": "TeaP2BjCcTollgateAi",
+        "time": 113.45,
+        "line": 113
+      },
+      "title": "Behind your last partner",
+      "cue": "The third Water goes off",
+      "rule": "Before the last pass, line up a few steps south of the tank or healer whose Final Judgment matches yours. Leave the third tornado right away.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TeaP2BjCcTollgateAi",
+        "time": 113.6,
+        "line": 114
+      },
+      "title": "Behind your last partner",
+      "cue": "The third Water goes off",
+      "rule": "Before the last pass, line up a few steps south of the tank or healer whose Final Judgment matches yours. Leave the third tornado right away.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TeaP2BjCcTollgateAi",
+        "time": 113.8,
+        "line": 115
+      },
+      "title": "Behind your last partner",
+      "cue": "The third Water goes off",
+      "rule": "Before the last pass, line up a few steps south of the tank or healer whose Final Judgment matches yours. Leave the third tornado right away.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TeaP2BjCcTollgateAi",
+        "time": 114,
+        "line": 116
+      },
+      "title": "Behind your last partner",
+      "cue": "The third Water goes off",
+      "rule": "Before the last pass, line up a few steps south of the tank or healer whose Final Judgment matches yours. Leave the third tornado right away.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TeaP2BjCcTollgateAi",
+        "time": 118.2,
+        "line": 117
+      },
+      "title": "H2 closes the line",
+      "cue": "The rest of the line is standing",
+      "rule": "H2 takes the west end.",
+      "tolerance": 1.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TeaP2BjCcTollgateAi",
+        "time": 120.8,
+        "line": 118
+      },
+      "title": "Fourth Nisi pass",
+      "cue": "The line is formed",
+      "rule": "Step up to the tank or healer whose Final Judgment matches yours. Whoever is missing the letter takes it from the other.",
+      "tolerance": 1.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TeaP2BjCcTollgateAi",
+        "time": 125.5,
+        "line": 119
+      },
+      "title": "MT leaves Cruise Chaser",
+      "cue": "Cruise Chaser starts casting Propeller Wind",
+      "rule": "Go round the north side of the ice.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TeaP2BjCcTollgateAi",
+        "time": 126.9,
+        "line": 120
+      },
+      "title": "MT into the line",
+      "cue": "Propeller Wind is still casting",
+      "rule": "Take the spot next to the ice, out of Cruise Chaser's sight, and pass with your DPS.",
+      "tolerance": 1.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TeaP2BjCcTollgateAi",
+        "time": 135.6,
+        "line": 121
+      },
+      "title": "Tanks apart for the buster",
+      "cue": "Gavel clears the Nisis",
+      "rule": "The tanks stack north, east of A, to share Double Rocket Punch. Everyone else stands together to the west of A.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TeaP2BjCcTollgateAi",
+        "time": 148,
+        "line": 122
+      },
+      "title": "D3 baits Super Jump",
+      "cue": "Double Rocket Punch starts",
+      "rule": "D3 runs to C, so Brute Justice jumps south. Everyone else stays north.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TeaP2BjCcTollgateAi",
+        "time": 159.2,
+        "line": 123
+      },
+      "title": "D3 behind Brute Justice",
+      "cue": "Super Jump lands on you",
+      "rule": "Step behind him, to the south wall: Apocalyptic Ray fires north at the farthest player.",
+      "tolerance": 1.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TeaP2BjCcTollgateAi",
+        "time": 168.4,
+        "line": 124
+      },
+      "title": "D3 rejoins the party",
+      "cue": "Apocalyptic Ray ends",
+      "rule": "Go back north for the last Whirlwinds.",
+      "tolerance": 2.5,
+      "skip": false
+    }
+  ],
+  "draft": true
+}
