@@ -1,6 +1,8 @@
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using System.Numerics;
+using AsuMech.Core.Game;
 using AsuMech.Core.Game.Ai;
 using AsuMech.Core.Game.Party;
 using AsuMech.Core.SimObjects;
@@ -8,9 +10,11 @@ using static AsuMech.Scenarios.M12s.Replication2.M12sReplication2Scenario;
 
 namespace AsuMech.Scenarios.M12s.Replication2;
 
-public sealed class M12sReplication2BananaCodexAi : IScenarioAi<M12sReplication2State>
+public sealed class M12sReplication2BananaCodexAi : IScenarioAi<M12sReplication2State>, IM12sWaymarkStrat
 {
     public string Name => "Banana Codex";
+
+    public IReadOnlyList<Waymark> Waymarks => M12sConstants.BananaWaymarks;
 
     public enum Job { ConeClockwise, DefamationClockwise, Nothing, DefamationCounterClockwise, ConeCounterClockwise, StackCounterClockwise, Boss, StackClockwise }
 

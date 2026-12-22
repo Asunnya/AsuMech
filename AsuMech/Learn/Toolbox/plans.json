@@ -699,5 +699,13 @@
       "credits": "NAUR Kefkabin (Strat: Trines (party N CW, tanks NW CCW) (Raidplan))",
       "strat": "Party first CW, tanks near and far"
     }
+  ],
+  "M12sReplication2Scenario": [
+    {
+      "url": "https://raidplan.io/plan/jaakesbessc2uv7h",
+      "layout": "Banana",
+      "credits": "Banana Codex M12SP2",
+      "strat": "Banana Codex"
+    }
   ]
 }

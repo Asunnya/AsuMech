@@ -16,7 +16,7 @@
       "key": {
         "cls": "M12sReplication2BananaCodexAi",
         "time": 0.3,
-        "line": 46
+        "line": 50
       },
       "title": "Gather south of the boss",
       "cue": "Lindwurm appears",
@@ -28,7 +28,7 @@
       "key": {
         "cls": "M12sReplication2BananaCodexAi",
         "time": 29.37,
-        "line": 47
+        "line": 51
       },
       "title": "Grab your tether",
       "cue": "Six lindschrat appear around the boss",
@@ -40,7 +40,7 @@
       "key": {
         "cls": "M12sReplication2BananaCodexAi",
         "time": 39.59,
-        "line": 48
+        "line": 52
       },
       "title": "Line up for Firefall Splash",
       "cue": "Firefall Splash cast starts",
@@ -52,7 +52,7 @@
       "key": {
         "cls": "M12sReplication2BananaCodexAi",
         "time": 47.7,
-        "line": 49
+        "line": 53
       },
       "title": "Light party stacks",
       "cue": "Mana Burst resolves",
@@ -64,7 +64,7 @@
       "key": {
         "cls": "M12sReplication2BananaCodexAi",
         "time": 54.960003,
-        "line": 51
+        "line": 55
       },
       "title": "Get behind the kick",
       "cue": "Hemorrhagic Projection resolves",
@@ -76,7 +76,7 @@
       "key": {
         "cls": "M12sReplication2BananaCodexAi",
         "time": 58.82,
-        "line": 52
+        "line": 56
       },
       "title": "Netherwrath spots",
       "cue": "Snaking Kick resolves",
@@ -88,7 +88,7 @@
       "key": {
         "cls": "M12sReplication2BananaCodexAi",
         "time": 78.57,
-        "line": 53
+        "line": 57
       },
       "title": "Proteans or first clone stack",
       "cue": "Timeless Spite resolves",
@@ -100,7 +100,7 @@
       "key": {
         "cls": "M12sReplication2BananaCodexAi",
         "time": 82.71001,
-        "line": 54
+        "line": 58
       },
       "title": "Second clone stack",
       "cue": "Heavy Slam resolves",
@@ -112,7 +112,7 @@
       "key": {
         "cls": "M12sReplication2BananaCodexAi",
         "time": 91.14,
-        "line": 55
+        "line": 59
       },
       "title": "Regroup",
       "cue": "Heavy Slam resolves",
