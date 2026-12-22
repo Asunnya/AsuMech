@@ -1,0 +1,375 @@
+{
+  "scenario": "TeaP1LivingLiquidScenario",
+  "strat": "EU · LPDU",
+  "sources": [
+    {
+      "label": "LPDU - Toolbox: Living Liquid (2022-2023)",
+      "url": "https://ff14.toolboxgaming.space/?id=830419115443951&preview=1"
+    }
+  ],
+  "steps": [
+    {
+      "key": {
+        "cls": "TeaP1LivingLiquidAi",
+        "time": 0,
+        "line": 62
+      },
+      "title": "Clear a path for the bosses",
+      "cue": "Living Liquid splits off the Liquid Hand",
+      "rule": "The side with no tornado is north for the whole set. Step out of the way so MT can walk Living Liquid south-west and OT can take the Hand north.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TeaP1LivingLiquidAi",
+        "time": 0,
+        "line": 70
+      },
+      "title": "Off tank on the hands far side",
+      "tolerance": 2.5,
+      "skip": true
+    },
+    {
+      "key": {
+        "cls": "TeaP1LivingLiquidAi",
+        "time": 0,
+        "line": 726
+      },
+      "title": "After living liquid appears",
+      "tolerance": 2.5,
+      "skip": true
+    },
+    {
+      "key": {
+        "cls": "TeaP1LivingLiquidAi",
+        "time": 0,
+        "line": 720
+      },
+      "title": "After living liquid appears",
+      "tolerance": 2.5,
+      "skip": true
+    },
+    {
+      "key": {
+        "cls": "TeaP1LivingLiquidAi",
+        "time": 3,
+        "line": 57
+      },
+      "title": "Pull Living Liquid to the middle",
+      "cue": "The pull",
+      "rule": "MT turns Living Liquid in the centre; everyone else waits just south of it.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TeaP1LivingLiquidAi",
+        "time": 4,
+        "line": 58
+      },
+      "title": "After living liquid appears",
+      "tolerance": 2,
+      "skip": true
+    },
+    {
+      "key": {
+        "cls": "TeaP1LivingLiquidAi",
+        "time": 24.8,
+        "line": 66
+      },
+      "title": "First tornado waves",
+      "cue": "Three tornadoes appear",
+      "rule": "MT goes beside the south tornado, the caster beside the west one, the phys ranged beside the east one: you three bait their waves. H1 waits near north, H2 between the east and south tornadoes.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TeaP1LivingLiquidAi",
+        "time": 26.8,
+        "line": 73
+      },
+      "title": "Take your doll",
+      "cue": "The Hand is on its way north",
+      "rule": "OT holds the Hand at the north side. Melees go beside their dolls: M1 south-west, M2 south-east. The caster has the north-west doll, the phys ranged the north-east one.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TeaP1LivingLiquidAi",
+        "time": 30.2,
+        "line": 77
+      },
+      "title": "OT brings the Hand closer",
+      "cue": "The Hand shows an open palm",
+      "rule": "OT comes a step back in from the north while MT Provokes the Hand and invulns the cleaves.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TeaP1LivingLiquidAi",
+        "time": 33.6,
+        "line": 95
+      },
+      "title": "Melees back to their dolls",
+      "cue": "The dolls land",
+      "rule": "M1 and M2 step back beside their dolls once the bosses have gone past.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TeaP1LivingLiquidAi",
+        "time": 37.6,
+        "line": 97
+      },
+      "title": "Stand on your doll",
+      "cue": "A doll tethers to you",
+      "rule": "M1 and M2 stand right on top of their doll, so it cannot catch you in two Exhausts.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TeaP1LivingLiquidAi",
+        "time": 38.65,
+        "line": 105
+      },
+      "title": "First two dolls, healers in",
+      "cue": "The first Exhaust goes off",
+      "rule": "M1 and M2 drag their dolls in and feed them as soon as they are low enough, before the second Exhaust. H1 and H2 go to the middle to heal. The ranged keep their dolls out for now.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TeaP1LivingLiquidAi",
+        "time": 40.6,
+        "line": 111
+      },
+      "title": "OT back to the middle",
+      "cue": "The first dolls are fed",
+      "rule": "OT Provokes the Hand back and brings it to the centre, where MT joins with Living Liquid.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TeaP1LivingLiquidAi",
+        "from": 46.5,
+        "to": 53.6,
+        "line": 715
+      },
+      "title": "Back in after feeding",
+      "cue": "Your doll is gone",
+      "rule": "Whoever has fed comes back near the middle, on the north side and away from the cleaves. The ranged feed theirs after the second Exhaust.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TeaP1LivingLiquidAi",
+        "time": 53.8,
+        "line": 114
+      },
+      "title": "Point the cleaves apart",
+      "cue": "Fluid Swing and Fluid Strike are next",
+      "rule": "MT stands south-east and OT south-west, so each takes one cleave away from the party. MT watches for the orb from the east.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TeaP1LivingLiquidAi",
+        "time": 58,
+        "line": 115
+      },
+      "title": "Line up north and south",
+      "cue": "The cleaves have hit",
+      "rule": "Tanks south of Living Liquid, everyone else in a line north of it: the first waves go out along that line.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TeaP1LivingLiquidAi",
+        "time": 65.9,
+        "line": 117
+      },
+      "title": "First hits: melee in",
+      "cue": "Protean Wave starts casting",
+      "rule": "Tanks and melees sidestep the line and stay close to take the next waves: MT and M2 to the east, OT and M1 to the west. Healers and ranged go out north to bait the puddles.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TeaP1LivingLiquidAi",
+        "time": 70.95,
+        "line": 118
+      },
+      "title": "Swap: ranged in",
+      "cue": "The first waves hit",
+      "rule": "Healers and ranged come in close under Living Liquid for the second waves; tanks and melees back off to max melee.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TeaP1LivingLiquidAi",
+        "time": 74.1,
+        "line": 120
+      },
+      "title": "Tanks take the tethers",
+      "cue": "Two tornadoes tether the tanks",
+      "rule": "MT and OT stay south and apart from each other; everyone else gathers north.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TeaP1LivingLiquidAi",
+        "time": 85.8,
+        "line": 123
+      },
+      "title": "Regroup for the second Cascade",
+      "cue": "The tethers have hit",
+      "rule": "Come back near the middle, still north of the bosses.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TeaP1LivingLiquidAi",
+        "time": 92.7,
+        "line": 132
+      },
+      "title": "Throttle stacks",
+      "cue": "New tornadoes appear and Throttle lands",
+      "rule": "Find the new open side, that is north now. MT, H1 and the caster stack north; OT, both melees, H2 and the phys ranged stack south. H1 cleanses from the top of the party list, H2 from the bottom.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TeaP1LivingLiquidAi",
+        "time": 103.1,
+        "line": 140
+      },
+      "title": "Second set: ranged to the tornadoes",
+      "cue": "Protean Wave starts casting",
+      "rule": "Sidestep the line. Close to Living Liquid: MT north-east, M2 east, M1 south-west, OT west. The caster goes to the west tornado, H2 to the south one, the phys ranged to the east one, and H1 stays out north-west.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TeaP1LivingLiquidAi",
+        "time": 106.1,
+        "line": 147
+      },
+      "title": "M1 fills the south",
+      "cue": "The line waves have gone off",
+      "rule": "M1 steps in directly south of Living Liquid to take a wave there.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TeaP1LivingLiquidAi",
+        "time": 109,
+        "line": 148
+      },
+      "title": "Swap: ranged in",
+      "cue": "The first waves hit",
+      "rule": "Healers and ranged come in close: H1 north-west, H2 south, the caster west, the phys ranged east. Tanks and melees back off to max melee.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TeaP1LivingLiquidAi",
+        "time": 111.25,
+        "line": 152
+      },
+      "title": "M2 to the east tornado",
+      "cue": "Living Liquid hits the ranged",
+      "rule": "M2 runs out to the east tornado to take its hidden wave.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TeaP1LivingLiquidAi",
+        "time": 112.05,
+        "line": 153
+      },
+      "title": "M1 and OT to the other tornadoes",
+      "cue": "The ranged waves are done",
+      "rule": "M1 runs to the south tornado and OT to the west one, dragging the Hand along.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TeaP1LivingLiquidAi",
+        "time": 114.3,
+        "line": 155
+      },
+      "title": "Keep the bosses apart",
+      "cue": "The tornado waves are out",
+      "rule": "MT takes Living Liquid to the north edge and OT keeps the Hand south-west until it shows its next cast; everyone else gathers in the middle.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TeaP1LivingLiquidAi",
+        "time": 119.2,
+        "line": 159
+      },
+      "title": "Bring the bosses back together",
+      "cue": "The Hand has shown its cast",
+      "rule": "If the Hand opened its palm, the tanks pull both bosses to the middle and everyone stays off the orbs. If it closed, keep the two far apart.",
+      "tolerance": 2.5,
+      "skip": false
+    }
+  ],
+  "toolbox": {
+    "planId": "830419115443951",
+    "roleMap": {
+      "MainTank": "tank1",
+      "OffTank": "tank2",
+      "RegenHealer": "healer1",
+      "ShieldHealer": "healer2",
+      "PhysRangedDps": "dps1",
+      "MeleeDpsA": "dps2",
+      "MeleeDpsB": "dps3",
+      "CasterDps": "dps4"
+    },
+    "steps": {
+      "TeaP1LivingLiquidAi@24.8": 0,
+      "TeaP1LivingLiquidAi@30.2": 1,
+      "TeaP1LivingLiquidAi@33.6": 2,
+      "TeaP1LivingLiquidAi@37.6": 2,
+      "TeaP1LivingLiquidAi@53.8": 3,
+      "TeaP1LivingLiquidAi@58": 4,
+      "TeaP1LivingLiquidAi@65.9": 5,
+      "TeaP1LivingLiquidAi@70.95": 6,
+      "TeaP1LivingLiquidAi@74.1": 7,
+      "TeaP1LivingLiquidAi@92.7": 8,
+      "TeaP1LivingLiquidAi@103.1": 9,
+      "TeaP1LivingLiquidAi@109": 10,
+      "TeaP1LivingLiquidAi@112.05": 10,
+      "TeaP1LivingLiquidAi@114.3": 11
+    },
+    "example": {
+      "FirstTornadoesOpenSide": "0",
+      "SecondTornadoesOpenSide": "0"
+    }
+  },
+  "draft": true
+}

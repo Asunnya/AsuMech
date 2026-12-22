@@ -1,0 +1,52 @@
+{
+  "scenario": "TeaI1LimitCutScenario",
+  "strat": "EU · LPDU",
+  "sources": [
+    {
+      "label": "LPDU - Toolbox: Limit Cut (2022-2023)",
+      "url": "https://ff14.toolboxgaming.space/?id=240411819443951&preview=1"
+    }
+  ],
+  "steps": [
+    {
+      "key": {
+        "cls": "TeaI1LimitCutAi",
+        "time": 0.3,
+        "line": 105
+      },
+      "title": "Stack, then follow your blast",
+      "cue": "The numbers appear",
+      "rule": "Read your number and stay in the middle until the first two blasts. 1, 2, 5 and 6 follow the one between west and north-east, 3, 4, 7 and 8 the one between east and south-west, both clockwise and right behind the explosion. The pair about to be hit runs on the inside, the other pair along the wall; swap after the hit. Odd numbers face clockwise along the edge for the slash, even numbers stand right behind Cruise Chaser for the dash, both with knockback immunity up.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TeaI1LimitCutAi",
+        "from": 11.8,
+        "to": 25.75,
+        "line": 114
+      },
+      "title": "After Hawk Blaster resolves",
+      "tolerance": 2.5,
+      "skip": true
+    }
+  ],
+  "toolbox": {
+    "planId": "240411819443951",
+    "roleMap": {
+      "MainTank": "tank1",
+      "OffTank": "tank2",
+      "RegenHealer": "healer1",
+      "ShieldHealer": "healer2",
+      "PhysRangedDps": "dps1",
+      "MeleeDpsA": "dps2",
+      "MeleeDpsB": "dps3",
+      "CasterDps": "dps4"
+    },
+    "steps": {
+      "TeaI1LimitCutAi@0.3": 0
+    }
+  },
+  "draft": true
+}

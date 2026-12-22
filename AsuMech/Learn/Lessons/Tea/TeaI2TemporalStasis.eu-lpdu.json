@@ -1,0 +1,66 @@
+{
+  "scenario": "TeaI2TemporalStasisScenario",
+  "strat": "EU · LPDU",
+  "sources": [
+    {
+      "label": "LPDU - Toolbox: Alexander Prime LPDU (2022-2023)",
+      "url": "https://ff14.toolboxgaming.space/?id=105865886660661&preview=1"
+    }
+  ],
+  "steps": [
+    {
+      "key": {
+        "cls": "TeaI2TemporalStasisAi",
+        "time": 0.3,
+        "line": 34
+      },
+      "title": "Gather south of the centre",
+      "cue": "Alexander Prime appears",
+      "rule": "Wait together just south of the middle until the debuffs land.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TeaI2TemporalStasisAi",
+        "time": 8.4,
+        "line": 35
+      },
+      "title": "Split by debuff",
+      "cue": "A tether or Aggravated Assault lands on you",
+      "rule": "House Arrest (red/green tether): the boss on the east. No debuff: the boss on the west. Tanks and healers take the north side of the boss, DPS the south side. Restraining Order (blue tether): tank or healer goes east, DPS goes west; on Cruise Chaser's side stop on the marker instead of the wall. Aggravated Assault: the wall on Brute Justice's side.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TeaI2TemporalStasisAi",
+        "time": 10.5,
+        "line": 36
+      },
+      "title": "Take stasis spots",
+      "tolerance": 2.5,
+      "skip": true
+    }
+  ],
+  "toolbox": {
+    "planId": "105865886660661",
+    "roleMap": {
+      "MainTank": "tank1",
+      "OffTank": "tank2",
+      "RegenHealer": "healer1",
+      "ShieldHealer": "healer2",
+      "PhysRangedDps": "dps1",
+      "MeleeDpsA": "dps2",
+      "MeleeDpsB": "dps3",
+      "CasterDps": "dps4"
+    },
+    "steps": {
+      "TeaI2TemporalStasisAi@8.4": 0
+    },
+    "example": {
+      "BruteJusticeEast": "false"
+    }
+  },
+  "draft": true
+}

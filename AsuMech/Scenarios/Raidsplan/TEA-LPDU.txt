@@ -1,0 +1,107 @@
+========================================================================
+The Epic of Alexander (Ultimate) - TEA
+LPDU (EU Light Party Finder) strats
+Source:  LPDU toolboxes listed by the WTFDIG cheat sheet
+         (github.com/mczub/wtfdig, src/routes/ultimates/tea/data.ts), captured 2026-12-22
+         Rules below are summarised from the toolboxes and their drawings, not copied.
+         The sources are old: the toolboxes and videos date from 2022-2023.
+         No newer LPDU guide for TEA was found, so check with your group.
+========================================================================
+@fight: TEA-LPDU
+@family: Tea
+@credits: LPDU
+
+------------------------------------------------------------------------
+General resources
+------------------------------------------------------------------------
+@scenarios: -
+WTFDIG (fight cheat sheet)
+  https://wtfdig.info/ultimates/tea
+
+Waymarks: "PF Trines", the same as the NA strats.
+Role names: H1 = regen healer, H2 = barrier healer, M1/M2 = melees, R1 = physical ranged, R2 = magical ranged.
+
+------------------------------------------------------------------------
+P1: Living Liquid
+------------------------------------------------------------------------
+@scenarios: TeaP1LivingLiquidScenario
+@strat: EU · LPDU
+@layout: PF Trines
+Toolbox: Living Liquid (LPDU)
+  https://ff14.toolboxgaming.space/?id=830419115443951&preview=1
+  - The side without a tornado is north. Living Liquid goes south-west, the hand north, both back to the middle for the split cleaves.
+  - Dolls: M1 and M2 take the southern pair and feed first, R1 and R2 the northern pair and feed after the second Exhaust.
+  - First Protean Waves: bait north and south, melees take the next wave while ranged bait the puddles, then swap.
+  - Throttles: MT, H1 and R2 stack north, everyone else south. H1 cleanses from the top of the party list, H2 from the bottom.
+  - Second Protean Waves: ranged bait the tornadoes first, the melees and OT bait them last.
+
+------------------------------------------------------------------------
+Intermission: Limit Cut
+------------------------------------------------------------------------
+@scenarios: TeaI1LimitCutScenario
+@strat: EU · LPDU
+@layout: PF Trines
+Toolbox: Limit Cut (LPDU)
+  https://ff14.toolboxgaming.space/?id=240411819443951&preview=1
+  - 1256 follows the blast that starts between west and north-east, 3478 the one between east and south-west.
+  - The pair about to be hit runs on the inside, the other pair along the wall; they swap after each hit.
+
+------------------------------------------------------------------------
+P2: Brute Justice and Cruise Chaser (BJ/CC)
+------------------------------------------------------------------------
+@scenarios: TeaP2BjCcScenario
+@strat: EU · LPDU
+@layout: PF Trines
+Toolbox: Split BJ/CC (LPDU)
+  https://ff14.toolboxgaming.space/?id=340414049443951&preview=1
+  - Nisi clock: MT north, M1 north-east, H2 east, R2 south-east, OT south, R1 south-west, H1 west, M2 north-west. DPS pass counter-clockwise.
+  - First water on D, second and third on B; first and second lightning go to the MT, the third to the OT.
+  - Enumerations: H1 and M2 left, H2 and R2 right, M1 and R1 flex.
+  - The MT baits the Flarethrower at the eastern tornado.
+  - Third nisi pass: MT, H2, H1, OT stand still in a north to south line, DPS slot in.
+  - Lineup behind the frozen tornado: blue, purple, orange, green. R1 baits the Super Jump far away.
+
+------------------------------------------------------------------------
+Intermission: Temporal Stasis
+------------------------------------------------------------------------
+@scenarios: TeaI2TemporalStasisScenario
+@strat: EU · LPDU
+@layout: PF Trines
+Toolbox: Alexander Prime, Timestop (LPDU)
+  https://ff14.toolboxgaming.space/?id=105865886660661&preview=1
+  - House Arrest (red/green tether) always east, no debuff always west, whichever boss is there.
+  - Restraining Order (blue tether): tank or healer east, DPS west. Stand further in on Cruise Chaser's side.
+  - Aggravated Assault goes to the wall on Brute Justice's side.
+
+------------------------------------------------------------------------
+P3: Alexander Prime
+------------------------------------------------------------------------
+@scenarios: TeaP3AlexanderPrimeScenario
+@strat: EU · LPDU
+@layout: PF Trines
+Toolbox: Alexander Prime, Inception (LPDU)
+  https://ff14.toolboxgaming.space/?id=105865886660661&preview=1
+Toolbox: Wormhole (LPDU)
+  https://ff14.toolboxgaming.space/?id=236244852760461&preview=1
+  - Inception crystals in a box away from Alexander Prime; tethered players cross the orbs.
+  - Flarethrowers: OT takes the one on the True Heart's side, MT the middle one, the party the one on Alexander's side.
+  - Sacrament: face the spot the True Heart flies to. Tanks and the Shared Sentence go right, everyone else left.
+  - Alpha Sword: H2 baits north and H1 south as drawn, the blue-tether DPS west. The rest stack east and the OT baits the Super Jump at the east wall.
+  - Wormhole, looking at Alexander: odds right, evens left. 5/6 soak first, then 7/8, then 1/2.
+  - Enumerations, looking at Alexander: tanks left, healers right, DPS fill to three each.
+
+------------------------------------------------------------------------
+P4: Perfect Alexander
+------------------------------------------------------------------------
+@scenarios: TeaP4PerfectAlexanderScenario
+@strat: EU · LPDU
+@layout: PF Trines
+Toolbox: Perfect Alexander (LPDU)
+  https://ff14.toolboxgaming.space/?id=205867198660661&preview=1
+  - The Final Word: light beacon past A, dark beacon on C, everyone else just in front of the dark beacon.
+  - Optical Sight spread: the nisi clock from BJ/CC. Stacks: OT, H1, M2 and R1 west, MT, H2, M1 and R2 east; R1 and M1 trade sides when both marks land on one group.
+  - Fate Calibration Alpha: line up under the Alexander that does not fire. Shared Sentence and no debuff left, Aggravated Assaults right.
+  - Fate Calibration Beta: light beacon on the dot left of A, dark beacon on 2. The blue-tether dark is pushed south, the dark without a tether through the middle to the west, everyone else north.
+  - Beta stacks: light north, dark middle.
+  - Exatrines: stand in the middle of the marker.
+  - Temporal Prison, drawn as an example: H2, H1, MT, OT, R1, M2, R2, clockwise from north-east; M1 stays out.

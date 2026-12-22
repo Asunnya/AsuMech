@@ -88,6 +88,9 @@ UmadP5FloodScenario	Rotate
 UwuP1GarudaScenario	Zeal / The Balance
 UwuP2IfritScenario	Zeal / The Balance
 UwuP3TitanScenario	Zeal / The Balance
+TeaI1LimitCutScenario	EU · LPDU
 TeaI1LimitCutScenario	Tuufless (Elemental) 1211
+TeaI2TemporalStasisScenario	EU · LPDU
 TeaI2TemporalStasisScenario	Tuufless (Elemental)
+TeaP1LivingLiquidScenario	EU · LPDU
 TeaP1LivingLiquidScenario	Tuufless (Elemental)

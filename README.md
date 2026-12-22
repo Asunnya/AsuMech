@@ -171,6 +171,7 @@ All using default NA pf strats unless noted otherwise:
       - NAUR
       - LPDU _by [Venti](https://github.com/taningereksizisler)_
 - The Epic of Alexander (Ultimate) _by [Evernow](https://github.com/Evernow)_
+    - EU · LPDU strats for every phase, from the [LPDU toolboxes](https://ff14.toolboxgaming.space/?id=205867198660661) of 2022-2023; Limit Cut and P2 run like the NA strats
     - P1 Living Liquid
     - Limit Cut
     - P2 Brute Justice and Cruise Chaser
