@@ -66,8 +66,6 @@ public class DsrConstants
         new(WaymarkSlot.Four, new Vector3(-14.081f, 0f, -13.803f)),
     ];
 
-    public static Vector3 Phase1Waymark(WaymarkSlot slot) => Phase1Waymarks.First(w => w.Slot == slot).Offset;
-
     // Compass degrees: 0 = north (-Z), 90 = east (+X).
     public static Vector3 AtBearing(float bearingDegrees, float radius)
     {

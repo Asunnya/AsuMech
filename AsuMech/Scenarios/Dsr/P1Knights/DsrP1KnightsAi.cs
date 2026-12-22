@@ -10,9 +10,17 @@ using AsuMech.Scenarios.Legacy;
 
 namespace AsuMech.Scenarios.Dsr.P1Knights;
 
-public sealed class DsrP1KnightsAi : IScenarioAi<DsrP1KnightsState>
+public sealed class DsrP1KnightsAi(bool oce = false) : IScenarioAi<DsrP1KnightsState>, IDsrStrat
 {
-    public string Name => "Toolbox (PF)";
+    public string Name => oce ? "OCE (PF)" : "Toolbox (PF)";
+
+    public DsrWaymarks Waymarks => oce ? DsrWaymarks.Oce : DsrWaymarks.Naur;
+
+    private PartyRole AdelphelTank => oce ? PartyRole.OffTank : PartyRole.MainTank;
+
+    private PartyRole GrinnauxTank => oce ? PartyRole.MainTank : PartyRole.OffTank;
+
+    private IReadOnlyList<Waymark> KnightsWaymarks => oce ? DsrConstants.OceP1Waymarks : DsrConstants.Phase1Waymarks;
 
     private const float CardinalChainStart = 1.5f;
     private const float DiagonalChainStart = 2.5f;
@@ -39,16 +47,16 @@ public sealed class DsrP1KnightsAi : IScenarioAi<DsrP1KnightsState>
         var ai = new AiManager(world);
 
         ai.Move(0.3f, () => AiMove.Create(TanksNorthPartySouth()).NaturalOrder());
-        world.Events.Add(14.5f, OffTankWalksThroughShieldBashTether);
-        ai.Move(16.4f, () => AiMove.Create(OffTankNorthPartyStacksSouth()).NaturalOrder());
+        world.Events.Add(14.5f, GrinnauxTankWalksThroughShieldBashTether);
+        ai.Move(16.4f, () => AiMove.Create(GrinnauxTankNorthPartyStacksSouth()).NaturalOrder());
         ai.Move(25.0f, () => AiMove.Create(TanksNorthPartySouth()).NaturalOrder());
 
         ai.Move(35.0f, () => AiMove.Create(PreySpreadAndStack(state.FirstSlashTargets, NorthPreyMarkers, new Vector2(0f, 4.5f))).NaturalOrder(), jitter: 0f);
         ai.Move(41.2f, () => AiMove.Create(PreySpreadAndStack(state.SecondSlashTargets, SouthPreyMarkers, new Vector2(0f, -4.5f))).NaturalOrder(), jitter: 0f);
         ai.Move(48.6f, () => AiMove.Create(TanksNorthPartySouth()).NaturalOrder());
         ai.Move(50.9f, () => AiMove.Create(GroupOppositeAdelphel()).NaturalOrder());
-        ai.Move(59.2f, () => AiMove.Create(GroupInSafeQuadrantMainTankPastThem()).NaturalOrder());
-        world.Events.Add(63.8f, InvulnTheMainTankForExecution);
+        ai.Move(59.2f, () => AiMove.Create(GroupInSafeQuadrantAdelphelTankPastThem()).NaturalOrder());
+        world.Events.Add(63.8f, InvulnAdelphelTankForExecution);
         ai.Move(66.0f, () => AiMove.Create(TanksNorthPartySouth()).NaturalOrder());
 
         ai.Move(77.2f, () => AiMove.Create(ChainStartsAroundGrinnaux()).NaturalOrder(), jitter: 0f);
@@ -69,17 +77,17 @@ public sealed class DsrP1KnightsAi : IScenarioAi<DsrP1KnightsState>
         ai.Move(149.0f, () => AiMove.Create(MainTankNorthForThordan()).NaturalOrder());
     }
 
-    private void InvulnTheMainTankForExecution()
+    private void InvulnAdelphelTankForExecution()
     {
-        if (world.Party.Get(PartyRole.MainTank) is { } tank && tank.IsAlive() && world.Party.IsBotDriven(tank))
+        if (world.Party.Get(AdelphelTank) is { } tank && tank.IsAlive() && world.Party.IsBotDriven(tank))
             DamageSolver.GiveBotInvuln(tank, 10f);
     }
 
-    private void OffTankWalksThroughShieldBashTether()
+    private void GrinnauxTankWalksThroughShieldBashTether()
     {
-        if (world.Party.Get(PartyRole.OffTank) is not { } offTank || !world.Party.IsBotDriven(offTank)) return;
-        if (state.ShieldBashTether?.B is not { } holder || holder == offTank) return;
-        offTank.MoveTo(new Vector3(holder.Position.X * 0.5f, 0f, holder.Position.Z * 0.5f), 6.5f);
+        if (world.Party.Get(GrinnauxTank) is not { } tank || !world.Party.IsBotDriven(tank)) return;
+        if (state.ShieldBashTether?.B is not { } holder || holder == tank) return;
+        tank.MoveTo(new Vector3(holder.Position.X * 0.5f, 0f, holder.Position.Z * 0.5f), 6.5f);
     }
 
     private static Vector2?[] TanksNorthPartySouth() =>
@@ -94,19 +102,19 @@ public sealed class DsrP1KnightsAi : IScenarioAi<DsrP1KnightsState>
         new(1f, 5f),
     ];
 
-    private static Vector2?[] OffTankNorthPartyStacksSouth()
+    private Vector2?[] GrinnauxTankNorthPartyStacksSouth()
     {
         var spots = Enumerable.Repeat<Vector2?>(new Vector2(0f, 3.5f), 8).ToArray();
-        spots[(int)PartyRole.OffTank] = new Vector2(0f, -4f);
-        spots[(int)PartyRole.MainTank] = new Vector2(-3f, -4f);
+        spots[(int)GrinnauxTank] = new Vector2(0f, -4f);
+        spots[(int)AdelphelTank] = new Vector2(-3f, -4f);
         return spots;
     }
 
-    private static Vector2?[] PreySpreadAndStack(IReadOnlyList<PartyRole> prey, WaymarkSlot[] markers, Vector2 stack)
+    private Vector2?[] PreySpreadAndStack(IReadOnlyList<PartyRole> prey, WaymarkSlot[] markers, Vector2 stack)
     {
         var spots = Enumerable.Repeat<Vector2?>(stack, 8).ToArray();
         for (var i = 0; i < prey.Count; i++)
-            spots[(int)prey[i]] = Flat(DsrConstants.Phase1Waymark(markers[i]));
+            spots[(int)prey[i]] = Flat(KnightsWaymarks.First(w => w.Slot == markers[i]).Offset);
         return spots;
     }
 
@@ -116,11 +124,11 @@ public sealed class DsrP1KnightsAi : IScenarioAi<DsrP1KnightsState>
         return Enumerable.Repeat<Vector2?>(opposite, 8).ToArray();
     }
 
-    private Vector2?[] GroupInSafeQuadrantMainTankPastThem()
+    private Vector2?[] GroupInSafeQuadrantAdelphelTankPastThem()
     {
         var bearing = state.SafeQuadrantBearing();
         var spots = Enumerable.Repeat<Vector2?>(Flat(DsrConstants.AtBearing(bearing, SafeQuadrantRadius)), 8).ToArray();
-        spots[(int)PartyRole.MainTank] = Flat(DsrConstants.AtBearing(bearing, ExecutionBaitRadius));
+        spots[(int)AdelphelTank] = Flat(DsrConstants.AtBearing(bearing, ExecutionBaitRadius));
         return spots;
     }
 

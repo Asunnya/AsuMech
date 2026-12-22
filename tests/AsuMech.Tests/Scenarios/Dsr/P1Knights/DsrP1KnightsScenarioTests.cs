@@ -1,3 +1,5 @@
+using AsuMech.Core.SimObjects;
+using System.Linq;
 using AsuMech.Core.UserActions;
 using AsuMech.Scenarios.Dsr.P1Knights;
 using static AsuMech.Core.Game.Party.PartyRole;
@@ -34,4 +36,27 @@ public class DsrP1KnightsScenarioTests
             Assert.That(moves.Moved(MeleeDpsA, FaithUnmoving - 0.1f, FaithUnmoving + 0.5f), Is.True, "MeleeDpsA has no immunity");
         });
     }
+
+    // Execution lands on Adelphel's tank, the one not on the Holy Shield Bash: the main tank in the NA strat,
+    // the off tank in OCE, where the main tank takes the tether. A player tank without an invuln dies.
+    [TestCase(0, MainTank)]
+    [TestCase(1, OffTank)]
+    public void ExecutionFallsOnTheTankNotOnTheShieldBash(int strat, AsuMech.Core.Game.Party.PartyRole adelphelTank)
+        => NegativeRun.Negative<DsrP1KnightsScenario>(adelphelTank, strat)
+            .WithMitigationChecks()
+            .FreezeAt(63.2f)
+            .ShouldKill(AsuMech.Scenarios.Dsr.DsrConstants.ActionId.Execution, adelphelTank);
+
+    // Adelphel's tank also owns the first Holiest Hallowing: a player there who never interrupts dies to it.
+    [TestCase(0, MainTank, OffTank)]
+    [TestCase(1, OffTank, MainTank)]
+    public void AdelphelsTankOwnsTheFirstHallowingInterrupt(int strat, AsuMech.Core.Game.Party.PartyRole adelphelTank, AsuMech.Core.Game.Party.PartyRole grinnauxTank)
+        => NegativeRun.Negative<DsrP1KnightsScenario>(adelphelTank, strat)
+            .FreezeAt(66f)
+            .At(72f, p =>
+            {
+                Assert.That(p.Member(adelphelTank)!.IsAlive(), Is.False);
+                Assert.That(p.Member(grinnauxTank)!.IsAlive(), Is.True);
+            })
+            .Play();
 }
