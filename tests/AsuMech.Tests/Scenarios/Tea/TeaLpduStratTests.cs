@@ -13,7 +13,11 @@ public class TeaLpduStratTests
 {
     private const string Lpdu = "EU · LPDU";
 
-    private static readonly Type[] Phases = [typeof(TeaP1LivingLiquidScenario), typeof(TeaI1LimitCutScenario), typeof(TeaP2BjCcScenario), typeof(TeaI2TemporalStasisScenario), typeof(TeaP3AlexanderPrimeScenario)];
+    private static readonly Type[] Phases =
+    [
+        typeof(TeaP1LivingLiquidScenario), typeof(TeaI1LimitCutScenario), typeof(TeaP2BjCcScenario),
+        typeof(TeaI2TemporalStasisScenario), typeof(TeaP3AlexanderPrimeScenario), typeof(TeaP4PerfectAlexanderScenario),
+    ];
 
     public static int StratOf(Type phase)
     {
