@@ -24,7 +24,7 @@ public sealed class DsrP7DragonKingScenario : IScenario
     public string Name => "Dragon-king Thordan";
     public IPhase Phase => DsrZone.DragonKing;
 
-    public IReadOnlyList<IScenarioAi> AiStrats => [new DsrP7DragonKingAi()];
+    public IReadOnlyList<IScenarioAi> AiStrats => [new DsrP7DragonKingAi(), new DsrP7DragonKingAi(oce: true)];
 
     private readonly DsrP7DragonKingSettingsWindow settingsWindow = new();
     public object SettingsOverrides => settingsWindow.Overrides;
@@ -82,6 +82,7 @@ public sealed class DsrP7DragonKingScenario : IScenario
     private const int HelperPoolSize = 32;
 
     private SimWorld world = null!;
+    private DsrWaymarks waymarks = DsrWaymarks.Naur;
     private SimParty party = null!;
     private DamageSolver damage = null!;
     private DsrP7DragonKingState state = null!;
@@ -95,6 +96,7 @@ public sealed class DsrP7DragonKingScenario : IScenario
     public void Run(SimWorld worldParam, int? selectedAi)
     {
         world = worldParam;
+        waymarks = DsrWaymarks.Of(AiStrats, selectedAi);
         party = world.Party;
         damage = new DamageSolver(party);
         state = new DsrP7DragonKingState(world.Rng, settingsWindow.Overrides);
@@ -108,7 +110,7 @@ public sealed class DsrP7DragonKingScenario : IScenario
             ((IScenarioAi<DsrP7DragonKingState>)AiStrats[idx]).Run(state, world);
 
         world.Events.Add(StartAt, () => world.EnforceArenaBoundary(new CircleArena(Geometry.ThordanArenaRadius), "Touched the arena wall"));
-        world.Events.Add(StartAt, () => world.PlaceWaymarks(NaurWaymarks));
+        world.Events.Add(StartAt, () => world.PlaceWaymarks(waymarks.Arena));
         world.Events.Add(StartAt, SpawnThordan);
         world.Events.Add(StartAt, FillHelperPool);
         world.Events.Add(StartAt, () => world.Map.DirectorUpdate(ArenaDirector.MapChange, ArenaDirector.ThordanMap));

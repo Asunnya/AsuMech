@@ -12,9 +12,11 @@ using Scenario = AsuMech.Scenarios.Dsr.P7DragonKing.DsrP7DragonKingScenario;
 
 namespace AsuMech.Scenarios.Dsr.P7DragonKing;
 
-public sealed class DsrP7DragonKingAi : IScenarioAi<DsrP7DragonKingState>
+public sealed class DsrP7DragonKingAi(bool oce = false) : IScenarioAi<DsrP7DragonKingState>, IDsrStrat
 {
-    public string Name => "Static south exaflare, 3/3/2 then 6/1/1";
+    public string Name => oce ? "OCE (3/3/2 every Akh Morn)" : "Static south exaflare, 3/3/2 then 6/1/1";
+
+    public DsrWaymarks Waymarks => oce ? DsrWaymarks.Oce : DsrWaymarks.Naur;
 
     private static readonly PartyRole[][] TrinityPairs = [[MeleeDpsA, MeleeDpsB], [PhysRangedDps, CasterDps], [RegenHealer, ShieldHealer]];
     private static readonly PartyRole[] GroupOne = [RegenHealer, MeleeDpsA, PhysRangedDps];
@@ -84,7 +86,7 @@ public sealed class DsrP7DragonKingAi : IScenarioAi<DsrP7DragonKingState>
         }
         var lastPair = Scenario.TrinityHits.Length / 2 - 1;
         ai.Move(Scenario.TrinityHits[^2] + StepAfterHit, () => AiMove.Create(TopEnmityTankFacesHimNorth(new Vector2?[8], lastPair)).NaturalOrder(), jitter: 0f, sprint: true);
-        ai.Move(Scenario.MornAfahsEdgeCast + 0.5f, () => AiMove.Create(HealersAndMainTankTakeTheFirstTowers()).NaturalOrder(), jitter: 0f);
+        ai.Move(Scenario.MornAfahsEdgeCast + 0.5f, () => AiMove.Create(oce ? HealersNorthMainTankRearTakeTheFirstTowers() : HealersAndMainTankTakeTheFirstTowers()).NaturalOrder(), jitter: 0f);
     }
 
     private static int ExaflarePair(int cycle) => 3 * cycle;
@@ -128,7 +130,7 @@ public sealed class DsrP7DragonKingAi : IScenarioAi<DsrP7DragonKingState>
 
     private Vector2?[] AkhMornSpots(int cycle)
     {
-        if (cycle == 0)
+        if (cycle == 0 || oce)
         {
             var spots = Cluster(AkhMornSpot(cycle, EdgeSpot.Party), GroupOne);
             Place(spots, Cluster(AkhMornSpot(cycle, EdgeSpot.SecondParty), GroupTwo));
@@ -143,7 +145,7 @@ public sealed class DsrP7DragonKingAi : IScenarioAi<DsrP7DragonKingState>
 
     private void InvulnTheRearTowerTank(int cycle)
     {
-        if (cycle == 0 || world.Party.Get(state.InvulnTank(cycle)) is not { } tank || !tank.IsAlive() || !world.Party.IsBotDriven(tank)) return;
+        if (cycle == 0 || oce || world.Party.Get(state.InvulnTank(cycle)) is not { } tank || !tank.IsAlive() || !world.Party.IsBotDriven(tank)) return;
         DamageSolver.GiveBotInvuln(tank, Scenario.AkhMornLastHit(cycle) - Scenario.AkhMornFirstHits[cycle] + 1f);
     }
 
@@ -153,6 +155,15 @@ public sealed class DsrP7DragonKingAi : IScenarioAi<DsrP7DragonKingState>
         spots[(int)MainTank] = state.TurnedSpot(EdgeSpot.Party);
         spots[(int)ShieldHealer] = state.TurnedSpot(EdgeSpot.SecondParty);
         spots[(int)RegenHealer] = state.TurnedSpot(EdgeSpot.Tanks);
+        return spots;
+    }
+
+    private Vector2?[] HealersNorthMainTankRearTakeTheFirstTowers()
+    {
+        var spots = Cluster(state.Turned(OutOfEveryTower), Everyone);
+        spots[(int)RegenHealer] = state.TurnedSpot(EdgeSpot.Party);
+        spots[(int)ShieldHealer] = state.TurnedSpot(EdgeSpot.SecondParty);
+        spots[(int)MainTank] = state.TurnedSpot(EdgeSpot.Tanks);
         return spots;
     }
 

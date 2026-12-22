@@ -138,6 +138,34 @@ public class DsrP7DragonKingScenarioTests
 
     private static System.Collections.Generic.IEnumerable<int> Seeds() => Enumerable.Range(0, 8);
 
+    // OCE keeps 3/3/2 on every Akh Morn: both tanks share the rear tower, six in no tower.
+    [TestCaseSource(nameof(Seeds))]
+    public void OceTanksShareTheRearTowerOnEveryAkhMorn(int seed)
+    {
+        var wrong = new System.Collections.Generic.List<string>();
+        var run = ScenarioRun.Execute(typeof(DsrP7DragonKingScenario), 1, seed, new ScenarioRunOptions
+        {
+            Probe = p =>
+            {
+                for (var c = 0; c < DsrP7DragonKingScenario.AkhMornCasts.Length; c++)
+                {
+                    if (!p.Crossed(DsrP7DragonKingScenario.AkhMornLastHit(c) - 0.05f)) continue;
+                    foreach (var tank in new[] { MainTank, OffTank })
+                    {
+                        var rear = p.Member(tank == MainTank ? OffTank : MainTank)!.Position;
+                        if (Vector3.Distance(p.Member(tank)!.Position, rear) > 2f) wrong.Add($"Akh Morn {c}: tanks apart");
+                    }
+                    var inTanksTower = new[] { RegenHealer, ShieldHealer, MeleeDpsA, MeleeDpsB, PhysRangedDps, CasterDps }
+                        .Count(r => Vector3.Distance(p.Member(r)!.Position, p.Member(MainTank)!.Position) < 4f);
+                    if (inTanksTower > 0) wrong.Add($"Akh Morn {c}: {inTanksTower} non-tanks in the rear tower");
+                }
+            },
+        });
+        Assert.That(run.Failure, Is.Null, run.ToString);
+        Assert.That(wrong, Is.Empty);
+    }
+
+
     private static readonly Vector2 SecondAkhMornSideTower = new(7.8f, -4.5f);
 
     [Test]
