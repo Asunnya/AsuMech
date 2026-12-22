@@ -30,7 +30,7 @@ public sealed class DsrP2ThordanScenario : ISectionedScenario
     public IPhase Phase => DsrZone.Thordan;
     public float BgmSecondsAtStart => meteorsOnly ? MeteorsStart : 0f;
 
-    public IReadOnlyList<IScenarioAi> AiStrats => [new DsrP2ThordanAi(), new DsrP2ThordanAi(oce: true)];
+    public IReadOnlyList<IScenarioAi> AiStrats => [new DsrP2ThordanAi(), new DsrP2ThordanAi(DsrStrat.Oce), new DsrP2ThordanAi(DsrStrat.Lpdu)];
 
     public IReadOnlyList<ScenarioSection> Sections { get; } =
     [
