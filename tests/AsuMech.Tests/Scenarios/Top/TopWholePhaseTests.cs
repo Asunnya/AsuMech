@@ -2,6 +2,8 @@ using AsuMech.Core.Game;
 using AsuMech.Core.Game.Party;
 using AsuMech.Core.SimObjects;
 using AsuMech.Scenarios;
+using AsuMech.Scenarios.Top.P1Pantokrator;
+using AsuMech.Scenarios.Top.P1ProgramLoop;
 using AsuMech.Scenarios.Top.P3HelloWorld;
 using AsuMech.Scenarios.Top.P3Intermission;
 using AsuMech.Scenarios.Top.P3Monitors;
@@ -14,6 +16,7 @@ namespace AsuMech.Tests.Scenarios.Top;
 
 public class TopWholePhaseTests
 {
+    private const float LastBlaster = 55.44f;
     private const float ColossalBlowsResolve = 29.63f;
     private const float CriticalErrorResolves = 116.43f;
     private const float P3TrackStarts = 13.03f;
@@ -67,6 +70,25 @@ public class TopWholePhaseTests
             },
         });
         return (run, chain);
+    }
+
+    [TestCase(1)]
+    [TestCase(5)]
+    public void P1HandsOverToPantokratorOnTheFightsBeat(int seed)
+    {
+        var (run, chain) = RunWhole(typeof(TopP1PantokratorScenario), seed, (typeof(TopP1ProgramLoopScenario), LastBlaster));
+        Assert.That(run.Passed, run.ToString());
+        var blaster = chain.Crossings[(typeof(TopP1ProgramLoopScenario), LastBlaster)];
+        Assert.That(chain.CastStarts[(typeof(TopP1PantokratorScenario), ActionId.Pantokrator)] - blaster, Is.EqualTo(8.16f).Within(1f), "last Blaster to Pantokrator");
+    }
+
+    [Test]
+    public void P1MusicCarriesOnIntoPantokrator()
+    {
+        var (run, chain) = RunWhole(typeof(TopP1PantokratorScenario), 1);
+        Assert.That(run.Passed, run.ToString());
+        Assert.That(chain.Starts.Select(s => s.Scenario.GetType()), Is.EqualTo(new[] { typeof(TopP1ProgramLoopScenario), typeof(TopP1PantokratorScenario) }));
+        Assert.That(chain.Starts[1].Music, Is.EqualTo(chain.Starts[0].Music + chain.Starts[1].At - chain.Starts[0].At).Within(1f));
     }
 
     [TestCase(1)]

@@ -161,6 +161,56 @@ public static class TopActions
         DeathExplanation = "tower unfilled",
     };
 
+    // -- Pantokrator --
+    // UNVERIFIED lethality and damage delays: no pull has anyone hit by these.
+    public static readonly EnemyAction FlameThrowerFirst = FlameThrowerCone(ActionId.FlameThrower_7B0D);
+    public static readonly EnemyAction FlameThrower = FlameThrowerCone(ActionId.FlameThrower);
+
+    private static EnemyAction FlameThrowerCone(uint actionId) => new(actionId)
+    {
+        Cast = new() { AnimationLock = 1.1f },
+        Timing = new() { DamageDelay = 0.6f },
+        Effects = [Damage(Lethal)],
+    };
+
+    public static readonly EnemyAction BallisticImpact = new(ActionId.BallisticImpact)
+    {
+        Cast = new() { AnimationLock = 1.1f },
+        Timing = new() { DamageDelay = 0.6f },
+        Effects = [Damage(Lethal)],
+    };
+
+    public static readonly EnemyAction GuidedMissileKyrios = new(ActionId.GuidedMissileKyrios)
+    {
+        Cast = new() { AnimationLock = 1.1f },
+        Timing = new() { DamageDelay = 0.6f },
+        Effects = [Damage(MagicVulns), ApplyStatus(StatusId.MagicVulnerabilityUp, 1.96f)],
+    };
+
+    // UNVERIFIED that two in the line die: every pull has three in each.
+    public static readonly EnemyAction CondensedWaveCannonKyrios = new(ActionId.CondensedWaveCannonKyrios)
+    {
+        Cast = new() { AnimationLock = 1.1f },
+        Timing = new() { DamageDelay = 0.6f },
+        Effects = [Damage(MagicVulns, split: Stack(3)), ApplyStatus(StatusId.MagicVulnerabilityUp, 1.96f)],
+    };
+
+    public static readonly EnemyAction WaveCannonKyrios = new(ActionId.WaveCannonKyrios)
+    {
+        Cast = new() { AnimationLock = 1.1f },
+        Timing = new() { DamageDelay = 0.6f },
+        Effects = [Damage(MagicVulns), ApplyStatus(StatusId.MagicVulnerabilityUp, 9.96f)],
+    };
+
+    // UNVERIFIED width: the sheet leaves the cone's angle out and no omen shows it.
+    public static readonly EnemyAction DiffuseWaveCannonKyrios = new(ActionId.DiffuseWaveCannonKyrios)
+    {
+        Cast = new() { AnimationLock = 1.1f },
+        Area = new() { Size = MathF.PI / 3f },
+        Timing = new() { DamageDelay = 0.6f },
+        Effects = [Damage(TankBuster), ApplyStatus(StatusId.MagicVulnerabilityUp, 1.96f)],
+    };
+
     // -- Hyper Pulse --
     public static readonly EnemyAction HyperPulseSigma = new(ActionId.HyperPulseSigma)
     {

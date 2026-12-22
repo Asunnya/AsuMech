@@ -224,6 +224,7 @@ public static class TopConstants
         public const uint CriticalSynchronizationBug = 31574;
 
         // -- Misc --
+        public const uint Pantokrator = 31499;
         public const uint BallisticImpact = 31500;
         public const uint Blaster = 32374;
         public const uint Blaster_7B0A = 31498;
@@ -389,6 +390,8 @@ public static class TopConstants
         public const ushort PacketFilterF = 3500;
         public const ushort ThirdInLine = 3006;
         public const ushort FourthInLine = 3451;
+        public static readonly IReadOnlyList<ushort> GuidedMissileKyriosIncoming = [3424, 3495, 3496, 3497];
+        public static readonly IReadOnlyList<ushort> CondensedWaveCannonKyrios = [3509, 3510, 3507, 3508];
         public const ushort SparkOfDynamis = 3448;
         public const ushort MagicNumber = 3532;
         public const ushort AlphaOmegaCosmoMeteor = 2056;
@@ -448,6 +451,7 @@ public static class TopConstants
         public const uint PlaystationO = 416;
         public const uint PlaystationTr = 417;
         public const uint WaveCannon = 244;
+        public const uint WaveCannonKyrios = 23;
 
         public static readonly IReadOnlyList<uint> Playstation = [PlaystationX, PlaystationSq, PlaystationO, PlaystationTr];
         public const uint SolarRay = 343;

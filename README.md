@@ -140,6 +140,8 @@ All using default NA pf strats unless noted otherwise:
     - P1 Program Loop _by [Evernow](https://github.com/Evernow)_
       - NA, NA (automarkers)
       - LPDU, LPDU (automarkers) _by [Venti](https://github.com/taningereksizisler)_
+    - P1 Pantokrator
+      - NA
     - P2 Party Synergy
       - NA pf
       - LPDU _by [Quantumlyy](https://github.com/Quantumlyy)_
