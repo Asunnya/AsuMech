@@ -43,8 +43,8 @@ public sealed class TeaP4PerfectAlexanderScenario : IMultiplayerReplayable, ISec
     private const float MotionWindow = 0.3f;
     private const float MotionShift = 0.05f;
     // Stillness fails a step, a press, a cast bar or an auto-attack swing in its last StillnessWindow;
-    // turning on the spot is fine. UNVERIFIED: where the window opens, between 2.06s and 1.5s before the check.
-    private const float StillnessWindow = 2f;
+    // turning on the spot is fine. Retail's window is about 1s; a little wider so lag never makes the sim softer.
+    private const float StillnessWindow = 1.2f;
     private const float TrackSeconds = 3f;
     private const float CloneSpeed = 6f;
     // A projection's death follows its fate's fx by this long; the beacon pair's sooner.

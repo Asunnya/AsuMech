@@ -560,20 +560,32 @@ public class TeaP4PerfectAlexanderScenarioTests
 
     private static IEnumerable<(PartyRole, uint?)> Deaths(ScenarioRun run) => run.Deaths.Select(d => (d.Role, d.ActionId));
 
-    // The window opens 2.0s before the check: an instant action let go 1.9s before breaks it, one let go
-    // 2.1s before doesn't.
-    [TestCase(1.9f, true)]
-    [TestCase(2.1f, false)]
+    // The window opens 1.2s before the check: an instant action let go 1.1s before breaks it, one let go
+    // 1.3s before doesn't.
+    [TestCase(1.1f, true)]
+    [TestCase(1.3f, false)]
     public void AnActionLetGoInStillnessWindowKills(float beforeTheCheck, bool dies)
     {
         var run = Stillness(RegenHealer, p => { if (p.Crossed(StillnessCheck - beforeTheCheck)) p.PressAction(); });
         Assert.That(Deaths(run), dies ? Is.EqualTo(Death(RegenHealer, ActionId.OrdainedStillnessFail)) : Is.Empty, run.ToString);
     }
 
+    // A step 1.1s before the check breaks it; one 1.3s before, with the player still since, doesn't.
+    [TestCase(1.1f, true)]
+    [TestCase(1.3f, false)]
+    public void AStepInStillnessWindowKills(float beforeTheCheck, bool dies)
+    {
+        var run = Stillness(RegenHealer, p =>
+        {
+            if (p.Crossed(StillnessCheck - beforeTheCheck)) p.Member(RegenHealer)!.SetPosition(p.Member(RegenHealer)!.Position + new Vector3(0.5f, 0, 0));
+        }, new Takeover(31.8f, null));
+        Assert.That(Deaths(run), dies ? Is.EqualTo(Death(RegenHealer, ActionId.OrdainedStillnessFail)) : Is.Empty, run.ToString);
+    }
+
     // Turning on the spot, as a right-click camera drag does, is not a step: a half turn at any point of
     // the window passes.
-    [TestCase(1.9f)]
-    [TestCase(1.0f)]
+    [TestCase(1.1f)]
+    [TestCase(0.6f)]
     [TestCase(0.1f)]
     public void TurningOnTheSpotInStillnessWindowIsFine(float beforeTheCheck)
     {
