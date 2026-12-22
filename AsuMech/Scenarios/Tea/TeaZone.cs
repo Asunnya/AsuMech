@@ -61,7 +61,7 @@ public sealed class TeaZone : IZone
     public StatusLanding? TankLimitBreakLanding => new StatusLanding(1.27f, 0.145f);
 
     public IReadOnlyList<WaymarkLayout> WaymarkPresets { get; } =
-        [new WaymarkLayout("PF Trines", TeaConstants.PfTrinesWaymarks)];
+        [new WaymarkLayout("PF Trines", TeaConstants.PfTrinesWaymarks), new WaymarkLayout("Elemental", TeaConstants.ElementalWaymarks)];
 
     // The duty's helper pool stays unspawned while TEA's scenarios spawn and cast from their own helpers.
     public DutyInitData DutyInitData { get; } = TeaReplayData.DutyInitData with { HelperPool = default };

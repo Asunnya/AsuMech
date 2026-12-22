@@ -27,6 +27,19 @@ public static class TeaConstants
         new(WaymarkSlot.Four,  new Vector3(     8f, 0f,      8f)),
     ];
 
+    // Elemental PF's markers: 1234 run SW-S-SE-E for the Exatrines.
+    public static IReadOnlyList<Waymark> ElementalWaymarks =>
+    [
+        new(WaymarkSlot.A,     new Vector3(    0f, 0f, -12f)),
+        new(WaymarkSlot.B,     new Vector3(   14f, 0f,   0f)),
+        new(WaymarkSlot.C,     new Vector3(    0f, 0f,  16f)),
+        new(WaymarkSlot.D,     new Vector3(  -16f, 0f,   0f)),
+        new(WaymarkSlot.One,   new Vector3( -7.8f, 0f, 7.8f)),
+        new(WaymarkSlot.Two,   new Vector3(    0f, 0f, 7.8f)),
+        new(WaymarkSlot.Three, new Vector3(  7.8f, 0f, 7.8f)),
+        new(WaymarkSlot.Four,  new Vector3(  7.8f, 0f,   0f)),
+    ];
+
     public static class BNpcBaseId
     {
         public const uint LivingLiquid = 11335;

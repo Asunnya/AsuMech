@@ -13,9 +13,9 @@ using static AsuMech.Scenarios.Tea.TeaConstants;
 
 namespace AsuMech.Scenarios.Tea.P4PerfectAlexander;
 
-public sealed class TeaP4PerfectAlexanderAi : IScenarioAi<TeaP4PerfectAlexanderState>
+public sealed class TeaP4PerfectAlexanderAi(bool tuufless = false) : IScenarioAi<TeaP4PerfectAlexanderState>
 {
-    public string Name => "NAUR";
+    public string Name => tuufless ? "Tuufless (Elemental)" : "NAUR";
 
     private enum Kind { Tank, Healer, Melee, Ranged }
 
@@ -118,6 +118,18 @@ public sealed class TeaP4PerfectAlexanderAi : IScenarioAi<TeaP4PerfectAlexanderS
         Enumerable.Range(0, 7).Select(k => Flat(Geometry.OnCompass(45f + 45f * k, 12f))).ToArray();
     private static readonly Vector2 PrisonWait = new(0f, 2.5f);
     internal static readonly PartyRole[] Prisoners = [RegenHealer, ShieldHealer, MainTank, OffTank, PhysRangedDps, CasterDps, MeleeDpsA];
+    internal static readonly PartyRole[] TuuflessPrisoners = [ShieldHealer, RegenHealer, OffTank, MainTank, PhysRangedDps, CasterDps, MeleeDpsB];
+
+    private static readonly Vector2 TuuflessWestStack = new(-6.5f, 0f);
+    private static readonly Vector2 TuuflessEastStack = new(6.5f, 0f);
+    private static readonly PartyRole[] TuuflessWestStackPriority = [RegenHealer, PhysRangedDps, MeleeDpsA, MainTank];
+    private static readonly PartyRole[] TuuflessEastStackPriority = [ShieldHealer, CasterDps, MeleeDpsB, OffTank];
+    private static readonly Vector2 TuuflessLightStack = new(0f, -6f);
+    private static readonly Vector2 TuuflessDarkStack = new(0f, 7f);
+    private static readonly Vector2 ElementalOne = new(-7.8f, 7.8f);
+    private static readonly Vector2 ElementalTwo = new(0f, 7.8f);
+    private static readonly Vector2 ElementalThree = new(7.8f, 7.8f);
+    private static readonly Vector2 ElementalFour = new(7.8f, 0f);
 
     private TeaP4PerfectAlexanderState state = null!;
     private SimWorld world = null!;
@@ -220,14 +232,16 @@ public sealed class TeaP4PerfectAlexanderAi : IScenarioAi<TeaP4PerfectAlexanderS
         var debuff = ShownFinalWord(role) ?? state.FinalWordOf(role);
         var same = PerRole.All.Where(r => (ShownFinalWord(r) ?? state.FinalWordOf(r)) == debuff).ToList();
         var index = Math.Max(0, same.IndexOf(role));
-        return debuff switch
+        return MarchEastToWest(debuff switch
         {
             FinalWordDebuff.LightBeacon => LightBeaconSpot,
             FinalWordDebuff.DarkBeacon => DarkBeaconSpot,
             FinalWordDebuff.LightFollower => LightFollowerSpots[index % LightFollowerSpots.Length],
             _ => DarkFollowerSpots[index % DarkFollowerSpots.Length],
-        };
+        });
     }
+
+    private Vector2 MarchEastToWest(Vector2 northToSouth) => tuufless ? new Vector2(northToSouth.Y, -northToSouth.X) : northToSouth;
 
     private void WalkToFinalWordSpots(bool firstStillness)
     {
@@ -280,7 +294,21 @@ public sealed class TeaP4PerfectAlexanderAi : IScenarioAi<TeaP4PerfectAlexanderS
         }
     }
 
-    private static Vector2 SpreadSpot(PartyRole role) => role switch
+    private Vector2 SpreadSpot(PartyRole role) => tuufless ? GridSpreadSpot(role) : RingSpreadSpot(role);
+
+    private static Vector2 GridSpreadSpot(PartyRole role) => role switch
+    {
+        PhysRangedDps => new(-9.5f, -9.5f),
+        MainTank => new(0f, -9.5f),
+        CasterDps => new(9.5f, -9.5f),
+        RegenHealer => new(-9.5f, 0f),
+        ShieldHealer => new(9.5f, 0f),
+        MeleeDpsA => new(-9.5f, 9.5f),
+        OffTank => new(0f, 9.5f),
+        _ => new(9.5f, 9.5f),
+    };
+
+    private static Vector2 RingSpreadSpot(PartyRole role) => role switch
     {
         MainTank => new(0f, -12f),
         OffTank => new(9.4f, -7.5f),
@@ -308,11 +336,22 @@ public sealed class TeaP4PerfectAlexanderAi : IScenarioAi<TeaP4PerfectAlexanderS
 
     private Vector2 StackSpot(PartyRole role)
     {
+        if (tuufless) return PriorityStackSpot(role);
         var marked = state.OpticalStackTargets;
         var swapped = marked.Count == 2 && InWestParty(marked[0]) == InWestParty(marked[1]) ? marked.Max() : (PartyRole?)null;
         var west = InWestParty(role);
         if (swapped is { } mover && (role == mover || role == Counterpart(mover))) west = !west;
         return (west ? WestStack : EastStack) + RingOffset(role, 0.7f);
+    }
+
+    private Vector2 PriorityStackSpot(PartyRole role)
+    {
+        var marked = state.OpticalStackTargets;
+        var west = TuuflessWestStackPriority.Contains(role);
+        var group = west ? TuuflessWestStackPriority : TuuflessEastStackPriority;
+        var markedHere = group.Where(marked.Contains).ToList();
+        if (markedHere.Count == 2 && markedHere.OrderBy(r => Array.IndexOf(group, r)).Last() == role) west = !west;
+        return (west ? TuuflessWestStack : TuuflessEastStack) + RingOffset(role, 0.7f);
     }
 
     private void TakeFateCalibrationAlpha()
@@ -555,7 +594,7 @@ public sealed class TeaP4PerfectAlexanderAi : IScenarioAi<TeaP4PerfectAlexanderS
         At(BetaAfterTheMarch, () => PlanSprints([BetaRole.DarkBeacon, BetaRole.DarkFar, BetaRole.DarkUntethered, BetaRole.DarkNear], 0.28f, 191.5f, 195.5f));
         At(BetaSpreadFrom, () =>
         {
-            if (state.BetaOpticalStack) WalkToBetaSpots(ForTheStacks);
+            if (state.BetaOpticalStack) WalkToBetaSpots(tuufless ? ForTheStacksLightMiddleDarkSouth : ForTheStacks);
             else TakeSpreadSpots();
         });
         At(BetaSpreadFrom, () => PlanSprints([BetaRole.LightBeacon, BetaRole.LightFar, BetaRole.LightNear, BetaRole.LightShared], 0.45f, 196.5f, 198.5f));
@@ -651,6 +690,12 @@ public sealed class TeaP4PerfectAlexanderAi : IScenarioAi<TeaP4PerfectAlexanderS
         BetaRole.LightShared => new(-3f, -14.8f),
         _ => new(-3.7f, -15.3f),
     };
+
+    private static Vector2 ForTheStacksLightMiddleDarkSouth(BetaRole role)
+    {
+        var offset = ForTheStacks(role) - (role is BetaRole.DarkBeacon or BetaRole.DarkUntethered or BetaRole.DarkFar or BetaRole.DarkNear ? DarkStack : LightStack);
+        return (role is BetaRole.DarkBeacon or BetaRole.DarkUntethered or BetaRole.DarkFar or BetaRole.DarkNear ? TuuflessDarkStack : TuuflessLightStack) + offset;
+    }
 
     private static Vector2 ForTheStacks(BetaRole role) => role switch
     {
@@ -875,7 +920,7 @@ public sealed class TeaP4PerfectAlexanderAi : IScenarioAi<TeaP4PerfectAlexanderS
 
     private void TakeAlmightyJudgment(float cast, int judgment, PartyRole holder)
     {
-        foreach (var role in PerRole.All.Where(r => r != holder)) Go(cast + 0.3f, role, WaymarkThree + RingOffset(role, 0.8f));
+        foreach (var role in PerRole.All.Where(r => r != holder)) Go(cast + 0.3f, role, JudgmentSouth + RingOffset(role, 0.8f));
         At(cast + 8.3f, () =>
         {
             var start = StartingPointBesideTheFirstSet(state.JudgmentOrders[judgment][2], state.JudgmentOrders[judgment][0]);
@@ -897,25 +942,31 @@ public sealed class TeaP4PerfectAlexanderAi : IScenarioAi<TeaP4PerfectAlexanderS
         RegroupUnder(cast + 19.5f, holder);
     }
 
-    private static Vector2 StartingPointBesideTheFirstSet(int lastSet, int firstSet) => lastSet switch
+    private Vector2 JudgmentSouth => tuufless ? ElementalTwo : WaymarkThree;
+    private Vector2 JudgmentSouthEast => tuufless ? ElementalThree : WaymarkFour;
+    private Vector2 JudgmentEast => tuufless ? ElementalFour : WaymarkOne;
+    private Vector2 JudgmentBesideSouth => tuufless ? ElementalOne : Centre;
+
+    private Vector2 StartingPointBesideTheFirstSet(int lastSet, int firstSet) => lastSet switch
     {
-        2 => WaymarkThree,
-        1 => WaymarkFour,
-        _ => firstSet == 2 ? Centre : WaymarkOne,
+        2 => JudgmentSouth,
+        1 => JudgmentSouthEast,
+        _ => firstSet == 2 ? JudgmentBesideSouth : JudgmentEast,
     };
 
-    private static Vector2 FirstSetPointNextTo(int firstSet, Vector2 from) => firstSet switch
+    private Vector2 FirstSetPointNextTo(int firstSet, Vector2 from) => firstSet switch
     {
-        2 => WaymarkThree,
-        1 => WaymarkFour,
-        _ => from == WaymarkFour ? WaymarkOne : Centre,
+        2 => JudgmentSouth,
+        1 => JudgmentSouthEast,
+        _ => from == JudgmentSouthEast ? JudgmentEast : JudgmentBesideSouth,
     };
 
     private void TakeTemporalPrison(float prison)
     {
         foreach (var role in PerRole.All.Where(r => r != OffTank)) Go(prison - 7f, role, PrisonWait + RingOffset(role, 1.5f));
-        for (var k = 0; k < Prisoners.Length; k++)
-            Go(prison + TeaP4PerfectAlexanderState.FirstJail + TeaP4PerfectAlexanderState.JailEvery * k - 4f, Prisoners[k], JailSpots[k]);
+        var prisoners = tuufless ? TuuflessPrisoners : Prisoners;
+        for (var k = 0; k < prisoners.Length; k++)
+            Go(prison + TeaP4PerfectAlexanderState.FirstJail + TeaP4PerfectAlexanderState.JailEvery * k - 4f, prisoners[k], JailSpots[k]);
     }
 
     private void At(float time, Action action, [CallerFilePath] string file = "", [CallerLineNumber] int line = 0)

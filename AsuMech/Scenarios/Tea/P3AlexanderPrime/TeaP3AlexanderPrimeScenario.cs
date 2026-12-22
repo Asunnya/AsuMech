@@ -94,7 +94,7 @@ public sealed class TeaP3AlexanderPrimeScenario : IMultiplayerReplayable, ISecti
     public string Name => "Alexander Prime";
     public IPhase Phase => TeaZone.P3;
     public bool SupportsMultiplayer => true;
-    public IReadOnlyList<IScenarioAi> AiStrats => [new TeaP3AlexanderPrimeAi()];
+    public IReadOnlyList<IScenarioAi> AiStrats => [new TeaP3AlexanderPrimeAi(), new TeaP3AlexanderPrimeAi(tuufless: true)];
     public void DrawSettings() => settingsWindow.Draw();
     public bool HasPerPlayerSettings => true;
     public void DrawPerPlayerSettings() => settingsWindow.DrawPerPlayer();

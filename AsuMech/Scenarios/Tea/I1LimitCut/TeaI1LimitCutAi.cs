@@ -7,9 +7,9 @@ using static AsuMech.Scenarios.Tea.TeaConstants;
 
 namespace AsuMech.Scenarios.Tea.I1LimitCut;
 
-public sealed class TeaI1LimitCutAi : IScenarioAi<TeaI1LimitCutState>
+public sealed class TeaI1LimitCutAi(bool tuufless1211 = false) : IScenarioAi<TeaI1LimitCutState>
 {
-    public string Name => "1256";
+    public string Name => tuufless1211 ? "Tuufless (Elemental) 1211" : "1256";
 
     private const float EvenBehindCruiseChaser = 3f;
     private const float HitHold = 0.2f;
@@ -23,6 +23,7 @@ public sealed class TeaI1LimitCutAi : IScenarioAi<TeaI1LimitCutState>
     private static readonly float[] BehindCruiseChaserAt = [11.80f, 16.41f, 21.05f, 25.75f];
     private static readonly float[] HitAt = [12.64f, 14.14f, 17.31f, 18.80f, 21.95f, 23.42f, 26.58f, 28.05f];
     private static readonly (float From, float To)[] SprintWindows = [(7.7f, 17.7f), default, default, default, (14.4f, 24.4f), default, (20.4f, 30.4f), default];
+    private static readonly (float From, float To)[] FollowTheBlastsSprintWindows = [(8.15f, 18.15f), (14.3f, 24.3f), (13.55f, 23.55f), (19.0f, 29.0f), default, default, default, default];
 
     private static readonly (float At, float Degrees, float Radius)[][] Paths =
     [
@@ -77,6 +78,18 @@ public sealed class TeaI1LimitCutAi : IScenarioAi<TeaI1LimitCutState>
          (25.1f, -78f, 13.5f), (25.5f, -70f, 13.7f), (28.2f, -70f, 14.5f), (28.6f, -68f, 12.9f), (29.2f, -58f, 9.5f), (30.0f, -45f, 7.6f)],
     ];
 
+    private static readonly (float At, float Degrees, float Radius)[][] FollowTheBlastsPaths =
+    [
+        [(5.95f, -10f, 0.5f), (8.2f, -10f, 13.5f), (10.9f, 50.7f, 17.7f), (12.9f, 50.7f, 17.7f), (16.0f, 125f, 12.8f), (16.95f, 125f, 12.5f), (18.55f, 170f, 12.0f), (19.2f, 170f, 12.0f), (21.0f, 219f, 13.0f), (21.4f, 219f, 13.0f), (23.05f, 262f, 12.5f), (28.4f, 262f, 12.5f), (30.5f, 262f, 1.0f)],
+        [(5.95f, -10f, 0.5f), (8.2f, -10f, 13.5f), (10.6f, 33.7f, 18.0f), (14.35f, 33.7f, 18.0f), (19.2f, 170f, 12.2f), (21.0f, 219f, 13.0f), (21.4f, 219f, 13.0f), (23.05f, 262f, 12.5f), (28.4f, 262f, 12.5f), (30.5f, 262f, 1.0f)],
+        [(5.95f, -10f, 0.5f), (8.45f, -10f, 15f), (8.65f, -10f, 15f), (10.35f, 30f, 12.5f), (10.45f, 30f, 12.5f), (12.4f, 80f, 12.7f), (12.65f, 80f, 12.7f), (13.6f, 105f, 12.9f), (14.95f, 140f, 18.3f), (17.5f, 140f, 18.3f), (19.2f, 170f, 12.4f), (21.0f, 219f, 13.0f), (21.4f, 219f, 13.0f), (23.05f, 262f, 12.5f), (28.4f, 262f, 12.5f), (30.5f, 262f, 1.0f)],
+        [(5.95f, -10f, 0.5f), (8.45f, -10f, 15f), (8.65f, -10f, 15f), (10.35f, 30f, 12.5f), (10.45f, 30f, 12.5f), (12.4f, 80f, 12.7f), (12.65f, 80f, 12.7f), (14.3f, 125f, 13.0f), (15.3f, 124f, 18.3f), (19.0f, 124f, 18.3f), (23.9f, 262f, 12.5f), (28.4f, 262f, 12.5f), (30.5f, 262f, 1.0f)],
+        [(5.95f, -10f, 0.5f), (8.45f, -10f, 15f), (8.65f, -10f, 15f), (10.35f, 30f, 12.5f), (10.45f, 30f, 12.5f), (12.4f, 80f, 12.7f), (12.65f, 80f, 12.7f), (14.3f, 125f, 13.0f), (16.95f, 125f, 12.5f), (19.9f, 186f, 18.3f), (22.15f, 186f, 18.3f), (25.6f, 262f, 12.5f), (28.4f, 262f, 12.5f), (30.5f, 262f, 1.0f)],
+        [(5.95f, -10f, 0.5f), (8.45f, -10f, 15f), (8.65f, -10f, 15f), (10.35f, 30f, 12.5f), (10.45f, 30f, 12.5f), (12.4f, 80f, 12.7f), (12.65f, 80f, 12.7f), (14.3f, 125f, 13.0f), (16.95f, 125f, 12.5f), (19.5f, 170f, 18.3f), (23.62f, 170f, 18.3f), (27.9f, 262f, 12.5f), (28.4f, 262f, 12.5f), (30.5f, 262f, 1.0f)],
+        [(5.95f, -10f, 0.5f), (8.45f, -10f, 15f), (8.65f, -10f, 15f), (10.35f, 30f, 12.5f), (10.45f, 30f, 12.5f), (12.4f, 80f, 12.7f), (12.65f, 80f, 12.7f), (14.3f, 125f, 13.0f), (16.95f, 125f, 12.5f), (18.55f, 170f, 12.0f), (19.2f, 170f, 12.0f), (22.0f, 234f, 18.4f), (26.78f, 234f, 18.4f), (30.5f, 234f, 1.5f)],
+        [(5.95f, -10f, 0.5f), (8.45f, -10f, 15f), (8.65f, -10f, 15f), (10.35f, 30f, 12.5f), (10.45f, 30f, 12.5f), (12.4f, 80f, 12.7f), (12.65f, 80f, 12.7f), (14.3f, 125f, 13.0f), (16.95f, 125f, 12.5f), (18.55f, 170f, 12.0f), (19.2f, 170f, 12.0f), (21.6f, 219f, 18.3f), (28.25f, 219f, 18.3f), (31.0f, 219f, 1.5f)],
+    ];
+
     private TeaI1LimitCutState state = null!;
     private SimWorld world = null!;
 
@@ -91,42 +104,42 @@ public sealed class TeaI1LimitCutAi : IScenarioAi<TeaI1LimitCutState>
         {
             var n = number;
             ai.UseAction(KnockbackImmunityAt[n - 1], state.Numbers[n - 1], KnockbackImmunity.ActionId);
-            if (n % 2 == 1) world.Events.Add(FaceAt[n - 1], () => FaceClockwise(n));
+            if (n % 2 == 1) world.Events.Add(FaceAt[n - 1], () => { if (tuufless1211) FaceOutAndForward(n); else FaceClockwise(n); });
             else
             {
                 world.Events.Add(FaceAt[n - 1], () => FaceCruiseChaser(n));
-                ai.Move(BehindCruiseChaserAt[n / 2 - 1], () => ByNumber((n, BehindCruiseChaser())));
+                if (!tuufless1211) ai.Move(BehindCruiseChaserAt[n / 2 - 1], () => ByNumber((n, BehindCruiseChaser())));
             }
-            var window = SprintWindows[n - 1];
+            var window = Sprints[n - 1];
             if (window.To > window.From)
                 world.Events.Add(window.From, () => (Member(n) as ISimPartyMember)?.UseSprint(window.To - window.From));
-            world.Events.Add(Paths[n - 1][0].At, () => Steer(n));
+            world.Events.Add(PathsInUse[n - 1][0].At, () => Steer(n));
         }
     }
 
     private void Steer(int number)
     {
         var now = world.Events.Elapsed;
-        if (now >= Paths[number - 1][^1].At) return;
+        if (now >= PathsInUse[number - 1][^1].At) return;
         world.Events.Add(SteerEvery, () => Steer(number));
         if (Holding(number, now) || Member(number) is not { } member || !member.IsAlive()) return;
         var to = PathAt(number, now + SteerLead);
         var speed = Vector2.Distance(Flat(member.Position), to) / SteerLead;
         if (speed < StandBelow) return;
-        var window = SprintWindows[number - 1];
+        var window = Sprints[number - 1];
         var top = now >= window.From && now < window.To ? AiManager.SprintSpeed : AiManager.RunSpeed;
         member.MoveTo(new Vector3(to.X, 0f, to.Y), Math.Clamp(speed, WalkSpeed, top));
     }
 
     private bool Holding(int number, float time)
     {
-        var from = number % 2 == 1 ? FaceAt[number - 1] : BehindCruiseChaserAt[number / 2 - 1];
+        var from = number % 2 == 1 || tuufless1211 ? FaceAt[number - 1] : BehindCruiseChaserAt[number / 2 - 1];
         return time > from && time <= HitAt[number - 1] + HitHold;
     }
 
     private Vector2 PathAt(int number, float time)
     {
-        var path = Paths[number - 1];
+        var path = PathsInUse[number - 1];
         if (time <= path[0].At) return Polar(number, path[0].Degrees, path[0].Radius);
         for (var i = 1; i < path.Length; i++)
         {
@@ -138,6 +151,10 @@ public sealed class TeaI1LimitCutAi : IScenarioAi<TeaI1LimitCutState>
         }
         return Polar(number, path[^1].Degrees, path[^1].Radius);
     }
+
+    private (float At, float Degrees, float Radius)[][] PathsInUse => tuufless1211 ? FollowTheBlastsPaths : Paths;
+
+    private (float From, float To)[] Sprints => tuufless1211 ? FollowTheBlastsSprintWindows : SprintWindows;
 
     private IAiMove StackInCentre()
     {
@@ -168,6 +185,15 @@ public sealed class TeaI1LimitCutAi : IScenarioAi<TeaI1LimitCutState>
         member.Face(member.Position + new Vector3(clockwise.X, 0f, clockwise.Y));
     }
 
+    private void FaceOutAndForward(int number)
+    {
+        if (Bot(number) is not { } member) return;
+        var position = Flat(member.Position);
+        var outward = Vector2.Normalize(position);
+        var facing = Vector2.Normalize(outward + new Vector2(-outward.Y, outward.X));
+        member.Face(member.Position + new Vector3(facing.X, 0f, facing.Y));
+    }
+
     private void FaceCruiseChaser(int number)
     {
         if (Bot(number) is { } member && state.Objects.CruiseChaser is { } cruiseChaser) member.Face(cruiseChaser.Position);
@@ -184,7 +210,7 @@ public sealed class TeaI1LimitCutAi : IScenarioAi<TeaI1LimitCutState>
     private float GroupHeading(int number)
     {
         var firstWaveEndFromWestToNortheast = state.FirstBlasterAxis switch { 0 => 0f, 1 => 45f, 2 => 270f, _ => 315f };
-        return number is 1 or 2 or 5 or 6 ? firstWaveEndFromWestToNortheast : firstWaveEndFromWestToNortheast + 180f;
+        return tuufless1211 || number is 1 or 2 or 5 or 6 ? firstWaveEndFromWestToNortheast : firstWaveEndFromWestToNortheast + 180f;
     }
 
     private Vector2 Polar(int number, float degrees, float radius) => Flat(Geometry.OnCompass(GroupHeading(number) + degrees, radius));

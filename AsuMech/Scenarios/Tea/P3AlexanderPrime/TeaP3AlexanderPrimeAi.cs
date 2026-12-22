@@ -13,9 +13,9 @@ using static AsuMech.Scenarios.Tea.TeaConstants;
 
 namespace AsuMech.Scenarios.Tea.P3AlexanderPrime;
 
-public sealed class TeaP3AlexanderPrimeAi : IScenarioAi<TeaP3AlexanderPrimeState>
+public sealed class TeaP3AlexanderPrimeAi(bool tuufless = false) : IScenarioAi<TeaP3AlexanderPrimeState>
 {
-    public string Name => "NAUR";
+    public string Name => tuufless ? "Tuufless (Elemental)" : "NAUR";
 
     private const float ArenaEdge = 18.8f;
     private const float Clearance = 1.2f;
@@ -442,8 +442,8 @@ public sealed class TeaP3AlexanderPrimeAi : IScenarioAi<TeaP3AlexanderPrimeState
         Use(152.0f, Number(8), KnockbackImmunity.ActionId);
         At(152.0f, () =>
         {
-            Go(Number(5), MidRing(Number(5)));
-            Go(Number(6), MidRing(Number(6)));
+            Go(Number(5), HeatStackSpot(Number(5)));
+            Go(Number(6), HeatStackSpot(Number(6)));
         });
         At(152.3f, () =>
         {
@@ -452,12 +452,12 @@ public sealed class TeaP3AlexanderPrimeAi : IScenarioAi<TeaP3AlexanderPrimeState
         });
         At(155.1f, () =>
         {
-            Go(Number(1), MidRing(Number(1)));
-            Go(Number(2), MidRing(Number(2)));
+            Go(Number(1), HeatStackSpot(Number(1)));
+            Go(Number(2), HeatStackSpot(Number(2)));
         });
         At(156.25f, () =>
         {
-            foreach (var number in new[] { 3, 4, 7, 8 }) Go(Number(number), MidRing(Number(number)));
+            foreach (var number in new[] { 3, 4, 7, 8 }) Go(Number(number), HeatStackSpot(Number(number)));
         });
     }
 
@@ -497,8 +497,24 @@ public sealed class TeaP3AlexanderPrimeAi : IScenarioAi<TeaP3AlexanderPrimeState
         }
     }
 
+    private Vector2 HeatStackSpot(PartyRole role) => !tuufless ? MidRing(role) : role switch
+    {
+        MeleeDpsA => new(-1.8f, -0.8f),
+        PhysRangedDps => new(-1.8f, 0.8f),
+        MeleeDpsB => new(1.8f, -0.8f),
+        CasterDps => new(1.8f, 0.8f),
+        _ => Polar(45f + 90f * (int)role, 0.6f),
+    };
+
+    private static bool InWestEnumeration(PartyRole role) => role is RegenHealer or MeleeDpsA or PhysRangedDps;
+
     private void TakeEnumerationSpots()
     {
+        if (tuufless)
+        {
+            TakeEnumerationSidesWithMeleeSwap();
+            return;
+        }
         var marked = state.Enumerations.ToList();
         var melee = marked.Where(r => r is MeleeDpsA or MeleeDpsB).ToList();
         var east = melee.Count == 1 ? melee[0] : marked.Min();
@@ -512,6 +528,23 @@ public sealed class TeaP3AlexanderPrimeAi : IScenarioAi<TeaP3AlexanderPrimeState
         var free = TeaP3AlexanderPrimeState.Dps.Except(marked).ToList();
         Go(free[0], new Vector2(0f, -6.0f));
         Go(free[1], new Vector2(-0.8f, -7.4f));
+    }
+
+    private void TakeEnumerationSidesWithMeleeSwap()
+    {
+        var marked = state.Enumerations.ToList();
+        var westMarked = marked.Count(InWestEnumeration);
+        var meleeSwap = westMarked != 1;
+        bool West(PartyRole role) => meleeSwap && role is MeleeDpsA or MeleeDpsB ? !InWestEnumeration(role) : InWestEnumeration(role);
+        foreach (var side in new[] { true, false })
+        {
+            var group = TeaP3AlexanderPrimeState.Dps.Append(side ? RegenHealer : ShieldHealer).Where(r => West(r) == side).OrderBy(r => !marked.Contains(r)).ThenBy(r => r.IsDps() ? 0 : 1).ToList();
+            var centre = new Vector2(side ? -5.2f : 5.2f, 0f);
+            var offsets = new[] { new Vector2(0f, 0f), new Vector2(side ? -0.8f : 0.8f, -0.8f), new Vector2(side ? -0.8f : 0.8f, 0.8f) };
+            for (var k = 0; k < group.Count; k++) Go(group[k], centre + offsets[Math.Min(k, offsets.Length - 1)]);
+        }
+        Go(MainTank, new Vector2(0f, -7.5f));
+        Go(OffTank, new Vector2(0f, 7.0f));
     }
 
     private void LimitBreakForDivineJudgment()
