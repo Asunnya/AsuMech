@@ -50,14 +50,18 @@ Full overview macro (role icons in the original were Discord emoji and did not s
 ------------------------------------------------------------------------
 P1: Omega
 ------------------------------------------------------------------------
+@scenarios: TopP1ProgramLoopScenario, TopP1PantokratorScenario
+@strat: LPDU
+Raidplan (Program Loop, then Pantokrator)
+  https://raidplan.io/plan/7gDX3dkkPX1kO9u2
 @scenarios: TopP1ProgramLoopScenario
 @strat: LPDU
-Raidplan
-  https://raidplan.io/plan/7gDX3dkkPX1kO9u2
   - Program Loop: CW priority > M1 - M2 - MT - OT - R1 - R2 - H1 - H2 < CCW priority.
+@scenarios: TopP1PantokratorScenario
+@strat: LPDU
+  - Pantokrator: north group MT > M1 > R1 > H1; south group OT > M2 > R2 > H2.
 @scenarios: -
 @strat: -
-  - Pantokrator: north group MT > M1 > R1 > H1; south group OT > M2 > R2 > H2.
   - Post-7.0 with a PLD: tanks split and kitchen-sink the tankbusters, MT NW, OT NE.
 
 ------------------------------------------------------------------------

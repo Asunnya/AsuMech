@@ -15,12 +15,24 @@ public static class TopLightParties
     // P1's In Line flex: when both holders of a number share a light party, the one nearer the
     // middle of the conga swaps (H1 < R1 < M1 < T1 / T2 > M2 > R2 > H2). True = left party.
     public static Dictionary<PartyRole, bool> SplitByInLine(Func<int, IEnumerable<PartyRole>> withNumber)
+        => SplitByInLine(withNumber, Left);
+
+    private static readonly PartyRole[] LpduNorth = [PartyRole.MainTank, PartyRole.MeleeDpsA, PartyRole.PhysRangedDps, PartyRole.RegenHealer];
+
+    public static bool IsLpduNorth(PartyRole role) => LpduNorth.Contains(role);
+
+    // LPDU Pantokrator: north MT > M1 > R1 > H1, south OT > M2 > R2 > H2; the earlier of two
+    // holders sharing a group swaps. True = north group.
+    public static Dictionary<PartyRole, bool> SplitByLpduInLine(Func<int, IEnumerable<PartyRole>> withNumber)
+        => SplitByInLine(withNumber, LpduNorth);
+
+    private static Dictionary<PartyRole, bool> SplitByInLine(Func<int, IEnumerable<PartyRole>> withNumber, PartyRole[] firstGroup)
     {
         var left = new Dictionary<PartyRole, bool>();
         for (var number = 1; number <= 4; number++)
         {
             var pair = withNumber(number).ToArray();
-            var home = pair.Select(role => Left.Contains(role)).ToArray();
+            var home = pair.Select(role => firstGroup.Contains(role)).ToArray();
             if (home[0] != home[1])
             {
                 left[pair[0]] = home[0];

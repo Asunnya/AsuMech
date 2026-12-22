@@ -143,6 +143,7 @@ All using default NA pf strats unless noted otherwise:
       - LPDU, LPDU (automarkers) _by [Venti](https://github.com/taningereksizisler)_
     - P1 Pantokrator
       - NA
+      - LPDU
     - P2 Party Synergy
       - NA pf
       - LPDU _by [Quantumlyy](https://github.com/Quantumlyy)_

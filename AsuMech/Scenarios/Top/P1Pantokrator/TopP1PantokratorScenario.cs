@@ -26,7 +26,7 @@ public sealed class TopP1PantokratorScenario : IScenario
     public IReadOnlyList<string> SettingsConflicts => settingsWindow.Overrides.Validate().Problems;
     private readonly TopP1PantokratorSettingsWindow settingsWindow = new();
 
-    public IReadOnlyList<IScenarioAi> AiStrats => [new TopP1PantokratorAi()];
+    public IReadOnlyList<IScenarioAi> AiStrats => [new TopP1PantokratorAi(), new TopP1PantokratorLpduAi()];
 
     public const float FirstFlameThrowerAt = 12.30f;
     public const float FlameThrowerResolvesAfter = 4f;
