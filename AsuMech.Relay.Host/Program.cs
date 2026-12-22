@@ -416,8 +416,8 @@ internal static class AdminConsole
         Console.WriteLine($"{entries.Count} vote(s){(outFile != null ? $", saved to {Path.GetFullPath(outFile)}" : "")}");
     }
 
-    // Every recording the relay holds that isn't in the folder yet, expanded back to the CSV the
-    // plugin wrote (the .gz stays on the relay). Idempotent: run it after each raid night.
+    // Every recording the relay holds that isn't in the folder yet, kept gzipped as the relay stores
+    // it; a file already there expanded counts as pulled. Idempotent: run it after each raid night.
     private static async Task PullRecordingsAsync(string outDir)
     {
         List<RecordingInfo> list;
@@ -434,23 +434,22 @@ internal static class AdminConsole
         var pulled = 0;
         foreach (var recording in list)
         {
-            var csv = Path.Combine(outDir, recording.Name[..^".gz".Length]);
-            if (File.Exists(csv)) continue;
+            var gz = Path.Combine(outDir, recording.Name);
+            if (File.Exists(gz) || File.Exists(gz[..^".gz".Length])) continue;
             try
             {
                 await using var download = await http.GetStreamAsync($"{host}/recordings/{recording.Name}");
-                await using var gzip = new GZipStream(download, CompressionMode.Decompress);
-                await using var file = File.Create(csv + ".part");
-                await gzip.CopyToAsync(file);
+                await using var file = File.Create(gz + ".part");
+                await download.CopyToAsync(file);
             }
             catch (Exception e)
             {
                 Console.Error.WriteLine($"{recording.Name}: {e.Message}");
                 continue;
             }
-            File.Move(csv + ".part", csv, overwrite: true);
+            File.Move(gz + ".part", gz, overwrite: true);
             pulled++;
-            Console.WriteLine($"{recording.Name} -> {csv} ({recording.Bytes:N0} bytes compressed, {recording.ModifiedUtc:u})");
+            Console.WriteLine($"{recording.Name} -> {gz} ({recording.Bytes:N0} bytes, {recording.ModifiedUtc:u})");
         }
         Console.WriteLine($"{list.Count} on the relay, {pulled} new, in {Path.GetFullPath(outDir)}");
     }
