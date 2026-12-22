@@ -1,4 +1,5 @@
 using System.Numerics;
+using AsuMech.Core.SimObjects;
 using AsuMech.Scenarios.Dsr.P2Thordan;
 using static AsuMech.Core.Game.Party.PartyRole;
 using static AsuMech.Scenarios.Dsr.DsrConstants;
@@ -201,6 +202,67 @@ public class DsrP2ThordanScenarioTests
         Assert.That(run.Passed, run.ToString);
         Assert.That(seen, Is.EqualTo(2));
     }
+
+    // The tanks pick by side, facing Thordan, whichever knight stands there: NAUR's main tank the right one, the others' the left.
+    [Test]
+    public void TanksTakeTheKnightOnTheirSideAndCrossWhereverThordanLands(
+        [Values(0, Oce, Lpdu)] int strat, [Values(0f, 45f, 90f, 135f, 180f, 225f, 270f, 315f)] float thordan)
+    {
+        var rightTank = strat == 0 ? MainTank : OffTank;
+        var leftTank = strat == 0 ? OffTank : MainTank;
+        var seen = 0;
+        var run = ScenarioRun.Execute(typeof(DsrP2ThordanScenario), strat, 11, new ScenarioRunOptions
+        {
+            PlayerRole = CasterDps,
+            Overrides = o => ((DsrP2ThordanStateOverrides)o).ThordanBearing = thordan,
+            Probe = p =>
+            {
+                float RightOfThordan(System.Numerics.Vector3 at) => Vector2.Dot(Flat(at), Flat(AtBearing(thordan + 90f, 1f)));
+                if (p.Crossed(56.7f))
+                {
+                    var adelphel = p.World.Children.OfType<SimEnemy>().Single(e => e.IsActive && e.BNpcBaseId == BNpcBaseId.Adelphel);
+                    Assert.That(RightOfThordan(adelphel.Position), thordan is 90f or 180f ? Is.LessThan(-5f) : Is.GreaterThan(5f));
+                    Assert.That(RightOfThordan(p.Member(rightTank)!.Position), Is.GreaterThan(5f));
+                    Assert.That(RightOfThordan(p.Member(leftTank)!.Position), Is.LessThan(-5f));
+                    seen++;
+                }
+                if (p.Crossed(61.8f))
+                {
+                    var bashes = p.World.Children.OfType<SimTether>().Where(t => t.IsActive && t.TetherId == TetherId.HolyShieldBash).ToList();
+                    Assert.That(bashes.Select(t => t.B), Is.EquivalentTo(new[] { p.Member(rightTank), p.Member(leftTank) }));
+                    Assert.That(RightOfThordan(bashes.Single(t => t.B == p.Member(rightTank)).A!.Position), Is.GreaterThan(5f));
+                    Assert.That(RightOfThordan(p.Member(rightTank)!.Position), Is.LessThan(-3f));
+                    Assert.That(RightOfThordan(p.Member(leftTank)!.Position), Is.GreaterThan(3f));
+                    seen++;
+                }
+            },
+        });
+        Assert.That(run.Passed, run.ToString);
+        Assert.That(seen, Is.EqualTo(2));
+    }
+
+    [Test]
+    public void EverySeatClearsStrengthWithTheKnightsOnEitherSide(
+        [Values(0, Oce, Lpdu)] int strat, [Values] AsuMech.Core.Game.Party.PartyRole seat, [Values(90f, 180f, 270f)] float thordan)
+    {
+        foreach (var seed in Enumerable.Range(100, 5))
+        {
+            var run = ScenarioRun.Execute(typeof(DsrP2ThordanScenario), strat, seed, new ScenarioRunOptions
+            {
+                PlayerRole = seat,
+                StopAt = 74f,
+                Overrides = o => ((DsrP2ThordanStateOverrides)o).ThordanBearing = thordan,
+            });
+            Assert.That(run.Passed, run.ToString);
+        }
+    }
+
+    [Test]
+    public void KeepingTheTetherShortKillsTheTankAndTheMiddleSoakerWithTheKnightsOnEitherSide([Values(90f, 270f)] float thordan)
+        => Negative<DsrP2ThordanScenario>(MainTank)
+            .Overrides<DsrP2ThordanStateOverrides>(o => (o.ThordanBearing, o.Defamations) = (thordan, [RegenHealer, ShieldHealer, MeleeDpsA]))
+            .TeleportAt(59.5f, to: Flat(AtBearing(thordan + 10f, 12f)))
+            .ShouldKill(ActionId.HolyBladedance, MainTank, PhysRangedDps);
 
     // LPDU walks each light party in along the safe line behind the rings, together for the Mercy bait, then a
     // quarter-ish turn clockwise.

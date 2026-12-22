@@ -267,6 +267,22 @@ public class DsrP2ThordanStateTests
             Assert.That(state.EyeSlot * 45f, Is.EqualTo(state.EyeBearing));
     }
 
+    [TestCase(0f, true)]
+    [TestCase(45f, true)]
+    [TestCase(90f, false)]
+    [TestCase(135f, true)]
+    [TestCase(180f, false)]
+    [TestCase(225f, true)]
+    [TestCase(270f, true)]
+    [TestCase(315f, true)]
+    public void AdelphelIsOnTheRightUnlessThordanLandsEastOrSouth(float thordan, bool right)
+    {
+        var state = new DsrP2ThordanState(new Rng(1), new DsrP2ThordanStateOverrides { ThordanBearing = thordan });
+
+        Assert.That(DsrP2ThordanState.Normalize(state.AdelphelBearing - thordan), Is.EqualTo(right ? 120f : 240f));
+        Assert.That(DsrP2ThordanState.Normalize(state.JanlenouxBearing - thordan), Is.EqualTo(right ? 240f : 120f));
+    }
+
     [Test]
     public void OverridesPinTheRolls()
     {

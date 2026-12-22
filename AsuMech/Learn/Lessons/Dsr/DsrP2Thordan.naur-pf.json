@@ -150,10 +150,10 @@
       "rule": "Thordan lands where the two knights looked: treat him as north. Defamations go to the wall west, south and east of him (in party order healers, melee, ranged: first west, second south, third east); everyone else without a defamation stacks under Thordan at the wall.",
       "roles": {
         "MainTank": {
-          "rule": "Stand under Adelphel to pick up his tether."
+          "rule": "Facing Thordan, stand under the knight on your right to pick up his tether."
         },
         "OffTank": {
-          "rule": "Stand under Janlenoux to pick up his tether."
+          "rule": "Facing Thordan, stand under the knight on your left to pick up his tether."
         }
       },
       "tolerance": 2.5,
@@ -167,7 +167,7 @@
       },
       "title": "Tanks take the tethers",
       "cue": "A tether lands on another player",
-      "rule": "Tanks: take your knight's tether by stepping between the knight and the player holding it (MT Adelphel's, OT Janlenoux's).",
+      "rule": "Tanks: take your knight's tether by stepping between the knight and the player holding it (facing Thordan, MT the right knight's, OT the left knight's).",
       "tolerance": 2,
       "skip": false
     },

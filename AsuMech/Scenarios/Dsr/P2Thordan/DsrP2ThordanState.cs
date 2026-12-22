@@ -253,8 +253,12 @@ public sealed class DsrP2ThordanState
     // When the last charge ends beside the plunge groups the late dodge is safe, else the early one.
     public bool LateBrightsphereDodge => Normalize(DarkKnightBearing + (SanctityClockwise ? 0f : 90f)) % 180f == 45f;
 
-    public float AdelphelBearing => ThordanBearing + 120f;
-    public float JanlenouxBearing => ThordanBearing + 240f;
+    // Sides are facing Thordan; the two trade places when he lands east or south.
+    public bool AdelphelOnTheRight => Normalize(ThordanBearing) is not (90f or 180f);
+    public float RightKnightBearing => ThordanBearing + 120f;
+    public float LeftKnightBearing => ThordanBearing + 240f;
+    public float AdelphelBearing => AdelphelOnTheRight ? RightKnightBearing : LeftKnightBearing;
+    public float JanlenouxBearing => AdelphelOnTheRight ? LeftKnightBearing : RightKnightBearing;
 
     public Vector3 GuerriqueSpot => AtBearing(GuerriqueBearing, GuerriqueRadius);
     public Vector3 ThordanLeapSpot => AtBearing(ThordanBearing, ThordanLeapRadius);
