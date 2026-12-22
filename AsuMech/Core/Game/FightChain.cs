@@ -27,24 +27,38 @@ public static class FightChain
     }
 
     // Strats of different scenarios are different objects: the one carrying on `played` has the
-    // name picked at the start, else its own name, else either name without its "(variant)", else its
-    // group, else it is the scenario's default.
+    // name picked at the start, else its own name, else one of either's family, else its group, else
+    // it is the scenario's default.
     public static int? StratFor(IScenario scenario, IScenarioAi? played, string? picked = null)
     {
         if (played is null) return null;
         var strats = scenario.AiStrats;
         if (strats.Count == 0) return null;
-        foreach (var name in new[] { picked, played.Name, WithoutVariant(picked), WithoutVariant(played.Name) })
+        foreach (var name in new[] { picked, played.Name })
             for (var i = 0; i < strats.Count; i++)
                 if (name is not null && strats[i].Name == name) return i;
+        foreach (var name in new[] { picked, played.Name })
+            if (name is not null && ClosestOfFamily(strats, Family(name)) is { } kin) return kin;
         if (played.Group is { } group)
             for (var i = 0; i < strats.Count; i++)
                 if (strats[i].Group == group) return i;
         return 0;
     }
 
-    private static string? WithoutVariant(string? name)
-        => name?.LastIndexOf(" (") is { } at and > 0 && name.EndsWith(')') ? name[..at] : null;
+    // "OCE (PF)", "OCE (Easthogg)" and "OCE" are one family; its plain strat goes before a variant.
+    private static string Family(string name)
+        => name.LastIndexOf(" (") is var at and > 0 && name.EndsWith(')') ? Family(name[..at]) : name;
+
+    private static int? ClosestOfFamily(IReadOnlyList<IScenarioAi> strats, string family)
+    {
+        int? variant = null;
+        for (var i = 0; i < strats.Count; i++)
+        {
+            if (strats[i].Name == family) return i;
+            if (variant is null && Family(strats[i].Name) == family) variant = i;
+        }
+        return variant;
+    }
 
     private static RunScenarioParams? FirstPlayable(IEnumerable<IScenario> scenarios, RunScenarioParams p, bool continued)
     {

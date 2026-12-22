@@ -86,6 +86,17 @@ public class FightChainTests
         Assert.That(monitors.AiStrats[FightChain.StratFor(monitors, helloWorld.AiStrats[plain], am.Name)!.Value].Name, Is.EqualTo(am.Name));
     }
 
+    // Every phase names its OCE strat after its own mechanic.
+    [Test]
+    public void DsrRunToEndStaysOnOce()
+    {
+        var p1 = Of<AsuMech.Scenarios.Dsr.P1Knights.DsrP1KnightsScenario>();
+        var strats = new List<string>();
+        for (var p = FightChain.First(Catalog, Params(p1, Index(p1, "OCE (PF)"))); p is not null; p = FightChain.Next(Catalog, p))
+            strats.Add(p.Scenario.AiStrats[p.SelectedAi!.Value].Name);
+        Assert.That(strats, Has.Count.GreaterThan(6).And.All.StartsWith("OCE"), string.Join(", ", strats));
+    }
+
     [Test]
     public void LoopAndRunToEndExcludeEachOther()
     {
