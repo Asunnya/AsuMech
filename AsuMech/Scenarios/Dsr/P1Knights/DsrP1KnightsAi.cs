@@ -10,17 +10,22 @@ using AsuMech.Scenarios.Legacy;
 
 namespace AsuMech.Scenarios.Dsr.P1Knights;
 
-public sealed class DsrP1KnightsAi(bool oce = false) : IScenarioAi<DsrP1KnightsState>, IDsrStrat
+public sealed class DsrP1KnightsAi(DsrStrat strat = DsrStrat.Naur) : IScenarioAi<DsrP1KnightsState>, IDsrStrat
 {
-    public string Name => oce ? "OCE (PF)" : "Toolbox (PF)";
+    public string Name => strat switch
+    {
+        DsrStrat.Oce => "OCE (PF)",
+        DsrStrat.Lpdu => "LPDU (PF)",
+        _ => "Toolbox (PF)",
+    };
 
-    public DsrWaymarks Waymarks => oce ? DsrWaymarks.Oce : DsrWaymarks.Naur;
+    public DsrWaymarks Waymarks => DsrWaymarks.For(strat);
 
-    private PartyRole AdelphelTank => oce ? PartyRole.OffTank : PartyRole.MainTank;
+    private PartyRole AdelphelTank => strat == DsrStrat.Oce ? PartyRole.OffTank : PartyRole.MainTank;
 
-    private PartyRole GrinnauxTank => oce ? PartyRole.MainTank : PartyRole.OffTank;
+    private PartyRole GrinnauxTank => strat == DsrStrat.Oce ? PartyRole.MainTank : PartyRole.OffTank;
 
-    private IReadOnlyList<Waymark> KnightsWaymarks => oce ? DsrConstants.OceP1Waymarks : DsrConstants.Phase1Waymarks;
+    private IReadOnlyList<Waymark> KnightsWaymarks => Waymarks.Knights;
 
     private const float CardinalChainStart = 1.5f;
     private const float DiagonalChainStart = 2.5f;

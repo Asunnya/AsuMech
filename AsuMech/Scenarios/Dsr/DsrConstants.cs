@@ -66,6 +66,18 @@ public class DsrConstants
         new(WaymarkSlot.Four, new Vector3(-14.081f, 0f, -13.803f)),
     ];
 
+    public static IReadOnlyList<Waymark> LpduWaymarks =>
+    [
+        new(WaymarkSlot.A, new Vector3(-0.032f, 0f, -19.086f)),
+        new(WaymarkSlot.B, new Vector3(13.486f, 0f, -13.553f)),
+        new(WaymarkSlot.C, new Vector3(19.013f, 0f, -0.177f)),
+        new(WaymarkSlot.D, new Vector3(13.772f, 0f, 13.722f)),
+        new(WaymarkSlot.One, new Vector3(-0.098f, 0f, 19.474f)),
+        new(WaymarkSlot.Two, new Vector3(-13.621f, 0f, 13.346f)),
+        new(WaymarkSlot.Three, new Vector3(-18.959f, 0f, -0.028f)),
+        new(WaymarkSlot.Four, new Vector3(-13.501f, 0f, -13.179f)),
+    ];
+
     // Compass degrees: 0 = north (-Z), 90 = east (+X).
     public static Vector3 AtBearing(float bearingDegrees, float radius)
     {

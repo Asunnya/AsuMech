@@ -23,7 +23,7 @@ public sealed class DsrP6DoubleDragonsAi(DsrP6DoubleDragonsAi.Layout layout = Ds
         _ => "OCE (MUR)",
     };
 
-    public DsrWaymarks Waymarks => layout == Layout.Oce ? DsrWaymarks.Oce : DsrWaymarks.Naur;
+    public DsrWaymarks Waymarks => layout switch { Layout.Oce => DsrWaymarks.Oce, Layout.Lpdu => DsrWaymarks.Lpdu, _ => DsrWaymarks.Naur };
 
     private static readonly PartyRole[] GroupOne = [MainTank, RegenHealer, MeleeDpsA, PhysRangedDps];
     private static readonly PartyRole[] GroupTwo = [OffTank, ShieldHealer, MeleeDpsB, CasterDps];
