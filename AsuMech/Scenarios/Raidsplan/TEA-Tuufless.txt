@@ -74,7 +74,9 @@ PoVs
 ------------------------------------------------------------------------
 P1: Living Liquid (Modified Separations)
 ------------------------------------------------------------------------
-@scenarios: -
+@scenarios: TeaP1LivingLiquidScenario
+@strat: Tuufless (Elemental)
+@layout: Elemental
 @plans: -
 Guide: Tuufless - Living Liquid
   https://ffxiv.tuufless.com/elemental/tea/01_living_liquid/

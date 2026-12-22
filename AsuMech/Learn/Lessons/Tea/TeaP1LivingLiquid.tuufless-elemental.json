@@ -1,0 +1,338 @@
+{
+  "scenario": "TeaP1LivingLiquidScenario",
+  "strat": "Tuufless (Elemental)",
+  "sources": [
+    {
+      "label": "Tuufless - Living Liquid",
+      "url": "https://ffxiv.tuufless.com/elemental/tea/01_living_liquid/"
+    }
+  ],
+  "steps": [
+    {
+      "key": {
+        "cls": "TeaP1LivingLiquidAi",
+        "time": 0,
+        "line": 59
+      },
+      "title": "Keep clear of the bosses",
+      "cue": "Living Liquid splits off the Liquid Hand",
+      "rule": "Read the three puddles as a T: the puddle opposite the open side is \"north\". Step out of the bosses' way while the ST drags the Hand south, away from Living Liquid, so it opens its palm.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TeaP1LivingLiquidAi",
+        "time": 0,
+        "line": 67
+      },
+      "title": "Off tank on the hands far side",
+      "tolerance": 2.5,
+      "skip": true
+    },
+    {
+      "key": {
+        "cls": "TeaP1LivingLiquidAi",
+        "time": 0,
+        "line": 723
+      },
+      "title": "After living liquid appears",
+      "tolerance": 2.5,
+      "skip": true
+    },
+    {
+      "key": {
+        "cls": "TeaP1LivingLiquidAi",
+        "time": 0,
+        "line": 717
+      },
+      "title": "After living liquid appears",
+      "tolerance": 2.5,
+      "skip": true
+    },
+    {
+      "key": {
+        "cls": "TeaP1LivingLiquidAi",
+        "time": 3,
+        "line": 54
+      },
+      "title": "Pull Living Liquid to the middle",
+      "cue": "The pull",
+      "rule": "MT pulls Living Liquid to the centre; everyone else waits just south of it.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TeaP1LivingLiquidAi",
+        "time": 4,
+        "line": 55
+      },
+      "title": "After living liquid appears",
+      "tolerance": 2,
+      "skip": true
+    },
+    {
+      "key": {
+        "cls": "TeaP1LivingLiquidAi",
+        "time": 24.8,
+        "line": 63
+      },
+      "title": "First puddle waves",
+      "cue": "The puddles appear",
+      "rule": "MT goes out next to the north puddle, H1 to the north side of the west puddle, H2 to the outer side of the east puddle: you three bait the telegraphed waves. D3 and D4 wait south, beside the dolls they will take. D1 goes north-east, D2 north-west, next to their dolls.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TeaP1LivingLiquidAi",
+        "time": 26.8,
+        "line": 70
+      },
+      "title": "Hold the Hand, take your doll",
+      "cue": "The dolls appear",
+      "rule": "ST holds the Hand south. Each DPS hits their own doll: D2 north-west, D1 north-east, D3 south-west, D4 south-east (read with the north puddle up).",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TeaP1LivingLiquidAi",
+        "time": 30.2,
+        "line": 74
+      },
+      "title": "MT provokes the Hand",
+      "cue": "The Hand shows an open palm",
+      "rule": "MT Provokes the Hand onto Living Liquid and invulns the Fluid Swing, Fluid Strike and the north puddle's wave.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TeaP1LivingLiquidAi",
+        "time": 33.6,
+        "line": 92
+      },
+      "title": "Melee back beside their dolls",
+      "cue": "The telegraphed puddle waves go out",
+      "rule": "D1 and D2 step back beside their dolls once the Hand has passed. The baiters step a little further round their puddle so the telegraphed wave misses, then stay closest to take the hidden one.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TeaP1LivingLiquidAi",
+        "time": 37.6,
+        "line": 94
+      },
+      "title": "Melee sit on their dolls",
+      "cue": "A doll tethers to you",
+      "rule": "D1 and D2 stand on their doll so you only ever take one Exhaust.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TeaP1LivingLiquidAi",
+        "time": 40.6,
+        "line": 108
+      },
+      "title": "ST takes the Hand back, feed the dolls",
+      "cue": "Your doll is under 25%",
+      "rule": "ST Provokes the Hand back next to Living Liquid. MT brings Living Liquid to the centre once D1's doll is low. Feed your doll into either boss only under 25%: D1 first, then D2, then D3 and D4.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TeaP1LivingLiquidAi",
+        "from": 46.5,
+        "to": 53.6,
+        "line": 712
+      },
+      "title": "After Luminous Aetheroplasm on you",
+      "tolerance": 2.5,
+      "skip": true
+    },
+    {
+      "key": {
+        "cls": "TeaP1LivingLiquidAi",
+        "time": 53.8,
+        "line": 111
+      },
+      "title": "Tanks split north-west and north-east",
+      "cue": "Fluid Swing is next",
+      "rule": "MT and ST stand north-west and north-east of the bosses for the cleaves; the dolls left are fed now.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TeaP1LivingLiquidAi",
+        "time": 58,
+        "line": 112
+      },
+      "title": "Line up north/south",
+      "cue": "Living Liquid's waves are coming",
+      "rule": "Tanks on Living Liquid's north side, everyone else in a line on its south side, to bait the telegraphed waves in two directions.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TeaP1LivingLiquidAi",
+        "time": 65.9,
+        "line": 114
+      },
+      "title": "First hidden set: melee in",
+      "cue": "The telegraphed waves go out",
+      "rule": "MT, ST, D1 and D2 stay close to take the first hidden set; H1, H2, D3 and D4 spread out away from the bosses.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TeaP1LivingLiquidAi",
+        "time": 70.95,
+        "line": 115
+      },
+      "title": "Second hidden set: ranged in",
+      "cue": "The first hidden set lands",
+      "rule": "Swap: H1, H2, D3 and D4 come in under Living Liquid; MT, ST, D1 and D2 step out to max melee.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TeaP1LivingLiquidAi",
+        "time": 74.1,
+        "line": 117
+      },
+      "title": "Tanks take the tethers",
+      "cue": "Two puddles tether",
+      "rule": "The tanks pick up the two tornado tethers and stay apart; the party stacks south.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TeaP1LivingLiquidAi",
+        "time": 85.8,
+        "line": 120
+      },
+      "title": "After Drainage hits you",
+      "tolerance": 2.5,
+      "skip": true
+    },
+    {
+      "key": {
+        "cls": "TeaP1LivingLiquidAi",
+        "time": 92.7,
+        "line": 161
+      },
+      "title": "Throttle stacks",
+      "cue": "The second Cascade",
+      "rule": "MT, ST, D3 and D4 stack on the north side of Living Liquid; H1, H2, D1 and D2 on the south side. Healers Esuna the Throttles: H1 from MT downward, H2 from D4 upward.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TeaP1LivingLiquidAi",
+        "time": 103.1,
+        "line": 169
+      },
+      "title": "Bait next to the puddles",
+      "cue": "Living Liquid's telegraphed waves go out",
+      "rule": "Close to Living Liquid: MT north-west, ST west, D2 east, D1 just behind. H1 next to the west puddle, H2 next to the east puddle, D3 east of the north puddle, D4 between the north and east puddles.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TeaP1LivingLiquidAi",
+        "time": 107,
+        "line": 176
+      },
+      "title": "D1 behind Living Liquid",
+      "cue": "The telegraphed waves are done",
+      "rule": "D1 moves to straight behind Living Liquid for the first hidden set.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TeaP1LivingLiquidAi",
+        "time": 109,
+        "line": 177
+      },
+      "title": "Second set: ranged in",
+      "cue": "The puddles' telegraphs appear",
+      "rule": "H1, H2, D3 and D4 come in close under Living Liquid; MT, ST, D1 and D2 step out to the edge of its hitbox.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TeaP1LivingLiquidAi",
+        "time": 111.3,
+        "line": 181
+      },
+      "title": "Bait the last puddle waves",
+      "cue": "Living Liquid's second set is out",
+      "rule": "MT goes out next to the north puddle on its west side, D1 to the west puddle and D2 to the east puddle, each on the side toward the centre.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TeaP1LivingLiquidAi",
+        "time": 113.3,
+        "line": 184
+      },
+      "title": "ST takes the Hand north-east",
+      "cue": "The puddles' telegraphs are out",
+      "rule": "ST drags the Hand to the north-east edge so it is far from Living Liquid and opens its palm.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TeaP1LivingLiquidAi",
+        "time": 114.3,
+        "line": 187
+      },
+      "title": "Gather in the middle",
+      "cue": "The hidden puddle waves are out",
+      "rule": "Everyone not tanking gathers near the centre.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TeaP1LivingLiquidAi",
+        "time": 115,
+        "line": 185
+      },
+      "title": "MT comes back in",
+      "cue": "The north puddle's wave has gone off",
+      "rule": "MT walks Living Liquid back toward the middle.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TeaP1LivingLiquidAi",
+        "time": 119.2,
+        "line": 191
+      },
+      "title": "Stack the bosses",
+      "cue": "The Hand shows an open palm",
+      "rule": "MT and ST bring Living Liquid and the Hand together, clear of the orbs' paths; the party stacks beside them, out of Fluid Swing's cleave.",
+      "tolerance": 2.5,
+      "skip": false
+    }
+  ],
+  "draft": true
+}
