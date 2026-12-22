@@ -54,6 +54,7 @@ public class Configuration : IPluginConfiguration
     public bool EnableMechanicResultMarks { get; set; } = false;
     public bool AutoCollapseWhileRunning { get; set; } = false;
     public bool MinimizeWhenFightStarts { get; set; } = false;
+    public bool HideDutyCommenced { get; set; } = false;
     public bool ShowSpeedControl { get; set; } = false;
     public bool UseNewLayout { get; set; } = true;
     public uint AccentColor { get; set; } = DefaultAccentColor;

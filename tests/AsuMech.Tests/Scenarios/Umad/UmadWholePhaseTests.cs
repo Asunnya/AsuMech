@@ -85,11 +85,14 @@ public class UmadWholePhaseTests
             Finished = fake => rows = fake.Timeline.Rows.ToList(),
         });
         var parts = new List<List<Row>>();
+        var previous = 0f;
         foreach (var row in rows)
         {
-            if (row["kind"] == "commence") parts.Add([]);
-            if (parts.Count == 0 || parts.Count > offsets.Count) continue;
+            // Each part's clock starts over, from below zero for a delayed one; the duty commences only in the first.
             var t = float.Parse(row["t"], System.Globalization.CultureInfo.InvariantCulture);
+            if (row["kind"] == "commence" || parts.Count > 0 && previous > 1f && t < previous - 1f) parts.Add([]);
+            previous = t;
+            if (parts.Count == 0 || parts.Count > offsets.Count) continue;
             uint.TryParse(row["id"], out var id);
             parts[^1].Add(new Row(t + offsets[parts.Count - 1], row["kind"], id, row["actor_name"]));
         }

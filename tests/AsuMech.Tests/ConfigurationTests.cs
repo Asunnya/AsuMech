@@ -104,4 +104,11 @@ public class ConfigurationTests
         var saved = Newtonsoft.Json.JsonConvert.SerializeObject(new Configuration { MinimizeWhenFightStarts = true });
         Assert.That(Newtonsoft.Json.JsonConvert.DeserializeObject<Configuration>(saved)!.MinimizeWhenFightStarts, Is.True);
     }
+
+    [Test]
+    public void DutyCommencedShowsForNewAndOlderConfigs()
+    {
+        Assert.That(new Configuration().HideDutyCommenced, Is.False);
+        Assert.That(Newtonsoft.Json.JsonConvert.DeserializeObject<Configuration>("""{ "SuppressBgm": true }""")!.HideDutyCommenced, Is.False);
+    }
 }

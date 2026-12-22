@@ -56,11 +56,14 @@ internal sealed class WholePhaseTimeline
         });
         var rows = new List<WholePhaseRow>();
         var part = -1;
+        var previous = 0f;
         foreach (var r in raw)
         {
-            if (r["kind"] == "commence") part++;
-            if (part < 0 || part >= starts.Count) continue;
+            // Each part's clock starts over, from below zero for a delayed one; the duty commences only in the first.
             var t = float.Parse(r["t"], CultureInfo.InvariantCulture);
+            if (r["kind"] == "commence" || part >= 0 && previous > 1f && t < previous - 1f) part++;
+            previous = t;
+            if (part < 0 || part >= starts.Count) continue;
             uint.TryParse(r.GetValueOrDefault("id"), out var id);
             rows.Add(new WholePhaseRow(part, starts[part] + t, r["kind"], id, r.GetValueOrDefault("actor_name") ?? "", r));
         }
