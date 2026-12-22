@@ -1,5 +1,7 @@
+using System.Collections.Generic;
 using System.Linq;
 using System.Numerics;
+using AsuMech.Core.Game.Party;
 using AsuMech.Scenarios.Dsr.P6DoubleDragons;
 using static AsuMech.Core.Game.Party.PartyRole;
 using static AsuMech.Scenarios.Dsr.DsrConstants;
@@ -53,6 +55,56 @@ public class DsrP6CauterizeScenarioTests
             })
             .TeleportAt(160f, to: new Vector2(0f, -5f))
             .ShouldKill(ActionId.TouchdownHit, MeleeDpsB);
+
+    // LPDU 5 north 1 south: H1 south, H2 north middle, DPS stretch across (fire east, ice west), melee
+    // on the outer spot. When both healers share a tether, H2 takes the free inner spot on its side
+    // and the last DPS of the crowded side takes the middle.
+    private static IEnumerable<TestCaseData> FiveNorthOneSouthCases()
+    {
+        yield return new TestCaseData(new[] { RegenHealer, MeleeDpsA, CasterDps }, new Dictionary<PartyRole, Vector2>
+        {
+            [RegenHealer] = new(0f, 19.6f), [ShieldHealer] = new(0f, -19.7f),
+            [MeleeDpsA] = new(13.4f, -14.7f), [CasterDps] = new(7.5f, -18.5f),
+            [MeleeDpsB] = new(-13.4f, -14.7f), [PhysRangedDps] = new(-7.5f, -18.5f),
+        }).SetName("HealersSplit");
+        yield return new TestCaseData(new[] { RegenHealer, ShieldHealer, CasterDps }, new Dictionary<PartyRole, Vector2>
+        {
+            [RegenHealer] = new(0f, 19.6f), [PhysRangedDps] = new(0f, -19.7f),
+            [CasterDps] = new(13.4f, -14.7f), [ShieldHealer] = new(7.5f, -18.5f),
+            [MeleeDpsA] = new(-13.4f, -14.7f), [MeleeDpsB] = new(-7.5f, -18.5f),
+        }).SetName("HealersShareFire");
+        yield return new TestCaseData(new[] { MeleeDpsA, MeleeDpsB, PhysRangedDps }, new Dictionary<PartyRole, Vector2>
+        {
+            [RegenHealer] = new(0f, 19.6f), [PhysRangedDps] = new(0f, -19.7f),
+            [MeleeDpsA] = new(13.4f, -14.7f), [MeleeDpsB] = new(7.5f, -18.5f),
+            [CasterDps] = new(-13.4f, -14.7f), [ShieldHealer] = new(-7.5f, -18.5f),
+        }).SetName("HealersShareIce");
+    }
+
+    [TestCaseSource(nameof(FiveNorthOneSouthCases))]
+    public void LpduSecondWyrmsbreathIsFiveNorthOneSouth(PartyRole[] fire, Dictionary<PartyRole, Vector2> expected)
+    {
+        var checkedIt = false;
+        var run = ScenarioRun.Execute(typeof(DsrP6CauterizeScenario), 1, 3, new ScenarioRunOptions
+        {
+            PlayerRole = MainTank,
+            Overrides = o => { Pinned((DsrP6DoubleDragonsStateOverrides)o); ((DsrP6DoubleDragonsStateOverrides)o).SecondNidhoggTethers = fire; },
+            Probe = p =>
+            {
+                if (!p.Crossed(DsrP6DoubleDragonsScenario.SecondBreathsLand - 0.05f)) return;
+                foreach (var (role, at) in expected)
+                {
+                    var pos = p.Member(role)!.Position;
+                    Assert.That(Vector2.Distance(new Vector2(pos.X, pos.Z), at), Is.LessThan(0.3f), role.ToString());
+                }
+                Assert.That(p.Member(OffTank)!.Position.X, Is.LessThan(-15f));
+                Assert.That(p.Member(MainTank)!.Position.X, Is.GreaterThan(15f));
+                checkedIt = true;
+            },
+        });
+        Assert.That(run.Passed, run.ToString());
+        Assert.That(checkedIt, Is.True);
+    }
 
     [Test]
     public void SharingAnIceBreathKillsBoth()

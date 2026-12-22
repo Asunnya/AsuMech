@@ -115,6 +115,30 @@ public class DsrP6DoubleDragonsScenarioTests
             .TeleportAt(28f, to: new Vector2(-6f, -3f))
             .ShouldKill(ActionId.MortalVow, MeleeDpsA);
 
+    // LPDU pairs by role: healers south-west, ranged south-east, melee in front; G1 anchors, G2 adjusts.
+    [Test]
+    public void LpduPairsHealersSouthWestAndRangedSouthEast()
+    {
+        var checkedIt = false;
+        var run = ScenarioRun.Execute(typeof(DsrP6DoubleDragonsScenario), 1, 3, new ScenarioRunOptions
+        {
+            Overrides = o => Pinned((DsrP6DoubleDragonsStateOverrides)o),
+            Probe = p =>
+            {
+                if (!p.Crossed(DsrP6DoubleDragonsScenario.BreathsLand - 0.05f)) return;
+                foreach (var role in new[] { RegenHealer, ShieldHealer })
+                    Assert.That(p.Member(role)!.Position.X, Is.LessThan(-3f), role.ToString());
+                foreach (var role in new[] { PhysRangedDps, CasterDps })
+                    Assert.That(p.Member(role)!.Position.X, Is.GreaterThan(3f), role.ToString());
+                foreach (var role in new[] { MeleeDpsA, MeleeDpsB })
+                    Assert.That(p.Member(role)!.Position.Z, Is.LessThan(12f), role.ToString());
+                checkedIt = true;
+            },
+        });
+        Assert.That(run.Passed, run.ToString());
+        Assert.That(checkedIt, Is.True);
+    }
+
     [Test]
     public void EveryoneSpreadsBeforeTheVow()
     {

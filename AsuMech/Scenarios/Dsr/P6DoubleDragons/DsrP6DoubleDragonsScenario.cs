@@ -29,7 +29,8 @@ public sealed class DsrP6DoubleDragonsScenario : IScenario
     public float BgmSecondsAtStart => startsAt;
     public IPhase Phase => DsrZone.DoubleDragons;
 
-    public IReadOnlyList<IScenarioAi> AiStrats => [new DsrP6DoubleDragonsAi()];
+    public IReadOnlyList<IScenarioAi> AiStrats =>
+        [new DsrP6DoubleDragonsAi(DsrP6DoubleDragonsAi.Layout.NaPf), new DsrP6DoubleDragonsAi(DsrP6DoubleDragonsAi.Layout.Lpdu)];
 
     private readonly DsrP6DoubleDragonsStateOverrides overrides = new();
     public object SettingsOverrides => overrides;

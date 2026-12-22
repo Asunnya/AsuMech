@@ -9,9 +9,11 @@ using static AsuMech.Core.Game.Party.PartyRole;
 
 namespace AsuMech.Scenarios.Dsr.P6DoubleDragons;
 
-public sealed class DsrP6DoubleDragonsAi : IScenarioAi<DsrP6DoubleDragonsState>
+public sealed class DsrP6DoubleDragonsAi(DsrP6DoubleDragonsAi.Layout layout = DsrP6DoubleDragonsAi.Layout.NaPf) : IScenarioAi<DsrP6DoubleDragonsState>
 {
-    public string Name => "NA PF (Light vs Dark)";
+    public enum Layout { NaPf, Lpdu }
+
+    public string Name => layout == Layout.NaPf ? "NA PF (Light vs Dark)" : "LPDU (Light vs Dark)";
 
     private static readonly PartyRole[] GroupOne = [MainTank, RegenHealer, MeleeDpsA, PhysRangedDps];
     private static readonly PartyRole[] GroupTwo = [OffTank, ShieldHealer, MeleeDpsB, CasterDps];
@@ -38,6 +40,13 @@ public sealed class DsrP6DoubleDragonsAi : IScenarioAi<DsrP6DoubleDragonsState>
     private const float DiveTankX = 8f;
     private const float DiveTankZ = -20f;
     private static readonly Vector2 NorthWallSpot = new(0f, -20f);
+    private static readonly PartyRole[] FiveNorthDpsPriority = [MeleeDpsA, MeleeDpsB, PhysRangedDps, CasterDps];
+    private static readonly Vector2 FiveNorthMiddleSpot = new(0f, -19.7f);
+    private static readonly Vector2 FiveNorthInnerSpot = new(7.5f, -18.5f);
+    private static readonly Vector2 FiveNorthOuterSpot = new(13.4f, -14.7f);
+    private static readonly Vector2 OneSouthSpot = new(0f, 19.6f);
+    private static readonly Vector2 FiveNorthMainTankSpot = new(15.6f, 12.2f);
+    private static readonly Vector2 FiveNorthOffTankSpot = new(-16.2f, 11.6f);
 
     private DsrP6DoubleDragonsState state = null!;
     private SimWorld world = null!;
@@ -73,7 +82,7 @@ public sealed class DsrP6DoubleDragonsAi : IScenarioAi<DsrP6DoubleDragonsState>
         ai.Move(DsrP6DoubleDragonsScenario.SecondHotWingCast + 0.35f, () => AiMove.Create(SecondHallowedWingsSpots()).NaturalOrder(), jitter: 0f, sprint: true);
         ai.Move(DsrP6DoubleDragonsScenario.SecondHotWingLands + 0.6f, () => AiMove.Create(VowHolderMeetsTank(OffTank, ThirdVowHolder, Vector2.Zero, new Vector2(0f, 9f))).NaturalOrder(), jitter: 0f, sprint: true);
         ai.Move(DsrP6DoubleDragonsScenario.VowPasses[2] + 0.4f, () => AiMove.Create(Cluster(new Vector2(0f, -3f), Enum.GetValues<PartyRole>())).NaturalOrder(), jitter: 0f);
-        ai.Move(DsrP6DoubleDragonsScenario.SecondTethersOut + 0.4f, () => AiMove.Create(StaticSecondWyrmsbreathSpots()).NaturalOrder(), jitter: 0f, sprint: true);
+        ai.Move(DsrP6DoubleDragonsScenario.SecondTethersOut + 0.4f, () => AiMove.Create(layout == Layout.NaPf ? StaticSecondWyrmsbreathSpots() : FiveNorthOneSouthSpots()).NaturalOrder(), jitter: 0f, sprint: true);
         ai.Move(DsrP6DoubleDragonsScenario.SecondBreathsLand + 0.5f, () => AiMove.Create(WaitNorthForTheDives()).NaturalOrder(), jitter: 0f);
         ai.Move(DsrP6DoubleDragonsScenario.CauterizeCast + 0.1f, () => AiMove.Create(IntoTheOppositeElementsLane()).NaturalOrder(), jitter: 0f, sprint: true);
         ai.Move(DsrP6DoubleDragonsScenario.CauterizeLands + 0.4f, () => AiMove.Create(Cluster(NorthWallSpot, Enum.GetValues<PartyRole>())).NaturalOrder(), jitter: 0f, sprint: true);
@@ -130,21 +139,61 @@ public sealed class DsrP6DoubleDragonsAi : IScenarioAi<DsrP6DoubleDragonsState>
         return spots;
     }
 
-    private static Vector2?[] PrePositionForTethers()
+    private Vector2?[] FiveNorthOneSouthSpots()
+    {
+        var spots = new Vector2?[8];
+        var nidhoggTethers = state.NidhoggTethersAt(1);
+        var healersSplit = nidhoggTethers.Contains(RegenHealer) != nidhoggTethers.Contains(ShieldHealer);
+        spots[(int)RegenHealer] = OneSouthSpot;
+        var stretchedEast = FiveNorthDpsPriority.Where(nidhoggTethers.Contains).ToList();
+        var stretchedWest = FiveNorthDpsPriority.Where(r => !nidhoggTethers.Contains(r)).ToList();
+        if (healersSplit)
+            spots[(int)ShieldHealer] = FiveNorthMiddleSpot;
+        else
+        {
+            var crowded = stretchedEast.Count > stretchedWest.Count ? stretchedEast : stretchedWest;
+            spots[(int)crowded[^1]] = FiveNorthMiddleSpot;
+            crowded.RemoveAt(crowded.Count - 1);
+            (nidhoggTethers.Contains(ShieldHealer) ? stretchedEast : stretchedWest).Add(ShieldHealer);
+        }
+        StretchAcross(spots, stretchedEast, 1f);
+        StretchAcross(spots, stretchedWest, -1f);
+        var sharedBuster = state.SecondGlow == BreathGlow.Both;
+        spots[(int)MainTank] = sharedBuster ? new Vector2(-0.3f, 0f) : FiveNorthMainTankSpot;
+        spots[(int)OffTank] = sharedBuster ? new Vector2(0.3f, 0f) : FiveNorthOffTankSpot;
+        return spots;
+    }
+
+    private static void StretchAcross(Vector2?[] spots, IReadOnlyList<PartyRole> side, float sx)
+    {
+        Vector2[] outerThenInner = [FiveNorthOuterSpot, FiveNorthInnerSpot];
+        for (var i = 0; i < side.Count; i++)
+            spots[(int)side[i]] = outerThenInner[i] with { X = sx * outerThenInner[i].X };
+    }
+
+    private Vector2?[] PrePositionForTethers()
     {
         var spots = new Vector2?[8];
         spots[(int)MainTank] = new Vector2(-2f, -3f);
         spots[(int)OffTank] = new Vector2(2f, -3f);
         Place(spots, new Vector2(0f, 5f), MeleeDpsA, MeleeDpsB);
-        Place(spots, new Vector2(-5f, 14f), RegenHealer, PhysRangedDps);
-        Place(spots, new Vector2(5f, 14f), ShieldHealer, CasterDps);
+        if (layout == Layout.NaPf)
+        {
+            Place(spots, new Vector2(-5f, 14f), RegenHealer, PhysRangedDps);
+            Place(spots, new Vector2(5f, 14f), ShieldHealer, CasterDps);
+        }
+        else
+        {
+            Place(spots, new Vector2(-5f, 14f), RegenHealer, ShieldHealer);
+            Place(spots, new Vector2(5f, 14f), PhysRangedDps, CasterDps);
+        }
         return spots;
     }
 
     private Vector2?[] PairUpWithOppositeTethers()
     {
-        var anchors = new[] { MeleeDpsA, RegenHealer, ShieldHealer };
-        var flexes = new[] { MeleeDpsB, PhysRangedDps, CasterDps };
+        var anchors = layout == Layout.NaPf ? new[] { MeleeDpsA, RegenHealer, ShieldHealer } : new[] { MeleeDpsA, RegenHealer, PhysRangedDps };
+        var flexes = layout == Layout.NaPf ? new[] { MeleeDpsB, PhysRangedDps, CasterDps } : new[] { MeleeDpsB, ShieldHealer, CasterDps };
         var pairSpots = new[] { FrontPairSpot, WestPairSpot, EastPairSpot };
         SwapFlexesSoEachPairHoldsBothElements(anchors, flexes);
         var spots = new Vector2?[8];
