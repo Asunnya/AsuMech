@@ -1,0 +1,294 @@
+{
+  "scenario": "TopP1PantokratorScenario",
+  "casts": [
+    {
+      "actionId": 31499,
+      "name": "Pantokrator",
+      "start": 5.2,
+      "resolve": 9.9,
+      "occurrence": 1
+    },
+    {
+      "actionId": 31501,
+      "name": "Flame Thrower",
+      "start": 12.317,
+      "resolve": 16.017,
+      "occurrence": 1
+    },
+    {
+      "actionId": 32368,
+      "name": "Flame Thrower",
+      "start": 14.317,
+      "resolve": 18.017,
+      "occurrence": 2
+    },
+    {
+      "actionId": 32368,
+      "name": "Flame Thrower",
+      "start": 16.317,
+      "resolve": 20.017,
+      "occurrence": 3
+    },
+    {
+      "actionId": 32368,
+      "name": "Flame Thrower",
+      "start": 18.333,
+      "resolve": 22.033,
+      "occurrence": 4
+    },
+    {
+      "actionId": 31500,
+      "name": "Ballistic Impact",
+      "start": 19.833,
+      "resolve": 22.533,
+      "occurrence": 1
+    },
+    {
+      "actionId": 32368,
+      "name": "Flame Thrower",
+      "start": 20.333,
+      "resolve": 24.033,
+      "occurrence": 5
+    },
+    {
+      "actionId": 31500,
+      "name": "Ballistic Impact",
+      "start": 21.85,
+      "resolve": 24.550001,
+      "occurrence": 2
+    },
+    {
+      "actionId": 31503,
+      "name": "Condensed Wave Cannon Kyrios",
+      "start": 22.3,
+      "resolve": 22.3,
+      "occurrence": 1
+    },
+    {
+      "actionId": 31502,
+      "name": "Guided Missile Kyrios",
+      "start": 22.3,
+      "resolve": 22.3,
+      "occurrence": 1
+    },
+    {
+      "actionId": 32368,
+      "name": "Flame Thrower",
+      "start": 22.333,
+      "resolve": 26.033,
+      "occurrence": 6
+    },
+    {
+      "actionId": 31500,
+      "name": "Ballistic Impact",
+      "start": 23.85,
+      "resolve": 26.550001,
+      "occurrence": 3
+    },
+    {
+      "actionId": 32368,
+      "name": "Flame Thrower",
+      "start": 24.35,
+      "resolve": 28.050001,
+      "occurrence": 7
+    },
+    {
+      "actionId": 31500,
+      "name": "Ballistic Impact",
+      "start": 25.866,
+      "resolve": 28.566,
+      "occurrence": 4
+    },
+    {
+      "actionId": 32368,
+      "name": "Flame Thrower",
+      "start": 26.35,
+      "resolve": 30.050001,
+      "occurrence": 8
+    },
+    {
+      "actionId": 31500,
+      "name": "Ballistic Impact",
+      "start": 27.866,
+      "resolve": 30.566,
+      "occurrence": 5
+    },
+    {
+      "actionId": 31503,
+      "name": "Condensed Wave Cannon Kyrios",
+      "start": 28.266,
+      "resolve": 28.266,
+      "occurrence": 2
+    },
+    {
+      "actionId": 31502,
+      "name": "Guided Missile Kyrios",
+      "start": 28.266,
+      "resolve": 28.266,
+      "occurrence": 2
+    },
+    {
+      "actionId": 32368,
+      "name": "Flame Thrower",
+      "start": 28.316,
+      "resolve": 32.016,
+      "occurrence": 9
+    },
+    {
+      "actionId": 31500,
+      "name": "Ballistic Impact",
+      "start": 29.866,
+      "resolve": 32.565998,
+      "occurrence": 6
+    },
+    {
+      "actionId": 32368,
+      "name": "Flame Thrower",
+      "start": 30.316,
+      "resolve": 34.016,
+      "occurrence": 10
+    },
+    {
+      "actionId": 31500,
+      "name": "Ballistic Impact",
+      "start": 31.883,
+      "resolve": 34.583,
+      "occurrence": 7
+    },
+    {
+      "actionId": 32368,
+      "name": "Flame Thrower",
+      "start": 32.316,
+      "resolve": 36.016003,
+      "occurrence": 11
+    },
+    {
+      "actionId": 31500,
+      "name": "Ballistic Impact",
+      "start": 33.883,
+      "resolve": 36.583,
+      "occurrence": 8
+    },
+    {
+      "actionId": 31503,
+      "name": "Condensed Wave Cannon Kyrios",
+      "start": 34.283,
+      "resolve": 34.283,
+      "occurrence": 3
+    },
+    {
+      "actionId": 31502,
+      "name": "Guided Missile Kyrios",
+      "start": 34.283,
+      "resolve": 34.283,
+      "occurrence": 3
+    },
+    {
+      "actionId": 32368,
+      "name": "Flame Thrower",
+      "start": 34.333,
+      "resolve": 38.033,
+      "occurrence": 12
+    },
+    {
+      "actionId": 31500,
+      "name": "Ballistic Impact",
+      "start": 35.833,
+      "resolve": 38.533,
+      "occurrence": 9
+    },
+    {
+      "actionId": 32368,
+      "name": "Flame Thrower",
+      "start": 36.333,
+      "resolve": 40.033,
+      "occurrence": 13
+    },
+    {
+      "actionId": 31500,
+      "name": "Ballistic Impact",
+      "start": 37.85,
+      "resolve": 40.55,
+      "occurrence": 10
+    },
+    {
+      "actionId": 32368,
+      "name": "Flame Thrower",
+      "start": 38.333,
+      "resolve": 42.033,
+      "occurrence": 14
+    },
+    {
+      "actionId": 31503,
+      "name": "Condensed Wave Cannon Kyrios",
+      "start": 40.266,
+      "resolve": 40.266,
+      "occurrence": 4
+    },
+    {
+      "actionId": 31502,
+      "name": "Guided Missile Kyrios",
+      "start": 40.266,
+      "resolve": 40.266,
+      "occurrence": 4
+    },
+    {
+      "actionId": 31505,
+      "name": "Wave Cannon Kyrios",
+      "start": 48.999,
+      "resolve": 48.999,
+      "occurrence": 1
+    },
+    {
+      "actionId": 31504,
+      "name": "Diffuse Wave Cannon Kyrios",
+      "start": 48.999,
+      "resolve": 48.999,
+      "occurrence": 1
+    },
+    {
+      "actionId": 31504,
+      "name": "Diffuse Wave Cannon Kyrios",
+      "start": 51.049,
+      "resolve": 51.049,
+      "occurrence": 2
+    },
+    {
+      "actionId": 31504,
+      "name": "Diffuse Wave Cannon Kyrios",
+      "start": 53.149,
+      "resolve": 53.149,
+      "occurrence": 3
+    },
+    {
+      "actionId": 31504,
+      "name": "Diffuse Wave Cannon Kyrios",
+      "start": 55.199,
+      "resolve": 55.199,
+      "occurrence": 4
+    },
+    {
+      "actionId": 31504,
+      "name": "Diffuse Wave Cannon Kyrios",
+      "start": 57.283,
+      "resolve": 57.283,
+      "occurrence": 5
+    },
+    {
+      "actionId": 31505,
+      "name": "Wave Cannon Kyrios",
+      "start": 58.049,
+      "resolve": 58.049,
+      "occurrence": 2
+    }
+  ],
+  "names": [
+    "Pantokrator",
+    "Flame Thrower",
+    "Ballistic Impact",
+    "Condensed Wave Cannon Kyrios",
+    "Guided Missile Kyrios",
+    "Wave Cannon Kyrios",
+    "Diffuse Wave Cannon Kyrios"
+  ]
+}
