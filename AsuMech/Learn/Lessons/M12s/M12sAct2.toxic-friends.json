@@ -102,7 +102,7 @@
       "key": {
         "cls": "M12sAct2Ai",
         "time": 57.5,
-        "line": 57
+        "line": 58
       },
       "title": "Get out before Constrictor",
       "cue": "the seventh Skinsplitter resolves",
@@ -114,7 +114,7 @@
       "key": {
         "cls": "M12sAct2Ai",
         "time": 63,
-        "line": 58
+        "line": 59
       },
       "title": "Regroup",
       "cue": "Constrictor resolves",

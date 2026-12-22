@@ -9,6 +9,7 @@ using AsuMech.Learn;
 using AsuMech.Learn.Toolbox;
 using AsuMech.Learn.Tools;
 using AsuMech.Scenarios;
+using AsuMech.Tests.Learn.Tools;
 using NUnit.Framework;
 
 namespace AsuMech.Tests.Learn;
@@ -80,10 +81,50 @@ public class LessonQualityTests
             if (!HoldsLiteral(text, literal) && LineAt(BaseFile(file, sources), line) is { } baseText && HoldsLiteral(baseText, literal)) continue;
             // A call whose time is computed (bait - 3f) cannot be checked for its literal; it still has to be a call.
             var holdsLiteral = HoldsLiteral(text, literal);
-            if (!holdsLiteral && !LessonSkeleton.LooksLikeCall(text))
+            if (!holdsLiteral && !LessonRekey.MayBeCallOf(text, step.Key))
                 stale.Add($"{lesson.Scenario} / {lesson.Strat}: {step.Key.Cls}.cs:{line} no longer holds {literal} ({text.Trim()})");
         }
         Assert.That(stale, Is.Empty, "run: rekey-all --write");
+    }
+
+    public static IEnumerable<TestCaseData> EveryLesson()
+        => LessonLoader.All.Select(l => new TestCaseData(l.Scenario, l.Strat).SetName($"StepKeysRunAtTheirTimes({l.Scenario},{l.Strat})"));
+
+    // A computed time has no literal to check, so a key one call off only shows in a run.
+    [TestCaseSource(nameof(EveryLesson))]
+    public void StepKeysRunAtTheirTimes(string scenarioName, string strat)
+    {
+        var scenario = Catalog.Scenarios.Single(s => s.GetType().Name == scenarioName);
+        var stratIndex = scenario.AiStrats.ToList().FindIndex(a => a.Name == strat);
+        var lesson = LessonLoader.For(scenario, scenario.AiStrats[stratIndex])!;
+        var orders = new List<DumpedOrder>();
+        foreach (var role in new[] { PartyRole.MainTank, PartyRole.RegenHealer })
+        {
+            var sink = new Sink(1, orders);
+            ScenarioRun.Execute(scenario.GetType(), stratIndex, 1, new ScenarioRunOptions { PlayerRole = role, WriteArtifactsOnFailure = false, Probe = p => p.World.Guidance ??= sink });
+        }
+        var misplaced = LessonRekey.Misplaced(lesson, new OrderDump(scenarioName, strat, stratIndex, orders)).Select(m => $"\"{m.Step.Title}\" is on line {m.Step.Key.Line}, its call is line {m.Line}").ToList();
+        Assert.That(misplaced, Is.Empty, "run: rekey --lesson <file>\n" + string.Join("\n", misplaced));
+    }
+
+    // What rekey-all does without its recordings: nothing to move, nothing left open, and no step
+    // sharing the key of a call that has no step.
+    [Test]
+    public void RekeyAllChangesNothing()
+    {
+        var history = new LessonHistory(RepoRoot);
+        var maps = new LineMapCache();
+        var wrong = new List<string>();
+        foreach (var file in Directory.EnumerateFiles(Path.Combine(RepoRoot, "AsuMech", "Learn", "Lessons"), "*.json", SearchOption.AllDirectories))
+        {
+            if (Path.GetFileName(file).Equals(Glossary.FileName, StringComparison.OrdinalIgnoreCase)) continue;
+            var lesson = LessonLoader.Parse(File.ReadAllText(file));
+            var name = Path.GetFileName(file);
+            wrong.AddRange(LessonRekey.Follow(lesson, history.Versions(file, lesson), history.StratFiles, null, maps).Steps
+                .Where(s => s.Moved || s.Status != RekeyStatus.Followed).Select(s => $"{name} step {s.Index} \"{s.Step.Title}\" line {s.Step.Key.Line}: {(s.Moved ? $"now line {s.Key.Line}" : $"{s.Status}, {s.Note}")}"));
+            wrong.AddRange(LessonRekey.UnclaimedTwins(lesson, history.StratFiles).Select(t => $"{name}: two steps on line {t.Key.Line}, none on line {t.Line} ({t.Text})"));
+        }
+        Assert.That(wrong, Is.Empty, "run: rekey-all --write\n" + string.Join("\n", wrong));
     }
 
     private static string? LineAt(string? file, int line)

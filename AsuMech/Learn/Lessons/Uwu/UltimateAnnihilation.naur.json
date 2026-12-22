@@ -105,7 +105,7 @@
       "key": {
         "cls": "UltimateAnnihilationAi",
         "time": 24.5,
-        "line": 73
+        "line": 74
       },
       "title": "Other healer to the north edge",
       "rule": "The healer without Searing Wind goes to the north edge.",
