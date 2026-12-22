@@ -9,11 +9,17 @@ using static AsuMech.Scenarios.Umad.P1Opening.UmadP1OpeningScenario;
 
 namespace AsuMech.Scenarios.Umad.P1Opening;
 
-public sealed class UmadP1OpeningAi : IScenarioAi<UmadP1OpeningState>
+public sealed class UmadP1OpeningAi(UmadP1OpeningAi.Layout layout = UmadP1OpeningAi.Layout.MerryGoRound) : IScenarioAi<UmadP1OpeningState>
 {
-    public string Name => "Merry-Go-Round";
+    public enum Layout { MerryGoRound, Lpdu }
+
+    public static UmadP1OpeningAi Lpdu => new(Layout.Lpdu);
+
+    public string Name => layout == Layout.Lpdu ? "EU · LPDU" : "Merry-Go-Round";
+    public string Group => layout == Layout.Lpdu ? "EU" : "NA";
 
     private const float KnockbackDistance = 13f;
+    private const float PreKnockbackReach = 19.5f;
 
     private static readonly PartyRole[] LaserLineOrder =
     [
@@ -24,6 +30,7 @@ public sealed class UmadP1OpeningAi : IScenarioAi<UmadP1OpeningState>
     private const float LaserLineZ = 3f;
 
     private static readonly Vector2[] SpreadInQuadrant = [new(2f, 6f), new(8f, 6f), new(13.5f, 4f), new(6f, 0.8f)];
+    private static readonly Vector2[] LpduSpreadInQuadrant = [new(1.5f, 6.5f), new(6.5f, 1.5f), new(11f, 8.5f), new(17.5f, 2f)];
     private static readonly Vector2 StackInQuadrant = new(5.5f, 3.5f);
 
     private static readonly Dictionary<PartyRole, Vector2> FirstRockSpots = new()
@@ -72,8 +79,16 @@ public sealed class UmadP1OpeningAi : IScenarioAi<UmadP1OpeningState>
         ai.Move(WillAt[0] + 0.2f, () => ByRole(role => Cluster(new Vector2(0f, 12f), role)), jitter: 0f, arrivalTime: GravitasAt[1] - 0.5f);
         ai.Move(GravitasAt[1] + 0.15f, () => ByRole(role => RocksSpreadGravityMiddle(role, 1)), jitter: 0f, arrivalTime: VitrophyreAt[1] - 0.4f);
         ai.Move(VitrophyreAt[1] + 0.2f, () => ByRole(role => DodgeWill(role, 1, 2f)), jitter: 0f, arrivalTime: WillAt[1] - 0.4f);
-        ai.Move(WillAt[1] + 0.2f, () => ByRole(ConfettiThroughThePuddles), jitter: 0f, arrivalTime: PuddlesArmAt - 0.3f);
-        ai.Move(SecondConfettiAt + 1.5f, () => ByRole(SoakThePuddlesYouLandedOn), jitter: 0f);
+        if (layout == Layout.Lpdu)
+        {
+            ai.Move(WillAt[1] + 0.2f, () => ByRole(ConfettiOnTheCleaveSafeSide), jitter: 0f, arrivalTime: PuddlesArmAt - 0.3f);
+            ai.Move(SecondConfettiAt + 1.5f, () => ByRole(SoakThePuddlesAcrossFromYourConfetti), jitter: 0f);
+        }
+        else
+        {
+            ai.Move(WillAt[1] + 0.2f, () => ByRole(ConfettiThroughThePuddles), jitter: 0f, arrivalTime: PuddlesArmAt - 0.3f);
+            ai.Move(SecondConfettiAt + 1.5f, () => ByRole(SoakThePuddlesYouLandedOn), jitter: 0f);
+        }
         ai.Move(UnpoppedPuddlesAt + 0.2f, () => ByRole(role => OpeningSpot(role, PartyRole.MainTank, PartyRole.OffTank)), jitter: 0f);
     }
 
@@ -103,7 +118,7 @@ public sealed class UmadP1OpeningAi : IScenarioAi<UmadP1OpeningState>
         var north = state.FirstIce.RealNwSe ? -side : side;
         var unit = new Vector2(side, north);
         if (state.FireIsStack) return StackInQuadrant * unit + Cluster(Vector2.Zero, role) * 0.5f;
-        return SpreadInQuadrant[SlotInGroup(role)] * unit;
+        return (layout == Layout.Lpdu ? LpduSpreadInQuadrant : SpreadInQuadrant)[SlotInGroup(role)] * unit;
     }
 
     private Vector2 FirstSetSpotBeforeTheKnockback(PartyRole role)
@@ -111,7 +126,8 @@ public sealed class UmadP1OpeningAi : IScenarioAi<UmadP1OpeningState>
         var final = FirstSetSpot(role);
         if (!state.IsTethered(role)) return final;
         var source = new Vector2(PulseWaveSource.X, PulseWaveSource.Z);
-        return final - Vector2.Normalize(final - source) * KnockbackDistance;
+        var spot = final - Vector2.Normalize(final - source) * KnockbackDistance;
+        return spot.Length() > PreKnockbackReach ? Vector2.Normalize(spot) * PreKnockbackReach : spot;
     }
 
     private static Vector2 LaserLineSpot(PartyRole role)
@@ -160,8 +176,14 @@ public sealed class UmadP1OpeningAi : IScenarioAi<UmadP1OpeningState>
     private Vector2 RocksSpreadGravityMiddle(PartyRole role, int round)
     {
         if (round == 0 && role == PartyRole.OffTank) return RuinBaitNorth;
-        if (!state.TakesGravitas(role, round)) return (round == 0 ? FirstRockSpots : SecondRockSpots)[role];
+        if (!state.TakesGravitas(role, round)) return RockSpot(role, round);
         return Cluster(new Vector2(0f, round == 0 ? 3.5f : 3f), role);
+    }
+
+    private Vector2 RockSpot(PartyRole role, int round)
+    {
+        var spot = (round == 0 ? FirstRockSpots : SecondRockSpots)[role];
+        return layout == Layout.Lpdu ? new Vector2(-spot.X, spot.Y) : spot;
     }
 
     private static Vector2 GatherSouthOfTheRuinBait(PartyRole role)
@@ -185,6 +207,28 @@ public sealed class UmadP1OpeningAi : IScenarioAi<UmadP1OpeningState>
 
     private Vector2 SoakThePuddlesYouLandedOn(PartyRole role)
         => role.IsDps() ? Cluster(new Vector2(NorthStackX, -10.5f), role) : Cluster(new Vector2(0f, 10.5f), role);
+
+    private static readonly Vector2 SupportConfettiBesideTheBoss = new(5.4f, -6f);
+    private static readonly Vector2 SupportsOnTheHitbox = new(3.5f, -3.6f);
+    private static readonly Vector2 DpsConfettiBesideTheBoss = new(5.2f, 5.8f);
+    private static readonly Vector2 DpsOnTheHitbox = new(3.5f, 3.3f);
+
+    private Vector2 ConfettiOnTheCleaveSafeSide(PartyRole role)
+    {
+        var (support, dps) = state.Confetti[1];
+        var safe = new Vector2(state.WillEast[1] ? -1f : 1f, 1f);
+        if (role == support) return SupportConfettiBesideTheBoss * safe;
+        if (role == dps) return DpsConfettiBesideTheBoss * safe;
+        var stack = (role.IsDps() ? DpsOnTheHitbox : SupportsOnTheHitbox) * safe;
+        return stack + new Vector2(0f, (SlotInGroup(role) - 1.5f) * 0.4f);
+    }
+
+    private Vector2 SoakThePuddlesAcrossFromYourConfetti(PartyRole role)
+    {
+        var (support, dps) = state.Confetti[1];
+        var south = role == dps || (!role.IsDps() && role != support);
+        return south ? Cluster(new Vector2(0f, 10.5f), role) : Cluster(new Vector2(NorthStackX, -10.5f), role);
+    }
 
     private static IAiMove ByRole(Func<PartyRole, Vector2> at)
         => AiMove.Create(Enum.GetValues<PartyRole>().Select(r => (Vector2?)at(r)).ToArray()).NaturalOrder();

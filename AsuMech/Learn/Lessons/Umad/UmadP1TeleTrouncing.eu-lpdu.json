@@ -1,0 +1,147 @@
+{
+  "scenario": "UmadP1TeleTrouncingScenario",
+  "strat": "EU · LPDU",
+  "sources": [
+    {
+      "label": "WTFDIG (lpdu), MIT",
+      "url": "https://github.com/mczub/wtfdig/blob/main/src/routes/ultimates/umad/data.ts"
+    },
+    {
+      "label": "LPDU - Tele-trouncing raidplan (box arrows)",
+      "url": "https://raidplan.io/plan/saC2CjTaXmSApm6y"
+    },
+    {
+      "label": "LPDU - LPDU P1 raidplan",
+      "url": "https://raidplan.io/plan/_5FyPYATLhNYkq8S"
+    }
+  ],
+  "steps": [
+    {
+      "key": {
+        "cls": "UmadP1TeleTrouncingAi",
+        "time": 7.5,
+        "line": 39
+      },
+      "title": "Place your first arrow (7s)",
+      "cue": "Tele-portent on you",
+      "rule": "Arrows go around a square, each side pointing clockwise: Right arrows on the north side, Down on the east, Left on the south, Up on the west. Drop your 7-second arrow first. Two matching arrows take the middle two spots of their side; two different arrows sit on either side of the corner where their sides meet.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UmadP1TeleTrouncingAi",
+        "time": 14.4,
+        "line": 40
+      },
+      "title": "Place your second arrow (10s)",
+      "cue": "Your first arrow goes off",
+      "rule": "Move to your 10-second arrow's spot on the same square, right next to the first one: the other middle spot for matching arrows, the other side of your corner for different ones.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UmadP1TeleTrouncingAi",
+        "time": 17.5,
+        "line": 43
+      },
+      "title": "After Tele-trouncing hits you",
+      "cue": "Tele-trouncing hits you",
+      "rule": "Stand near waymark 1, 6m north-west of the centre.",
+      "roles": {
+        "MeleeDpsA": {
+          "rule": "Stand near waymark 3, 6m south-east of the centre."
+        },
+        "MeleeDpsB": {
+          "rule": "Stand near waymark 3, 6m south-east of the centre."
+        },
+        "PhysRangedDps": {
+          "rule": "Stand near waymark 3, 6m south-east of the centre."
+        },
+        "CasterDps": {
+          "rule": "Stand on waymark 3."
+        }
+      },
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UmadP1TeleTrouncingAi",
+        "time": 24.3,
+        "line": 46
+      },
+      "title": "After a tether lands on you",
+      "cue": "A tether lands on you",
+      "rule": "Each role has its own spot.",
+      "roles": {
+        "MainTank": {
+          "rule": "Stand near waymark A, 7.5m north of the centre."
+        },
+        "OffTank": {
+          "rule": "Stand near waymark D, 7.5m west of the centre."
+        },
+        "RegenHealer": {
+          "rule": "Stand near waymark C, the south wall."
+        },
+        "ShieldHealer": {
+          "rule": "Stand near waymark B, the east wall."
+        },
+        "MeleeDpsA": {
+          "rule": "Stand near waymark C, 7.5m south of the centre."
+        },
+        "MeleeDpsB": {
+          "rule": "Stand near waymark B, 7.5m east of the centre."
+        },
+        "PhysRangedDps": {
+          "rule": "Stand near waymark A, the north wall."
+        },
+        "CasterDps": {
+          "rule": "Stand near waymark D, the west wall."
+        }
+      },
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UmadP1TeleTrouncingAi",
+        "time": 35.2,
+        "line": 50
+      },
+      "title": "Mystery Magic: stack or spread, dodge the lines",
+      "cue": "Kefka starts Mystery Magic",
+      "rule": "Flagrant Fire is a stack or a spread; a fake orb on Kefka's cast flips what the marker shows. Stack: DPS just north of Kefka, supports just south. Spread: tanks and melee on the intercards close to Kefka (MT south-west, OT south-east, M1 north-west, M2 north-east); healers and ranged far out on their tether cardinal, one cardinal clockwise if your role was the one that teleported, sliding along the wall (clockwise if there is room) to stay clear of whoever already holds that cardinal. Step out of a real lightning lane, under Kefka or further out.",
+      "roles": {
+        "MainTank": {
+          "rule": "Spread south-west near Kefka; stack south."
+        },
+        "OffTank": {
+          "rule": "Spread south-east near Kefka; stack south."
+        },
+        "MeleeDpsA": {
+          "rule": "Spread north-west near Kefka; stack north."
+        },
+        "MeleeDpsB": {
+          "rule": "Spread north-east near Kefka; stack north."
+        },
+        "RegenHealer": {
+          "rule": "Spread far south, or far west if supports teleported; stack south."
+        },
+        "ShieldHealer": {
+          "rule": "Spread far east, or far south if supports teleported; stack south."
+        },
+        "PhysRangedDps": {
+          "rule": "Spread far north, or far east if DPS teleported; stack north."
+        },
+        "CasterDps": {
+          "rule": "Spread far west, or far north if DPS teleported; stack north."
+        }
+      },
+      "tolerance": 2.5,
+      "skip": false
+    }
+  ],
+  "draft": true
+}
