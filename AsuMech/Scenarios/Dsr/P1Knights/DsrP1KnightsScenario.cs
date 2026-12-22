@@ -25,7 +25,7 @@ public sealed class DsrP1KnightsScenario : IScenario
     public string Name => "Knights";
     public IPhase Phase => DsrZone.Knights;
 
-    public IReadOnlyList<IScenarioAi> AiStrats => [new DsrP1KnightsAi(), new DsrP1KnightsAi(oce: true)];
+    public IReadOnlyList<IScenarioAi> AiStrats => [new DsrP1KnightsAi(), new DsrP1KnightsAi(DsrStrat.Oce), new DsrP1KnightsAi(DsrStrat.Lpdu)];
 
     private const float HoliestOfHolyDamage = 0.55f;
     private const float InvulnSeconds = 10f;

@@ -1,0 +1,70 @@
+{
+  "scenario": "DsrP4EyesScenario",
+  "strat": "LPDU (group 1 swaps north)",
+  "sources": [
+    {
+      "label": "LPDU - Toolbox: Phase 4",
+      "url": "https://ff14.toolboxgaming.space/?id=934765675448561&preview=1"
+    },
+    {
+      "label": "Ultimate Uncoiled - DSR PUG strats (EU Light - Chaos)",
+      "url": "https://ultimateuncoiled.com/dsr-pug-strats/"
+    }
+  ],
+  "steps": [
+    {
+      "key": {
+        "cls": "DsrP4EyesAi",
+        "time": 0.3,
+        "line": 114
+      },
+      "title": "Stack on Alphinaud",
+      "cue": "Nidhogg appears",
+      "rule": "Stack 9m south of the centre on Alphinaud so the souls reach everyone.",
+      "tolerance": 1.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "DsrP4EyesAi",
+        "time": 18,
+        "line": 115
+      },
+      "title": "Supports to the red eye, DPS to the blue eye",
+      "cue": "Soul of Friendship on you",
+      "rule": "Tanks and healers spread a few metres apart west of the red eye (east side), DPS east of the blue eye (west side).",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "DsrP4EyesAi",
+        "from": 35.5,
+        "to": 74.93,
+        "line": 136
+      },
+      "title": "Trade colours, pass red, swap north and south",
+      "cue": "Clawbound or Fangbound on you",
+      "rule": "Tanks and melee want red (Clawbound), the rest blue: trade a wrong colour on Estinien. Tanks and melee pop a gilded orb, then hand red to their partner (MT-H1, OT-H2, M1-R1, M2-R2), who pops an azure orb and takes a corner by the blue eye (H1 NE, H2 SE, R1 NW, R2 SW). Without red, huddle on the blue eye. After each dive two players replace those hit: tanks, then melee, then the first two hit. Light party 1 goes north and 2 south; both north, 1 goes west; both south, 1 goes east.",
+      "tolerance": 2,
+      "skip": false
+    }
+  ],
+  "toolbox": {
+    "planId": "934765675448561",
+    "roleMap": {
+      "MainTank": "tank1",
+      "OffTank": "tank2",
+      "ShieldHealer": "healer1",
+      "RegenHealer": "healer2",
+      "PhysRangedDps": "dps1",
+      "CasterDps": "dps2",
+      "MeleeDpsA": "dps3",
+      "MeleeDpsB": "dps4"
+    },
+    "steps": {},
+    "exampleSeed": 1,
+    "residual": 0
+  },
+  "draft": true
+}

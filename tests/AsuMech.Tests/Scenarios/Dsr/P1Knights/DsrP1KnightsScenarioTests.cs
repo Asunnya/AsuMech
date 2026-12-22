@@ -37,10 +37,11 @@ public class DsrP1KnightsScenarioTests
         });
     }
 
-    // Execution lands on Adelphel's tank, the one not on the Holy Shield Bash: the main tank in the NA strat,
+    // Execution lands on Adelphel's tank, the one not on the Holy Shield Bash: the main tank in the NA and LPDU strats,
     // the off tank in OCE, where the main tank takes the tether. A player tank without an invuln dies.
     [TestCase(0, MainTank)]
     [TestCase(1, OffTank)]
+    [TestCase(2, MainTank)]
     public void ExecutionFallsOnTheTankNotOnTheShieldBash(int strat, AsuMech.Core.Game.Party.PartyRole adelphelTank)
         => NegativeRun.Negative<DsrP1KnightsScenario>(adelphelTank, strat)
             .WithMitigationChecks()
@@ -50,6 +51,7 @@ public class DsrP1KnightsScenarioTests
     // Adelphel's tank also owns the first Holiest Hallowing: a player there who never interrupts dies to it.
     [TestCase(0, MainTank, OffTank)]
     [TestCase(1, OffTank, MainTank)]
+    [TestCase(2, MainTank, OffTank)]
     public void AdelphelsTankOwnsTheFirstHallowingInterrupt(int strat, AsuMech.Core.Game.Party.PartyRole adelphelTank, AsuMech.Core.Game.Party.PartyRole grinnauxTank)
         => NegativeRun.Negative<DsrP1KnightsScenario>(adelphelTank, strat)
             .FreezeAt(66f)

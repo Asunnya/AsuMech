@@ -146,4 +146,131 @@ public class DsrP2ThordanScenarioTests
                 Assert.That(moves.Moved(role, faithUnmoving - 0.1f, faithUnmoving + 0.5f), Is.False, $"{role} is immune");
         });
     }
+
+    private const int Lpdu = 2;
+
+    // LPDU spread: tanks on the wall with their healer inside; the other strats have it the other way round.
+    [TestCase(Lpdu, MainTank, RegenHealer)]
+    [TestCase(Lpdu, OffTank, ShieldHealer)]
+    [TestCase(0, RegenHealer, MainTank)]
+    public void OneSupportOfEachLightPartyTakesTheWallInTheLightningSpread(int strat, AsuMech.Core.Game.Party.PartyRole wall, AsuMech.Core.Game.Party.PartyRole inside)
+    {
+        var seen = false;
+        var run = ScenarioRun.Execute(typeof(DsrP2ThordanScenario), strat, 5, new ScenarioRunOptions
+        {
+            StopAt = 46f,
+            Probe = p =>
+            {
+                if (!p.Crossed(44.5f)) return;
+                seen = true;
+                Assert.That(Flat(p.Member(wall)!.Position).Length(), Is.GreaterThan(18.5f));
+                Assert.That(Flat(p.Member(inside)!.Position).Length(), Is.LessThan(14.5f));
+            },
+        });
+        Assert.That(run.Failure, Is.Null, run.ToString);
+        Assert.That(seen, Is.True);
+    }
+
+    // Facing Thordan the LPDU main tank grabs the left knight and crosses to his right, the off tank mirrors him.
+    [Test]
+    public void LpduMainTankCrossesFromTheKnightLeftOfThordanToHisRight([Values(1, 2, 3)] int seed)
+    {
+        var seen = 0;
+        var run = ScenarioRun.Execute(typeof(DsrP2ThordanScenario), Lpdu, seed, new ScenarioRunOptions
+        {
+            PlayerRole = CasterDps,
+            Overrides = o => ((DsrP2ThordanStateOverrides)o).ThordanBearing = 0f,
+            Probe = p =>
+            {
+                if (p.Crossed(56.9f))
+                {
+                    Assert.That(p.Member(MainTank)!.Position.X, Is.LessThan(-5f));
+                    Assert.That(p.Member(OffTank)!.Position.X, Is.GreaterThan(5f));
+                    seen++;
+                }
+                if (p.Crossed(61.8f))
+                {
+                    Assert.That(p.Member(MainTank)!.Position.X, Is.GreaterThan(3f));
+                    Assert.That(p.Member(MainTank)!.Position.Z, Is.LessThan(-15f));
+                    Assert.That(p.Member(OffTank)!.Position.X, Is.LessThan(-3f));
+                    seen++;
+                }
+            },
+        });
+        Assert.That(run.Passed, run.ToString);
+        Assert.That(seen, Is.EqualTo(2));
+    }
+
+    // LPDU walks each light party in along the safe line behind the rings, together for the Mercy bait, then a
+    // quarter-ish turn clockwise.
+    [Test]
+    public void LpduBaitsMercyTogetherNearTheCentreAndRotatesClockwise([Values(0f, 90f, 180f, 270f)] float guerrique, [Values(0f, 45f)] float safeLine)
+    {
+        var bait = new Dictionary<AsuMech.Core.Game.Party.PartyRole, Vector2>();
+        var seen = false;
+        var run = ScenarioRun.Execute(typeof(DsrP2ThordanScenario), Lpdu, 6, new ScenarioRunOptions
+        {
+            StopAt = 53f,
+            Overrides = o => (((DsrP2ThordanStateOverrides)o).GuerriqueBearing, ((DsrP2ThordanStateOverrides)o).SafeLineBearing) = (guerrique, safeLine),
+            Probe = p =>
+            {
+                if (p.Crossed(50.1f))
+                    foreach (var role in Everyone)
+                    {
+                        bait[role] = Flat(p.Member(role)!.Position);
+                        Assert.That(bait[role].Length(), Is.LessThan(5f), role.ToString());
+                    }
+                if (!p.Crossed(51.9f)) return;
+                seen = true;
+                foreach (var role in Everyone)
+                {
+                    var at = Flat(p.Member(role)!.Position);
+                    var turned = MathF.Atan2(bait[role].X * at.Y - bait[role].Y * at.X, Vector2.Dot(bait[role], at)) * 180f / MathF.PI;
+                    Assert.That(turned, Is.InRange(40f, 70f), role.ToString());
+                }
+            },
+        });
+        Assert.That(run.Failure, Is.Null, run.ToString);
+        Assert.That(run.Deaths, Is.Empty);
+        Assert.That(seen, Is.True);
+    }
+
+    [Test]
+    public void LpduLightPartyOneAlwaysGoesAwayAndOnlyRolePartnersSwap()
+    {
+        foreach (var one in Everyone)
+            foreach (var two in Everyone.Where(r => r != one))
+            {
+                var away = DsrP2ThordanAi.LightPartyOneAwaySwappingByRole(one, two);
+                Assert.That(away, Has.Count.EqualTo(4).And.Contains(one).And.Not.Contains(two), $"{one} {two}");
+                foreach (var stranger in away.Where(r => !DsrP2ThordanState.InLightPartyOne(r)))
+                    Assert.That(new[] { one, DsrP2ThordanState.Partner(two) }, Does.Contain(stranger), $"{one} {two}");
+            }
+        Assert.That(DsrP2ThordanAi.LightPartyOneAwaySwappingByRole(OffTank, RegenHealer), Is.EquivalentTo(new[] { OffTank, ShieldHealer, MeleeDpsA, PhysRangedDps }));
+        Assert.That(DsrP2ThordanAi.LightPartyOneAwaySwappingByRole(MainTank, ShieldHealer), Is.EquivalentTo(DsrP2ThordanState.LightPartyOne));
+    }
+
+    [TestCase(OffTank, ShieldHealer)]
+    [TestCase(MeleeDpsB, MainTank)]
+    public void LpduClearsWithTheSwordsOnTheWrongLightParties(AsuMech.Core.Game.Party.PartyRole one, AsuMech.Core.Game.Party.PartyRole two)
+    {
+        var seen = false;
+        var run = ScenarioRun.Execute(typeof(DsrP2ThordanScenario), Lpdu, 4, new ScenarioRunOptions
+        {
+            Overrides = o =>
+            {
+                var s = (DsrP2ThordanStateOverrides)o;
+                (s.FirstPlungeTarget, s.SecondPlungeTarget, s.DarkKnightBearing) = (one, two, 45f);
+            },
+            Probe = p =>
+            {
+                if (!p.Crossed(113f)) return;
+                seen = true;
+                foreach (var role in DsrP2ThordanAi.LightPartyOneAwaySwappingByRole(one, two))
+                    Assert.That(p.Member(role)!.Position.X, Is.LessThan(0f), role.ToString());
+            },
+        });
+        Assert.That(run.Passed, run.ToString);
+        Assert.That(seen, Is.True);
+    }
 }

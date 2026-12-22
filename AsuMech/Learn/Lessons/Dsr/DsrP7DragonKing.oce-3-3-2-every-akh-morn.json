@@ -16,7 +16,7 @@
       "key": {
         "cls": "DsrP7DragonKingAi",
         "time": 34.5,
-        "line": 55
+        "line": 64
       },
       "title": "Pick up the Dragon-king facing north",
       "cue": "Dragon-king Thordan appears",
@@ -34,7 +34,7 @@
         "cls": "DsrP7DragonKingAi",
         "from": 41.53,
         "to": 199.25,
-        "line": 67
+        "line": 76
       },
       "title": "Exaflare's Edge: wait at the rear-left exaflare",
       "cue": "Exaflare's Edge cast starts",
@@ -47,7 +47,7 @@
         "cls": "DsrP7DragonKingAi",
         "from": 47.37,
         "to": 206.16,
-        "line": 68
+        "line": 77
       },
       "title": "Step into the rear exaflare",
       "cue": "Ice or Flames of Ascalon resolves",
@@ -60,7 +60,7 @@
         "cls": "DsrP7DragonKingAi",
         "from": 49.139996,
         "to": 207.93001,
-        "line": 69
+        "line": 78
       },
       "title": "Step back out of every exaflare",
       "cue": "The second row of exaflares explodes",
@@ -73,7 +73,7 @@
         "cls": "DsrP7DragonKingAi",
         "from": 52.87,
         "to": 211.66,
-        "line": 70
+        "line": 79
       },
       "title": "First Trinity: melee 1",
       "cue": "Exaflare's Edge resolves",
@@ -97,7 +97,7 @@
         "cls": "DsrP7DragonKingAi",
         "from": 55.65,
         "to": 214.5,
-        "line": 73
+        "line": 82
       },
       "title": "Turn him north for Akh Morn's Edge",
       "cue": "The first Trinity hits",
@@ -110,7 +110,7 @@
         "cls": "DsrP7DragonKingAi",
         "from": 56.71,
         "to": 215.5,
-        "line": 71
+        "line": 80
       },
       "title": "Second Trinity: melee 2",
       "cue": "Trinity hits",
@@ -134,7 +134,7 @@
         "cls": "DsrP7DragonKingAi",
         "from": 61.61,
         "to": 220.42,
-        "line": 74
+        "line": 83
       },
       "title": "Akh Morn's Edge: towers 3/3/2 every time",
       "cue": "Akh Morn's Edge cast starts",
@@ -147,7 +147,7 @@
         "cls": "DsrP7DragonKingAi",
         "from": 73.79,
         "to": 234.73,
-        "line": 76
+        "line": 85
       },
       "title": "First Trinity: ranged 1",
       "cue": "Akh Morn's Edge resolves",
@@ -171,7 +171,7 @@
         "cls": "DsrP7DragonKingAi",
         "from": 80.1,
         "to": 160.05,
-        "line": 80
+        "line": 89
       },
       "title": "Turn him south for Gigaflare's Edge",
       "cue": "The first Trinity hits",
@@ -184,7 +184,7 @@
         "cls": "DsrP7DragonKingAi",
         "from": 80.15,
         "to": 241.2,
-        "line": 77
+        "line": 86
       },
       "title": "Second Trinity: ranged 2",
       "cue": "Trinity hits",
@@ -208,7 +208,7 @@
         "cls": "DsrP7DragonKingAi",
         "from": 88.36,
         "to": 168.31,
-        "line": 81
+        "line": 90
       },
       "title": "Gigaflare's Edge: opposite the first marker",
       "cue": "Gigaflare's Edge markers appear",
@@ -221,7 +221,7 @@
         "cls": "DsrP7DragonKingAi",
         "from": 95.07,
         "to": 175.06,
-        "line": 82
+        "line": 91
       },
       "title": "Gigaflare's Edge: opposite the second marker",
       "cue": "The first Gigaflare goes off",
@@ -234,7 +234,7 @@
         "cls": "DsrP7DragonKingAi",
         "from": 99.08,
         "to": 179.02,
-        "line": 83
+        "line": 92
       },
       "title": "Gigaflare's Edge: opposite the third marker",
       "cue": "The second Gigaflare goes off",
@@ -247,7 +247,7 @@
         "cls": "DsrP7DragonKingAi",
         "from": 103.14,
         "to": 183.08,
-        "line": 84
+        "line": 93
       },
       "title": "First Trinity: healer 1",
       "cue": "Gigaflare's Edge resolves",
@@ -271,7 +271,7 @@
         "cls": "DsrP7DragonKingAi",
         "from": 113.34,
         "to": 193.28,
-        "line": 66
+        "line": 75
       },
       "title": "Turn him north for the next Exaflare's Edge",
       "cue": "The first Trinity hits",
@@ -284,7 +284,7 @@
         "cls": "DsrP7DragonKingAi",
         "from": 113.39,
         "to": 193.33,
-        "line": 85
+        "line": 94
       },
       "title": "Second Trinity: healer 2",
       "cue": "Trinity hits",
@@ -307,7 +307,7 @@
       "key": {
         "cls": "DsrP7DragonKingAi",
         "time": 241.15,
-        "line": 88
+        "line": 97
       },
       "title": "Turn him north for Morn Afah's Edge",
       "cue": "The first Trinity hits",
@@ -319,7 +319,7 @@
       "key": {
         "cls": "DsrP7DragonKingAi",
         "time": 247.41,
-        "line": 89
+        "line": 98
       },
       "title": "Morn Afah's Edge: first towers",
       "cue": "Morn Afah's Edge cast starts",

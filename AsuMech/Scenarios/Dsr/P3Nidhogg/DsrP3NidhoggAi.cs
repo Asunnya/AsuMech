@@ -20,7 +20,7 @@ public sealed class DsrP3NidhoggAi(DsrP3NidhoggAi.Layout layout = DsrP3NidhoggAi
         _ => "OCE (Easthogg)",
     };
 
-    public DsrWaymarks Waymarks => layout == Layout.Oce ? DsrWaymarks.Oce : DsrWaymarks.Naur;
+    public DsrWaymarks Waymarks => layout switch { Layout.Oce => DsrWaymarks.Oce, Layout.Lpdu => DsrWaymarks.Lpdu, _ => DsrWaymarks.Naur };
 
     private bool ArrowsFaceWest => layout == Layout.Naur;
     private (PartyRole Anchor, PartyRole Partner)[] FourTowerPairs => layout == Layout.Oce ? OceFourTowerPairs : NaurFourTowerPairs;

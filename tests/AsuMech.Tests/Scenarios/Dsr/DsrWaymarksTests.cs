@@ -22,4 +22,29 @@ public class DsrWaymarksTests
         foreach (var mark in DsrConstants.OceWaymarks)
             Assert.That(new System.Numerics.Vector2(mark.Offset.X, mark.Offset.Z).Length(), Is.InRange(19f, 20.5f), mark.Slot.ToString());
     }
+
+    [Test]
+    public void EveryLpduStratPutsDownTheLpduLayouts()
+    {
+        AsuMech.Scenarios.IScenario[] phases =
+        [
+            new AsuMech.Scenarios.Dsr.P1Knights.DsrP1KnightsScenario(), new AsuMech.Scenarios.Dsr.P2Thordan.DsrP2ThordanScenario(),
+            new DsrP3NidhoggScenario(), new AsuMech.Scenarios.Dsr.P4Eyes.DsrP4EyesScenario(), new AsuMech.Scenarios.Dsr.P5Wrath.DsrP5WrathScenario(),
+            new AsuMech.Scenarios.Dsr.P5Death.DsrP5DeathScenario(), new AsuMech.Scenarios.Dsr.P6DoubleDragons.DsrP6DoubleDragonsScenario(),
+            new AsuMech.Scenarios.Dsr.P7DragonKing.DsrP7DragonKingScenario(),
+        ];
+        foreach (var phase in phases)
+        {
+            var lpdu = phase.AiStrats.Select((s, i) => (s, i)).Single(p => p.s.Name.StartsWith("LPDU")).i;
+            Assert.That(DsrWaymarks.Of(phase.AiStrats, lpdu), Is.SameAs(DsrWaymarks.Lpdu), phase.Name);
+        }
+        Assert.That(DsrWaymarks.Lpdu.Knights, Is.EqualTo(DsrConstants.Phase1Waymarks));
+    }
+
+    [Test]
+    public void LpduWallWaymarksSitOnTheWall()
+    {
+        foreach (var mark in DsrConstants.LpduWaymarks)
+            Assert.That(new System.Numerics.Vector2(mark.Offset.X, mark.Offset.Z).Length(), Is.InRange(18.5f, 20f), mark.Slot.ToString());
+    }
 }

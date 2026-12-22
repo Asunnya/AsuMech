@@ -16,7 +16,7 @@
       "key": {
         "cls": "DsrP2ThordanAi",
         "time": 0.3,
-        "line": 56
+        "line": 73
       },
       "title": "Thordan north, party south",
       "cue": "King Thordan appears",
@@ -33,7 +33,7 @@
       "key": {
         "cls": "DsrP2ThordanAi",
         "time": 14,
-        "line": 57
+        "line": 74
       },
       "title": "Fan out of the Mercy cones",
       "cue": "King Thordan appears",
@@ -50,7 +50,7 @@
       "key": {
         "cls": "DsrP2ThordanAi",
         "time": 16.2,
-        "line": 58
+        "line": 75
       },
       "title": "Main tank back north",
       "cue": "Ascalon's Mercy Concealed resolves",
@@ -67,7 +67,7 @@
       "key": {
         "cls": "DsrP2ThordanAi",
         "time": 37.4,
-        "line": 60
+        "line": 77
       },
       "title": "Spread on the safe line",
       "rule": "Spread on the safe line, the one no knight dashes along: light party 1 at the numbered end, light party 2 at the lettered end. Healers on the line at the wall, tanks in front of them, melee a little to the healer's left and ranged to the right (facing in).",
@@ -87,7 +87,7 @@
         "cls": "DsrP2ThordanAi",
         "from": 45.6,
         "to": 49.19,
-        "line": 66
+        "line": 118
       },
       "title": "Step into the quake ring",
       "cue": "Lightning Storm hits you",
@@ -99,7 +99,7 @@
       "key": {
         "cls": "DsrP2ThordanAi",
         "time": 45.6,
-        "line": 68
+        "line": 120
       },
       "title": "After Lightning Storm hits you",
       "tolerance": 2,
@@ -109,7 +109,7 @@
       "key": {
         "cls": "DsrP2ThordanAi",
         "time": 50.18,
-        "line": 69
+        "line": 121
       },
       "title": "After Lightning Resistance Down II on you",
       "cue": "Lightning Resistance Down II on you",
@@ -121,7 +121,7 @@
       "key": {
         "cls": "DsrP2ThordanAi",
         "time": 52.05,
-        "line": 70
+        "line": 122
       },
       "title": "Leave the outer ring",
       "rule": "If you're still out past the last quake ring, walk straight in to about 14m from the centre once it has gone off.",
@@ -132,7 +132,7 @@
       "key": {
         "cls": "DsrP2ThordanAi",
         "time": 53,
-        "line": 72
+        "line": 81
       },
       "title": "After a marker lands on you",
       "cue": "A marker lands on you",
@@ -152,7 +152,7 @@
       "key": {
         "cls": "DsrP2ThordanAi",
         "time": 56.95,
-        "line": 73
+        "line": 82
       },
       "title": "Tanks take the tethers",
       "cue": "A tether lands on another player",
@@ -164,7 +164,7 @@
       "key": {
         "cls": "DsrP2ThordanAi",
         "time": 57.7,
-        "line": 74
+        "line": 83
       },
       "title": "Tanks cross the tethers to Thordan",
       "cue": "A tether lands on you",
@@ -176,7 +176,7 @@
       "key": {
         "cls": "DsrP2ThordanAi",
         "time": 62,
-        "line": 75
+        "line": 84
       },
       "title": "Soak the towers",
       "cue": "the Dragon's Rage resolves",
@@ -188,7 +188,7 @@
       "key": {
         "cls": "DsrP2ThordanAi",
         "time": 68.05,
-        "line": 76
+        "line": 85
       },
       "title": "Tanks south and west, party north",
       "cue": "Holy Bladedance hits you",
@@ -208,7 +208,7 @@
       "key": {
         "cls": "DsrP2ThordanAi",
         "time": 106.47,
-        "line": 78
+        "line": 87
       },
       "title": "Plunge groups on the wall",
       "cue": "A marker lands on another player",
@@ -221,7 +221,7 @@
         "cls": "DsrP2ThordanAi",
         "from": 117.39,
         "to": 118.64,
-        "line": 80
+        "line": 89
       },
       "title": "Dodge into the exploded orb",
       "cue": "Bright Flare resolves",
@@ -233,7 +233,7 @@
       "key": {
         "cls": "DsrP2ThordanAi",
         "time": 120.77,
-        "line": 82
+        "line": 91
       },
       "title": "Meteor pairs on the cardinals",
       "cue": "Sacred Sever hits you",
@@ -245,7 +245,7 @@
       "key": {
         "cls": "DsrP2ThordanAi",
         "time": 132.57,
-        "line": 83
+        "line": 92
       },
       "title": "Soak the first towers",
       "cue": "Ice Resistance Down II on you",
@@ -257,7 +257,7 @@
       "key": {
         "cls": "DsrP2ThordanAi",
         "time": 136.67,
-        "line": 84
+        "line": 93
       },
       "title": "Wait for the second towers",
       "cue": "Ice Resistance Down II on you",
@@ -270,7 +270,7 @@
         "cls": "DsrP2ThordanAi",
         "from": 137.02,
         "to": 144.15001,
-        "line": 89
+        "line": 98
       },
       "title": "Meteors sweep clockwise",
       "cue": "Ice Resistance Down II on you",
@@ -282,7 +282,7 @@
       "key": {
         "cls": "DsrP2ThordanAi",
         "time": 138.87,
-        "line": 85
+        "line": 94
       },
       "title": "Line up for the knockback",
       "cue": "Ice Resistance Down II on you",
@@ -294,7 +294,7 @@
       "key": {
         "cls": "DsrP2ThordanAi",
         "time": 145.58,
-        "line": 91
+        "line": 101
       },
       "title": "Meteors to the opposite cardinal",
       "cue": "holy comet appears",
@@ -306,7 +306,7 @@
       "key": {
         "cls": "DsrP2ThordanAi",
         "time": 148.47,
-        "line": 92
+        "line": 102
       },
       "title": "After Conviction resolves",
       "tolerance": 2.5,
@@ -316,7 +316,7 @@
       "key": {
         "cls": "DsrP2ThordanAi",
         "time": 150.67,
-        "line": 94
+        "line": 104
       },
       "title": "Stack for Ultimate End",
       "cue": "Conviction resolves",
@@ -333,7 +333,7 @@
       "key": {
         "cls": "DsrP2ThordanAi",
         "time": 177.42,
-        "line": 95
+        "line": 105
       },
       "title": "Stack behind Thordan",
       "cue": "Broad Swing cast starts",
@@ -345,7 +345,7 @@
       "key": {
         "cls": "DsrP2ThordanAi",
         "time": 181.12,
-        "line": 96
+        "line": 106
       },
       "title": "Dodge into the first slash",
       "cue": "Broad Swing resolves",
@@ -357,7 +357,7 @@
       "key": {
         "cls": "DsrP2ThordanAi",
         "time": 185.82,
-        "line": 97
+        "line": 107
       },
       "title": "Stack behind Thordan again",
       "cue": "Broad Swing cast starts",
@@ -369,7 +369,7 @@
       "key": {
         "cls": "DsrP2ThordanAi",
         "time": 189.52,
-        "line": 98
+        "line": 108
       },
       "title": "Dodge into the first slash again",
       "cue": "Broad Swing resolves",

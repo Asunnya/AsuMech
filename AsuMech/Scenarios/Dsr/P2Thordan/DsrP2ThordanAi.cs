@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using System.Numerics;
 using AsuMech.Core.Game.Ai;
@@ -8,18 +9,29 @@ using static AsuMech.Scenarios.Dsr.DsrConstants;
 
 namespace AsuMech.Scenarios.Dsr.P2Thordan;
 
-public sealed class DsrP2ThordanAi(bool oce = false) : IScenarioAi<DsrP2ThordanState>, IDsrStrat
+public sealed class DsrP2ThordanAi(DsrStrat strat = DsrStrat.Naur) : IScenarioAi<DsrP2ThordanState>, IDsrStrat
 {
-    public string Name => oce ? "OCE (PF)" : "NAUR (PF)";
+    public string Name => strat switch
+    {
+        DsrStrat.Oce => "OCE (PF)",
+        DsrStrat.Lpdu => "LPDU (PF)",
+        _ => "NAUR (PF)",
+    };
 
-    public DsrWaymarks Waymarks => oce ? DsrWaymarks.Oce : DsrWaymarks.Naur;
+    public DsrWaymarks Waymarks => DsrWaymarks.For(strat);
+
+    private bool Lpdu => strat == DsrStrat.Lpdu;
 
     private const float WardMercyDodgeDegrees = 55f;
     private const float OuterRingDodgeDegrees = 32f;
     private const float HeavyImpactRingWidth = 6f;
     private const float MinSpreadDistanceFromGuerrique = 6.5f;
     private const float TankSpreadRadius = 11.8f;
-    private const float FarHealerRadius = 14.4f;
+    private const float HealerInsideTankRadius = 13f;
+    private const float FarSupportRadius = 14.4f;
+    private const float MercyBaitRadius = 3f;
+    private const float MercyBaitSpacing = 0.4f;
+    private const float AfterMercyRadius = 5f;
     private const float DpsSpreadRadius = 19.5f;
     private const float DpsSpreadDegrees = 16f;
     private const float WallRadius = 20f;
@@ -35,6 +47,8 @@ public sealed class DsrP2ThordanAi(bool oce = false) : IScenarioAi<DsrP2ThordanS
     private const float MeteorPairOffset = 0.7f;
     private const float MeteorSweepRadius = 19f;
     private const float MeteorSweepDegrees = 130f;
+    private const float EvenPaceToTheOppositeCardinal = 0.68f;
+    private const float OneMoreSweepStep = 7f / 6f;
     private const float KnockbackRideRadius = 2.3f;
     private const float InnerTowerStandRadius = 4.5f;
     private const float OuterSecondTowerStandRadius = 19.5f;
@@ -43,6 +57,9 @@ public sealed class DsrP2ThordanAi(bool oce = false) : IScenarioAi<DsrP2ThordanS
     private const float BroadSwingDodgeDistance = 4f;
     private const float BehindThordanDistance = 2.5f;
     private const float TetherGrabDistance = 1.5f;
+    private const float LpduTetherGrabDistance = 4.5f;
+    private const float LpduTankWaitBearing = 95f;
+    private const float LpduTankWaitRadius = 6.3f;
 
     private DsrP2ThordanState state = null!;
     private SimWorld world = null!;
@@ -58,20 +75,12 @@ public sealed class DsrP2ThordanAi(bool oce = false) : IScenarioAi<DsrP2ThordanS
         ai.Move(16.2f, () => AiMove.Create(Only(PartyRole.MainTank, MainTankNorthPartySouth[0])).NaturalOrder());
 
         ai.Move(37.4f, () => AiMove.Create(LightPartiesSpreadOnSafeLine()).NaturalOrder(), jitter: 0f);
-        foreach (var role in Enum.GetValues<PartyRole>())
-        {
-            var wave = HeavyImpactWave(SpreadSpot(role));
-            if (wave == HeavyImpactWaves.Length - 1) continue;
-            var stepIn = MathF.Max(HeavyImpactWaves[wave - 1] + 0.05f, AfterLightningStorm);
-            ai.Move(stepIn, () => AiMove.Create(Only(role, StepIntoFiredRing(role, wave))).NaturalOrder(), jitter: 0f, sprint: true);
-        }
-        ai.Move(AfterLightningStorm, () => AiMove.Create(FarHealersMoveUpTowardsTheirTank()).NaturalOrder(), jitter: 0f);
-        ai.Move(50.18f, () => AiMove.Create(DodgeWardMercy()).NaturalOrder(), jitter: 0f, sprint: true);
-        ai.Move(52.05f, () => AiMove.Create(LeaveOuterRing()).NaturalOrder(), jitter: 0f, sprint: true);
+        if (Lpdu) LightPartiesWalkInOnTheSafeLineThenRotate(ai);
+        else StepThroughTheRingsFromTheSpread(ai);
 
         ai.Move(53.0f, () => AiMove.Create(TanksUnderKnightsDefamationsOutStackUnderThordan()).NaturalOrder(), sprint: true);
         ai.Move(56.95f, () => AiMove.Create(TanksStepIntoTheirTethers()).NaturalOrder(), jitter: 0f, sprint: true);
-        ai.Move(57.7f, () => AiMove.Create(TanksCrossTethersToThordan()).NaturalOrder(), jitter: 0f, sprint: true);
+        ai.Move(Lpdu ? 57.3f : 57.7f, () => AiMove.Create(TanksCrossTethersToThordan()).NaturalOrder(), jitter: 0f, sprint: true);
         ai.Move(62.0f, () => AiMove.Create(SoakTowers()).NaturalOrder(), jitter: 0.1f);
         ai.Move(68.05f, () => AiMove.Create(TanksSouthPartyNorthOfThordan()).NaturalOrder());
 
@@ -88,7 +97,8 @@ public sealed class DsrP2ThordanAi(bool oce = false) : IScenarioAi<DsrP2ThordanS
             var fraction = (float)step / (HolyCometDrops.Length - 1);
             ai.Move(HolyCometDrops[step - 1] + 0.05f, () => AiMove.Create(MeteorsSweepClockwise(fraction)).NaturalOrder(), jitter: 0f, sprint: true);
         }
-        ai.Move(HolyCometDrops[^1] + 0.05f, () => AiMove.Create(MeteorsFollowTheWallToTheOppositeCardinal()).NaturalOrder(), jitter: 0f, sprint: true);
+        if (Lpdu) ai.Move(HolyCometDrops[^1] + 0.05f, () => AiMove.Create(MeteorsSweepClockwise(OneMoreSweepStep)).NaturalOrder(), jitter: 0f, sprint: true);
+        ai.Move(HolyCometDrops[^1] + (Lpdu ? 1.5f : 0.05f), () => AiMove.Create(MeteorsFollowTheWallToTheOppositeCardinal()).NaturalOrder(), jitter: 0f, sprint: true);
         ai.Move(148.47f, () => AiMove.Create(MeteorsToSecondTowers()).NaturalOrder(), jitter: 0f);
 
         ai.Move(150.67f, () => AiMove.Create(StackSouthOfUltimateEndThordan()).NaturalOrder());
@@ -97,6 +107,48 @@ public sealed class DsrP2ThordanAi(bool oce = false) : IScenarioAi<DsrP2ThordanS
         ai.Move(185.82f, () => AiMove.Create(StackBehindThordan(1)).NaturalOrder(), jitter: 0f, sprint: true);
         ai.Move(189.52f, () => AiMove.Create(DodgeIntoFirstBroadSwing(1)).NaturalOrder(), jitter: 0f);
     }
+
+    private void StepThroughTheRingsFromTheSpread(AiManager ai)
+    {
+        foreach (var role in Enum.GetValues<PartyRole>())
+        {
+            var wave = HeavyImpactWave(SpreadSpot(role));
+            if (wave == HeavyImpactWaves.Length - 1) continue;
+            var stepIn = MathF.Max(HeavyImpactWaves[wave - 1] + 0.05f, AfterLightningStorm);
+            ai.Move(stepIn, () => AiMove.Create(Only(role, StepIntoFiredRing(role, wave))).NaturalOrder(), jitter: 0f, sprint: true);
+        }
+        ai.Move(AfterLightningStorm, () => AiMove.Create(FarSupportsMoveUpTowardsTheirPartner()).NaturalOrder(), jitter: 0f);
+        ai.Move(50.18f, () => AiMove.Create(DodgeWardMercy()).NaturalOrder(), jitter: 0f, sprint: true);
+        ai.Move(52.05f, () => AiMove.Create(LeaveOuterRing()).NaturalOrder(), jitter: 0f, sprint: true);
+    }
+
+    private void LightPartiesWalkInOnTheSafeLineThenRotate(AiManager ai)
+    {
+        ai.Move(AfterLightningStorm, () => AiMove.Create(WaitOutsideTheSecondRing()).NaturalOrder(), jitter: 0f, sprint: true);
+        ai.Move(HeavyImpactWaves[1] + 0.05f, () => AiMove.Create(BaitMercyOnTheSafeLine()).NaturalOrder(), jitter: 0f, sprint: true);
+        ai.Move(50.25f, () => AiMove.Create(RotateClockwiseOutOfTheMercyCones()).NaturalOrder(), jitter: 0f, sprint: true);
+    }
+
+    private Vector2 MercyBaitSpot(PartyRole role, float rotated, float radius) =>
+        Flat(AtBearing(state.SpreadSideBearing(role) + rotated, radius + MercyBaitSpacing * ((int)role / 2)));
+
+    private Vector2?[] BaitMercyOnTheSafeLine() =>
+        Enum.GetValues<PartyRole>().Select(role => (Vector2?)MercyBaitSpot(role, 0f, MercyBaitRadius)).ToArray();
+
+    private Vector2?[] RotateClockwiseOutOfTheMercyCones() =>
+        Enum.GetValues<PartyRole>().Select(role => (Vector2?)MercyBaitSpot(role, WardMercyDodgeDegrees, AfterMercyRadius)).ToArray();
+
+    private Vector2?[] WaitOutsideTheSecondRing() =>
+        Enum.GetValues<PartyRole>().Select(role =>
+        {
+            var spread = SpreadSpot(role);
+            var bait = MercyBaitSpot(role, 0f, MercyBaitRadius);
+            if (Vector2.Distance(spread, Guerrique) < 2f * HeavyImpactRingWidth) return (Vector2?)bait;
+            var spot = spread;
+            var step = Vector2.Normalize(bait - spread) * 0.5f;
+            while (Vector2.Distance(spot + step, Guerrique) > 2f * HeavyImpactRingWidth + 1f && Vector2.Distance(spot, bait) > 1f) spot += step;
+            return spot;
+        }).ToArray();
 
     private static Vector2 Tangential(float bearing, float offset)
     {
@@ -108,12 +160,21 @@ public sealed class DsrP2ThordanAi(bool oce = false) : IScenarioAi<DsrP2ThordanS
     {
         var spots = new Vector2?[8];
         var sign = state.SanctitySign;
-        PlaceGroup(spots, state.AwayGroup, state.DarkKnightBearing + 180f + sign * offsetDegrees);
-        PlaceGroup(spots, state.BehindGroup, state.DarkKnightBearing + sign * offsetDegrees);
+        var away = Lpdu ? LightPartyOneAwaySwappingByRole(state.FirstPlungeTarget, state.SecondPlungeTarget) : state.AwayGroup;
+        PlaceGroup(spots, away, state.DarkKnightBearing + 180f + sign * offsetDegrees);
+        PlaceGroup(spots, Enum.GetValues<PartyRole>().Except(away).ToList(), state.DarkKnightBearing + sign * offsetDegrees);
         return spots;
     }
 
-    private static void PlaceGroup(Vector2?[] spots, System.Collections.Generic.IReadOnlyList<PartyRole> group, float bearing)
+    public static IReadOnlyList<PartyRole> LightPartyOneAwaySwappingByRole(PartyRole oneSword, PartyRole twoSwords)
+    {
+        var away = DsrP2ThordanState.LightPartyOne.ToHashSet();
+        if (away.Add(oneSword)) away.Remove(DsrP2ThordanState.Partner(oneSword));
+        if (away.Remove(twoSwords)) away.Add(DsrP2ThordanState.Partner(twoSwords));
+        return away.Order().ToList();
+    }
+
+    private static void PlaceGroup(Vector2?[] spots, IReadOnlyList<PartyRole> group, float bearing)
     {
         float[] offsets = [-1.2f, -0.4f, 0.4f, 1.2f];
         for (var i = 0; i < group.Count; i++)
@@ -194,7 +255,7 @@ public sealed class DsrP2ThordanAi(bool oce = false) : IScenarioAi<DsrP2ThordanS
         {
             var cardinal = cardinals[role];
             var start = cardinal + (DsrP2ThordanState.Normalize(towers[role].Bearing - cardinal + 180f) - 180f);
-            var end = cardinal + MeteorSweepDegrees;
+            var end = Lpdu ? start + (cardinal + 180f - start) * EvenPaceToTheOppositeCardinal : cardinal + MeteorSweepDegrees;
             spots[(int)role] = Flat(AtBearing(start + (end - start) * fraction, MeteorSweepRadius));
         }
         return spots;
@@ -240,15 +301,19 @@ public sealed class DsrP2ThordanAi(bool oce = false) : IScenarioAi<DsrP2ThordanS
     private Vector2?[] TanksStepIntoTheirTethers()
     {
         var spots = new Vector2?[8];
-        (PartyRole Tank, float KnightBearing)[] tanks = [(PartyRole.MainTank, state.AdelphelBearing), (PartyRole.OffTank, state.JanlenouxBearing)];
+        (PartyRole Tank, float KnightBearing)[] tanks = [(AdelphelTank, state.AdelphelBearing), (JanlenouxTank, state.JanlenouxBearing)];
         for (var i = 0; i < tanks.Length; i++)
         {
             var knight = Flat(AtBearing(tanks[i].KnightBearing, DsrP2ThordanState.GuideKnightRadius));
             if (world.Party.Get(state.ShieldBashTethers[i]) is not { } holder) continue;
-            spots[(int)tanks[i].Tank] = knight + Vector2.Normalize(Flat(holder.Position) - knight) * TetherGrabDistance;
+            spots[(int)tanks[i].Tank] = knight + Vector2.Normalize(Flat(holder.Position) - knight) * (Lpdu ? LpduTetherGrabDistance : TetherGrabDistance);
         }
         return spots;
     }
+
+    private PartyRole AdelphelTank => Lpdu ? PartyRole.OffTank : PartyRole.MainTank;
+
+    private PartyRole JanlenouxTank => Lpdu ? PartyRole.MainTank : PartyRole.OffTank;
 
     private static readonly Vector2[] MainTankNorthPartySouth =
     [
@@ -313,16 +378,16 @@ public sealed class DsrP2ThordanAi(bool oce = false) : IScenarioAi<DsrP2ThordanS
         _ => 0f,
     };
 
+    private bool StandsInside(PartyRole role) => Lpdu
+        ? role is PartyRole.RegenHealer or PartyRole.ShieldHealer
+        : role is PartyRole.MainTank or PartyRole.OffTank;
+
     private Vector2 SpreadSpot(PartyRole role)
     {
         var side = state.SpreadSideBearing(role);
-        var tankRadius = TankSpreadRadius;
-        while (Vector2.Distance(Flat(AtBearing(side, tankRadius)), Guerrique) < MinSpreadDistanceFromGuerrique) tankRadius += 0.5f;
-        var radius = role switch
-        {
-            PartyRole.MainTank or PartyRole.OffTank => tankRadius,
-            _ => DpsSpreadRadius,
-        };
+        var innerRadius = Lpdu ? HealerInsideTankRadius : TankSpreadRadius;
+        while (Vector2.Distance(Flat(AtBearing(side, innerRadius)), Guerrique) < MinSpreadDistanceFromGuerrique) innerRadius += 0.5f;
+        var radius = StandsInside(role) ? innerRadius : DpsSpreadRadius;
         return Flat(AtBearing(side + SpreadDegreesFromLine(role), radius));
     }
 
@@ -344,11 +409,11 @@ public sealed class DsrP2ThordanAi(bool oce = false) : IScenarioAi<DsrP2ThordanS
 
     private bool StillOutsideLastRing(PartyRole role) => HeavyImpactWave(SpreadSpot(role)) == HeavyImpactWaves.Length - 1;
 
-    private Vector2?[] FarHealersMoveUpTowardsTheirTank()
+    private Vector2?[] FarSupportsMoveUpTowardsTheirPartner()
     {
         var spots = new Vector2?[8];
-        foreach (var healer in new[] { PartyRole.RegenHealer, PartyRole.ShieldHealer }.Where(StillOutsideLastRing))
-            spots[(int)healer] = Flat(AtBearing(state.SpreadSideBearing(healer), FarHealerRadius));
+        foreach (var support in Enum.GetValues<PartyRole>().Where(DsrP2ThordanState.IsSupport).Where(StillOutsideLastRing))
+            spots[(int)support] = Flat(AtBearing(state.SpreadSideBearing(support), FarSupportRadius));
         return spots;
     }
 
@@ -395,8 +460,8 @@ public sealed class DsrP2ThordanAi(bool oce = false) : IScenarioAi<DsrP2ThordanS
     private Vector2?[] TanksUnderKnightsDefamationsOutStackUnderThordan()
     {
         var spots = new Vector2?[8];
-        spots[(int)PartyRole.MainTank] = Flat(AtBearing(state.AdelphelBearing, TankTetherStartRadius));
-        spots[(int)PartyRole.OffTank] = Flat(AtBearing(state.JanlenouxBearing, TankTetherStartRadius));
+        spots[(int)AdelphelTank] = Lpdu ? Flat(state.RelativeToThordan(LpduTankWaitBearing, LpduTankWaitRadius)) : Flat(AtBearing(state.AdelphelBearing, TankTetherStartRadius));
+        spots[(int)JanlenouxTank] = Lpdu ? Flat(state.RelativeToThordan(-LpduTankWaitBearing, LpduTankWaitRadius)) : Flat(AtBearing(state.JanlenouxBearing, TankTetherStartRadius));
         for (var i = 0; i < state.Defamations.Count; i++)
             spots[(int)state.Defamations[i]] = Flat(state.RelativeToThordan(DsrP2ThordanState.DefamationSpotBearings[i], WallRadius));
         for (var i = 0; i < state.Stackers.Count; i++)
@@ -407,8 +472,8 @@ public sealed class DsrP2ThordanAi(bool oce = false) : IScenarioAi<DsrP2ThordanS
     private Vector2?[] TanksCrossTethersToThordan()
     {
         var spots = new Vector2?[8];
-        spots[(int)PartyRole.MainTank] = Flat(state.RelativeToThordan(-TankBesideThordanDegrees, WallRadius));
-        spots[(int)PartyRole.OffTank] = Flat(state.RelativeToThordan(TankBesideThordanDegrees, WallRadius));
+        spots[(int)AdelphelTank] = Flat(state.RelativeToThordan(-TankBesideThordanDegrees, WallRadius));
+        spots[(int)JanlenouxTank] = Flat(state.RelativeToThordan(TankBesideThordanDegrees, WallRadius));
         return spots;
     }
 

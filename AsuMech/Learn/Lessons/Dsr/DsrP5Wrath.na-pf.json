@@ -12,7 +12,7 @@
       "key": {
         "cls": "DsrP5WrathAi",
         "time": 0.3,
-        "line": 51
+        "line": 56
       },
       "title": "After King Thordan appears",
       "cue": "King Thordan appears",
@@ -29,7 +29,7 @@
       "key": {
         "cls": "DsrP5WrathAi",
         "time": 29.4,
-        "line": 52
+        "line": 57
       },
       "title": "After Wrath of the Heavens cast starts",
       "cue": "Wrath of the Heavens cast starts",
@@ -41,7 +41,7 @@
       "key": {
         "cls": "DsrP5WrathAi",
         "time": 39.1,
-        "line": 53
+        "line": 58
       },
       "title": "Spread for the tethers, defamation and twisters",
       "cue": "A tether lands on you",
@@ -53,7 +53,7 @@
       "key": {
         "cls": "DsrP5WrathAi",
         "time": 45.15,
-        "line": 54
+        "line": 59
       },
       "title": "Spread for the proteans",
       "cue": "Skyward Leap hits you",
@@ -66,7 +66,7 @@
         "cls": "DsrP5WrathAi",
         "from": 51.32,
         "to": 55.859997,
-        "line": 61
+        "line": 66
       },
       "title": "Bait the eruptions",
       "cue": "Altar Flare eruption cast on you",
@@ -79,7 +79,7 @@
         "cls": "DsrP5WrathAi",
         "from": 51.359997,
         "to": 56,
-        "line": 67
+        "line": 72
       },
       "title": "Bait Liquid Heaven",
       "cue": "Liquid Heaven hits you",
@@ -91,7 +91,7 @@
       "key": {
         "cls": "DsrP5WrathAi",
         "time": 51.4,
-        "line": 55
+        "line": 60
       },
       "title": "Gather in the middle after the proteans",
       "cue": "Liquid Heaven resolves",
@@ -103,7 +103,7 @@
       "key": {
         "cls": "DsrP5WrathAi",
         "time": 52.300003,
-        "line": 56
+        "line": 61
       },
       "title": "Divebomb target back to the middle",
       "cue": "A marker lands on you",
@@ -115,7 +115,7 @@
       "key": {
         "cls": "DsrP5WrathAi",
         "time": 56.1,
-        "line": 69
+        "line": 74
       },
       "title": "Go under the warrior",
       "cue": "Liquid Heaven resolves",
@@ -127,7 +127,7 @@
       "key": {
         "cls": "DsrP5WrathAi",
         "time": 58.84,
-        "line": 70
+        "line": 75
       },
       "title": "Lightning back to the group",
       "cue": "Chain Lightning hits you",
@@ -139,7 +139,7 @@
       "key": {
         "cls": "DsrP5WrathAi",
         "time": 66.1,
-        "line": 71
+        "line": 76
       },
       "title": "Tank Thordan across from the party",
       "cue": "Ancient Quaga resolves",

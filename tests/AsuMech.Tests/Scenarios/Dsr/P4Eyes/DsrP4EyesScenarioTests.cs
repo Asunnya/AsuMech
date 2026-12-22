@@ -102,4 +102,35 @@ public class DsrP4EyesScenarioTests
         Assert.That(run.Passed, run.ToString());
         Assert.That(checkedAt, Is.EqualTo(2));
     }
+
+    // First dives on H1 north-east and the caster south-west, or on both healers in the east: LPDU's
+    // light party 1 replaces the north one, the snake starts west and then south.
+    [TestCase(0, 0, 3, false)]
+    [TestCase(2, 0, 3, true)]
+    [TestCase(0, 0, 1, false)]
+    [TestCase(2, 0, 1, true)]
+    public void LpduMainTankReplacesTheNorthDive(int strat, int first, int second, bool mainTankNorth)
+    {
+        var seen = false;
+        var run = ScenarioRun.Execute(typeof(DsrP4EyesScenario), strat, 2, new ScenarioRunOptions
+        {
+            PlayerRole = MeleeDpsB,
+            Overrides = o =>
+            {
+                RightColours((DsrP4EyesStateOverrides)o);
+                ((DsrP4EyesStateOverrides)o).DivePicks = [(first, second), (0, 1), (0, 1), (0, 1)];
+            },
+            Probe = p =>
+            {
+                if (!p.Crossed(DsrP4EyesScenario.DiveTimes[1] - 0.2f)) return;
+                seen = true;
+                Assert.That(p.Member(MainTank)!.Position.Z < p.Member(OffTank)!.Position.Z, Is.EqualTo(mainTankNorth));
+                if (strat == 2)
+                    foreach (var tank in new[] { MainTank, OffTank })
+                        Assert.That(p.Member(tank)!.Position.X, Is.GreaterThan(-12f), "the LPDU corners hug the blue eye");
+            },
+        });
+        Assert.That(run.Passed, run.ToString());
+        Assert.That(seen, Is.True);
+    }
 }

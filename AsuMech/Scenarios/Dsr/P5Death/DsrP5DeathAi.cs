@@ -10,17 +10,24 @@ using static AsuMech.Scenarios.Dsr.DsrConstants;
 
 namespace AsuMech.Scenarios.Dsr.P5Death;
 
-public sealed class DsrP5DeathAi(bool oce = false) : IScenarioAi<DsrP5DeathState>, IDsrStrat
+public sealed class DsrP5DeathAi(DsrStrat strat = DsrStrat.Naur) : IScenarioAi<DsrP5DeathState>, IDsrStrat
 {
-    public string Name => oce ? "OCE (conga, dooms south)" : "NAUR (conga, dooms anchor)";
+    public string Name => strat switch
+    {
+        DsrStrat.Oce => "OCE (conga, dooms south)",
+        DsrStrat.Lpdu => "LPDU (conga, dooms north)",
+        _ => "NAUR (conga, dooms anchor)",
+    };
 
-    public DsrWaymarks Waymarks => oce ? DsrWaymarks.Oce : DsrWaymarks.Naur;
+    public DsrWaymarks Waymarks => DsrWaymarks.For(strat);
 
     private const float D = DsrP5DeathScenario.Death;
     private static readonly PartyRole[] RoleCongaLine =
         [PartyRole.RegenHealer, PartyRole.MeleeDpsA, PartyRole.PhysRangedDps, PartyRole.MainTank, PartyRole.OffTank, PartyRole.CasterDps, PartyRole.MeleeDpsB, PartyRole.ShieldHealer];
     private static readonly PartyRole[] OceCongaLine =
         [PartyRole.RegenHealer, PartyRole.MainTank, PartyRole.PhysRangedDps, PartyRole.MeleeDpsA, PartyRole.MeleeDpsB, PartyRole.CasterDps, PartyRole.OffTank, PartyRole.ShieldHealer];
+    private static readonly PartyRole[] LpduCongaLine =
+        [PartyRole.MeleeDpsA, PartyRole.OffTank, PartyRole.RegenHealer, PartyRole.MainTank, PartyRole.MeleeDpsB, PartyRole.CasterDps, PartyRole.ShieldHealer, PartyRole.PhysRangedDps];
     private const float CongaSpacing = 1.5f;
     private const float CongaLineA = -2f;
     private const float StepAside = 1.5f;
@@ -31,6 +38,13 @@ public sealed class DsrP5DeathAi(bool oce = false) : IScenarioAi<DsrP5DeathState
     private const float OuterDoomAnchorRadius = 4f;
     private const float AnchorRadius = 2.5f;
 
+    private PartyRole[] StratCongaLine => strat switch
+    {
+        DsrStrat.Oce => OceCongaLine,
+        DsrStrat.Lpdu => LpduCongaLine,
+        _ => RoleCongaLine,
+    };
+
     private DsrP5DeathState state = null!;
     private SimWorld world = null!;
     private PartyRole[] CongaLine = RoleCongaLine;
@@ -39,7 +53,7 @@ public sealed class DsrP5DeathAi(bool oce = false) : IScenarioAi<DsrP5DeathState
     {
         state = stateParam;
         world = worldParam;
-        CongaLine = CongaLineWithThePlayerAt(state.PlayerCongaSlot, world.Party.PlayerRole, oce ? OceCongaLine : RoleCongaLine);
+        CongaLine = CongaLineWithThePlayerAt(state.PlayerCongaSlot, world.Party.PlayerRole, StratCongaLine);
         var ai = new AiManager(world);
 
         ai.Move(0.3f, () => AiMove.Create(MainTankSouthPartyNorth()).NaturalOrder());
@@ -96,7 +110,7 @@ public sealed class DsrP5DeathAi(bool oce = false) : IScenarioAi<DsrP5DeathState
 
     private List<PartyRole> NonDoomsInLine => CongaLine.Where(r => !state.IsDoomed(r)).ToList();
 
-    private bool DoomsNorth => !oce;
+    private bool DoomsNorth => strat != DsrStrat.Oce;
 
     private List<PartyRole> NorthHalf => DoomsNorth ? DoomsInLine : NonDoomsInLine;
 
@@ -156,7 +170,7 @@ public sealed class DsrP5DeathAi(bool oce = false) : IScenarioAi<DsrP5DeathState
         var spots = new Vector2?[8];
         var south = SouthHalf;
         for (var i = 0; i < south.Count; i++)
-            if (!IsOuter(i)) spots[(int)south[i]] = Local(-12f, Side(i) * 10f);
+            if (!IsOuter(i)) spots[(int)south[i]] = strat == DsrStrat.Lpdu ? BesideThordan(i) : Local(-12f, Side(i) * 10f);
         return spots;
     }
 
@@ -175,9 +189,11 @@ public sealed class DsrP5DeathAi(bool oce = false) : IScenarioAi<DsrP5DeathState
             spots[(int)dooms[i]] = WarriorFrame(IsOuter(i) ? OuterDoomAnchorRadius : AnchorRadius, DoomAnchorBearing(dooms[i]));
         var nonDooms = NonDoomsInLine;
         for (var i = 0; i < nonDooms.Count; i++)
-            spots[(int)nonDooms[i]] = Local(0.5f * (i - 1.5f), 0f);
+            spots[(int)nonDooms[i]] = BesideThordan(i);
         return spots;
     }
+
+    private Vector2 BesideThordan(int indexInFour) => Local(0.5f * (indexInFour - 1.5f), 0f);
 
     private Vector2?[] TakeSymbolSpots()
     {

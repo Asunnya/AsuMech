@@ -116,4 +116,41 @@ public class DsrP5DeathScenarioTests
         Assert.That(run.Passed, run.ToString());
         Assert.That(checkedSpread && checkedAnchor, Is.True);
     }
+
+    // LPDU line M1 OT H1 MT M2 C H2 R: of the dooms M1 OT MT M2, OT and MT take the north intercardinals and
+    // are knocked south into the puddles.
+    [Test]
+    public void LpduDoomsSpreadNorthFromTheirOwnLine()
+    {
+        var seen = 0;
+        var run = ScenarioRun.Execute(typeof(DsrP5DeathScenario), 2, 3, new ScenarioRunOptions
+        {
+            PlayerRole = CasterDps,
+            Overrides = o => Pinned((DsrP5DeathStateOverrides)o),
+            Probe = p =>
+            {
+                if (p.Crossed(D + 11.5f))
+                {
+                    var line = new[] { MeleeDpsA, OffTank, RegenHealer, MainTank, MeleeDpsB, CasterDps, ShieldHealer, PhysRangedDps };
+                    Assert.That(line.Select(r => p.Member(r)!.Position.X), Is.Ordered);
+                    seen++;
+                }
+                if (p.Crossed(D + 19f))
+                {
+                    Assert.That(p.Member(OffTank)!.Position.Z, Is.LessThan(-10f));
+                    Assert.That(p.Member(MainTank)!.Position.Z, Is.LessThan(-10f));
+                    Assert.That(p.Member(ShieldHealer)!.Position.Z, Is.GreaterThan(10f));
+                    seen++;
+                }
+                if (p.Crossed(DsrP5DeathScenario.Knockback - 0.05f))
+                {
+                    Assert.That(p.Member(OffTank)!.Position.Z, Is.GreaterThan(0f));
+                    Assert.That(p.Member(MainTank)!.Position.Z, Is.GreaterThan(0f));
+                    seen++;
+                }
+            },
+        });
+        Assert.That(run.Passed, run.ToString());
+        Assert.That(seen, Is.EqualTo(3));
+    }
 }
