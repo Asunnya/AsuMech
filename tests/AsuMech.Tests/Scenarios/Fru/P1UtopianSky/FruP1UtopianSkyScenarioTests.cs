@@ -1,3 +1,4 @@
+using System.Numerics;
 using AsuMech.Core.Game.Party;
 using AsuMech.Scenarios;
 using AsuMech.Scenarios.Fru.P1UtopianSky;
@@ -76,6 +77,40 @@ public class FruP1UtopianSkyScenarioTests
         => UtopianSky(MainTank, o => o.UtopianFire = true)
             .TeleportAt(45.2f, to: new(0, 5))
             .ShouldKill(ActionId.SinboundFireIII, MainTank);
+}
+
+public class FruP1UtopianSkyAiTests
+{
+    private const float LineEndsLeft = 39.7f;
+
+    // Checks: MT N, OT NE, RH W, SH S, M1 SW, M2 SE, PR NW, Caster E.
+    private static readonly int[] CheckedAxis = [0, 1, 2, 0, 1, 3, 3, 2];
+
+    [Test]
+    public void OnlyTheSixOffTheSafeAxisStepIn([Values(0, 1, 2, 3)] int safeAxis)
+    {
+        var radius = new float[8];
+        var run = ScenarioRun.Execute(typeof(FruP1UtopianSkyScenario), 0, 3, new ScenarioRunOptions
+        {
+            WriteArtifactsOnFailure = false,
+            Overrides = o => ((FruP1UtopianSkyStateOverrides)o).SafeAxis = safeAxis,
+            Probe = probe =>
+            {
+                if (!probe.Crossed(LineEndsLeft)) return;
+                foreach (var role in Enum.GetValues<PartyRole>())
+                    if (probe.Member(role) is { } member) radius[(int)role] = new Vector2(member.Position.X, member.Position.Z).Length();
+            },
+        });
+        Assert.Multiple(() =>
+        {
+            Assert.That(run.Deaths, Is.Empty);
+            foreach (var role in Enum.GetValues<PartyRole>())
+                if (CheckedAxis[(int)role] == safeAxis)
+                    Assert.That(radius[(int)role], Is.GreaterThan(15f), $"{role} on the safe axis");
+                else
+                    Assert.That(radius[(int)role], Is.LessThan(9f), $"{role} off the safe axis");
+        });
+    }
 }
 
 public class FruP1UtopianSkyStateTests

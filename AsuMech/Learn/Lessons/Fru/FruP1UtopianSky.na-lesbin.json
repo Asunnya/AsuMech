@@ -64,7 +64,7 @@
       "key": {
         "cls": "FruP1UtopianSkyAi",
         "time": 27,
-        "line": 28
+        "line": 31
       },
       "title": "Check your image",
       "cue": "Utopian Sky cast, Powder Mark Trail on the main tank",
@@ -80,12 +80,36 @@
     {
       "key": {
         "cls": "FruP1UtopianSkyAi",
-        "time": 36.5,
-        "line": 29
+        "time": 37.1,
+        "line": 32
+      },
+      "title": "Raised gunblade: step in",
+      "cue": "Your image raises its gunblade",
+      "rule": "If the image you are watching points its gunblade up, walk straight in towards the middle so the others can see your line is cut. If it keeps the blade down, stay at the wall for now.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "FruP1UtopianSkyAi",
+        "time": 37.9,
+        "line": 33
+      },
+      "title": "Partner stepped in: follow",
+      "cue": "The player at the far end of your line steps in",
+      "rule": "Your image kept its blade down, but your partner across the arena walked in: your line is cut too, so step in with them. Only the two players on the safe line stay at the wall.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "FruP1UtopianSkyAi",
+        "time": 39.8,
+        "line": 34
       },
       "title": "Line up on the safe axis",
-      "cue": "Three images raise their gunblades",
-      "rule": "The safe axis is the one with no raised gunblade on either end. Light party 1 (MT, H1, M1, R1) takes its west end (north if the axis is north-south), light party 2 (OT, H2, M2, R2) the other end. Sinbound Fire: stack with your light party. Sinbound Thunder: spread along the end, healer deepest, tank closest to the centre, melee clockwise and ranged counter-clockwise of the healer.",
+      "cue": "Six players stepped in, one line stayed out",
+      "rule": "The safe axis is the line whose two players never stepped in. Light party 1 (MT, H1, M1, R1) takes its west end (north if the axis is north-south), light party 2 (OT, H2, M2, R2) the other end. Sinbound Fire: stack with your light party. Sinbound Thunder: spread along the end, healer deepest, tank closest to the centre, melee clockwise and ranged counter-clockwise of the healer.",
       "tolerance": 2.0,
       "skip": false
     }
