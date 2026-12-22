@@ -16,7 +16,7 @@
       "key": {
         "cls": "DsrP1KnightsAi",
         "time": 0.3,
-        "line": 49
+        "line": 54
       },
       "title": "Tanks north, party south",
       "cue": "Ser Grinnaux appears",
@@ -36,7 +36,7 @@
       "key": {
         "cls": "DsrP1KnightsAi",
         "time": 16.4,
-        "line": 51
+        "line": 56
       },
       "title": "Main tank takes the Holy Shield Bash tether",
       "cue": "A tether lands on you",
@@ -56,7 +56,7 @@
       "key": {
         "cls": "DsrP1KnightsAi",
         "time": 25,
-        "line": 52
+        "line": 57
       },
       "title": "Back to tanks north, party south",
       "cue": "Holy Bladedance hits you",
@@ -76,7 +76,7 @@
       "key": {
         "cls": "DsrP1KnightsAi",
         "time": 35,
-        "line": 54
+        "line": 59
       },
       "title": "First Slash: markers take 2, 3, 1, 4",
       "cue": "Hyperdimensional Slash markers appear",
@@ -88,7 +88,7 @@
       "key": {
         "cls": "DsrP1KnightsAi",
         "time": 41.2,
-        "line": 55
+        "line": 60
       },
       "title": "Second Slash: markers take B, C, A, D",
       "cue": "Hyperdimensional Slash resolves and the other four are marked",
@@ -100,7 +100,7 @@
       "key": {
         "cls": "DsrP1KnightsAi",
         "time": 48.6,
-        "line": 56
+        "line": 61
       },
       "title": "Back to tanks north, party south",
       "cue": "Hyperdimensional Slash hits you",
@@ -120,7 +120,7 @@
       "key": {
         "cls": "DsrP1KnightsAi",
         "time": 50.9,
-        "line": 57
+        "line": 62
       },
       "title": "Stack opposite Adelphel",
       "cue": "Adelphel lands at the edge",
@@ -132,7 +132,7 @@
       "key": {
         "cls": "DsrP1KnightsAi",
         "time": 59.2,
-        "line": 58
+        "line": 63
       },
       "title": "Hide in the quadrant Adelphel never crosses",
       "cue": "Shining Blade dashes start",
@@ -144,7 +144,7 @@
       "key": {
         "cls": "DsrP1KnightsAi",
         "time": 66,
-        "line": 60
+        "line": 65
       },
       "title": "Back to tanks north, party south",
       "cue": "Execution hits you",
@@ -164,7 +164,7 @@
       "key": {
         "cls": "DsrP1KnightsAi",
         "time": 77.2,
-        "line": 62
+        "line": 67
       },
       "title": "Playstation chains around Grinnaux",
       "cue": "Heavensflame cast starts",
@@ -176,7 +176,7 @@
       "key": {
         "cls": "DsrP1KnightsAi",
         "time": 85.6,
-        "line": 63
+        "line": 68
       },
       "title": "Back to tanks north, party south",
       "cue": "Heavensflame hits you",
@@ -196,7 +196,7 @@
       "key": {
         "cls": "DsrP1KnightsAi",
         "time": 95.4,
-        "line": 64
+        "line": 69
       },
       "title": "Empty or Full Dimension",
       "cue": "Grinnaux casts Empty or Full Dimension",
@@ -208,7 +208,7 @@
       "key": {
         "cls": "DsrP1KnightsAi",
         "time": 100.4,
-        "line": 65
+        "line": 70
       },
       "title": "Back to tanks north, party south",
       "cue": "Holiest of Holy resolves",
@@ -228,7 +228,7 @@
       "key": {
         "cls": "DsrP1KnightsAi",
         "time": 109.5,
-        "line": 67
+        "line": 72
       },
       "title": "Into the prison",
       "cue": "Holiest Hallowing cast starts",
@@ -241,7 +241,7 @@
         "cls": "DsrP1KnightsAi",
         "from": 125.16,
         "to": 140.27,
-        "line": 73
+        "line": 78
       },
       "title": "Bait Brightwing in pairs",
       "cue": "Shockwave resolves",
@@ -254,7 +254,7 @@
         "cls": "DsrP1KnightsAi",
         "from": 128.56,
         "to": 143.67,
-        "line": 74
+        "line": 79
       },
       "title": "Carry Skyblind out",
       "cue": "Brightwing hits you",
@@ -267,7 +267,7 @@
         "cls": "DsrP1KnightsAi",
         "from": 133.86,
         "to": 148.97,
-        "line": 75
+        "line": 80
       },
       "title": "Back behind Charibert",
       "cue": "Light Resistance Down on you",
@@ -279,7 +279,7 @@
       "key": {
         "cls": "DsrP1KnightsAi",
         "time": 149,
-        "line": 77
+        "line": 82
       },
       "title": "Main tank north for Thordan",
       "cue": "Light Resistance Down on you",

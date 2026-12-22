@@ -1,0 +1,172 @@
+{
+  "scenario": "DsrP5DeathScenario",
+  "strat": "LPDU (conga, dooms north)",
+  "sources": [
+    {
+      "label": "LPDU - Toolbox: Phase 5: Death",
+      "url": "https://ff14.toolboxgaming.space/?id=655564591965561&preview=1"
+    },
+    {
+      "label": "Ultimate Uncoiled - DSR PUG strats (EU Light - Chaos)",
+      "url": "https://ultimateuncoiled.com/dsr-pug-strats/"
+    }
+  ],
+  "steps": [
+    {
+      "key": {
+        "cls": "DsrP5DeathAi",
+        "time": 0.3,
+        "line": 59
+      },
+      "title": "Thordan south, party north",
+      "cue": "King Thordan appears",
+      "rule": "Stack 4m north of the centre while the main tank holds Thordan south.",
+      "roles": {
+        "MainTank": {
+          "rule": "Hold Thordan 4m south of the centre."
+        }
+      },
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "DsrP5DeathAi",
+        "time": 12,
+        "line": 60
+      },
+      "title": "Line up facing the warrior",
+      "cue": "Ser Guerrique appears",
+      "rule": "Treat the warrior as north and line up side by side across the middle. EU groups have no fixed order: claim a spot and keep it. The bots stand, left to right: melee 1, off tank, regen healer, main tank, melee 2, caster, shield healer, phys ranged (or you can pick your spot in the settings).",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "DsrP5DeathAi",
+        "time": 14.9,
+        "line": 61
+      },
+      "title": "Dooms step forward",
+      "cue": "Doom on another player",
+      "rule": "Keep your place in the line: with Doom, step forward toward the warrior; without Doom, step back.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "DsrP5DeathAi",
+        "time": 16.5,
+        "line": 62
+      },
+      "title": "Spread to the dive-safe spots",
+      "cue": "Doom on you",
+      "rule": "Number the dooms 1-4 from left to right in the line, and the others the same way (warrior = north). Dooms 1 and 4 go 14m out west and east, dooms 2 and 3 to the north-west and north-east wall; non-dooms 1 and 4 go to the west and east wall, 2 and 3 to the south-west and south-east wall.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "DsrP5DeathAi",
+        "time": 24.25,
+        "line": 63
+      },
+      "title": "Step off your twister",
+      "cue": "Lightning Storm hits you",
+      "rule": "As the lightning and twisters land, step off yours: dooms 1 and 4 come in toward the warrior to about 10m out on their side, dooms 2 and 3 drop in from the north wall; non-dooms 1 and 4 slide south along the wall, non-dooms 2 and 3 move in from the south wall.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "DsrP5DeathAi",
+        "time": 26,
+        "line": 64
+      },
+      "title": "Wall non-dooms in behind the third quake",
+      "cue": "Third Heavy Impact ring passes",
+      "rule": "Non-dooms 1 and 4: once the third quake ring has passed you, step in from the wall to about 12m out on your side.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "DsrP5DeathAi",
+        "time": 27.85,
+        "line": 65
+      },
+      "title": "South non-dooms in to the middle",
+      "cue": "The fourth quake ring goes off",
+      "rule": "Non-dooms 2 and 3: once the fourth quake ring has passed, leave the south wall and walk straight in to the middle.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "DsrP5DeathAi",
+        "time": 30,
+        "line": 66
+      },
+      "title": "Anchor for the knockback",
+      "cue": "The last quake ring goes off",
+      "rule": "Non-dooms stack in the middle. Dooms anchor around them (warrior = north): dooms 1 and 4 at 4m west and east, so they are the two farthest apart and get the circles, dooms 2 and 3 at 2.5m south-west and south-east.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "DsrP5DeathAi",
+        "time": 32.25,
+        "line": 67
+      },
+      "title": "Take your chain spot",
+      "cue": "A marker lands on you",
+      "rule": "Dooms stay on their anchor. A non-doom chained to a doom stands 2.5m across the middle from that doom; two non-dooms chained together split north and south, the one higher in the party list north. Face away from Thordan and the eye before the knockback.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "DsrP5DeathAi",
+        "time": 38.13,
+        "line": 69
+      },
+      "title": "Dooms into the puddles",
+      "cue": "Burning Chains on you",
+      "rule": "Right after the knockback, every doomed player steps into the nearest cleansing puddle; everyone else stays out at the wall to break the chains and spread.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "DsrP5DeathAi",
+        "time": 41.5,
+        "line": 70
+      },
+      "title": "Regroup in the middle",
+      "cue": "Heavensflame resolves",
+      "rule": "Come back to the centre for the meteors.",
+      "tolerance": 1.5,
+      "skip": false
+    }
+  ],
+  "toolbox": {
+    "planId": "655564591965561",
+    "roleMap": {
+      "OffTank": "tank1",
+      "MainTank": "tank2",
+      "ShieldHealer": "healer1",
+      "RegenHealer": "healer2",
+      "PhysRangedDps": "dps1",
+      "CasterDps": "dps2",
+      "MeleeDpsB": "dps3",
+      "MeleeDpsA": "dps4"
+    },
+    "steps": {
+      "DsrP5DeathAi@27.85": 11
+    },
+    "exampleSeed": 11,
+    "residual": 3.7140043
+  },
+  "draft": true
+}

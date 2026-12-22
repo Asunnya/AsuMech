@@ -1,0 +1,411 @@
+{
+  "scenario": "DsrP3NidhoggScenario",
+  "strat": "LPDU (Easthogg)",
+  "sources": [
+    {
+      "label": "LPDU - Toolbox: Phase 3",
+      "url": "https://ff14.toolboxgaming.space/?id=275680911422861&preview=1"
+    },
+    {
+      "label": "Ultimate Uncoiled - DSR PUG strats (EU Light - Chaos)",
+      "url": "https://ultimateuncoiled.com/dsr-pug-strats/"
+    }
+  ],
+  "steps": [
+    {
+      "key": {
+        "cls": "DsrP3NidhoggAi",
+        "time": 0.3,
+        "line": 70
+      },
+      "title": "Nidhogg north, party south",
+      "cue": "Nidhogg appears",
+      "rule": "Stack just south of the centre while the main tank holds Nidhogg north.",
+      "roles": {
+        "MainTank": {
+          "rule": "Hold Nidhogg 6m north of the centre."
+        }
+      },
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "DsrP3NidhoggAi",
+        "time": 23.5,
+        "line": 72
+      },
+      "title": "Spread by dive number",
+      "cue": "Dive from Grace cast starts",
+      "rule": "Go to the spot of your number: 1s on the inner ring and 3s on the outer ring, east, south and west; 2s out north-east and north-west. Within a number, fill the spots in party order (MT, OT, H1, H2, M1, M2, R1, R2): east, then south, then west (2s: north-east, then north-west).",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "DsrP3NidhoggAi",
+        "time": 30.5,
+        "line": 73
+      },
+      "title": "1s take their dive spots, rest stack north",
+      "cue": "Dive arrows on the 1s",
+      "rule": "The 1s stand on the inner ring by arrow, all facing east: down arrow east, circle south, up arrow west. Everyone else stacks north of the centre.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "DsrP3NidhoggAi",
+        "time": 37.5,
+        "line": 75
+      },
+      "title": "Line up for the first towers and wheel",
+      "cue": "Lash and Gnash / Gnash and Lash cast",
+      "rule": "The 3s line up with the tower they will take: down arrow east, circle south, up arrow west; everyone else waits north. Stand close to Nidhogg for Lash and Gnash, out of his reach for Gnash and Lash.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "DsrP3NidhoggAi",
+        "time": 41.4,
+        "line": 76
+      },
+      "title": "3s soak the first towers",
+      "cue": "First wheel resolves",
+      "rule": "After the first hit the 3s step into their tower: on its inner edge if the second hit is the donut, on its outer edge if it is the out. The rest stay north and move in or out the same way.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "DsrP3NidhoggAi",
+        "time": 44.2,
+        "line": 77
+      },
+      "title": "3s bait clones out, 2s to dive spots",
+      "cue": "Towers soaked",
+      "rule": "The 3s step 4m past their tower toward the wall so the clone aims outward. The 2s go to their dive spots facing east: down arrow north-east, up arrow north-west.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "DsrP3NidhoggAi",
+        "time": 44.2,
+        "line": 78
+      },
+      "title": "After Lashing Wheel resolves",
+      "tolerance": 2.5,
+      "skip": true
+    },
+    {
+      "key": {
+        "cls": "DsrP3NidhoggAi",
+        "time": 47.45,
+        "line": 80
+      },
+      "title": "3s back to the stack",
+      "cue": "Clones lock on",
+      "rule": "Once your clone is baited, return to the stack north of the centre.",
+      "tolerance": 1.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "DsrP3NidhoggAi",
+        "time": 47.5,
+        "line": 82
+      },
+      "title": "2s join the north stack",
+      "cue": "Dark Spineshatter Dive hits you",
+      "rule": "After your dive, join the stack north of the centre. The down-arrow 1 soaks the east tower, the up-arrow 1 the west tower.",
+      "tolerance": 1.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "DsrP3NidhoggAi",
+        "time": 47.5,
+        "line": 83
+      },
+      "title": "After Fire Resistance Down II on another player",
+      "tolerance": 2.5,
+      "skip": true
+    },
+    {
+      "key": {
+        "cls": "DsrP3NidhoggAi",
+        "time": 53.95,
+        "line": 85
+      },
+      "title": "After Fire Resistance Down II on you",
+      "tolerance": 2.5,
+      "skip": true
+    },
+    {
+      "key": {
+        "cls": "DsrP3NidhoggAi",
+        "time": 53.95,
+        "line": 84
+      },
+      "title": "1s bait clones out, 3s to dive spots",
+      "tolerance": 2.5,
+      "skip": false,
+      "cue": "Second towers soaked",
+      "rule": "The 1s who soaked east and west step 4m past their tower to aim the clone outward. The 3s go to the inner ring by arrow, facing east: down arrow east, circle south, up arrow west."
+    },
+    {
+      "key": {
+        "cls": "DsrP3NidhoggAi",
+        "time": 56.6,
+        "line": 87
+      },
+      "title": "1s back to the stack",
+      "cue": "Clones lock on",
+      "rule": "Once your clone is baited, return to the stack north of the centre.",
+      "tolerance": 1.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "DsrP3NidhoggAi",
+        "time": 59.1,
+        "line": 89
+      },
+      "title": "Line up for the last towers and wheel",
+      "cue": "Lash and Gnash / Gnash and Lash cast",
+      "rule": "The 2s line up with their tower (down arrow east, up arrow west) and the circle 1 with the south tower; everyone else waits north. Stand close to Nidhogg for Lash and Gnash, out of his reach for Gnash and Lash.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "DsrP3NidhoggAi",
+        "time": 62.5,
+        "line": 90
+      },
+      "title": "Soak the last towers",
+      "cue": "First wheel resolves",
+      "rule": "After the first hit the soakers step into their tower: on its inner edge if the second hit is the donut, on its outer edge if it is the out. The rest stay north and move in or out the same way.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "DsrP3NidhoggAi",
+        "time": 65.6,
+        "line": 91
+      },
+      "title": "Bait the last clones out",
+      "cue": "Towers soaked",
+      "rule": "The last soakers step 4m past their tower toward the wall so the clone aims outward; everyone else holds.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "DsrP3NidhoggAi",
+        "time": 67.6,
+        "line": 92
+      },
+      "title": "Group north-west",
+      "cue": "Clones lock on",
+      "rule": "Everyone but the main tank groups north-west of the centre.",
+      "roles": {
+        "MainTank": {
+          "rule": "Hold Nidhogg 6m north of the centre."
+        }
+      },
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "DsrP3NidhoggAi",
+        "time": 72.5,
+        "line": 93
+      },
+      "title": "Party south, Nidhogg north",
+      "cue": "Fire Resistance Down II on you",
+      "rule": "Stack just south of the centre while the main tank holds Nidhogg north.",
+      "roles": {
+        "MainTank": {
+          "rule": "Hold Nidhogg 6m north of the centre."
+        }
+      },
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "DsrP3NidhoggAi",
+        "time": 74.3,
+        "line": 95
+      },
+      "title": "Main tank steps out of Drachenlance",
+      "cue": "Drachenlance cast starts",
+      "rule": "The party holds south; the main tank steps a little east of the stack so the cone misses it.",
+      "tolerance": 2,
+      "skip": false,
+      "roles": {
+        "MainTank": {
+          "rule": "Step 2m east of the south stack."
+        }
+      }
+    },
+    {
+      "key": {
+        "cls": "DsrP3NidhoggAi",
+        "time": 77.8,
+        "line": 96
+      },
+      "title": "Soak the four towers",
+      "cue": "Drachenlance resolves",
+      "rule": "Ranged and healers keep their own tower: R1 north-east, H2 south-east, R2 south-west, H1 north-west. Partners (MT north-east, M2 south-east, OT south-west, M1 north-west) join them when that tower needs two; otherwise take a tower still short a soaker: clockwise first, then counter-clockwise, then across.",
+      "roles": {
+        "PhysRangedDps": {
+          "rule": "Soak the north-east tower."
+        },
+        "ShieldHealer": {
+          "rule": "Soak the south-east tower."
+        },
+        "CasterDps": {
+          "rule": "Soak the south-west tower."
+        },
+        "RegenHealer": {
+          "rule": "Soak the north-west tower."
+        }
+      },
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "DsrP3NidhoggAi",
+        "time": 84.2,
+        "line": 97
+      },
+      "title": "Bait the clones to the wall",
+      "cue": "Clones lock on",
+      "rule": "Walk straight out from your tower to the wall so its clone aims outward.",
+      "roles": {
+        "PhysRangedDps": {
+          "rule": "North-east wall."
+        },
+        "ShieldHealer": {
+          "rule": "South-east wall."
+        },
+        "CasterDps": {
+          "rule": "South-west wall."
+        },
+        "RegenHealer": {
+          "rule": "North-west wall."
+        }
+      },
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "DsrP3NidhoggAi",
+        "time": 86.8,
+        "line": 98
+      },
+      "title": "Collapse east or west; tanks take tethers",
+      "cue": "Geirskogul cast",
+      "rule": "The north-east and south-east tower groups go to the east wall, the south-west and north-west groups to the west wall.",
+      "roles": {
+        "MainTank": {
+          "rule": "Take a Soul Tether: one comes from Nidhogg in the middle, one from the clone of the tower nobody needed. Split them so neither tank walks far, and stand a few metres from the tether's source, on the line to whoever holds it."
+        },
+        "OffTank": {
+          "rule": "Take a Soul Tether: one comes from Nidhogg in the middle, one from the clone of the tower nobody needed. Split them so neither tank walks far, and stand a few metres from the tether's source, on the line to whoever holds it."
+        },
+        "PhysRangedDps": {
+          "rule": "East wall."
+        },
+        "ShieldHealer": {
+          "rule": "East wall."
+        },
+        "CasterDps": {
+          "rule": "West wall."
+        },
+        "RegenHealer": {
+          "rule": "West wall."
+        }
+      },
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "DsrP3NidhoggAi",
+        "from": 87.6,
+        "to": 89.6,
+        "line": 100
+      },
+      "title": "Tanks keep the tethers",
+      "rule": "Stay on your east or west spot until the tethers resolve.",
+      "roles": {
+        "MainTank": {
+          "rule": "Hold your tether near its source. If a tether is still on someone else and you have none, step between its source and its holder to take it."
+        },
+        "OffTank": {
+          "rule": "Hold your tether near its source. If a tether is still on someone else and you have none, step between its source and its holder to take it."
+        }
+      },
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "DsrP3NidhoggAi",
+        "time": 91.3,
+        "line": 101
+      },
+      "title": "Main tank south, party north",
+      "cue": "Soul Tether hits",
+      "rule": "Stack north of the centre while the main tank takes Nidhogg south.",
+      "roles": {
+        "MainTank": {
+          "rule": "Take Nidhogg 6m south of the centre."
+        }
+      },
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "DsrP3NidhoggAi",
+        "time": 110.5,
+        "line": 102
+      },
+      "title": "Stack north",
+      "rule": "Everyone stacks north of the centre.",
+      "tolerance": 1.5,
+      "skip": false
+    }
+  ],
+  "toolbox": {
+    "planId": "275680911422861",
+    "roleMap": {
+      "MainTank": "tank1",
+      "OffTank": "tank2",
+      "ShieldHealer": "healer1",
+      "RegenHealer": "healer2",
+      "CasterDps": "dps1",
+      "MeleeDpsA": "dps2",
+      "PhysRangedDps": "dps4",
+      "MeleeDpsB": "dps3"
+    },
+    "steps": {
+      "DsrP3NidhoggAi@56.6": 3,
+      "DsrP3NidhoggAi@59.1": 11,
+      "DsrP3NidhoggAi@74.3": 21
+    },
+    "exampleSeed": 1,
+    "residual": 3.2044184
+  },
+  "draft": true
+}

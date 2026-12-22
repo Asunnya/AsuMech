@@ -32,19 +32,19 @@
       },
       "title": "After Mortal Atonement on you",
       "cue": "Mortal Atonement on you",
-      "rule": "Stand near waymark 2, 6m north of the centre.",
+      "rule": "Stand 6m north of the centre.",
       "roles": {
         "OffTank": {
-          "rule": "Stand near waymark B, 6m south of the centre."
+          "rule": "Stand 6m south of the centre."
         },
         "ShieldHealer": {
-          "rule": "Stand near waymark B, 6m south of the centre."
+          "rule": "Stand 6m south of the centre."
         },
         "MeleeDpsB": {
-          "rule": "Stand near waymark C, 6m south of the centre."
+          "rule": "Stand 6m south of the centre."
         },
         "CasterDps": {
-          "rule": "Stand near waymark B, 6m south of the centre."
+          "rule": "Stand 6m south of the centre."
         }
       },
       "tolerance": 2,
@@ -154,22 +154,22 @@
       "rule": "Go to 15m north of the centre.",
       "roles": {
         "RegenHealer": {
-          "rule": "Stand near waymark 2, 9m north of the centre."
+          "rule": "Stand 9m north of the centre."
         },
         "ShieldHealer": {
-          "rule": "Stand near waymark 2, 9m north of the centre."
+          "rule": "Stand 9m north of the centre."
         },
         "MeleeDpsA": {
-          "rule": "Stand near waymark 3, 9m north of the centre."
+          "rule": "Stand 9m north of the centre."
         },
         "MeleeDpsB": {
-          "rule": "Stand near waymark 2, 8m north of the centre."
+          "rule": "Stand 8m north of the centre."
         },
         "PhysRangedDps": {
-          "rule": "Stand near waymark 2, 8m north of the centre."
+          "rule": "Stand 8m north of the centre."
         },
         "CasterDps": {
-          "rule": "Stand near waymark 3, 8m north of the centre."
+          "rule": "Stand 8m north of the centre."
         }
       },
       "tolerance": 2,

@@ -55,28 +55,28 @@
       "rule": "Each role has its own spot.",
       "roles": {
         "MainTank": {
-          "rule": "Stand on waymark 3."
+          "rule": "Stand about 8m north-north-east of the centre."
         },
         "OffTank": {
-          "rule": "Stand on waymark C."
+          "rule": "Stand about 7m south-south-east of the centre."
         },
         "RegenHealer": {
-          "rule": "Stand on waymark 4."
+          "rule": "Stand about 8m east-north-east of the centre."
         },
         "ShieldHealer": {
-          "rule": "Stand on waymark D."
+          "rule": "Stand about 7m east-south-east of the centre."
         },
         "MeleeDpsA": {
-          "rule": "Stand on waymark 2."
+          "rule": "Stand about 7m north-north-west of the centre."
         },
         "MeleeDpsB": {
-          "rule": "Stand on waymark B."
+          "rule": "Stand about 7m south-south-west of the centre."
         },
         "PhysRangedDps": {
-          "rule": "Stand on waymark 1."
+          "rule": "Stand about 8m west-north-west of the centre."
         },
         "CasterDps": {
-          "rule": "Stand on waymark A."
+          "rule": "Stand about 7m west-south-west of the centre."
         }
       },
       "tolerance": 2,
@@ -90,19 +90,19 @@
       },
       "title": "After Wyrmclaw hits you",
       "cue": "Wyrmclaw hits you",
-      "rule": "Stand near waymark 2, 6m north of the centre.",
+      "rule": "Stand 6m north of the centre.",
       "roles": {
         "OffTank": {
-          "rule": "Stand near waymark B, 6m south of the centre."
+          "rule": "Stand 6m south of the centre."
         },
         "ShieldHealer": {
-          "rule": "Stand near waymark B, 6m south of the centre."
+          "rule": "Stand 6m south of the centre."
         },
         "MeleeDpsB": {
-          "rule": "Stand near waymark C, 6m south of the centre."
+          "rule": "Stand 6m south of the centre."
         },
         "CasterDps": {
-          "rule": "Stand near waymark B, 6m south of the centre."
+          "rule": "Stand 6m south of the centre."
         }
       },
       "tolerance": 2,
@@ -180,22 +180,22 @@
       },
       "title": "After Hallowed Plume hits you",
       "cue": "Hallowed Plume hits you",
-      "rule": "If you are in VowTarget: Stand at the centre; otherwise: Stand near waymark B, 9m south of the centre.",
+      "rule": "If you are in VowTarget: Stand at the centre; otherwise: Stand 9m south of the centre.",
       "roles": {
         "MainTank": {
           "rule": "Stand at the centre."
         },
         "OffTank": {
-          "rule": "Stand near waymark B, 9m south of the centre."
+          "rule": "Stand 9m south of the centre."
         },
         "RegenHealer": {
-          "rule": "Stand near waymark B, 9m south of the centre."
+          "rule": "Stand 9m south of the centre."
         },
         "ShieldHealer": {
-          "rule": "Stand near waymark C, 9m south of the centre."
+          "rule": "Stand 9m south of the centre."
         },
         "CasterDps": {
-          "rule": "If you are in VowTarget: Stand at the centre; otherwise: Stand near waymark C, 9m south of the centre."
+          "rule": "If you are in VowTarget: Stand at the centre; otherwise: Stand 9m south of the centre."
         }
       },
       "tolerance": 2,
@@ -275,13 +275,13 @@
       },
       "title": "After Spreading Flames hits you",
       "cue": "Spreading Flames hits you",
-      "rule": "Stand on waymark B.",
+      "rule": "Stand about 7m south-south-west of the centre.",
       "roles": {
         "MainTank": {
-          "rule": "Stand on waymark 3."
+          "rule": "Stand about 8m north-north-east of the centre."
         },
         "OffTank": {
-          "rule": "Stand on waymark 3."
+          "rule": "Stand about 8m north-north-east of the centre."
         }
       },
       "tolerance": 2,

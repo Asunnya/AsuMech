@@ -3,17 +3,130 @@ Dragonsong's Reprise (Ultimate) - DSR
 LPDU (EU Light Party Finder) strats
 Source:  Ultimate Uncoiled "DSR PUG Strats", EU Light - Chaos section
          https://ultimateuncoiled.com/dsr-pug-strats/
-         Only P6 captured so far.
+Notes below are summaries in our own words.
 ========================================================================
 @fight: DSR-LPDU
 @family: Dsr
 @credits: LPDU
 
 ------------------------------------------------------------------------
+Waymarks
+------------------------------------------------------------------------
+@scenarios: -
+Phase 1: groups put down the same preset as NA.
+
+Phase 2 onwards preset (on the walls):
+{
+	"Name": "DSR P2+",
+	"MapID": 788,
+	"A": {"X": 99.968, "Y": 0.0, "Z": 80.914, "ID": 0, "Active": true},
+	"B": {"X": 113.486, "Y": 0.0, "Z": 86.447, "ID": 1, "Active": true},
+	"C": {"X": 119.013, "Y": 0.0, "Z": 99.823, "ID": 2, "Active": true},
+	"D": {"X": 113.772, "Y": 0.0, "Z": 113.722, "ID": 3, "Active": true},
+	"One": {"X": 99.902, "Y": 0.0, "Z": 119.474, "ID": 4, "Active": true},
+	"Two": {"X": 86.379, "Y": 0.0, "Z": 113.346, "ID": 5, "Active": true},
+	"Three": {"X": 81.041, "Y": 0.0, "Z": 99.972, "ID": 6, "Active": true},
+	"Four": {"X": 86.499, "Y": 0.0, "Z": 86.821, "ID": 7, "Active": true}
+}
+
+------------------------------------------------------------------------
+P1: Adelphel, Grinnaux and Charibert
+------------------------------------------------------------------------
+@scenarios: DsrP1KnightsScenario
+@strat: LPDU (PF)
+@layout: DSR Phase 1
+Toolbox: Phase 1
+  https://ff14.toolboxgaming.space/?id=802461081524561&preview=1
+
+  - Main tank holds Adelphel, off tank holds Grinnaux. The off tank takes
+    the Holy Shield Bash tether; the main tank invulns Execution.
+  - Hyperdimensional Slash: first markers spread north, second south.
+  - Playstation chains: tanks north and north-east, healers south and
+    south-east, DPS on the west half, circles east/west.
+  - Pure of Heart: healers > melee > ranged > tanks, dropping the puddles
+    on alternate sides, east first.
+
+------------------------------------------------------------------------
+P2: King Thordan
+------------------------------------------------------------------------
+@scenarios: DsrP2ThordanScenario
+@strat: LPDU (PF)
+@layout: LPDU
+Toolbox: Phase 2
+  https://ff14.toolboxgaming.space/?id=454690614288171&preview=1
+
+  - Strength of the Ward: light party 1 on the number side, light party 2
+    on the letter side. Tanks on the wall, their healer in front of them,
+    melee clockwise and ranged counter-clockwise.
+  - Walk in along the safe line behind the rings, bait Mercy next to
+    Thordan as a group, then rotate clockwise.
+  - Tethers: facing Thordan, the main tank takes the left knight and the
+    off tank the right one, then both cross to Thordan's other side.
+  - Sanctity swords: light party 1 opposite the Dark Knight, light party 2
+    behind him. One sword must be opposite, two swords behind: whoever is
+    on the wrong side trades with the same role of the other light party.
+  - Meteors are forced north and south, the rest as in the NA plan.
+
+------------------------------------------------------------------------
+P3: Nidhogg
+------------------------------------------------------------------------
+@scenarios: DsrP3NidhoggScenario
+@strat: LPDU (Easthogg)
+@layout: LPDU
+Toolbox: Phase 3
+  https://ff14.toolboxgaming.space/?id=275680911422861&preview=1
+
+  - Easthogg: move onto a spot to claim it, everyone faces east.
+  - Stacks go north. Healers and ranged hold the four towers and bait,
+    tanks and melee fill, resolving clockwise.
+
+------------------------------------------------------------------------
+P4: The Eyes
+------------------------------------------------------------------------
+@scenarios: DsrP4EyesScenario
+@strat: LPDU (group 1 swaps north)
+@layout: LPDU
+Toolbox: Phase 4
+  https://ff14.toolboxgaming.space/?id=934765675448561&preview=1
+
+  - Tanks and healers east, DPS west.
+  - Tanks and melee want red tethers for the yellow orbs, healers and
+    ranged end on red for the blue orbs and the first dives.
+  - Mirage Dive swaps: tanks, then melee, then the first two dived. Light
+    party 1 replaces the north dive, light party 2 the south one.
+
+------------------------------------------------------------------------
+P5: Dark King Thordan
+------------------------------------------------------------------------
+@scenarios: DsrP5WrathScenario
+@strat: LPDU (PF)
+@layout: LPDU
+Toolbox: Phase 5: Wrath
+  https://ff14.toolboxgaming.space/?id=143466228734561&preview=1
+
+  - The dragon is relative north. The blue marker goes north-west, the
+    plain party spreads east.
+
+@scenarios: DsrP5DeathScenario
+@strat: LPDU (conga, dooms north)
+@layout: LPDU
+Toolbox: Phase 5: Death
+  https://ff14.toolboxgaming.space/?id=655564591965561&preview=1
+
+  - The axe knight is relative north. No fixed role order for the line:
+    everyone claims a spot; the drawn line, west to east, is
+    M1 OT H1 MT M2 R2 H2 R1.
+  - Dooms go north. The two dooms farthest apart take the circles east and
+    west, the other two anchor south-east and south-west, and the
+    non-dooms stand opposite their partner.
+  - Meteors: ranged and caster use their limit break from true north.
+
+------------------------------------------------------------------------
 P6: Nidhogg and Hraesvelgr
 ------------------------------------------------------------------------
 @scenarios: DsrP6DoubleDragonsScenario, DsrP6CauterizeScenario
 @strat: LPDU (Light vs Dark)
+@layout: LPDU
 Toolbox: P6 - Light vs Dark LPDU Edit
   https://ff14.toolboxgaming.space/?id=375681351422861&preview=1
 
@@ -25,3 +138,20 @@ Toolbox: P6 - Light vs Dark LPDU Edit
   - Wyrmsbreath 2: 5-1 north. Regen healer anchors south, shield healer
     anchors north; if both healers share a tether, the north healer
     swaps with a DPS.
+
+------------------------------------------------------------------------
+P7: Dragon-king Thordan
+------------------------------------------------------------------------
+@scenarios: DsrP7DragonKingScenario
+@strat: LPDU (3/3/2 every Akh Morn)
+@layout: LPDU
+Toolbox: Phase 7
+  https://ff14.toolboxgaming.space/?id=448767858029561&preview=1
+
+  - Trinity baits: melee, then ranged, then healers; light party 1 takes
+    the first of each pair.
+  - Akh Morn's Edge: light party 1 left flank, light party 2 right flank,
+    tanks in the rear tower. If a group plays 6/1/1, the six go left.
+  - Gigaflare: run around the arena instead of through the middle.
+  - Morn Afah's Edge: a healer on each flank and the main tank at the rear
+    take the first towers.

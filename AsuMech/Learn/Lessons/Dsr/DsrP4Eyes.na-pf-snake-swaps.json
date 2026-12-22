@@ -12,7 +12,7 @@
       "key": {
         "cls": "DsrP4EyesAi",
         "time": 0.3,
-        "line": 102
+        "line": 114
       },
       "title": "After Nidhogg appears",
       "cue": "Nidhogg appears",
@@ -24,7 +24,7 @@
       "key": {
         "cls": "DsrP4EyesAi",
         "time": 18,
-        "line": 103
+        "line": 115
       },
       "title": "After Soul of Friendship on you",
       "cue": "Soul of Friendship on you",
@@ -57,7 +57,7 @@
         "cls": "DsrP4EyesAi",
         "from": 35.5,
         "to": 74.93,
-        "line": 124
+        "line": 136
       },
       "title": "Trade colours, pass red, snake into the dived corners",
       "cue": "Clawbound or Fangbound on you",

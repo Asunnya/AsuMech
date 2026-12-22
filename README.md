@@ -207,9 +207,11 @@ All using default NA pf strats unless noted otherwise:
 - Dragonsong's Reprise (Ultimate) _by [Asunnya](https://github.com/Asunnya)_
     - P1 Knights (pull to Thordan: Hyperdimensional Slash, Shining Blade, Playstation, Holiest Hallowing interrupts, Pure of Heart)
       - PF toolbox
+      - LPDU
       - OCE
     - P2 Thordan (Strength of the Ward, Sanctity of the Ward with its meteors, Broad Swing)
       - NAUR
+      - LPDU
       - OCE
     - P3 Nidhogg (Dive from Grace, Darkdragon Dive towers, Soul Tethers)
       - NAUR (Westhogg)
@@ -217,12 +219,15 @@ All using default NA pf strats unless noted otherwise:
       - OCE (Easthogg)
     - P4 The Eyes (Hatebound orbs, Mirage Dive snake swaps)
       - NA PF
+      - LPDU (group 1 swaps north)
       - OCE
     - P5 Wrath of the Heavens (twisters, dragoon tethers, proteans, Eruptions / Liquid Heaven baits, Chain Lightning)
       - NA PF
+      - LPDU
       - OCE
     - P5 Death of the Heavens (dooms and cleansing puddles, static dives, earthquakes, playstation knockback, gazes)
       - NAUR (dooms north)
+      - LPDU (dooms north)
       - OCE (dooms south)
     - P6 Wyrmsbreath to Wroth Flames (fire/ice tether pairs, tank breaths, Mortal Vow passes, Akh Afah, Hallowed Wings with Nidhogg's dive, orb crosses with Akh Morn and Hraesvelgr's dive, Hot Wing/Tail spreads and stacks)
     - P6 Hallowed Wings 2 to Cauterize (second Akh Afah, Hallowed Wings with Hot Wing/Tail, static Wyrmsbreath 2, Pyretic/Deep Freeze cleansed by the dragons' dives, Touchdown, last Mortal Vow passes)
@@ -230,6 +235,7 @@ All using default NA pf strats unless noted otherwise:
       - NA PF (automarkers) for Wroth Flames
     - P7 Dragon-king Thordan (Exaflare's, Akh Morn's and Gigaflare's Edge with Flames/Ice of Ascalon, Trinity tank swaps and nearest baits, up to Morn Afah's Edge)
       - Static south exaflare, 3/3/2 then 6/1/1
+      - LPDU (3/3/2 every Akh Morn)
       - OCE (3/3/2 every Akh Morn)
 - AAC Heavyweight M1 (Savage) — M9S _by [Asunnya](https://github.com/Asunnya)_
     - Vamp Stomp, Hell in a Cell, Aetherletting, Coffinmaker, Undead Deathmatch, Flails, Vamp Stomp 2, Final

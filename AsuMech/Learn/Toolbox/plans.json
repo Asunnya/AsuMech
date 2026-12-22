@@ -84,6 +84,11 @@
       "layout": "OCE P1",
       "credits": "OCE (Materia) (Toolbox: Phase 1: Knights)",
       "strat": "OCE (PF)"
+    },
+    {
+      "url": "https://ff14.toolboxgaming.space/?id=802461081524561&preview=1",
+      "credits": "LPDU (Toolbox: Phase 1)",
+      "strat": "LPDU (PF)"
     }
   ],
   "DsrP2ThordanScenario": [
@@ -104,6 +109,12 @@
       "layout": "OCE",
       "credits": "OCE (Materia) (Toolbox: Phase 2: Thordan)",
       "strat": "OCE (PF)"
+    },
+    {
+      "url": "https://ff14.toolboxgaming.space/?id=454690614288171&preview=1",
+      "layout": "LPDU",
+      "credits": "LPDU (Toolbox: Phase 2)",
+      "strat": "LPDU (PF)"
     }
   ],
   "DsrP3NidhoggScenario": [
@@ -116,6 +127,12 @@
       "layout": "OCE",
       "credits": "OCE (Materia) (Toolbox: Phase 3: Nidhogg (Easthogg))",
       "strat": "OCE (Easthogg)"
+    },
+    {
+      "url": "https://ff14.toolboxgaming.space/?id=275680911422861&preview=1",
+      "layout": "LPDU",
+      "credits": "LPDU (Toolbox: Phase 3)",
+      "strat": "LPDU (Easthogg)"
     }
   ],
   "DsrP4EyesScenario": [
@@ -128,6 +145,12 @@
       "layout": "OCE",
       "credits": "OCE (Materia) (Toolbox: Phase 4: Eyes)",
       "strat": "OCE (snake swaps)"
+    },
+    {
+      "url": "https://ff14.toolboxgaming.space/?id=934765675448561&preview=1",
+      "layout": "LPDU",
+      "credits": "LPDU (Toolbox: Phase 4)",
+      "strat": "LPDU (group 1 swaps north)"
     }
   ],
   "DsrP5DeathScenario": [
@@ -140,6 +163,12 @@
       "layout": "OCE",
       "credits": "OCE (Materia) (Toolbox: Phase 5: Dark Thordan: Death)",
       "strat": "OCE (conga, dooms south)"
+    },
+    {
+      "url": "https://ff14.toolboxgaming.space/?id=655564591965561&preview=1",
+      "layout": "LPDU",
+      "credits": "LPDU (Toolbox: Phase 5: Death)",
+      "strat": "LPDU (conga, dooms north)"
     }
   ],
   "DsrP6DoubleDragonsScenario": [
@@ -536,6 +565,12 @@
       "layout": "OCE",
       "credits": "OCE (Materia) (Toolbox: Phase 5: Dark Thordan: Wrath)",
       "strat": "OCE (PF)"
+    },
+    {
+      "url": "https://ff14.toolboxgaming.space/?id=143466228734561&preview=1",
+      "layout": "LPDU",
+      "credits": "LPDU (Toolbox: Phase 5: Wrath)",
+      "strat": "LPDU (PF)"
     }
   ],
   "DsrP7DragonKingScenario": [
@@ -543,6 +578,12 @@
       "url": "https://ff14.toolboxgaming.space/?id=448767858029561&preview=1",
       "layout": "NAUR",
       "credits": "NAUR (NA PF)"
+    },
+    {
+      "url": "https://ff14.toolboxgaming.space/?id=448767858029561&preview=1",
+      "layout": "LPDU",
+      "credits": "LPDU (Toolbox: Phase 7)",
+      "strat": "LPDU (3/3/2 every Akh Morn)"
     }
   ],
   "FruP5FulgentBladeScenario": [
