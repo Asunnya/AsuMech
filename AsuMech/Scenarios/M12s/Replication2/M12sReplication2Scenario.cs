@@ -70,8 +70,6 @@ public sealed class M12sReplication2Scenario : IScenario
     private SimEnemy? boss;
     private readonly SimEnemy?[] bossClones = new SimEnemy?[M12sReplication2State.BossClones];
     private readonly SimEnemy?[] playerClones = new SimEnemy?[M12sReplication2State.PlayerClones];
-    private readonly List<SimEnemy> helpers = [];
-    private int nextHelper;
     private readonly List<SimTether> ownerTethers = [];
     private readonly List<(SimEnemy Source, CloneMechanic? Mechanic, SimTether Tether)> cloneTethers = [];
     // What each player took when the tethers locked, kept for the replay 40s later.
@@ -84,8 +82,6 @@ public sealed class M12sReplication2Scenario : IScenario
         state = new M12sReplication2State(world.Rng, settingsWindow.Overrides, world.Party.PlayerRole);
         Array.Clear(bossClones);
         Array.Clear(playerClones);
-        helpers.Clear();
-        nextHelper = 0;
         ownerTethers.Clear();
         cloneTethers.Clear();
         taken.Clear();
@@ -119,7 +115,7 @@ public sealed class M12sReplication2Scenario : IScenario
         world.Events.Add(HeavySlamAt, HeavySlam);
         world.Events.Add(HeavySlamAt, () => ForEachClone(CloneMechanic.Cone, clone => clone.Cast(ActionId.GrotesquerieVisual, animationLock: 0.2f)));
         world.Events.Add(SnakingKickCastAt, SnakingKick);
-        world.Events.Add(GrotesquerieAt, () => ForEachHolder(CloneMechanic.Cone, holder => Helper(holder.Placement()).Cast(ActionId.Grotesquerie, holder)));
+        world.Events.Add(GrotesquerieAt, () => ForEachHolder(CloneMechanic.Cone, holder => Fire(ActionId.Grotesquerie, holder.Placement(), holder)));
         world.Events.Add(ProjectionAt, HemorrhagicProjection);
         world.Events.Add(56.06f, () => HideBossClones(CloneMechanic.Cone));
         world.Events.Add(57.04f, () => HideBossClones(CloneMechanic.Stack));
@@ -165,22 +161,13 @@ public sealed class M12sReplication2Scenario : IScenario
             Targetable: true,
             EnemyList: EnemyListMode.Always,
             Placement: new Placement(Vector3.Zero, MathF.PI)));
-        for (var i = 0; i < 16; i++)
-            if (world.SpawnEnemy(new EnemySpawnConfig(
-                    BNpcBaseId: BNpcBaseId.Helper,
-                    NameId: BNpcNameId.LindwurmP2,
-                    Level: 1,
-                    EnemyList: EnemyListMode.Never,
-                    Visibility: SpawnVisibility.InvisibleHelper)) is { } helper)
-                helpers.Add(helper);
     }
 
-    private SimEnemy Helper(Placement at)
-    {
-        var helper = helpers[nextHelper++ % helpers.Count];
-        helper.SetPosition(at);
-        return helper;
-    }
+    private void Fire(EnemyAction action, Placement at, CastTarget target = default)
+        => boss?.CastFromHelper(action, target, at);
+
+    private void Fire(uint actionId, Placement at, CastTarget target = default, float animationLock = 0.6f)
+        => boss?.CastFromHelper(actionId, target, at, animationLock);
 
     private void Talk(uint line) => world.Map.DirectorUpdate(0x80000027U, line, 0x2U, BattleTalk.Speaker, BattleTalk.NoActor);
 
@@ -307,7 +294,7 @@ public sealed class M12sReplication2Scenario : IScenario
             .OrderBy(m => Vector3.DistanceSquared(m.Position, lindwurm.Position)).Take(4).ToList();
         scaldingTargets.AddRange(targets);
         foreach (var target in targets)
-            Helper(lindwurm.Placement()).Cast(Actions.ScaldingWaves, target);
+            Fire(Actions.ScaldingWaves, lindwurm.Placement(), target);
     }
 
     private void ManaBurstVisuals()
@@ -323,7 +310,7 @@ public sealed class M12sReplication2Scenario : IScenario
         var targets = Holders(CloneMechanic.Defamation)
             .Concat(world.Party.ActiveMembers().Where(m => !taken.ContainsKey(m))).ToList();
         foreach (var target in targets)
-            Helper(target.Placement()).Cast(Actions.ManaBurst, target);
+            Fire(Actions.ManaBurst, target.Placement(), target);
     }
 
     private void HeavySlam()
@@ -343,7 +330,7 @@ public sealed class M12sReplication2Scenario : IScenario
     private void HemorrhagicProjection()
     {
         ReleaseTethers(CloneMechanic.Cone);
-        ForEachHolder(CloneMechanic.Cone, holder => Helper(holder.Placement()).Cast(Actions.CloneHemorrhagicProjection));
+        ForEachHolder(CloneMechanic.Cone, holder => Fire(Actions.CloneHemorrhagicProjection, holder.Placement()));
     }
 
     private void TimelessSpite()
@@ -352,7 +339,7 @@ public sealed class M12sReplication2Scenario : IScenario
         var byDistance = world.Party.ActiveMembers().OrderBy(m => Vector3.DistanceSquared(m.Position, lindwurm.Position)).ToList();
         if (state.NetherwrathFar) byDistance.Reverse();
         foreach (var target in byDistance.Take(2))
-            Helper(target.Placement()).Cast(Actions.TimelessSpite, target);
+            Fire(Actions.TimelessSpite, target.Placement(), target);
     }
 
     // A clone replays what its player took when the tethers locked; no tether replays a defamation.
@@ -369,7 +356,7 @@ public sealed class M12sReplication2Scenario : IScenario
     {
         if (!Replayed(spot).Boss) return;
         var at = FacingCenter(spot);
-        Helper(at).Cast(Actions.FirefallSplashReplay);
+        Fire(Actions.FirefallSplashReplay, at);
     }
 
     private void ReplayScalding(int spot)
@@ -377,31 +364,31 @@ public sealed class M12sReplication2Scenario : IScenario
         if (!Replayed(spot).Boss) return;
         var at = FacingCenter(spot);
         foreach (var target in scaldingTargets.Where(t => t.IsAlive()))
-            Helper(at).Cast(Actions.ScaldingWavesReplay, target);
+            Fire(Actions.ScaldingWavesReplay, at, target);
     }
 
     private void ReplayDefamation(int spot)
     {
         if (Replayed(spot) is not { Boss: false, Mechanic: CloneMechanic.Defamation }) return;
-        Helper(FacingCenter(spot)).Cast(Actions.ManaBurstReplay);
+        Fire(Actions.ManaBurstReplay, FacingCenter(spot));
     }
 
     private void ReplayConeMark(int spot)
     {
         if (Replayed(spot).Mechanic != CloneMechanic.Cone || playerClones[spot] is not { } clone) return;
-        Helper(FacingCenter(spot)).Cast(ActionId.Grotesquerie, clone, animationLock: 0.2f);
+        Fire(ActionId.Grotesquerie, FacingCenter(spot), clone, animationLock: 0.2f);
     }
 
     private void ReplayCone(int spot)
     {
         if (Replayed(spot).Mechanic != CloneMechanic.Cone) return;
-        Helper(FacingCenter(spot)).Cast(Actions.HemorrhagicProjectionReplay);
+        Fire(Actions.HemorrhagicProjectionReplay, FacingCenter(spot));
     }
 
     private void ReplayStack(int spot)
     {
         if (Replayed(spot).Mechanic != CloneMechanic.Stack) return;
-        Helper(FacingCenter(spot)).Cast(Actions.HeavySlamReplay);
+        Fire(Actions.HeavySlamReplay, FacingCenter(spot));
     }
 
     // UNVERIFIED: retail passes these tethers by touch; here the one standing closest to the clone

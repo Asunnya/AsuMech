@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Numerics;
+using AsuMech.Core.EnemyActions;
 using AsuMech.Core.Game;
 using AsuMech.Core.Game.Ai;
 using AsuMech.Core.Game.Party;
@@ -73,12 +74,6 @@ public sealed class M12sCurtainCallScenario : IScenario
     private M12sCurtainCallState state = null!;
     private SimEnemy? lindwurm;
     private SimEnemy? snakeHead;
-    private SimEnemy? coneHelper;
-    private SimEnemy? raidwideHelper;
-    private readonly SimEnemy?[] spotlightHelpers = new SimEnemy?[24];
-    private readonly SimEnemy?[] spreadHelpers = new SimEnemy?[8];
-    private readonly SimEnemy?[] chainHelpers = new SimEnemy?[8];
-    private readonly SimEnemy?[] burstHelpers = new SimEnemy?[5];
     private readonly List<SimEventObject> blobs = [];
 
     public void Run(SimWorld worldParam, int? selectedAi)
@@ -95,14 +90,10 @@ public sealed class M12sCurtainCallScenario : IScenario
         world.Events.Add(CurtainCallCastAt, () => lindwurm?.Cast(ActionId.GrotesquerieCurtainCall, animationLock: 0.2f));
         world.Events.Add(BondsAt, () => { foreach (var m in AliveMembers()) m.AddStatus(StatusId.BondsOfFleshAlpha, BondsSeconds); });
         world.Events.Add(DebuffsAt, HandOutGrotesquerie);
-        for (var w = 0; w < SpotlightAt.Length; w++)
-        {
-            var wave = w;
-            world.Events.Add(SpotlightAt[wave], () => DropSpotlights(wave));
-        }
+        foreach (var at in SpotlightAt) world.Events.Add(at, DropSpotlights);
         world.Events.Add(BlobsSpawnAt, SpawnBlobs);
         world.Events.Add(RavenousReachCastAt, () => lindwurm?.Cast(ActionId.RavenousReach, animationLock: 0.2f));
-        world.Events.Add(ConeCastAt, () => coneHelper?.Cast(Actions.CurtainCallRavenousReach));
+        world.Events.Add(ConeCastAt, () => Fire(Actions.CurtainCallRavenousReach, new Placement(state.ConeOrigin, -state.DragonSide * MathF.PI / 2f)));
         world.Events.Add(HeadRisesAt, RaiseTheHead);
         world.Events.Add(13.29f, () => lindwurm?.SetModelState(ModelState.CurtainCall));
         world.Events.Add(ChainMarkersAt, () => { foreach (var m in AliveMembers()) m.AttachLockonVfx(LockonId.CellChain); });
@@ -117,7 +108,7 @@ public sealed class M12sCurtainCallScenario : IScenario
         world.Events.Add(BurstHitsAt, () => AnimateBlobs(BlobBursts, BlobBurst));
         world.Events.Add(BurstHitsAt + BlobLingers, ClearBlobs);
         world.Events.Add(SplattershedCastAt, () => lindwurm?.Cast(ActionId.Splattershed, animationLock: 0.2f));
-        world.Events.Add(SplattershedHitsAt, () => raidwideHelper?.Cast(Actions.SplattershedRaidwide));
+        world.Events.Add(SplattershedHitsAt, () => Fire(Actions.SplattershedRaidwide, new Placement(Vector3.Zero, 0f)));
         world.Events.Add(EndsAt, () => { });
     }
 
@@ -126,9 +117,9 @@ public sealed class M12sCurtainCallScenario : IScenario
         if (lost.StatusId != StatusId.RottingFlesh) return;
         var holder = lost.Holder;
         if (lost.Reason == StatusLossReason.Removed)
-            world.Events.Add(CellSheddingDelay, () => CastAt(spreadHelpers, Actions.CellShedding, holder));
+            world.Events.Add(CellSheddingDelay, () => CastAt(Actions.CellShedding, holder));
         else if (lost.Reason == StatusLossReason.Expired)
-            CastAt(spreadHelpers, Actions.CellDeath, holder);
+            CastAt(Actions.CellDeath, holder);
     }
 
     public void OnTetherEnded(TetherEnded ended)
@@ -137,7 +128,7 @@ public sealed class M12sCurtainCallScenario : IScenario
         foreach (var end in new[] { ended.Tether.A, ended.Tether.B }.OfType<SimCharacter>().Where(e => e.IsAlive()))
         {
             end.RemoveStatus(StatusId.UnbreakableFleshAlpha);
-            CastAt(chainHelpers, Actions.ChainBreak, end);
+            CastAt(Actions.ChainBreak, end);
         }
     }
 
@@ -157,33 +148,17 @@ public sealed class M12sCurtainCallScenario : IScenario
             EnemyList: EnemyListMode.Never,
             Placement: new Placement(state.HeadSpot, 0f)));
         snakeHead?.SetVisible(false);
-        coneHelper = SpawnHelper(new Placement(state.ConeOrigin, -state.DragonSide * MathF.PI / 2f));
-        raidwideHelper = SpawnHelper(new Placement(Vector3.Zero, 0f));
-        for (var i = 0; i < spotlightHelpers.Length; i++) spotlightHelpers[i] = SpawnHelper(default);
-        for (var i = 0; i < spreadHelpers.Length; i++) spreadHelpers[i] = SpawnHelper(default);
-        for (var i = 0; i < chainHelpers.Length; i++) chainHelpers[i] = SpawnHelper(default);
-        for (var i = 0; i < burstHelpers.Length; i++) burstHelpers[i] = SpawnHelper(new Placement(state.Blobs[i], 0f));
     }
 
-    private SimEnemy? SpawnHelper(Placement at) => world.SpawnEnemy(new EnemySpawnConfig(
-        BNpcBaseId: BNpcBaseId.Helper,
-        NameId: BNpcNameId.LindwurmP1,
-        Level: 1,
-        EnemyList: EnemyListMode.Never,
-        Visibility: SpawnVisibility.InvisibleHelper,
-        Placement: at));
+    private void Fire(EnemyAction action, Placement at, CastTarget target = default)
+        => lindwurm?.CastFromHelper(action, target, at);
 
     private SimCharacter? Alive(PartyRole role) => world.Party.Get(role) is { } member && member.IsAlive() ? member : null;
 
     private List<SimCharacter> AliveMembers() => Enum.GetValues<PartyRole>().Select(Alive).OfType<SimCharacter>().ToList();
 
-    // Each member has its own helper in `helpers`.
-    private static void CastAt(SimEnemy?[] helpers, Core.EnemyActions.EnemyAction action, SimCharacter target)
-    {
-        var helper = target is ISimPartyMember member ? helpers[(int)member.Role] : null;
-        helper?.SetPosition(new Placement(target.Position, 0f));
-        helper?.Cast(action, target);
-    }
+    private void CastAt(EnemyAction action, SimCharacter target)
+        => Fire(action, new Placement(target.Position, 0f), target);
 
     private void HandOutGrotesquerie()
     {
@@ -191,15 +166,10 @@ public sealed class M12sCurtainCallScenario : IScenario
         foreach (var role in state.Bursting) Alive(role)?.AddStatus(StatusId.BurstingGrotesquerie, BurstingSeconds);
     }
 
-    private void DropSpotlights(int wave)
+    private void DropSpotlights()
     {
-        var i = 0;
         foreach (var member in AliveMembers())
-        {
-            var helper = spotlightHelpers[wave % 3 * 8 + i++];
-            helper?.SetPosition(new Placement(member.Position, 0f));
-            helper?.Cast(Actions.PhagocyteSpotlight, member.Position);
-        }
+            Fire(Actions.PhagocyteSpotlight, new Placement(member.Position, 0f), member.Position);
     }
 
     private void SpawnBlobs()
@@ -229,7 +199,7 @@ public sealed class M12sCurtainCallScenario : IScenario
     private void BurstingSpreads()
     {
         foreach (var member in state.Bursting.Select(Alive).OfType<SimCharacter>())
-            CastAt(spreadHelpers, Actions.DramaticLysis, member);
+            CastAt(Actions.DramaticLysis, member);
     }
 
     private void ChainThePairs()
@@ -255,6 +225,6 @@ public sealed class M12sCurtainCallScenario : IScenario
 
     private void Burst()
     {
-        foreach (var helper in burstHelpers) helper?.Cast(Actions.Burst);
+        foreach (var at in state.Blobs) Fire(Actions.Burst, new Placement(at, 0f));
     }
 }

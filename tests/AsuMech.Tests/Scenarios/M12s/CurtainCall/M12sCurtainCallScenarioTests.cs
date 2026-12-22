@@ -44,4 +44,18 @@ public class M12sCurtainCallScenarioTests
             .Overrides<Overrides>(o => DragonEast(o, rotting: true))
             .TeleportAt(Scenario.BurstCastAt + 0.5f, to: new Vector2(0f, 0f))
             .ShouldKill(ActionId.Burst, RegenHealer);
+
+    // Its casts come from the zone's helper pool, leaving room in the client's 100 characters.
+    [Test]
+    public void CurtainCallLeavesRoomInTheClientsCharacterTable()
+    {
+        var peak = 0;
+        var run = ScenarioRun.Execute(typeof(Scenario), 0, 1, new ScenarioRunOptions
+        {
+            WriteArtifactsOnFailure = false,
+            Finished = fake => peak = fake.BattleCharas.Peak + 1,
+        });
+        Assert.That(run.Passed, run.ToString);
+        Assert.That(peak, Is.LessThan(75));
+    }
 }

@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Numerics;
+using AsuMech.Core.EnemyActions;
 using AsuMech.Core.Game;
 using AsuMech.Core.Game.Ai;
 using AsuMech.Core.Game.Party;
@@ -60,11 +61,7 @@ public sealed class M12sSlaughtershedScenario : IScenario
     private SimWorld world = null!;
     private M12sSlaughtershedState state = null!;
     private SimEnemy? lindwurm;
-    private SimEnemy? raidwideHelper;
-    private SimEnemy? armHelper;
     private readonly SimEnemy?[,] orbs = new SimEnemy?[M12sSlaughtershedState.Pairs, 2];
-    private readonly SimEnemy?[] markerHelpers = new SimEnemy?[8];
-    private readonly SimEnemy?[] burstHelpers = new SimEnemy?[5];
     private readonly List<SimEventObject> blobs = [];
 
     public void Run(SimWorld worldParam, int? selectedAi)
@@ -94,14 +91,14 @@ public sealed class M12sSlaughtershedScenario : IScenario
             var at = SlaughtershedAt[round];
             world.Events.Add(at, () => lindwurm?.Cast(ActionId.SlaughtershedHeads, animationLock: 0.2f));
             world.Events.Add(at, () => SpawnBlobs(round));
-            world.Events.Add(at + RaidwideAfter, () => raidwideHelper?.Cast(Actions.SlaughtershedRaidwide));
+            world.Events.Add(at + RaidwideAfter, () => Fire(Actions.SlaughtershedRaidwide, new Placement(Vector3.Zero, 0f)));
             world.Events.Add(at + RaidwideAfter, () => lindwurm?.SetModelState(ModelState.Slaughtershed));
             world.Events.Add(at + BlobsShowAfter, () => AnimateBlobs(0x10, 0x20));
             world.Events.Add(at + MarkersAfter, () => MarkStackAndSpreads(round));
             world.Events.Add(at + ArmsTellAfter, () => lindwurm?.Cast(ArmsTell(state.ArmsOf[round]), animationLock: 0.2f));
             world.Events.Add(at + 8.96f, () => lindwurm?.SetModelState(ModelState.Idle));
             world.Events.Add(at + BurstCastAfter - BlobPrimesBefore, () => AnimateBlobs(1, 2));
-            world.Events.Add(at + BurstCastAfter, () => { foreach (var helper in burstHelpers) helper?.Cast(Actions.Burst); });
+            world.Events.Add(at + BurstCastAfter, () => { foreach (var spot in state.Blobs(round)) Fire(Actions.Burst, new Placement(spot, 0f)); });
             world.Events.Add(at + StackSpreadAfter, () => StackAndSpreads(round));
             world.Events.Add(at + BurstHitsAfter, () => AnimateBlobs(4, 8));
             world.Events.Add(at + BurstHitsAfter + BlobLingers, ClearBlobs);
@@ -125,21 +122,12 @@ public sealed class M12sSlaughtershedScenario : IScenario
             Targetable: true,
             EnemyList: EnemyListMode.Always,
             Placement: new Placement(Boss, 0f)));
-        raidwideHelper = SpawnHelper(new Placement(Vector3.Zero, 0f));
-        armHelper = SpawnHelper(default);
-        for (var i = 0; i < markerHelpers.Length; i++) markerHelpers[i] = SpawnHelper(default);
-        for (var i = 0; i < burstHelpers.Length; i++) burstHelpers[i] = SpawnHelper(default);
     }
 
     public static readonly Vector3 Boss = new(0f, 0f, -15f);
 
-    private SimEnemy? SpawnHelper(Placement at) => world.SpawnEnemy(new EnemySpawnConfig(
-        BNpcBaseId: BNpcBaseId.Helper,
-        NameId: BNpcNameId.LindwurmP1,
-        Level: 1,
-        EnemyList: EnemyListMode.Never,
-        Visibility: SpawnVisibility.InvisibleHelper,
-        Placement: at));
+    private void Fire(EnemyAction action, Placement at, CastTarget target = default)
+        => lindwurm?.CastFromHelper(action, target, at);
 
     private SimCharacter? Alive(PartyRole role) => world.Party.Get(role) is { } member && member.IsAlive() ? member : null;
 
@@ -191,12 +179,9 @@ public sealed class M12sSlaughtershedScenario : IScenario
     private void SpawnBlobs(int round)
     {
         var spots = state.Blobs(round);
-        for (var i = 0; i < spots.Count && i < burstHelpers.Length; i++)
-        {
-            burstHelpers[i]?.SetPosition(new Placement(spots[i], 0f));
-            if (world.SpawnEventObject(new EventObjectSpawnConfig { EObjId = EObjId.BloodVessel, Placement = new Placement(spots[i], 0f), TimelineState = BlobDormant }) is { } blob)
+        foreach (var spot in spots)
+            if (world.SpawnEventObject(new EventObjectSpawnConfig { EObjId = EObjId.BloodVessel, Placement = new Placement(spot, 0f), TimelineState = BlobDormant }) is { } blob)
                 blobs.Add(blob);
-        }
     }
 
     private void AnimateBlobs(ushort from, ushort to)
@@ -222,17 +207,10 @@ public sealed class M12sSlaughtershedScenario : IScenario
         foreach (var role in Enum.GetValues<PartyRole>())
         {
             if (Alive(role) is not { } member) continue;
-            var helper = markerHelpers[(int)role];
             if (state.Spreads(round, role))
-            {
-                helper?.SetPosition(new Placement(member.Position, 0f));
-                helper?.Cast(Actions.CurtainCallDramaticLysis, member);
-            }
+                Fire(Actions.CurtainCallDramaticLysis, new Placement(member.Position, 0f), member);
             else if (role == state.StackTargets[round])
-            {
-                helper?.SetPosition(new Placement(member.Position, 0f));
-                helper?.Cast(Actions.CurtainCallFourthWallFusion, member);
-            }
+                Fire(Actions.CurtainCallFourthWallFusion, new Placement(member.Position, 0f), member);
         }
     }
 
@@ -252,14 +230,12 @@ public sealed class M12sSlaughtershedScenario : IScenario
         if (arms.Serpentine)
         {
             lindwurm?.Cast(side < 0 ? ActionId.SerpentineScourgeWest : ActionId.SerpentineScourgeEast, animationLock: 0.2f);
-            armHelper?.SetPosition(new Placement(new Vector3(side * SerpentineX, 0f, -15f), 0f));
-            armHelper?.Cast(Actions.SerpentineScourge);
+            Fire(Actions.SerpentineScourge, new Placement(new Vector3(side * SerpentineX, 0f, -15f), 0f));
         }
         else
         {
             lindwurm?.Cast(side < 0 ? ActionId.RaptorKnucklesWest : ActionId.RaptorKnucklesEast, animationLock: 0.2f);
-            armHelper?.SetPosition(new Placement(new Vector3(side * KnucklesX, 0f, KnucklesZ), 0f));
-            armHelper?.Cast(Actions.RaptorKnuckles);
+            Fire(Actions.RaptorKnuckles, new Placement(new Vector3(side * KnucklesX, 0f, KnucklesZ), 0f));
         }
     }
 }

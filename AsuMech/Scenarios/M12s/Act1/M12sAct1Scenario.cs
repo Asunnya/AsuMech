@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Numerics;
+using AsuMech.Core.EnemyActions;
 using AsuMech.Core.Game;
 using AsuMech.Core.Game.Ai;
 using AsuMech.Core.Game.Geometry;
@@ -52,8 +53,6 @@ public sealed class M12sAct1Scenario : IScenario
     private M12sAct1State state = null!;
     private SimEnemy? lindwurm;
     private SimEnemy? head;
-    private SimEnemy? coneHelper;
-    private readonly SimEnemy?[] helpers = new SimEnemy?[16];
     private readonly List<SimEventObject> vessels = [];
 
     public void Run(SimWorld worldParam, int? selectedAi)
@@ -73,11 +72,7 @@ public sealed class M12sAct1Scenario : IScenario
         world.Events.Add(DebuffsAt, HandOutGrotesquerie);
         world.Events.Add(VesselsSpawnAt, SpawnVessels);
         world.Events.Add(RavenousReachAt, () => lindwurm?.Cast(ActionId.RavenousReach, animationLock: 0.2f));
-        for (var w = 0; w < SpotlightAt.Length; w++)
-        {
-            var wave = w;
-            world.Events.Add(SpotlightAt[wave], () => Spotlight(wave));
-        }
+        foreach (var at in SpotlightAt) world.Events.Add(at, Spotlight);
         world.Events.Add(ConeCastAt, ReachFromTheHead);
         world.Events.Add(15.46f, () => lindwurm?.SetModelState(4));
         world.Events.Add(23.12f, () => head?.Cast(ActionId.RavenousReachHeadStrike, animationLock: 0.2f));
@@ -114,17 +109,10 @@ public sealed class M12sAct1Scenario : IScenario
             Level: Level,
             EnemyList: EnemyListMode.Never,
             Placement: new Placement(HeadSpot, 0f)));
-        coneHelper = SpawnHelper();
-        for (var i = 0; i < helpers.Length; i++) helpers[i] = SpawnHelper();
     }
 
-    private SimEnemy? SpawnHelper() => world.SpawnEnemy(new EnemySpawnConfig(
-        BNpcBaseId: BNpcBaseId.Helper,
-        NameId: BNpcNameId.LindwurmP1,
-        Level: 1,
-        EnemyList: EnemyListMode.Never,
-        Visibility: SpawnVisibility.InvisibleHelper,
-        Placement: new Placement(Vector3.Zero, 0f)));
+    private void Fire(EnemyAction action, Placement at, CastTarget target = default)
+        => lindwurm?.CastFromHelper(action, target, at);
 
     private SimCharacter? Alive(PartyRole role) => world.Party.Get(role) is { } member && member.IsAlive() ? member : null;
 
@@ -162,15 +150,10 @@ public sealed class M12sAct1Scenario : IScenario
         vessels.Clear();
     }
 
-    private void Spotlight(int wave)
+    private void Spotlight()
     {
-        var i = (wave % 2) * 8;
         foreach (var (_, member) in AliveMembers())
-        {
-            var helper = helpers[i++];
-            helper?.SetPosition(new Placement(member.Position, 0f));
-            helper?.Cast(Actions.PhagocyteSpotlight, member.Position);
-        }
+            Fire(Actions.PhagocyteSpotlight, new Placement(member.Position, 0f), member.Position);
     }
 
     private void ReachFromTheHead()
@@ -178,25 +161,15 @@ public sealed class M12sAct1Scenario : IScenario
         var fromWest = !state.EastSafe;
         head?.Cast(fromWest ? ActionId.RavenousReachFromWest : ActionId.RavenousReachFromEast, animationLock: 0.2f);
         var origin = new Vector3(fromWest ? -ReachOriginX : ReachOriginX, 0f, 0f);
-        coneHelper?.SetPosition(new Placement(origin, fromWest ? MathF.PI / 2f : -MathF.PI / 2f));
-        coneHelper?.Cast(Actions.RavenousReachCone);
+        Fire(Actions.RavenousReachCone, new Placement(origin, fromWest ? MathF.PI / 2f : -MathF.PI / 2f));
     }
 
     private void GrotesquerieGoesOff()
     {
-        var i = 0;
         foreach (var (role, member) in AliveMembers())
-        {
-            var helper = helpers[i++];
-            helper?.SetPosition(new Placement(member.Position, member.Rotation + M12sAct1State.ArrowTurn(state.Arrows[role])));
-            helper?.Cast(Actions.HemorrhagicProjection);
-        }
+            Fire(Actions.HemorrhagicProjection, new Placement(member.Position, member.Rotation + M12sAct1State.ArrowTurn(state.Arrows[role])));
         foreach (var (role, member) in AliveMembers().Where(m => state.Spreads(m.Role) || m.Role == state.SharedHolder))
-        {
-            var helper = helpers[i++];
-            helper?.SetPosition(new Placement(member.Position, 0f));
-            helper?.Cast(state.Spreads(role) ? Actions.DramaticLysis : Actions.FourthWallFusion, member.Position);
-        }
+            Fire(state.Spreads(role) ? Actions.DramaticLysis : Actions.FourthWallFusion, new Placement(member.Position, 0f), member.Position);
     }
 
     private void MarkBustersAndStack()
@@ -208,26 +181,15 @@ public sealed class M12sAct1Scenario : IScenario
 
     private void VesselsBurst()
     {
-        var i = 0;
         foreach (var at in M12sAct1State.VesselLayouts[state.VesselLayout])
-        {
-            var helper = helpers[i++];
-            helper?.SetPosition(new Placement(at, 0f));
-            helper?.Cast(Actions.Burst, at);
-        }
+            Fire(Actions.Burst, new Placement(at, 0f), at);
     }
 
     private void BustersAndStack()
     {
-        var i = 8;
         foreach (var tank in new[] { PartyRole.MainTank, PartyRole.OffTank }.Select(Alive).OfType<SimCharacter>())
-        {
-            var helper = helpers[i++];
-            helper?.SetPosition(new Placement(tank.Position, 0f));
-            helper?.Cast(Actions.VisceralBurst, tank);
-        }
+            Fire(Actions.VisceralBurst, new Placement(tank.Position, 0f), tank);
         if (Alive(state.StackHealer) is not { } healer) return;
-        helpers[i]?.SetPosition(new Placement(healer.Position, 0f));
-        helpers[i]?.Cast(Actions.Act1FourthWallFusion, healer);
+        Fire(Actions.Act1FourthWallFusion, new Placement(healer.Position, 0f), healer);
     }
 }

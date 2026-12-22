@@ -66,8 +66,6 @@ public sealed class M12sMutatingCellsScenario : IScenario
     private SimWorld world = null!;
     private M12sMutatingCellsState state = null!;
     private SimEnemy? boss;
-    private readonly List<SimEnemy> helpers = [];
-    private int nextHelper;
     private readonly SimEnemy?[] holes = new SimEnemy?[2];
     private readonly List<OrbActor> orbs = [];
     // Who took damage during the current mutation; the letter decides whether that was right.
@@ -87,8 +85,6 @@ public sealed class M12sMutatingCellsScenario : IScenario
     {
         world = worldParam;
         state = new M12sMutatingCellsState(world.Rng, settingsWindow.Overrides, world.Party.PlayerRole);
-        helpers.Clear();
-        nextHelper = 0;
         Array.Clear(holes);
         orbs.Clear();
         damaged.Clear();
@@ -103,7 +99,7 @@ public sealed class M12sMutatingCellsScenario : IScenario
         world.Events.Add(8.51f, () =>
         {
             foreach (var member in world.Party.ActiveMembers().ToList())
-                Helper(new Placement(Vector3.Zero, 0f)).Cast(ActionId.MutatingCellsVisual, member, animationLock: 0.2f);
+                Fire(ActionId.MutatingCellsVisual, new Placement(Vector3.Zero, 0f), member, animationLock: 0.2f);
         });
         world.Events.Add(MutationsAt, () => Mutate(0, FirstMutationLasts));
         world.Events.Add(10.29f, () => Talk(0x1C));
@@ -141,7 +137,7 @@ public sealed class M12sMutatingCellsScenario : IScenario
         world.Events.Add(EsotericAt, () =>
         {
             foreach (var tank in new[] { PartyRole.MainTank, PartyRole.OffTank }.Select(Alive).OfType<SimCharacter>())
-                Helper(tank.Placement()).Cast(Actions.EsotericFinisher, tank);
+                Fire(Actions.EsotericFinisher, tank.Placement(), tank);
         });
     }
 
@@ -186,22 +182,13 @@ public sealed class M12sMutatingCellsScenario : IScenario
             Targetable: true,
             EnemyList: EnemyListMode.Always,
             Placement: new Placement(Vector3.Zero, MathF.PI)));
-        for (var i = 0; i < 16; i++)
-            if (world.SpawnEnemy(new EnemySpawnConfig(
-                    BNpcBaseId: BNpcBaseId.Helper,
-                    NameId: BNpcNameId.LindwurmP2,
-                    Level: 1,
-                    EnemyList: EnemyListMode.Never,
-                    Visibility: SpawnVisibility.InvisibleHelper)) is { } helper)
-                helpers.Add(helper);
     }
 
-    private SimEnemy Helper(Placement at)
-    {
-        var helper = helpers[nextHelper++ % helpers.Count];
-        helper.SetPosition(at);
-        return helper;
-    }
+    private void Fire(EnemyAction action, Placement at, CastTarget target = default)
+        => boss?.CastFromHelper(action, target, at);
+
+    private void Fire(uint actionId, Placement at, CastTarget target = default, float animationLock = 0.6f)
+        => boss?.CastFromHelper(actionId, target, at, animationLock);
 
     private void Talk(uint line) => world.Map.DirectorUpdate(0x80000027U, line, 0x2U, BattleTalk.Speaker, BattleTalk.NoActor);
 
@@ -233,10 +220,10 @@ public sealed class M12sMutatingCellsScenario : IScenario
             if (Alive(role) is not { } member) continue;
             var alpha = state.IsAlpha(role, round);
             var tookDamage = damaged.Contains(member);
-            var helper = Helper(new Placement(Vector3.Zero, 0f));
-            if (alpha && tookDamage) helper.Cast(Actions.UnmitigatedExplosionAlpha, member);
-            else if (!alpha && !tookDamage) helper.Cast(Actions.UnmitigatedExplosionBeta, member);
-            else helper.Cast(ActionId.MutationDramaticLysis, member, animationLock: 0.2f);
+            var at = new Placement(Vector3.Zero, 0f);
+            if (alpha && tookDamage) Fire(Actions.UnmitigatedExplosionAlpha, at, member);
+            else if (!alpha && !tookDamage) Fire(Actions.UnmitigatedExplosionBeta, at, member);
+            else Fire(ActionId.MutationDramaticLysis, at, member, animationLock: 0.2f);
         }
         damaged.Clear();
     }
@@ -290,7 +277,7 @@ public sealed class M12sMutatingCellsScenario : IScenario
     // Bursts on whoever the orb touched; every drifting orb near them stalls, once only.
     private void BloodyBurst(SimCharacter touched, float elapsed)
     {
-        Helper(touched.Placement()).Cast(Actions.BloodyBurst, touched);
+        Fire(Actions.BloodyBurst, touched.Placement(), touched);
         foreach (var orb in orbs.Where(o => o.Drifting && !o.Popped && o.AbsorbedAt == null
                      && Vector3.Distance(o.Actor.Position, touched.Position) <= BurstRadius))
         {
@@ -326,15 +313,15 @@ public sealed class M12sMutatingCellsScenario : IScenario
             foreach (var orb in Wave(side, wave))
                 switch (orb.Orb.Shape)
                 {
-                    case OrbShape.Water: Helper(new Placement(hole, 0f)).Cast(Actions.LindwurmsWater); break;
-                    case OrbShape.Aero: Helper(new Placement(hole, 0f)).Cast(Actions.LindwurmsAero); break;
+                    case OrbShape.Water: Fire(Actions.LindwurmsWater, new Placement(hole, 0f)); break;
+                    case OrbShape.Aero: Fire(Actions.LindwurmsAero, new Placement(hole, 0f)); break;
                     case OrbShape.Thunder:
-                        Helper(new Placement(hole, 0f)).Cast(Actions.StraightforwardThunder);
-                        Helper(new Placement(hole, MathF.PI)).Cast(Actions.StraightforwardThunder);
+                        Fire(Actions.StraightforwardThunder, new Placement(hole, 0f));
+                        Fire(Actions.StraightforwardThunder, new Placement(hole, MathF.PI));
                         break;
                     default:
-                        Helper(new Placement(hole, MathF.PI / 2f)).Cast(Actions.SidewaysFire);
-                        Helper(new Placement(hole, -MathF.PI / 2f)).Cast(Actions.SidewaysFire);
+                        Fire(Actions.SidewaysFire, new Placement(hole, MathF.PI / 2f));
+                        Fire(Actions.SidewaysFire, new Placement(hole, -MathF.PI / 2f));
                         break;
                 }
         }
@@ -344,7 +331,7 @@ public sealed class M12sMutatingCellsScenario : IScenario
     {
         if (boss is not { } lindwurm) return;
         var target = state.NetherworldFar ? world.Party.Find.Farest(lindwurm.Position) : world.Party.Find.Closest(lindwurm.Position);
-        if (target != null) Helper(target.Placement()).Cast(Actions.WailingWave, target);
+        if (target != null) Fire(Actions.WailingWave, target.Placement(), target);
     }
 
     private void DoubleSobat()
@@ -361,6 +348,6 @@ public sealed class M12sMutatingCellsScenario : IScenario
             var d = target.Position - lindwurm.Position;
             heading = MathF.Atan2(d.X, d.Z);
         }
-        Helper(new Placement(lindwurm.Position, heading + state.SobatTurnRadians)).Cast(Actions.DoubleSobatRepeat);
+        Fire(Actions.DoubleSobatRepeat, new Placement(lindwurm.Position, heading + state.SobatTurnRadians));
     }
 }

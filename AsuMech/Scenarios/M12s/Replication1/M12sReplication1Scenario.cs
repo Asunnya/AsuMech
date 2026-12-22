@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Numerics;
+using AsuMech.Core.EnemyActions;
 using AsuMech.Core.Game;
 using AsuMech.Core.Game.Ai;
 using AsuMech.Core.Game.Geometry;
@@ -61,9 +62,6 @@ public sealed class M12sReplication1Scenario : IScenario
     private readonly List<SimEnemy?> secondFireClones = [];
     private readonly List<SimEnemy?> secondDarkClones = [];
     private readonly List<SimEnemy?> secondCleaveClones = [];
-    private readonly List<SimEnemy?> coneHelpers = [];
-    private readonly List<SimEnemy?> spreadHelpers = [];
-    private SimEnemy? repeatHelper;
 
     public void Run(SimWorld worldParam, int? selectedAi)
     {
@@ -74,8 +72,6 @@ public sealed class M12sReplication1Scenario : IScenario
         secondFireClones.Clear();
         secondDarkClones.Clear();
         secondCleaveClones.Clear();
-        coneHelpers.Clear();
-        spreadHelpers.Clear();
         if (selectedAi is { } idx && idx < AiStrats.Count)
             ((IScenarioAi<M12sReplication1State>)AiStrats[idx]).Run(state, world);
 
@@ -91,14 +87,14 @@ public sealed class M12sReplication1Scenario : IScenario
         world.Events.Add(FirstConesCastAt, () => Cleave(state.CleaveClones));
         world.Events.Add(FirstFireAt, () => SlamFire(fireClone));
         world.Events.Add(SnakingKickCastAt, SnakingKick);
-        world.Events.Add(FirstDarkAt, () => CastDark(darkClone, 0));
+        world.Events.Add(FirstDarkAt, () => CastDark(darkClone));
         world.Events.Add(SplitAt, Split);
         world.Events.Add(ElementClonesDashAt, DashElementClones);
         world.Events.Add(CleaveClonesDashAt, DashCleaveClones);
         world.Events.Add(SecondCastAt, SecondClonesCast);
         world.Events.Add(SecondConesCastAt, () => Cleave(state.SecondCleaveClones));
         world.Events.Add(SecondFireAt, () => secondFireClones.ForEach(SlamFire));
-        world.Events.Add(SecondDarkAt, () => { CastDark(secondDarkClones[0], 0); CastDark(secondDarkClones[1], 2); });
+        world.Events.Add(SecondDarkAt, () => { CastDark(secondDarkClones[0]); CastDark(secondDarkClones[1]); });
         world.Events.Add(SobatMarkedAt, () => Alive(PartyRole.MainTank)?.AttachLockonVfx(LockonId.DoubleSobat));
         world.Events.Add(SobatCastAt, () => lindwurm?.Cast(Actions.DoubleSobat));
         world.Events.Add(ClonesVanishAt, DespawnSecondClones);
@@ -119,18 +115,10 @@ public sealed class M12sReplication1Scenario : IScenario
             Targetable: true,
             EnemyList: EnemyListMode.Always,
             Placement: new Placement(new Vector3(0f, 0f, 3f), MathF.PI)));
-        for (var i = 0; i < 8; i++) coneHelpers.Add(SpawnHelper());
-        for (var i = 0; i < 4; i++) spreadHelpers.Add(SpawnHelper());
-        repeatHelper = SpawnHelper();
     }
 
-    private SimEnemy? SpawnHelper() => world.SpawnEnemy(new EnemySpawnConfig(
-        BNpcBaseId: BNpcBaseId.Helper,
-        NameId: BNpcNameId.LindwurmP2,
-        Level: 1,
-        EnemyList: EnemyListMode.Never,
-        Visibility: SpawnVisibility.InvisibleHelper,
-        Placement: new Placement(Vector3.Zero, 0f)));
+    private void Fire(EnemyAction action, Placement at, CastTarget target = default)
+        => lindwurm?.CastFromHelper(action, target, at);
 
     private SimEnemy? SpawnClone(Vector3 at) => world.SpawnEnemy(new EnemySpawnConfig(
         BNpcBaseId: BNpcBaseId.Lindschrat,
@@ -170,13 +158,9 @@ public sealed class M12sReplication1Scenario : IScenario
 
     private void Cleave(IReadOnlyList<Vector3> clones)
     {
-        var helper = 0;
         foreach (var at in clones)
             foreach (var heading in state.CleaveHeadings)
-            {
-                coneHelpers[helper]?.SetPosition(new Placement(at, heading));
-                coneHelpers[helper++]?.Cast(Actions.WingedScourge);
-            }
+                Fire(Actions.WingedScourge, new Placement(at, heading));
     }
 
     private void SlamFire(SimEnemy? clone)
@@ -186,15 +170,11 @@ public sealed class M12sReplication1Scenario : IScenario
         clone.MoveTo(target.Position, speed: 20f);
     }
 
-    private void CastDark(SimEnemy? clone, int firstHelper)
+    private void CastDark(SimEnemy? clone)
     {
         if (clone is null) return;
-        var helper = firstHelper;
         foreach (var target in NearestTo(clone.Position).Take(2))
-        {
-            spreadHelpers[helper]?.SetPosition(clone.Placement());
-            spreadHelpers[helper++]?.Cast(Actions.MightyMagic, target);
-        }
+            Fire(Actions.MightyMagic, clone.Placement(), target);
     }
 
     private void SnakingKick()
@@ -280,8 +260,7 @@ public sealed class M12sReplication1Scenario : IScenario
         if (lindwurm is not { } boss || (Alive(PartyRole.MainTank) ?? Alive(PartyRole.OffTank)) is not { } tank) return;
         var follow = Bearing(boss.Position, tank.Position) + state.SobatTurns * MathF.PI / 2f;
         boss.Cast(Actions.DoubleSobatBuster(state.SobatTurns), tank);
-        repeatHelper?.SetPosition(new Placement(boss.Position, follow));
-        repeatHelper?.Cast(Actions.DoubleSobatRepeat);
+        Fire(Actions.DoubleSobatRepeat, new Placement(boss.Position, follow));
         // UNVERIFIED: the boss turning to the follow-up; the four kicks' animations are the retail cue.
         world.Events.Add(0.6f, () => boss.TurnTo(follow));
     }
@@ -289,12 +268,7 @@ public sealed class M12sReplication1Scenario : IScenario
     private void EsotericFinisher()
     {
         if (lindwurm is not { } boss) return;
-        var helper = 0;
-        foreach (var role in new[] { PartyRole.MainTank, PartyRole.OffTank })
-        {
-            if (Alive(role) is not { } tank) continue;
-            spreadHelpers[helper]?.SetPosition(boss.Placement());
-            spreadHelpers[helper++]?.Cast(Actions.EsotericFinisher, tank);
-        }
+        foreach (var tank in new[] { PartyRole.MainTank, PartyRole.OffTank }.Select(Alive).OfType<SimCharacter>())
+            Fire(Actions.EsotericFinisher, boss.Placement(), tank);
     }
 }

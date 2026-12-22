@@ -38,14 +38,12 @@ public sealed class M12sFinaleScenario : IScenario
     private SimEnemy? lindwurm;
     private readonly List<SimEnemy?> fourClones = [];
     private readonly List<SimEnemy?> eightClones = [];
-    private readonly List<SimEnemy?> helpers = [];
 
     public void Run(SimWorld worldParam, int? selectedAi)
     {
         world = worldParam;
         fourClones.Clear();
         eightClones.Clear();
-        helpers.Clear();
         var state = new M12sFinaleState();
         if (selectedAi is { } idx && idx < AiStrats.Count)
             ((IScenarioAi<M12sFinaleState>)AiStrats[idx]).Run(state, world);
@@ -81,13 +79,6 @@ public sealed class M12sFinaleScenario : IScenario
             Placement: new Placement(Vector3.Zero, MathF.PI)));
         foreach (var spot in M12sFinaleState.FourClones) fourClones.Add(SpawnClone(spot));
         foreach (var spot in M12sFinaleState.EightClones) eightClones.Add(SpawnClone(spot));
-        for (var i = 0; i < 4; i++)
-            helpers.Add(world.SpawnEnemy(new EnemySpawnConfig(
-                BNpcBaseId: BNpcBaseId.Helper,
-                NameId: BNpcNameId.LindwurmP2,
-                Level: 1,
-                EnemyList: EnemyListMode.Never,
-                Visibility: SpawnVisibility.InvisibleHelper)));
     }
 
     private SimEnemy? SpawnClone(Vector3 spot)
@@ -116,19 +107,13 @@ public sealed class M12sFinaleScenario : IScenario
     {
         if (lindwurm is not { } boss || Alive(PartyRole.MainTank) is not { } tank) return;
         boss.Cast(Actions.DoubleSobatFirst, tank);
-        helpers[0]?.SetPosition(new Placement(Vector3.Zero, MathF.Atan2(tank.Position.X, tank.Position.Z)));
-        helpers[0]?.Cast(Actions.DoubleSobatSecond);
+        boss.CastFromHelper(Actions.DoubleSobatSecond, at: new Placement(Vector3.Zero, MathF.Atan2(tank.Position.X, tank.Position.Z)));
     }
 
     private void EsotericFinisher()
     {
-        PartyRole[] tanks = [PartyRole.MainTank, PartyRole.OffTank];
-        for (var i = 0; i < tanks.Length; i++)
-        {
-            if (Alive(tanks[i]) is not { } tank) continue;
-            helpers[1 + i]?.SetPosition(new Placement(Vector3.Zero, 0f));
-            helpers[1 + i]?.Cast(Actions.EsotericFinisher, tank);
-        }
+        foreach (var tank in new[] { PartyRole.MainTank, PartyRole.OffTank }.Select(Alive).OfType<SimCharacter>())
+            lindwurm?.CastFromHelper(Actions.EsotericFinisher, tank, new Placement(Vector3.Zero, 0f));
     }
 
     private void ArcadianHell(List<SimEnemy?> clones, EnemyAction cloneHit)
