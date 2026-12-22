@@ -116,6 +116,7 @@ All using default NA pf strats unless noted otherwise:
     - P5 Celestriad _by [RoarkGit](https://github.com/RoarkGit)_
     - P5 Forsaken Null _no ai or damage_
 - Futures Rewritten (Ultimate) _by [grayparser](https://github.com/grayparser)_
+    - EU · LPDU strats for P1 to P5 _by [Venti](https://github.com/taningereksizisler)_
     - P1 Utopian Sky
     - P1 Turn of the Heavens
     - P1 Fall of Faith
