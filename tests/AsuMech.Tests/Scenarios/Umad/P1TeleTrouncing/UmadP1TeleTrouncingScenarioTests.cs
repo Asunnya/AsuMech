@@ -120,6 +120,26 @@ public class UmadP1TeleTrouncingScenarioTests
             .TeleportAt(28f, to: new(0, -4.5f))
             .ShouldKill(ActionId.IdyllicWill, OffTank, MainTank);
 
+    // An order given while still asleep is lost, and the sleepers stayed where they woke.
+    [Test]
+    public void SleepersWalkToMysteryMagicOnceAwake([Values(0, 1)] int strat)
+    {
+        var asleep = new Dictionary<PartyRole, Vector3>();
+        var formed = new Dictionary<PartyRole, Vector3>();
+        var run = ScenarioRun.Execute(typeof(UmadP1TeleTrouncingScenario), strat, 5, new ScenarioRunOptions
+        {
+            Probe = p =>
+            {
+                foreach (var role in PerRole.All)
+                    if (p.Time is > 33f and < 34f && p.Member(role)!.HasStatus(UmadConstants.StatusId.Sleep)) asleep[role] = p.Member(role)!.Position;
+                    else if (p.Time is > 39.6f and < 40f) formed[role] = p.Member(role)!.Position;
+            },
+        });
+        Assert.That(run.Passed, run.ToString());
+        Assert.That(asleep, Has.Count.EqualTo(4));
+        Assert.That(asleep.Count(s => Vector3.Distance(s.Value, formed[s.Key]) > 1.5f), Is.GreaterThanOrEqualTo(3));
+    }
+
     // Beside M1, who was chasing RH anyway, as Confused lands.
     [Test]
     public void StandingNextToConfusedPlayerGetsCaught()

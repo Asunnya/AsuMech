@@ -47,7 +47,7 @@ public sealed class UmadP1TeleTrouncingAi(UmadP1TeleTrouncingAi.Formation format
 
         // Mystery Magic: lines 41.26s, gaze 41.36s, Flagrant Fire 42.06s. One move, then an
         // in-place turn.
-        ai.Move(formation == Formation.ClockwiseShift ? AfterSleepEnds : 34.6f, () => MysteryFormation(state), jitter: 0.4f, arrivalTime: 39.5f);
+        ai.Move(AfterSleepEnds, () => MysteryFormation(state), jitter: 0.4f, arrivalTime: 39.5f);
         world.Events.Add(40.9f, () => FaceGaze(state, world));
     }
 

@@ -103,7 +103,7 @@
     {
       "key": {
         "cls": "UmadP1TeleTrouncingAi",
-        "time": 34.6,
+        "time": 35.2,
         "line": 50
       },
       "title": "Mystery Magic: stack or spread, dodge the lines",
@@ -234,7 +234,7 @@
       "UmadP1TeleTrouncingAi@14.4": 1,
       "UmadP1TeleTrouncingAi@17.5": 2,
       "UmadP1TeleTrouncingAi@24.3": 3,
-      "UmadP1TeleTrouncingAi@34.6": 4
+      "UmadP1TeleTrouncingAi@35.2": 4
     },
     "stepPages": [
       0,
