@@ -1,0 +1,27 @@
+========================================================================
+Dragonsong's Reprise (Ultimate) - DSR
+LPDU (EU Light Party Finder) strats
+Source:  Ultimate Uncoiled "DSR PUG Strats", EU Light - Chaos section
+         https://ultimateuncoiled.com/dsr-pug-strats/
+         Only P6 captured so far.
+========================================================================
+@fight: DSR-LPDU
+@family: Dsr
+@credits: LPDU
+
+------------------------------------------------------------------------
+P6: Nidhogg and Hraesvelgr
+------------------------------------------------------------------------
+@scenarios: DsrP6DoubleDragonsScenario, DsrP6CauterizeScenario
+@strat: LPDU (Light vs Dark)
+Toolbox: P6 - Light vs Dark LPDU Edit
+  https://ff14.toolboxgaming.space/?id=375681351422861&preview=1
+
+  - Wyrmsbreath 1: triangle south; healers SW, ranged SE, melee towards
+    the middle. G1 anchors, G2 adjusts.
+  - Akh Afah: G1 slightly north, G2 slightly south.
+  - Wroth Flames: J dodge, starting close to Nidhogg if possible.
+    Spreads towards Nidhogg, stacks towards Hraesvelgr.
+  - Wyrmsbreath 2: 5-1 north. Regen healer anchors south, shield healer
+    anchors north; if both healers share a tether, the north healer
+    swaps with a DPS.

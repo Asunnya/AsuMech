@@ -1,0 +1,336 @@
+{
+  "scenario": "DsrP6DoubleDragonsScenario",
+  "strat": "LPDU (Light vs Dark)",
+  "sources": [
+    {
+      "label": "LPDU - Toolbox: P6 - Light vs Dark LPDU Edit",
+      "url": "https://ff14.toolboxgaming.space/?id=375681351422861&preview=1"
+    },
+    {
+      "label": "Ultimate Uncoiled - DSR PUG strats (EU Light)",
+      "url": "https://ultimateuncoiled.com/dsr-pug-strats/"
+    }
+  ],
+  "steps": [
+    {
+      "key": {
+        "cls": "DsrP6DoubleDragonsAi",
+        "time": 0.3,
+        "line": 60
+      },
+      "title": "Wait in the triangle south",
+      "cue": "Nidhogg appears",
+      "rule": "Tanks just north of the centre, melee a few steps south of it, healers south-west and ranged south-east, ready for the tethers.",
+      "tolerance": 2.0,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "DsrP6DoubleDragonsAi",
+        "time": 15.049999,
+        "line": 61
+      },
+      "title": "Pair up so each spot holds fire and ice",
+      "cue": "Dread Wyrmsbreath cast starts",
+      "rule": "Melee take the front spot, healers the south-west spot, ranged the south-east spot. Group 1 holds still; group 2 trades spots so every pair has one Nidhogg and one Hraesvelgr tether, the Nidhogg tether on the east side of the pair.",
+      "roles": {
+        "MainTank": {
+          "rule": "Take your breath buster in the north-west corner, or stack with the other tank just north of the centre when both dragons glow."
+        },
+        "OffTank": {
+          "rule": "Take your breath buster in the north-east corner, or stack with the other tank just north of the centre when both dragons glow."
+        }
+      },
+      "tolerance": 1.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "DsrP6DoubleDragonsAi",
+        "time": 22.33,
+        "line": 62
+      },
+      "title": "After Fire Resistance Down II on you",
+      "cue": "Fire Resistance Down II on you",
+      "rule": "Each role has its own spot.",
+      "roles": {
+        "MainTank": {
+          "rule": "Stand on waymark 3."
+        },
+        "OffTank": {
+          "rule": "Stand on waymark C."
+        },
+        "RegenHealer": {
+          "rule": "Stand on waymark 4."
+        },
+        "ShieldHealer": {
+          "rule": "Stand on waymark D."
+        },
+        "MeleeDpsA": {
+          "rule": "Stand on waymark 2."
+        },
+        "MeleeDpsB": {
+          "rule": "Stand on waymark B."
+        },
+        "PhysRangedDps": {
+          "rule": "Stand on waymark 1."
+        },
+        "CasterDps": {
+          "rule": "Stand on waymark A."
+        }
+      },
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "DsrP6DoubleDragonsAi",
+        "time": 29.4,
+        "line": 63
+      },
+      "title": "After Wyrmclaw hits you",
+      "cue": "Wyrmclaw hits you",
+      "rule": "Stand near waymark 2, 6m north of the centre.",
+      "roles": {
+        "OffTank": {
+          "rule": "Stand near waymark B, 6m south of the centre."
+        },
+        "ShieldHealer": {
+          "rule": "Stand near waymark B, 6m south of the centre."
+        },
+        "MeleeDpsB": {
+          "rule": "Stand near waymark C, 6m south of the centre."
+        },
+        "CasterDps": {
+          "rule": "Stand near waymark B, 6m south of the centre."
+        }
+      },
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "DsrP6DoubleDragonsAi",
+        "time": 40.96,
+        "line": 64
+      },
+      "title": "After Akh Afah hits you",
+      "cue": "Akh Afah hits you",
+      "rule": "Stand at the centre.",
+      "tolerance": 1.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "DsrP6DoubleDragonsAi",
+        "time": 46.38,
+        "line": 65
+      },
+      "title": "After Hallowed Wings cast starts",
+      "cue": "Hallowed Wings cast starts",
+      "rule": "Depends on WingsNorth: true → near B (S 6m); false → near 2 (N 7m).",
+      "roles": {
+        "RegenHealer": {
+          "rule": "Depends on WingsNorth: true → near C (S 6m); false → near 3 (N 7m)."
+        },
+        "ShieldHealer": {
+          "rule": "Depends on WingsNorth: true → near B (S 6m); false → near 2 (N 6m)."
+        },
+        "MeleeDpsA": {
+          "rule": "Depends on WingsNorth: true → near B (S 6m); false → near 2 (N 6m)."
+        },
+        "MeleeDpsB": {
+          "rule": "Depends on WingsNorth: true → near C (S 6m); false → near 3 (N 6m)."
+        },
+        "PhysRangedDps": {
+          "rule": "Depends on WingsNorth: true → near B (S 7m); false → near 2 (N 6m)."
+        },
+        "CasterDps": {
+          "rule": "Depends on WingsNorth: true → near B (S 7m); false → near 2 (N 6m)."
+        }
+      },
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "DsrP6DoubleDragonsAi",
+        "time": 49.829998,
+        "line": 66
+      },
+      "title": "Find the open square for Hallowed Wings",
+      "cue": "Cauterize cast starts",
+      "rule": "Nidhogg's dive closes one half east or west and the wing closes one half north or south; go to the square left open. Head down: tanks take the edge of the square nearest Hraesvelgr and the party the far edge. Head up: tanks take the far edge and the party the edge nearest him.",
+      "roles": {
+        "MainTank": {
+          "rule": "Stand on the tanks' edge of the square next to the middle line."
+        },
+        "OffTank": {
+          "rule": "Stand on the tanks' edge of the square against the north or south wall."
+        }
+      },
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "DsrP6DoubleDragonsAi",
+        "time": 55.059998,
+        "line": 67
+      },
+      "title": "After Hallowed Plume hits you",
+      "cue": "Hallowed Plume hits you",
+      "rule": "If you are in VowTarget: Stand at the centre; otherwise: Stand near waymark B, 9m south of the centre.",
+      "roles": {
+        "MainTank": {
+          "rule": "Stand at the centre."
+        },
+        "OffTank": {
+          "rule": "Stand near waymark B, 9m south of the centre."
+        },
+        "RegenHealer": {
+          "rule": "Stand near waymark B, 9m south of the centre."
+        },
+        "ShieldHealer": {
+          "rule": "Stand near waymark C, 9m south of the centre."
+        },
+        "CasterDps": {
+          "rule": "If you are in VowTarget: Stand at the centre; otherwise: Stand near waymark C, 9m south of the centre."
+        }
+      },
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "DsrP6DoubleDragonsAi",
+        "time": 63.370003,
+        "line": 68
+      },
+      "title": "After Mortal Vow hits you",
+      "cue": "Mortal Vow hits you",
+      "rule": "Stand at the centre.",
+      "tolerance": 1.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "DsrP6DoubleDragonsAi",
+        "time": 74.71,
+        "line": 69
+      },
+      "title": "Start the J for Akh Morn",
+      "cue": "Akh Morn cast starts",
+      "rule": "Facing Nidhogg, start on the north or south wall opposite the second orb set, on Nidhogg's side; if Hraesvelgr dives through Nidhogg, start on the east side instead.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "DsrP6DoubleDragonsAi",
+        "from": 79.41,
+        "to": 84.18,
+        "line": 73
+      },
+      "title": "Walk the J",
+      "cue": "Akh Morn hits you",
+      "rule": "After each Akh Morn hit, step along your wall toward the middle, just outside the orb that just went off, then curve into the centre.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "DsrP6DoubleDragonsAi",
+        "time": 87.74,
+        "line": 75
+      },
+      "title": "Line up for Wroth Flames",
+      "cue": "Wyrmclaw hits you",
+      "rule": "Hot Wing: line up on the middle line. Hot Tail: line up out on the south side. Spreads go west toward Nidhogg, stacks east toward Hraesvelgr; west to east the order is melee, ranged, healers, tanks.",
+      "roles": {
+        "MainTank": {
+          "rule": "Take your place in the line by your debuff: spread toward Nidhogg, stack or no debuff toward Hraesvelgr."
+        },
+        "OffTank": {
+          "rule": "Take your place in the line by your debuff: spread toward Nidhogg, stack or no debuff toward Hraesvelgr."
+        },
+        "RegenHealer": {
+          "rule": "Take your place in the line by your debuff: spread toward Nidhogg, stack or no debuff toward Hraesvelgr."
+        },
+        "ShieldHealer": {
+          "rule": "Take your place in the line by your debuff: spread toward Nidhogg, stack or no debuff toward Hraesvelgr."
+        },
+        "MeleeDpsA": {
+          "rule": "Take your place in the line by your debuff: spread toward Nidhogg, stack or no debuff toward Hraesvelgr."
+        }
+      },
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "DsrP6DoubleDragonsAi",
+        "time": 93.310005,
+        "line": 76
+      },
+      "title": "After Spreading Flames hits you",
+      "cue": "Spreading Flames hits you",
+      "rule": "Stand on waymark B.",
+      "roles": {
+        "MainTank": {
+          "rule": "Stand on waymark 3."
+        },
+        "OffTank": {
+          "rule": "Stand on waymark 3."
+        }
+      },
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "DsrP6DoubleDragonsAi",
+        "time": 97.43,
+        "line": 77
+      },
+      "title": "After Mortal Atonement on you",
+      "cue": "Mortal Atonement on you",
+      "rule": "Stand at the centre.",
+      "tolerance": 1.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "DsrP6DoubleDragonsAi",
+        "time": 99.3,
+        "line": 79
+      },
+      "title": "After Wyrmclaw hits you",
+      "tolerance": 1.5,
+      "skip": true
+    }
+  ],
+  "toolbox": {
+    "planId": "375681351422861",
+    "roleMap": {
+      "OffTank": "tank1",
+      "MainTank": "tank2",
+      "RegenHealer": "healer1",
+      "ShieldHealer": "healer2",
+      "PhysRangedDps": "dps1",
+      "MeleeDpsA": "dps2",
+      "MeleeDpsB": "dps3",
+      "CasterDps": "dps4"
+    },
+    "steps": {
+      "DsrP6DoubleDragonsAi@0.3": 1,
+      "DsrP6DoubleDragonsAi@29.4": 8,
+      "DsrP6DoubleDragonsAi@40.96": 13,
+      "DsrP6DoubleDragonsAi@74.71": 16,
+      "DsrP6DoubleDragonsAi@97.43": 20
+    },
+    "exampleSeed": 1,
+    "residual": 2.241723
+  },
+  "draft": true
+}
