@@ -1,5 +1,6 @@
 using System.Numerics;
 using AsuMech.Core.Game.Party;
+using AsuMech.Core.Native.Interfaces;
 using AsuMech.Scenarios;
 using AsuMech.Scenarios.Top;
 using AsuMech.Scenarios.Top.P1Pantokrator;
@@ -55,6 +56,25 @@ public class TopP1PantokratorScenarioTests
             Assert.That((start[role].X > 0, start[role].Z < 0), Is.EqualTo((true, true)), $"{role} starts north-east");
         Assert.That(new[] { RegenHealer, MeleeDpsA, CasterDps }.All(role => spread[role].X < 0), "H1, M1, R2 spread west");
         Assert.That(new[] { ShieldHealer, MeleeDpsB, PhysRangedDps }.All(role => spread[role].X > 0), "H2, M2, R1 spread east");
+    }
+
+    // Short of helpers, one was moved for a puddle mid-cast and its Flame Thrower went off from there.
+    [Test]
+    public void NoHelperIsMovedMidCastWhenTheClientDroppedSome([Values(0, 1)] int strat)
+    {
+        var dropped = false;
+        var run = ScenarioRun.Execute(typeof(TopP1PantokratorScenario), strat, 1785928956, new ScenarioRunOptions
+        {
+            WriteArtifactsOnFailure = false,
+            Probe = p =>
+            {
+                var fake = (FakeBattleCharas)Natives.BattleCharas;
+                fake.DropsPacketSpawnsFromSlot = p.Time < 0.5f ? 28 : int.MaxValue;
+                dropped |= p.Time < 0.1f;
+            },
+        });
+        Assert.That(dropped);
+        Assert.That(run.Passed, run.ToString());
     }
 
     [Test]

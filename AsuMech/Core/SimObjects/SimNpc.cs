@@ -24,7 +24,8 @@ public class SimNpc : SimCharacter
     // PacketSpawnTimeoutFrames, or the slot holds somebody else's actor.
     public bool PacketSpawnPending { get; private set; }
     public bool PacketSpawnFailed { get; private set; }
-    private const int PacketSpawnTimeoutFrames = 20;
+    // Past the last of the resends IBattleCharas makes.
+    private const int PacketSpawnTimeoutFrames = 75;
     protected int PacketSpawnFrames { get; private set; }
     private uint packetEntityId;
     private Placement packetSpawnPlacement;
