@@ -85,7 +85,12 @@ internal sealed unsafe class BattleCharas : IBattleCharas
             return null;
         }
         // The actor arrives a few frames later; hold the slot for it.
-        CharacterManagerHelper.Reserve(idx);
+        var sent = packet;
+        ResendUntilItArrives(idx, CharacterManagerHelper.Reserve(idx), () =>
+        {
+            var again = sent;
+            PacketDispatcher.HandleSpawnNpcPacket(id, &again);
+        });
         entityId = id;
         return BattleCharaProxy.ForSlot(idx);
     }
@@ -225,10 +230,30 @@ internal sealed unsafe class BattleCharas : IBattleCharas
             DiagnosticLog.Warn($"[BattleCharas.SpawnDoppel] HandleSpawnPlayerPacket threw {e.GetType().Name}: {e.Message}");
             return null;
         }
-        CharacterManagerHelper.Reserve(idx);
+        var sent = packet;
+        ResendUntilItArrives(idx, CharacterManagerHelper.Reserve(idx), () =>
+        {
+            var again = sent;
+            PacketDispatcher.HandleSpawnPlayerPacket(id, &again);
+        });
         entityId = id;
         return BattleCharaProxy.ForSlot(idx);
     }
+
+    // The client builds only about sixty actors from one burst of spawns and silently drops the rest,
+    // as when a run starts with the party spawning too. Arrivals take 2-5 frames.
+    private const int ResendAfterFrames = 10;
+    private const int MaxResends = 5;
+
+    private static void ResendUntilItArrives(int slot, int reservation, System.Action send, int resends = 0)
+        => Plugin.Framework.RunOnTick(() =>
+        {
+            if (resends == MaxResends || !CharacterManagerHelper.Awaits(slot, reservation)) return;
+            DiagnosticLog.Info($"[BattleCharas] nothing arrived at slot {slot} -- spawn sent again ({resends + 1}).");
+            try { send(); }
+            catch (Exception e) { DiagnosticLog.Warn($"[BattleCharas] resending the spawn for slot {slot} threw {e.GetType().Name}: {e.Message}"); }
+            ResendUntilItArrives(slot, reservation, send, resends + 1);
+        }, delayTicks: ResendAfterFrames);
 
     private static void WriteCustomize(ref CustomizeData c)
     {

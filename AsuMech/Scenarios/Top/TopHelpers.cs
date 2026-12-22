@@ -36,19 +36,6 @@ public sealed class TopHelpers
                 ?? world.SpawnEnemy(plain));
             placements.Add(default);
         }
-        world.Events.Add(1f, RespawnDropped);
-        world.Events.Add(2f, RespawnDropped);
-    }
-
-    // The engine drops part of a pool now and then; asked again, it builds the rest.
-    private void RespawnDropped()
-    {
-        for (var i = 0; i < helpers.Count; i++)
-        {
-            if (helpers[i] is { PacketSpawnFailed: false, IsActive: true }) continue;
-            helpers[i]?.Despawn();
-            helpers[i] = world.SpawnEnemy(plain with { NpcSpawnTemplate = TopRealPackets.HelperNpcSpawn, Placement = placements[i] });
-        }
     }
 
     // Round-robin past any helper still casting or playing its last hit, or dropped by the engine (its

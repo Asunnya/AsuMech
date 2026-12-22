@@ -37,7 +37,7 @@ public class TopP1PantokratorScenarioTests
 
     // Short of helpers, one was moved for a puddle mid-cast and its Flame Thrower went off from there.
     [Test]
-    public void HelpersTheClientDroppedAreBackBeforeTheFlameThrowers([Values(0, 1)] int strat)
+    public void NoHelperIsMovedMidCastWhenTheClientDroppedSome([Values(0, 1)] int strat)
     {
         var dropped = false;
         var run = ScenarioRun.Execute(typeof(TopP1PantokratorScenario), strat, 1785928956, new ScenarioRunOptions
