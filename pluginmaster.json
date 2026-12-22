@@ -6,7 +6,7 @@
         "Description": "Asunnya's fork of AnoMech: spawns fake party members and bosses client-side so you can practice raid mechanics without a full party. Everything from AnoMech, plus Savage (M9S to M11S), DSR, UCOB and UWU, and a Learn mode that guides you through each strat. Questions, strats and bug reports: https://discord.gg/y6kTkdaXjz",
         "Changelog": "0.6.1.8: EU LPDU strats for whole fights: FRU (by Venti), DSR, TEA and UMAD, plus TOP P1 Pantokrator, which completes TOP; OCE strats for every DSR phase, with their waymarks; Tuufless (Elemental) for TEA Living Liquid and BJ/CC (Tollgate); DSR P6 with automarkers; Banana Codex waymarks for M12S Replication 2; option to minimize the window when a fight starts (off by default); fixes: clones, tethers and meteors no longer go missing on the first run after zoning in; TOP Pantokrator missiles and puddles leave time to run, its cones always come from Omega, and the NA parties start on the right sides; GNB goes up to 6 cartridges under Bloodfest; UMAD P1 rocks have light party 1 on the left, and standing in two Trine circles kills; DSR P1 Execution and interrupts follow Adelphel's tank; Run to end and Whole phase stay on the strat picked.",
         "InternalName": "AsuMech",
-        "AssemblyVersion": "0.6.1.7",
+        "AssemblyVersion": "0.6.1.8",
         "RepoUrl": "https://github.com/Asunnya/AsuMech",
         "ApplicableVersion": "any",
         "Tags": [
@@ -18,11 +18,11 @@
         ],
         "DalamudApiLevel": 15,
         "IconUrl": "https://raw.githubusercontent.com/Asunnya/AsuMech/asunnya-release/images/icon6464.png",
-        "DownloadLinkInstall": "https://github.com/Asunnya/AsuMech/releases/download/v0.6.1.7/latest.zip",
-        "DownloadLinkTesting": "https://github.com/Asunnya/AsuMech/releases/download/v0.6.1.7/latest.zip",
-        "DownloadLinkUpdate": "https://github.com/Asunnya/AsuMech/releases/download/v0.6.1.7/latest.zip",
+        "DownloadLinkInstall": "https://github.com/Asunnya/AsuMech/releases/download/v0.6.1.8/latest.zip",
+        "DownloadLinkTesting": "https://github.com/Asunnya/AsuMech/releases/download/v0.6.1.8/latest.zip",
+        "DownloadLinkUpdate": "https://github.com/Asunnya/AsuMech/releases/download/v0.6.1.8/latest.zip",
         "IsHide": false,
         "IsTestingExclusive": false,
-        "LastUpdate": "1797922881"
+        "LastUpdate": "1797973919"
     }
 ]
