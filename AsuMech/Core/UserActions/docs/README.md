@@ -21,7 +21,7 @@ doesn't work. Marks: ✅ works · ⚠️ partial · ❌ not simulated · ➖ not
 | Job | Remaining gaps |
 |-----|----------------|
 | DRG | none (fully simulated) |
-| GNB | Bloodfest temporary cartridge cap→6 not modelled (cosmetic) |
+| GNB | cartridge caps below Lv88 (2, and 4 under Bloodfest) |
 | BLM | Paradox's Firestarter grant |
 | DNC | Improvisation → Rising Rhythm status |
 | PCT | Rainbow Bright never granted |
