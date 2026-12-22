@@ -170,6 +170,16 @@ public class LessonRekeyTests
         Assert.That(Follow(Of(Step("gone", 61f, 40)), After, null, Dump((10f, 2))).Steps[0].Status, Is.EqualTo(RekeyStatus.Orphan));
     }
 
+    // The order comes from the helper's line, the literal sits at its caller.
+    [Test]
+    public void AKeyInsideAHelperStaysThereWithoutAVersion()
+    {
+        const string strat = "LeaveNow(ai, 34f, spot);\nai.Move(time, spot);";
+        var lesson = Of(Step("leave", 34f, 2));
+        Assert.That(Lines(Follow(lesson, strat, null)), Is.EqualTo(new int?[] { 2 }));
+        Assert.That(Lines(Follow(lesson, strat, null, Dump((34f, 2)))), Is.EqualTo(new int?[] { 2 }));
+    }
+
     [TestCase("ai.Move(0.3f, StackUp);", false)]
     [TestCase("world.Events.Add(36.7f, () => FaceArrows(1));", false)]
     [TestCase("ai.Move(LeaveAt + 1.5f, LeaveTheRing);", true)]

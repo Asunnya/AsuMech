@@ -151,6 +151,8 @@ public static class LessonRekey
         var running = recorded.Where(o => SourceName(o) == file.Name).Select(o => o.Line).Distinct().OrderBy(l => l).ToList();
         var both = holding.Intersect(running).ToList();
         var fits = both.Count > 0 ? both.Union(holding.Contains(line) ? [line] : []).OrderBy(l => l).ToList() : running.Count > 0 ? running : holding;
+        // Unrecorded, a call that computes its time may be the step's: a helper runs it at the literal its caller holds.
+        if (orders is null && text != null && !holding.Contains(line) && MayBeCallOf(text, key)) fits = [];
 
         // Steps at the same time: if one of them is off its line, the others may be off too.
         var siblings = lesson.Steps.Where(s => s.Key.Cls == key.Cls && s.Key.Time == key.Time && s.Key.From == key.From && s.Key.Line != null).Select(s => s.Key.Line!.Value).ToList();
