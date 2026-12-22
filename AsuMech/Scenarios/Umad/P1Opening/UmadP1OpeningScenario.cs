@@ -19,7 +19,7 @@ public sealed class UmadP1OpeningScenario : IScenario
     public string Name => "Opening";
     public IPhase Phase => UmadZone.P1;
     public bool SupportsSolo => true;
-    public IReadOnlyList<IScenarioAi> AiStrats => [new UmadP1OpeningAi()];
+    public IReadOnlyList<IScenarioAi> AiStrats => [new UmadP1OpeningAi(), UmadP1OpeningAi.Lpdu];
     public void DrawSettings() => settingsWindow.Draw();
     public object SettingsOverrides => settingsWindow.Overrides;
     private readonly UmadP1OpeningSettingsWindow settingsWindow = new();

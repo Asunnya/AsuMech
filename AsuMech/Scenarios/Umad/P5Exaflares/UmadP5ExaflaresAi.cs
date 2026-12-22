@@ -36,9 +36,12 @@ namespace AsuMech.Scenarios.Umad.P5Exaflares;
 // OPENING. Before wave 0's dodge (t~2.0) the doppels fan out from their tight spawn ring into the melee
 // annulus (FanOut): each pushes out along its own ring angle to a random melee radius, so they enter the
 // fight already spread and each solves its first lane from a distinct spot instead of the shared huddle.
-public sealed class UmadP5ExaflaresAi : IScenarioAi<UmadP5ExaflaresState>
+public sealed class UmadP5ExaflaresAi(string name = "Spread", string group = "NA") : IScenarioAi<UmadP5ExaflaresState>
 {
-    public string Name => "Spread";
+    public static UmadP5ExaflaresAi Lpdu => new("EU · LPDU", "EU");
+
+    public string Name => name;
+    public string Group => group;
 
     // --- dodge geometry ---
     private const float LocusBase = -35f, LocusStep = 10f;       // locus(k) = -35 + 10k

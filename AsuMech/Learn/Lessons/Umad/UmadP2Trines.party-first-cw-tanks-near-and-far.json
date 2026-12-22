@@ -16,7 +16,7 @@
       "key": {
         "cls": "UmadP2TrinesAi",
         "time": 0.3,
-        "line": 31
+        "line": 34
       },
       "title": "Wait in the middle",
       "cue": "Kefka appears",
@@ -28,7 +28,7 @@
       "key": {
         "cls": "UmadP2TrinesAi",
         "time": 8.32,
-        "line": 32
+        "line": 35
       },
       "title": "Dodge the half-room wings",
       "cue": "Wings of Destruction cast starts",
@@ -40,7 +40,7 @@
       "key": {
         "cls": "UmadP2TrinesAi",
         "time": 12.3,
-        "line": 33
+        "line": 36
       },
       "title": "Wait outside the first trines",
       "cue": "Wings of Destruction resolves",
@@ -60,7 +60,7 @@
       "key": {
         "cls": "UmadP2TrinesAi",
         "time": 17.94,
-        "line": 34
+        "line": 37
       },
       "title": "Dive into the first explosion",
       "cue": "The first trines explode",
@@ -73,14 +73,14 @@
           "rule": "Far spot: at the edge of the arena, clear of the later trines, on the west side when there's a choice."
         }
       },
-      "tolerance": 2.0,
+      "tolerance": 2,
       "skip": false
     },
     {
       "key": {
         "cls": "UmadP2TrinesAi",
         "time": 22.48,
-        "line": 35
+        "line": 38
       },
       "title": "Share Ultimate Embrace",
       "cue": "The near and far Wings of Destruction busters land",
@@ -100,7 +100,7 @@
       "key": {
         "cls": "UmadP2TrinesAi",
         "time": 29.64,
-        "line": 36
+        "line": 39
       },
       "title": "Back to the middle",
       "cue": "Ultimate Embrace lands",

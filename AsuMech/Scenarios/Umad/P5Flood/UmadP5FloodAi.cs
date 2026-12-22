@@ -10,9 +10,12 @@ namespace AsuMech.Scenarios.Umad.P5Flood;
 // Stacks near the boss in a cardinal quadrant and rotates 90 deg after every tick's resolve, in
 // one direction for the whole sequence. Addresses every slot; MoveTo no-ops for a real human
 // outside debug-bot control.
-public sealed class UmadP5FloodAi : IScenarioAi<UmadP5FloodState>
+public sealed class UmadP5FloodAi(string name = "Rotate", string group = "NA") : IScenarioAi<UmadP5FloodState>
 {
-    public string Name => "Rotate";
+    public static UmadP5FloodAi Lpdu => new("EU · LPDU", "EU");
+
+    public string Name => name;
+    public string Group => group;
 
     private const float ArriveBeforeFirstWave = 0.5f;
     private const float MoveSpeed = 8.3f;

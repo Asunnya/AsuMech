@@ -1,0 +1,30 @@
+{
+  "scenario": "UmadP5FloodScenario",
+  "strat": "EU · LPDU",
+  "sources": [
+    {
+      "label": "WTFDIG (lpdu), MIT",
+      "url": "https://github.com/mczub/wtfdig/blob/main/src/routes/ultimates/umad/data.ts"
+    },
+    {
+      "label": "LPDU - LPDU P5",
+      "url": "https://raidplan.io/plan/oUzw_Lko7EgVVn4a"
+    }
+  ],
+  "steps": [
+    {
+      "key": {
+        "cls": "UmadP5FloodAi",
+        "time": 1.1,
+        "line": 41
+      },
+      "title": "Stack on the safe cardinal and turn with the waves",
+      "cue": "Chaotic Flood telegraphs its first waves",
+      "rule": "Group up close to Kefka on the cardinal the first two waves leave alone, then after each hit step one cardinal along, walking into the ground the earlier waves already cleared.",
+      "roles": {},
+      "tolerance": 2,
+      "skip": false
+    }
+  ],
+  "draft": true
+}

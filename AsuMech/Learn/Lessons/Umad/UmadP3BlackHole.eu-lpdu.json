@@ -1,0 +1,714 @@
+{
+  "scenario": "UmadP3BlackHoleScenario",
+  "strat": "EU · LPDU",
+  "sources": [
+    {
+      "label": "WTFDIG (lpdu), MIT",
+      "url": "https://github.com/mczub/wtfdig/blob/main/src/routes/ultimates/umad/data.ts"
+    },
+    {
+      "label": "LPDU - LPDU P3 Earthquake (D>S>A black holes, role stomps)",
+      "url": "https://raidplan.io/plan/vO5T6KpnHKV4tOXo"
+    }
+  ],
+  "steps": [
+    {
+      "key": {
+        "cls": "UmadP3BlackHoleAi",
+        "time": 7,
+        "line": 55
+      },
+      "title": "Stack centre tanks hold bosses centred",
+      "cue": "Epic Hero on you",
+      "rule": "Stand at the centre.",
+      "roles": {
+        "MainTank": {
+          "rule": "Go to 6m east of the centre."
+        }
+      },
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UmadP3BlackHoleAi",
+        "time": 11,
+        "line": 56
+      },
+      "title": "Stack centre",
+      "cue": "_rsv_5454_-1_1_0_0_S74CFC3B0_E74CFC3B0 on you",
+      "rule": "Stand at the centre.",
+      "tolerance": 1.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UmadP3BlackHoleAi",
+        "time": 18,
+        "line": 59
+      },
+      "title": "After Earth Resistance Down II on you",
+      "cue": "Earth Resistance Down II on you",
+      "rule": "Slap Happy: go to the side of the arena away from Kefka's slap circles, 9m out; a left slap is one shared cone for everyone, a right slap splits tanks, healers and DPS into three spots along that side.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UmadP3BlackHoleAi",
+        "time": 25,
+        "line": 61
+      },
+      "title": "Stack centre",
+      "cue": "Shockwave hits you",
+      "rule": "Stand at the centre.",
+      "tolerance": 1.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UmadP3BlackHoleAi",
+        "time": 26.2,
+        "line": 621
+      },
+      "title": "Take the tether",
+      "cue": "A tether lands on another player",
+      "rule": "Walk into the beam between the black hole and whoever holds it; the tether jumps to you.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UmadP3BlackHoleAi",
+        "from": 26.6,
+        "to": 28.2,
+        "line": 621
+      },
+      "title": "Take the tether again",
+      "rule": "Someone walked through the beam and took it: walk back into the line between the black hole and its holder.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UmadP3BlackHoleAi",
+        "time": 28.2,
+        "line": 653
+      },
+      "title": "Pull the hole",
+      "rule": "Walk the tether to the cardinal clockwise of the black hole, a step further out, so the hole follows you away from the centre.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UmadP3BlackHoleAi",
+        "time": 32.4,
+        "line": 621
+      },
+      "title": "Take the tether",
+      "cue": "A tether lands on another player",
+      "rule": "Walk into the beam between the black hole and whoever holds it; the tether jumps to you.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UmadP3BlackHoleAi",
+        "time": 34.4,
+        "line": 653
+      },
+      "title": "Pull the hole",
+      "rule": "Walk the tether to the cardinal clockwise of the black hole, a step further out, so the hole follows you away from the centre.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UmadP3BlackHoleAi",
+        "from": 39.5,
+        "to": 43.19,
+        "line": 290
+      },
+      "title": "Keep clear of Exdeath",
+      "rule": "Stay at least 10m from Exdeath while the tanks take Thunder III; step straight away from him if he closes in.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UmadP3BlackHoleAi",
+        "from": 39.5,
+        "to": 43.19,
+        "line": 268
+      },
+      "title": "Keep clear of Exdeath",
+      "rule": "Second tank: wait 10m to the side of the first, out of Thunder III, until the swap.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UmadP3BlackHoleAi",
+        "from": 43.5,
+        "to": 46.2,
+        "line": 290
+      },
+      "title": "Keep clear of Exdeath",
+      "rule": "Stay at least 10m from Exdeath while the tanks take Thunder III; step straight away from him if he closes in.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UmadP3BlackHoleAi",
+        "from": 43.5,
+        "to": 46.2,
+        "line": 268
+      },
+      "title": "Keep clear of Exdeath",
+      "rule": "Second tank: wait 10m to the side of the first, out of Thunder III, until the swap.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UmadP3BlackHoleAi",
+        "time": 46.5,
+        "line": 79
+      },
+      "title": "Dodge edict",
+      "cue": "Thunder III hits you",
+      "rule": "Tuck just behind Chaos, as close to the centre as his Damning Edict allows, so the slap dodge after it is short.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UmadP3BlackHoleAi",
+        "time": 50.6,
+        "line": 82
+      },
+      "title": "After Lightning Resistance Down II on you",
+      "cue": "Lightning Resistance Down II on you",
+      "rule": "Slap Happy: go to the side of the arena away from Kefka's slap circles, 9m out; a left slap is one shared cone for everyone, a right slap splits tanks, healers and DPS into three spots along that side. Sprint: it can be far.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UmadP3BlackHoleAi",
+        "time": 56,
+        "line": 83
+      },
+      "title": "Stack centre",
+      "cue": "Shockwave hits you",
+      "rule": "Stand at the centre.",
+      "tolerance": 1.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UmadP3BlackHoleAi",
+        "time": 58.1,
+        "line": 621
+      },
+      "title": "Take the tether",
+      "cue": "A tether lands on another player",
+      "rule": "Walk into the beam between the black hole and whoever holds it; the tether jumps to you.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UmadP3BlackHoleAi",
+        "time": 60.1,
+        "line": 653
+      },
+      "title": "Pull the hole",
+      "rule": "Walk the tether to the cardinal clockwise of the black hole, a step further out, so the hole follows you away from the centre.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UmadP3BlackHoleAi",
+        "time": 64,
+        "line": 621
+      },
+      "title": "Take the tether",
+      "cue": "A tether lands on another player",
+      "rule": "Walk into the beam between the black hole and whoever holds it; the tether jumps to you.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UmadP3BlackHoleAi",
+        "time": 66,
+        "line": 499
+      },
+      "title": "Back to the centre",
+      "rule": "Back to the centre once the hole is parked.",
+      "tolerance": 1.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UmadP3BlackHoleAi",
+        "time": 69,
+        "line": 621
+      },
+      "title": "Take the tether",
+      "cue": "A tether lands on another player",
+      "rule": "Walk into the beam between the black hole and whoever holds it; the tether jumps to you.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UmadP3BlackHoleAi",
+        "time": 71,
+        "line": 499
+      },
+      "title": "Back to the centre",
+      "rule": "Back to the centre once the hole is parked.",
+      "tolerance": 1.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UmadP3BlackHoleAi",
+        "time": 73.1,
+        "line": 94
+      },
+      "title": "Dodge edict and look upon",
+      "cue": "Earth Resistance Down II on you",
+      "rule": "Edict and Look Upon Me land together: stand behind Chaos and at least 11m to the side of Look Upon Me's line through Kefka.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UmadP3BlackHoleAi",
+        "time": 80,
+        "line": 95
+      },
+      "title": "Stack centre",
+      "cue": "Earth Resistance Down II on you",
+      "rule": "Stand at the centre.",
+      "tolerance": 1.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UmadP3BlackHoleAi",
+        "from": 80.5,
+        "to": 84.5,
+        "line": 290
+      },
+      "title": "Keep clear of Exdeath",
+      "rule": "Stay at least 10m from Exdeath while the tanks take Thunder III; step straight away from him if he closes in.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UmadP3BlackHoleAi",
+        "from": 80.5,
+        "to": 84.5,
+        "line": 268
+      },
+      "title": "Keep clear of Exdeath",
+      "rule": "Second tank: wait 10m to the side of the first, out of Thunder III, until the swap.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UmadP3BlackHoleAi",
+        "time": 84.5,
+        "line": 98
+      },
+      "title": "Swap second thunder tanks",
+      "cue": "Thunder III hits you",
+      "rule": "Thunder III tanks trade places after the first hit: the first tank slides to the second's seat and the second takes the hit spot; everyone else holds.",
+      "roles": {
+        "OffTank": {
+          "rule": "When KefkaPosition leaves out NE and BlackHoleDirections includes W, go to 4m south-east of the centre; when KefkaPosition includes NE and BlackHoleDirections includes W, go to 3m west of the centre; when KefkaPosition includes NE and BlackHoleDirections leaves out W, go to 4m south-east of the centre."
+        }
+      },
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UmadP3BlackHoleAi",
+        "from": 84.9,
+        "to": 87.5,
+        "line": 290
+      },
+      "title": "Keep clear of Exdeath",
+      "rule": "Stay at least 10m from Exdeath while the tanks take Thunder III; step straight away from him if he closes in.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UmadP3BlackHoleAi",
+        "from": 84.9,
+        "to": 87.5,
+        "line": 268
+      },
+      "title": "Keep clear of Exdeath",
+      "rule": "Second tank: wait 10m to the side of the first, out of Thunder III, until the swap.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UmadP3BlackHoleAi",
+        "time": 88,
+        "line": 104
+      },
+      "title": "Stack centre",
+      "cue": "Thunder III hits you",
+      "rule": "Stand at the centre.",
+      "tolerance": 1.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UmadP3BlackHoleAi",
+        "time": 92.3,
+        "line": 621
+      },
+      "title": "Take the tether",
+      "cue": "A tether lands on another player",
+      "rule": "Walk into the beam between the black hole and whoever holds it; the tether jumps to you.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UmadP3BlackHoleAi",
+        "time": 94.3,
+        "line": 653
+      },
+      "title": "Pull the hole",
+      "rule": "Walk the tether to the cardinal clockwise of the black hole, a step further out, so the hole follows you away from the centre.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UmadP3BlackHoleAi",
+        "time": 98,
+        "line": 621
+      },
+      "title": "Take the tether",
+      "cue": "A tether lands on another player",
+      "rule": "Walk into the beam between the black hole and whoever holds it; the tether jumps to you.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UmadP3BlackHoleAi",
+        "time": 100,
+        "line": 499
+      },
+      "title": "Back to the centre",
+      "rule": "Back to the centre once the hole is parked.",
+      "tolerance": 1.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UmadP3BlackHoleAi",
+        "time": 103,
+        "line": 621
+      },
+      "title": "Take the tether",
+      "cue": "A tether lands on another player",
+      "rule": "Walk into the beam between the black hole and whoever holds it; the tether jumps to you.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UmadP3BlackHoleAi",
+        "time": 105,
+        "line": 499
+      },
+      "title": "Back to the centre",
+      "rule": "Back to the centre once the hole is parked.",
+      "tolerance": 1.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UmadP3BlackHoleAi",
+        "time": 109.5,
+        "line": 499
+      },
+      "title": "Back to the centre",
+      "rule": "Back to the centre once the hole is parked.",
+      "tolerance": 1.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UmadP3BlackHoleAi",
+        "time": 110,
+        "line": 492
+      },
+      "title": "MT: anchor Chaos for Implosion",
+      "rule": "Park 5m from the centre, 45° clockwise of Kefka's facing, so Chaos is dragged there before Implosion locks its cone.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UmadP3BlackHoleAi",
+        "time": 110.5,
+        "line": 499
+      },
+      "title": "Back to the centre",
+      "rule": "Back to the centre once the hole is parked.",
+      "tolerance": 1.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UmadP3BlackHoleAi",
+        "time": 111.5,
+        "line": 499
+      },
+      "title": "Back to the centre",
+      "rule": "Back to the centre once the hole is parked.",
+      "tolerance": 1.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UmadP3BlackHoleAi",
+        "time": 117,
+        "line": 124
+      },
+      "title": "After Slap Happy cast starts",
+      "cue": "Slap Happy cast starts",
+      "rule": "Implosion: go to the diagonal between Chaos's two shockwave cones that is nearest your coming Slap Happy spot and clear of the slap circles.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UmadP3BlackHoleAi",
+        "time": 119.2,
+        "line": 125
+      },
+      "title": "After Shockwave resolves",
+      "cue": "Shockwave resolves",
+      "rule": "The second shockwave turns 90°: stay on your diagonal, leaning a little away from the new cone's edge.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UmadP3BlackHoleAi",
+        "time": 121.3,
+        "line": 126
+      },
+      "title": "After Slap Happy resolves",
+      "cue": "Slap Happy resolves",
+      "rule": "Slap Happy: go to the side of the arena away from Kefka's slap circles, 9m out; a left slap is one shared cone for everyone, a right slap splits tanks, healers and DPS into three spots along that side.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UmadP3BlackHoleAi",
+        "time": 124,
+        "line": 127
+      },
+      "title": "Stack centre",
+      "cue": "Shocking Impact hits you",
+      "rule": "Stand at the centre.",
+      "tolerance": 1.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UmadP3BlackHoleAi",
+        "time": 125.9,
+        "line": 621
+      },
+      "title": "Take the tether",
+      "cue": "A tether lands on another player",
+      "rule": "Walk into the beam between the black hole and whoever holds it; the tether jumps to you.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UmadP3BlackHoleAi",
+        "time": 127.9,
+        "line": 653
+      },
+      "title": "Pull the hole",
+      "rule": "Walk the tether to the cardinal clockwise of the black hole, a step further out, so the hole follows you away from the centre.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UmadP3BlackHoleAi",
+        "time": 130.8,
+        "line": 621
+      },
+      "title": "Take the tether",
+      "cue": "A tether lands on another player",
+      "rule": "Walk into the beam between the black hole and whoever holds it; the tether jumps to you.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UmadP3BlackHoleAi",
+        "time": 130.8,
+        "line": 499
+      },
+      "title": "Back to the centre",
+      "rule": "Back to the centre once the hole is parked.",
+      "tolerance": 1.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UmadP3BlackHoleAi",
+        "from": 131.2,
+        "to": 134,
+        "line": 621
+      },
+      "title": "Take the tether again",
+      "rule": "Someone walked through the beam and took it: walk back into the line between the black hole and its holder.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UmadP3BlackHoleAi",
+        "time": 134,
+        "line": 135
+      },
+      "title": "After a tether lands on you",
+      "cue": "A tether lands on you",
+      "rule": "Each role has its own spot.",
+      "roles": {
+        "MainTank": {
+          "rule": "If you hold the last tether, ride it out to the wall 45° off its black hole, on the side away from Look Upon Me's line; everyone else takes the opposite wall."
+        },
+        "OffTank": {
+          "rule": "If you hold the last tether, ride it out to the wall 45° off its black hole, on the side away from Look Upon Me's line; everyone else takes the opposite wall."
+        },
+        "RegenHealer": {
+          "rule": "Go to the north-west wall."
+        }
+      },
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UmadP3BlackHoleAi",
+        "time": 134,
+        "line": 136
+      },
+      "title": "After a tether lands on you",
+      "tolerance": 2.5,
+      "skip": true
+    },
+    {
+      "key": {
+        "cls": "UmadP3BlackHoleAi",
+        "time": 134.5,
+        "line": 137
+      },
+      "title": "After a tether lands on you",
+      "tolerance": 2.5,
+      "skip": true
+    },
+    {
+      "key": {
+        "cls": "UmadP3BlackHoleAi",
+        "time": 135,
+        "line": 138
+      },
+      "title": "After a tether lands on you",
+      "tolerance": 2.5,
+      "skip": true
+    },
+    {
+      "key": {
+        "cls": "UmadP3BlackHoleAi",
+        "time": 139,
+        "line": 139
+      },
+      "title": "Preposition for stomp",
+      "cue": "Nothingness hits you",
+      "rule": "Supports gather 5m in front of the centre on the side Kefka faces, DPS 5m behind it, ready for the first Blizzard III spread.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UmadP3BlackHoleAi",
+        "time": 147,
+        "line": 140
+      },
+      "title": "Role spread to the corners",
+      "cue": "Earth Resistance Down II on you",
+      "rule": "After the first puddles, spread by role to the corners relative to Big Kefka: tanks front-left, healers front-right, melee back-left, ranged back-right.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UmadP3BlackHoleAi",
+        "time": 149.8,
+        "line": 141
+      },
+      "title": "Role stack and role towers",
+      "cue": "Blizzard III cast starts",
+      "rule": "The role group holding the first stack marker stacks dead middle as one group; the other group takes the towers, tanks or melee on Kefka's left, healers or ranged on his right.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UmadP3BlackHoleAi",
+        "time": 152.4,
+        "line": 142
+      },
+      "title": "Swap on the left",
+      "cue": "Knock Down hits you",
+      "rule": "Once the left tower resolves, the left pair of each group trades: the old stackers take the left tower, the old soakers go to the middle stack.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UmadP3BlackHoleAi",
+        "time": 153.7,
+        "line": 143
+      },
+      "title": "Swap on the right",
+      "cue": "Stomp-a-Mole resolves",
+      "rule": "Once the right tower resolves, the right pairs trade the same way.",
+      "tolerance": 2.5,
+      "skip": false
+    }
+  ],
+  "draft": true
+}

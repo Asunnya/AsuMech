@@ -18,9 +18,12 @@ namespace AsuMech.Scenarios.Umad.P5Celestriad;
 // the boss, Earth (brown) -> away from the boss. This is simulated recognition time, not a
 // read of the ground VFX (which only flashes at resolution, see
 // UmadP5CelestriadScenario.SpawnChoiceOmen): bots already know their side from state directly.
-public sealed class UmadP5CelestriadAi : IScenarioAi<UmadP5CelestriadState>
+public sealed class UmadP5CelestriadAi(string name = "Standard", string group = "NA") : IScenarioAi<UmadP5CelestriadState>
 {
-    public string Name => "Standard";
+    public static UmadP5CelestriadAi Lpdu => new("EU · LPDU", "EU");
+
+    public string Name => name;
+    public string Group => group;
 
     private const float MoveSpeed = 6f;
     private const float PairOffset = 1f;

@@ -9,9 +9,12 @@ using static AsuMech.Scenarios.Umad.P2Trines.UmadP2TrinesScenario;
 
 namespace AsuMech.Scenarios.Umad.P2Trines;
 
-public sealed class UmadP2TrinesAi : IScenarioAi<UmadP2TrinesState>
+public sealed class UmadP2TrinesAi(string name = "Party first CW, tanks near and far", string group = "NA") : IScenarioAi<UmadP2TrinesState>
 {
-    public string Name => "Party first CW, tanks near and far";
+    public static UmadP2TrinesAi Lpdu => new("EU · LPDU", "EU");
+
+    public string Name => name;
+    public string Group => group;
 
     private const float ClearOfCircles = CircleRadius + 0.8f;
 

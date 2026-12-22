@@ -1,0 +1,177 @@
+{
+  "scenario": "UmadP3DecisiveBattleScenario",
+  "strat": "EU · LPDU",
+  "sources": [
+    {
+      "label": "WTFDIG (lpdu), MIT",
+      "url": "https://github.com/mczub/wtfdig/blob/main/src/routes/ultimates/umad/data.ts"
+    },
+    {
+      "label": "LPDU - LPDU P3 Bowels of Agony + Limit Cut (Middeath)",
+      "url": "https://raidplan.io/plan/-j_AAEyx6yACuTve"
+    }
+  ],
+  "steps": [
+    {
+      "key": {
+        "cls": "UmadP3DecisiveBattleAi",
+        "time": 0.3,
+        "line": 40
+      },
+      "title": "Split for the Decisive Battle",
+      "cue": "Kefka appears",
+      "rule": "Chaos group (MT, H1, M1, M2) stands 4.5m west of the centre beside Chaos; Exdeath group (OT, H2, R1, R2) 4.5m east beside Exdeath. The four closest to Chaos become his heroes.",
+      "roles": {
+        "OffTank": {
+          "rule": "4.5m east, beside Exdeath."
+        },
+        "ShieldHealer": {
+          "rule": "4.5m east, beside Exdeath."
+        },
+        "PhysRangedDps": {
+          "rule": "4.5m east, beside Exdeath."
+        },
+        "CasterDps": {
+          "rule": "4.5m east, beside Exdeath."
+        }
+      },
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UmadP3DecisiveBattleAi",
+        "time": 13.63,
+        "line": 41
+      },
+      "title": "Stack for Bowels of Agony",
+      "cue": "Epic Hero or Fated Hero on you",
+      "rule": "Everyone stacks 2.5m south of the centre as the bosses gather in the middle, for the tank LB3 on Bowels of Agony.",
+      "tolerance": 1.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UmadP3DecisiveBattleAi",
+        "time": 32.39,
+        "line": 42
+      },
+      "title": "Take your crystal",
+      "cue": "Bowels of Agony: Entropy or Dynamic Fluid, Headwind or Tailwind",
+      "rule": "The wind crystal is your north from here on. MT and both melee stack at the wall behind Chaos by the wind crystal; the OT keeps Exdeath dead centre. Healers always take the water crystal, ranged always take the fire crystal. If you hold Entropy (fire) in the wind stack, step 7m aside along the wall: melee to the north-west, a tank to the north-east.",
+      "roles": {
+        "OffTank": {
+          "rule": "Hold Exdeath in the middle for now."
+        },
+        "RegenHealer": {
+          "rule": "Water crystal, spread about 6.5m to one side of it from H2."
+        },
+        "ShieldHealer": {
+          "rule": "Water crystal, spread about 6.5m to the other side of it from H1."
+        },
+        "PhysRangedDps": {
+          "rule": "Fire crystal, stacked with R2."
+        },
+        "CasterDps": {
+          "rule": "Fire crystal, stacked with R1."
+        }
+      },
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UmadP3DecisiveBattleAi",
+        "time": 44.5,
+        "line": 43
+      },
+      "title": "Out of Thunder III",
+      "cue": "Thunder III cast starts",
+      "rule": "Hold the same spots, all outside the big Thunder III circle around Exdeath.",
+      "roles": {
+        "OffTank": {
+          "rule": "Leave Exdeath in the middle and join the wind stack, outside Thunder III."
+        },
+        "RegenHealer": {
+          "rule": "Same spot, at the water crystal."
+        },
+        "ShieldHealer": {
+          "rule": "Same spot, at the water crystal."
+        },
+        "PhysRangedDps": {
+          "rule": "Same spot, at the fire crystal."
+        },
+        "CasterDps": {
+          "rule": "Same spot, at the fire crystal."
+        }
+      },
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UmadP3DecisiveBattleAi",
+        "time": 52.5,
+        "line": 44
+      },
+      "title": "Set up for the long element",
+      "cue": "The short debuffs and their crystal go off",
+      "rule": "Once the short crystal fires, nobody changes crystal: healers stay on water, ranged on fire, the wind stack stays north (a long Entropy holder steps aside, melee north-west, tank north-east).",
+      "roles": {
+        "OffTank": {
+          "rule": "Run back to Exdeath in the middle and take both Thunder III busters."
+        }
+      },
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UmadP3DecisiveBattleAi",
+        "time": 68.4,
+        "line": 45
+      },
+      "title": "Dodge the first Implosion",
+      "cue": "Latitudinal or Longitudinal Implosion cast starts",
+      "rule": "Chaos at the wind wall casts Implosion: Latitudinal hits his sides first, Longitudinal his front and back first. If your long-element spot is in the first hit, step to the nearest safe spot beside it.",
+      "roles": {
+        "OffTank": {
+          "rule": "Stay on Exdeath in the middle unless the first hit covers it, then step aside."
+        }
+      },
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UmadP3DecisiveBattleAi",
+        "time": 74.1,
+        "line": 46
+      },
+      "title": "Dodge the second Implosion",
+      "cue": "The first Shockwave goes off",
+      "rule": "The other pair of cones hits next: move to the nearest spot it misses, close to your long-element spot.",
+      "roles": {
+        "OffTank": {
+          "rule": "Head for the wind crystal stack, dodging the second hit on the way."
+        }
+      },
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UmadP3DecisiveBattleAi",
+        "time": 76.11,
+        "line": 47
+      },
+      "title": "Long debuffs and crystal",
+      "cue": "The second Shockwave goes off",
+      "rule": "Back to your crystal spot for the long debuffs: wind stack, the Entropy step-aside spot, water for healers, fire for ranged.",
+      "roles": {},
+      "tolerance": 2.5,
+      "skip": false
+    }
+  ],
+  "draft": true
+}

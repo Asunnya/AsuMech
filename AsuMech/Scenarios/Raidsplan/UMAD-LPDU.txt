@@ -1,0 +1,105 @@
+========================================================================
+Dancing Mad (Ultimate) - UMAD (Kefka)
+LPDU (EU Light Party Finder) strats
+Source:  LPDU raidplans (raidplan.io) and the WTFDIG cheat sheet "lpdu" strat
+         (github.com/mczub/wtfdig, src/routes/ultimates/umad/data.ts), captured 2026-12-22
+         Rules below are summarised from the plans, not copied.
+========================================================================
+@fight: UMAD-LPDU
+@family: Umad
+@credits: LPDU
+
+------------------------------------------------------------------------
+General resources
+------------------------------------------------------------------------
+@scenarios: -
+WTFDIG (fight cheat sheet, pick the LPDU strat)
+  https://wtfdig.info/ultimates/umad
+
+Waymarks: "[LPDU] Big Box" - A/B/C/D on the cardinals 12y out, 1-4 on the corners (12, 12).
+Role names: H1 = regen healer, H2 = barrier healer, R1 = physical ranged, R2 = magical ranged.
+
+------------------------------------------------------------------------
+P1: Kefka (Graven Images)
+------------------------------------------------------------------------
+@scenarios: UmadP1OpeningScenario
+@strat: EU · LPDU
+@layout: [LPDU] Big Box
+LPDU P1 raidplan
+  https://raidplan.io/plan/_5FyPYATLhNYkq8S
+  - Graven 1: supports west, DPS east; tethered players get knocked back.
+  - Fire spread: tank/M1 north or south of the boss on the hitbox, OT/M2 beside the boss, H1/R1 in the middle of the safe quarter, H2/R2 on the wall.
+  - Laser conga west to east H2 H1 OT MT M1 M2 R1 R2; towers are soaked from the middle of the line outward.
+  - Confetti 1: supports west, DPS east, the Confetti player on the outside of the stack.
+  - Graven 2 rocks: G1 on the left facing the boss, G2 on the right; the gravity players stay middle.
+  - Confetti 2: supports north, DPS south on the cleave-safe side; knocked diagonally through the boss, each Confetti joins the puddle on its own side.
+
+@scenarios: UmadP1TeleTrouncingScenario
+@strat: EU · LPDU
+Tele-trouncing raidplan (box arrows)
+  https://raidplan.io/plan/saC2CjTaXmSApm6y
+  - Arrows placed clockwise in a box; Confetti 3 supports north-west, DPS south-east.
+  - Fixed tether spots: tanks/melees inside, healers/ranged outside.
+  - Gaze/fire/lightning: the role that did not teleport keeps its tether spot, the teleported role moves one cardinal clockwise.
+  - Spread: tanks/melees on the intercards near the boss (MT SW, OT SE, M1 NW, M2 NE); healers/ranged far.
+  - Stack: DPS north of the boss, supports south.
+
+------------------------------------------------------------------------
+P2: Kefka (Forsaken, Trines)
+------------------------------------------------------------------------
+@scenarios: UmadP2ForsakenScenario
+@strat: EU · LPDU
+LPDU P2 Forsaken (Buddies, fixed set 1)
+  https://raidplan.io/plan/142oXOZpPc_jh3dd
+  - Pairs MT+H1, OT+H2, M1+R1, M2+R2; supports west, DPS east.
+  - Set 1 is fixed: support stack on the cone (left) tower, DPS stack on the circle tower.
+
+@scenarios: UmadP2TrinesScenario
+@strat: EU · LPDU
+LPDU Trines
+  https://raidplan.io/plan/9aBIH3XPTrBlP2H9
+  - Party takes the first trine clockwise from A, tanks the first counter-clockwise from 1.
+
+------------------------------------------------------------------------
+P3: Chaos and Exdeath
+------------------------------------------------------------------------
+@scenarios: UmadP3DecisiveBattleScenario, UmadP3LimitCutScenario
+@strat: EU · LPDU
+LPDU P3 Bowels of Agony + Limit Cut (Middeath)
+  https://raidplan.io/plan/-j_AAEyx6yACuTve
+  - MT, H1 and both melees take Chaos; OT, H2 and both ranged take Exdeath, who stays dead centre.
+  - The wind crystal is north for the whole mechanic; Chaos tank and melees go north with Chaos.
+  - Healers always bait the water crystal (spread), ranged always bait fire.
+  - A fire holder in the north group steps out: melee north-west, tank north-east.
+  - Physical ranged baits the Chaos jump; Limit Cut starts opposite Kefka's start and follows his dives.
+
+@scenarios: UmadP3BlackHoleScenario
+@strat: EU · LPDU
+LPDU P3 Earthquake (D>S>A black holes, role stomps)
+  https://raidplan.io/plan/vO5T6KpnHKV4tOXo
+  - Black holes: DPS take the first tether clockwise from Kefka, supports the second, Accretion the third.
+  - Stomps: supports north, DPS south; role spread to the corners (tanks NW, healers NE, melees SW, ranged SE).
+  - The role with the stack goes middle; the other role takes the towers, tanks/melees west, healers/ranged east. Swap for the second set.
+
+------------------------------------------------------------------------
+P4: Kefka Says
+------------------------------------------------------------------------
+@scenarios: UmadP4KefkaSaysScenario
+@strat: EU · LPDU
+LPDU P4 overview
+  https://raidplan.io/plan/guufe9q559evt7pj
+LPDU P4 debuffs
+  https://raidplan.io/plan/VvVCuABdEYe1LnGO
+  - Supports north, DPS south: three stack and one spreads per group.
+  - Gazes in a north/south line, supports north.
+
+------------------------------------------------------------------------
+P5: Kefka (Flood, Celestriad, Exaflares)
+------------------------------------------------------------------------
+@scenarios: UmadP5FloodScenario, UmadP5CelestriadScenario, UmadP5ExaflaresScenario
+@strat: EU · LPDU
+LPDU P5
+  https://raidplan.io/plan/oUzw_Lko7EgVVn4a
+  - Flood: stay together on the cardinal the waves leave safe and walk into the waves that already went.
+  - Celestriad: soak the first tower clockwise from your element, then keep going clockwise; the pair without a debuff takes the furthest clockwise tower of the doubled element.
+  - Exaflares: first set starts north-west; dodge together and spread at the end.

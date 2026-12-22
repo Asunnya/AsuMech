@@ -16,7 +16,7 @@
       "key": {
         "cls": "UmadP3DecisiveBattleAi",
         "time": 0.3,
-        "line": 30
+        "line": 40
       },
       "title": "Split for the Decisive Battle",
       "cue": "Kefka appears",
@@ -35,14 +35,14 @@
           "rule": "4.5m east, beside Exdeath."
         }
       },
-      "tolerance": 2.0,
+      "tolerance": 2,
       "skip": false
     },
     {
       "key": {
         "cls": "UmadP3DecisiveBattleAi",
         "time": 13.63,
-        "line": 31
+        "line": 41
       },
       "title": "Stack for Bowels of Agony",
       "cue": "Epic Hero or Fated Hero on you",
@@ -54,7 +54,7 @@
       "key": {
         "cls": "UmadP3DecisiveBattleAi",
         "time": 32.39,
-        "line": 32
+        "line": 42
       },
       "title": "Go to the wind crystal",
       "cue": "Bowels of Agony: Entropy or Dynamic Fluid, Headwind or Tailwind",
@@ -77,7 +77,7 @@
       "key": {
         "cls": "UmadP3DecisiveBattleAi",
         "time": 44.5,
-        "line": 33
+        "line": 43
       },
       "title": "Out of Thunder III",
       "cue": "Thunder III cast starts",
@@ -100,7 +100,7 @@
       "key": {
         "cls": "UmadP3DecisiveBattleAi",
         "time": 52.5,
-        "line": 34
+        "line": 44
       },
       "title": "Swap to the long element",
       "cue": "The short debuffs and their crystal go off",
@@ -123,7 +123,7 @@
       "key": {
         "cls": "UmadP3DecisiveBattleAi",
         "time": 68.4,
-        "line": 35
+        "line": 45
       },
       "title": "Dodge the first Implosion",
       "cue": "Latitudinal or Longitudinal Implosion cast starts",
@@ -140,24 +140,24 @@
       "key": {
         "cls": "UmadP3DecisiveBattleAi",
         "time": 74.1,
-        "line": 36
+        "line": 46
       },
       "title": "Dodge the second Implosion",
       "cue": "The first Shockwave goes off",
       "rule": "The other pair of cones hits next: move to the nearest spot it misses, close to your long-element spot.",
-      "tolerance": 2.5,
-      "skip": false,
       "roles": {
         "OffTank": {
           "rule": "Head for the wind crystal stack, dodging the second hit on the way."
         }
-      }
+      },
+      "tolerance": 2.5,
+      "skip": false
     },
     {
       "key": {
         "cls": "UmadP3DecisiveBattleAi",
         "time": 76.11,
-        "line": 37
+        "line": 47
       },
       "title": "Long debuffs and crystal",
       "cue": "The second Shockwave goes off",

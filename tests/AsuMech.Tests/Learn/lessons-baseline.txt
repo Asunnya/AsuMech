@@ -69,7 +69,7 @@ UltimatePredationScenario	NAUR
 UltimateSuppressionScenario	NAUR
 UmadP1OpeningScenario	Merry-Go-Round
 UmadP1TeleTrouncingScenario	Tele-trouncing
-UmadP2ForsakenScenario	[LPDU] Buddies
+UmadP2ForsakenScenario	EU · LPDU
 UmadP2ForsakenScenario	[Old] p3Z Buddy Meow
 UmadP2ForsakenScenario	[Old] zP6 South adjust
 UmadP2ForsakenScenario	Kroxy-Rinon 341 (melee flex)

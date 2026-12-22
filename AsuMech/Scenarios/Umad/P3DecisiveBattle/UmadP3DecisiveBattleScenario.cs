@@ -19,7 +19,7 @@ public sealed class UmadP3DecisiveBattleScenario : IScenario
     public IPhase Phase => UmadZone.P3;
     public float BgmSecondsAtStart => 28.0f;
     public bool SupportsSolo => true;
-    public IReadOnlyList<IScenarioAi> AiStrats => [new UmadP3DecisiveBattleAi()];
+    public IReadOnlyList<IScenarioAi> AiStrats => [new UmadP3DecisiveBattleAi(), UmadP3DecisiveBattleAi.Lpdu];
     public void DrawSettings() => settingsWindow.Draw();
     public object SettingsOverrides => settingsWindow.Overrides;
     private readonly UmadP3DecisiveBattleSettingsWindow settingsWindow = new();

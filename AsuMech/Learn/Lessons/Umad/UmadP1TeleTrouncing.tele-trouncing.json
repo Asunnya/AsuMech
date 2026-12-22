@@ -16,7 +16,7 @@
       "key": {
         "cls": "UmadP1TeleTrouncingAi",
         "time": 7.5,
-        "line": 33
+        "line": 39
       },
       "title": "Place your first arrow (7s)",
       "cue": "Tele-portent on you",
@@ -28,7 +28,7 @@
       "key": {
         "cls": "UmadP1TeleTrouncingAi",
         "time": 14.4,
-        "line": 34
+        "line": 40
       },
       "title": "Place your second arrow (10s)",
       "cue": "Your first arrow goes off",
@@ -40,7 +40,7 @@
       "key": {
         "cls": "UmadP1TeleTrouncingAi",
         "time": 17.5,
-        "line": 37
+        "line": 43
       },
       "title": "After Tele-trouncing hits you",
       "cue": "Tele-trouncing hits you",
@@ -66,7 +66,7 @@
       "key": {
         "cls": "UmadP1TeleTrouncingAi",
         "time": 24.3,
-        "line": 40
+        "line": 46
       },
       "title": "After a tether lands on you",
       "cue": "A tether lands on you",
@@ -104,7 +104,7 @@
       "key": {
         "cls": "UmadP1TeleTrouncingAi",
         "time": 34.6,
-        "line": 44
+        "line": 50
       },
       "title": "Mystery Magic: stack or spread, dodge the lines",
       "cue": "Kefka starts Mystery Magic",
@@ -235,6 +235,13 @@
       "UmadP1TeleTrouncingAi@17.5": 2,
       "UmadP1TeleTrouncingAi@24.3": 3,
       "UmadP1TeleTrouncingAi@34.6": 4
-    }
+    },
+    "stepPages": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ]
   }
 }

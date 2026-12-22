@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Numerics;
 using AsuMech.Core.Game.Ai;
 using AsuMech.Core.Game.Party;
@@ -13,9 +14,14 @@ namespace AsuMech.Scenarios.Umad.P1TeleTrouncing;
 // Sleep players don't move. After the chase releases, MysteryFormation puts every role on its
 // fixed strat spot unless a real Thunder line covers it, then FaceGaze turns each bot in place.
 // Reads state directly (the truth), not Kefka's orbs.
-public sealed class UmadP1TeleTrouncingAi : IScenarioAi<UmadP1TeleTrouncingState>
+public sealed class UmadP1TeleTrouncingAi(UmadP1TeleTrouncingAi.Formation formation = UmadP1TeleTrouncingAi.Formation.Markers) : IScenarioAi<UmadP1TeleTrouncingState>
 {
-    public string Name => "Tele-trouncing";
+    public enum Formation { Markers, ClockwiseShift }
+
+    public static UmadP1TeleTrouncingAi Lpdu => new(Formation.ClockwiseShift);
+
+    public string Name => formation == Formation.ClockwiseShift ? "EU · LPDU" : "Tele-trouncing";
+    public string Group => formation == Formation.ClockwiseShift ? "EU" : "NA";
 
     private static readonly Vector2 ConfettiStackSupportSpot = new(-6f, -6f);
     private static readonly Vector2 ConfettiSpreadSupportSpot = new(-4f, -4f);
@@ -41,7 +47,7 @@ public sealed class UmadP1TeleTrouncingAi : IScenarioAi<UmadP1TeleTrouncingState
 
         // Mystery Magic: lines 41.26s, gaze 41.36s, Flagrant Fire 42.06s. One move, then an
         // in-place turn.
-        ai.Move(34.6f, () => MysteryFormation(state), jitter: 0.4f, arrivalTime: 39.5f);
+        ai.Move(formation == Formation.ClockwiseShift ? AfterSleepEnds : 34.6f, () => MysteryFormation(state), jitter: 0.4f, arrivalTime: 39.5f);
         world.Events.Add(40.9f, () => FaceGaze(state, world));
     }
 
@@ -109,8 +115,65 @@ public sealed class UmadP1TeleTrouncingAi : IScenarioAi<UmadP1TeleTrouncingState
     private const float SpreadSeparation = 6f;      // > the 5y Flagrant Fire III spread radius
     private const float MarkerNudgeMax = 2f;        // clipped marker: nudge this far, else relocate
 
-    private static IAiMove MysteryFormation(UmadP1TeleTrouncingState state)
-        => state.FireIsStack ? StackFormation(state) : SpreadFormation(state);
+    private IAiMove MysteryFormation(UmadP1TeleTrouncingState state) => formation switch
+    {
+        Formation.ClockwiseShift => state.FireIsStack ? StackNorthSouth(state) : SpreadFormation(state, ShiftedFarSpread(state), NearBossSpread, keepSharedCardinalsApart: true),
+        _ => state.FireIsStack ? StackFormation(state) : SpreadFormation(state, RangedSpread, MeleeSpread, keepSharedCardinalsApart: false),
+    };
+
+    private const float AfterSleepEnds = 35.2f;
+    private const float NearBossOffset = 5f;
+    private const float NorthSouthStackRadius = 6f;
+
+    private static readonly (PartyRole Role, Vector2 Marker)[] NearBossSpread =
+    [
+        (PartyRole.MeleeDpsA, new(-NearBossOffset, -NearBossOffset)), (PartyRole.MeleeDpsB, new(NearBossOffset, -NearBossOffset)),
+        (PartyRole.OffTank, new(NearBossOffset, NearBossOffset)), (PartyRole.MainTank, new(-NearBossOffset, NearBossOffset)),
+    ];
+
+    private static (PartyRole Role, Vector2 Spot)[] ShiftedFarSpread(UmadP1TeleTrouncingState state) =>
+        new (PartyRole Role, Vector2 Spot)[]
+        {
+            (PartyRole.PhysRangedDps, OneCardinalClockwiseIfTeleported(state, PartyRole.PhysRangedDps, NorthSpot)),
+            (PartyRole.CasterDps, OneCardinalClockwiseIfTeleported(state, PartyRole.CasterDps, WestSpot)),
+            (PartyRole.RegenHealer, OneCardinalClockwiseIfTeleported(state, PartyRole.RegenHealer, SouthSpot)),
+            (PartyRole.ShieldHealer, OneCardinalClockwiseIfTeleported(state, PartyRole.ShieldHealer, EastSpot)),
+        }.OrderBy(far => Teleported(state, far.Role)).ToArray();
+
+    private static Vector2 SlideAlongWallClearOf(Vector2 spot, List<Vector2> taken, int off, float o)
+    {
+        if (!taken.Exists(t => Vector2.Distance(t, spot) < SpreadSeparation)) return spot;
+        var bearing = MathF.Atan2(spot.X, -spot.Y);
+        foreach (var radius in new[] { spot.Length(), 15f, 12f })
+            for (var step = 1; step <= 18; step++)
+                foreach (var sign in BothWays)
+                {
+                    var b = bearing + sign * step * MathF.PI / 36f;
+                    var q = new Vector2(MathF.Sin(b), -MathF.Cos(b)) * radius;
+                    if (LineClearance(q, off, o) < SpreadLineMargin) continue;
+                    if (taken.Exists(t => Vector2.Distance(t, q) < SpreadSeparation)) continue;
+                    return q;
+                }
+        return NearestSafeSpread(off, o, taken);
+    }
+
+    private static bool Teleported(UmadP1TeleTrouncingState state, PartyRole role)
+        => UmadP1TeleTrouncingState.IsDps(role) == state.DpsGetsConfused;
+
+    private static Vector2 OneCardinalClockwiseIfTeleported(UmadP1TeleTrouncingState state, PartyRole role, Vector2 spot)
+        => Teleported(state, role) ? new Vector2(-spot.Y, spot.X) : spot;
+
+    private static IAiMove StackNorthSouth(UmadP1TeleTrouncingState state)
+    {
+        var off = state.ThunderRealOffset;
+        var o = state.ThunderOrientation;
+        var dpsSpot = StackCorner(new Vector2(0f, -1f), off, o, NorthSouthStackRadius);
+        var supportsSpot = StackCorner(new Vector2(0f, 1f), off, o, NorthSouthStackRadius);
+        var coords = new Vector2?[8];
+        foreach (var role in state.Debuffs.Keys)
+            coords[(int)role] = UmadP1TeleTrouncingState.IsDps(role) ? dpsSpot : supportsSpot;
+        return AiMove.Create(coords).NaturalOrder();
+    }
 
     // DPS stack NW (Diamond WM1), supports SE (WM3); a covered corner slides further out along
     // the same diagonal.
@@ -133,9 +196,9 @@ public sealed class UmadP1TeleTrouncingAi : IScenarioAi<UmadP1TeleTrouncingState
 
     // The corner if clear; else a small perpendicular nudge (a line can run right along the
     // diagonal), then further out along the diagonal.
-    private static Vector2 StackCorner(Vector2 dir, int off, float o)
+    private static Vector2 StackCorner(Vector2 dir, int off, float o, float radius = StackCornerRadius)
     {
-        var spot = dir * StackCornerRadius;
+        var spot = dir * radius;
         if (LineClearance(spot, off, o) >= 2f) return spot;
         var perp = new Vector2(-dir.Y, dir.X);
         foreach (var sign in BothWays)
@@ -144,12 +207,14 @@ public sealed class UmadP1TeleTrouncingAi : IScenarioAi<UmadP1TeleTrouncingState
                 var q = spot + perp * (n * sign);
                 if (LineClearance(q, off, o) >= 2f) return q;
             }
-        for (var r = StackCornerRadius + 1f; r <= 17f; r += 0.5f)
+        for (var r = radius + 1f; r <= 17f; r += 0.5f)
             if (LineClearance(dir * r, off, o) >= 2f) return dir * r;
         return spot;
     }
 
-    private static IAiMove SpreadFormation(UmadP1TeleTrouncingState state)
+    private static IAiMove SpreadFormation(UmadP1TeleTrouncingState state,
+        IReadOnlyList<(PartyRole Role, Vector2 Spot)> rangedSpread, IReadOnlyList<(PartyRole Role, Vector2 Marker)> meleeSpread,
+        bool keepSharedCardinalsApart)
     {
         var off = state.ThunderRealOffset;
         var o = state.ThunderOrientation;
@@ -157,9 +222,10 @@ public sealed class UmadP1TeleTrouncingAi : IScenarioAi<UmadP1TeleTrouncingState
         var coords = new Vector2?[8];
         var taken = new List<Vector2>();
 
-        foreach (var (role, cardinal) in RangedSpread)
+        foreach (var (role, cardinal) in rangedSpread)
         {
             var spot = SlideAlongWall(cardinal, off, o);
+            if (keepSharedCardinalsApart) spot = SlideAlongWallClearOf(spot, taken, off, o);
             coords[(int)role] = spot;
             taken.Add(spot);
         }
@@ -167,7 +233,7 @@ public sealed class UmadP1TeleTrouncingAi : IScenarioAi<UmadP1TeleTrouncingState
         // Melee/tanks hold their marker or step just off it; a properly covered marker relocates
         // toward centre once every other spot is fixed.
         var displaced = new List<PartyRole>();
-        foreach (var (role, marker) in MeleeSpread)
+        foreach (var (role, marker) in meleeSpread)
         {
             if (ClearNearMarker(marker, off, o, crossNorth, taken) is { } spot)
             {
