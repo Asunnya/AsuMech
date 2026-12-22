@@ -9,9 +9,11 @@ using static AsuMech.Scenarios.Dsr.DsrConstants;
 
 namespace AsuMech.Scenarios.Dsr.P5Wrath;
 
-public sealed class DsrP5WrathAi : IScenarioAi<DsrP5WrathState>
+public sealed class DsrP5WrathAi(bool oce = false) : IScenarioAi<DsrP5WrathState>, IDsrStrat
 {
-    public string Name => "NA PF";
+    public string Name => oce ? "OCE (PF)" : "NA PF";
+
+    public DsrWaymarks Waymarks => oce ? DsrWaymarks.Oce : DsrWaymarks.Naur;
 
     private const float W = DsrP5WrathScenario.Wrath;
     private static readonly float[] PlainWallBearings = [66f, 78f, 90f, 102f, 114f];

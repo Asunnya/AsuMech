@@ -8,9 +8,11 @@ using static AsuMech.Scenarios.Dsr.DsrConstants;
 
 namespace AsuMech.Scenarios.Dsr.P2Thordan;
 
-public sealed class DsrP2ThordanAi : IScenarioAi<DsrP2ThordanState>
+public sealed class DsrP2ThordanAi(bool oce = false) : IScenarioAi<DsrP2ThordanState>, IDsrStrat
 {
-    public string Name => "NAUR (PF)";
+    public string Name => oce ? "OCE (PF)" : "NAUR (PF)";
+
+    public DsrWaymarks Waymarks => oce ? DsrWaymarks.Oce : DsrWaymarks.Naur;
 
     private const float WardMercyDodgeDegrees = 55f;
     private const float OuterRingDodgeDegrees = 32f;

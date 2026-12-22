@@ -19,7 +19,7 @@ public sealed class DsrP5WrathScenario : IScenario
     public string Name => "Wrath of the Heavens";
     public IPhase Phase => DsrZone.DarkThordan;
 
-    public IReadOnlyList<IScenarioAi> AiStrats => [new DsrP5WrathAi()];
+    public IReadOnlyList<IScenarioAi> AiStrats => [new DsrP5WrathAi(), new DsrP5WrathAi(oce: true)];
 
     private readonly DsrP5WrathSettingsWindow settingsWindow = new();
     private DsrP5WrathStateOverrides overrides => settingsWindow.Overrides;
@@ -71,6 +71,7 @@ public sealed class DsrP5WrathScenario : IScenario
     private const float EffectCarrierLinger = 3f;
 
     private SimWorld world = null!;
+    private DsrWaymarks waymarks = DsrWaymarks.Naur;
     private SimParty party = null!;
     private DamageSolver damage = null!;
     private DsrP5WrathState state = null!;
@@ -94,6 +95,7 @@ public sealed class DsrP5WrathScenario : IScenario
     public void Run(SimWorld worldParam, int? selectedAi)
     {
         world = worldParam;
+        waymarks = DsrWaymarks.Of(AiStrats, selectedAi);
         party = world.Party;
         damage = new DamageSolver(party);
         state = new DsrP5WrathState(world.Rng, overrides);
@@ -110,7 +112,7 @@ public sealed class DsrP5WrathScenario : IScenario
             ((IScenarioAi<DsrP5WrathState>)AiStrats[idx]).Run(state, world);
 
         world.Events.Add(0f, () => world.EnforceArenaBoundary(Geometry.ThordanArenaRadius, "Touched the death wall"));
-        world.Events.Add(0f, () => world.PlaceWaymarks(NaurWaymarks));
+        world.Events.Add(0f, () => world.PlaceWaymarks(waymarks.Arena));
         world.Events.Add(0f, overrides.SkipOpener ? SpawnThordanEngaged : SpawnThordanAndHisDragons);
         world.Events.Add(0.20f, () => world.Map.DirectorUpdate(ArenaDirector.Layout, 0U, ArenaDirector.WrathLayout));
         world.Events.Add(0.20f, () => world.Map.DirectorUpdate(ArenaDirector.MapChange, ArenaDirector.ThordanMap));
