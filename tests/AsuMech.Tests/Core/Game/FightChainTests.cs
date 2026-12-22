@@ -3,6 +3,8 @@ using AsuMech.Core.Game.Party;
 using AsuMech.Scenarios;
 using AsuMech.Scenarios.Tea.P3AlexanderPrime;
 using AsuMech.Scenarios.Top.P1ProgramLoop;
+using AsuMech.Scenarios.Top.P3HelloWorld;
+using AsuMech.Scenarios.Top.P3Intermission;
 using AsuMech.Scenarios.Top.P3Monitors;
 using AsuMech.Scenarios.Top.P5Omega;
 using AsuMech.Scenarios.Ucob.P3Quickmarch;
@@ -70,6 +72,18 @@ public class FightChainTests
         var p = picked;
         while (p is not null && p.Scenario is not TopP3MonitorsScenario) p = FightChain.Next(Catalog, p);
         Assert.That(p!.Scenario.AiStrats[p.SelectedAi!.Value].Name, Is.EqualTo("NA (automarkers)"));
+    }
+
+    [Test]
+    public void AVariantCarriesOnAsItsPlainStratAndComesBack()
+    {
+        var intermission = Of<TopP3IntermissionScenario>();
+        var helloWorld = Of<TopP3HelloWorldScenario>();
+        var monitors = Of<TopP3MonitorsScenario>();
+        var am = intermission.AiStrats[Index(intermission, "LPDU (automarkers)")];
+        var plain = FightChain.StratFor(helloWorld, am, am.Name)!.Value;
+        Assert.That(helloWorld.AiStrats[plain].Name, Is.EqualTo("LPDU"));
+        Assert.That(monitors.AiStrats[FightChain.StratFor(monitors, helloWorld.AiStrats[plain], am.Name)!.Value].Name, Is.EqualTo(am.Name));
     }
 
     [Test]
