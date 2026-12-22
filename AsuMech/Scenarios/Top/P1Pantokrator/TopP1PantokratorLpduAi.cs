@@ -26,17 +26,9 @@ public sealed class TopP1PantokratorLpduAi : IScenarioAi<TopP1PantokratorState>
     private const float SpreadForWaveCannons = 42.4f;
     private const float FirstFlameThrowerResolves = TopP1PantokratorScenario.FirstFlameThrowerAt + TopP1PantokratorScenario.FlameThrowerResolvesAfter;
 
-    private static readonly (float SinceSet, float AheadOfGroup, float Radius)[] MissileRunThroughTheMiddle =
-    [
-        (-2.8f, 0f, GroupRadius),
-        (-2f, 45f, 5.5f),
-        (-1f, 80f, 8.5f),
-        (0f, 83f, 12f),
-        (0.5f, 80f, 13.5f),
-        (1.5f, 55f, 15.5f),
-        (2.5f, 30f, 15f),
-        (3.2f, 0f, GroupRadius),
-    ];
+    private static readonly TopP1PantokratorMissileRun MissileRunThroughTheMiddle = new(Rejoins: 2.45f,
+        (-3.35f, 92f, 11.4f),
+        (0.27f, 70f, 17.2f));
 
     private static readonly Dictionary<PartyRole, Vector2> WaveCannonSpreads = new()
     {
@@ -85,28 +77,10 @@ public sealed class TopP1PantokratorLpduAi : IScenarioAi<TopP1PantokratorState>
     private Vector2 SpinSpot(PartyRole role, float time)
     {
         var side = inNorthGroup[role] ? northGroupSide : northGroupSide + 180f;
-        var group = GroupBearing(side, time);
-        for (var set = 1; set <= 4; set++)
-        {
-            var sinceSet = time - TopP1PantokratorScenario.SetTimes[set - 1];
-            if (state.NumberOf(role) != TopP1PantokratorState.MissileNumber(set)) continue;
-            if (sinceSet < MissileRunThroughTheMiddle[0].SinceSet || sinceSet >= MissileRunThroughTheMiddle[^1].SinceSet) continue;
-            var (ahead, radius) = MissileRunAt(sinceSet);
-            return AroundOmega(radius, group + (int)state.Spin * ahead);
-        }
-        return AroundOmega(GroupRadius, group);
-    }
-
-    private static (float Ahead, float Radius) MissileRunAt(float sinceSet)
-    {
-        var run = MissileRunThroughTheMiddle;
-        for (var i = 1; i < run.Length; i++)
-        {
-            if (sinceSet > run[i].SinceSet) continue;
-            var t = (sinceSet - run[i - 1].SinceSet) / (run[i].SinceSet - run[i - 1].SinceSet);
-            return (float.Lerp(run[i - 1].AheadOfGroup, run[i].AheadOfGroup, t), float.Lerp(run[i - 1].Radius, run[i].Radius, t));
-        }
-        return (run[^1].AheadOfGroup, run[^1].Radius);
+        var set = TopP1PantokratorScenario.SetTimes[TopP1PantokratorState.MissileSet(state.NumberOf(role)) - 1];
+        if (!MissileRunThroughTheMiddle.IsOut(time - set)) return AroundOmega(GroupRadius, GroupBearing(side, time));
+        var stop = MissileRunThroughTheMiddle.StopAt(time - set);
+        return AroundOmega(stop.Radius, GroupBearing(side, set) + (int)state.Spin * stop.Lead);
     }
 
     private float GroupBearing(float side, float time)

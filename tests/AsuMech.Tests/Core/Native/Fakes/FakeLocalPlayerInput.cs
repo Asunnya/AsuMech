@@ -31,6 +31,11 @@ internal sealed class FakeLocalPlayerInput : ILocalPlayerInput
     public System.Numerics.Vector2? SteerDirection { get; private set; }
     public float SteerSpeed { get; private set; }
 
+    // The live client ignores the steer's speed and runs at its own, slower than a bot's; null
+    // walks at the steer's speed.
+    public const float LiveRunSpeed = 6.0f;
+    public float? ClientRunSpeed { get; set; } = LiveRunSpeed;
+
     public void Steer(System.Numerics.Vector2? direction, float speed)
     {
         SteerDirection = direction is { } d && d.LengthSquared() > 0f ? System.Numerics.Vector2.Normalize(d) : null;

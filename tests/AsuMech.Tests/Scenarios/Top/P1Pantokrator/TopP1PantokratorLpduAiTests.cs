@@ -115,7 +115,7 @@ public class TopP1PantokratorLpduAiTests
             var mates = PerRole.All.Where(role => north[role] == north[holder] && role != holder).ToList();
             var group = BearingOf(mates.Aggregate(Vector2.Zero, (sum, role) => sum + shot.At[role]));
             var ahead = (int)spin * TopCompass.Turn(group, BearingOf(shot.At[holder]));
-            Assert.That(ahead, Is.InRange(70f, 95f), $"{holder} ahead of its group");
+            Assert.That(ahead, Is.InRange(80f, 100f), $"{holder} ahead of its group");
             Assert.That(shot.At[holder].Length(), Is.InRange(10f, 14f), $"{holder} distance from Omega");
         }
     }

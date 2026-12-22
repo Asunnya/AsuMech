@@ -15,21 +15,19 @@ public sealed class TopP1PantokratorAi : IScenarioAi<TopP1PantokratorState>
 
     private const float StartRadius = 12f;
     private const float GroupRadius = 10f;
-    private const float MissileRadius = 16.5f;
     private const float LeftStartBearing = 45f;
     private const float RightStartBearing = 225f;
     private const float AheadOfFlameThrower = 45f;
-    private const float MissileAheadOfGroup = 45f;
-    private const float SlideAlongTheWallPerSecond = 40f;
     private const float SweepPerSecond = TopP1PantokratorState.FlameThrowerStep / 2f;
     private const float Step = 0.5f;
     private const float RegroupAfterFlex = 10.7f;
     private const float ReadTheSpin = 12.8f;
-    private const float LeaveForMissile = 2.8f;
-    private const float StepOutToTheWall = 1f;
-    private const float BackFromMissile = 1.2f;
     private const float SpreadForWaveCannons = 42.4f;
     private const float FirstFlameThrowerResolves = TopP1PantokratorScenario.FirstFlameThrowerAt + TopP1PantokratorScenario.FlameThrowerResolvesAfter;
+
+    private static readonly TopP1PantokratorMissileRun MissileRunAlongTheWall = new(Rejoins: 1.9f,
+        (-5.2f, 61.6f, 17.4f),
+        (0.7f, 40f, 15f));
 
     private static readonly Dictionary<PartyRole, Vector2> StaticSpreads = new()
     {
@@ -78,22 +76,10 @@ public sealed class TopP1PantokratorAi : IScenarioAi<TopP1PantokratorState>
     private Vector2 SpinSpot(PartyRole role, float time)
     {
         var side = inLeftParty[role] ? leftSide : leftSide + 180f;
-        var group = GroupBearing(side, time);
-        for (var set = 1; set <= 4; set++)
-        {
-            var at = TopP1PantokratorScenario.SetTimes[set - 1];
-            if (state.NumberOf(role) == TopP1PantokratorState.MissileNumber(set) && time >= at - LeaveForMissile && time < at + BackFromMissile)
-                return AroundOmega(MissileRadius, group + (int)state.Spin * MissileOffsetAlongTheWall(time - at));
-        }
-        return AroundOmega(GroupRadius, group);
-    }
-
-    private static float MissileOffsetAlongTheWall(float sinceSet)
-    {
-        var slideStarts = StepOutToTheWall - LeaveForMissile;
-        if (sinceSet < slideStarts) return 0f;
-        if (sinceSet < 0f) return MathF.Min(MissileAheadOfGroup, SlideAlongTheWallPerSecond * (sinceSet - slideStarts));
-        return MathF.Max(0f, MissileAheadOfGroup - SlideAlongTheWallPerSecond * sinceSet);
+        var set = TopP1PantokratorScenario.SetTimes[TopP1PantokratorState.MissileSet(state.NumberOf(role)) - 1];
+        if (!MissileRunAlongTheWall.IsOut(time - set)) return AroundOmega(GroupRadius, GroupBearing(side, time));
+        var stop = MissileRunAlongTheWall.StopAt(time - set);
+        return AroundOmega(stop.Radius, GroupBearing(side, set) + (int)state.Spin * stop.Lead);
     }
 
     private float GroupBearing(float side, float time)

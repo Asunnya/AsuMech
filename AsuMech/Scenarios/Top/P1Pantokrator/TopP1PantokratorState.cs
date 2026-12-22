@@ -59,6 +59,7 @@ public sealed class TopP1PantokratorState
 
     // Set k (1-4) fires the missiles of In Line k and the lines of In Line k + 2.
     public static int MissileNumber(int set) => set;
+    public static int MissileSet(int number) => number;
     public static int LineNumber(int set) => (set + 1) % 4 + 1;
 
     public float FlameThrowerBearing(int cast) => FirstFlameThrower + (int)Spin * FlameThrowerStep * cast;

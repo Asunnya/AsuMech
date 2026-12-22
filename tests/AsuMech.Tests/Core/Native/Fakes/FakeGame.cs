@@ -90,7 +90,8 @@ internal sealed class FakeGame
     private void WalkSteeredPlayer(float deltaSeconds)
     {
         if (PlayerInput.SteerDirection is not { } dir) return;
-        var step = dir * PlayerInput.SteerSpeed * deltaSeconds;
+        var sprinting = PlayerInput.SteerSpeed > AsuMech.Core.Game.Ai.AiManager.RunSpeed;
+        var step = dir * (sprinting || PlayerInput.ClientRunSpeed is not { } run ? PlayerInput.SteerSpeed : run) * deltaSeconds;
         BattleCharas.Player.Position += new System.Numerics.Vector3(step.X, 0f, step.Y);
         BattleCharas.Player.Rotation = MathF.Atan2(dir.X, dir.Y);
     }
