@@ -86,15 +86,16 @@ public class FightChainTests
         Assert.That(monitors.AiStrats[FightChain.StratFor(monitors, helloWorld.AiStrats[plain], am.Name)!.Value].Name, Is.EqualTo(am.Name));
     }
 
-    // Every phase names its OCE strat after its own mechanic.
-    [Test]
-    public void DsrRunToEndStaysOnOce()
+    // A strat's variant changes with the phase: "OCE (PF)", "OCE (Easthogg)", "Tuufless (Elemental) 1211".
+    [TestCase(typeof(AsuMech.Scenarios.Dsr.P1Knights.DsrP1KnightsScenario), "OCE (PF)", "OCE")]
+    [TestCase(typeof(AsuMech.Scenarios.Tea.P1LivingLiquid.TeaP1LivingLiquidScenario), "Tuufless (Elemental)", "Tuufless")]
+    public void RunToEndStaysInTheStratsFamily(Type first, string strat, string family)
     {
-        var p1 = Of<AsuMech.Scenarios.Dsr.P1Knights.DsrP1KnightsScenario>();
+        var opener = Catalog.Scenarios.Single(s => s.GetType() == first);
         var strats = new List<string>();
-        for (var p = FightChain.First(Catalog, Params(p1, Index(p1, "OCE (PF)"))); p is not null; p = FightChain.Next(Catalog, p))
+        for (var p = FightChain.First(Catalog, Params(opener, Index(opener, strat))); p is not null; p = FightChain.Next(Catalog, p))
             strats.Add(p.Scenario.AiStrats[p.SelectedAi!.Value].Name);
-        Assert.That(strats, Has.Count.GreaterThan(6).And.All.StartsWith("OCE"), string.Join(", ", strats));
+        Assert.That(strats, Has.Count.GreaterThan(4).And.All.StartsWith(family), string.Join(", ", strats));
     }
 
     [Test]

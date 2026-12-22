@@ -46,8 +46,7 @@ public static class FightChain
     }
 
     // "OCE (PF)", "OCE (Easthogg)" and "OCE" are one family; its plain strat goes before a variant.
-    private static string Family(string name)
-        => name.LastIndexOf(" (") is var at and > 0 && name.EndsWith(')') ? Family(name[..at]) : name;
+    private static string Family(string name) => name.Split(" (")[0];
 
     private static int? ClosestOfFamily(IReadOnlyList<IScenarioAi> strats, string family)
     {
