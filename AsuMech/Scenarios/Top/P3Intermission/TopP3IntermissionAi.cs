@@ -21,7 +21,8 @@ public sealed class TopP3IntermissionAi(TopP3IntermissionAi.Layout layout, bool 
         string Name, PartyRole[] Conga,
         float[] SpreadHomes, float[] PairHomes,
         Exit Spreads, Exit Stacks, Exit Unmarked,
-        float CrossingDeparture = 0f, float UnhurriedDeparture = 0f);
+        float CrossingDeparture = 0f, float UnhurriedDeparture = 0f,
+        float CountOffStep = 0f);
 
     private const float MovePrompt = 0.3f;
 
@@ -30,6 +31,8 @@ public sealed class TopP3IntermissionAi(TopP3IntermissionAi.Layout layout, bool 
     private const float DepartureSpread = 0.5f;
     private const float CrossingRadius = 8f;
     private const float SortOutOfTheCongaAt = 10.6f;
+    private const float CountOffAt = 10.2f;
+    private const float HoldTheCountFor = 1f;
     private static readonly Vector2 AroundTheMiddle = new(8f, 3f);
 
     private const float Wall = 19f;
@@ -61,6 +64,7 @@ public sealed class TopP3IntermissionAi(TopP3IntermissionAi.Layout layout, bool 
         planned.Clear();
 
         LineUpInTheConga(0.5f);
+        if (CountsOffWithoutMarkers) StepForwardOrBackByDebuff();
         foreach (var plan in Plans())
         {
             var atHome = HeadHomeToTheWall(LeaveTheConga(plan) + Stagger(), plan);
@@ -76,10 +80,25 @@ public sealed class TopP3IntermissionAi(TopP3IntermissionAi.Layout layout, bool 
         ai.Automarker(29.5f, () => new Dictionary<PartyRole, Sign>());
     }
 
+    private bool CountsOffWithoutMarkers => !automarkers && layout.CountOffStep != 0f;
+
     private float LeaveTheConga(Plan plan)
     {
         if (plan.Exit.SouthwardSortStep != 0f) StepOutOfTheConga(plan.Role, plan.Exit.SouthwardSortStep);
-        return plan.Exit.LeaveAt + (CrossesTheMiddle(plan) ? layout.CrossingDeparture : layout.UnhurriedDeparture);
+        var leaveAt = plan.Exit.LeaveAt + (CrossesTheMiddle(plan) ? layout.CrossingDeparture : layout.UnhurriedDeparture);
+        return CountsOffWithoutMarkers ? MathF.Max(leaveAt, CountOffAt + HoldTheCountFor) : leaveAt;
+    }
+
+    private void StepForwardOrBackByDebuff()
+    {
+        foreach (var role in layout.Conga)
+        {
+            var step = state.Spreads.Contains(role) ? -layout.CountOffStep : state.Stacks.Contains(role) ? layout.CountOffStep : 0f;
+            if (step == 0f) continue;
+            var spot = planned[role] + new Vector2(0f, step);
+            ai.Move(CountOffAt, () => AiMove.Single(role, spot));
+            planned[role] = spot;
+        }
     }
 
     private bool CrossesTheMiddle(Plan plan)
@@ -198,7 +217,8 @@ public sealed class TopP3IntermissionAi(TopP3IntermissionAi.Layout layout, bool 
         ],
         SpreadHomes: [270f, 330f, 30f, 90f], PairHomes: [204f, 156f],
         Spreads: new Exit(10.5f), Stacks: new Exit(11.1f), Unmarked: new Exit(12.9f),
-        CrossingDeparture: 0.5f, UnhurriedDeparture: 2f);
+        CrossingDeparture: 0.5f, UnhurriedDeparture: 2f,
+        CountOffStep: 1.5f);
 
     public static readonly Layout Lpdu = new(
         "LPDU",

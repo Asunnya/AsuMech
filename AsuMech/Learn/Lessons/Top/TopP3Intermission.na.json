@@ -16,7 +16,7 @@
       "key": {
         "cls": "TopP3IntermissionAi",
         "time": 0.8,
-        "line": 116
+        "line": 135
       },
       "title": "Conga line south",
       "cue": "Omega-F appears",
@@ -44,12 +44,24 @@
     {
       "key": {
         "cls": "TopP3IntermissionAi",
+        "time": 10.2,
+        "line": 99
+      },
+      "title": "Count off in the line",
+      "cue": "Sniper Cannon debuffs land",
+      "rule": "Without markers, show your debuff by stepping out of the line: spreads take a small step forward toward the middle, stacks a small step back, no debuff stays put. Hold it a moment so everyone can count, then head out.",
+      "tolerance": 1.0,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TopP3IntermissionAi",
         "from": 11.306453,
         "to": 15.692823,
-        "line": 66
+        "line": 70
       },
       "title": "Go to your home on the wall",
-      "cue": "Sniper Cannon debuffs land",
+      "cue": "The line has counted off",
       "rule": "Leave the line for your home on the wall. Spreads, in line order from the west: west, north-north-west, north-north-east, east. Stack and unmarked pair up: the first pair south-south-west, the second pair south-south-east, unmarked just inside the stack.",
       "tolerance": 2.5,
       "skip": false
@@ -59,7 +71,7 @@
         "cls": "TopP3IntermissionAi",
         "from": 14.7,
         "to": 17.749853,
-        "line": 67
+        "line": 71
       },
       "title": "Hug the edge of the first hand",
       "cue": "The first Wave Repeater ring goes off",
@@ -71,7 +83,7 @@
       "key": {
         "cls": "TopP3IntermissionAi",
         "time": 19.8,
-        "line": 68
+        "line": 72
       },
       "title": "Duck under the outer ring",
       "cue": "The next Wave Repeater ring is coming",
@@ -83,7 +95,7 @@
       "key": {
         "cls": "TopP3IntermissionAi",
         "time": 22.099998,
-        "line": 69
+        "line": 73
       },
       "title": "Back to the wall",
       "cue": "The repeater ring has passed",
@@ -95,7 +107,7 @@
       "key": {
         "cls": "TopP3IntermissionAi",
         "time": 27.599998,
-        "line": 70
+        "line": 74
       },
       "title": "Tuck into the hand that already hit",
       "cue": "Colossal Blow from the first hands resolves",
@@ -108,7 +120,7 @@
         "cls": "TopP3IntermissionAi",
         "from": 30.400974,
         "to": 30.890728,
-        "line": 71
+        "line": 75
       },
       "title": "Clock spots for Hello World",
       "cue": "Colossal Blow and the snipes resolve",
