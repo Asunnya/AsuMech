@@ -1,0 +1,276 @@
+========================================================================
+The Epic of Alexander (Ultimate) - TEA
+Tuufless's FFXIV Notes - Elemental DC party finder strats
+Source:  https://ffxiv.tuufless.com/elemental/tea/ (overview, cheat sheet
+         and one page per phase). The pages' diagrams are images; the
+         positions below are read off them.
+========================================================================
+@fight: TEA-Tuufless
+@family: Tea
+@credits: Tuufless (Elemental)
+
+------------------------------------------------------------------------
+Overview
+------------------------------------------------------------------------
+@scenarios: -
+@plans: -
+Guide: Tuufless's FFXIV Notes - TEA (Elemental), overview and cheat sheet
+  https://ffxiv.tuufless.com/elemental/tea/
+Cheat sheet (English / Japanese)
+  https://ffxiv.tuufless.com/tea_cheatsheet.jpg
+  https://ffxiv.tuufless.com/tea_cheatsheet_jp.jpg
+
+  Elemental DC's TEA PF strat:
+  - Living Liquid: Modified Separations (the "JP strat").
+  - Limit Cut: 1211.
+  - Brute Justice + Cruise Chaser: Tollgate.
+  - Alexander Prime: 09STOP Wormhole (the Korean sim strat, "Onyxia" on
+    NA/EU).
+  - Perfect Alexander.
+  Things to agree on before pulling: the Esuna priority for Living
+  Liquid's Throttles (Esuna self first or not), and the Limit Cut strat
+  (1211 or 1256).
+
+  Roles: H1 regen healer, H2 shield healer, D1/D2 melee, D3 physical
+  ranged, D4 caster.
+
+Markers
+  - ABCD are for orientation.
+  - Limit Cut: 1234 divide the arena. 1211 starts from the first
+    explosion on the side without markers. 1256: the 1256 group goes to
+    the side without markers, the 3478 group to the side with them.
+  - Brute Justice + Cruise Chaser: A = 1st Water, C = 2nd Water,
+    3 = 3rd Water.
+  - Alexander Prime: 4 = party stack for Inception Formation (all but
+    the ST, the healers and the blue-tether DPS).
+  - Perfect Alexander: B = Dark Beacon (Forced March, Fate Calibration
+    Beta); 1234 = Exatrine.
+
+Waymarks (WaymarkPresetPlugin JSON)
+@layout: Elemental
+{
+  "Name":"TEA",
+  "MapID":694,
+  "A":{"X":100.0,"Y":0.0,"Z":88.0,"ID":0,"Active":true},
+  "B":{"X":114.0,"Y":0.0,"Z":100.0,"ID":1,"Active":true},
+  "C":{"X":100.0,"Y":0.0,"Z":116.0,"ID":2,"Active":true},
+  "D":{"X":84.0,"Y":0.0,"Z":100.0,"ID":3,"Active":true},
+  "One":{"X":92.2,"Y":0.0,"Z":107.8,"ID":4,"Active":true},
+  "Two":{"X":100.0,"Y":0.0,"Z":107.8,"ID":5,"Active":true},
+  "Three":{"X":107.8,"Y":0.0,"Z":107.8,"ID":6,"Active":true},
+  "Four":{"X":107.8,"Y":0.0,"Z":100.0,"ID":7,"Active":true}
+}
+
+PoVs
+  MT (WAR)  https://youtu.be/uJVHsrhHsJ8
+  ST (PLD)  https://youtu.be/leQ9t61W4OY
+  H1 (WHM)  https://youtu.be/IqcxKunPY5Q
+  H2 (SGE)  https://youtu.be/Q80yoHMcxhg
+  D1 (SAM)  https://youtu.be/RCkbxPT3prI
+  D2 (NIN)  https://youtu.be/yb9oLIlwiCM
+  D3 (DNC)  https://youtu.be/ToaYJdOdUcA
+  D4 (RDM)  https://youtu.be/coE2xYyd23A
+
+------------------------------------------------------------------------
+P1: Living Liquid (Modified Separations)
+------------------------------------------------------------------------
+@scenarios: -
+@plans: -
+Guide: Tuufless - Living Liquid
+  https://ffxiv.tuufless.com/elemental/tea/01_living_liquid/
+Original Separations strat
+  http://laytina14.com/archives/20887361.html
+
+  Changes from the original Separations strat:
+  - The MT Provokes the Liquid Hand and invulns the first Fluid Swings
+    and the Protean Wave from the "north" puddle.
+  - The first puddle Protean Waves are baited by the MT and both
+    healers (not both healers and D3).
+  - The DPS spots for the last set of Protean Waves differ.
+  Pull and Cascade
+  - Pull Living Liquid to the centre. After the first Cascade, orient on
+    the three puddles. MT and ST separate the boss and the Hand so the
+    Hand turns to an open palm. Rough split: MT H1 D1 D3 on Living
+    Liquid, ST H2 D2 D4 on the Hand.
+  - Open palm: MT Provokes the Hand onto Living Liquid. MT, H1 and H2
+    bait the first telegraphed puddle Protean Waves.
+  Jagd Dolls
+        D2 ● D1        Proteans: MT north, H1 west, H2 east
+      ● D3    D4 ●
+  - MT invulns Fluid Swing + Fluid Strike; MT, H1, H2 bait the puddle
+    Protean Waves; DPS take their doll.
+  - D1, D2 stack on their doll for the second untelegraphed set.
+  - MT goes centre once D1's doll is under 25%. MT/ST go NW/NE for the
+    next Fluid Swing. D2 feeds, then D3 and D4 feed (under 25%).
+  Protean Waves #1
+          MT ST          1. stack N/S
+        D1      D2       2. melee in, ranged out
+        D3      D4       3. ranged in, melee out
+          H1 H2
+  - The tanks take the two tornado tethers at the 6x Splash.
+  Throttles (2nd Cascade)
+  - MT ST D3 D4 stack "north", H1 H2 D1 D2 "south". Esuna priority:
+    H1 -> MT ST H1 H2 D1 D2 D3 D4 <- H2.
+  Protean Waves #2
+  - H1 H2 D3 D4 bait Living Liquid's first untelegraphed set next to
+    their puddles; D1 and D2 bait the west and east puddles; the east
+    puddle can be taken by H2 or D4.
+  - Embolus: MT and ST stack the boss and the Hand for Hand of Parting
+    once the Hand shows an open palm.
+
+------------------------------------------------------------------------
+Intermission: Limit Cut (1211)
+------------------------------------------------------------------------
+@scenarios: TeaI1LimitCutScenario
+@strat: Tuufless (Elemental) 1211
+@layout: Elemental
+@plans: -
+Guide: Tuufless - Limit Cut
+  https://ffxiv.tuufless.com/elemental/tea/02a_limit_cut/
+Korean Limit Cut / Wormhole simulator
+  https://drive.google.com/file/d/1sdo02A5GbNPA9B4HN-NOt-vnTPyv2elH/view
+
+  - Start from the first explosion between W and NE (the side without
+    markers); everyone follows the explosions clockwise around the edge.
+  - Odds stand out and forward (clockwise), facing out on the diagonal;
+    evens stand out and back. Both use Arm's Length/Surecast.
+        (even) (odd)
+              ●  (party)
+  - 1,2 take their spots at the second explosion, 3,4 at the fourth,
+    5,6 at the seventh, 7,8 at the eighth. Everyone else waits behind
+    the line where the last explosion was. Don't enter the middle
+    before the tenth explosion.
+  - 1256 (also on the page): 1 2 5 6 start at the north (west)
+    explosion, 3 4 7 8 at the south (east) one.
+
+------------------------------------------------------------------------
+P2: Brute Justice + Cruise Chaser (Tollgate)
+------------------------------------------------------------------------
+@scenarios: -
+@plans: -
+Guide: Tuufless - Brute Justice + Cruise Chaser
+  https://ffxiv.tuufless.com/elemental/tea/02b_bjcc/
+Tollgate strat (Lodestone blog)
+  https://na.finalfantasyxiv.com/lodestone/character/10898230/blog/4941271/
+
+  - Both bosses stacked in the centre. MT takes Cruise Chaser, ST takes
+    Brute Justice (swapped from the usual sides); the tanks cross at
+    Photon.
+  Initial spread
+          D3 D4
+        H1     H2
+        ST     MT
+          D1 D2
+  Nisi partners: MT+D1, ST+D2, H1+D3, H2+D4. MT/ST pass with the closest
+  melee after Enumeration. Passes: 1. after Photon, 2. after
+  Enumeration, 3. after Plasma Shield (the tollgate), 4. tanks and
+  healers in a fixed line MT > H1 > ST > H2.
+  Water (A, C, 3)            Lightning
+  - 1st (N): healer + D234   - 1st (E): DPS -> ST
+  - 2nd (S): D1234           - 2nd (mid): ST -> MT
+  - 3rd (SE): H2 + D1234     - 3rd (N): MT -> H1
+    (minus the 2nd Water)
+  Enumeration
+  - West: D1 D3 H1, East: D2 D4 H2; D1 and D2 swap if one side has both
+    (or neither).
+  - Healers bait the Fire puddles and Hidden Mines; tanks take the mines
+    on their side; DPS stay in the sector between the bosses.
+  - D3 baits Brute Justice's Super Jump south.
+
+------------------------------------------------------------------------
+Intermission: Temporal Stasis
+------------------------------------------------------------------------
+@scenarios: TeaI2TemporalStasisScenario
+@strat: Tuufless (Elemental)
+@layout: Elemental
+@plans: -
+Guide: Tuufless - Alexander Prime (Temporal Stasis)
+  https://ffxiv.tuufless.com/elemental/tea/03_alex_prime/
+
+  - Red/Green tether: west robot, about one marker apart; tank/healer
+    north, DPS south.
+  - No debuff: east robot; tank/healer north, DPS south.
+  - Blue tether: tank/healer west, DPS east. The blue on Cruise Chaser's
+    side takes a few steps toward him (else a Brute Justice player
+    becomes one of Cruise Chaser's three closest).
+  - Aggravated Assault: far edge on Brute Justice's side.
+
+------------------------------------------------------------------------
+P3: Alexander Prime
+------------------------------------------------------------------------
+@scenarios: TeaP3AlexanderPrimeScenario
+@strat: Tuufless (Elemental)
+@layout: Elemental
+@plans: -
+Guide: Tuufless - Alexander Prime
+  https://ffxiv.tuufless.com/elemental/tea/03_alex_prime/
+
+  - The ST takes Alexander Prime at the start and invulns the first
+    Chastening Heat + Divine Spears; MT Provokes after them and invulns
+    the second set (after Inception).
+  Inception Formation
+  - Green tethers: go toward Alexander, opposite your orb, criss-cross
+    the tethers. Crystals: a square opposite Alexander with a small gap
+    between the telegraphs.
+  - Flarethrowers: MT baits south, ST the middle, party north (near the
+    intercardinal edge, not close to Brute Justice).
+  - Debuffs, with the True Heart as north: west MT + ST + Shared
+    Sentence DPS; east H1 + H2 + the other DPS.
+  - Super Jump + Alpha Swords (true north): H1 north and H2 south of
+    Cruise Chaser, blue-tether DPS west of him, ST far east, everyone
+    else east between Cruise Chaser and the ST.
+               H1
+        blue   ●   (party)   ST
+               H2
+  Wormhole Formation (09STOP)
+  - Odds face out and use Arm's Length/Surecast.
+  - 3 or 4 diagonally opposite Brute Justice baits Super Jump in front
+    of the red dot; the one opposite Cruise Chaser goes to the edge.
+  - Void puddles: 1st 5+6, 2nd 7+8, 3rd 1+2.
+  - Incinerating Heat: D1 D3 a little west, tanks and healers centre,
+    D2 D4 a little east.
+  - Enumeration (melee swap): MT and ST never inside; H1 D3 west, H2 D4
+    east, D1 west and D2 east unless one side has both (or neither),
+    then D1 and D2 swap. (The page also shows a TTD/HHD north/south
+    method; the cheat sheet uses the melee swap.)
+  - Mega Holy: MT Reprisal + D4 Addle.
+  J Storm
+  - After 6 stacks: tank 90s + H1 H2 120s. After 8: H2 30s + D3 + ST
+    Reprisal. After 10: MT Reprisal.
+
+------------------------------------------------------------------------
+P4: Perfect Alexander
+------------------------------------------------------------------------
+@scenarios: TeaP4PerfectAlexanderScenario
+@strat: Tuufless (Elemental)
+@layout: Elemental
+@plans: -
+Guide: Tuufless - Perfect Alexander
+  https://ffxiv.tuufless.com/elemental/tea/04_perfect_alex/
+
+  - The MT takes Perfect Alexander at the start.
+  - Forced March (east to west): Light Beacon west, Dark Beacon east
+    (marker B), everyone else just west of the Dark Beacon.
+  Spread                Stacks
+      D3 MT D4          West: H1 > D3 > D1 > MT
+      H1    H2          East: H2 > D4 > D2 > ST
+      D1 ST D2          (not Light/Dark groups) If one group has both
+                        markers, only the lower-priority one switches;
+                        resolve 5-3.
+  - Ordained Capital Punishment: MT+ST share -> ST invuln -> MT invuln.
+  - Fate Calibration Alpha: west Shared Sentence + no debuff, east
+    Aggravated Assault; Defamation in front of the middle clone that
+    does not fire Sacrament.
+  - Fate Calibration Beta: Light Beacon NNW, Dark Beacon east (on the
+    marker); red/green slightly NW, no debuff slightly W, blue slightly
+    SW of the Dark Beacon. After the march Light + red/green Dark stack
+    north, the other Dark go to the edge. Stacks: Light around the
+    middle, Dark south.
+  - Exatrines on markers 1-4 (SW, S, SE, E): end on the first set's
+    marker; start on the third set's marker next to it. Never dodge
+    diagonally.
+  - Exatrine mitigation: 1st MT Reprisal + MT 90s + H1 120s + D1 + D4,
+    2nd ST Reprisal + ST 90s + H2 120s + D2 + D3 (all with shields +
+    H2 30s).
+  - Temporal Prison (NE first, then clockwise): H2 > H1 > ST > MT > D3
+    > D4 > D2 > D1.
