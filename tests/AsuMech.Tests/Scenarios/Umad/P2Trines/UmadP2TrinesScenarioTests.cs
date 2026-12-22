@@ -5,6 +5,7 @@ using AsuMech.Scenarios.Umad.P2Trines;
 using static AsuMech.Core.Game.Party.PartyRole;
 using static AsuMech.Tests.NegativeRun;
 using ActionId = AsuMech.Scenarios.Umad.UmadConstants.ActionId;
+using StatusId = AsuMech.Scenarios.Umad.UmadConstants.StatusId;
 using Scenario = AsuMech.Scenarios.Umad.P2Trines.UmadP2TrinesScenario;
 
 namespace AsuMech.Tests;
@@ -26,6 +27,26 @@ public class UmadP2TrinesScenarioTests
             .Overrides<UmadP2TrinesStateOverrides>(o => o.FirstSet = [1, 2, 3])
             .TeleportAt(Scenario.NearFarSnapshotAt - 0.3f, to: new Vector2(19.9f, 0f))
             .ShouldKill(ActionId.WingsOfDestruction_Buster, PhysRangedDps);
+
+    // Retail's hit leaves a player alive with Damage Down; it only kills on top of a vuln.
+    [Test]
+    public void StandingInATrineCircleIsSurvivedWithDamageDown()
+        => Negative<Scenario>(CasterDps)
+            .Overrides<UmadP2TrinesStateOverrides>(o => o.FirstSet = [1, 2, 3])
+            .TeleportAt(Scenario.TrineExplodeAt[0] - 0.5f, to: FirstSetLoneCircle)
+            .At(Scenario.TrineExplodeAt[0] + 1f, p => Assert.That(p.Member(CasterDps)!.HasStatus(StatusId.DamageDown)))
+            .Play()
+            .ShouldKillNoOneElse();
+
+    [Test]
+    public void StandingInATrineCircleWithMagicVulnerabilityKills()
+        => Negative<Scenario>(CasterDps)
+            .Overrides<UmadP2TrinesStateOverrides>(o => o.FirstSet = [1, 2, 3])
+            .TeleportAt(Scenario.TrineExplodeAt[0] - 0.5f, to: FirstSetLoneCircle)
+            .At(Scenario.TrineExplodeAt[0] - 0.2f, p => p.Member(CasterDps)!.AddStatus(StatusId.MagicVulnerabilityUp, 2f))
+            .ShouldKill(ActionId.TrineExplosion, CasterDps);
+
+    private static readonly Vector2 FirstSetLoneCircle = Scenario.Trines[1].Centre + new Vector2(5.774f, 0f);
 
     [TestCase(true, UmadConstants.EObjId.TrineLoneEast, 5.77f)]
     [TestCase(false, UmadConstants.EObjId.TrineLoneWest, -5.77f)]

@@ -722,7 +722,7 @@ public static class UmadActions
     public static readonly EnemyAction TrineExplosion = new(UmadConstants.ActionId.TrineExplosion)
     {
         Cast = new() { AnimationLock = 1.1f },
-        Effects = [Damage(MagicVulns)],
+        Effects = [Damage(MagicVulns), ApplyStatus(UmadConstants.StatusId.DamageDown, 180f, delayToEffectResult: true)],
         Timing = new() { DamageDelay = 0.6f },
     };
 
