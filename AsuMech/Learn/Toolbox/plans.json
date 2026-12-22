@@ -572,6 +572,13 @@
       "strat": "LPDU (automarkers)"
     }
   ],
+  "TopP1PantokratorScenario": [
+    {
+      "url": "https://raidplan.io/plan/7gDX3dkkPX1kO9u2",
+      "credits": "LPDU (P1: Omega raidplan)",
+      "strat": "LPDU"
+    }
+  ],
   "TopP3IntermissionScenario": [
     {
       "url": "https://ff14.toolboxgaming.space/?id=243183080764761&preview=1",

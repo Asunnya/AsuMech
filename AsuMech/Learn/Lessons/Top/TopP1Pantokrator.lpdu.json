@@ -1,0 +1,116 @@
+{
+  "scenario": "TopP1PantokratorScenario",
+  "strat": "LPDU",
+  "sources": [
+    {
+      "label": "LPDU - P1: Omega raidplan (Program Loop, then Pantokrator)",
+      "url": "https://raidplan.io/plan/7gDX3dkkPX1kO9u2"
+    }
+  ],
+  "steps": [
+    {
+      "key": {
+        "cls": "TopP1PantokratorLpduAi",
+        "time": 0.5,
+        "line": 64
+      },
+      "title": "Light parties north and south",
+      "cue": "Omega appears",
+      "rule": "Split into the two light parties before the numbers come: MT, M1, R1 and H1 wait north of Omega, OT, M2, R2 and H2 wait south.",
+      "roles": {
+        "OffTank": {
+          "rule": "You are in the south group: wait south of Omega."
+        },
+        "ShieldHealer": {
+          "rule": "You are in the south group: wait south of Omega."
+        },
+        "MeleeDpsB": {
+          "rule": "You are in the south group: wait south of Omega."
+        },
+        "CasterDps": {
+          "rule": "You are in the south group: wait south of Omega."
+        }
+      },
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TopP1PantokratorLpduAi",
+        "time": 10.7,
+        "line": 65
+      },
+      "title": "Flex so each group has one of every number",
+      "cue": "In Line numbers land",
+      "rule": "Each group needs In Line 1, 2, 3 and 4 once. If the other holder of your number is in your own group, whoever is earlier in the group's order swaps: north MT > M1 > R1 > H1, south OT > M2 > R2 > H2. Tanks swap first, healers never.",
+      "roles": {},
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TopP1PantokratorLpduAi",
+        "from": 12.8,
+        "to": 42.3,
+        "line": 69
+      },
+      "title": "Dodge the spinning Flame Throwers",
+      "cue": "First Flame Thrower pair appears",
+      "rule": "Stand beside the first pair of cones, 10 m out: the north group takes the side on the north half (east when the cones point north-south), the south group the opposite side. Once the cones start turning, follow them around about 45 degrees ahead and keep moving so your puddles miss. When your number's missile is next, cut in close past Omega and run out well ahead of your group (missile in front), then come back around the outside; the line holder stays in the group so three take the line.",
+      "roles": {},
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TopP1PantokratorLpduAi",
+        "time": 42.4,
+        "line": 71
+      },
+      "title": "Static spread for the wave cannons",
+      "cue": "Last Flame Thrower resolves",
+      "rule": "Tanks stand together north at max melee and take the two cones; everyone else spreads inside Omega's hitbox and stays still for both rounds of lasers.",
+      "roles": {
+        "RegenHealer": {
+          "rule": "West."
+        },
+        "ShieldHealer": {
+          "rule": "East."
+        },
+        "MeleeDpsA": {
+          "rule": "South-west."
+        },
+        "MeleeDpsB": {
+          "rule": "South-east."
+        },
+        "PhysRangedDps": {
+          "rule": "South, a little west."
+        },
+        "CasterDps": {
+          "rule": "South, a little east."
+        }
+      },
+      "tolerance": 2.0,
+      "skip": false
+    }
+  ],
+  "toolbox": {
+    "planId": "7gDX3dkkPX1kO9u2",
+    "roleMap": {
+      "MainTank": "tank1",
+      "OffTank": "tank2",
+      "RegenHealer": "healer1",
+      "ShieldHealer": "healer2",
+      "MeleeDpsA": "dps1",
+      "MeleeDpsB": "dps2",
+      "PhysRangedDps": "dps3",
+      "CasterDps": "dps4"
+    },
+    "steps": {
+      "TopP1PantokratorLpduAi@42.4": 7
+    },
+    "exampleSeed": 1,
+    "residual": 1.0959988
+  },
+  "draft": true
+}
