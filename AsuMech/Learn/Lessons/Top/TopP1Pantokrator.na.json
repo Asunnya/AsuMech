@@ -18,21 +18,21 @@
         "time": 0.5,
         "line": 55
       },
-      "title": "Light parties to NE and SW",
+      "title": "Light parties to SW and NE",
       "cue": "Omega appears",
-      "rule": "Your light party waits together: MT, H1, M1 and R1 by waymark 1 (north-east), OT, H2, M2 and R2 by waymark 3 (south-west).",
+      "rule": "Your light party waits together: MT, H1, M1 and R2 by waymark 3 (south-west), OT, H2, M2 and R1 by waymark 1 (north-east).",
       "roles": {
         "OffTank": {
-          "rule": "Stand on waymark 3."
+          "rule": "Stand on waymark 1."
         },
         "ShieldHealer": {
-          "rule": "Stand on waymark 3."
+          "rule": "Stand on waymark 1."
         },
         "MeleeDpsB": {
-          "rule": "Stand on waymark 3."
+          "rule": "Stand on waymark 1."
         },
         "PhysRangedDps": {
-          "rule": "Stand on waymark 3."
+          "rule": "Stand on waymark 1."
         }
       },
       "tolerance": 2.5,
@@ -47,20 +47,6 @@
       "title": "Fix the numbers between the parties",
       "cue": "In Line numbers land",
       "rule": "Each light party needs one of every In Line number. If both holders of your number are in your party, the one nearer the middle of the conga (tank side) swaps to the other party.",
-      "roles": {
-        "RegenHealer": {
-          "rule": "Stand on waymark 1."
-        },
-        "ShieldHealer": {
-          "rule": "Stand on waymark 3."
-        },
-        "PhysRangedDps": {
-          "rule": "Depends on FirstFlameThrower and Spin: 150 & Clockwise \u2192 at 3; 60 & Clockwise \u2192 at 3; 150 & CounterClockwise \u2192 at 1; 60 & CounterClockwise \u2192 at 3."
-        },
-        "CasterDps": {
-          "rule": "When FirstWaveCannons includes M1 and FirstWaveCannons leaves out M2, stand on waymark 1; when FirstWaveCannons leaves out M1 and FirstWaveCannons includes M2, stand on waymark 1; when FirstWaveCannons includes M1 and FirstWaveCannons includes M2, stand on waymark 1; when FirstWaveCannons leaves out M1 and FirstWaveCannons leaves out M2, stand on waymark 3."
-        }
-      },
       "tolerance": 2.5,
       "skip": false
     },
@@ -74,17 +60,6 @@
       "title": "Run ahead of the Flame Throwers",
       "cue": "First Flame Thrower pair appears",
       "rule": "Each party stacks 10 m out and keeps about 45 degrees ahead of the cone that is about to go off, turning the same way as the cones. Keep moving so the puddles dropped under you miss. When your number's missile is next, leave about five seconds early and run straight to the wall well ahead of your party, wait there for the missile, then step in and let the party come round to you; everyone else stacks on the line holder.",
-      "roles": {
-        "RegenHealer": {
-          "rule": "Depends on FirstFlameThrower and Spin: 150 & Clockwise \u2192 near A (N 11m); 60 & Clockwise \u2192 near B (E 10m); 150 & CounterClockwise \u2192 near B (E 10m); 60 & CounterClockwise \u2192 near A (N 11m)."
-        },
-        "ShieldHealer": {
-          "rule": "Depends on FirstFlameThrower and Spin: 150 & Clockwise \u2192 S 9m; 60 & Clockwise \u2192 W 10m; 150 & CounterClockwise \u2192 W 10m; 60 & CounterClockwise \u2192 S 9m."
-        },
-        "PhysRangedDps": {
-          "rule": "Depends on FirstFlameThrower and Spin: 150 & Clockwise \u2192 S 9m; 60 & Clockwise \u2192 W 10m; 150 & CounterClockwise \u2192 near B (E 10m); 60 & CounterClockwise \u2192 S 9m."
-        }
-      },
       "tolerance": 2.5,
       "skip": false
     },
@@ -96,48 +71,30 @@
       },
       "title": "Static spread for the wave cannons",
       "cue": "Last Flame Thrower resolves",
-      "rule": "Tanks stack north to take the two cones. Everyone else holds a fixed spread spot in the south half, healers east and west, melee and ranged between, and stays still for both lasers.",
+      "rule": "Tanks stack north to take the two cones. Everyone else holds a fixed spread spot in the south half, H1 west and H2 east, melee and ranged between, and stays still for both lasers.",
       "roles": {
         "RegenHealer": {
-          "rule": "Stand on waymark B."
+          "rule": "Stand on waymark D, west."
         },
         "ShieldHealer": {
-          "rule": "Stand on waymark D."
+          "rule": "Stand on waymark B, east."
         },
         "MeleeDpsA": {
-          "rule": "Stand near waymark 2, 12m south-east of the centre."
-        },
-        "MeleeDpsB": {
           "rule": "Stand near waymark 3, 12m south-west of the centre."
         },
-        "PhysRangedDps": {
-          "rule": "Go to 11m south of the centre."
+        "MeleeDpsB": {
+          "rule": "Stand near waymark 2, 12m south-east of the centre."
         },
         "CasterDps": {
-          "rule": "Go to 11m south of the centre."
+          "rule": "Go 11m south, just west of the middle."
+        },
+        "PhysRangedDps": {
+          "rule": "Go 11m south, just east of the middle."
         }
       },
       "tolerance": 2.0,
       "skip": false
     }
   ],
-  "toolbox": {
-    "planId": "832999250798471",
-    "roleMap": {
-      "MainTank": "tank1",
-      "OffTank": "tank2",
-      "RegenHealer": "healer1",
-      "ShieldHealer": "healer2",
-      "MeleeDpsA": "dps1",
-      "CasterDps": "dps2",
-      "PhysRangedDps": "dps3",
-      "MeleeDpsB": "dps4"
-    },
-    "steps": {
-      "TopP1PantokratorAi@42.4": 21
-    },
-    "exampleSeed": 1,
-    "residual": 2.9706035
-  },
   "draft": true
 }

@@ -15,8 +15,8 @@ public sealed class TopP1PantokratorAi : IScenarioAi<TopP1PantokratorState>
 
     private const float StartRadius = 12f;
     private const float GroupRadius = 10f;
-    private const float LeftStartBearing = 45f;
-    private const float RightStartBearing = 225f;
+    private const float LeftStartBearing = 225f;
+    private const float RightStartBearing = 45f;
     private const float AheadOfFlameThrower = 45f;
     private const float SweepPerSecond = TopP1PantokratorState.FlameThrowerStep / 2f;
     private const float Step = 0.5f;
@@ -33,12 +33,12 @@ public sealed class TopP1PantokratorAi : IScenarioAi<TopP1PantokratorState>
     {
         [MainTank] = new(1.8f, -15.9f),
         [OffTank] = new(0.3f, -15.2f),
-        [RegenHealer] = new(11.9f, -1.0f),
-        [MeleeDpsA] = new(9.7f, 6.2f),
-        [CasterDps] = new(3.6f, 10.2f),
-        [PhysRangedDps] = new(-4.0f, 10.0f),
-        [MeleeDpsB] = new(-9.6f, 6.5f),
-        [ShieldHealer] = new(-11.7f, -0.6f),
+        [RegenHealer] = new(-11.9f, -1.0f),
+        [MeleeDpsA] = new(-9.7f, 6.2f),
+        [CasterDps] = new(-3.6f, 10.2f),
+        [PhysRangedDps] = new(4.0f, 10.0f),
+        [MeleeDpsB] = new(9.6f, 6.5f),
+        [ShieldHealer] = new(11.7f, -0.6f),
     };
 
     private TopP1PantokratorState state = null!;

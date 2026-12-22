@@ -34,6 +34,29 @@ public class TopP1PantokratorScenarioTests
         return PerRole.All.Where(role => left[role] == left[player] && numbers.Contains(state.NumberOf(role))).ToArray();
     }
 
+    // As NA groups stand: H1's party south-west and H2's north-east, then H1 west and H2 east for the lasers.
+    [Test]
+    public void NaPartiesStartSouthWestAndNorthEastAndSpreadOnTheirOwnSides()
+    {
+        var start = new Dictionary<PartyRole, Vector3>();
+        var spread = new Dictionary<PartyRole, Vector3>();
+        var run = ScenarioRun.Execute(typeof(TopP1PantokratorScenario), 0, 3, new ScenarioRunOptions
+        {
+            Probe = p =>
+            {
+                var into = p.Time is > 6f and < 10f ? start : p.Time is > 47f and < 48.9f ? spread : null;
+                if (into is not null) foreach (var role in PerRole.All) into[role] = p.Member(role)!.Position;
+            },
+        });
+        Assert.That(run.Passed, run.ToString());
+        foreach (var role in new[] { MainTank, RegenHealer, MeleeDpsA, CasterDps })
+            Assert.That((start[role].X < 0, start[role].Z > 0), Is.EqualTo((true, true)), $"{role} starts south-west");
+        foreach (var role in new[] { OffTank, ShieldHealer, MeleeDpsB, PhysRangedDps })
+            Assert.That((start[role].X > 0, start[role].Z < 0), Is.EqualTo((true, true)), $"{role} starts north-east");
+        Assert.That(new[] { RegenHealer, MeleeDpsA, CasterDps }.All(role => spread[role].X < 0), "H1, M1, R2 spread west");
+        Assert.That(new[] { ShieldHealer, MeleeDpsB, PhysRangedDps }.All(role => spread[role].X > 0), "H2, M2, R1 spread east");
+    }
+
     [Test]
     public void StandingInTheFirstFlameThrowerKills()
         => Pantokrator(MeleeDpsA)
