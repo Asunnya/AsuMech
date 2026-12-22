@@ -151,6 +151,13 @@ public class ConfigWindow : Window, IDisposable
             configuration.Save();
         }
 
+        var hideCommenced = configuration.HideDutyCommenced;
+        if (Pills.Checkbox("Hide \"Duty Commenced\"", ref hideCommenced))
+        {
+            configuration.HideDutyCommenced = hideCommenced;
+            configuration.Save();
+        }
+
         var resultMarks = configuration.EnableMechanicResultMarks;
         if (Pills.Checkbox("Show mechanic success/failure marks", ref resultMarks))
         {

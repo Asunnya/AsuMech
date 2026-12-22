@@ -161,7 +161,8 @@ internal static unsafe class InstanceContentDirectorHelper
     public static void Commence()
     {
         ProcessDirectorUpdate(0x4000000C);
-        ProcessDirectorUpdate(0x40000001, 0x1C20);
+        // The one that puts "Duty Commenced" on the screen.
+        if (!Plugin.Config.HideDutyCommenced) ProcessDirectorUpdate(0x40000001, 0x1C20);
         ProcessDirectorUpdate(0x80000004, 0x1C1F);
     }
 }

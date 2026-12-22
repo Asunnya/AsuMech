@@ -99,6 +99,21 @@ public class FightChainTests
     }
 
     [Test]
+    public void TheDutyCommencesOnceInAWholePhase()
+    {
+        var started = 0;
+        var commenced = 0;
+        var run = ScenarioRun.Execute(typeof(TopP1ProgramLoopScenario), 0, 1, new ScenarioRunOptions
+        {
+            WholePhase = true,
+            Started = _ => started++,
+            Finished = fake => commenced = fake.Timeline.Rows.Count(r => r["kind"] == "commence"),
+        });
+        Assert.That(run.Passed, run.ToString());
+        Assert.That((started, commenced), Is.EqualTo((2, 1)));
+    }
+
+    [Test]
     public void LoopAndRunToEndExcludeEachOther()
     {
         var loop = new PracticeLoop(new AsuMech.Core.Game.Game()) { RunToEnd = true };

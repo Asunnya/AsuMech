@@ -155,7 +155,8 @@ public sealed class ScenarioSession
         world.Continued = run.Continued;
         world.ApplyParty(roster, keepPlaces: run.Continued);
         instance.ApplyPhase(phase);
-        Natives.Director.Commence();
+        // The duty commences once: a part carrying on from the previous one is still the same pull.
+        if (!run.Continued) Natives.Director.Commence();
         // zone.Run also creates the arena boundary PlacePlayer's out-of-arena check reads, so that
         // check no-ops for a peer.
         if (Mode != SessionMode.Peer)
