@@ -109,10 +109,10 @@ public sealed class TeaP2BjCcTollgateAi : IScenarioAi<TeaP2BjCcState>
         Go(104.6f, 110f, ThirdLightningAndTheHealer);
         Go(113.4f, 121f, LineUpBesideTheIce);
         Go(113.4f, 118.5f, () => JudgmentPairs().Where(p => p.Dps == SecondWaterHolder).Select(SouthOfInLine));
-        Go(113.5f, 120.5f, () => FromTheThirdWaterTo(ShieldHealer));
-        Go(114.0f, 120.5f, () => FromTheThirdWaterTo(OffTank));
-        Go(114.5f, 120.5f, () => FromTheThirdWaterTo(RegenHealer));
-        Go(115.0f, 120.5f, () => FromTheThirdWaterTo(MainTank));
+        Go(113.45f, 120.5f, () => FromTheThirdWaterTo(ShieldHealer));
+        Go(113.6f, 120.5f, () => FromTheThirdWaterTo(OffTank));
+        Go(113.8f, 120.5f, () => FromTheThirdWaterTo(RegenHealer));
+        Go(114.0f, 120.5f, () => FromTheThirdWaterTo(MainTank));
         Go(118.2f, 120.5f, () => [(ShieldHealer, LineSpot(ShieldHealer))]);
         Pass(120.8f, 124f, JudgmentPairs, partner => LineSpot(partner) + new Vector2(0f, 0.6f));
         Go(125.5f, 127f, () => [(MainTank, new(0f, -17.4f))]);
