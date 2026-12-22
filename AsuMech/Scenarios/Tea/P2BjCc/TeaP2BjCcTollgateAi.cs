@@ -32,6 +32,7 @@ public sealed class TeaP2BjCcTollgateAi : IScenarioAi<TeaP2BjCcState>
     private const float ClearOfDash = 5f;
     private const float EdgeSpacing = 11f;
     private const float TollgateOpens = 97.4f;
+    private const float WaitsAtTheGateUntil = 106.5f;
     private const float NorthernmostBeforeThePass = -11f;
     private const float FromMineCentre = 1.6f;
 
@@ -101,8 +102,8 @@ public sealed class TeaP2BjCcTollgateAi : IScenarioAi<TeaP2BjCcState>
         [
             (MainTank, WestOfCruiseChaser()), (PhysRangedDps, new(-17.4f, -2.1f)), (MeleeDpsA, new(-14.1f, -2.1f)),
         ]);
-        Go(84.1f, 90f, () => [(CasterDps, new(-17.4f, 1.7f)), (MeleeDpsB, new(-14.1f, 1.7f))]);
         Go(83.6f, 87f, () => [(ShieldHealer, new(14f, 1.5f))]);
+        Go(84.1f, 90f, () => [(CasterDps, new(-17.4f, 1.7f)), (MeleeDpsB, new(-14.1f, 1.7f))]);
         Go(87.9f, 91f, () => [(OffTank, SouthOfBruteJustice()), (RegenHealer, new(0f, -9.8f))]);
         Go(92.4f, 95f, () => [(MainTank, GateSpot(MainTank))]);
         Go(93.2f, 97f, () => [(OffTank, GateSpot(OffTank)), (ShieldHealer, GateSpot(ShieldHealer))]);
@@ -125,7 +126,7 @@ public sealed class TeaP2BjCcTollgateAi : IScenarioAi<TeaP2BjCcState>
         world.Events.Add(0f, Look);
     }
 
-    private IEnumerable<(PartyRole, Vector2)> StartingSpread() => Spread(offTank: new(-5.7f, 1.5f), mainTank: new(5.8f, 1.5f));
+    private static IEnumerable<(PartyRole, Vector2)> StartingSpread() => Spread(offTank: new(-5.7f, 1.5f), mainTank: new(5.8f, 1.5f));
 
     private static IEnumerable<(PartyRole, Vector2)> Spread(Vector2 offTank, Vector2 mainTank) =>
     [
@@ -285,6 +286,17 @@ public sealed class TeaP2BjCcTollgateAi : IScenarioAi<TeaP2BjCcState>
         Pass(0.4f, 104f, TollgatePairs, support => GateSpot(support) + new Vector2(-0.6f, 0f), at: 97f);
         foreach (var dps in Dps)
             seats[(int)dps].OnceMet = () => Go(0f, 111f, () => [(dps, ThirdWaterSpot(dps))], at: 100f);
+        world.Events.Add(MathF.Max(0f, WaitsAtTheGateUntil - world.Events.Elapsed), () =>
+        {
+            foreach (var dps in Dps) MoveOn(seats[(int)dps]);
+        });
+    }
+
+    private static void MoveOn(Seat seat)
+    {
+        var then = seat.OnceMet;
+        seat.OnceMet = null;
+        then?.Invoke();
     }
 
     private PartyRole? SecondWaterHolder => secondWaterDps ??= Dps.Where(d => Shows(d, StatusId.WaterResistanceDownIIP2)).Cast<PartyRole?>().FirstOrDefault();
@@ -403,9 +415,7 @@ public sealed class TeaP2BjCcTollgateAi : IScenarioAi<TeaP2BjCcState>
         var seat = seats[(int)role];
         if (seat.Partner is not { } partner || NisiOf(role) is not { } mine || NisiOf(partner) != mine) return;
         seat.Partner = null;
-        var then = seat.OnceMet;
-        seat.OnceMet = null;
-        then?.Invoke();
+        MoveOn(seat);
     }
 
     private void Steer(PartyRole role)

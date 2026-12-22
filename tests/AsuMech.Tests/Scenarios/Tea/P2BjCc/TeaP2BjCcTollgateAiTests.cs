@@ -200,6 +200,18 @@ public class TeaP2BjCcTollgateAiTests
         Assert.That(passed);
     }
 
+    // The human ST never comes to the gate: its melee gives up and still makes the third Water.
+    [Test]
+    public void AMissedTollgatePassDoesNotStrandTheDps()
+    {
+        var gathered = 0;
+        Run(75, OffTank, 112.5f, p =>
+        {
+            if (p.Crossed(112f)) gathered = PerRole.All.Count(r => Vector2.Distance(At(p, r), new(6f, 7.5f)) < 7f);
+        }, takeovers: [new Takeover(94f, new Vector2(-16f, -9f))]);
+        Assert.That(gathered, Is.EqualTo(4));
+    }
+
     // A live player runs at 6y/s and sets off late.
     [Test]
     public void NoStepAsksForMoreThanAPlayerCanRun([Values(81, 82, 83, 84, 85, 86)] int seed)
@@ -220,28 +232,5 @@ public class TeaP2BjCcTollgateAiTests
         });
         Assert.That(run.Passed, run.ToString);
         Assert.That(tooFast, Is.Empty);
-    }
-
-    [Explicit]
-    [Test]
-    public void Trace()
-    {
-        var seed = TestContext.Parameters.Get("Seed", 1);
-        var next = 0f;
-        var run = ScenarioRun.Execute(typeof(TeaP2BjCcScenario), Strat, seed, new ScenarioRunOptions
-        {
-            PlayerRole = (PartyRole)(seed / 1000),
-            Probe = p =>
-            {
-                if (p.Time < next) return;
-                next = p.Time + 0.5f;
-                string At(SimCharacter? m) => m is null ? "-" : $"{m.Position.X,5:F1},{m.Position.Z,5:F1}";
-                string Nisi(SimCharacter m) => string.Concat(Enum.GetValues<NisiLetter>().Where(l => m.HasStatus(StatusId.FinalDecreeNisi(l))).Select(l => l.ToString()[..1]));
-                var robots = p.World.Children.OfType<SimEnemy>().Where(e => e.BNpcBaseId is BNpcBaseId.BruteJustice or BNpcBaseId.CruiseChaser or BNpcBaseId.PlasmaShield)
-                    .Select(e => $"{e.BNpcBaseId}[{At(e)} r{e.HitboxRadius:F1} f{float.RadiansToDegrees(e.Rotation):F0}]");
-                TestContext.Out.WriteLine($"{p.Time,6:F1} " + string.Join(" ", PerRole.All.Select(r => $"{new[] { "MT", "ST", "H1", "H2", "D1", "D2", "D3", "D4" }[(int)r]}({At(p.Member(r))}){Nisi(p.Member(r)!)}")) + " " + string.Join(" ", robots));
-            },
-        });
-        TestContext.Out.WriteLine(run);
     }
 }
