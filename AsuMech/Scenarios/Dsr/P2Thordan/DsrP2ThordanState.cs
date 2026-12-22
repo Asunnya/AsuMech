@@ -45,6 +45,8 @@ public sealed class DsrP2ThordanState
     public PartyRole StackTarget { get; }
     // The Paladins first tether two non-tanks without a defamation; the tanks take the tethers over.
     public IReadOnlyList<PartyRole> ShieldBashTethers { get; }
+    // Named apart from its override so the roll history doesn't count the player's choice as a roll.
+    public KnightSide? ChosenMainTankKnight { get; }
     // Who Thordan turns to as each Broad Swing starts; set when it does.
     public float[] BroadSwingFacing { get; } = new float[2];
 
@@ -80,6 +82,7 @@ public sealed class DsrP2ThordanState
         Stackers = NonTanks.Where(r => !defamations.Contains(r)).ToList();
         StackTarget = Stackers[rng.Next(Stackers.Count)];
         ShieldBashTethers = rng.Shuffle(Stackers).Take(2).ToList();
+        ChosenMainTankKnight = overrides.MainTankKnight;
 
         SanctityClockwise = overrides.SanctityClockwise ?? rng.NextBool();
         DarkKnightBearing = Pick(45f + 90f * rng.Next(4), overrides.DarkKnightBearing);

@@ -284,6 +284,30 @@ public class DsrP2ThordanStateTests
     }
 
     [Test]
+    public void ChoosingTheMainTanksKnightLeavesTheRollsAlone([Values(KnightSide.Left, KnightSide.Right)] KnightSide side)
+    {
+        for (var seed = 0; seed < 50; seed++)
+        {
+            var free = new DsrP2ThordanState(new Rng(seed));
+            var chosen = new DsrP2ThordanState(new Rng(seed), new DsrP2ThordanStateOverrides { MainTankKnight = side });
+            Assert.That(chosen.ChosenMainTankKnight, Is.EqualTo(side));
+            Assert.That(chosen.AdelphelBearing, Is.EqualTo(free.AdelphelBearing));
+            Assert.That(chosen.ShieldBashTethers, Is.EqualTo(free.ShieldBashTethers));
+            Assert.That(chosen.FirstTowers, Is.EqualTo(free.FirstTowers));
+        }
+    }
+
+    [Test]
+    public void TheMainTanksKnightReachesPeersWithTheHostSettings([Values(null, KnightSide.Left, KnightSide.Right)] KnightSide? side)
+    {
+        var host = new DsrP2ThordanStateOverrides { MainTankKnight = side };
+        var peer = new DsrP2ThordanStateOverrides { MainTankKnight = KnightSide.Left };
+
+        Assert.That(ScenarioSettingsSync.Apply(peer, ScenarioSettingsSync.Serialize(host)!), Is.True);
+        Assert.That(peer.MainTankKnight, Is.EqualTo(side));
+    }
+
+    [Test]
     public void OverridesPinTheRolls()
     {
         var state = new DsrP2ThordanState(new Rng(7), new DsrP2ThordanStateOverrides
