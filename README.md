@@ -177,6 +177,8 @@ All using default NA pf strats unless noted otherwise:
     - P1 Living Liquid
     - Limit Cut
     - P2 Brute Justice and Cruise Chaser
+      - NAUR
+      - Tuufless (Elemental), Tollgate
     - Temporal Stasis
     - P3 Alexander Prime
     - P4 Perfect Alexander

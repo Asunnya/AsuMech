@@ -91,3 +91,4 @@ UwuP3TitanScenario	Zeal / The Balance
 TeaI1LimitCutScenario	Tuufless (Elemental) 1211
 TeaI2TemporalStasisScenario	Tuufless (Elemental)
 TeaP1LivingLiquidScenario	Tuufless (Elemental)
+TeaP2BjCcScenario	Tuufless (Elemental)

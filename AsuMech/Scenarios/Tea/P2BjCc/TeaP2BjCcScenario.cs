@@ -63,7 +63,8 @@ public sealed class TeaP2BjCcScenario : IMultiplayerReplayable
     public string Name => "BJ/CC";
     public IPhase Phase => TeaZone.P2;
     public bool SupportsMultiplayer => true;
-    public IReadOnlyList<IScenarioAi> AiStrats => [new TeaP2BjCcAi(lightningThreeToOffTank: false), new TeaP2BjCcAi(lightningThreeToOffTank: true)];
+    public IReadOnlyList<IScenarioAi> AiStrats => [new TeaP2BjCcAi(lightningThreeToOffTank: false), new TeaP2BjCcAi(lightningThreeToOffTank: true),
+        new TeaP2BjCcTollgateAi()];
     public void DrawSettings() => settingsWindow.Draw();
     public bool HasPerPlayerSettings => true;
     public void DrawPerPlayerSettings() => settingsWindow.DrawPerPlayer();
@@ -82,6 +83,7 @@ public sealed class TeaP2BjCcScenario : IMultiplayerReplayable
     private SimEnemy? cruiseChaser;
     private SimEnemy? punisher;
     private readonly bool[] down = new bool[2];
+    private bool tanksSwapped;
     private readonly List<SimEnemy> helpers = [];
     // Each Compressed's current holder; the scenario hands both out.
     private readonly SimCharacter?[] holders = new SimCharacter?[2];
@@ -114,6 +116,7 @@ public sealed class TeaP2BjCcScenario : IMultiplayerReplayable
         LastState = state;
         bruteJustice = cruiseChaser = punisher = null;
         Array.Clear(down);
+        tanksSwapped = false;
         Array.Clear(holders);
         Array.Clear(wentOffOn);
         helpers.Clear();
@@ -338,7 +341,7 @@ public sealed class TeaP2BjCcScenario : IMultiplayerReplayable
         if (Up(robot)) RobotOf(robot)!.Cast(action, target);
     }
 
-    private SimCharacter? TankOf(Robot robot) => party.Get(robot == Robot.BruteJustice ? MainTank : OffTank) is { } tank && tank.IsAlive() ? tank : null;
+    private SimCharacter? TankOf(Robot robot) => party.Get(robot == Robot.BruteJustice != tanksSwapped ? MainTank : OffTank) is { } tank && tank.IsAlive() ? tank : null;
 
     // Both exist unseen from the start: Brute Justice shows himself with J Kick, Cruise Chaser warps
     // back in beside him.
@@ -366,9 +369,11 @@ public sealed class TeaP2BjCcScenario : IMultiplayerReplayable
         world.Map.AddEffect(0x00020004, 7);
     }
 
-    // Each turns on its tank: Brute Justice the MT, Cruise Chaser the OT.
+    // Each turns on its tank: Brute Justice the MT, Cruise Chaser the OT, or the other way round when
+    // each tank stands by the other's robot.
     private void RobotsTurnTargetable()
     {
+        tanksSwapped = NearerTo(MainTank, Robot.CruiseChaser) && NearerTo(OffTank, Robot.BruteJustice);
         foreach (var robot in new[] { Robot.BruteJustice, Robot.CruiseChaser })
         {
             if (!Up(robot)) continue;
@@ -377,6 +382,13 @@ public sealed class TeaP2BjCcScenario : IMultiplayerReplayable
             boss.SetVisibleInEnemyList(true);
             FollowTank(robot);
         }
+    }
+
+    private bool NearerTo(PartyRole tank, Robot robot)
+    {
+        if (party.Get(tank) is not { } member || bruteJustice is null || cruiseChaser is null) return false;
+        var other = robot == Robot.BruteJustice ? Robot.CruiseChaser : Robot.BruteJustice;
+        return Vector2.Distance(Flat(member.Position), Flat(RobotOf(robot)!.Position)) < Vector2.Distance(Flat(member.Position), Flat(RobotOf(other)!.Position));
     }
 
     private void FollowTank(Robot robot)

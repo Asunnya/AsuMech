@@ -148,7 +148,9 @@ Korean Limit Cut / Wormhole simulator
 ------------------------------------------------------------------------
 P2: Brute Justice + Cruise Chaser (Tollgate)
 ------------------------------------------------------------------------
-@scenarios: -
+@scenarios: TeaP2BjCcScenario
+@strat: Tuufless (Elemental)
+@layout: Elemental
 @plans: -
 Guide: Tuufless - Brute Justice + Cruise Chaser
   https://ffxiv.tuufless.com/elemental/tea/02b_bjcc/
