@@ -20,10 +20,9 @@
       "key": {
         "cls": "UmadP5ExaflaresAi",
         "time": 0.1,
-        "line": 184
+        "line": 187
       },
       "title": "Fan out",
-      "cue": null,
       "rule": "Leave the spawn and spread into the melee ring around Kefka, keeping your own angle so nobody stacks.",
       "roles": {
         "OffTank": {
@@ -53,10 +52,9 @@
         "cls": "UmadP5ExaflaresAi",
         "from": 2,
         "to": 17.666668,
-        "line": 154
+        "line": 157
       },
       "title": "Exaflare wave",
-      "cue": null,
       "rule": "For each wave, keep your place across the fire's line and slide along it into a safe lane before the wave hits. Melee and tanks stay close to the boss.",
       "roles": {
         "RegenHealer": {

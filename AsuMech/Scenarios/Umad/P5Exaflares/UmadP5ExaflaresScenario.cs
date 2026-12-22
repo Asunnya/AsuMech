@@ -29,7 +29,7 @@ public sealed class UmadP5ExaflaresScenario : IMultiplayerReplayable
     // Enemy spawn level.
     private const byte Level = 100;
 
-    public IReadOnlyList<IScenarioAi> AiStrats => [new UmadP5ExaflaresAi()];
+    public IReadOnlyList<IScenarioAi> AiStrats => [new UmadP5ExaflaresAi(), UmadP5ExaflaresAi.Lpdu];
 
     public void DrawSettings() => settingsWindow.Draw();
     public object SettingsOverrides => settingsWindow.Overrides;

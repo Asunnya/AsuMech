@@ -16,10 +16,9 @@
       "key": {
         "cls": "UmadP5CelestriadAi",
         "time": 7.6,
-        "line": 32
+        "line": 35
       },
       "title": "Celestriad towers",
-      "cue": null,
       "rule": "Soak your tower for this set: the tower of your element, or with no element the second tower of the doubled element. Stand beside your partner, one on each side of it.",
       "roles": {
         "OffTank": {
@@ -39,7 +38,7 @@
       "key": {
         "cls": "UmadP5CelestriadAi",
         "time": 12.18,
-        "line": 33
+        "line": 36
       },
       "title": "Catastrophic Choice",
       "cue": "Catastrophic Choice cast starts",
@@ -59,10 +58,9 @@
       "key": {
         "cls": "UmadP5CelestriadAi",
         "time": 15.9,
-        "line": 34
+        "line": 37
       },
       "title": "Celestriad towers",
-      "cue": null,
       "rule": "Soak your tower for this set: the tower of your element, or with no element the second tower of the doubled element. Stand beside your partner, one on each side of it.",
       "roles": {
         "MainTank": {
@@ -85,10 +83,9 @@
       "key": {
         "cls": "UmadP5CelestriadAi",
         "time": 22.1,
-        "line": 35
+        "line": 38
       },
       "title": "Celestriad towers",
-      "cue": null,
       "rule": "Soak your tower for this set: the tower of your element, or with no element the second tower of the doubled element. Stand beside your partner, one on each side of it.",
       "roles": {
         "MainTank": {
@@ -111,7 +108,7 @@
       "key": {
         "cls": "UmadP5CelestriadAi",
         "time": 24.34,
-        "line": 36
+        "line": 39
       },
       "title": "Catastrophic Choice",
       "cue": "Catastrophic Choice cast starts",

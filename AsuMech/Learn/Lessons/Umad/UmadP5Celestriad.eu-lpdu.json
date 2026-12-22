@@ -1,0 +1,132 @@
+{
+  "scenario": "UmadP5CelestriadScenario",
+  "strat": "EU · LPDU",
+  "sources": [
+    {
+      "label": "WTFDIG (lpdu), MIT",
+      "url": "https://github.com/mczub/wtfdig/blob/main/src/routes/ultimates/umad/data.ts"
+    },
+    {
+      "label": "LPDU - LPDU P5",
+      "url": "https://raidplan.io/plan/oUzw_Lko7EgVVn4a"
+    }
+  ],
+  "steps": [
+    {
+      "key": {
+        "cls": "UmadP5CelestriadAi",
+        "time": 7.6,
+        "line": 35
+      },
+      "title": "Celestriad towers",
+      "rule": "Soak with your partner: start one tower clockwise from your own element and keep going clockwise each set. The pair without a debuff takes the doubled element's tower that is furthest clockwise.",
+      "roles": {
+        "OffTank": {
+          "rule": "First set: with an element, take the tower one sector clockwise of your element's sector; with no element, the second tower of the doubled element. Share it with your partner, one on each side."
+        },
+        "PhysRangedDps": {
+          "rule": "First set: with an element, take the tower one sector clockwise of your element's sector; with no element, the second tower of the doubled element. Share it with your partner, one on each side."
+        },
+        "CasterDps": {
+          "rule": "First set: with an element, take the tower one sector clockwise of your element's sector; with no element, the second tower of the doubled element. Share it with your partner, one on each side."
+        }
+      },
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UmadP5CelestriadAi",
+        "time": 12.18,
+        "line": 36
+      },
+      "title": "Catastrophic Choice",
+      "cue": "Catastrophic Choice cast starts",
+      "rule": "Stay in your tower and take its safe half: green wind means step in toward Kefka, brown earth means step out.",
+      "roles": {
+        "OffTank": {
+          "rule": "Stay in your first-set tower beside your partner: green (Aero) safe half, step 2m toward the boss; brown (Earth), step 2m away from it."
+        },
+        "CasterDps": {
+          "rule": "Stay in your first-set tower beside your partner: green (Aero) safe half, step 2m toward the boss; brown (Earth), step 2m away from it."
+        }
+      },
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UmadP5CelestriadAi",
+        "time": 15.9,
+        "line": 37
+      },
+      "title": "Celestriad towers",
+      "rule": "Soak with your partner: start one tower clockwise from your own element and keep going clockwise each set. The pair without a debuff takes the doubled element's tower that is furthest clockwise.",
+      "roles": {
+        "MainTank": {
+          "rule": "Second set: with an element, take the tower two sectors clockwise of your element's sector; with no element, the second tower of the doubled element. Share it with your partner, one on each side."
+        },
+        "RegenHealer": {
+          "rule": "Second set: with an element, take the tower two sectors clockwise of your element's sector; with no element, the second tower of the doubled element. Share it with your partner, one on each side."
+        },
+        "MeleeDpsB": {
+          "rule": "Second set: with an element, take the tower two sectors clockwise of your element's sector; with no element, the second tower of the doubled element. Share it with your partner, one on each side."
+        },
+        "CasterDps": {
+          "rule": "Second set: with an element, take the tower two sectors clockwise of your element's sector; with no element, the second tower of the doubled element. Share it with your partner, one on each side."
+        }
+      },
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UmadP5CelestriadAi",
+        "time": 22.1,
+        "line": 38
+      },
+      "title": "Celestriad towers",
+      "rule": "Soak with your partner: start one tower clockwise from your own element and keep going clockwise each set. The pair without a debuff takes the doubled element's tower that is furthest clockwise.",
+      "roles": {
+        "MainTank": {
+          "rule": "Third set: with an element, take your own element's tower; with no element, the second tower of the doubled element. Share it with your partner, one on each side."
+        },
+        "OffTank": {
+          "rule": "Third set: with an element, take your own element's tower; with no element, the second tower of the doubled element. Share it with your partner, one on each side."
+        },
+        "RegenHealer": {
+          "rule": "Third set: with an element, take your own element's tower; with no element, the second tower of the doubled element. Share it with your partner, one on each side."
+        },
+        "MeleeDpsA": {
+          "rule": "Third set: with an element, take your own element's tower; with no element, the second tower of the doubled element. Share it with your partner, one on each side."
+        }
+      },
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UmadP5CelestriadAi",
+        "time": 24.34,
+        "line": 39
+      },
+      "title": "Catastrophic Choice",
+      "cue": "Catastrophic Choice cast starts",
+      "rule": "Stay in your tower and take its safe half: green wind means step in toward Kefka, brown earth means step out.",
+      "roles": {
+        "MainTank": {
+          "rule": "Stay in your third-set tower (your own element's, or with no element the doubled element's second one) beside your partner, then step 2m toward the boss on green (Aero) or 2m away on brown (Earth)."
+        },
+        "RegenHealer": {
+          "rule": "Stay in your third-set tower (your own element's, or with no element the doubled element's second one) beside your partner, then step 2m toward the boss on green (Aero) or 2m away on brown (Earth)."
+        },
+        "MeleeDpsA": {
+          "rule": "Stay in your third-set tower (your own element's, or with no element the doubled element's second one) beside your partner, then step 2m toward the boss on green (Aero) or 2m away on brown (Earth)."
+        }
+      },
+      "tolerance": 2.5,
+      "skip": false
+    }
+  ],
+  "draft": true
+}
