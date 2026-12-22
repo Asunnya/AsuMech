@@ -11,18 +11,26 @@ internal unsafe delegate void GaugeWriter(JobGaugeManager* jgm, int value);
 
 // A capped gauge on a job's gauge struct (GNB cartridges, WAR beast, …). Read/Write
 // localize the per-job field — its type and offset differ per job. Add clamps into
-// [0, Max]. Subclass for gauges that need custom logic (RDM unbalanced mana, dynamic Max).
+// [0, Cap]. Subclass for gauges that need custom logic (RDM unbalanced mana).
 internal unsafe class ResourceGauge
 {
     public required GaugeReader Read;
     public required GaugeWriter Write;
     public required int Max;
 
+    // A status of the player's that lifts the cap while it lasts.
+    public (ushort Status, int Max)? Raised { get; init; }
+
+    public int Cap => Raised is { } raised && Plugin.Game?.Player?.HasStatus(raised.Status) == true ? raised.Max : Max;
+
     public virtual void Add(JobGaugeManager* jgm, int amount)
     {
         var value = Read(jgm) + amount;
-        Write(jgm, value < 0 ? 0 : value > Max ? Max : value);
+        var cap = Cap;
+        Write(jgm, value < 0 ? 0 : value > cap ? cap : value);
     }
+
+    public void TrimToCap(JobGaugeManager* jgm) => Add(jgm, 0);
 }
 
 // Per-action client-side effects that stand in for the firewalled server response.
@@ -33,11 +41,14 @@ internal unsafe class ResourceGauge
 // StatusClearedOnAction table removes statuses by action. See reference-resource-generation.
 internal static unsafe class JobActions
 {
-    private static readonly ResourceGauge GnbCartridge = new()
+    private const ushort Bloodfest = 5051;
+
+    internal static readonly ResourceGauge GnbCartridge = new()
     {
         Read = jgm => jgm->Gunbreaker.Ammo,
         Write = (jgm, v) => jgm->Gunbreaker.Ammo = (byte)v,
         Max = 3,
+        Raised = (Bloodfest, 6),
     };
 
     // Not a resource — the Gnashing Fang combo step (0→1→2), which drives the button swap
@@ -257,7 +268,8 @@ internal static unsafe class JobActions
         // GNB
         [16145] = [Combo(Gauge(GnbCartridge, 1)), Gauge(GnbComboStep, -2)],   // Solid Barrel (+ breaks Gnashing Fang)
         [16149] = [Combo(Gauge(GnbCartridge, 1)), Gauge(GnbComboStep, -2)],   // Demon Slaughter (+ breaks)
-        [16164] = [Gauge(GnbCartridge, 3), Status(3840, 30f)],   // Bloodfest → 3 cartridges + Ready to Reign
+        // Bloodfest → cap raised (before the cartridges, which would clamp at 3) + 3 cartridges + Ready to Reign
+        [16164] = [Status(Bloodfest, 30f), Gauge(GnbCartridge, 3), Status(3840, 30f)],
         // Gnashing Fang route (step 0→1→2→0) + the Ready-to status that lights the Continuation:
         [16146] = [Gauge(GnbComboStep, 1), Status(1842, 10f)],   // Gnashing Fang → Ready to Rip
         [16147] = [Gauge(GnbComboStep, 1), Status(1843, 10f)],   // Savage Claw → Ready to Tear
@@ -824,9 +836,12 @@ internal static unsafe class JobActions
     {
         var sheet = Plugin.DataManager.GetExcelSheet<Lumina.Excel.Sheets.Action>();
         if (!sheet.TryGetRow(actionId, out var row)) return;
-        if (!CostGauges.TryGetValue((PlayerJob.Current, (uint)row.PrimaryCostType), out var gauges)) return;
-        int amount = row.PrimaryCostValue;
-        if (amount <= 0) return;
+        Spend(PlayerJob.Current, (uint)row.PrimaryCostType, row.PrimaryCostValue);
+    }
+
+    internal static void Spend(JobId job, uint costType, int amount)
+    {
+        if (amount <= 0 || !CostGauges.TryGetValue((job, costType), out var gauges)) return;
         using var edit = JobGaugeEdit.Begin();
         if (edit.Gauge == null) return;
         foreach (var gauge in gauges) gauge.Add(edit.Gauge, -amount);

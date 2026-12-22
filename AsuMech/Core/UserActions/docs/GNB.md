@@ -32,7 +32,7 @@ _✅ works · ⚠️ partial · ❌ not simulated · ➖ nothing to simulate (pu
 | Abdomen Tear | 16157 | ✅ | Consumes Ready to Tear (1843). |
 | Eye Gouge | 16158 | ✅ | Consumes Ready to Gouge (1844). |
 | Fated Circle | 16163 | ✅ | Spends 1 cartridge; Ready to Raze (3839). |
-| Bloodfest | 16164 | ⚠️ | +3 cartridges + Ready to Reign (3840); cap→6 for 30s not modelled (Max fixed 3). |
+| Bloodfest | 16164 | ✅ | +3 cartridges, cap 6 while Bloodfest (5051) lasts (30s), Ready to Reign (3840). |
 | Blasting Zone | 16165 | ➖ | |
 | Heart of Corundum | 25758 | ➖ | Mitigation/heal. |
 | Hypervelocity | 25759 | ✅ | Consumes Ready to Blast (2686). |
@@ -46,12 +46,12 @@ _✅ works · ⚠️ partial · ❌ not simulated · ➖ nothing to simulate (pu
 ## Traits
 | Trait | Status | Note |
 |-------|:------:|------|
-| Cartridge Charge II | ⚠️ | Baseline cartridge cap 3 modelled; Bloodfest's temporary →6 window is not. |
+| Cartridge Charge II | ⚠️ | Cap 3, 6 under Bloodfest; cartridges above 3 are lost when it ends. Below Lv88 the game's cap 2 (4 under Bloodfest, which then grants 2) is not modelled. |
 
 ## Role actions
 Rampart, Low Blow, Provoke, Interject, Reprisal, Arm's Length, Shirk — all ➖.
 
 ## Not simulated
-- **Bloodfest cartridge cap→6.** `GnbCartridge.Max` is fixed at 3; the 30s window that raises the cap to 6 isn't modelled. Bloodfest grants exactly +3, so only banking above 3 inside the window is lost.
+- **Cartridge caps below Lv88.** `GnbCartridge` always uses the Cartridge Charge II numbers.
 - **Gnashing route timer ring.** `GnbComboStep` auto-resets after 30s (TimedGauges) but never writes `GunbreakerGauge.MaxTimerDuration`, so the gauge's countdown ring doesn't animate; the step reset itself works.
 - **Gnashing route reset coverage.** Burst Strike, Double Down and Sonic Break don't reset `GnbComboStep`, so weaving one mid-route would leave the button swap advanced — unreachable in a normal back-to-back 3-GCD route.
