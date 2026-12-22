@@ -23,7 +23,7 @@ public sealed class M12sReplication2Scenario : IScenario
     public string Name => "Replication 2";
     public IPhase Phase => M12sZone.P2;
 
-    public IReadOnlyList<IScenarioAi> AiStrats => [new M12sReplication2Ai()];
+    public IReadOnlyList<IScenarioAi> AiStrats => [new M12sReplication2Ai(), new M12sReplication2BananaCodexAi()];
 
     public void DrawSettings() => settingsWindow.Draw();
     public object SettingsOverrides => settingsWindow.Overrides;
