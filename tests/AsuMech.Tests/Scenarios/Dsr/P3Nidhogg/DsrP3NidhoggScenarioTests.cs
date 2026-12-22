@@ -123,6 +123,7 @@ public class DsrP3NidhoggScenarioTests
     // Westhogg puts the up arrow east facing west, Easthogg mirrors it; both drop the towers on the same spots.
     [TestCase(0, 1f)]
     [TestCase(1, -1f)]
+    [TestCase(2, -1f)]
     public void ArrowDiversStandAndFaceByTheStratsSide(int strat, float upSide)
     {
         var checkedAt = new List<string>();
@@ -150,10 +151,17 @@ public class DsrP3NidhoggScenarioTests
     // Ranged and healers plant in the tower clockwise from their P2 meteor cardinal: R1 NE, H2 SE, R2 SW, H1 NW.
     [TestCaseSource(nameof(FourTowerSeeds))]
     public void RangedAndHealersPlantInTheirOwnFourTower(int seed)
+        => AnchorsPlantInTheirFourTower(0, seed, new Dictionary<PartyRole, int> { [PhysRangedDps] = 0, [ShieldHealer] = 1, [CasterDps] = 2, [RegenHealer] = 3 });
+
+    // OCE: R2 NE, H2 SE, H1 SW, R1 NW.
+    [TestCaseSource(nameof(FourTowerSeeds))]
+    public void OceRangedAndHealersPlantInTheirOwnFourTower(int seed)
+        => AnchorsPlantInTheirFourTower(2, seed, new Dictionary<PartyRole, int> { [CasterDps] = 0, [ShieldHealer] = 1, [RegenHealer] = 2, [PhysRangedDps] = 3 });
+
+    private static void AnchorsPlantInTheirFourTower(int strat, int seed, Dictionary<PartyRole, int> planted)
     {
-        var planted = new Dictionary<PartyRole, int> { [PhysRangedDps] = 0, [ShieldHealer] = 1, [CasterDps] = 2, [RegenHealer] = 3 };
         var missed = new List<string>();
-        var run = ScenarioRun.Execute(typeof(DsrP3NidhoggScenario), 0, seed, new ScenarioRunOptions
+        var run = ScenarioRun.Execute(typeof(DsrP3NidhoggScenario), strat, seed, new ScenarioRunOptions
         {
             WriteArtifactsOnFailure = false,
             Probe = p =>

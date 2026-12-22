@@ -9,11 +9,21 @@ using static AsuMech.Scenarios.Dsr.DsrConstants;
 
 namespace AsuMech.Scenarios.Dsr.P3Nidhogg;
 
-public sealed class DsrP3NidhoggAi(DsrP3NidhoggAi.ArrowFacing arrowFacing = DsrP3NidhoggAi.ArrowFacing.West) : IScenarioAi<DsrP3NidhoggState>
+public sealed class DsrP3NidhoggAi(DsrP3NidhoggAi.Layout layout = DsrP3NidhoggAi.Layout.Naur) : IScenarioAi<DsrP3NidhoggState>, IDsrStrat
 {
-    public enum ArrowFacing { West, East }
+    public enum Layout { Naur, Lpdu, Oce }
 
-    public string Name => arrowFacing == ArrowFacing.West ? "NAUR (PF)" : "LPDU (Easthogg)";
+    public string Name => layout switch
+    {
+        Layout.Naur => "NAUR (PF)",
+        Layout.Lpdu => "LPDU (Easthogg)",
+        _ => "OCE (Easthogg)",
+    };
+
+    public DsrWaymarks Waymarks => layout == Layout.Oce ? DsrWaymarks.Oce : DsrWaymarks.Naur;
+
+    private bool ArrowsFaceWest => layout == Layout.Naur;
+    private (PartyRole Anchor, PartyRole Partner)[] FourTowerPairs => layout == Layout.Oce ? OceFourTowerPairs : NaurFourTowerPairs;
 
     private const float FacingWest = -MathF.PI / 2f;
     private const float FacingEast = MathF.PI / 2f;
@@ -33,12 +43,19 @@ public sealed class DsrP3NidhoggAi(DsrP3NidhoggAi.ArrowFacing arrowFacing = DsrP
     private static readonly Vector2 NorthWestHold = new(-6f, -6f);
     private static readonly float[] OddDiveBearings = [90f, 180f, 270f];
     private static readonly float[] EvenDiveBearings = [45f, 315f];
-    private static readonly (PartyRole Anchor, PartyRole Partner)[] FourTowerPairs =
+    private static readonly (PartyRole Anchor, PartyRole Partner)[] NaurFourTowerPairs =
     [
         (PartyRole.PhysRangedDps, PartyRole.MainTank),
         (PartyRole.ShieldHealer, PartyRole.MeleeDpsB),
         (PartyRole.CasterDps, PartyRole.OffTank),
         (PartyRole.RegenHealer, PartyRole.MeleeDpsA),
+    ];
+    private static readonly (PartyRole Anchor, PartyRole Partner)[] OceFourTowerPairs =
+    [
+        (PartyRole.CasterDps, PartyRole.OffTank),
+        (PartyRole.ShieldHealer, PartyRole.MeleeDpsB),
+        (PartyRole.RegenHealer, PartyRole.MeleeDpsA),
+        (PartyRole.PhysRangedDps, PartyRole.MainTank),
     ];
 
     private DsrP3NidhoggState state = null!;
@@ -155,7 +172,7 @@ public sealed class DsrP3NidhoggAi(DsrP3NidhoggAi.ArrowFacing arrowFacing = DsrP
         var up = divers.First(r => state.Arrows[r] == DiveArrow.Up);
         var down = divers.First(r => state.Arrows[r] == DiveArrow.Down);
         var circles = divers.Where(r => state.Arrows[r] == DiveArrow.Circle).ToList();
-        var (east, west) = arrowFacing == ArrowFacing.West ? (up, down) : (down, up);
+        var (east, west) = ArrowsFaceWest ? (up, down) : (down, up);
         return line == 2 ? [east, west] : [east, circles[0], west];
     }
 
@@ -163,7 +180,7 @@ public sealed class DsrP3NidhoggAi(DsrP3NidhoggAi.ArrowFacing arrowFacing = DsrP
     {
         foreach (var role in state.Line(line).Where(r => state.Arrows[r] != DiveArrow.Circle))
             if (world.Party.Get(role) is { } member && world.Party.IsBotDriven(member))
-                member.SetRotation(arrowFacing == ArrowFacing.West ? FacingWest : FacingEast);
+                member.SetRotation(ArrowsFaceWest ? FacingWest : FacingEast);
     }
 
     private IEnumerable<(PartyRole Role, Vector3 Spot)> TowerSoakers(int line)

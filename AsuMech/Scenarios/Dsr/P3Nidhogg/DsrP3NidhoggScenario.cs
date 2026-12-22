@@ -21,7 +21,7 @@ public sealed class DsrP3NidhoggScenario : IScenario
     public IPhase Phase => DsrZone.Nidhogg;
 
     public IReadOnlyList<IScenarioAi> AiStrats =>
-        [new DsrP3NidhoggAi(DsrP3NidhoggAi.ArrowFacing.West), new DsrP3NidhoggAi(DsrP3NidhoggAi.ArrowFacing.East)];
+        [new DsrP3NidhoggAi(DsrP3NidhoggAi.Layout.Naur), new DsrP3NidhoggAi(DsrP3NidhoggAi.Layout.Lpdu), new DsrP3NidhoggAi(DsrP3NidhoggAi.Layout.Oce)];
 
     private readonly DsrP3NidhoggSettingsWindow settingsWindow = new();
     public object SettingsOverrides => settingsWindow.Overrides;
@@ -64,6 +64,7 @@ public sealed class DsrP3NidhoggScenario : IScenario
     private const float DiverHiddenAfterWarp = 0.7f;
 
     private SimWorld world = null!;
+    private DsrWaymarks waymarks = DsrWaymarks.Naur;
     private SimParty party = null!;
     private DamageSolver damage = null!;
     private DsrP3NidhoggState state = null!;
@@ -81,6 +82,7 @@ public sealed class DsrP3NidhoggScenario : IScenario
     public void Run(SimWorld worldParam, int? selectedAi)
     {
         world = worldParam;
+        waymarks = DsrWaymarks.Of(AiStrats, selectedAi);
         party = world.Party;
         damage = new DamageSolver(party);
         state = new DsrP3NidhoggState(world.Rng, settingsWindow.Overrides, world.Party.PlayerRole);
@@ -97,7 +99,7 @@ public sealed class DsrP3NidhoggScenario : IScenario
             ((IScenarioAi<DsrP3NidhoggState>)AiStrats[idx]).Run(state, world);
 
         world.Events.Add(0f, () => world.EnforceArenaBoundary(Geometry.ThordanArenaRadius, "Touched the death wall"));
-        world.Events.Add(0f, () => world.PlaceWaymarks(NaurWaymarks));
+        world.Events.Add(0f, () => world.PlaceWaymarks(waymarks.Arena));
         world.Events.Add(0f, SpawnNidhogg);
         world.Events.Add(0f, SpawnWaitingDivers);
         world.Events.Add(0.09f, () => world.Map.DirectorUpdate(ArenaDirector.Layout, 0U, ArenaDirector.NidhoggLayout));
