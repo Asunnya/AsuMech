@@ -313,9 +313,9 @@ public sealed class DsrP2ThordanAi(DsrStrat strat = DsrStrat.Naur) : IScenarioAi
         return spots;
     }
 
-    private PartyRole RightKnightTank => strat == DsrStrat.Naur ? PartyRole.MainTank : PartyRole.OffTank;
+    private const PartyRole RightKnightTank = PartyRole.OffTank;
 
-    private PartyRole LeftKnightTank => strat == DsrStrat.Naur ? PartyRole.OffTank : PartyRole.MainTank;
+    private const PartyRole LeftKnightTank = PartyRole.MainTank;
 
     private static readonly Vector2[] MainTankNorthPartySouth =
     [
