@@ -12,7 +12,7 @@
       "key": {
         "cls": "DsrP7DragonKingAi",
         "time": 34.5,
-        "line": 53
+        "line": 55
       },
       "title": "Pick up the Dragon-king facing north",
       "cue": "Dragon-king Thordan appears",
@@ -30,7 +30,7 @@
         "cls": "DsrP7DragonKingAi",
         "from": 41.53,
         "to": 199.25,
-        "line": 65
+        "line": 66
       },
       "title": "Exaflare\u0027s Edge: wait at the rear-left exaflare",
       "cue": "Exaflare\u0027s Edge cast starts",
@@ -130,7 +130,7 @@
         "cls": "DsrP7DragonKingAi",
         "from": 61.61,
         "to": 220.42,
-        "line": 72
+        "line": 71
       },
       "title": "Akh Morn\u0027s Edge: towers 3/3/2, then 6/1/1",
       "cue": "Akh Morn\u0027s Edge cast starts",
@@ -167,7 +167,7 @@
         "cls": "DsrP7DragonKingAi",
         "from": 80.1,
         "to": 160.05,
-        "line": 78
+        "line": 77
       },
       "title": "Turn him south for Gigaflare\u0027s Edge",
       "cue": "The first Trinity hits",
@@ -204,7 +204,7 @@
         "cls": "DsrP7DragonKingAi",
         "from": 88.36,
         "to": 168.31,
-        "line": 79
+        "line": 80
       },
       "title": "Gigaflare\u0027s Edge: opposite the first marker",
       "cue": "Gigaflare\u0027s Edge markers appear",
@@ -267,7 +267,7 @@
         "cls": "DsrP7DragonKingAi",
         "from": 113.34,
         "to": 193.28,
-        "line": 64
+        "line": 66
       },
       "title": "Turn him north for the next Exaflare\u0027s Edge",
       "cue": "The first Trinity hits",
@@ -303,7 +303,7 @@
       "key": {
         "cls": "DsrP7DragonKingAi",
         "time": 241.15,
-        "line": 86
+        "line": 88
       },
       "title": "Turn him north for Morn Afah\u0027s Edge",
       "cue": "The first Trinity hits",
@@ -315,7 +315,7 @@
       "key": {
         "cls": "DsrP7DragonKingAi",
         "time": 247.41,
-        "line": 87
+        "line": 89
       },
       "title": "Morn Afah\u0027s Edge: first towers",
       "cue": "Morn Afah\u0027s Edge cast starts",

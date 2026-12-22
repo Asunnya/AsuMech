@@ -1,0 +1,177 @@
+{
+  "scenario": "DsrP5WrathScenario",
+  "strat": "OCE (PF)",
+  "sources": [
+    {
+      "label": "OCE (Materia) - Toolbox: Phase 5: Dark Thordan: Wrath",
+      "url": "https://ff14.toolboxgaming.space/?id=143466228734561&preview=1"
+    },
+    {
+      "label": "Materia Raiding - Dragonsong's Reprise",
+      "url": "https://materiaraiding.com/ultimate/dsr"
+    }
+  ],
+  "steps": [
+    {
+      "key": {
+        "cls": "DsrP5WrathAi",
+        "time": 0.3,
+        "line": 51
+      },
+      "title": "After King Thordan appears",
+      "cue": "King Thordan appears",
+      "rule": "Go to 4m north of the centre.",
+      "roles": {
+        "MainTank": {
+          "rule": "Go to 4m south of the centre."
+        }
+      },
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "DsrP5WrathAi",
+        "time": 29.4,
+        "line": 52
+      },
+      "title": "After Wrath of the Heavens cast starts",
+      "cue": "Wrath of the Heavens cast starts",
+      "rule": "Go to 3m north of the centre.",
+      "tolerance": 1.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "DsrP5WrathAi",
+        "time": 39.1,
+        "line": 53
+      },
+      "title": "Spread for the tethers, defamation and twisters",
+      "cue": "A tether lands on you",
+      "rule": "Take the white dragon as relative north. Tethered: go to the wall straight across from the dragoon tethered to you. Blue defamation: the relative north-west wall. Everyone else lines up along the relative east wall in party-list order.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "DsrP5WrathAi",
+        "time": 45.15,
+        "line": 54
+      },
+      "title": "Spread for the proteans",
+      "cue": "Skyward Leap hits you",
+      "rule": "Spread 15m out for Thordan's proteans: the two tethered players and the defamation on the relative west side, everyone else on the relative east side, in party-list order. The divebomb target runs to the wall behind the mage, across from the warrior.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "DsrP5WrathAi",
+        "from": 51.32,
+        "to": 55.859997,
+        "line": 61
+      },
+      "title": "Bait the eruptions",
+      "cue": "Altar Flare eruption cast on you",
+      "rule": "Eruption baiter: from your protean spot, drop each eruption a step further from the warrior and a little further in, then finish in front of the warrior with the group.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "DsrP5WrathAi",
+        "from": 51.359997,
+        "to": 56,
+        "line": 67
+      },
+      "title": "Bait Liquid Heaven",
+      "cue": "Liquid Heaven hits you",
+      "rule": "Liquid Heaven baiter: from your spot on the relative east side, walk around the outside toward the warrior, dropping each puddle about 17m out, then finish in front of the warrior with the group.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "DsrP5WrathAi",
+        "time": 51.4,
+        "line": 55
+      },
+      "title": "Gather in the middle after the proteans",
+      "cue": "Liquid Heaven resolves",
+      "rule": "Stand at the centre.",
+      "tolerance": 1.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "DsrP5WrathAi",
+        "time": 52.300003,
+        "line": 56
+      },
+      "title": "Divebomb target back to the middle",
+      "cue": "A marker lands on you",
+      "rule": "Stand at the centre.",
+      "tolerance": 1.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "DsrP5WrathAi",
+        "time": 56.1,
+        "line": 69
+      },
+      "title": "Go under the warrior",
+      "cue": "Liquid Heaven resolves",
+      "rule": "Treat the warrior as north and stack about 5m from the centre toward him. With Thunderstruck, go further out past him (about 13m from the centre), the two struck players on opposite sides.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "DsrP5WrathAi",
+        "time": 58.84,
+        "line": 70
+      },
+      "title": "Lightning back to the group",
+      "cue": "Chain Lightning hits you",
+      "rule": "After the lightning goes off, the two Thunderstruck players come back in to the stack in front of the warrior, staying on their own side.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "DsrP5WrathAi",
+        "time": 66.1,
+        "line": 71
+      },
+      "title": "Tank Thordan across from the party",
+      "cue": "Ancient Quaga resolves",
+      "rule": "Main tank: hold Thordan 4m from the centre on the side away from the warrior, so the party stays behind the boss.",
+      "tolerance": 2,
+      "skip": false
+    }
+  ],
+  "toolbox": {
+    "planId": "143466228734561",
+    "roleMap": {
+      "MainTank": "tank1",
+      "OffTank": "tank2",
+      "RegenHealer": "healer1",
+      "ShieldHealer": "healer2",
+      "PhysRangedDps": "dps1",
+      "CasterDps": "dps2",
+      "MeleeDpsA": "dps3",
+      "MeleeDpsB": "dps4"
+    },
+    "steps": {
+      "DsrP5WrathAi@0.3": 0,
+      "DsrP5WrathAi@29.4": 1,
+      "DsrP5WrathAi@51.4": 2,
+      "DsrP5WrathAi@58.84": 9
+    },
+    "exampleSeed": 1,
+    "residual": 2.3665376
+  },
+  "draft": true
+}

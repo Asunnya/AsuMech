@@ -4,7 +4,7 @@
   "sources": [
     {
       "label": "LPDU - Toolbox: P6 - Light vs Dark LPDU Edit",
-      "url": "https://ff14.toolboxgaming.space/?id=375681351422861&preview=1"
+      "url": "https://ff14.toolboxgaming.space/?id=375681351422861\u0026preview=1"
     },
     {
       "label": "Ultimate Uncoiled - DSR PUG strats (EU Light)",
@@ -16,7 +16,7 @@
       "key": {
         "cls": "DsrP6DoubleDragonsAi",
         "time": 99.3,
-        "line": 79
+        "line": 99
       },
       "title": "After Mortal Atonement on you",
       "cue": "Mortal Atonement on you",
@@ -70,17 +70,17 @@
       },
       "title": "Hallowed Wings with Hot Wing or Hot Tail",
       "cue": "Hot Wing cast starts",
-      "rule": "Go to the half Hallowed Wings leaves open. Hot Wing: stay in the strip near the middle line; Hot Tail: go out to the side. Head down: party on Nidhogg's wall, tanks toward Hraesvelgr. Head up: party on Hraesvelgr's wall, tanks toward Nidhogg.",
-      "tolerance": 2.0,
-      "skip": false,
+      "rule": "Go to the half Hallowed Wings leaves open. Hot Wing: stay in the strip near the middle line; Hot Tail: go out to the side. Head down: party on Nidhogg\u0027s wall, tanks toward Hraesvelgr. Head up: party on Hraesvelgr\u0027s wall, tanks toward Nidhogg.",
       "roles": {
         "MainTank": {
-          "rule": "Take the wall spot of the tank pair: Hraesvelgr's wall when his head is down, Nidhogg's wall when it is up."
+          "rule": "Take the wall spot of the tank pair: Hraesvelgr\u0027s wall when his head is down, Nidhogg\u0027s wall when it is up."
         },
         "OffTank": {
           "rule": "Take the middle spot of the tank pair, in the same strip as the party."
         }
-      }
+      },
+      "tolerance": 2,
+      "skip": false
     },
     {
       "key": {
@@ -131,7 +131,7 @@
           "rule": "Anchor on the south edge, whatever your tether."
         },
         "ShieldHealer": {
-          "rule": "Anchor in the middle of the north edge. If both healers have the same dragon, take the free inner spot on your tether's side and let the extra DPS from the other side take the middle."
+          "rule": "Anchor in the middle of the north edge. If both healers have the same dragon, take the free inner spot on your tether\u0027s side and let the extra DPS from the other side take the middle."
         },
         "MainTank": {
           "rule": "South-east, a bit north of the intercard; stack with the other tank in the centre when both dragons glow."
@@ -181,9 +181,9 @@
         "time": 149.8,
         "line": 87
       },
-      "title": "Into the other element's dive",
+      "title": "Into the other element\u0027s dive",
       "cue": "Ice Resistance Down II on you",
-      "rule": "With an ice debuff go into Nidhogg's lane, with a fire debuff into Hraesvelgr's lane, and stand still once there.",
+      "rule": "With an ice debuff go into Nidhogg\u0027s lane, with a fire debuff into Hraesvelgr\u0027s lane, and stand still once there.",
       "roles": {
         "MainTank": {
           "rule": "Stand at the north wall in front of the west dragon to take its dive first."
@@ -228,7 +228,7 @@
       "key": {
         "cls": "DsrP6DoubleDragonsAi",
         "time": 165.5,
-        "line": 90
+        "line": 111
       },
       "title": "After Mortal Vow hits you",
       "cue": "Mortal Vow hits you",

@@ -1,0 +1,167 @@
+========================================================================
+Dragonsong's Reprise (Ultimate) - DSR
+OCE (Materia Party Finder) strats - a variation on the NA PF strats
+Source:  Materia Raiding, Dragonsong's Reprise (MUR strat)
+         https://materiaraiding.com/ultimate/dsr
+         Materia Raiding, Visitors Guide (DSR: NA / EU / JP differences)
+         https://materiaraiding.com/resources/visitorsguide
+Notes below are summaries in our own words; waymark presets are copied as published.
+========================================================================
+@fight: DSR-OCE
+@family: Dsr
+@credits: OCE (Materia)
+
+------------------------------------------------------------------------
+Waymarks
+------------------------------------------------------------------------
+@scenarios: -
+Phase 1 preset (Hyperdimensional Slash spots around the middle):
+{
+	"Name": "P1",
+	"MapID": 788,
+	"A": {"X": 93.331, "Y": 0.0, "Z": 103.162, "ID": 0, "Active": true},
+	"B": {"X": 96.814, "Y": 0.0, "Z": 106.708, "ID": 1, "Active": true},
+	"C": {"X": 103.22, "Y": 0.0, "Z": 106.666, "ID": 2, "Active": true},
+	"D": {"X": 106.597, "Y": 0.0, "Z": 103.18, "ID": 3, "Active": true},
+	"One": {"X": 93.138, "Y": 0.0, "Z": 96.403, "ID": 4, "Active": true},
+	"Two": {"X": 96.841, "Y": 0.0, "Z": 93.277, "ID": 5, "Active": true},
+	"Three": {"X": 103.2, "Y": 0.0, "Z": 93.412, "ID": 6, "Active": true},
+	"Four": {"X": 106.664, "Y": 0.0, "Z": 96.402, "ID": 7, "Active": true}
+}
+
+Phase 2 onwards preset (on the walls, not in the middle like NA):
+{
+	"Name": "DSR",
+	"MapID": 788,
+	"A": {"X": 99.663, "Y": 0.0, "Z": 80.695, "ID": 0, "Active": true},
+	"B": {"X": 114.335, "Y": 0.0, "Z": 85.543, "ID": 1, "Active": true},
+	"C": {"X": 120.013, "Y": 0.0, "Z": 99.957, "ID": 2, "Active": true},
+	"D": {"X": 113.466, "Y": 0.0, "Z": 113.585, "ID": 3, "Active": true},
+	"One": {"X": 99.991, "Y": 0.0, "Z": 120.12, "ID": 4, "Active": true},
+	"Two": {"X": 85.942, "Y": 0.0, "Z": 113.995, "ID": 5, "Active": true},
+	"Three": {"X": 79.691, "Y": 0.0, "Z": 100.098, "ID": 6, "Active": true},
+	"Four": {"X": 85.919, "Y": 0.0, "Z": 86.197, "ID": 7, "Active": true}
+}
+
+------------------------------------------------------------------------
+P1: Adelphel, Grinnaux and Charibert
+------------------------------------------------------------------------
+@scenarios: -
+Toolbox: Phase 1: Knights
+  https://ff14.toolboxgaming.space/?id=199680719834861&preview=1
+
+  - Off tank holds Adelphel, main tank holds Grinnaux. The main tank
+    walks through the Holy Shield Bash tether and invulns it north;
+    the off tank invulns Execution.
+  - Hyperdimensional Slash: first markers spread north, second south.
+  - Interrupts: off tank > D3 > off tank.
+  - Playstation chains and the Pure of Heart order (H > M > R > T,
+    ranged drop east, melee west) match the NA plan.
+
+------------------------------------------------------------------------
+P2: King Thordan
+------------------------------------------------------------------------
+@scenarios: DsrP2ThordanScenario
+@strat: OCE (PF)
+@layout: OCE
+Toolbox: Phase 2: Thordan
+  https://ff14.toolboxgaming.space/?id=110786314454861&preview=1
+
+  - Strength of the Ward: light party 1 (MT D1 H1 D3) on the number
+    side (west), light party 2 (ST D2 H2 D4) on the letter side (east).
+    Tanks cross the knight tethers under Thordan, no invuln.
+  - Sanctity swords: light party 1 opposite the Dark Knight, light
+    party 2 behind him; swap by role to sort the swords.
+  - Meteors: pairs MT/D3 north, H1/D1 west, H2/D2 east, ST/D4 south.
+    Second towers: meteor role on its cardinal, the others one
+    clockwise.
+
+------------------------------------------------------------------------
+P3: Nidhogg
+------------------------------------------------------------------------
+@scenarios: DsrP3NidhoggScenario
+@strat: OCE (Easthogg)
+@layout: OCE
+Toolbox: Phase 3: Nidhogg (Easthogg)
+  https://ff14.toolboxgaming.space/?id=654299805191961&preview=1
+
+  - Easthogg: up arrow west, down arrow east, both arrows face east.
+  - Soaks: 3s take the 1s' towers, east/west 1s take the 2s', 2s and
+    the south 1 take the 3s'.
+  - Four towers: ranged and healers hold (D4 NE, H2 SE, H1 SW, D3 NW),
+    tanks and melee fill clockwise, then counter-clockwise, then
+    across. Both tanks take a Soul Tether and invuln in the middle.
+
+------------------------------------------------------------------------
+P4: The Eyes
+------------------------------------------------------------------------
+@scenarios: DsrP4EyesScenario
+@strat: OCE (snake swaps)
+@layout: OCE
+Toolbox: Phase 4: Eyes
+  https://ff14.toolboxgaming.space/?id=674291612991961&preview=1
+
+  - Main tank holds the red eye; the off tank picks up the blue eye
+    first, then joins the supports at the red eye.
+  - Tanks and melee want red tethers and pop the yellow orbs, then
+    hand red to their ranged/healer partner, who pops the blue orb.
+  - Mirage Dive swaps: tanks, then melee, then the first two dived.
+
+------------------------------------------------------------------------
+P5: Dark King Thordan
+------------------------------------------------------------------------
+@scenarios: DsrP5WrathScenario
+@strat: OCE (PF)
+@layout: OCE
+Toolbox: Phase 5: Dark Thordan: Wrath
+  https://ff14.toolboxgaming.space/?id=143466228734561&preview=1
+
+  - The dragon is relative north. Divebomb west, the plain party
+    spreads east; same plan as NA.
+
+@scenarios: DsrP5DeathScenario
+@strat: OCE (conga, dooms south)
+@layout: OCE
+Toolbox: Phase 5: Dark Thordan: Death
+  https://ff14.toolboxgaming.space/?id=268588669900861&preview=1
+
+  - The axe knight is relative north. Line up west to east:
+    H1 MT D3 D1 D2 D4 ST H2.
+  - Dooms go south: dooms 1 and 4 in the middle ring west/east, 2 and 3
+    on the south-west/south-east wall. Non-dooms go north: 1 and 4 on
+    the west/east wall, 2 and 3 north-west/north-east.
+  - Knockback: dooms 1 and 4 bait the circles west/east, dooms 2 and 3
+    anchor north-west/north-east and ride north into the puddles;
+    non-dooms stand opposite their partner.
+
+------------------------------------------------------------------------
+P6: Nidhogg and Hraesvelgr
+------------------------------------------------------------------------
+@scenarios: DsrP6DoubleDragonsScenario, DsrP6CauterizeScenario
+@strat: OCE (MUR)
+@layout: OCE
+Toolbox: Phase 6: Double Dragons (MUR)
+  https://ff14.toolboxgaming.space/?id=610785126654861&preview=1
+
+  - Wyrmsbreath 1 triangle: H1, D1 and D4 hold their spot; D3, D2 and
+    H2 trade only when they share a tether colour with their partner
+    (D1+D2 front, H1+D3 south-west, H2+D4 south-east).
+  - Mortal Vow: DPS to the edges, tanks and healers in the middle.
+  - Hallowed Wings: main tank on the wall, off tank towards the middle.
+  - Vow passes: DPS > MT > ST > D1 (D2 if D1 had it first) > D3.
+  - Wroth Flames: spreads towards Nidhogg, stacks towards Hraesvelgr.
+  - Wyrmsbreath 2 fixed spots; both tanks invuln Cauterize.
+
+------------------------------------------------------------------------
+P7: Dragon-king Thordan
+------------------------------------------------------------------------
+@scenarios: DsrP7DragonKingScenario
+@strat: OCE (3/3/2 every Akh Morn)
+@layout: OCE
+
+  - No toolbox for this phase.
+  - Trinity baits: D1 > D2 after Exaflare, D3 > D4 after Akh Morn,
+    H1 > H2 after Gigaflare.
+  - Every Akh Morn is 3-3-2: H1 D1 D3 north-west, H2 D2 D4 north-east,
+    both tanks in the rear tower.
+  - Morn Afah's Edge: first set H1 north-west, H2 north-east, MT rear.

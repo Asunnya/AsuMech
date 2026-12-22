@@ -12,7 +12,7 @@
       "key": {
         "cls": "DsrP6DoubleDragonsAi",
         "time": 99.3,
-        "line": 79
+        "line": 99
       },
       "title": "After Mortal Atonement on you",
       "cue": "Mortal Atonement on you",
@@ -230,7 +230,7 @@
       "key": {
         "cls": "DsrP6DoubleDragonsAi",
         "time": 165.5,
-        "line": 90
+        "line": 111
       },
       "title": "After Mortal Vow hits you",
       "cue": "Mortal Vow hits you",

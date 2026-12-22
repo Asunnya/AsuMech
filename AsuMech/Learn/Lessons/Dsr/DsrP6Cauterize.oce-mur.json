@@ -1,0 +1,233 @@
+{
+  "scenario": "DsrP6CauterizeScenario",
+  "strat": "OCE (MUR)",
+  "sources": [
+    {
+      "label": "OCE (Materia) - Toolbox: P6 - Double Dragons (MUR)",
+      "url": "https://ff14.toolboxgaming.space/?id=610785126654861&preview=1"
+    },
+    {
+      "label": "Materia Raiding - Dragonsong's Reprise",
+      "url": "https://materiaraiding.com/ultimate/dsr"
+    }
+  ],
+  "steps": [
+    {
+      "key": {
+        "cls": "DsrP6DoubleDragonsAi",
+        "time": 99.3,
+        "line": 99
+      },
+      "title": "After Mortal Atonement on you",
+      "cue": "Mortal Atonement on you",
+      "rule": "Stand at the centre.",
+      "tolerance": 1.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "DsrP6DoubleDragonsAi",
+        "time": 101.770004,
+        "line": 100
+      },
+      "title": "Light parties north and south",
+      "cue": "Mortal Atonement on you",
+      "rule": "Light party 1 (MT, H1, M1, R1) stacks just north of the centre, light party 2 (OT, H2, M2, R2) just south, for Akh Afah.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "DsrP6DoubleDragonsAi",
+        "time": 110.159996,
+        "line": 101
+      },
+      "title": "After Akh Afah hits you",
+      "cue": "Akh Afah hits you",
+      "rule": "Stand at the centre.",
+      "tolerance": 1.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "DsrP6DoubleDragonsAi",
+        "time": 116.4,
+        "line": 102
+      },
+      "title": "Hallowed Wings 2: tanks take the plumes",
+      "cue": "Nidhogg casts Hot Wing or Hot Tail",
+      "rule": "Stay in the half Hraesvelgr's wing leaves safe: near the middle line for Hot Wing, 13m out for Hot Tail. With Hraesvelgr's head down the party goes to the west wall; with his head up, to the east wall.",
+      "tolerance": 2.5,
+      "skip": false,
+      "roles": {
+        "MainTank": {
+          "rule": "Take a plume at the wall: the east wall next to Hraesvelgr when his head is down, the west wall when it is up."
+        },
+        "OffTank": {
+          "rule": "Take the other plume in the middle of the line."
+        }
+      }
+    },
+    {
+      "key": {
+        "cls": "DsrP6DoubleDragonsAi",
+        "time": 123.119995,
+        "line": 103
+      },
+      "title": "Pass Mortal Vow to the next melee",
+      "cue": "Hallowed Plume hits you",
+      "rule": "Wait 9m south of the centre while the off tank passes Mortal Vow in the middle.",
+      "roles": {
+        "OffTank": {
+          "rule": "Stand at the centre."
+        },
+        "MeleeDpsA": {
+          "rule": "If M2 was the first Mortal Vow, wait south with the party. Otherwise meet the off tank in the centre and take it."
+        },
+        "MeleeDpsB": {
+          "rule": "If you were the first Mortal Vow, meet the off tank in the centre and take it this time. Otherwise wait south with the party."
+        }
+      },
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "DsrP6DoubleDragonsAi",
+        "time": 131.45999,
+        "line": 104
+      },
+      "title": "Stack north of the centre",
+      "cue": "Mortal Atonement on you",
+      "rule": "Stack just north of the centre before the tethers.",
+      "tolerance": 1.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "DsrP6DoubleDragonsAi",
+        "time": 135.4,
+        "line": 105
+      },
+      "title": "Second Wyrmsbreath: fixed spots",
+      "cue": "Mortal Atonement on you",
+      "rule": "Tanks: if both dragons glow, stack at the centre to share the buster; otherwise the main tank goes north-west and the off tank south-east. Everyone else has a fixed spot so only one tether reaches you.",
+      "roles": {
+        "ShieldHealer": {
+          "rule": "Go to the north wall."
+        },
+        "RegenHealer": {
+          "rule": "Go to the south wall."
+        },
+        "MeleeDpsB": {
+          "rule": "Go 10m north of the centre, a little east."
+        },
+        "MeleeDpsA": {
+          "rule": "Go 10m south of the centre, a little west."
+        },
+        "CasterDps": {
+          "rule": "Go to the north-north-east wall."
+        },
+        "PhysRangedDps": {
+          "rule": "Go to the south-south-west wall."
+        }
+      },
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "DsrP6DoubleDragonsAi",
+        "time": 142.67,
+        "line": 106
+      },
+      "title": "Wait north for the dives",
+      "cue": "Ice Breath hits you",
+      "rule": "Stack 8m north of the centre; tanks a little farther north on either side.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "DsrP6DoubleDragonsAi",
+        "time": 149.8,
+        "line": 107
+      },
+      "title": "Cauterize: stand in the other dragon's lane",
+      "cue": "Cauterize cast starts",
+      "rule": "Nidhogg and Hraesvelgr dive down the two north lanes. If Hraesvelgr's tether hit you, stand in Nidhogg's lane; if Nidhogg's hit you, stand in Hraesvelgr's lane, 8m north of the centre. Tanks stand at the front of the lanes and invuln Cauterize.",
+      "roles": {
+        "MainTank": {
+          "rule": "Front of the west lane at the north wall; use your invuln."
+        },
+        "OffTank": {
+          "rule": "Front of the east lane at the north wall; use your invuln."
+        }
+      },
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "DsrP6DoubleDragonsAi",
+        "time": 155.09999,
+        "line": 109
+      },
+      "title": "Stack at the north wall",
+      "cue": "Frostbite on you",
+      "rule": "Stack at the north wall for Touchdown.",
+      "tolerance": 1.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "DsrP6DoubleDragonsAi",
+        "time": 162.34,
+        "line": 110
+      },
+      "title": "Last Mortal Vow pass to R1",
+      "cue": "Frostbite on you",
+      "rule": "Stack at the north wall, a little west, while the last Mortal Vow pass happens 8m east of you.",
+      "roles": {
+        "PhysRangedDps": {
+          "rule": "Meet the Mortal Vow holder on the north wall, 8m east of the centre, and take it."
+        }
+      },
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "DsrP6DoubleDragonsAi",
+        "time": 165.5,
+        "line": 111
+      },
+      "title": "After Mortal Vow hits you",
+      "cue": "Mortal Vow hits you",
+      "rule": "Go to the north wall.",
+      "tolerance": 1.5,
+      "skip": false
+    }
+  ],
+  "toolbox": {
+    "planId": "610785126654861",
+    "roleMap": {
+      "OffTank": "tank1",
+      "MainTank": "tank2",
+      "ShieldHealer": "healer1",
+      "RegenHealer": "healer2",
+      "PhysRangedDps": "dps1",
+      "MeleeDpsA": "dps2",
+      "MeleeDpsB": "dps3",
+      "CasterDps": "dps4"
+    },
+    "steps": {
+      "DsrP6DoubleDragonsAi@99.3": 11,
+      "DsrP6DoubleDragonsAi@116.4": 26,
+      "DsrP6DoubleDragonsAi@155.1": 36
+    },
+    "exampleSeed": 5,
+    "residual": 2.1596835
+  },
+  "draft": true
+}

@@ -92,24 +92,48 @@
     {
       "url": "https://raidplan.io/plan/Src8CpFxCAUUuZEM",
       "credits": "NAUR (Sanctity pt. 2, meteors)"
+    },
+    {
+      "url": "https://ff14.toolboxgaming.space/?id=110786314454861&preview=1",
+      "layout": "OCE",
+      "credits": "OCE (Materia) (Toolbox: Phase 2: Thordan)",
+      "strat": "OCE (PF)"
     }
   ],
   "DsrP3NidhoggScenario": [
     {
       "url": "https://ff14.toolboxgaming.space/?id=267799249146271",
       "credits": "NAUR PF toolbox"
+    },
+    {
+      "url": "https://ff14.toolboxgaming.space/?id=654299805191961&preview=1",
+      "layout": "OCE",
+      "credits": "OCE (Materia) (Toolbox: Phase 3: Nidhogg (Easthogg))",
+      "strat": "OCE (Easthogg)"
     }
   ],
   "DsrP4EyesScenario": [
     {
       "url": "https://ff14.toolboxgaming.space/?id=613699253336171",
       "credits": "NA PF (snake swaps)"
+    },
+    {
+      "url": "https://ff14.toolboxgaming.space/?id=674291612991961&preview=1",
+      "layout": "OCE",
+      "credits": "OCE (Materia) (Toolbox: Phase 4: Eyes)",
+      "strat": "OCE (snake swaps)"
     }
   ],
   "DsrP5DeathScenario": [
     {
       "url": "https://ff14.toolboxgaming.space/?id=414790163993271",
       "credits": "NAUR (conga, dooms anchor)"
+    },
+    {
+      "url": "https://ff14.toolboxgaming.space/?id=268588669900861&preview=1",
+      "layout": "OCE",
+      "credits": "OCE (Materia) (Toolbox: Phase 5: Dark Thordan: Death)",
+      "strat": "OCE (conga, dooms south)"
     }
   ],
   "DsrP6DoubleDragonsScenario": [
@@ -121,6 +145,12 @@
       "url": "https://ff14.toolboxgaming.space/?id=375681351422861&preview=1",
       "credits": "LPDU (Toolbox: P6 - Light vs Dark LPDU Edit)",
       "strat": "LPDU (Light vs Dark)"
+    },
+    {
+      "url": "https://ff14.toolboxgaming.space/?id=610785126654861&preview=1",
+      "layout": "OCE",
+      "credits": "OCE (Materia) (Toolbox: Phase 6: Double Dragons (MUR))",
+      "strat": "OCE (MUR)"
     }
   ],
   "DsrP6CauterizeScenario": [
@@ -132,6 +162,12 @@
       "url": "https://ff14.toolboxgaming.space/?id=375681351422861&preview=1",
       "credits": "LPDU (Toolbox: P6 - Light vs Dark LPDU Edit)",
       "strat": "LPDU (Light vs Dark)"
+    },
+    {
+      "url": "https://ff14.toolboxgaming.space/?id=610785126654861&preview=1",
+      "layout": "OCE",
+      "credits": "OCE (Materia) (Toolbox: Phase 6: Double Dragons (MUR))",
+      "strat": "OCE (MUR)"
     }
   ],
   "M9sVampStompScenario": [
@@ -437,6 +473,12 @@
     {
       "url": "https://ff14.toolboxgaming.space/?id=514795714993271&preview=1",
       "credits": "NAUR (NA PF)"
+    },
+    {
+      "url": "https://ff14.toolboxgaming.space/?id=143466228734561&preview=1",
+      "layout": "OCE",
+      "credits": "OCE (Materia) (Toolbox: Phase 5: Dark Thordan: Wrath)",
+      "strat": "OCE (PF)"
     }
   ],
   "DsrP7DragonKingScenario": [

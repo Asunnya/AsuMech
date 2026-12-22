@@ -12,7 +12,7 @@
       "key": {
         "cls": "DsrP5WrathAi",
         "time": 0.3,
-        "line": 49
+        "line": 51
       },
       "title": "After King Thordan appears",
       "cue": "King Thordan appears",
@@ -29,7 +29,7 @@
       "key": {
         "cls": "DsrP5WrathAi",
         "time": 29.4,
-        "line": 50
+        "line": 52
       },
       "title": "After Wrath of the Heavens cast starts",
       "cue": "Wrath of the Heavens cast starts",
@@ -66,7 +66,7 @@
         "cls": "DsrP5WrathAi",
         "from": 51.32,
         "to": 55.859997,
-        "line": 59
+        "line": 61
       },
       "title": "Bait the eruptions",
       "cue": "Altar Flare eruption cast on you",
@@ -79,7 +79,7 @@
         "cls": "DsrP5WrathAi",
         "from": 51.359997,
         "to": 56,
-        "line": 65
+        "line": 67
       },
       "title": "Bait Liquid Heaven",
       "cue": "Liquid Heaven hits you",
@@ -127,7 +127,7 @@
       "key": {
         "cls": "DsrP5WrathAi",
         "time": 58.84,
-        "line": 68
+        "line": 70
       },
       "title": "Lightning back to the group",
       "cue": "Chain Lightning hits you",
