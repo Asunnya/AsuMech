@@ -5,6 +5,7 @@ using AsuMech.Core.Game;
 using AsuMech.Core.Game.Ai;
 using AsuMech.Core.Game.Party;
 using AsuMech.Core.SimObjects;
+using AsuMech.Multiplayer;
 using static AsuMech.Scenarios.Fru.FruConstants;
 using static AsuMech.Scenarios.Fru.P2QuadrupleSlap.FruP2QuadrupleSlapState;
 using Actions = AsuMech.Scenarios.Fru.FruActions;
@@ -12,10 +13,11 @@ using Actions = AsuMech.Scenarios.Fru.FruActions;
 namespace AsuMech.Scenarios.Fru.P2QuadrupleSlap;
 
 // t=0 is the Usurper spawning as Fatebreaker falls.
-public sealed class FruP2QuadrupleSlapScenario : IScenario
+public sealed class FruP2QuadrupleSlapScenario : IMultiplayerReplayable
 {
     public string Name => "Quadruple Slap";
     public IPhase Phase => FruZone.P2;
+    public bool SupportsMultiplayer => true;
 
     public IReadOnlyList<IScenarioAi> AiStrats => [new FruP2QuadrupleSlapAi("NA · MT invuln", "NA"), new FruP2QuadrupleSlapAi("EU · LPDU", "EU")];
 
@@ -84,5 +86,15 @@ public sealed class FruP2QuadrupleSlapScenario : IScenario
         if (usurper is not { } boss || Tank() is not { } tank) return;
         if (marked) tank.AttachLockonVfx(LockonId.QuadrupleSlap);
         boss.Cast(action, tank);
+    }
+
+    public MpMessage? BuildReplayStateMessage() => new FruNoRollsAiReplayStateMessage();
+
+    public object? StartReplay(MpMessage message, int aiIndex, PartyRole myRole, SimWorld replayWorld)
+    {
+        if (message is not FruNoRollsAiReplayStateMessage || aiIndex < 0 || aiIndex >= AiStrats.Count) return null;
+        var shadowState = new FruP2QuadrupleSlapState();
+        ((IScenarioAi<FruP2QuadrupleSlapState>)AiStrats[aiIndex]).Run(shadowState, replayWorld);
+        return shadowState;
     }
 }

@@ -3,16 +3,18 @@ using AsuMech.Core.Game;
 using AsuMech.Core.Game.Ai;
 using AsuMech.Core.Game.Party;
 using AsuMech.Core.SimObjects;
+using AsuMech.Multiplayer;
 using static AsuMech.Scenarios.Fru.FruConstants;
 using static AsuMech.Scenarios.Fru.P4Materialization.FruP4MaterializationState;
 
 namespace AsuMech.Scenarios.Fru.P4Materialization;
 
 // t=0 is the Usurper spawning after Memory's End; it runs up to Darklit Dragonsong's start.
-public sealed class FruP4MaterializationScenario : IScenario
+public sealed class FruP4MaterializationScenario : IMultiplayerReplayable
 {
     public string Name => "Materialization";
     public IPhase Phase => FruZone.P4;
+    public bool SupportsMultiplayer => true;
     // Retail's track starts 8.2 s into this part, but music can't start late, so it plays from the top.
 
     public IReadOnlyList<IScenarioAi> AiStrats => [new FruP4MaterializationAi(), new FruP4MaterializationAi(name: "EU · LPDU", group: "EU")];
@@ -57,5 +59,15 @@ public sealed class FruP4MaterializationScenario : IScenario
     private void BattleTalk(uint line)
     {
         if (usurper is { } speaker) world.Map.DirectorUpdate(0x80000027U, line, 0x2U, UsurperBattleTalk, speaker.EntityId);
+    }
+
+    public MpMessage? BuildReplayStateMessage() => new FruNoRollsAiReplayStateMessage();
+
+    public object? StartReplay(MpMessage message, int aiIndex, PartyRole myRole, SimWorld replayWorld)
+    {
+        if (message is not FruNoRollsAiReplayStateMessage || aiIndex < 0 || aiIndex >= AiStrats.Count) return null;
+        var shadowState = new FruP4MaterializationState();
+        ((IScenarioAi<FruP4MaterializationState>)AiStrats[aiIndex]).Run(shadowState, replayWorld);
+        return shadowState;
     }
 }

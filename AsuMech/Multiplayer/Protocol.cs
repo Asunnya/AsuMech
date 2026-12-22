@@ -78,6 +78,7 @@ namespace AsuMech.Multiplayer;
 [JsonDerivedType(typeof(FruP4DarklitDragonsongAiReplayStateMessage), "fruP4DarklitDragonsongAiReplayState")]
 [JsonDerivedType(typeof(FruP5FulgentBladeAiReplayStateMessage), "fruP5FulgentBladeAiReplayState")]
 [JsonDerivedType(typeof(FruP5ParadiseRegainedAiReplayStateMessage), "fruP5ParadiseRegainedAiReplayState")]
+[JsonDerivedType(typeof(FruNoRollsAiReplayStateMessage), "fruNoRollsAiReplayState")]
 [JsonDerivedType(typeof(TeaP1LivingLiquidAiReplayStateMessage), "teaP1LivingLiquidAiReplayState")]
 [JsonDerivedType(typeof(TeaI1LimitCutAiReplayStateMessage), "teaI1LimitCutAiReplayState")]
 [JsonDerivedType(typeof(TeaP2BjCcAiReplayStateMessage), "teaP2BjCcAiReplayState")]
@@ -443,6 +444,9 @@ public sealed record FruP5FulgentBladeAiReplayStateMessage(int PositionIndex, in
 
 // The subset FruP5ParadiseRegainedAi reads.
 public sealed record FruP5ParadiseRegainedAiReplayStateMessage(int Rotation, bool DarkFirst) : MpMessage, IScenarioReplayStateMessage;
+
+// For FRU's parts whose strats read no roll: only starts the peer's bot.
+public sealed record FruNoRollsAiReplayStateMessage : MpMessage, IScenarioReplayStateMessage;
 
 // Peer -> host: an enemy debuff (Reprisal) applied locally; the peer's enemy doppels
 // are cosmetic, so this is how the host's enemy gets the debuff. Enemies by host entity id.

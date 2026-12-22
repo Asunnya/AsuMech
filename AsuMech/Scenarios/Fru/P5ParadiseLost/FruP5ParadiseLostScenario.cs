@@ -5,6 +5,7 @@ using AsuMech.Core.Game;
 using AsuMech.Core.Game.Ai;
 using AsuMech.Core.Game.Party;
 using AsuMech.Core.SimObjects;
+using AsuMech.Multiplayer;
 using static AsuMech.Scenarios.Fru.FruConstants;
 using Actions = AsuMech.Scenarios.Fru.FruActions;
 
@@ -12,10 +13,11 @@ namespace AsuMech.Scenarios.Fru.P5ParadiseLost;
 
 // The enrage. Pandora falls just before her cast ends, as she does for a party that clears, unless
 // the enrage is asked to play out.
-public sealed class FruP5ParadiseLostScenario : IScenario
+public sealed class FruP5ParadiseLostScenario : IMultiplayerReplayable
 {
     public string Name => "Paradise Lost";
     public IPhase Phase => FruZone.P5;
+    public bool SupportsMultiplayer => true;
     public float BgmSecondsAtStart => 261f;
     public bool SupportsSolo => true;
 
@@ -66,5 +68,15 @@ public sealed class FruP5ParadiseLostScenario : IScenario
     private void DefeatPandora()
     {
         if (!state.PlayOutEnrage) pandora?.Defeat();
+    }
+
+    public MpMessage? BuildReplayStateMessage() => new FruNoRollsAiReplayStateMessage();
+
+    public object? StartReplay(MpMessage message, int aiIndex, PartyRole myRole, SimWorld replayWorld)
+    {
+        if (message is not FruNoRollsAiReplayStateMessage || aiIndex < 0 || aiIndex >= AiStrats.Count) return null;
+        var shadowState = new FruP5ParadiseLostState(new FruP5ParadiseLostStateOverrides());
+        ((IScenarioAi<FruP5ParadiseLostState>)AiStrats[aiIndex]).Run(shadowState, replayWorld);
+        return shadowState;
     }
 }
