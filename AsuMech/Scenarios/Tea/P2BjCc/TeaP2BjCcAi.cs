@@ -10,9 +10,12 @@ using static AsuMech.Scenarios.Tea.TeaConstants;
 
 namespace AsuMech.Scenarios.Tea.P2BjCc;
 
-public sealed class TeaP2BjCcAi(bool lightningThreeToOffTank) : IScenarioAi<TeaP2BjCcState>
+public sealed class TeaP2BjCcAi(bool lightningThreeToOffTank, bool lpdu = false) : IScenarioAi<TeaP2BjCcState>
 {
-    public string Name => lightningThreeToOffTank ? "NAUR (third lightning on OT)" : "NAUR";
+    public static TeaP2BjCcAi Lpdu => new(lightningThreeToOffTank: true, lpdu: true);
+
+    public string Name => lpdu ? "EU · LPDU" : lightningThreeToOffTank ? "NAUR (third lightning on OT)" : "NAUR";
+    public string Group => lpdu ? "EU" : "NA";
 
     private const float LookEvery = 0.1f;
     private const float LastLook = 172f;

@@ -633,6 +633,12 @@
       "url": "https://ff14.toolboxgaming.space/?id=725383877116761&preview=1",
       "layout": "PF Trines",
       "credits": "NAUR (Toolbox: Living Liquid)"
+    },
+    {
+      "url": "https://ff14.toolboxgaming.space/?id=830419115443951&preview=1",
+      "layout": "PF Trines",
+      "credits": "LPDU (Toolbox: Living Liquid (LPDU))",
+      "strat": "EU · LPDU"
     }
   ],
   "TeaI1LimitCutScenario": [
@@ -640,6 +646,12 @@
       "url": "https://ff14.toolboxgaming.space/?id=803293127441961&preview=1",
       "layout": "PF Trines",
       "credits": "NAUR (Toolbox: Limit Cut)"
+    },
+    {
+      "url": "https://ff14.toolboxgaming.space/?id=240411819443951&preview=1",
+      "layout": "PF Trines",
+      "credits": "LPDU (Toolbox: Limit Cut (LPDU))",
+      "strat": "EU · LPDU"
     }
   ],
   "TeaP2BjCcScenario": [
@@ -647,6 +659,12 @@
       "url": "https://ff14.toolboxgaming.space/?id=492297437831961&preview=1",
       "layout": "PF Trines",
       "credits": "NAUR (Toolbox: BJCC)"
+    },
+    {
+      "url": "https://ff14.toolboxgaming.space/?id=340414049443951&preview=1",
+      "layout": "PF Trines",
+      "credits": "LPDU (Toolbox: Split BJ/CC (LPDU))",
+      "strat": "EU · LPDU"
     }
   ],
   "TeaI2TemporalStasisScenario": [
@@ -654,6 +672,12 @@
       "url": "https://ff14.toolboxgaming.space/?id=860745463802461&preview=1",
       "layout": "PF Trines",
       "credits": "NAUR (Toolbox: Alexander Prime - Timestop / Inception)"
+    },
+    {
+      "url": "https://ff14.toolboxgaming.space/?id=105865886660661&preview=1",
+      "layout": "PF Trines",
+      "credits": "LPDU (Toolbox: Alexander Prime, Timestop (LPDU))",
+      "strat": "EU · LPDU"
     }
   ],
   "TeaP3AlexanderPrimeScenario": [
@@ -661,6 +685,18 @@
       "url": "https://ff14.toolboxgaming.space/?id=537197026169861&preview=1",
       "layout": "PF Trines",
       "credits": "NAUR (Toolbox: Wormhole)"
+    },
+    {
+      "url": "https://ff14.toolboxgaming.space/?id=105865886660661&preview=1",
+      "layout": "PF Trines",
+      "credits": "LPDU (Toolbox: Alexander Prime, Inception (LPDU))",
+      "strat": "EU · LPDU"
+    },
+    {
+      "url": "https://ff14.toolboxgaming.space/?id=236244852760461&preview=1",
+      "layout": "PF Trines",
+      "credits": "LPDU (Toolbox: Wormhole (LPDU))",
+      "strat": "EU · LPDU"
     }
   ],
   "TeaP4PerfectAlexanderScenario": [
@@ -668,6 +704,12 @@
       "url": "https://ff14.toolboxgaming.space/?id=170875560147661&preview=1",
       "layout": "PF Trines",
       "credits": "NAUR (Toolbox: Perfect Alexander)"
+    },
+    {
+      "url": "https://ff14.toolboxgaming.space/?id=205867198660661&preview=1",
+      "layout": "PF Trines",
+      "credits": "LPDU (Toolbox: Perfect Alexander (LPDU))",
+      "strat": "EU · LPDU"
     }
   ],
   "TopP1ProgramLoopScenario": [

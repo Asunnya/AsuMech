@@ -13,9 +13,12 @@ using static AsuMech.Scenarios.Tea.TeaConstants;
 
 namespace AsuMech.Scenarios.Tea.P3AlexanderPrime;
 
-public sealed class TeaP3AlexanderPrimeAi(bool tuufless = false) : IScenarioAi<TeaP3AlexanderPrimeState>
+public sealed class TeaP3AlexanderPrimeAi(bool tuufless = false, bool lpdu = false) : IScenarioAi<TeaP3AlexanderPrimeState>
 {
-    public string Name => tuufless ? "Tuufless (Elemental)" : "NAUR";
+    public static TeaP3AlexanderPrimeAi Lpdu => new(lpdu: true);
+
+    public string Name => lpdu ? "EU · LPDU" : tuufless ? "Tuufless (Elemental)" : "NAUR";
+    public string Group => lpdu ? "EU" : tuufless ? "JP" : "NA";
 
     private const float ArenaEdge = 18.8f;
     private const float Clearance = 1.2f;
@@ -40,8 +43,8 @@ public sealed class TeaP3AlexanderPrimeAi(bool tuufless = false) : IScenarioAi<T
     private static readonly Vector2 SouthWestDot = new(-13.0f, 12.9f);
     private static readonly Vector2[] OrbDots = [EastCardinalDot, SouthEastDot, WestCardinalDot, SouthWestDot];
     private static readonly Vector2[] OrbShatterWaits = [new(2.6f, 13.5f), new(5.4f, 13.0f), new(-2.6f, 13.5f), new(-5.4f, 13.0f)];
-    private static readonly Vector2 MainTankShatterWait = new(-3.4f, 11.5f);
-    private static readonly Vector2 OffTankShatterWait = new(-1.2f, 12.0f);
+    private static readonly Vector2 FirstFlareTankShatterWait = new(-3.4f, 11.5f);
+    private static readonly Vector2 SecondFlareTankShatterWait = new(-1.2f, 12.0f);
     private static readonly Vector2 FlareOneSpot = new(-17.7f, -4.3f);
     private static readonly Vector2 FlareOneRetreat = new(-13.8f, -11.5f);
     private static readonly Vector2 FlareTwoWait = new(-9.0f, 3.5f);
@@ -60,6 +63,9 @@ public sealed class TeaP3AlexanderPrimeAi(bool tuufless = false) : IScenarioAi<T
     private static readonly Vector2 AddStackAfterBruteJustice = new(0f, -3f);
     private static readonly Vector2 MainTankAtBruteJustice = new(-3.0f, 5.4f);
     private static readonly Vector2 OffTankAtBruteJustice = new(-2.8f, 6.3f);
+
+    private PartyRole FirstFlareTank => lpdu ? OffTank : MainTank;
+    private PartyRole SecondFlareTank => lpdu ? MainTank : OffTank;
 
     private static readonly PartyRole[] CrystalPriority = [MainTank, OffTank, MeleeDpsA, MeleeDpsB, RegenHealer, ShieldHealer, PhysRangedDps, CasterDps];
     private static readonly Vector2[] CrystalBox = [new(5.4f, -17.6f), new(-5.4f, -17.6f), new(-5.2f, -7.0f), new(5.2f, -7.0f)];
@@ -108,13 +114,13 @@ public sealed class TeaP3AlexanderPrimeAi(bool tuufless = false) : IScenarioAi<T
         At(50.5f, WaitForEveryOrbThenWaitOutTheShatters);
         At(60.5f, () =>
         {
-            Go(MainTank, InceptionSide(FlareOneRetreat));
-            Go(OffTank, InceptionSide(FlareTwoSpot));
+            Go(FirstFlareTank, InceptionSide(FlareOneRetreat));
+            Go(SecondFlareTank, InceptionSide(FlareTwoSpot));
         });
         At(62.7f, () =>
         {
-            Go(MainTank, InceptionSide(InceptionWaitSpot(MainTank)));
-            Go(OffTank, InceptionSide(FlareTwoRetreat), InceptionSide(InceptionWaitSpot(OffTank)));
+            Go(FirstFlareTank, InceptionSide(InceptionWaitSpot(MainTank)));
+            Go(SecondFlareTank, InceptionSide(FlareTwoRetreat), InceptionSide(InceptionWaitSpot(OffTank)));
         });
         At(64.8f, () =>
         {
@@ -227,8 +233,8 @@ public sealed class TeaP3AlexanderPrimeAi(bool tuufless = false) : IScenarioAi<T
 
     private Vector2 ShatterWaitSpot(PartyRole role)
     {
-        if (role == MainTank) return MainTankShatterWait;
-        if (role == OffTank) return OffTankShatterWait;
+        if (role == FirstFlareTank) return FirstFlareTankShatterWait;
+        if (role == SecondFlareTank) return SecondFlareTankShatterWait;
         if (OrbOf(role) is null) return CrystalShatterWaits[CrystalIndex(role)];
         if (orbDots.TryGetValue(role, out var dot)) return OrbShatterWaits[dot];
         return OrbShatterWaits[Member(role) is { Position.X: < 0f } ? 2 : 0];
@@ -304,7 +310,7 @@ public sealed class TeaP3AlexanderPrimeAi(bool tuufless = false) : IScenarioAi<T
     private void GoToFlarethrowerSpot(PartyRole role)
     {
         if (Member(role) is not { } member) return;
-        if (role != MainTank) Go(role, InceptionSide(role == OffTank ? FlareTwoWait : PartyFlareSpot(role)));
+        if (role != FirstFlareTank) Go(role, InceptionSide(role == SecondFlareTank ? FlareTwoWait : PartyFlareSpot(role)));
         else if (Flat(member.Position).X > -10f) Sprint(role, InceptionSide(WestCrossing), InceptionSide(FlareOneSpot));
         else Sprint(role, InceptionSide(FlareOneSpot));
     }
@@ -342,23 +348,23 @@ public sealed class TeaP3AlexanderPrimeAi(bool tuufless = false) : IScenarioAi<T
             }
         }
         var sacrament = 22.5f + 45f * sacramentSpotSeen;
-        var left = sacrament - 90f;
-        var right = sacrament + 90f;
-        SprintIfFar(MainTank, Polar(left - 3.6f, WingRadius));
-        SprintIfFar(OffTank, Polar(left + 3.6f, WingRadius));
-        SprintIfFar(state.SharedSentence, Polar(left, WingRadius - 1.0f));
-        SprintIfFar(state.RestrainingOrderDps, Polar(right, WingRadius));
+        var tanksWing = lpdu ? sacrament + 90f : sacrament - 90f;
+        var partyWing = tanksWing + 180f;
+        SprintIfFar(MainTank, Polar(tanksWing - 3.6f, WingRadius));
+        SprintIfFar(OffTank, Polar(tanksWing + 3.6f, WingRadius));
+        SprintIfFar(state.SharedSentence, Polar(tanksWing, WingRadius - 1.0f));
+        SprintIfFar(state.RestrainingOrderDps, Polar(partyWing, WingRadius));
         var assaulted = state.AggravatedAssault.ToList();
-        SprintIfFar(assaulted[0], Polar(right - 3.6f, WingRadius));
-        SprintIfFar(assaulted[1], Polar(right + 3.6f, WingRadius));
-        SprintIfFar(RegenHealer, Polar(right - 2.2f, WingRadius - 1.6f));
-        SprintIfFar(ShieldHealer, Polar(right + 2.2f, WingRadius - 1.6f));
+        SprintIfFar(assaulted[0], Polar(partyWing - 3.6f, WingRadius));
+        SprintIfFar(assaulted[1], Polar(partyWing + 3.6f, WingRadius));
+        SprintIfFar(RegenHealer, Polar(partyWing - 2.2f, WingRadius - 1.6f));
+        SprintIfFar(ShieldHealer, Polar(partyWing + 2.2f, WingRadius - 1.6f));
     }
 
     private void TakeSwordAndJumpSpots()
     {
-        SprintIfFar(RegenHealer, new Vector2(0f, -1.2f));
-        SprintIfFar(ShieldHealer, new Vector2(0f, 2.3f));
+        SprintIfFar(lpdu ? ShieldHealer : RegenHealer, new Vector2(0f, -1.2f));
+        SprintIfFar(lpdu ? RegenHealer : ShieldHealer, new Vector2(0f, 2.3f));
         SprintIfFar(state.RestrainingOrderDps, new Vector2(-3.0f, 0.2f));
         SprintIfFar(OffTank, new Vector2(18.5f, 0f));
         var waymark = new[] { new Vector2(7.5f, -0.6f), new Vector2(8.4f, 0f), new Vector2(7.5f, 0.6f), new Vector2(8.6f, -1.1f) };

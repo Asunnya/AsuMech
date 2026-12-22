@@ -14,6 +14,7 @@ namespace AsuMech.Scenarios.Tea.P2BjCc;
 public sealed class TeaP2BjCcTollgateAi : IScenarioAi<TeaP2BjCcState>
 {
     public string Name => "Tuufless (Elemental)";
+    public string Group => "JP";
 
     private const float LookEvery = 0.1f;
     private const float LastLook = 185f;

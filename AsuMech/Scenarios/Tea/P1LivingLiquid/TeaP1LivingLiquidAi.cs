@@ -10,9 +10,12 @@ using static AsuMech.Core.Game.Party.PartyRole;
 
 namespace AsuMech.Scenarios.Tea.P1LivingLiquid;
 
-public sealed class TeaP1LivingLiquidAi(bool tuufless = false) : IScenarioAi<TeaP1LivingLiquidState>
+public sealed class TeaP1LivingLiquidAi(bool tuufless = false, bool lpdu = false) : IScenarioAi<TeaP1LivingLiquidState>
 {
-    public string Name => tuufless ? "Tuufless (Elemental)" : "Living Liquid APT";
+    public static TeaP1LivingLiquidAi Lpdu => new(lpdu: true);
+
+    public string Name => lpdu ? "EU · LPDU" : tuufless ? "Tuufless (Elemental)" : "Living Liquid APT";
+    public string Group => lpdu ? "EU" : tuufless ? "JP" : "NA";
 
     private const float TornadoBaitDistance = 8.8f;
     private const float TornadoArcDistance = 9.1f;
@@ -469,7 +472,7 @@ public sealed class TeaP1LivingLiquidAi(bool tuufless = false) : IScenarioAi<Tea
         (CasterDps, AroundFacing(90f, 2f)), (PhysRangedDps, AroundFacing(-90f, 2f)));
 
     private IAiMove LineUpForSecondProteans() => ByRole(
-        (MainTank, AroundLivingLiquid(Second, 0f, 3.9f)), (OffTank, AroundLivingLiquid(Second, 0f, 5.5f)),
+        (MainTank, AroundLivingLiquid(Second, 0f, 3.9f)), (OffTank, lpdu ? AroundLivingLiquid(Second, 180f, 7f) : AroundLivingLiquid(Second, 0f, 5.5f)),
         (RegenHealer, AroundLivingLiquid(Second, 0f, 7f)), (CasterDps, AroundLivingLiquid(Second, 0f, 8.5f)),
         (MeleeDpsA, AroundLivingLiquid(Second, 180f, 3f)), (MeleeDpsB, AroundLivingLiquid(Second, 180f, 4f)),
         (ShieldHealer, AroundLivingLiquid(Second, 180f, 5f)), (PhysRangedDps, AroundLivingLiquid(Second, 180f, 6f)));

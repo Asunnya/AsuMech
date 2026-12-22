@@ -7,9 +7,12 @@ using static AsuMech.Scenarios.Tea.TeaConstants;
 
 namespace AsuMech.Scenarios.Tea.I1LimitCut;
 
-public sealed class TeaI1LimitCutAi(bool tuufless1211 = false) : IScenarioAi<TeaI1LimitCutState>
+public sealed class TeaI1LimitCutAi(bool tuufless1211 = false, bool lpdu = false) : IScenarioAi<TeaI1LimitCutState>
 {
-    public string Name => tuufless1211 ? "Tuufless (Elemental) 1211" : "1256";
+    public static TeaI1LimitCutAi Lpdu => new(lpdu: true);
+
+    public string Name => lpdu ? "EU · LPDU" : tuufless1211 ? "Tuufless (Elemental) 1211" : "1256";
+    public string Group => lpdu ? "EU" : tuufless1211 ? "JP" : "NA";
 
     private const float EvenBehindCruiseChaser = 3f;
     private const float HitHold = 0.2f;

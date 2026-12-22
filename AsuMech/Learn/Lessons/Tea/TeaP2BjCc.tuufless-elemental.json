@@ -12,7 +12,7 @@
       "key": {
         "cls": "TeaP2BjCcTollgateAi",
         "time": 1,
-        "line": 78
+        "line": 79
       },
       "title": "Opening spread",
       "cue": "J Kick",
@@ -32,7 +32,7 @@
       "key": {
         "cls": "TeaP2BjCcTollgateAi",
         "time": 25.4,
-        "line": 79
+        "line": 80
       },
       "title": "Out of the chakrams",
       "cue": "Two Steam Chakrams appear on opposite walls",
@@ -44,7 +44,7 @@
       "key": {
         "cls": "TeaP2BjCcTollgateAi",
         "time": 32.4,
-        "line": 80
+        "line": 81
       },
       "title": "Back to the centre",
       "cue": "The chakrams dash and Optical Sight ends",
@@ -64,7 +64,7 @@
       "key": {
         "cls": "TeaP2BjCcTollgateAi",
         "time": 35.6,
-        "line": 81
+        "line": 82
       },
       "title": "MT crosses to the west",
       "cue": "Cruise Chaser starts casting Photon",
@@ -76,7 +76,7 @@
       "key": {
         "cls": "TeaP2BjCcTollgateAi",
         "time": 38.9,
-        "line": 82
+        "line": 83
       },
       "title": "Stack the robots in the middle",
       "cue": "Photon hits",
@@ -88,7 +88,7 @@
       "key": {
         "cls": "TeaP2BjCcTollgateAi",
         "time": 39.6,
-        "line": 83
+        "line": 84
       },
       "title": "First Nisi pass",
       "cue": "Photon hits",
@@ -100,7 +100,7 @@
       "key": {
         "cls": "TeaP2BjCcTollgateAi",
         "time": 46.1,
-        "line": 84
+        "line": 85
       },
       "title": "MT and D1 pass",
       "cue": "Cruise Chaser starts casting Spin Crusher",
@@ -112,7 +112,7 @@
       "key": {
         "cls": "TeaP2BjCcTollgateAi",
         "time": 46.2,
-        "line": 86
+        "line": 87
       },
       "title": "First Water north, Lightning east",
       "cue": "Cruise Chaser starts casting Spin Crusher",
@@ -132,7 +132,7 @@
       "key": {
         "cls": "TeaP2BjCcTollgateAi",
         "time": 49.2,
-        "line": 87
+        "line": 88
       },
       "title": "MT back west",
       "cue": "Spin Crusher goes off",
@@ -144,7 +144,7 @@
       "key": {
         "cls": "TeaP2BjCcTollgateAi",
         "time": 53.7,
-        "line": 88
+        "line": 89
       },
       "title": "Away from the first tornado",
       "cue": "The first Water and Lightning go off",
@@ -161,7 +161,7 @@
       "key": {
         "cls": "TeaP2BjCcTollgateAi",
         "time": 55.6,
-        "line": 89
+        "line": 90
       },
       "title": "South, between the robots",
       "cue": "The tornado appears",
@@ -173,7 +173,7 @@
       "key": {
         "cls": "TeaP2BjCcTollgateAi",
         "time": 61.9,
-        "line": 90
+        "line": 91
       },
       "title": "Healers step in for the mines",
       "cue": "Fire lands on your wall spot",
@@ -185,7 +185,7 @@
       "key": {
         "cls": "TeaP2BjCcTollgateAi",
         "time": 63.9,
-        "line": 92
+        "line": 93
       },
       "title": "Enumerations and ice",
       "cue": "Enumeration and ice markers",
@@ -211,7 +211,7 @@
       "key": {
         "cls": "TeaP2BjCcTollgateAi",
         "time": 65,
-        "line": 93
+        "line": 94
       },
       "title": "Melee finish the swap",
       "cue": "Both Enumerations are on one side",
@@ -223,7 +223,7 @@
       "key": {
         "cls": "TeaP2BjCcTollgateAi",
         "time": 67.2,
-        "line": 94
+        "line": 95
       },
       "title": "Free tank pops a mine",
       "cue": "The mines land",
@@ -235,7 +235,7 @@
       "key": {
         "cls": "TeaP2BjCcTollgateAi",
         "time": 69,
-        "line": 95
+        "line": 96
       },
       "title": "Ice tank pops the other mine",
       "cue": "Your ice lands",
@@ -247,7 +247,7 @@
       "key": {
         "cls": "TeaP2BjCcTollgateAi",
         "time": 69.2,
-        "line": 96
+        "line": 97
       },
       "title": "Free tank to the Nisi pass",
       "cue": "Your mine went off",
@@ -259,7 +259,7 @@
       "key": {
         "cls": "TeaP2BjCcTollgateAi",
         "time": 69.2,
-        "line": 98
+        "line": 99
       },
       "title": "Second Nisi pass",
       "tolerance": 1.5,
@@ -271,7 +271,7 @@
       "key": {
         "cls": "TeaP2BjCcTollgateAi",
         "time": 71,
-        "line": 97
+        "line": 98
       },
       "title": "Ice tank to the Nisi pass",
       "cue": "Your mine went off",
@@ -283,7 +283,7 @@
       "key": {
         "cls": "TeaP2BjCcTollgateAi",
         "time": 74.6,
-        "line": 99
+        "line": 100
       },
       "title": "Second Water south",
       "cue": "The ice freezes the tornado",
@@ -295,7 +295,7 @@
       "key": {
         "cls": "TeaP2BjCcTollgateAi",
         "time": 79.6,
-        "line": 100
+        "line": 101
       },
       "title": "Lightning to the MT",
       "rule": "The tanks meet north of the middle and the ST hands Lightning to the MT. H1 goes far to the north-west, out of its range.",
@@ -307,7 +307,7 @@
       "key": {
         "cls": "TeaP2BjCcTollgateAi",
         "time": 83.5,
-        "line": 101
+        "line": 102
       },
       "title": "Set up for the Plasma Shield",
       "cue": "The second Water and Lightning go off",
@@ -319,7 +319,7 @@
       "key": {
         "cls": "TeaP2BjCcTollgateAi",
         "time": 83.6,
-        "line": 105
+        "line": 106
       },
       "title": "H2 waits east",
       "cue": "The second Lightning goes off",
@@ -331,7 +331,7 @@
       "key": {
         "cls": "TeaP2BjCcTollgateAi",
         "time": 84.1,
-        "line": 106
+        "line": 107
       },
       "title": "D2 and D4 to the shield",
       "cue": "The second tornado appears",
@@ -343,7 +343,7 @@
       "key": {
         "cls": "TeaP2BjCcTollgateAi",
         "time": 87.9,
-        "line": 107
+        "line": 108
       },
       "title": "ST aims the fire south",
       "cue": "Brute Justice starts casting Flarethrower",
@@ -355,7 +355,7 @@
       "key": {
         "cls": "TeaP2BjCcTollgateAi",
         "time": 92.4,
-        "line": 108
+        "line": 109
       },
       "title": "MT joins the tollgate",
       "cue": "Flarethrower goes off",
@@ -367,7 +367,7 @@
       "key": {
         "cls": "TeaP2BjCcTollgateAi",
         "time": 93.2,
-        "line": 109
+        "line": 110
       },
       "title": "ST and H2 close the tollgate",
       "cue": "Flarethrower goes off",
@@ -379,7 +379,7 @@
       "key": {
         "cls": "TeaP2BjCcTollgateAi",
         "time": 97,
-        "line": 286
+        "line": 287
       },
       "title": "Through the tollgate",
       "cue": "The Plasma Shield breaks",
@@ -391,7 +391,7 @@
       "key": {
         "cls": "TeaP2BjCcTollgateAi",
         "time": 100,
-        "line": 288
+        "line": 289
       },
       "title": "On to the third Water",
       "cue": "Your Nisi has passed",
@@ -403,7 +403,7 @@
       "key": {
         "cls": "TeaP2BjCcTollgateAi",
         "time": 104.6,
-        "line": 110
+        "line": 111
       },
       "title": "Third Water and Lightning",
       "cue": "Whirlwind goes off",
@@ -415,7 +415,7 @@
       "key": {
         "cls": "TeaP2BjCcTollgateAi",
         "time": 113.4,
-        "line": 111
+        "line": 112
       },
       "title": "Line up behind the ice",
       "cue": "The third Water and Lightning go off",
@@ -432,7 +432,7 @@
       "key": {
         "cls": "TeaP2BjCcTollgateAi",
         "time": 113.4,
-        "line": 112
+        "line": 113
       },
       "title": "Behind your last partner",
       "tolerance": 2,
@@ -444,18 +444,6 @@
       "key": {
         "cls": "TeaP2BjCcTollgateAi",
         "time": 113.45,
-        "line": 113
-      },
-      "title": "Behind your last partner",
-      "cue": "The third Water goes off",
-      "rule": "Before the last pass, line up a few steps south of the tank or healer whose Final Judgment matches yours. Leave the third tornado right away.",
-      "tolerance": 2,
-      "skip": false
-    },
-    {
-      "key": {
-        "cls": "TeaP2BjCcTollgateAi",
-        "time": 113.6,
         "line": 114
       },
       "title": "Behind your last partner",
@@ -467,7 +455,7 @@
     {
       "key": {
         "cls": "TeaP2BjCcTollgateAi",
-        "time": 113.8,
+        "time": 113.6,
         "line": 115
       },
       "title": "Behind your last partner",
@@ -479,7 +467,7 @@
     {
       "key": {
         "cls": "TeaP2BjCcTollgateAi",
-        "time": 114,
+        "time": 113.8,
         "line": 116
       },
       "title": "Behind your last partner",
@@ -491,8 +479,20 @@
     {
       "key": {
         "cls": "TeaP2BjCcTollgateAi",
-        "time": 118.2,
+        "time": 114,
         "line": 117
+      },
+      "title": "Behind your last partner",
+      "cue": "The third Water goes off",
+      "rule": "Before the last pass, line up a few steps south of the tank or healer whose Final Judgment matches yours. Leave the third tornado right away.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TeaP2BjCcTollgateAi",
+        "time": 118.2,
+        "line": 118
       },
       "title": "H2 closes the line",
       "cue": "The rest of the line is standing",
@@ -504,7 +504,7 @@
       "key": {
         "cls": "TeaP2BjCcTollgateAi",
         "time": 120.8,
-        "line": 118
+        "line": 119
       },
       "title": "Fourth Nisi pass",
       "cue": "The line is formed",
@@ -516,7 +516,7 @@
       "key": {
         "cls": "TeaP2BjCcTollgateAi",
         "time": 125.5,
-        "line": 119
+        "line": 120
       },
       "title": "MT leaves Cruise Chaser",
       "cue": "Cruise Chaser starts casting Propeller Wind",
@@ -528,7 +528,7 @@
       "key": {
         "cls": "TeaP2BjCcTollgateAi",
         "time": 126.9,
-        "line": 120
+        "line": 121
       },
       "title": "MT into the line",
       "cue": "Propeller Wind is still casting",
@@ -540,7 +540,7 @@
       "key": {
         "cls": "TeaP2BjCcTollgateAi",
         "time": 135.6,
-        "line": 121
+        "line": 122
       },
       "title": "Tanks apart for the buster",
       "cue": "Gavel clears the Nisis",
@@ -552,7 +552,7 @@
       "key": {
         "cls": "TeaP2BjCcTollgateAi",
         "time": 148,
-        "line": 122
+        "line": 123
       },
       "title": "D3 baits Super Jump",
       "cue": "Double Rocket Punch starts",
@@ -564,7 +564,7 @@
       "key": {
         "cls": "TeaP2BjCcTollgateAi",
         "time": 159.2,
-        "line": 123
+        "line": 124
       },
       "title": "D3 behind Brute Justice",
       "cue": "Super Jump lands on you",
@@ -576,7 +576,7 @@
       "key": {
         "cls": "TeaP2BjCcTollgateAi",
         "time": 168.4,
-        "line": 124
+        "line": 125
       },
       "title": "D3 rejoins the party",
       "cue": "Apocalyptic Ray ends",

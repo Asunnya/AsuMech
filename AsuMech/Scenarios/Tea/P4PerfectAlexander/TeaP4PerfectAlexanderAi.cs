@@ -13,9 +13,12 @@ using static AsuMech.Scenarios.Tea.TeaConstants;
 
 namespace AsuMech.Scenarios.Tea.P4PerfectAlexander;
 
-public sealed class TeaP4PerfectAlexanderAi(bool tuufless = false) : IScenarioAi<TeaP4PerfectAlexanderState>
+public sealed class TeaP4PerfectAlexanderAi(bool tuufless = false, bool lpdu = false) : IScenarioAi<TeaP4PerfectAlexanderState>
 {
-    public string Name => tuufless ? "Tuufless (Elemental)" : "NAUR";
+    public static TeaP4PerfectAlexanderAi Lpdu => new(lpdu: true);
+
+    public string Name => lpdu ? "EU · LPDU" : tuufless ? "Tuufless (Elemental)" : "NAUR";
+    public string Group => lpdu ? "EU" : tuufless ? "JP" : "NA";
 
     private enum Kind { Tank, Healer, Melee, Ranged }
 
@@ -119,6 +122,7 @@ public sealed class TeaP4PerfectAlexanderAi(bool tuufless = false) : IScenarioAi
     private static readonly Vector2 PrisonWait = new(0f, 2.5f);
     internal static readonly PartyRole[] Prisoners = [RegenHealer, ShieldHealer, MainTank, OffTank, PhysRangedDps, CasterDps, MeleeDpsA];
     internal static readonly PartyRole[] TuuflessPrisoners = [ShieldHealer, RegenHealer, OffTank, MainTank, PhysRangedDps, CasterDps, MeleeDpsB];
+    internal static readonly PartyRole[] LpduPrisoners = [ShieldHealer, RegenHealer, MainTank, OffTank, PhysRangedDps, MeleeDpsB, CasterDps];
 
     private static readonly Vector2 TuuflessWestStack = new(-6.5f, 0f);
     private static readonly Vector2 TuuflessEastStack = new(6.5f, 0f);
@@ -294,7 +298,19 @@ public sealed class TeaP4PerfectAlexanderAi(bool tuufless = false) : IScenarioAi
         }
     }
 
-    private Vector2 SpreadSpot(PartyRole role) => tuufless ? GridSpreadSpot(role) : RingSpreadSpot(role);
+    private Vector2 SpreadSpot(PartyRole role) => tuufless ? GridSpreadSpot(role) : lpdu ? NisiClockSpreadSpot(role) : RingSpreadSpot(role);
+
+    private static Vector2 NisiClockSpreadSpot(PartyRole role) => role switch
+    {
+        MainTank => new(0f, -9.5f),
+        MeleeDpsA => new(9.5f, -9.5f),
+        ShieldHealer => new(9.5f, 0f),
+        CasterDps => new(9.5f, 9.5f),
+        OffTank => new(0f, 9.5f),
+        PhysRangedDps => new(-9.5f, 9.5f),
+        RegenHealer => new(-9.5f, 0f),
+        _ => new(-9.5f, -9.5f),
+    };
 
     private static Vector2 GridSpreadSpot(PartyRole role) => role switch
     {
@@ -337,12 +353,28 @@ public sealed class TeaP4PerfectAlexanderAi(bool tuufless = false) : IScenarioAi
     private Vector2 StackSpot(PartyRole role)
     {
         if (tuufless) return PriorityStackSpot(role);
+        if (lpdu) return FlexStackSpot(role);
         var marked = state.OpticalStackTargets;
         var swapped = marked.Count == 2 && InWestParty(marked[0]) == InWestParty(marked[1]) ? marked.Max() : (PartyRole?)null;
         var west = InWestParty(role);
         if (swapped is { } mover && (role == mover || role == Counterpart(mover))) west = !west;
         return (west ? WestStack : EastStack) + RingOffset(role, 0.7f);
     }
+
+    private Vector2 FlexStackSpot(PartyRole role)
+    {
+        var marked = state.OpticalStackTargets;
+        var west = InLpduWestStack(role);
+        if (marked.Count == 2 && InLpduWestStack(marked[0]) == InLpduWestStack(marked[1]))
+        {
+            var physRangedOrFirstMeleeMarked = marked.Any(r => r is PhysRangedDps or MeleeDpsA);
+            var swaps = physRangedOrFirstMeleeMarked ? role is PhysRangedDps or MeleeDpsA : role == marked.Max() || role == Counterpart(marked.Max());
+            if (swaps) west = !west;
+        }
+        return (west ? WestStack : EastStack) + RingOffset(role, 0.7f);
+    }
+
+    private static bool InLpduWestStack(PartyRole role) => role is OffTank or RegenHealer or MeleeDpsB or PhysRangedDps;
 
     private Vector2 PriorityStackSpot(PartyRole role)
     {
@@ -964,7 +996,7 @@ public sealed class TeaP4PerfectAlexanderAi(bool tuufless = false) : IScenarioAi
     private void TakeTemporalPrison(float prison)
     {
         foreach (var role in PerRole.All.Where(r => r != OffTank)) Go(prison - 7f, role, PrisonWait + RingOffset(role, 1.5f));
-        var prisoners = tuufless ? TuuflessPrisoners : Prisoners;
+        var prisoners = tuufless ? TuuflessPrisoners : lpdu ? LpduPrisoners : Prisoners;
         for (var k = 0; k < prisoners.Length; k++)
             Go(prison + TeaP4PerfectAlexanderState.FirstJail + TeaP4PerfectAlexanderState.JailEvery * k - 4f, prisoners[k], JailSpots[k]);
     }
