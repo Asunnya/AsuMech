@@ -1,36 +1,42 @@
 using System;
-using FFXIVClientStructs.FFXIV.Component.GUI;
 using FFXIVClientStructs.FFXIV.Client.UI;
+using FFXIVClientStructs.FFXIV.Component.GUI;
 
 namespace AsuMech.Core.Native.Implementations.Interop;
 
-// Runs a director update without the big text it puts on the screen. The update itself still has to
-// reach the client: the duty timer starts on it.
+// Runs a director update with the big text it puts on the screen see-through. The update itself still
+// has to reach the client: the duty timer starts on it. The addon must play out and close by itself:
+// hidden from outside, it never opens again, not even in a real duty.
 internal static unsafe class DutyBanner
 {
     private const string Addon = "_Image";
-
-    // The addon opens within the update; its picture loads about half a second later.
     private const int TicksToOpen = 5;
+    private const int LongestTicks = 1200;
 
     public static void Without(Action update)
     {
         var another = Shown() != null;
         update();
-        if (!another) Hide(TicksToOpen);
+        if (!another) SeeThrough(0, opened: false);
     }
 
-    private static void Hide(int ticksLeft)
+    private static void SeeThrough(int tick, bool opened)
     {
-        if (Shown() is var banner && banner != null) banner->Hide(false, false, 0);
-        else if (ticksLeft > 0) Plugin.Framework.RunOnTick(() => Hide(ticksLeft - 1), delayTicks: 1);
+        var banner = Shown();
+        if (banner != null && tick < LongestTicks) banner->SetAlpha(0);
+        else if (opened || tick >= TicksToOpen)
+        {
+            if (Find() is var closed && closed != null) closed->SetAlpha(byte.MaxValue);
+            return;
+        }
+        Plugin.Framework.RunOnTick(() => SeeThrough(tick + 1, opened || banner != null), delayTicks: 1);
     }
 
-    private static AtkUnitBase* Shown()
+    private static AtkUnitBase* Shown() => Find() is var addon && addon != null && addon->IsVisible ? addon : null;
+
+    private static AtkUnitBase* Find()
     {
         var manager = RaptureAtkUnitManager.Instance();
-        if (manager == null) return null;
-        var addon = manager->GetAddonByName(Addon);
-        return addon != null && addon->IsVisible ? addon : null;
+        return manager == null ? null : manager->GetAddonByName(Addon);
     }
 }
