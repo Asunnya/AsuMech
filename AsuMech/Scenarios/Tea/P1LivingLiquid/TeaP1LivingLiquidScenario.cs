@@ -47,7 +47,7 @@ public sealed class TeaP1LivingLiquidScenario : IMultiplayerReplayable
     public string Name => "Living Liquid";
     public IPhase Phase => TeaZone.P1;
     public bool SupportsMultiplayer => true;
-    public IReadOnlyList<IScenarioAi> AiStrats => [new TeaP1LivingLiquidAi()];
+    public IReadOnlyList<IScenarioAi> AiStrats => [new TeaP1LivingLiquidAi(), new TeaP1LivingLiquidAi(tuufless: true)];
     public void DrawSettings() => settingsWindow.Draw();
     public object SettingsOverrides => settingsWindow.Overrides;
 
