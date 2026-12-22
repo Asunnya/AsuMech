@@ -108,9 +108,10 @@ public class LessonQualityTests
     }
 
     // What rekey-all does without its recordings: nothing to move, nothing left open, and no step
-    // sharing the key of a call that has no step.
-    [Test]
-    public void RekeyAllChangesNothing()
+    // sharing the key of a call that has no step. Also without history, as in a shallow clone.
+    [TestCase(true)]
+    [TestCase(false)]
+    public void RekeyAllChangesNothing(bool withHistory)
     {
         var history = new LessonHistory(RepoRoot);
         var maps = new LineMapCache();
@@ -120,7 +121,7 @@ public class LessonQualityTests
             if (Path.GetFileName(file).Equals(Glossary.FileName, StringComparison.OrdinalIgnoreCase)) continue;
             var lesson = LessonLoader.Parse(File.ReadAllText(file));
             var name = Path.GetFileName(file);
-            wrong.AddRange(LessonRekey.Follow(lesson, history.Versions(file, lesson), history.StratFiles, null, maps).Steps
+            wrong.AddRange(LessonRekey.Follow(lesson, withHistory ? history.Versions(file, lesson) : [], history.StratFiles, null, maps).Steps
                 .Where(s => s.Moved || s.Status != RekeyStatus.Followed).Select(s => $"{name} step {s.Index} \"{s.Step.Title}\" line {s.Step.Key.Line}: {(s.Moved ? $"now line {s.Key.Line}" : $"{s.Status}, {s.Note}")}"));
             wrong.AddRange(LessonRekey.UnclaimedTwins(lesson, history.StratFiles).Select(t => $"{name}: two steps on line {t.Key.Line}, none on line {t.Line} ({t.Text})"));
         }
