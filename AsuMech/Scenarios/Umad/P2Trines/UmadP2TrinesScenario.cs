@@ -18,7 +18,7 @@ public sealed class UmadP2TrinesScenario : IScenario
     public IPhase Phase => UmadZone.P2;
     public float BgmSecondsAtStart => 148.1f;
     public bool SupportsSolo => true;
-    public IReadOnlyList<IScenarioAi> AiStrats => [new UmadP2TrinesAi()];
+    public IReadOnlyList<IScenarioAi> AiStrats => [new UmadP2TrinesAi(), UmadP2TrinesAi.Lpdu];
     public void DrawSettings() => settingsWindow.Draw();
     public object SettingsOverrides => settingsWindow.Overrides;
     private readonly UmadP2TrinesSettingsWindow settingsWindow = new();

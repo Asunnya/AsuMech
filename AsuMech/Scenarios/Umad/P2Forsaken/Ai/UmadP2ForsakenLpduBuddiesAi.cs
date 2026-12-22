@@ -7,7 +7,7 @@ namespace AsuMech.Scenarios.Umad.P2Forsaken.Ai;
 // (UmadP2ForsakenLpduBuddiesAiHelper) so it can diverge without affecting the original.
 public sealed class UmadP2ForsakenLpduBuddiesAi : IScenarioAi<UmadP2ForsakenState>
 {
-    public string Name => "[LPDU] Buddies";
+    public string Name => "EU · LPDU";
     public string? Group => "EU";
 
     public void Run(UmadP2ForsakenState state, SimWorld world)
