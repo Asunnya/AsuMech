@@ -20,7 +20,7 @@
       "key": {
         "cls": "UmadP4KefkaSaysAi",
         "time": 2,
-        "line": 52
+        "line": 55
       },
       "title": "After Kefka Says cast starts",
       "cue": "Kefka Says cast starts",
@@ -32,11 +32,11 @@
       "key": {
         "cls": "UmadP4KefkaSaysAi",
         "time": 11.6,
-        "line": 53
+        "line": 56
       },
       "title": "First Mystery Magic: stack in the safe gap",
       "cue": "Kefka casts Mystery Magic",
-      "rule": "Read Kefka\u0027s orbs: a real Blizzard or Thunder hits the cones and lines it shows, a fake one hits the others. Stack with everyone a couple of metres off the middle, in the gap between the real cones and clear of the real lines.",
+      "rule": "Read Kefka's orbs: a real Blizzard or Thunder hits the cones and lines it shows, a fake one hits the others. Stack with everyone a couple of metres off the middle, in the gap between the real cones and clear of the real lines.",
       "tolerance": 2.5,
       "skip": false
     },
@@ -44,11 +44,11 @@
       "key": {
         "cls": "UmadP4KefkaSaysAi",
         "time": 26.4,
-        "line": 54
+        "line": 57
       },
       "title": "Second Mystery Magic: stack in the safe gap",
       "cue": "Kefka casts Mystery Magic",
-      "rule": "Read Kefka\u0027s orbs: a real Blizzard or Thunder hits the cones and lines it shows, a fake one hits the others. Stack with everyone a couple of metres off the middle, in the gap between the real cones and clear of the real lines.",
+      "rule": "Read Kefka's orbs: a real Blizzard or Thunder hits the cones and lines it shows, a fake one hits the others. Stack with everyone a couple of metres off the middle, in the gap between the real cones and clear of the real lines.",
       "tolerance": 2,
       "skip": false
     },
@@ -56,11 +56,11 @@
       "key": {
         "cls": "UmadP4KefkaSaysAi",
         "time": 41.5,
-        "line": 55
+        "line": 58
       },
       "title": "Third Mystery Magic: stack in the safe gap",
       "cue": "Kefka casts Mystery Magic",
-      "rule": "Read Kefka\u0027s orbs: a real Blizzard or Thunder hits the cones and lines it shows, a fake one hits the others. Stack with everyone a couple of metres off the middle, in the gap between the real cones and clear of the real lines.",
+      "rule": "Read Kefka's orbs: a real Blizzard or Thunder hits the cones and lines it shows, a fake one hits the others. Stack with everyone a couple of metres off the middle, in the gap between the real cones and clear of the real lines.",
       "tolerance": 2.5,
       "skip": false
     },
@@ -68,7 +68,7 @@
       "key": {
         "cls": "UmadP4KefkaSaysAi",
         "time": 57.6,
-        "line": 57
+        "line": 60
       },
       "title": "Flood of Naught: pick your colour",
       "cue": "Flood of Naught cast starts",
@@ -80,7 +80,7 @@
       "key": {
         "cls": "UmadP4KefkaSaysAi",
         "time": 63,
-        "line": 58
+        "line": 61
       },
       "title": "First Lightning and Water",
       "cue": "Edge of Death resolves",
@@ -92,7 +92,7 @@
       "key": {
         "cls": "UmadP4KefkaSaysAi",
         "time": 72,
-        "line": 129
+        "line": 132
       },
       "title": "First Death Shriek: supports north, DPS south",
       "cue": "Mana Charge on Kefka",
@@ -104,7 +104,7 @@
       "key": {
         "cls": "UmadP4KefkaSaysAi",
         "time": 78.5,
-        "line": 130
+        "line": 133
       },
       "title": "After Thrumming Thunder III cast starts",
       "tolerance": 2.5,
@@ -114,7 +114,7 @@
       "key": {
         "cls": "UmadP4KefkaSaysAi",
         "time": 81,
-        "line": 63
+        "line": 66
       },
       "title": "After Death Shriek resolves",
       "cue": "Death Shriek resolves",
@@ -126,7 +126,7 @@
       "key": {
         "cls": "UmadP4KefkaSaysAi",
         "time": 88,
-        "line": 64
+        "line": 67
       },
       "title": "Stray Flames: out or in",
       "cue": "Stray Flames cast starts",
@@ -138,7 +138,7 @@
       "key": {
         "cls": "UmadP4KefkaSaysAi",
         "time": 92.5,
-        "line": 68
+        "line": 71
       },
       "title": "Second Lightning and Water under Blizzard",
       "cue": "Blizzard III Blowout cast starts",
@@ -150,7 +150,7 @@
       "key": {
         "cls": "UmadP4KefkaSaysAi",
         "time": 98,
-        "line": 141
+        "line": 144
       },
       "title": "Second Death Shriek: supports north, DPS south",
       "cue": "Blizzard III Blowout resolves",
@@ -162,7 +162,7 @@
       "key": {
         "cls": "UmadP4KefkaSaysAi",
         "time": 102.5,
-        "line": 142
+        "line": 145
       },
       "title": "Move at 102.5s",
       "tolerance": 2.5,
@@ -172,7 +172,7 @@
       "key": {
         "cls": "UmadP4KefkaSaysAi",
         "time": 106,
-        "line": 77
+        "line": 80
       },
       "title": "After Death Shriek resolves",
       "cue": "Death Shriek resolves",
@@ -184,7 +184,7 @@
       "key": {
         "cls": "UmadP4KefkaSaysAi",
         "time": 111,
-        "line": 78
+        "line": 81
       },
       "title": "Stray Spray and the last Mystery Magic",
       "cue": "Thrumming Thunder III cast starts",

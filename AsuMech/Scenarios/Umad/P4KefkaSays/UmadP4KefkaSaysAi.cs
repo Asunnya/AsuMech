@@ -34,15 +34,18 @@ namespace AsuMech.Scenarios.Umad.P4KefkaSays;
 // That covers every positional mechanic through to the LightOfJudgment enrage
 // (~120s). Mana Charge and Ultima Upsurge are raidwides that need no movement. See
 // UmadP2ForsakenRinonAiHelper for the fuller pattern.
-public sealed class UmadP4KefkaSaysAi(UmadP4KefkaSaysAi.GazeLayout gazeLayout) : IScenarioAi<UmadP4KefkaSaysState>
+public sealed class UmadP4KefkaSaysAi(UmadP4KefkaSaysAi.GazeLayout gazeLayout, string? name = null, string group = "NA") : IScenarioAi<UmadP4KefkaSaysState>
 {
     public enum GazeLayout { CentreLane, SupportsNorthDpsSouth }
 
-    public string Name => gazeLayout switch
+    public static UmadP4KefkaSaysAi Lpdu => new(GazeLayout.SupportsNorthDpsSouth, "EU · LPDU", "EU");
+
+    public string Name => name ?? gazeLayout switch
     {
         GazeLayout.SupportsNorthDpsSouth => "Kefka Says, gazes: supports N / DPS S",
         _ => "Kefka Says",
     };
+    public string Group => group;
 
     public void Run(UmadP4KefkaSaysState state, SimWorld world)
     {
