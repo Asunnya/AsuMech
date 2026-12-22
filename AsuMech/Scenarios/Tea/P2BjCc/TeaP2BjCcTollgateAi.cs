@@ -32,6 +32,7 @@ public sealed class TeaP2BjCcTollgateAi : IScenarioAi<TeaP2BjCcState>
     private const float ClearOfDash = 5f;
     private const float EdgeSpacing = 11f;
     private const float TollgateOpens = 97.4f;
+    private const float NorthernmostBeforeThePass = -11f;
     private const float FromMineCentre = 1.6f;
 
     private static readonly float[] Headings = [0f, 20f, -20f, 40f, -40f, 65f, -65f, 90f, -90f, 125f, -125f];
@@ -49,6 +50,7 @@ public sealed class TeaP2BjCcTollgateAi : IScenarioAi<TeaP2BjCcState>
     private readonly List<Vector2> mines = [];
     private bool shieldSeen;
     private bool shieldDown;
+    private PartyRole? secondWaterDps;
 
     private sealed class Seat
     {
@@ -68,6 +70,7 @@ public sealed class TeaP2BjCcTollgateAi : IScenarioAi<TeaP2BjCcState>
         ai = new AiManager(world);
         mines.Clear();
         shieldSeen = shieldDown = false;
+        secondWaterDps = null;
         foreach (var role in PerRole.All)
             seats[(int)role] = new Seat { LastSeen = At(role) };
 
@@ -105,10 +108,11 @@ public sealed class TeaP2BjCcTollgateAi : IScenarioAi<TeaP2BjCcState>
         Go(93.2f, 97f, () => [(OffTank, GateSpot(OffTank)), (ShieldHealer, GateSpot(ShieldHealer))]);
         Go(104.6f, 110f, ThirdLightningAndTheHealer);
         Go(113.4f, 121f, LineUpBesideTheIce);
-        Go(113.4f, 120.5f, () => SouthOfInLine(ShieldHealer));
-        Go(113.9f, 120.5f, () => SouthOfInLine(OffTank));
-        Go(114.4f, 120.5f, () => SouthOfInLine(RegenHealer));
-        Go(114.9f, 120.5f, () => SouthOfInLine(MainTank));
+        Go(113.4f, 118.5f, () => JudgmentPairs().Where(p => p.Dps == SecondWaterHolder).Select(SouthOfInLine));
+        Go(113.5f, 120.5f, () => FromTheThirdWaterTo(ShieldHealer));
+        Go(114.0f, 120.5f, () => FromTheThirdWaterTo(OffTank));
+        Go(114.5f, 120.5f, () => FromTheThirdWaterTo(RegenHealer));
+        Go(115.0f, 120.5f, () => FromTheThirdWaterTo(MainTank));
         Go(118.2f, 120.5f, () => [(ShieldHealer, LineSpot(ShieldHealer))]);
         Pass(120.8f, 124f, JudgmentPairs, partner => LineSpot(partner) + new Vector2(0f, 0.6f));
         Go(125.5f, 127f, () => [(MainTank, new(0f, -17.4f))]);
@@ -265,7 +269,7 @@ public sealed class TeaP2BjCcTollgateAi : IScenarioAi<TeaP2BjCcState>
            where NisiOf(dps) is { } brought ? state.Judgment[support] == brought : NisiOf(support) == state.Judgment[dps]
            select (dps, support);
 
-    private IEnumerable<(PartyRole, PartyRole)> JudgmentPairs()
+    private IEnumerable<(PartyRole Dps, PartyRole Support)> JudgmentPairs()
         => Dps.Select(dps => (dps, Supports.First(s => state.Judgment[s] == state.Judgment[dps])));
 
     private static Vector2 GateSpot(PartyRole support) => support switch
@@ -283,7 +287,7 @@ public sealed class TeaP2BjCcTollgateAi : IScenarioAi<TeaP2BjCcState>
             seats[(int)dps].OnceMet = () => Go(0f, 111f, () => [(dps, ThirdWaterSpot(dps))], at: 100f);
     }
 
-    private PartyRole? SecondWaterHolder => Dps.Where(d => Shows(d, StatusId.WaterResistanceDownIIP2)).Cast<PartyRole?>().FirstOrDefault();
+    private PartyRole? SecondWaterHolder => secondWaterDps ??= Dps.Where(d => Shows(d, StatusId.WaterResistanceDownIIP2)).Cast<PartyRole?>().FirstOrDefault();
 
     private Vector2 ThirdWaterSpot(PartyRole dps)
     {
@@ -310,8 +314,12 @@ public sealed class TeaP2BjCcTollgateAi : IScenarioAi<TeaP2BjCcState>
     private static IEnumerable<(PartyRole, Vector2)> LineUpBesideTheIce()
         => [(MainTank, new(5.2f, -17.4f)), (RegenHealer, LineSpot(RegenHealer)), (OffTank, LineSpot(OffTank)), (ShieldHealer, LineSpot(ShieldHealer) + SouthOfTheLine)];
 
-    private IEnumerable<(PartyRole, Vector2)> SouthOfInLine(PartyRole support)
-        => JudgmentPairs().Where(pair => pair.Item2 == support).Select(pair => (pair.Item1, LineSpot(support) + SouthOfTheLine));
+    private static (PartyRole, Vector2) SouthOfInLine((PartyRole Dps, PartyRole Support) pair) => (pair.Dps, LineSpot(pair.Support) + SouthOfTheLine);
+
+    private IEnumerable<(PartyRole, Vector2)> FromTheThirdWaterTo(PartyRole support)
+        => JudgmentPairs().Where(p => p.Support == support && p.Dps != secondWaterDps).Select(SouthOfInLine);
+
+    private bool CutsThroughTheLine(PartyRole role, Vector2 next) => role.IsDps() && world.Events.Elapsed is > 113f and < 120.8f && next.Y < NorthernmostBeforeThePass;
 
     private static IEnumerable<(PartyRole, Vector2)> AfterGavel() =>
     [
@@ -420,6 +428,7 @@ public sealed class TeaP2BjCcTollgateAi : IScenarioAi<TeaP2BjCcState>
         }
         seat.Steered = true;
         var ways = Headings.Select(turn => Rotate(straight, turn))
+            .Where(way => !CutsThroughTheLine(role, from + way * 1.5f))
             .Where(way => (from + way * 1.5f).Length() < WallSpot || from.Length() >= WallSpot && Vector2.Dot(way, from) < 0f)
             .Select(way => (Way: way, Room: Room(from, way * AiManager.RunSpeed, LooksAhead, threats))).ToList();
         var clear = ways.Where(w => w.Room >= 0f).ToList();
