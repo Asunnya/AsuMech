@@ -16,7 +16,7 @@
       "key": {
         "cls": "DsrP6DoubleDragonsAi",
         "time": 99.3,
-        "line": 99
+        "line": 101
       },
       "title": "After Mortal Atonement on you",
       "cue": "Mortal Atonement on you",
@@ -28,7 +28,7 @@
       "key": {
         "cls": "DsrP6DoubleDragonsAi",
         "time": 101.770004,
-        "line": 80
+        "line": 82
       },
       "title": "After Mortal Atonement on you",
       "cue": "Mortal Atonement on you",
@@ -54,7 +54,7 @@
       "key": {
         "cls": "DsrP6DoubleDragonsAi",
         "time": 110.159996,
-        "line": 81
+        "line": 83
       },
       "title": "After Akh Afah hits you",
       "cue": "Akh Afah hits you",
@@ -66,7 +66,7 @@
       "key": {
         "cls": "DsrP6DoubleDragonsAi",
         "time": 116.4,
-        "line": 82
+        "line": 84
       },
       "title": "Hallowed Wings with Hot Wing or Hot Tail",
       "cue": "Hot Wing cast starts",
@@ -86,7 +86,7 @@
       "key": {
         "cls": "DsrP6DoubleDragonsAi",
         "time": 123.119995,
-        "line": 83
+        "line": 85
       },
       "title": "Third Mortal Vow pass",
       "cue": "Hallowed Plume hits you",
@@ -109,7 +109,7 @@
       "key": {
         "cls": "DsrP6DoubleDragonsAi",
         "time": 131.45999,
-        "line": 84
+        "line": 86
       },
       "title": "After Mortal Atonement on you",
       "cue": "Mortal Atonement on you",
@@ -121,7 +121,7 @@
       "key": {
         "cls": "DsrP6DoubleDragonsAi",
         "time": 135.4,
-        "line": 85
+        "line": 87
       },
       "title": "Five north, one south",
       "cue": "Wyrmsbreath tethers appear",
@@ -147,7 +147,7 @@
       "key": {
         "cls": "DsrP6DoubleDragonsAi",
         "time": 142.67,
-        "line": 86
+        "line": 88
       },
       "title": "After Ice Breath hits you",
       "cue": "Ice Breath hits you",
@@ -179,7 +179,7 @@
       "key": {
         "cls": "DsrP6DoubleDragonsAi",
         "time": 149.8,
-        "line": 87
+        "line": 89
       },
       "title": "Into the other element\u0027s dive",
       "cue": "Ice Resistance Down II on you",
@@ -199,7 +199,7 @@
       "key": {
         "cls": "DsrP6DoubleDragonsAi",
         "time": 155.09999,
-        "line": 88
+        "line": 90
       },
       "title": "After Frostbite on you",
       "cue": "Frostbite on you",
@@ -211,7 +211,7 @@
       "key": {
         "cls": "DsrP6DoubleDragonsAi",
         "time": 162.34,
-        "line": 89
+        "line": 91
       },
       "title": "After Frostbite on you",
       "cue": "Frostbite on you",
@@ -228,7 +228,7 @@
       "key": {
         "cls": "DsrP6DoubleDragonsAi",
         "time": 165.5,
-        "line": 111
+        "line": 113
       },
       "title": "After Mortal Vow hits you",
       "cue": "Mortal Vow hits you",
