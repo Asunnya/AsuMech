@@ -21,7 +21,8 @@ public sealed class DsrP1KnightsState
     private static readonly PartyRole[] Dps = [PartyRole.MeleeDpsA, PartyRole.MeleeDpsB, PartyRole.PhysRangedDps, PartyRole.CasterDps];
     private static readonly PartyRole[] NonTanks = [.. Healers, .. Dps];
 
-    public static readonly IReadOnlyList<PartyRole> HallowingInterrupters = [PartyRole.OffTank, PartyRole.PhysRangedDps, PartyRole.OffTank];
+    // The first and third Hallowing go to Adelphel's tank.
+    public const PartyRole SecondHallowingInterrupter = PartyRole.PhysRangedDps;
 
     // Brightwing bait order: healers, melee, ranged, tanks.
     public static readonly IReadOnlyList<PartyRole[]> BrightwingPairs =

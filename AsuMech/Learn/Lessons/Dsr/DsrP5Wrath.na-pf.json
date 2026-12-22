@@ -4,7 +4,7 @@
   "sources": [
     {
       "label": "NAUR - Wrath of the Heavens - Toolbox",
-      "url": "https://ff14.toolboxgaming.space/?id=514795714993271\u0026preview=1"
+      "url": "https://ff14.toolboxgaming.space/?id=514795714993271&preview=1"
     }
   ],
   "steps": [
@@ -12,7 +12,7 @@
       "key": {
         "cls": "DsrP5WrathAi",
         "time": 0.3,
-        "line": 49
+        "line": 51
       },
       "title": "After King Thordan appears",
       "cue": "King Thordan appears",
@@ -29,7 +29,7 @@
       "key": {
         "cls": "DsrP5WrathAi",
         "time": 29.4,
-        "line": 50
+        "line": 52
       },
       "title": "After Wrath of the Heavens cast starts",
       "cue": "Wrath of the Heavens cast starts",
@@ -41,7 +41,7 @@
       "key": {
         "cls": "DsrP5WrathAi",
         "time": 39.1,
-        "line": 51
+        "line": 53
       },
       "title": "Spread for the tethers, defamation and twisters",
       "cue": "A tether lands on you",
@@ -53,11 +53,11 @@
       "key": {
         "cls": "DsrP5WrathAi",
         "time": 45.15,
-        "line": 52
+        "line": 54
       },
       "title": "Spread for the proteans",
       "cue": "Skyward Leap hits you",
-      "rule": "Spread 15m out for Thordan\u0027s proteans: the two tethered players and the defamation on the relative west side, everyone else on the relative east side, in party-list order. The divebomb target runs to the wall behind the mage, across from the warrior.",
+      "rule": "Spread 15m out for Thordan's proteans: the two tethered players and the defamation on the relative west side, everyone else on the relative east side, in party-list order. The divebomb target runs to the wall behind the mage, across from the warrior.",
       "tolerance": 2.5,
       "skip": false
     },
@@ -66,7 +66,7 @@
         "cls": "DsrP5WrathAi",
         "from": 51.32,
         "to": 55.859997,
-        "line": 59
+        "line": 61
       },
       "title": "Bait the eruptions",
       "cue": "Altar Flare eruption cast on you",
@@ -79,7 +79,7 @@
         "cls": "DsrP5WrathAi",
         "from": 51.359997,
         "to": 56,
-        "line": 65
+        "line": 67
       },
       "title": "Bait Liquid Heaven",
       "cue": "Liquid Heaven hits you",
@@ -91,7 +91,7 @@
       "key": {
         "cls": "DsrP5WrathAi",
         "time": 51.4,
-        "line": 53
+        "line": 55
       },
       "title": "Gather in the middle after the proteans",
       "cue": "Liquid Heaven resolves",
@@ -103,7 +103,7 @@
       "key": {
         "cls": "DsrP5WrathAi",
         "time": 52.300003,
-        "line": 54
+        "line": 56
       },
       "title": "Divebomb target back to the middle",
       "cue": "A marker lands on you",
@@ -115,7 +115,7 @@
       "key": {
         "cls": "DsrP5WrathAi",
         "time": 56.1,
-        "line": 67
+        "line": 69
       },
       "title": "Go under the warrior",
       "cue": "Liquid Heaven resolves",
@@ -127,7 +127,7 @@
       "key": {
         "cls": "DsrP5WrathAi",
         "time": 58.84,
-        "line": 68
+        "line": 70
       },
       "title": "Lightning back to the group",
       "cue": "Chain Lightning hits you",
@@ -139,7 +139,7 @@
       "key": {
         "cls": "DsrP5WrathAi",
         "time": 66.1,
-        "line": 69
+        "line": 71
       },
       "title": "Tank Thordan across from the party",
       "cue": "Ancient Quaga resolves",

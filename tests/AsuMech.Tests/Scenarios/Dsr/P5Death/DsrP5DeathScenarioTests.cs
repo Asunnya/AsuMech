@@ -82,4 +82,38 @@ public class DsrP5DeathScenarioTests
             .Overrides<DsrP5DeathStateOverrides>(Pinned)
             .TeleportAt(D + 20.0f, to: new Vector2(0f, 8f))
             .ShouldKill(ActionId.CauterizeDarkscale, RegenHealer);
+
+    // OCE line H1 MT R M1 M2 C OT H2: the inner dooms M1/M2 take the south intercardinals, the inner
+    // non-dooms R/C the north ones, and the dooms are knocked north into those puddles.
+    [Test]
+    public void OceDoomsSpreadSouthAndAreKnockedNorthIntoThePuddles()
+    {
+        var checkedSpread = false;
+        var checkedAnchor = false;
+        var run = ScenarioRun.Execute(typeof(DsrP5DeathScenario), 1, 3, new ScenarioRunOptions
+        {
+            PlayerRole = CasterDps,
+            Overrides = o => Pinned((DsrP5DeathStateOverrides)o),
+            Probe = p =>
+            {
+                if (p.Crossed(D + 19f))
+                {
+                    Assert.That(p.Member(MeleeDpsA)!.Position.Z, Is.GreaterThan(10f));
+                    Assert.That(p.Member(MeleeDpsB)!.Position.Z, Is.GreaterThan(10f));
+                    Assert.That(p.Member(PhysRangedDps)!.Position.Z, Is.LessThan(-10f));
+                    Assert.That(p.Member(CasterDps)!.Position.Z, Is.LessThan(-10f));
+                    Assert.That(p.Member(MainTank)!.Position.X, Is.LessThan(-10f));
+                    checkedSpread = true;
+                }
+                if (p.Crossed(DsrP5DeathScenario.Knockback - 0.05f))
+                {
+                    Assert.That(p.Member(MeleeDpsA)!.Position.Z, Is.LessThan(0f));
+                    Assert.That(p.Member(MeleeDpsB)!.Position.Z, Is.LessThan(0f));
+                    checkedAnchor = true;
+                }
+            },
+        });
+        Assert.That(run.Passed, run.ToString());
+        Assert.That(checkedSpread && checkedAnchor, Is.True);
+    }
 }

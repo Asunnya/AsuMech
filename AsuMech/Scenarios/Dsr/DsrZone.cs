@@ -43,5 +43,8 @@ public sealed class DsrZone : IZone
     public IArenaShape Arena => new CircleArena(DsrConstants.Geometry.ThordanArenaRadius);
 
     public IReadOnlyList<WaymarkLayout> WaymarkPresets { get; } =
-        [new WaymarkLayout("DSR Phase 1", DsrConstants.Phase1Waymarks), new WaymarkLayout("NAUR", DsrConstants.NaurWaymarks)];
+        [
+            new WaymarkLayout("DSR Phase 1", DsrConstants.Phase1Waymarks), new WaymarkLayout("NAUR", DsrConstants.NaurWaymarks),
+            new WaymarkLayout("OCE P1", DsrConstants.OceP1Waymarks), new WaymarkLayout("OCE", DsrConstants.OceWaymarks),
+        ];
 }

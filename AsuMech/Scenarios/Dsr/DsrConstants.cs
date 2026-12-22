@@ -42,7 +42,29 @@ public class DsrConstants
         new(WaymarkSlot.Four, new Vector3(-12.782f, 0f, -12.875f)),
     ];
 
-    public static Vector3 Phase1Waymark(WaymarkSlot slot) => Phase1Waymarks.First(w => w.Slot == slot).Offset;
+    public static IReadOnlyList<Waymark> OceP1Waymarks =>
+    [
+        new(WaymarkSlot.A, new Vector3(-6.669f, 0f, 3.162f)),
+        new(WaymarkSlot.B, new Vector3(-3.186f, 0f, 6.708f)),
+        new(WaymarkSlot.C, new Vector3(3.22f, 0f, 6.666f)),
+        new(WaymarkSlot.D, new Vector3(6.597f, 0f, 3.18f)),
+        new(WaymarkSlot.One, new Vector3(-6.862f, 0f, -3.597f)),
+        new(WaymarkSlot.Two, new Vector3(-3.159f, 0f, -6.723f)),
+        new(WaymarkSlot.Three, new Vector3(3.2f, 0f, -6.588f)),
+        new(WaymarkSlot.Four, new Vector3(6.664f, 0f, -3.598f)),
+    ];
+
+    public static IReadOnlyList<Waymark> OceWaymarks =>
+    [
+        new(WaymarkSlot.A, new Vector3(-0.337f, 0f, -19.305f)),
+        new(WaymarkSlot.B, new Vector3(14.335f, 0f, -14.457f)),
+        new(WaymarkSlot.C, new Vector3(20.013f, 0f, -0.043f)),
+        new(WaymarkSlot.D, new Vector3(13.466f, 0f, 13.585f)),
+        new(WaymarkSlot.One, new Vector3(-0.009f, 0f, 20.12f)),
+        new(WaymarkSlot.Two, new Vector3(-14.058f, 0f, 13.995f)),
+        new(WaymarkSlot.Three, new Vector3(-20.309f, 0f, 0.098f)),
+        new(WaymarkSlot.Four, new Vector3(-14.081f, 0f, -13.803f)),
+    ];
 
     // Compass degrees: 0 = north (-Z), 90 = east (+X).
     public static Vector3 AtBearing(float bearingDegrees, float radius)

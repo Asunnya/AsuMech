@@ -1,0 +1,402 @@
+{
+  "scenario": "DsrP2ThordanScenario",
+  "strat": "OCE (PF)",
+  "sources": [
+    {
+      "label": "OCE (Materia) - Toolbox: Phase 2: Thordan",
+      "url": "https://ff14.toolboxgaming.space/?id=110786314454861&preview=1"
+    },
+    {
+      "label": "Materia Raiding - Dragonsong's Reprise",
+      "url": "https://materiaraiding.com/ultimate/dsr"
+    }
+  ],
+  "steps": [
+    {
+      "key": {
+        "cls": "DsrP2ThordanAi",
+        "time": 0.3,
+        "line": 56
+      },
+      "title": "Thordan north, party south",
+      "cue": "King Thordan appears",
+      "rule": "Stack just south of the centre while the main tank picks Thordan up to the north.",
+      "roles": {
+        "MainTank": {
+          "rule": "Hold Thordan 6m north of the centre."
+        }
+      },
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "DsrP2ThordanAi",
+        "time": 14,
+        "line": 57
+      },
+      "title": "Fan out of the Mercy cones",
+      "cue": "King Thordan appears",
+      "rule": "As Ascalon's Mercy Concealed finishes, step a few metres out of the stack so each protean gets its own lane: both healers and M2 to the west, the off tank, M1 and both ranged to the south-east.",
+      "roles": {
+        "MainTank": {
+          "rule": "Step out 7m to the north-east."
+        }
+      },
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "DsrP2ThordanAi",
+        "time": 16.2,
+        "line": 58
+      },
+      "title": "Main tank back north",
+      "cue": "Ascalon's Mercy Concealed resolves",
+      "rule": "Hold your spot while the main tank takes Thordan back to the north for Ascalon's Might.",
+      "tolerance": 2,
+      "skip": false,
+      "roles": {
+        "MainTank": {
+          "rule": "Hold Thordan 6m north of the centre."
+        }
+      }
+    },
+    {
+      "key": {
+        "cls": "DsrP2ThordanAi",
+        "time": 37.4,
+        "line": 60
+      },
+      "title": "Spread on the safe line",
+      "rule": "Spread on the safe line, the one no knight dashes along: light party 1 at the numbered end, light party 2 at the lettered end. Healers on the line at the wall, tanks in front of them, melee a little to the healer's left and ranged to the right (facing in).",
+      "roles": {
+        "MainTank": {
+          "rule": "Stand on the line in front of your healer, about 12m out."
+        },
+        "OffTank": {
+          "rule": "Stand on the line in front of your healer, about 12m out."
+        }
+      },
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "DsrP2ThordanAi",
+        "from": 45.6,
+        "to": 49.19,
+        "line": 66
+      },
+      "title": "Step into the quake ring",
+      "cue": "Lightning Storm hits you",
+      "rule": "When the quake ring that just went off has passed you, step into it, towards the centre.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "DsrP2ThordanAi",
+        "time": 45.6,
+        "line": 68
+      },
+      "title": "After Lightning Storm hits you",
+      "tolerance": 2,
+      "skip": true
+    },
+    {
+      "key": {
+        "cls": "DsrP2ThordanAi",
+        "time": 50.18,
+        "line": 69
+      },
+      "title": "After Lightning Resistance Down II on you",
+      "cue": "Lightning Resistance Down II on you",
+      "rule": "Ascalon's Mercy Concealed: step sideways out of the cone you baited, clockwise round the centre, staying inside the quake rings that already went off. If you're still out on the last ring, slide along it instead: melee clockwise, ranged counter-clockwise.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "DsrP2ThordanAi",
+        "time": 52.05,
+        "line": 70
+      },
+      "title": "Leave the outer ring",
+      "rule": "If you're still out past the last quake ring, walk straight in to about 14m from the centre once it has gone off.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "DsrP2ThordanAi",
+        "time": 53,
+        "line": 72
+      },
+      "title": "After a marker lands on you",
+      "cue": "A marker lands on you",
+      "rule": "Thordan lands where the two knights looked: treat him as north. Defamations go to the wall west, south and east of him (in party order healers, melee, ranged: first west, second south, third east); everyone else without a defamation stacks under Thordan at the wall.",
+      "roles": {
+        "MainTank": {
+          "rule": "Stand under Adelphel to pick up his tether."
+        },
+        "OffTank": {
+          "rule": "Stand under Janlenoux to pick up his tether."
+        }
+      },
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "DsrP2ThordanAi",
+        "time": 56.95,
+        "line": 73
+      },
+      "title": "Tanks take the tethers",
+      "cue": "A tether lands on another player",
+      "rule": "Tanks: take your knight's tether by stepping between the knight and the player holding it (MT Adelphel's, OT Janlenoux's).",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "DsrP2ThordanAi",
+        "time": 57.7,
+        "line": 74
+      },
+      "title": "Tanks cross the tethers to Thordan",
+      "cue": "A tether lands on you",
+      "rule": "Tanks: cross the tethers over to Thordan, MT on his left and OT on his right as seen from the centre, at the wall so the tethers point out of the arena.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "DsrP2ThordanAi",
+        "time": 62,
+        "line": 75
+      },
+      "title": "Soak the towers",
+      "cue": "the Dragon's Rage resolves",
+      "rule": "Towers: each defamation takes the tower just in front of it (west, south and east of Thordan); the three stackers take the three towers on Thordan's side, in party order from his left to his right.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "DsrP2ThordanAi",
+        "time": 68.05,
+        "line": 76
+      },
+      "title": "Tanks south and west, party north",
+      "cue": "Holy Bladedance hits you",
+      "rule": "Once the tethers are done, gather 5-8m north of the centre while the tanks hold Thordan.",
+      "roles": {
+        "MainTank": {
+          "rule": "Hold Thordan from 6m south of the centre."
+        },
+        "OffTank": {
+          "rule": "Stand 6m west of the centre."
+        }
+      },
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "DsrP2ThordanAi",
+        "time": 106.47,
+        "line": 78
+      },
+      "title": "Plunge groups on the wall",
+      "cue": "A marker lands on another player",
+      "rule": "Sword markers pick the groups: the light party with the one-sword marker goes to the wall across from the Dark Knight, the other light party to the wall behind him. If the two-sword marker is in the one-sword party, that player swaps with their partner. Stand a little round the wall in the direction the knights face.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "DsrP2ThordanAi",
+        "from": 117.39,
+        "to": 118.64,
+        "line": 80
+      },
+      "title": "Dodge into the exploded orb",
+      "cue": "Bright Flare resolves",
+      "rule": "When the orb in front of you explodes, step through it and keep going round the wall the way the knights face, still stacked with your group.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "DsrP2ThordanAi",
+        "time": 120.77,
+        "line": 82
+      },
+      "title": "Meteor pairs on the cardinals",
+      "cue": "Sacred Sever hits you",
+      "rule": "Pairs on the cardinals, 10m out: MT and phys ranged north, OT and caster south, H1 and M1 west, H2 and M2 east. The two meteors must end north or south: from east or west move clockwise to the next of those (keep going if the other meteor has it), and the same-role player there takes your old spot.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "DsrP2ThordanAi",
+        "time": 132.57,
+        "line": 83
+      },
+      "title": "Soak the first towers",
+      "cue": "Ice Resistance Down II on you",
+      "rule": "First towers: the meteor role in each pair takes the wall tower in its quadrant (the one on the cardinal first). The other takes the second wall tower if there is one, or else goes in to the nearest free middle tower clockwise. North and south meteor roles take towers straight across from each other when they can.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "DsrP2ThordanAi",
+        "time": 136.67,
+        "line": 84
+      },
+      "title": "Wait for the second towers",
+      "cue": "Ice Resistance Down II on you",
+      "rule": "Get ready for the second towers on the wall. The meteor role (not the meteors) waits at the wall on its cardinal; the other role waits at the wall on its cardinal if it soaked a wall tower, or just off the centre towards the intercardinal clockwise of its cardinal if it soaked a middle one.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "DsrP2ThordanAi",
+        "from": 137.02,
+        "to": 144.15001,
+        "line": 89
+      },
+      "title": "Meteors sweep clockwise",
+      "cue": "Ice Resistance Down II on you",
+      "rule": "Meteors: drop your puddles walking clockwise along the wall from your tower, about a third of the way round, keeping them spaced out.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "DsrP2ThordanAi",
+        "time": 138.87,
+        "line": 85
+      },
+      "title": "Line up for the knockback",
+      "cue": "Ice Resistance Down II on you",
+      "rule": "Once the ice fades, the non-meteor role lines up for the intercardinal tower clockwise of its cardinal: at the wall if you're out there (knockback immunity on Conviction), or just off the centre to ride the knockback out into it.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "DsrP2ThordanAi",
+        "time": 145.58,
+        "line": 91
+      },
+      "title": "Meteors to the opposite cardinal",
+      "cue": "holy comet appears",
+      "rule": "Meteors: finish at the wall on the cardinal opposite where you started, and take that tower.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "DsrP2ThordanAi",
+        "time": 148.47,
+        "line": 92
+      },
+      "title": "After Conviction resolves",
+      "tolerance": 2.5,
+      "skip": true
+    },
+    {
+      "key": {
+        "cls": "DsrP2ThordanAi",
+        "time": 150.67,
+        "line": 94
+      },
+      "title": "Stack for Ultimate End",
+      "cue": "Conviction resolves",
+      "rule": "Thordan drops at the north wall: stack in a short line 4m north of the centre, well in front of him.",
+      "roles": {
+        "MainTank": {
+          "rule": "Pick Thordan up 13m north of the centre."
+        }
+      },
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "DsrP2ThordanAi",
+        "time": 177.42,
+        "line": 95
+      },
+      "title": "Stack behind Thordan",
+      "cue": "Broad Swing cast starts",
+      "rule": "Stack right behind Thordan as Broad Swing starts.",
+      "tolerance": 1.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "DsrP2ThordanAi",
+        "time": 181.12,
+        "line": 96
+      },
+      "title": "Dodge into the first slash",
+      "cue": "Broad Swing resolves",
+      "rule": "Thordan's first slash is left or right: as soon as it lands, move with the group into the side it just hit, staying close to him.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "DsrP2ThordanAi",
+        "time": 185.82,
+        "line": 97
+      },
+      "title": "Stack behind Thordan again",
+      "cue": "Broad Swing cast starts",
+      "rule": "Stack right behind Thordan again as the second Broad Swing starts.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "DsrP2ThordanAi",
+        "time": 189.52,
+        "line": 98
+      },
+      "title": "Dodge into the first slash again",
+      "cue": "Broad Swing resolves",
+      "rule": "Again, as soon as the first slash lands, move with the group into the side it just hit.",
+      "tolerance": 2,
+      "skip": false
+    }
+  ],
+  "toolbox": {
+    "planId": "110786314454861",
+    "roleMap": {
+      "OffTank": "tank1",
+      "MainTank": "tank2",
+      "RegenHealer": "healer1",
+      "ShieldHealer": "healer2",
+      "MeleeDpsA": "dps1",
+      "CasterDps": "dps2",
+      "MeleeDpsB": "dps4",
+      "PhysRangedDps": "dps3"
+    },
+    "steps": {
+      "DsrP2ThordanAi@16.2": 1,
+      "DsrP2ThordanAi@177.42": 29,
+      "DsrP2ThordanAi@185.82": 31
+    },
+    "exampleSeed": 7,
+    "residual": 1.974274
+  },
+  "draft": true
+}

@@ -9,9 +9,11 @@ using static AsuMech.Scenarios.Dsr.DsrConstants;
 
 namespace AsuMech.Scenarios.Dsr.P4Eyes;
 
-public sealed class DsrP4EyesAi : IScenarioAi<DsrP4EyesState>
+public sealed class DsrP4EyesAi(bool oce = false) : IScenarioAi<DsrP4EyesState>, IDsrStrat
 {
-    public string Name => "NA PF (snake swaps)";
+    public string Name => oce ? "OCE (snake swaps)" : "NA PF (snake swaps)";
+
+    public DsrWaymarks Waymarks => oce ? DsrWaymarks.Oce : DsrWaymarks.Naur;
 
     public enum Corner { NorthWest, SouthWest, SouthEast, NorthEast }
 
@@ -19,6 +21,7 @@ public sealed class DsrP4EyesAi : IScenarioAi<DsrP4EyesState>
     private static readonly Vector2 AlphinaudStack = new(0f, 8.8f);
     private static readonly Vector2 Estinien = Vector2.Zero;
     private static readonly Vector2 BlueEye = new(-10f, 0f);
+    private static readonly Vector2 OffTankOnTheBlueEye = new(-5f, 0f);
     private static readonly PartyRole[] Swappers = [PartyRole.MainTank, PartyRole.OffTank, PartyRole.MeleeDpsA, PartyRole.MeleeDpsB];
     private static readonly Corner[] GroupOneSnake = [Corner.NorthWest, Corner.SouthWest, Corner.SouthEast, Corner.NorthEast];
     private static readonly Corner[] GroupTwoSnake = [Corner.NorthEast, Corner.SouthEast, Corner.SouthWest, Corner.NorthWest];
@@ -98,6 +101,11 @@ public sealed class DsrP4EyesAi : IScenarioAi<DsrP4EyesState>
 
         ai.Move(0.3f, () => AiMove.Create(Stacked(AlphinaudStack)).NaturalOrder());
         ai.Move(18.0f, () => AiMove.Create(SupportsToRedEyeDpsToBlueEye()).NaturalOrder(), jitter: 0f);
+        if (oce)
+        {
+            ai.Move(18.0f, () => AiMove.Single(PartyRole.OffTank, OffTankOnTheBlueEye), jitter: 0f);
+            ai.Move(26.0f, () => AiMove.Single(PartyRole.OffTank, EyeSpread[PartyRole.OffTank]), jitter: 0f);
+        }
         Every(ai, 35.5f, 40.5f, TradeWrongColoursOnEstinienThenPreposition);
         Every(ai, 41.2f, 46.5f, MeleeHandRedToRangedAfterGildedPop);
         Every(ai, 47.0f, 58.5f, RangedToBoxCornersAfterAzurePop);

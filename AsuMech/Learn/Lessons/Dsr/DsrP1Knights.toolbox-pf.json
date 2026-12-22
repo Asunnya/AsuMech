@@ -12,7 +12,7 @@
       "key": {
         "cls": "DsrP1KnightsAi",
         "time": 0.3,
-        "line": 41
+        "line": 49
       },
       "title": "After Ser Grinnaux appears",
       "cue": "Ser Grinnaux appears",
@@ -44,7 +44,7 @@
       "key": {
         "cls": "DsrP1KnightsAi",
         "time": 16.4,
-        "line": 43
+        "line": 51
       },
       "title": "After a tether lands on you",
       "cue": "A tether lands on you",
@@ -64,7 +64,7 @@
       "key": {
         "cls": "DsrP1KnightsAi",
         "time": 25,
-        "line": 44
+        "line": 52
       },
       "title": "After Holy Bladedance hits you",
       "cue": "Holy Bladedance hits you",
@@ -96,7 +96,7 @@
       "key": {
         "cls": "DsrP1KnightsAi",
         "time": 35,
-        "line": 46
+        "line": 54
       },
       "title": "First Slash: markers take 2, 3, 1, 4",
       "cue": "Hyperdimensional Slash markers appear",
@@ -108,7 +108,7 @@
       "key": {
         "cls": "DsrP1KnightsAi",
         "time": 41.2,
-        "line": 47
+        "line": 55
       },
       "title": "Second Slash: markers take B, C, A, D",
       "cue": "Hyperdimensional Slash resolves and the other four are marked",
@@ -120,7 +120,7 @@
       "key": {
         "cls": "DsrP1KnightsAi",
         "time": 48.6,
-        "line": 48
+        "line": 56
       },
       "title": "After Hyperdimensional Slash hits you",
       "cue": "Hyperdimensional Slash hits you",
@@ -152,7 +152,7 @@
       "key": {
         "cls": "DsrP1KnightsAi",
         "time": 50.9,
-        "line": 49
+        "line": 57
       },
       "title": "Stack opposite Adelphel",
       "cue": "Adelphel lands at the edge",
@@ -164,7 +164,7 @@
       "key": {
         "cls": "DsrP1KnightsAi",
         "time": 59.2,
-        "line": 50
+        "line": 58
       },
       "title": "Hide in the quadrant Adelphel never crosses",
       "cue": "Shining Blade dashes start",
@@ -176,7 +176,7 @@
       "key": {
         "cls": "DsrP1KnightsAi",
         "time": 66,
-        "line": 52
+        "line": 60
       },
       "title": "After Execution hits you",
       "cue": "Execution hits you",
@@ -208,7 +208,7 @@
       "key": {
         "cls": "DsrP1KnightsAi",
         "time": 77.2,
-        "line": 54
+        "line": 62
       },
       "title": "After Heavensflame cast starts",
       "cue": "Heavensflame cast starts",
@@ -220,7 +220,7 @@
       "key": {
         "cls": "DsrP1KnightsAi",
         "time": 85.6,
-        "line": 55
+        "line": 63
       },
       "title": "After Heavensflame hits you",
       "cue": "Heavensflame hits you",
@@ -252,7 +252,7 @@
       "key": {
         "cls": "DsrP1KnightsAi",
         "time": 95.4,
-        "line": 56
+        "line": 64
       },
       "title": "Empty or Full Dimension",
       "cue": "Grinnaux casts Empty or Full Dimension",
@@ -264,7 +264,7 @@
       "key": {
         "cls": "DsrP1KnightsAi",
         "time": 100.4,
-        "line": 57
+        "line": 65
       },
       "title": "After Holiest of Holy resolves",
       "cue": "Holiest of Holy resolves",
@@ -296,7 +296,7 @@
       "key": {
         "cls": "DsrP1KnightsAi",
         "time": 109.5,
-        "line": 59
+        "line": 67
       },
       "title": "After Holiest Hallowing cast starts",
       "cue": "Holiest Hallowing cast starts",
@@ -309,7 +309,7 @@
         "cls": "DsrP1KnightsAi",
         "from": 125.16,
         "to": 140.27,
-        "line": 65
+        "line": 73
       },
       "title": "After Shockwave resolves",
       "cue": "Shockwave resolves",
@@ -322,7 +322,7 @@
         "cls": "DsrP1KnightsAi",
         "from": 128.56,
         "to": 143.67,
-        "line": 66
+        "line": 74
       },
       "title": "After Brightwing hits you",
       "cue": "Brightwing hits you",
@@ -335,7 +335,7 @@
         "cls": "DsrP1KnightsAi",
         "from": 133.86,
         "to": 148.97,
-        "line": 67
+        "line": 75
       },
       "title": "After Light Resistance Down on you",
       "cue": "Light Resistance Down on you",
@@ -347,7 +347,7 @@
       "key": {
         "cls": "DsrP1KnightsAi",
         "time": 149,
-        "line": 69
+        "line": 77
       },
       "title": "After Light Resistance Down on you",
       "cue": "Light Resistance Down on you",

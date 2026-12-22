@@ -133,4 +133,45 @@ public class DsrP6CauterizeScenarioTests
             .Overrides<DsrP6DoubleDragonsStateOverrides>(Pinned)
             .TeleportAt(153.6f, to: new Vector2(9f, -8f))
             .ShouldKill(ActionId.CauterizeHraesvelgr, ShieldHealer);
+
+    // OCE runs the static second Wyrmsbreath mirrored by role: H2, the caster and M2 north, H1, R and M1
+    // south; both tanks invuln Cauterize and the ranged takes the last Vow.
+    [Test]
+    public void OceStaticSecondWyrmsbreathTankInvulnsAndRangedTakesTheLastVow()
+    {
+        var checkedSpots = false;
+        var checkedInvuln = false;
+        var run = ScenarioRun.Execute(typeof(DsrP6CauterizeScenario), 2, 3, new ScenarioRunOptions
+        {
+            PlayerRole = CasterDps,
+            Overrides = o => Pinned((DsrP6DoubleDragonsStateOverrides)o),
+            Probe = p =>
+            {
+                if (p.Crossed(DsrP6DoubleDragonsScenario.SecondBreathsLand - 0.05f))
+                {
+                    var expected = new Dictionary<PartyRole, Vector2>
+                    {
+                        [ShieldHealer] = new(0f, -19.5f), [CasterDps] = new(7.6f, -17.8f), [MeleeDpsB] = new(2.1f, -9.3f),
+                        [RegenHealer] = new(0.1f, 19f), [PhysRangedDps] = new(-7.5f, 18f), [MeleeDpsA] = new(-2.75f, 9.7f),
+                    };
+                    foreach (var (role, at) in expected)
+                    {
+                        var pos = p.Member(role)!.Position;
+                        Assert.That(Vector2.Distance(new Vector2(pos.X, pos.Z), at), Is.LessThan(0.6f), role.ToString());
+                    }
+                    checkedSpots = true;
+                }
+                if (p.Crossed(DsrP6DoubleDragonsScenario.CauterizeLands - 0.05f))
+                {
+                    Assert.That(AsuMech.Scenarios.Legacy.DamageSolver.IsInvulnerable(p.Member(MainTank)!), Is.True);
+                    Assert.That(AsuMech.Scenarios.Legacy.DamageSolver.IsInvulnerable(p.Member(OffTank)!), Is.True);
+                    checkedInvuln = true;
+                }
+                if (p.Crossed(DsrP6DoubleDragonsScenario.VowPasses[3] + 0.5f))
+                    Assert.That(p.Member(PhysRangedDps)!.HasStatus(StatusId.MortalVow), Is.True);
+            },
+        });
+        Assert.That(run.Passed, run.ToString());
+        Assert.That(checkedSpots && checkedInvuln, Is.True);
+    }
 }

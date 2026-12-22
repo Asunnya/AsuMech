@@ -30,7 +30,7 @@ public sealed class DsrP2ThordanScenario : ISectionedScenario
     public IPhase Phase => DsrZone.Thordan;
     public float BgmSecondsAtStart => meteorsOnly ? MeteorsStart : 0f;
 
-    public IReadOnlyList<IScenarioAi> AiStrats => [new DsrP2ThordanAi()];
+    public IReadOnlyList<IScenarioAi> AiStrats => [new DsrP2ThordanAi(), new DsrP2ThordanAi(oce: true)];
 
     public IReadOnlyList<ScenarioSection> Sections { get; } =
     [
@@ -124,6 +124,7 @@ public sealed class DsrP2ThordanScenario : ISectionedScenario
     private const float EffectCarrierLinger = 3f;
 
     private SimWorld world = null!;
+    private DsrWaymarks waymarks = DsrWaymarks.Naur;
     private SimParty party = null!;
     private DamageSolver damage = null!;
     private DsrP2ThordanState state = null!;
@@ -158,6 +159,7 @@ public sealed class DsrP2ThordanScenario : ISectionedScenario
     public void Run(SimWorld worldParam, int? selectedAi)
     {
         world = worldParam;
+        waymarks = DsrWaymarks.Of(AiStrats, selectedAi);
         party = world.Party;
         damage = new DamageSolver(party);
         damage.SetMitigableStatuses(DamageType.TankBuster, SlashingDownMitigation, StatusId.SlashingResistanceDown);
@@ -183,7 +185,7 @@ public sealed class DsrP2ThordanScenario : ISectionedScenario
             ((IScenarioAi<DsrP2ThordanState>)AiStrats[idx]).Run(state, world);
 
         world.Events.Add(0f, () => world.EnforceArenaBoundary(Geometry.ThordanArenaRadius, "Touched the death wall"));
-        world.Events.Add(0f, () => world.PlaceWaymarks(NaurWaymarks));
+        world.Events.Add(0f, () => world.PlaceWaymarks(waymarks.Arena));
         world.Events.Add(0f, () => world.Map.DirectorUpdate(ArenaDirector.Layout, 0U, ArenaDirector.ThordanLayout));
         world.Events.Add(0f, () => world.Map.DirectorUpdate(ArenaDirector.MapChange, ArenaDirector.ThordanMap));
         world.Events.Add(0f, () => world.Map.DirectorUpdate(ArenaDirector.Music, ArenaDirector.ThordanMusic));
@@ -393,7 +395,7 @@ public sealed class DsrP2ThordanScenario : ISectionedScenario
         world.Events.Add(MeteorsEnd, DespawnAll);
         world.Events.KeepWindow(MeteorsStart, MeteorsEnd);
         world.Events.Add(0f, () => world.EnforceArenaBoundary(Geometry.ThordanArenaRadius, "Touched the death wall"));
-        world.Events.Add(0f, () => world.PlaceWaymarks(NaurWaymarks));
+        world.Events.Add(0f, () => world.PlaceWaymarks(waymarks.Arena));
         world.Events.Add(0f, () => world.Map.DirectorUpdate(ArenaDirector.Layout, 0U, ArenaDirector.SanctityLayout));
         world.Events.Add(0f, KnightsAlreadyPlacedForTheMeteors);
     }

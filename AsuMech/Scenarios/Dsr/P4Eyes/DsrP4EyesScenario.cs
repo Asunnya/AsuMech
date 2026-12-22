@@ -20,7 +20,7 @@ public sealed class DsrP4EyesScenario : IScenario
     public string Name => "The Eyes";
     public IPhase Phase => DsrZone.Eyes;
 
-    public IReadOnlyList<IScenarioAi> AiStrats => [new DsrP4EyesAi()];
+    public IReadOnlyList<IScenarioAi> AiStrats => [new DsrP4EyesAi(), new DsrP4EyesAi(oce: true)];
 
     private readonly DsrP4EyesStateOverrides overrides = new();
     public object SettingsOverrides => overrides;
@@ -58,6 +58,7 @@ public sealed class DsrP4EyesScenario : IScenario
     public static readonly float[] DiveTimes = [59.87f, 65.00f, 70.13f, 75.22f];
 
     private SimWorld world = null!;
+    private DsrWaymarks waymarks = DsrWaymarks.Naur;
     private SimParty party = null!;
     private DamageSolver damage = null!;
     private DsrP4EyesState state = null!;
@@ -87,6 +88,7 @@ public sealed class DsrP4EyesScenario : IScenario
     public void Run(SimWorld worldParam, int? selectedAi)
     {
         world = worldParam;
+        waymarks = DsrWaymarks.Of(AiStrats, selectedAi);
         party = world.Party;
         damage = new DamageSolver(party);
         state = new DsrP4EyesState(world.Rng, overrides);
@@ -100,7 +102,7 @@ public sealed class DsrP4EyesScenario : IScenario
             ((IScenarioAi<DsrP4EyesState>)AiStrats[idx]).Run(state, world);
 
         world.Events.Add(0f, () => world.EnforceArenaBoundary(Geometry.ThordanArenaRadius, "Touched the death wall"));
-        world.Events.Add(0f, () => world.PlaceWaymarks(NaurWaymarks));
+        world.Events.Add(0f, () => world.PlaceWaymarks(waymarks.Arena));
         world.Events.Add(0f, SpawnWaitingDivers);
         world.Events.Add(0.07f, () => world.Map.DirectorUpdate(ArenaDirector.Layout, 0U, ArenaDirector.EyesLayout));
         world.Events.Add(0.10f, () => world.Map.DirectorUpdate(ArenaDirector.MapChange, ArenaDirector.KnightsMap));

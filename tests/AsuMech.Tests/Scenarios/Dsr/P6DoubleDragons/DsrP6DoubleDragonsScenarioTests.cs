@@ -332,4 +332,38 @@ public class DsrP6DoubleDragonsScenarioTests
             .Overrides<DsrP6DoubleDragonsStateOverrides>(Pinned)
             .TeleportAt(92.5f, to: new Vector2(4f, -2.5f))
             .ShouldKill(ActionId.EntangledFlames, CasterDps);
+
+    // OCE anchors H1, M1 and the caster; M2, R and H2 adjust. Fire on M1, H1 and the caster, so R joins H1
+    // west and H2 the caster east. At the Vow the DPS go to the edges and the supports hold the middle.
+    [Test]
+    public void OceAnchorsHealerOneMeleeOneAndCasterThenDpsTakeTheEdgesForTheVow()
+    {
+        var checkedPairs = false;
+        var checkedVow = false;
+        var run = ScenarioRun.Execute(typeof(DsrP6DoubleDragonsScenario), 2, 3, new ScenarioRunOptions
+        {
+            Overrides = o => Pinned((DsrP6DoubleDragonsStateOverrides)o),
+            Probe = p =>
+            {
+                if (p.Crossed(DsrP6DoubleDragonsScenario.BreathsLand - 0.05f))
+                {
+                    Assert.That(p.Member(RegenHealer)!.Position.X, Is.LessThan(-3f));
+                    Assert.That(p.Member(PhysRangedDps)!.Position.X, Is.LessThan(-3f));
+                    Assert.That(p.Member(CasterDps)!.Position.X, Is.GreaterThan(3f));
+                    Assert.That(p.Member(ShieldHealer)!.Position.X, Is.GreaterThan(3f));
+                    checkedPairs = true;
+                }
+                if (p.Crossed(DsrP6DoubleDragonsScenario.VowApplied - 0.05f))
+                {
+                    foreach (var dps in new[] { MeleeDpsA, MeleeDpsB, PhysRangedDps, CasterDps })
+                        Assert.That(new Vector2(p.Member(dps)!.Position.X, p.Member(dps)!.Position.Z).Length(), Is.GreaterThan(14f), dps.ToString());
+                    foreach (var support in new[] { MainTank, OffTank, RegenHealer, ShieldHealer })
+                        Assert.That(MathF.Abs(p.Member(support)!.Position.X), Is.LessThan(3f), support.ToString());
+                    checkedVow = true;
+                }
+            },
+        });
+        Assert.That(run.Passed, run.ToString());
+        Assert.That(checkedPairs && checkedVow, Is.True);
+    }
 }

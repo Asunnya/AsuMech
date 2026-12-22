@@ -25,7 +25,7 @@ public sealed class DsrP1KnightsScenario : IScenario
     public string Name => "Knights";
     public IPhase Phase => DsrZone.Knights;
 
-    public IReadOnlyList<IScenarioAi> AiStrats => [new DsrP1KnightsAi()];
+    public IReadOnlyList<IScenarioAi> AiStrats => [new DsrP1KnightsAi(), new DsrP1KnightsAi(oce: true)];
 
     private const float HoliestOfHolyDamage = 0.55f;
     private const float InvulnSeconds = 10f;
@@ -78,6 +78,7 @@ public sealed class DsrP1KnightsScenario : IScenario
 
 
     private SimWorld world = null!;
+    private DsrWaymarks waymarks = DsrWaymarks.Naur;
     private SimParty party = null!;
     private DamageSolver damage = null!;
     private DsrP1KnightsState state = null!;
@@ -107,6 +108,7 @@ public sealed class DsrP1KnightsScenario : IScenario
     public void Run(SimWorld worldParam, int? selectedAi)
     {
         world = worldParam;
+        waymarks = DsrWaymarks.Of(AiStrats, selectedAi);
         party = world.Party;
         damage = new DamageSolver(party);
         state = new DsrP1KnightsState(world.Rng);
@@ -117,6 +119,7 @@ public sealed class DsrP1KnightsScenario : IScenario
         chainBurned.Clear();
         portalsOpen = false;
         shieldBashLocked = false;
+        shieldBashTank = null;
         prisonActive = false;
         hallowingCast = 0;
         hallowingInterrupted = false;
@@ -132,6 +135,7 @@ public sealed class DsrP1KnightsScenario : IScenario
             ((IScenarioAi<DsrP1KnightsState>)AiStrats[idx]).Run(state, world);
 
         world.Events.Add(0f, () => world.EnforceArenaBoundary(new SquareArena(Geometry.ArenaHalfWidth), "Touched the arena wall"));
+        world.Events.Add(0f, () => world.PlaceWaymarks(waymarks.Knights));
         world.Events.Add(0f, () => world.Map.DirectorUpdate(ArenaDirector.Layout, 0U, ArenaDirector.KnightsLayout));
         world.Events.Add(0f, () => world.Map.DirectorUpdate(ArenaDirector.MapChange, ArenaDirector.KnightsMap));
         world.Events.Add(0f, SpawnKnights);
@@ -220,7 +224,7 @@ public sealed class DsrP1KnightsScenario : IScenario
         world.Events.Add(148.31f, () => Raidwide(charibert, ActionId.PureOfHeart, PureOfHeartDamage));
         world.Events.Add(149.40f, KnightsDepart);
         world.Events.Add(151.38f, ThordanArrives);
-        world.Events.Add(151.38f, () => world.PlaceWaymarks(NaurWaymarks));
+        world.Events.Add(151.38f, () => world.PlaceWaymarks(waymarks.Arena));
         world.Events.Add(151.38f, () => world.EnforceArenaBoundary(Geometry.ThordanArenaRadius, "Touched the death wall"));
         world.Events.Add(151.51f, () => world.Map.DirectorUpdate(ArenaDirector.Layout, 0U, ArenaDirector.ThordanLayout));
         world.Events.Add(151.51f, () => world.Map.DirectorUpdate(ArenaDirector.MapChange, ArenaDirector.ThordanMap));
@@ -230,8 +234,8 @@ public sealed class DsrP1KnightsScenario : IScenario
 
     public void Tick(float delta, float elapsed)
     {
-        if (grinnaux is { Targetable: true, IsMoving: false, IsCasting: false } boss && party.Get(PartyRole.OffTank) is { } offTank && offTank.IsAlive())
-            boss.Face(offTank);
+        if (grinnaux is { Targetable: true, IsMoving: false, IsCasting: false } boss && party.Get(GrinnauxTank) is { } grinnauxTank && grinnauxTank.IsAlive())
+            boss.Face(grinnauxTank);
         LockShieldBashOnTank();
         if (portalsOpen) TetherToPortals();
         BreakStretchedChains();
@@ -323,10 +327,20 @@ public sealed class DsrP1KnightsScenario : IScenario
         if (adelphel == null || state.ShieldBashTether?.B is not { } holder) return;
         PlayEffect(adelphel, ActionId.HolyShieldBash, 2.1f, RotationTowards(adelphel.Position, holder.Position), holder.GameObjectId);
         holder.AddStatus(StatusId.DownForTheCount, 5.96f);
-        if (holder is ISimPartyMember { Role: PartyRole.MainTank or PartyRole.OffTank } && party.IsBotDriven(holder))
-            DamageSolver.GiveBotInvuln(holder, InvulnSeconds);
+        if (holder is ISimPartyMember { Role: PartyRole.MainTank or PartyRole.OffTank } tank)
+        {
+            shieldBashTank = tank.Role;
+            if (party.IsBotDriven(holder)) DamageSolver.GiveBotInvuln(holder, InvulnSeconds);
+        }
         state.ShieldBashTether.Despawn();
     }
+
+    // Adelphel's tank is the one not on the Holy Shield Bash: Execution and the interrupts go to him.
+    private PartyRole? shieldBashTank;
+
+    private PartyRole AdelphelTank => shieldBashTank == PartyRole.MainTank ? PartyRole.OffTank : PartyRole.MainTank;
+
+    private PartyRole GrinnauxTank => AdelphelTank == PartyRole.MainTank ? PartyRole.OffTank : PartyRole.MainTank;
 
     private void ResolveHolyBladedance()
     {
@@ -576,7 +590,7 @@ public sealed class DsrP1KnightsScenario : IScenario
 
     private void ResolveExecution()
     {
-        if (adelphel == null || party.Get(PartyRole.MainTank) is not { } target) return;
+        if (adelphel == null || party.Get(AdelphelTank) is not { } target) return;
         var at = target.Position;
         adelphel.SetPosition(new Placement(at, adelphel.Rotation));
         PlayEffect(adelphel, ActionId.Execution, 2.1f, target: target.GameObjectId, at: at);
@@ -600,7 +614,7 @@ public sealed class DsrP1KnightsScenario : IScenario
         hallowingInterrupted = false;
         hallowingCasting = true;
         adelphel.NativeCast(ActionId.HoliestHallowing, ActionType.Action, 0f, HallowingCastSeconds, true, targetId: grinnaux.GameObjectId);
-        var assigned = DsrP1KnightsState.HallowingInterrupters[Math.Min(index, DsrP1KnightsState.HallowingInterrupters.Count - 1)];
+        var assigned = index == 1 ? DsrP1KnightsState.SecondHallowingInterrupter : AdelphelTank;
         world.Events.Add(BotInterruptDelay, () =>
         {
             if (party.Get(assigned) is { } member && member.IsAlive() && party.IsBotDriven(member)) InterruptHallowing();

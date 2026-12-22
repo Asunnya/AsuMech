@@ -30,7 +30,7 @@ public sealed class DsrP6DoubleDragonsScenario : IScenario
     public IPhase Phase => DsrZone.DoubleDragons;
 
     public IReadOnlyList<IScenarioAi> AiStrats =>
-        [new DsrP6DoubleDragonsAi(DsrP6DoubleDragonsAi.Layout.NaPf), new DsrP6DoubleDragonsAi(DsrP6DoubleDragonsAi.Layout.Lpdu)];
+        [new DsrP6DoubleDragonsAi(DsrP6DoubleDragonsAi.Layout.NaPf), new DsrP6DoubleDragonsAi(DsrP6DoubleDragonsAi.Layout.Lpdu), new DsrP6DoubleDragonsAi(DsrP6DoubleDragonsAi.Layout.Oce)];
 
     private readonly DsrP6DoubleDragonsStateOverrides overrides = new();
     public object SettingsOverrides => overrides;
@@ -140,6 +140,7 @@ public sealed class DsrP6DoubleDragonsScenario : IScenario
     private const float DiveOutOfSight = 2f;
 
     private SimWorld world = null!;
+    private DsrWaymarks waymarks = DsrWaymarks.Naur;
     private SimParty party = null!;
     private DamageSolver damage = null!;
     private DsrP6DoubleDragonsState state = null!;
@@ -171,6 +172,7 @@ public sealed class DsrP6DoubleDragonsScenario : IScenario
     public void Run(SimWorld worldParam, int? selectedAi)
     {
         world = worldParam;
+        waymarks = DsrWaymarks.Of(AiStrats, selectedAi);
         party = world.Party;
         damage = new DamageSolver(party);
         state = new DsrP6DoubleDragonsState(world.Rng, overrides);
@@ -188,7 +190,7 @@ public sealed class DsrP6DoubleDragonsScenario : IScenario
             ((IScenarioAi<DsrP6DoubleDragonsState>)AiStrats[idx]).Run(state, world);
 
         world.Events.Add(0f, () => world.EnforceArenaBoundary(new SquareArena(Geometry.ArenaHalfWidth), "Touched the arena wall"));
-        world.Events.Add(0f, () => world.PlaceWaymarks(NaurWaymarks));
+        world.Events.Add(0f, () => world.PlaceWaymarks(waymarks.Arena));
         world.Events.Add(0f, SpawnDragons);
         world.Events.Add(0f, FillHelperPool);
         world.Events.Add(0.21f, () => world.Map.DirectorUpdate(ArenaDirector.Layout, 1U, ArenaDirector.DoubleDragonsLayout));
@@ -296,7 +298,7 @@ public sealed class DsrP6DoubleDragonsScenario : IScenario
         startsAt = world.Continued ? ContinuedHalfStart : SecondHalfStart;
         world.Events.KeepWindow(startsAt, SecondHalfEnd);
         world.Events.Add(0f, () => world.EnforceArenaBoundary(new SquareArena(Geometry.ArenaHalfWidth), "Touched the arena wall"));
-        world.Events.Add(0f, () => world.PlaceWaymarks(NaurWaymarks));
+        world.Events.Add(0f, () => world.PlaceWaymarks(waymarks.Arena));
         world.Events.Add(0f, () => world.Map.DirectorUpdate(ArenaDirector.Layout, 1U, ArenaDirector.DoubleDragonsLayout));
         world.Events.Add(0f, () => world.Map.DirectorUpdate(ArenaDirector.MapChange, ArenaDirector.KnightsMap));
         world.Events.Add(0f, FillHelperPool);

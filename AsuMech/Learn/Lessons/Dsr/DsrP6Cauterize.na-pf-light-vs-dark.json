@@ -4,7 +4,7 @@
   "sources": [
     {
       "label": "NAUR - Toolbox: Double Dragon",
-      "url": "https://ff14.toolboxgaming.space/?id=426762112878561\u0026preview=1"
+      "url": "https://ff14.toolboxgaming.space/?id=426762112878561&preview=1"
     }
   ],
   "steps": [
@@ -12,7 +12,7 @@
       "key": {
         "cls": "DsrP6DoubleDragonsAi",
         "time": 99.3,
-        "line": 79
+        "line": 99
       },
       "title": "After Mortal Atonement on you",
       "cue": "Mortal Atonement on you",
@@ -24,7 +24,7 @@
       "key": {
         "cls": "DsrP6DoubleDragonsAi",
         "time": 101.770004,
-        "line": 80
+        "line": 100
       },
       "title": "After Mortal Atonement on you",
       "cue": "Mortal Atonement on you",
@@ -50,7 +50,7 @@
       "key": {
         "cls": "DsrP6DoubleDragonsAi",
         "time": 110.159996,
-        "line": 81
+        "line": 101
       },
       "title": "After Akh Afah hits you",
       "cue": "Akh Afah hits you",
@@ -62,11 +62,11 @@
       "key": {
         "cls": "DsrP6DoubleDragonsAi",
         "time": 116.4,
-        "line": 82
+        "line": 102
       },
       "title": "Hallowed Wings 2: tanks take the plumes",
       "cue": "Nidhogg casts Hot Wing or Hot Tail",
-      "rule": "Stay in the half Hraesvelgr\u0027s wing leaves safe: near the middle line for Hot Wing, 13m out for Hot Tail. With Hraesvelgr\u0027s head down the party goes to the west wall; with his head up, to the east wall.",
+      "rule": "Stay in the half Hraesvelgr's wing leaves safe: near the middle line for Hot Wing, 13m out for Hot Tail. With Hraesvelgr's head down the party goes to the west wall; with his head up, to the east wall.",
       "roles": {
         "MainTank": {
           "rule": "Take a plume at the wall: the east wall next to Hraesvelgr when his head is down, the west wall when it is up."
@@ -82,7 +82,7 @@
       "key": {
         "cls": "DsrP6DoubleDragonsAi",
         "time": 123.119995,
-        "line": 83
+        "line": 103
       },
       "title": "Pass Mortal Vow to the next melee",
       "cue": "Hallowed Plume hits you",
@@ -105,7 +105,7 @@
       "key": {
         "cls": "DsrP6DoubleDragonsAi",
         "time": 131.45999,
-        "line": 84
+        "line": 104
       },
       "title": "After Mortal Atonement on you",
       "cue": "Mortal Atonement on you",
@@ -117,7 +117,7 @@
       "key": {
         "cls": "DsrP6DoubleDragonsAi",
         "time": 135.4,
-        "line": 85
+        "line": 105
       },
       "title": "Second Wyrmsbreath: fixed spots",
       "cue": "Mortal Atonement on you",
@@ -149,7 +149,7 @@
       "key": {
         "cls": "DsrP6DoubleDragonsAi",
         "time": 142.67,
-        "line": 86
+        "line": 106
       },
       "title": "After Ice Breath hits you",
       "cue": "Ice Breath hits you",
@@ -181,11 +181,11 @@
       "key": {
         "cls": "DsrP6DoubleDragonsAi",
         "time": 149.8,
-        "line": 87
+        "line": 107
       },
-      "title": "Cauterize: stand in the other dragon\u0027s lane",
+      "title": "Cauterize: stand in the other dragon's lane",
       "cue": "Cauterize cast starts",
-      "rule": "Nidhogg and Hraesvelgr dive down the two north lanes. If Hraesvelgr\u0027s tether hit you, stand in Nidhogg\u0027s lane; if Nidhogg\u0027s hit you, stand in Hraesvelgr\u0027s lane, 8m north of the centre.",
+      "rule": "Nidhogg and Hraesvelgr dive down the two north lanes. If Hraesvelgr's tether hit you, stand in Nidhogg's lane; if Nidhogg's hit you, stand in Hraesvelgr's lane, 8m north of the centre.",
       "roles": {
         "MainTank": {
           "rule": "Go to the north wall."
@@ -201,7 +201,7 @@
       "key": {
         "cls": "DsrP6DoubleDragonsAi",
         "time": 155.09999,
-        "line": 88
+        "line": 109
       },
       "title": "After Frostbite on you",
       "cue": "Frostbite on you",
@@ -213,7 +213,7 @@
       "key": {
         "cls": "DsrP6DoubleDragonsAi",
         "time": 162.34,
-        "line": 89
+        "line": 110
       },
       "title": "After Frostbite on you",
       "cue": "Frostbite on you",
@@ -230,7 +230,7 @@
       "key": {
         "cls": "DsrP6DoubleDragonsAi",
         "time": 165.5,
-        "line": 90
+        "line": 111
       },
       "title": "After Mortal Vow hits you",
       "cue": "Mortal Vow hits you",

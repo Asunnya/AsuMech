@@ -10,13 +10,17 @@ using static AsuMech.Scenarios.Dsr.DsrConstants;
 
 namespace AsuMech.Scenarios.Dsr.P5Death;
 
-public sealed class DsrP5DeathAi : IScenarioAi<DsrP5DeathState>
+public sealed class DsrP5DeathAi(bool oce = false) : IScenarioAi<DsrP5DeathState>, IDsrStrat
 {
-    public string Name => "NAUR (conga, dooms anchor)";
+    public string Name => oce ? "OCE (conga, dooms south)" : "NAUR (conga, dooms anchor)";
+
+    public DsrWaymarks Waymarks => oce ? DsrWaymarks.Oce : DsrWaymarks.Naur;
 
     private const float D = DsrP5DeathScenario.Death;
     private static readonly PartyRole[] RoleCongaLine =
         [PartyRole.RegenHealer, PartyRole.MeleeDpsA, PartyRole.PhysRangedDps, PartyRole.MainTank, PartyRole.OffTank, PartyRole.CasterDps, PartyRole.MeleeDpsB, PartyRole.ShieldHealer];
+    private static readonly PartyRole[] OceCongaLine =
+        [PartyRole.RegenHealer, PartyRole.MainTank, PartyRole.PhysRangedDps, PartyRole.MeleeDpsA, PartyRole.MeleeDpsB, PartyRole.CasterDps, PartyRole.OffTank, PartyRole.ShieldHealer];
     private const float CongaSpacing = 1.5f;
     private const float CongaLineA = -2f;
     private const float StepAside = 1.5f;
@@ -35,7 +39,7 @@ public sealed class DsrP5DeathAi : IScenarioAi<DsrP5DeathState>
     {
         state = stateParam;
         world = worldParam;
-        CongaLine = CongaLineWithThePlayerAt(state.PlayerCongaSlot, world.Party.PlayerRole);
+        CongaLine = CongaLineWithThePlayerAt(state.PlayerCongaSlot, world.Party.PlayerRole, oce ? OceCongaLine : RoleCongaLine);
         var ai = new AiManager(world);
 
         ai.Move(0.3f, () => AiMove.Create(MainTankSouthPartyNorth()).NaturalOrder());
@@ -44,7 +48,7 @@ public sealed class DsrP5DeathAi : IScenarioAi<DsrP5DeathState>
         ai.Move(D + 13.5f, () => AiMove.Create(SpreadToDiveSafeSpots()).NaturalOrder(), jitter: 0f, sprint: true);
         ai.Move(DsrP5DeathScenario.LightningLands + 0.08f, () => AiMove.Create(StepOffTwistersAfterLightning()).NaturalOrder(), jitter: 0f, sprint: true);
         ai.Move(DsrP5DeathScenario.Earthquakes[2] + 0.1f, () => AiMove.Create(WallNonDoomsInBehindTheThirdQuake()).NaturalOrder(), jitter: 0f, sprint: true);
-        ai.Move(DsrP5DeathScenario.Earthquakes[3] + 0.07f, () => AiMove.Create(IntercardNonDoomsInBehindTheFourthQuake()).NaturalOrder(), jitter: 0f, sprint: true);
+        ai.Move(DsrP5DeathScenario.Earthquakes[3] + 0.07f, () => AiMove.Create(SouthIntercardsInBehindTheFourthQuake()).NaturalOrder(), jitter: 0f, sprint: true);
         ai.Move(D + 27.0f, () => AiMove.Create(AnchorForKnockback()).NaturalOrder(), jitter: 0f, sprint: true);
         ai.Move(DsrP5DeathScenario.SymbolsMarked + 0.2f, () => AiMove.Create(TakeSymbolSpots()).NaturalOrder(), jitter: 0f, sprint: true);
         world.Events.Add(DsrP5DeathScenario.Knockback - 0.15f, FaceAwayFromBothGazes);
@@ -52,10 +56,12 @@ public sealed class DsrP5DeathAi : IScenarioAi<DsrP5DeathState>
         ai.Move(D + 38.5f, () => AiMove.Create(Stacked(Vector2.Zero)).NaturalOrder());
     }
 
-    public static PartyRole[] CongaLineWithThePlayerAt(int? slot, PartyRole player)
+    public static PartyRole[] CongaLineWithThePlayerAt(int? slot, PartyRole player) => CongaLineWithThePlayerAt(slot, player, RoleCongaLine);
+
+    public static PartyRole[] CongaLineWithThePlayerAt(int? slot, PartyRole player, PartyRole[] roleLine)
     {
-        if (slot is not { } at || at is < 0 or > 7) return RoleCongaLine;
-        var line = RoleCongaLine.Where(r => r != player).ToList();
+        if (slot is not { } at || at is < 0 or > 7) return roleLine;
+        var line = roleLine.Where(r => r != player).ToList();
         line.Insert(at, player);
         return line.ToArray();
     }
@@ -81,7 +87,7 @@ public sealed class DsrP5DeathAi : IScenarioAi<DsrP5DeathState>
         for (var i = 0; i < CongaLine.Length; i++)
         {
             var role = CongaLine[i];
-            spots[(int)role] = Local(CongaLineA + (state.IsDoomed(role) ? StepAside : -StepAside), CongaSpacing * (i - 3.5f));
+            spots[(int)role] = Local(CongaLineA + (state.IsDoomed(role) == DoomsNorth ? StepAside : -StepAside), CongaSpacing * (i - 3.5f));
         }
         return spots;
     }
@@ -89,6 +95,12 @@ public sealed class DsrP5DeathAi : IScenarioAi<DsrP5DeathState>
     private List<PartyRole> DoomsInLine => CongaLine.Where(state.IsDoomed).ToList();
 
     private List<PartyRole> NonDoomsInLine => CongaLine.Where(r => !state.IsDoomed(r)).ToList();
+
+    private bool DoomsNorth => !oce;
+
+    private List<PartyRole> NorthHalf => DoomsNorth ? DoomsInLine : NonDoomsInLine;
+
+    private List<PartyRole> SouthHalf => DoomsNorth ? NonDoomsInLine : DoomsInLine;
 
     private static float Side(int indexInFour) => indexInFour < 2 ? -1f : 1f;
 
@@ -99,10 +111,16 @@ public sealed class DsrP5DeathAi : IScenarioAi<DsrP5DeathState>
         var spots = new Vector2?[8];
         var dooms = DoomsInLine;
         for (var i = 0; i < dooms.Count; i++)
-            spots[(int)dooms[i]] = IsOuter(i) ? Local(0f, Side(i) * OuterDoomRadius) : WarriorFrame(IntercardRadius, Side(i) * IntercardOffset);
+            if (IsOuter(i)) spots[(int)dooms[i]] = Local(0f, Side(i) * OuterDoomRadius);
         var nonDooms = NonDoomsInLine;
         for (var i = 0; i < nonDooms.Count; i++)
-            spots[(int)nonDooms[i]] = IsOuter(i) ? Local(0f, Side(i) * WallRadius) : WarriorFrame(IntercardRadius, 180f - Side(i) * IntercardOffset);
+            if (IsOuter(i)) spots[(int)nonDooms[i]] = Local(0f, Side(i) * WallRadius);
+        var north = NorthHalf;
+        for (var i = 0; i < north.Count; i++)
+            if (!IsOuter(i)) spots[(int)north[i]] = WarriorFrame(IntercardRadius, Side(i) * IntercardOffset);
+        var south = SouthHalf;
+        for (var i = 0; i < south.Count; i++)
+            if (!IsOuter(i)) spots[(int)south[i]] = WarriorFrame(IntercardRadius, 180f - Side(i) * IntercardOffset);
         return spots;
     }
 
@@ -111,10 +129,16 @@ public sealed class DsrP5DeathAi : IScenarioAi<DsrP5DeathState>
         var spots = new Vector2?[8];
         var dooms = DoomsInLine;
         for (var i = 0; i < dooms.Count; i++)
-            spots[(int)dooms[i]] = IsOuter(i) ? Local(4f, Side(i) * 10f) : Local(11f, Side(i) * 8f);
+            if (IsOuter(i)) spots[(int)dooms[i]] = Local(4f, Side(i) * 10f);
         var nonDooms = NonDoomsInLine;
         for (var i = 0; i < nonDooms.Count; i++)
-            spots[(int)nonDooms[i]] = IsOuter(i) ? Local(-3f, Side(i) * 19.5f) : Local(-16.5f, Side(i) * 10f);
+            if (IsOuter(i)) spots[(int)nonDooms[i]] = Local(-3f, Side(i) * 19.5f);
+        var north = NorthHalf;
+        for (var i = 0; i < north.Count; i++)
+            if (!IsOuter(i)) spots[(int)north[i]] = Local(11f, Side(i) * 8f);
+        var south = SouthHalf;
+        for (var i = 0; i < south.Count; i++)
+            if (!IsOuter(i)) spots[(int)south[i]] = Local(-16.5f, Side(i) * 10f);
         return spots;
     }
 
@@ -127,19 +151,20 @@ public sealed class DsrP5DeathAi : IScenarioAi<DsrP5DeathState>
         return spots;
     }
 
-    private Vector2?[] IntercardNonDoomsInBehindTheFourthQuake()
+    private Vector2?[] SouthIntercardsInBehindTheFourthQuake()
     {
         var spots = new Vector2?[8];
-        var nonDooms = NonDoomsInLine;
-        for (var i = 0; i < nonDooms.Count; i++)
-            if (!IsOuter(i)) spots[(int)nonDooms[i]] = Local(-12f, Side(i) * 10f);
+        var south = SouthHalf;
+        for (var i = 0; i < south.Count; i++)
+            if (!IsOuter(i)) spots[(int)south[i]] = Local(-12f, Side(i) * 10f);
         return spots;
     }
 
     private float DoomAnchorBearing(PartyRole doom)
     {
         var i = DoomsInLine.IndexOf(doom);
-        return IsOuter(i) ? Side(i) * 90f : 180f - Side(i) * 45f;
+        if (IsOuter(i)) return Side(i) * 90f;
+        return DoomsNorth ? 180f - Side(i) * 45f : Side(i) * 45f;
     }
 
     private Vector2?[] AnchorForKnockback()

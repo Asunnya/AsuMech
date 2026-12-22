@@ -1,0 +1,102 @@
+{
+  "scenario": "DsrP4EyesScenario",
+  "strat": "OCE (snake swaps)",
+  "sources": [
+    {
+      "label": "OCE (Materia) - Toolbox: Phase 4: Eyes",
+      "url": "https://ff14.toolboxgaming.space/?id=674291612991961&preview=1"
+    },
+    {
+      "label": "Materia Raiding - Dragonsong's Reprise",
+      "url": "https://materiaraiding.com/ultimate/dsr"
+    }
+  ],
+  "steps": [
+    {
+      "key": {
+        "cls": "DsrP4EyesAi",
+        "time": 0.3,
+        "line": 102
+      },
+      "title": "Stack on Alphinaud",
+      "cue": "Nidhogg appears",
+      "rule": "Stack 9m south of the centre on Alphinaud so the souls reach everyone.",
+      "tolerance": 1.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "DsrP4EyesAi",
+        "time": 18,
+        "line": 103
+      },
+      "title": "Supports to the red eye, DPS to the blue eye",
+      "cue": "Soul of Friendship on you",
+      "rule": "Tanks and healers spread a few metres apart west of the red eye (east side), DPS east of the blue eye (west side).",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "DsrP4EyesAi",
+        "time": 18,
+        "line": 106
+      },
+      "title": "Off tank picks up the blue eye",
+      "tolerance": 2.0,
+      "skip": false,
+      "rule": "The main tank holds the red eye.",
+      "roles": {
+        "OffTank": {
+          "rule": "Pick up the blue eye first: stand 5m west of the centre."
+        }
+      }
+    },
+    {
+      "key": {
+        "cls": "DsrP4EyesAi",
+        "time": 26,
+        "line": 107
+      },
+      "title": "Off tank back to the red eye",
+      "tolerance": 2.0,
+      "skip": false,
+      "rule": "Everyone holds their spot.",
+      "roles": {
+        "OffTank": {
+          "rule": "Rejoin the supports at the red eye before Hatebound."
+        }
+      }
+    },
+    {
+      "key": {
+        "cls": "DsrP4EyesAi",
+        "from": 35.5,
+        "to": 74.93,
+        "line": 124
+      },
+      "title": "Trade colours, pass red, snake into the dived corners",
+      "cue": "Clawbound or Fangbound on you",
+      "rule": "Tanks and melee want red (Clawbound), healers and ranged blue: trade a wrong colour on Estinien in the middle. Tanks and melee pop a gilded orb, then hand red to their partner (MT to H1, OT to H2, M1 to R1, M2 to R2), who pops an azure orb and goes to their corner (H1 NE, H2 SE, R1 NW, R2 SW). Without red, huddle at the blue eye. After each dive the swappers (tanks, then melee, then the first dive's targets) snake into the dived corners: group one NW, SW, SE, NE, group two the reverse.",
+      "tolerance": 2,
+      "skip": false
+    }
+  ],
+  "toolbox": {
+    "planId": "674291612991961",
+    "roleMap": {
+      "OffTank": "tank1",
+      "MainTank": "tank2",
+      "ShieldHealer": "healer1",
+      "RegenHealer": "healer2",
+      "MeleeDpsA": "dps1",
+      "CasterDps": "dps2",
+      "MeleeDpsB": "dps4",
+      "PhysRangedDps": "dps3"
+    },
+    "steps": {},
+    "exampleSeed": 1,
+    "residual": 0
+  },
+  "draft": true
+}
