@@ -301,7 +301,9 @@ public sealed class DsrP2ThordanAi(DsrStrat strat = DsrStrat.Naur) : IScenarioAi
     private Vector2?[] TanksStepIntoTheirTethers()
     {
         var spots = new Vector2?[8];
-        (PartyRole Tank, float KnightBearing)[] tanks = [(AdelphelTank, state.AdelphelBearing), (JanlenouxTank, state.JanlenouxBearing)];
+        var adelphelsTank = state.AdelphelOnTheRight ? RightKnightTank : LeftKnightTank;
+        var janlenouxsTank = state.AdelphelOnTheRight ? LeftKnightTank : RightKnightTank;
+        (PartyRole Tank, float KnightBearing)[] tanks = [(adelphelsTank, state.AdelphelBearing), (janlenouxsTank, state.JanlenouxBearing)];
         for (var i = 0; i < tanks.Length; i++)
         {
             var knight = Flat(AtBearing(tanks[i].KnightBearing, DsrP2ThordanState.GuideKnightRadius));
@@ -311,9 +313,11 @@ public sealed class DsrP2ThordanAi(DsrStrat strat = DsrStrat.Naur) : IScenarioAi
         return spots;
     }
 
-    private PartyRole AdelphelTank => Lpdu ? PartyRole.OffTank : PartyRole.MainTank;
+    private KnightSide MainTankKnight => state.ChosenMainTankKnight ?? (strat == DsrStrat.Naur ? KnightSide.Right : KnightSide.Left);
 
-    private PartyRole JanlenouxTank => Lpdu ? PartyRole.MainTank : PartyRole.OffTank;
+    private PartyRole RightKnightTank => MainTankKnight == KnightSide.Right ? PartyRole.MainTank : PartyRole.OffTank;
+
+    private PartyRole LeftKnightTank => MainTankKnight == KnightSide.Left ? PartyRole.MainTank : PartyRole.OffTank;
 
     private static readonly Vector2[] MainTankNorthPartySouth =
     [
@@ -460,8 +464,8 @@ public sealed class DsrP2ThordanAi(DsrStrat strat = DsrStrat.Naur) : IScenarioAi
     private Vector2?[] TanksUnderKnightsDefamationsOutStackUnderThordan()
     {
         var spots = new Vector2?[8];
-        spots[(int)AdelphelTank] = Lpdu ? Flat(state.RelativeToThordan(LpduTankWaitBearing, LpduTankWaitRadius)) : Flat(AtBearing(state.AdelphelBearing, TankTetherStartRadius));
-        spots[(int)JanlenouxTank] = Lpdu ? Flat(state.RelativeToThordan(-LpduTankWaitBearing, LpduTankWaitRadius)) : Flat(AtBearing(state.JanlenouxBearing, TankTetherStartRadius));
+        spots[(int)RightKnightTank] = Lpdu ? Flat(state.RelativeToThordan(LpduTankWaitBearing, LpduTankWaitRadius)) : Flat(AtBearing(state.RightKnightBearing, TankTetherStartRadius));
+        spots[(int)LeftKnightTank] = Lpdu ? Flat(state.RelativeToThordan(-LpduTankWaitBearing, LpduTankWaitRadius)) : Flat(AtBearing(state.LeftKnightBearing, TankTetherStartRadius));
         for (var i = 0; i < state.Defamations.Count; i++)
             spots[(int)state.Defamations[i]] = Flat(state.RelativeToThordan(DsrP2ThordanState.DefamationSpotBearings[i], WallRadius));
         for (var i = 0; i < state.Stackers.Count; i++)
@@ -472,8 +476,8 @@ public sealed class DsrP2ThordanAi(DsrStrat strat = DsrStrat.Naur) : IScenarioAi
     private Vector2?[] TanksCrossTethersToThordan()
     {
         var spots = new Vector2?[8];
-        spots[(int)AdelphelTank] = Flat(state.RelativeToThordan(-TankBesideThordanDegrees, WallRadius));
-        spots[(int)JanlenouxTank] = Flat(state.RelativeToThordan(TankBesideThordanDegrees, WallRadius));
+        spots[(int)RightKnightTank] = Flat(state.RelativeToThordan(-TankBesideThordanDegrees, WallRadius));
+        spots[(int)LeftKnightTank] = Flat(state.RelativeToThordan(TankBesideThordanDegrees, WallRadius));
         return spots;
     }
 

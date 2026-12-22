@@ -5,6 +5,8 @@ namespace AsuMech.Scenarios.Dsr.P2Thordan;
 
 public enum DsrP2Practice { WholePhase, Meteors }
 
+public enum KnightSide { Left, Right }
+
 // Pins the random rolls; null keeps the roll. Bearings are compass degrees (0 = north).
 public sealed class DsrP2ThordanStateOverrides
 {
@@ -13,6 +15,8 @@ public sealed class DsrP2ThordanStateOverrides
     public float? SafeLineBearing { get; set; }
     public float? GuerriqueBearing { get; set; }
     public IReadOnlyList<PartyRole>? Defamations { get; set; }
+    // Facing Thordan, the knight whose tether the main tank takes; null follows the strat.
+    public KnightSide? MainTankKnight { get; set; }
 
     public bool? SanctityClockwise { get; set; }
     public float? DarkKnightBearing { get; set; }

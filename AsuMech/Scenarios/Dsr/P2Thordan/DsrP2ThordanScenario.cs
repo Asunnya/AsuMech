@@ -771,15 +771,20 @@ public sealed class DsrP2ThordanScenario : ISectionedScenario
         for (var i = 0; i < knights.Length; i++)
         {
             if (knights[i] is not { } knight || shieldBashTethers[i]?.B is not { } holder) continue;
-            // The Paladin charges the holder, stunning anyone in the way, and stops just short of them.
+            // The Paladin charges the holder, killing anyone in the way, and stops just short of them.
             var rotation = RotationTowards(knight.Position, holder.Position);
             var length = FlatDistance(knight.Position, holder.Position);
             PlayEffect(knight, ActionId.HolyShieldBash, 2.1f, rotation, holder.GameObjectId);
-            foreach (var hit in party.Find.InsideRect(new Placement(knight.Position, rotation), ShieldBashHalfWidth, length).Where(m => m.IsAlive()).ToList())
+            foreach (var hit in party.Find.InsideRect(new Placement(knight.Position, rotation), ShieldBashHalfWidth, length).Where(m => m != holder && m.IsAlive()).ToList())
+            {
                 hit.AddStatus(StatusId.DownForTheCount, 5.96f);
+                damage.ApplyDamage(hit, 1f, ActionId.HolyShieldBash, "stood in the charge at another player", lethal: true);
+            }
             holder.AddStatus(StatusId.DownForTheCount, 5.96f);
             if (holder is not ISimPartyMember { Role: PartyRole.MainTank or PartyRole.OffTank })
                 holder.Die(ActionId.HolyShieldBash, "only a tank survives the tether");
+            else if (shieldBashTethers.All(t => t?.B == holder))
+                damage.ApplyDamage(holder, 1f, ActionId.HolyShieldBash, "held both tethers", lethal: true);
             shieldBashTooShort[i] = length < MinShieldBashTetherLength;
             var landing = holder.Position - new Vector3(MathF.Sin(rotation), 0f, MathF.Cos(rotation)) * ShieldBashLandShort;
             knight.SetPosition(new Placement(landing, rotation));
