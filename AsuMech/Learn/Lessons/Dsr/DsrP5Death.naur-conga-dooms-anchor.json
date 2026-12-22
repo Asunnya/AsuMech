@@ -31,23 +31,9 @@
         "time": 12,
         "line": 42
       },
-      "title": "After Ser Guerrique appears",
+      "title": "Conga line facing the warrior",
       "cue": "Ser Guerrique appears",
-      "rule": "Go to 2m south of the centre.",
-      "roles": {
-        "RegenHealer": {
-          "rule": "with WarriorBearing as north: 6m west of the centre."
-        },
-        "ShieldHealer": {
-          "rule": "with WarriorBearing as north: 6m east of the centre."
-        },
-        "MeleeDpsA": {
-          "rule": "with WarriorBearing as north: 4m south-west of the centre."
-        },
-        "MeleeDpsB": {
-          "rule": "with WarriorBearing as north: 4m south-east of the centre."
-        }
-      },
+      "rule": "Treat the warrior as north. Line up side by side 2m south of the centre, left to right: regen healer, melee 1, phys ranged, main tank, off tank, caster, melee 2, shield healer (or the conga slot picked in the settings).",
       "tolerance": 2,
       "skip": false
     },
@@ -57,35 +43,9 @@
         "time": 14.9,
         "line": 43
       },
-      "title": "After Doom on another player",
+      "title": "Dooms step forward",
       "cue": "Doom on another player",
-      "rule": "Each role has its own spot.",
-      "roles": {
-        "MainTank": {
-          "rule": "with WarriorBearing as north: 2m south of the centre."
-        },
-        "OffTank": {
-          "rule": "Stand at the centre."
-        },
-        "RegenHealer": {
-          "rule": "with WarriorBearing as north: 6m west of the centre."
-        },
-        "ShieldHealer": {
-          "rule": "with WarriorBearing as north: 6m east of the centre."
-        },
-        "MeleeDpsA": {
-          "rule": "with WarriorBearing as north: 4m south-west of the centre."
-        },
-        "MeleeDpsB": {
-          "rule": "with WarriorBearing as north: 4m south-east of the centre."
-        },
-        "PhysRangedDps": {
-          "rule": "with WarriorBearing as north: 3m south-west of the centre."
-        },
-        "CasterDps": {
-          "rule": "with WarriorBearing as north: 3m south-east of the centre."
-        }
-      },
+      "rule": "Keep your place in the line: with Doom, step forward toward the warrior; without Doom, step back.",
       "tolerance": 2,
       "skip": false
     },
@@ -95,9 +55,9 @@
         "time": 16.5,
         "line": 44
       },
-      "title": "After Doom on you",
+      "title": "Spread to the dive-safe spots",
       "cue": "Doom on you",
-      "rule": "The spot follows a rule the rolls alone don't show; read the strat (closest roll: NonDoomOrder).",
+      "rule": "Number the dooms 1-4 from left to right in the line, and the others the same way (warrior = north). Dooms 1 and 4 go 14m out west and east, dooms 2 and 3 to the north-west and north-east wall; non-dooms 1 and 4 go to the west and east wall, 2 and 3 to the south-west and south-east wall.",
       "tolerance": 2.5,
       "skip": false
     },
@@ -107,9 +67,9 @@
         "time": 24.25,
         "line": 45
       },
-      "title": "After Lightning Storm hits you",
+      "title": "Step off your twister",
       "cue": "Lightning Storm hits you",
-      "rule": "The spot follows a rule the rolls alone don't show; read the strat (closest roll: NonDoomOrder).",
+      "rule": "As the lightning and twisters land, step off yours: dooms 1 and 4 come in toward the warrior to about 10m out on their side, dooms 2 and 3 drop in from the north wall; non-dooms 1 and 4 slide south along the wall, non-dooms 2 and 3 move in from the south wall.",
       "tolerance": 2.5,
       "skip": false
     },
@@ -119,26 +79,9 @@
         "time": 26,
         "line": 46
       },
-      "title": "After Lightning Storm hits you",
-      "cue": "Lightning Storm hits you",
-      "rule": "with WarriorBearing as north: 13m west of the centre.",
-      "roles": {
-        "ShieldHealer": {
-          "rule": "with WarriorBearing as north: 13m east of the centre."
-        },
-        "MainTank": {
-          "rule": "Go to 13m south of the centre."
-        },
-        "MeleeDpsB": {
-          "rule": "The spot follows a rule the rolls alone don't show; read the strat."
-        },
-        "OffTank": {
-          "rule": "Go to 13m south of the centre."
-        },
-        "CasterDps": {
-          "rule": "Go to 13m north of the centre."
-        }
-      },
+      "title": "Wall non-dooms in behind the third quake",
+      "cue": "Third Heavy Impact ring passes",
+      "rule": "Non-dooms 1 and 4: once the third quake ring has passed you, step in from the wall to about 12m out on your side.",
       "tolerance": 2.5,
       "skip": false
     },
@@ -148,29 +91,9 @@
         "time": 27.85,
         "line": 47
       },
-      "title": "After Heavy Impact resolves",
-      "cue": "Heavy Impact resolves",
-      "rule": "Each role has its own spot.",
-      "roles": {
-        "MainTank": {
-          "rule": "The spot follows a rule the rolls alone don't show; read the strat (closest roll: Dooms has OffTank)."
-        },
-        "PhysRangedDps": {
-          "rule": "with WarriorBearing as north: the south-west wall."
-        },
-        "OffTank": {
-          "rule": "The spot follows a rule the rolls alone don't show; read the strat (closest roll: EyeBearing)."
-        },
-        "MeleeDpsB": {
-          "rule": "Go to the north-east wall."
-        },
-        "CasterDps": {
-          "rule": "with WarriorBearing as north: the south-east wall."
-        },
-        "MeleeDpsA": {
-          "rule": "Go to the south-east wall."
-        }
-      },
+      "title": "South non-dooms in behind the fourth quake",
+      "cue": "Fourth Heavy Impact ring passes",
+      "rule": "Non-dooms 2 and 3: once the fourth quake ring has passed you, step in to about 12m south of the centre, 10m out on your side.",
       "tolerance": 2.5,
       "skip": false
     },
@@ -180,29 +103,9 @@
         "time": 30,
         "line": 48
       },
-      "title": "After Heavy Impact resolves",
+      "title": "Anchor for the knockback",
       "cue": "Heavy Impact resolves",
-      "rule": "Stand at the centre.",
-      "roles": {
-        "OffTank": {
-          "rule": "When Dooms includes OT and Puddles includes (12.4,14.9), go to 3m south-west of the centre; when Dooms leaves out OT and Puddles leaves out (12.4,14.9), go to 3m south-west of the centre; when Dooms includes OT and Puddles leaves out (12.4,14.9), go to 3m north-east of the centre."
-        },
-        "RegenHealer": {
-          "rule": "The spot follows a rule the rolls alone don't show; read the strat (closest roll: Puddles has (14.9,-12.5))."
-        },
-        "ShieldHealer": {
-          "rule": "When Dooms includes R2 and Puddles leaves out (-0,20), stand at the centre; when Dooms includes R2 and Puddles includes (-0,20), go to 4m south of the centre; when Dooms leaves out R2 and Puddles includes (-0,20), stand at the centre."
-        },
-        "MeleeDpsA": {
-          "rule": "When Dooms leaves out M1 and Dooms leaves out MT, stand at the centre; when Dooms includes M1 and Dooms leaves out MT, stand at the centre; when Dooms includes M1 and Dooms includes MT, go to 4m north of the centre; when Dooms leaves out M1 and Dooms includes MT, stand at the centre."
-        },
-        "MeleeDpsB": {
-          "rule": "The spot follows a rule the rolls alone don't show; read the strat (closest roll: NonDoomOrder)."
-        },
-        "CasterDps": {
-          "rule": "When Dooms includes H1 and Dooms includes OT, go to 3m south-east of the centre; when Dooms includes H1 and Dooms leaves out OT, go to 4m north of the centre; when Dooms leaves out H1 and Dooms leaves out OT, go to 3m south-east of the centre; when Dooms leaves out H1 and Dooms includes OT, go to 3m south-east of the centre."
-        }
-      },
+      "rule": "Non-dooms stack in the middle. Dooms anchor around them (warrior = north): dooms 1 and 4 at 4m west and east, dooms 2 and 3 at 2.5m south-west and south-east.",
       "tolerance": 2.5,
       "skip": false
     },
@@ -212,29 +115,9 @@
         "time": 32.25,
         "line": 49
       },
-      "title": "After a marker lands on you",
+      "title": "Take your chain spot",
       "cue": "A marker lands on you",
-      "rule": "The spot follows a rule the rolls alone don't show; read the strat (closest roll: NonDoomOrder).",
-      "roles": {
-        "MainTank": {
-          "rule": "When Dooms leaves out M1 and Puddles includes (12.4,14.9), go to 3m north-west of the centre; when Dooms includes M1 and Puddles leaves out (12.4,14.9), go to 3m north-west of the centre; when Dooms leaves out M1 and Puddles leaves out (12.4,14.9), go to 3m south-east of the centre."
-        },
-        "RegenHealer": {
-          "rule": "When Dooms includes M2 and Puddles leaves out (-14.9,12.5), go to 4m west of the centre; when Dooms leaves out M2 and Puddles leaves out (-14.9,12.5), go to 4m south of the centre; when Dooms leaves out M2 and Puddles includes (-14.9,12.5), go to 4m west of the centre; when Dooms includes M2 and Puddles includes (-14.9,12.5), go to 3m north-east of the centre."
-        },
-        "ShieldHealer": {
-          "rule": "When Dooms includes R2 and Puddles leaves out (-0,20), go to 3m north of the centre; when Dooms includes R2 and Puddles includes (-0,20), go to 4m south of the centre; when Dooms leaves out R2 and Puddles includes (-0,20), go to 3m north of the centre."
-        },
-        "MeleeDpsA": {
-          "rule": "Depends on FirstDoomSquare and Puddles has (0,19.9): true & no → S 3m; false & yes → S 3m; false & no → N 4m."
-        },
-        "PhysRangedDps": {
-          "rule": "When Puddles leaves out (0,19.9) and Puddles leaves out (14.9,12.5), go to 3m north-east of the centre; when Puddles includes (0,19.9) and Puddles includes (14.9,12.5), go to 3m north-east of the centre; when Puddles leaves out (0,19.9) and Puddles includes (14.9,12.5), go to 3m south-west of the centre."
-        },
-        "CasterDps": {
-          "rule": "The spot follows a rule the rolls alone don't show; read the strat (closest roll: EyeBearing)."
-        }
-      },
+      "rule": "Dooms stay on their anchor. A non-doom chained to a doom stands 2.5m across the middle from that doom; two non-dooms chained together split north and south, the one higher in the party list north. Face away from Thordan and the eye before the knockback.",
       "tolerance": 2.5,
       "skip": false
     },
@@ -244,23 +127,9 @@
         "time": 38.13,
         "line": 51
       },
-      "title": "After Burning Chains on you",
+      "title": "Dooms into the puddles",
       "cue": "Burning Chains on you",
-      "rule": "The spot follows a rule the rolls alone don't show; read the strat (closest roll: WarriorBearing).",
-      "roles": {
-        "RegenHealer": {
-          "rule": "with WarriorBearing as north: the west wall."
-        },
-        "MeleeDpsB": {
-          "rule": "The spot follows a rule the rolls alone don't show; read the strat (closest roll: EyeBearing)."
-        },
-        "PhysRangedDps": {
-          "rule": "The spot follows a rule the rolls alone don't show; read the strat (closest roll: EyeBearing)."
-        },
-        "ShieldHealer": {
-          "rule": "with WarriorBearing as north: the east wall."
-        }
-      },
+      "rule": "Right after the knockback, every doomed player steps into the nearest cleansing puddle; everyone else stays out at the wall to break the chains and spread.",
       "tolerance": 2.5,
       "skip": false
     },

@@ -64,9 +64,17 @@
         "time": 116.4,
         "line": 73
       },
-      "title": "After Hot Wing cast starts",
-      "cue": "Hot Wing cast starts",
-      "rule": "The spot follows a rule the rolls alone don\u0027t show; read the strat.",
+      "title": "Hallowed Wings 2: tanks take the plumes",
+      "cue": "Nidhogg casts Hot Wing or Hot Tail",
+      "rule": "Stay in the half Hraesvelgr\u0027s wing leaves safe: near the middle line for Hot Wing, 13m out for Hot Tail. With Hraesvelgr\u0027s head down the party goes to the west wall; with his head up, to the east wall.",
+      "roles": {
+        "MainTank": {
+          "rule": "Take a plume at the wall: the east wall next to Hraesvelgr when his head is down, the west wall when it is up."
+        },
+        "OffTank": {
+          "rule": "Take the other plume in the middle of the line."
+        }
+      },
       "tolerance": 2.5,
       "skip": false
     },
@@ -76,18 +84,18 @@
         "time": 123.119995,
         "line": 74
       },
-      "title": "After Hallowed Plume hits you",
+      "title": "Pass Mortal Vow to the next melee",
       "cue": "Hallowed Plume hits you",
-      "rule": "Stand near waymark B, 9m south of the centre.",
+      "rule": "Wait 9m south of the centre while the off tank passes Mortal Vow in the middle.",
       "roles": {
         "OffTank": {
           "rule": "Stand at the centre."
         },
         "MeleeDpsA": {
-          "rule": "The spot follows a rule the rolls alone don\u0027t show; read the strat."
+          "rule": "If M2 was the first Mortal Vow, wait south with the party. Otherwise meet the off tank in the centre and take it."
         },
         "MeleeDpsB": {
-          "rule": "The spot follows a rule the rolls alone don\u0027t show; read the strat."
+          "rule": "If you were the first Mortal Vow, meet the off tank in the centre and take it this time. Otherwise wait south with the party."
         }
       },
       "tolerance": 2.5,
@@ -111,9 +119,9 @@
         "time": 135.4,
         "line": 76
       },
-      "title": "After Mortal Atonement on you",
+      "title": "Second Wyrmsbreath: fixed spots",
       "cue": "Mortal Atonement on you",
-      "rule": "The spot follows a rule the rolls alone don\u0027t show; read the strat.",
+      "rule": "Tanks: if both dragons glow, stack at the centre to share the buster; otherwise the main tank goes north-west and the off tank south-east. Everyone else has a fixed spot so only one tether reaches you.",
       "roles": {
         "RegenHealer": {
           "rule": "Go to the north wall."
@@ -175,9 +183,9 @@
         "time": 149.8,
         "line": 78
       },
-      "title": "After Ice Resistance Down II on you",
-      "cue": "Ice Resistance Down II on you",
-      "rule": "The spot follows a rule the rolls alone don\u0027t show; read the strat.",
+      "title": "Cauterize: stand in the other dragon\u0027s lane",
+      "cue": "Cauterize cast starts",
+      "rule": "Nidhogg and Hraesvelgr dive down the two north lanes. If Hraesvelgr\u0027s tether hit you, stand in Nidhogg\u0027s lane; if Nidhogg\u0027s hit you, stand in Hraesvelgr\u0027s lane, 8m north of the centre.",
       "roles": {
         "MainTank": {
           "rule": "Go to the north wall."

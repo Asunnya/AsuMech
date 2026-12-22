@@ -14,12 +14,12 @@
         "time": 0.3,
         "line": 53
       },
-      "title": "After Nidhogg appears",
+      "title": "Nidhogg north, party south",
       "cue": "Nidhogg appears",
-      "rule": "Stand near waymark B, 6m south of the centre.",
+      "rule": "Stack just south of the centre while the main tank holds Nidhogg north.",
       "roles": {
         "MainTank": {
-          "rule": "Stand near waymark 2, 6m north of the centre."
+          "rule": "Hold Nidhogg 6m north of the centre."
         }
       },
       "tolerance": 2,
@@ -31,26 +31,9 @@
         "time": 23.5,
         "line": 55
       },
-      "title": "After Dive from Grace cast starts",
+      "title": "Spread by dive number",
       "cue": "Dive from Grace cast starts",
-      "rule": "The spot follows a rule the rolls alone don\u0027t show; read the strat (closest roll: SoulTetherTargets).",
-      "roles": {
-        "OffTank": {
-          "rule": "When TowerSoakers includes 4 and EyeTargets leaves out H1, go to 10m south of the centre; when TowerSoakers leaves out 4 and EyeTargets leaves out H1, stand near waymark D, 7m east of the centre; when TowerSoakers leaves out 4 and EyeTargets includes H1, stand near waymark 1, 10m north-west of the centre."
-        },
-        "MeleeDpsA": {
-          "rule": "When TowerSoakers includes 4 and EyeTargets leaves out R1, stand near waymark D, 7m east of the centre; when TowerSoakers leaves out 4 and EyeTargets includes R1, stand near waymark 4, 10m north-east of the centre; when TowerSoakers leaves out 4 and EyeTargets leaves out R1, go to 10m south of the centre."
-        },
-        "MeleeDpsB": {
-          "rule": "The spot follows a rule the rolls alone don\u0027t show; read the strat (closest roll: TowerSoakers)."
-        },
-        "PhysRangedDps": {
-          "rule": "The spot follows a rule the rolls alone don\u0027t show; read the strat (closest roll: TowerSoakers)."
-        },
-        "CasterDps": {
-          "rule": "When EyeTargets leaves out M2, stand near waymark A, 7m west of the centre; when EyeTargets includes M2, stand near waymark 1, 10m north-west of the centre."
-        }
-      },
+      "rule": "Go to the spot of your number: 1s on the inner ring and 3s on the outer ring, east, south and west; 2s out north-east and north-west. Within a number, fill the spots in party order (MT, OT, H1, H2, M1, M2, R1, R2): east, then south, then west (2s: north-east, then north-west).",
       "tolerance": 2.5,
       "skip": false
     },
@@ -60,26 +43,9 @@
         "time": 30.5,
         "line": 56
       },
-      "title": "After High Jump Target on another player",
-      "cue": "High Jump Target on another player",
-      "rule": "The spot follows a rule the rolls alone don\u0027t show; read the strat (closest roll: SoulTetherTargets).",
-      "roles": {
-        "OffTank": {
-          "rule": "The spot follows a rule the rolls alone don\u0027t show; read the strat (closest roll: EyeTargets)."
-        },
-        "RegenHealer": {
-          "rule": "The spot follows a rule the rolls alone don\u0027t show; read the strat (closest roll: TowerSoakers)."
-        },
-        "ShieldHealer": {
-          "rule": "When LashFirst includes true and SoulTetherTargets leaves out R2, stand near waymark 2, 8m north of the centre; when LashFirst includes true and SoulTetherTargets includes R2, stand near waymark B, 7m south of the centre; when LashFirst leaves out true and SoulTetherTargets includes R2, stand near waymark 2, 8m north of the centre."
-        },
-        "PhysRangedDps": {
-          "rule": "When TowerSoakers includes 4 and EyeTargets leaves out M2, stand near waymark D, 7m east of the centre; when TowerSoakers leaves out 4 and EyeTargets leaves out M2, stand near waymark 2, 8m north of the centre; when TowerSoakers leaves out 4 and EyeTargets includes M2, stand near waymark A, 7m west of the centre; when TowerSoakers includes 4 and EyeTargets includes M2, stand near waymark 2, 8m north of the centre."
-        },
-        "CasterDps": {
-          "rule": "The spot follows a rule the rolls alone don\u0027t show; read the strat (closest roll: TowerSoakers)."
-        }
-      },
+      "title": "1s take their dive spots, rest stack north",
+      "cue": "Dive arrows on the 1s",
+      "rule": "The 1s stand on the inner ring by arrow, facing west: up arrow east, circle south, down arrow west. Everyone else stacks north of the centre.",
       "tolerance": 2.5,
       "skip": false
     },
@@ -89,17 +55,9 @@
         "time": 37.5,
         "line": 58
       },
-      "title": "After Eye of the Tyrant hits you",
-      "cue": "Eye of the Tyrant hits you",
-      "rule": "The spot follows a rule the rolls alone don\u0027t show; read the strat (closest roll: EyeTargets).",
-      "roles": {
-        "ShieldHealer": {
-          "rule": "The spot follows a rule the rolls alone don\u0027t show; read the strat (closest roll: SoulTetherTargets)."
-        },
-        "CasterDps": {
-          "rule": "The spot follows a rule the rolls alone don\u0027t show; read the strat (closest roll: SoulTetherTargets)."
-        }
-      },
+      "title": "Line up for the first towers and wheel",
+      "cue": "Lash and Gnash / Gnash and Lash cast",
+      "rule": "The 3s line up with the tower they will take: up arrow east, circle south, down arrow west; everyone else waits north. Stand close to Nidhogg for Lash and Gnash, out of his reach for Gnash and Lash.",
       "tolerance": 2.5,
       "skip": false
     },
@@ -109,20 +67,9 @@
         "time": 41.4,
         "line": 59
       },
-      "title": "After Fire Resistance Down II on you",
-      "cue": "Fire Resistance Down II on you",
-      "rule": "The spot follows a rule the rolls alone don\u0027t show; read the strat (closest roll: EyeTargets).",
-      "roles": {
-        "ShieldHealer": {
-          "rule": "The spot follows a rule the rolls alone don\u0027t show; read the strat (closest roll: SoulTetherTargets)."
-        },
-        "PhysRangedDps": {
-          "rule": "The spot follows a rule the rolls alone don\u0027t show; read the strat (closest roll: SoulTetherTargets)."
-        },
-        "CasterDps": {
-          "rule": "The spot follows a rule the rolls alone don\u0027t show; read the strat (closest roll: SoulTetherTargets)."
-        }
-      },
+      "title": "3s soak the first towers",
+      "cue": "First wheel resolves",
+      "rule": "After the first hit the 3s step into their tower: on its inner edge if the second hit is the donut, on its outer edge if it is the out. The rest stay north and move in or out the same way.",
       "tolerance": 2.5,
       "skip": false
     },
@@ -132,26 +79,9 @@
         "time": 44.2,
         "line": 60
       },
-      "title": "After Fire Resistance Down II on you",
-      "cue": "Fire Resistance Down II on you",
-      "rule": "The spot follows a rule the rolls alone don\u0027t show; read the strat.",
-      "roles": {
-        "OffTank": {
-          "rule": "The spot follows a rule the rolls alone don\u0027t show; read the strat (closest roll: TowerSoakers has 4)."
-        },
-        "RegenHealer": {
-          "rule": "The spot follows a rule the rolls alone don\u0027t show; read the strat (closest roll: EyeTargets)."
-        },
-        "PhysRangedDps": {
-          "rule": "The spot follows a rule the rolls alone don\u0027t show; read the strat (closest roll: SoulTetherTargets has RegenHealer)."
-        },
-        "ShieldHealer": {
-          "rule": "Go to 11m east of the centre."
-        },
-        "CasterDps": {
-          "rule": "The spot follows a rule the rolls alone don\u0027t show; read the strat (closest roll: LashFirst has true)."
-        }
-      },
+      "title": "3s bait clones out, 2s to dive spots",
+      "cue": "Towers soaked",
+      "rule": "The 3s step 4m past their tower toward the wall so the clone aims outward. The 2s go to their dive spots: up arrow north-east, down arrow north-west.",
       "tolerance": 2.5,
       "skip": false
     },
@@ -171,9 +101,9 @@
         "time": 47.45,
         "line": 63
       },
-      "title": "After Fire Resistance Down II on you",
-      "cue": "Fire Resistance Down II on you",
-      "rule": "Stand near waymark 2, 8m north of the centre.",
+      "title": "3s back to the stack",
+      "cue": "Clones lock on",
+      "rule": "Once your clone is baited, return to the stack north of the centre.",
       "tolerance": 1.5,
       "skip": false
     },
@@ -183,9 +113,9 @@
         "time": 47.5,
         "line": 65
       },
-      "title": "After Dark Spineshatter Dive hits you",
+      "title": "2s join the north stack",
       "cue": "Dark Spineshatter Dive hits you",
-      "rule": "Stand near waymark 2, 8m north of the centre.",
+      "rule": "After your dive, join the stack north of the centre. The up-arrow 1 soaks the east tower, the down-arrow 1 the west tower.",
       "tolerance": 1.5,
       "skip": false
     },
@@ -205,26 +135,9 @@
         "time": 53.95,
         "line": 67
       },
-      "title": "After Fire Resistance Down II on another player",
-      "cue": "Fire Resistance Down II on another player",
-      "rule": "The spot follows a rule the rolls alone don\u0027t show; read the strat.",
-      "roles": {
-        "OffTank": {
-          "rule": "The spot follows a rule the rolls alone don\u0027t show; read the strat (closest roll: TowerSoakers has 4)."
-        },
-        "RegenHealer": {
-          "rule": "The spot follows a rule the rolls alone don\u0027t show; read the strat (closest roll: EyeTargets)."
-        },
-        "PhysRangedDps": {
-          "rule": "The spot follows a rule the rolls alone don\u0027t show; read the strat (closest roll: SoulTetherTargets has RegenHealer)."
-        },
-        "ShieldHealer": {
-          "rule": "Stand near waymark D, 7m east of the centre."
-        },
-        "CasterDps": {
-          "rule": "The spot follows a rule the rolls alone don\u0027t show; read the strat (closest roll: LashFirst has true)."
-        }
-      },
+      "title": "1s bait clones out, 3s to dive spots",
+      "cue": "Second towers soaked",
+      "rule": "The 1s who soaked east and west step 4m past their tower to aim the clone outward. The 3s go to the inner ring by arrow: up arrow east, circle south, down arrow west.",
       "tolerance": 2.5,
       "skip": false
     },
@@ -244,9 +157,9 @@
         "time": 56.6,
         "line": 70
       },
-      "title": "After Fire Resistance Down II on you",
-      "cue": "Fire Resistance Down II on you",
-      "rule": "Stand near waymark 2, 8m north of the centre.",
+      "title": "1s back to the stack",
+      "cue": "Clones lock on",
+      "rule": "Once your clone is baited, return to the stack north of the centre.",
       "tolerance": 1.5,
       "skip": false
     },
@@ -256,26 +169,9 @@
         "time": 59.1,
         "line": 72
       },
-      "title": "After Eye of the Tyrant hits you",
-      "cue": "Eye of the Tyrant hits you",
-      "rule": "The spot follows a rule the rolls alone don\u0027t show; read the strat (closest roll: SoulTetherTargets).",
-      "roles": {
-        "OffTank": {
-          "rule": "When TowerSoakers leaves out 3 and EyeTargets leaves out H1, go to 4m north of the centre; when TowerSoakers includes 3 and EyeTargets leaves out H1, go to 11m north of the centre; when TowerSoakers includes 3 and EyeTargets includes H1, go to 10m west of the centre."
-        },
-        "RegenHealer": {
-          "rule": "The spot follows a rule the rolls alone don\u0027t show; read the strat (closest roll: TowerSoakers)."
-        },
-        "MeleeDpsA": {
-          "rule": "The spot follows a rule the rolls alone don\u0027t show; read the strat (closest roll: TowerSoakers)."
-        },
-        "MeleeDpsB": {
-          "rule": "The spot follows a rule the rolls alone don\u0027t show; read the strat (closest roll: TowerSoakers)."
-        },
-        "PhysRangedDps": {
-          "rule": "When TowerSoakers leaves out 3, go to 3m north of the centre; when TowerSoakers includes 3, stand near waymark 2, 10m north of the centre."
-        }
-      },
+      "title": "Line up for the last towers and wheel",
+      "cue": "Lash and Gnash / Gnash and Lash cast",
+      "rule": "The 2s line up with their tower (up arrow east, down arrow west) and the circle 1 with the south tower; everyone else waits north. Stand close to Nidhogg for Lash and Gnash, out of his reach for Gnash and Lash.",
       "tolerance": 2.5,
       "skip": false
     },
@@ -285,26 +181,9 @@
         "time": 62.5,
         "line": 73
       },
-      "title": "After Fire Resistance Down II on you",
-      "cue": "Fire Resistance Down II on you",
-      "rule": "The spot follows a rule the rolls alone don\u0027t show; read the strat (closest roll: SoulTetherTargets).",
-      "roles": {
-        "OffTank": {
-          "rule": "When TowerSoakers leaves out 3 and EyeTargets leaves out H1, go to 11m north of the centre; when TowerSoakers includes 3 and EyeTargets leaves out H1, go to 4m north of the centre; when TowerSoakers includes 3 and EyeTargets includes H1, go to 3m west of the centre."
-        },
-        "RegenHealer": {
-          "rule": "The spot follows a rule the rolls alone don\u0027t show; read the strat (closest roll: TowerSoakers)."
-        },
-        "MeleeDpsA": {
-          "rule": "The spot follows a rule the rolls alone don\u0027t show; read the strat (closest roll: TowerSoakers)."
-        },
-        "MeleeDpsB": {
-          "rule": "The spot follows a rule the rolls alone don\u0027t show; read the strat (closest roll: TowerSoakers)."
-        },
-        "PhysRangedDps": {
-          "rule": "Depends on LashFirst: [false,true] \u2192 near 2 (N 10m); [true,false] \u2192 N 3m; [false,false] \u2192 N 3m; [true,true] \u2192 W 10m."
-        }
-      },
+      "title": "Soak the last towers",
+      "cue": "First wheel resolves",
+      "rule": "After the first hit the soakers step into their tower: on its inner edge if the second hit is the donut, on its outer edge if it is the out. The rest stay north and move in or out the same way.",
       "tolerance": 2.5,
       "skip": false
     },
@@ -314,29 +193,9 @@
         "time": 65.6,
         "line": 74
       },
-      "title": "After Fire Resistance Down II on you",
-      "cue": "Fire Resistance Down II on you",
-      "rule": "Go to 11m west of the centre.",
-      "roles": {
-        "ShieldHealer": {
-          "rule": "When SoulTetherTargets leaves out R2, go to 11m east of the centre; when SoulTetherTargets includes R2, go to 11m south of the centre."
-        },
-        "MeleeDpsA": {
-          "rule": "When TowerSoakers includes 2, go to 11m south of the centre; when TowerSoakers leaves out 2, go to 11m east of the centre."
-        },
-        "MeleeDpsB": {
-          "rule": "If you are in SoulTetherTargets: Go to 11m south of the centre; otherwise: Go to 11m west of the centre."
-        },
-        "MainTank": {
-          "rule": "The spot follows a rule the rolls alone don\u0027t show; read the strat (closest roll: TowerSoakers has 1)."
-        },
-        "CasterDps": {
-          "rule": "The spot follows a rule the rolls alone don\u0027t show; read the strat (closest roll: LashFirst)."
-        },
-        "RegenHealer": {
-          "rule": "The spot follows a rule the rolls alone don\u0027t show; read the strat."
-        }
-      },
+      "title": "Bait the last clones out",
+      "cue": "Towers soaked",
+      "rule": "The last soakers step 4m past their tower toward the wall so the clone aims outward; everyone else holds.",
       "tolerance": 2.5,
       "skip": false
     },
@@ -346,12 +205,12 @@
         "time": 67.6,
         "line": 75
       },
-      "title": "After Fire Resistance Down II on you",
-      "cue": "Fire Resistance Down II on you",
-      "rule": "Stand near waymark 2, 9m north-west of the centre.",
+      "title": "Group north-west",
+      "cue": "Clones lock on",
+      "rule": "Everyone but the main tank groups north-west of the centre.",
       "roles": {
         "MainTank": {
-          "rule": "Stand near waymark 2, 6m north of the centre."
+          "rule": "Hold Nidhogg 6m north of the centre."
         }
       },
       "tolerance": 2,
@@ -363,12 +222,12 @@
         "time": 72.5,
         "line": 76
       },
-      "title": "After Fire Resistance Down II on you",
+      "title": "Party south, Nidhogg north",
       "cue": "Fire Resistance Down II on you",
-      "rule": "Stand near waymark B, 6m south of the centre.",
+      "rule": "Stack just south of the centre while the main tank holds Nidhogg north.",
       "roles": {
         "MainTank": {
-          "rule": "Stand near waymark 2, 6m north of the centre."
+          "rule": "Hold Nidhogg 6m north of the centre."
         }
       },
       "tolerance": 2,
@@ -392,27 +251,21 @@
         "time": 77.8,
         "line": 79
       },
-      "title": "After Drachenlance resolves",
+      "title": "Soak the four towers",
       "cue": "Drachenlance resolves",
-      "rule": "The spot follows a rule the rolls alone don\u0027t show; read the strat (closest roll: TowerSoakers).",
+      "rule": "Ranged and healers keep their own tower: R1 north-east, H2 south-east, R2 south-west, H1 north-west. Partners (MT north-east, M2 south-east, OT south-west, M1 north-west) join them when that tower needs two; otherwise take a tower still short a soaker: clockwise first, then counter-clockwise, then diagonal.",
       "roles": {
-        "MainTank": {
-          "rule": "When SoulTetherTargets leaves out H1 and EyeTargets leaves out OT, go to 11m south-west of the centre; when SoulTetherTargets includes H1 and EyeTargets leaves out OT, go to 12m north-west of the centre; when SoulTetherTargets leaves out H1 and EyeTargets includes OT, go to 12m north-west of the centre; when SoulTetherTargets includes H1 and EyeTargets includes OT, go to 11m south-west of the centre."
-        },
-        "RegenHealer": {
-          "rule": "Go to 11m north-west of the centre."
+        "PhysRangedDps": {
+          "rule": "Soak the north-east tower."
         },
         "ShieldHealer": {
-          "rule": "Go to 11m south-east of the centre."
-        },
-        "MeleeDpsB": {
-          "rule": "Go to 11m north-west of the centre."
-        },
-        "PhysRangedDps": {
-          "rule": "Go to 12m south-west of the centre."
+          "rule": "Soak the south-east tower."
         },
         "CasterDps": {
-          "rule": "Go to 11m north-east of the centre."
+          "rule": "Soak the south-west tower."
+        },
+        "RegenHealer": {
+          "rule": "Soak the north-west tower."
         }
       },
       "tolerance": 2.5,
@@ -424,27 +277,21 @@
         "time": 84.2,
         "line": 80
       },
-      "title": "After Fire Resistance Down II on you",
-      "cue": "Fire Resistance Down II on you",
-      "rule": "The spot follows a rule the rolls alone don\u0027t show; read the strat (closest roll: TowerSoakers).",
+      "title": "Bait the clones to the wall",
+      "cue": "Clones lock on",
+      "rule": "Walk straight out from your tower to the wall so its clone aims outward.",
       "roles": {
-        "MainTank": {
-          "rule": "When SoulTetherTargets leaves out H1 and EyeTargets leaves out OT, go to the south-west wall; when SoulTetherTargets includes H1 and EyeTargets leaves out OT, go to the north-west wall; when SoulTetherTargets leaves out H1 and EyeTargets includes OT, go to the north-west wall; when SoulTetherTargets includes H1 and EyeTargets includes OT, go to the south-west wall."
-        },
-        "RegenHealer": {
-          "rule": "Go to the north-west wall."
+        "PhysRangedDps": {
+          "rule": "North-east wall."
         },
         "ShieldHealer": {
-          "rule": "Go to the south-east wall."
-        },
-        "MeleeDpsB": {
-          "rule": "Go to the north-west wall."
-        },
-        "PhysRangedDps": {
-          "rule": "Go to the south-west wall."
+          "rule": "South-east wall."
         },
         "CasterDps": {
-          "rule": "Go to the north-east wall."
+          "rule": "South-west wall."
+        },
+        "RegenHealer": {
+          "rule": "North-west wall."
         }
       },
       "tolerance": 2.5,
@@ -456,27 +303,27 @@
         "time": 86.8,
         "line": 81
       },
-      "title": "After Fire Resistance Down II on you",
-      "cue": "Fire Resistance Down II on you",
-      "rule": "The spot follows a rule the rolls alone don\u0027t show; read the strat (closest roll: TowerSoakers).",
+      "title": "Collapse east or west; tanks take tethers",
+      "cue": "Geirskogul cast",
+      "rule": "The north-east and south-east tower groups go to the east wall, the south-west and north-west groups to the west wall.",
       "roles": {
         "MainTank": {
-          "rule": "The spot follows a rule the rolls alone don\u0027t show; read the strat (closest roll: SoulTetherTargets)."
+          "rule": "Take a Soul Tether: one comes from Nidhogg in the middle, one from the clone of the tower nobody needed. Split them so neither tank walks far, and stand a few metres from the tether\u0027s source, on the line to whoever holds it."
         },
-        "RegenHealer": {
-          "rule": "Go to 15m west of the centre."
-        },
-        "ShieldHealer": {
-          "rule": "Go to 15m east of the centre."
-        },
-        "MeleeDpsB": {
-          "rule": "Go to 15m west of the centre."
+        "OffTank": {
+          "rule": "Take a Soul Tether: one comes from Nidhogg in the middle, one from the clone of the tower nobody needed. Split them so neither tank walks far, and stand a few metres from the tether\u0027s source, on the line to whoever holds it."
         },
         "PhysRangedDps": {
-          "rule": "Go to the west wall."
+          "rule": "East wall."
+        },
+        "ShieldHealer": {
+          "rule": "East wall."
         },
         "CasterDps": {
-          "rule": "Go to the east wall."
+          "rule": "West wall."
+        },
+        "RegenHealer": {
+          "rule": "West wall."
         }
       },
       "tolerance": 2.5,
@@ -489,11 +336,14 @@
         "to": 89.6,
         "line": 80
       },
-      "title": "Move at 87.6s",
-      "rule": "The spot follows a rule the rolls alone don\u0027t show; read the strat.",
+      "title": "Tanks keep the tethers",
+      "rule": "Stay on your east or west spot until the tethers resolve.",
       "roles": {
         "MainTank": {
-          "rule": "Stand on waymark 3."
+          "rule": "Hold your tether near its source. If a tether is still on someone else and you have none, step between its source and its holder to take it."
+        },
+        "OffTank": {
+          "rule": "Hold your tether near its source. If a tether is still on someone else and you have none, step between its source and its holder to take it."
         }
       },
       "tolerance": 2.5,
@@ -505,12 +355,12 @@
         "time": 91.3,
         "line": 84
       },
-      "title": "After Soul Tether hits you",
-      "cue": "Soul Tether hits you",
-      "rule": "Stand near waymark 2, 8m north of the centre.",
+      "title": "Main tank south, party north",
+      "cue": "Soul Tether hits",
+      "rule": "Stack north of the centre while the main tank takes Nidhogg south.",
       "roles": {
         "MainTank": {
-          "rule": "Stand near waymark B, 6m south of the centre."
+          "rule": "Take Nidhogg 6m south of the centre."
         }
       },
       "tolerance": 2,
@@ -522,8 +372,8 @@
         "time": 110.5,
         "line": 85
       },
-      "title": "Move at 110.5s",
-      "rule": "Stand near waymark 2, 8m north of the centre.",
+      "title": "Stack north",
+      "rule": "Everyone stacks north of the centre.",
       "tolerance": 1.5,
       "skip": false
     }

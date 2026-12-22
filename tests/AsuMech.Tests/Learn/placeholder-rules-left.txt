@@ -1,12 +1,4 @@
 # scenario<TAB>strat of every lesson still showing the draft placeholder rule; LessonQualityTests fails when one is added or cleaned and still listed.
-DsrP1KnightsScenario	Toolbox (PF)
-DsrP2ThordanScenario	NAUR (PF)
-DsrP3NidhoggScenario	NAUR (PF)
-DsrP5DeathScenario	NAUR (conga, dooms anchor)
-DsrP5WrathScenario	NA PF
-DsrP6CauterizeScenario	NA PF (Light vs Dark)
-DsrP6DoubleDragonsScenario	NA PF (Light vs Dark)
-DsrP7DragonKingScenario	Static south exaflare, 3/3/2 then 6/1/1
 M10sDeepAerialScenario	Hector (Parallel)
 M10sDeepVarialScenario	Hector (Toxic)
 M10sInsaneAirScenario	Hector (Toxic)

@@ -98,35 +98,9 @@
         "time": 35,
         "line": 46
       },
-      "title": "After Hyperdimensional Slash cast starts",
-      "cue": "Hyperdimensional Slash cast starts",
-      "rule": "Each role has its own spot.",
-      "roles": {
-        "MainTank": {
-          "rule": "If you are in FirstSlashTargets: Stand on waymark 2; otherwise: Stand near waymark B, 5m south of the centre."
-        },
-        "OffTank": {
-          "rule": "When FirstSlashTargets includes OT and FirstSlashTargets includes MT, stand on waymark 3; when FirstSlashTargets leaves out OT and FirstSlashTargets leaves out MT, stand near waymark B, 5m south of the centre; when FirstSlashTargets includes OT and FirstSlashTargets leaves out MT, stand on waymark 2; when FirstSlashTargets leaves out OT and FirstSlashTargets includes MT, stand near waymark B, 5m south of the centre."
-        },
-        "RegenHealer": {
-          "rule": "When FirstSlashTargets leaves out H1 and FirstSlashTargets includes MT, stand near waymark B, 5m south of the centre; when FirstSlashTargets includes H1 and FirstSlashTargets leaves out MT, stand on waymark 2; when FirstSlashTargets leaves out H1 and FirstSlashTargets leaves out MT, stand near waymark B, 5m south of the centre; when FirstSlashTargets includes H1 and FirstSlashTargets includes MT, stand on waymark 1."
-        },
-        "ShieldHealer": {
-          "rule": "The spot follows a rule the rolls alone don't show; read the strat (closest roll: FirstSlashTargets has ShieldHealer)."
-        },
-        "MeleeDpsA": {
-          "rule": "When FirstSlashTargets includes M1 and FirstSlashTargets leaves out R2, stand on waymark 1; when FirstSlashTargets includes M1 and FirstSlashTargets includes R2, stand on waymark 3; when FirstSlashTargets leaves out M1 and FirstSlashTargets includes R2, stand near waymark B, 5m south of the centre; when FirstSlashTargets leaves out M1 and FirstSlashTargets leaves out R2, stand near waymark B, 5m south of the centre."
-        },
-        "MeleeDpsB": {
-          "rule": "Depends on FirstSlashTargets has MeleeDpsB and SecondDimension: no & Empty → near B (S 5m); yes & Full → at 4; yes & Empty → at 1; no & Full → near B (S 5m)."
-        },
-        "PhysRangedDps": {
-          "rule": "When FirstSlashTargets includes R1 and FirstSlashTargets includes MT, stand on waymark 4; when FirstSlashTargets leaves out R1 and FirstSlashTargets leaves out MT, stand near waymark B, 5m south of the centre; when FirstSlashTargets includes R1 and FirstSlashTargets leaves out MT, stand on waymark 1; when FirstSlashTargets leaves out R1 and FirstSlashTargets includes MT, stand near waymark B, 5m south of the centre."
-        },
-        "CasterDps": {
-          "rule": "If you are in FirstSlashTargets: Stand on waymark 4; otherwise: Stand near waymark B, 5m south of the centre."
-        }
-      },
+      "title": "First Slash: markers take 2, 3, 1, 4",
+      "cue": "Hyperdimensional Slash markers appear",
+      "rule": "If you are marked, take your waymark in party order (tanks, healers, melee, ranged): the first marked goes to 2, then 3, 1 and 4. Everyone without a marker stacks just south of the centre.",
       "tolerance": 2.5,
       "skip": false
     },
@@ -136,29 +110,9 @@
         "time": 41.2,
         "line": 47
       },
-      "title": "After Hyperdimensional Slash resolves",
-      "cue": "Hyperdimensional Slash resolves",
-      "rule": "The spot follows a rule the rolls alone don't show; read the strat (closest roll: HeavensblazeTarget).",
-      "roles": {
-        "MainTank": {
-          "rule": "If you are in FirstSlashTargets: Stand near waymark 2, 5m north of the centre; otherwise: Stand on waymark B."
-        },
-        "OffTank": {
-          "rule": "When FirstSlashTargets includes OT and FirstSlashTargets includes MT, stand near waymark 2, 5m north of the centre; when FirstSlashTargets leaves out OT and FirstSlashTargets leaves out MT, stand on waymark C; when FirstSlashTargets includes OT and FirstSlashTargets leaves out MT, stand near waymark 2, 5m north of the centre; when FirstSlashTargets leaves out OT and FirstSlashTargets includes MT, stand on waymark B."
-        },
-        "ShieldHealer": {
-          "rule": "When FirstSlashTargets leaves out H2 and FirstSlashTargets includes MT, stand on waymark C; when FirstSlashTargets includes H2 and FirstSlashTargets leaves out MT, stand near waymark 2, 5m north of the centre; when FirstSlashTargets leaves out H2 and FirstSlashTargets leaves out MT, stand on waymark A; when FirstSlashTargets includes H2 and FirstSlashTargets includes MT, stand near waymark 2, 5m north of the centre."
-        },
-        "MeleeDpsA": {
-          "rule": "The spot follows a rule the rolls alone don't show; read the strat (closest roll: FirstSlashTargets has MeleeDpsA)."
-        },
-        "PhysRangedDps": {
-          "rule": "When HeavensblazeTarget leaves out R1 and FirstSlashTargets includes R1, stand near waymark 2, 5m north of the centre; when HeavensblazeTarget leaves out R1 and FirstSlashTargets leaves out R1, stand on waymark A; when HeavensblazeTarget includes R1 and FirstSlashTargets leaves out R1, stand on waymark D."
-        },
-        "CasterDps": {
-          "rule": "If you are in FirstSlashTargets: Stand near waymark 2, 5m north of the centre; otherwise: Stand on waymark D."
-        }
-      },
+      "title": "Second Slash: markers take B, C, A, D",
+      "cue": "Hyperdimensional Slash resolves and the other four are marked",
+      "rule": "The four who were not marked before are marked now: in party order they take B, C, A and D. The first four stack just north of the centre.",
       "tolerance": 2.5,
       "skip": false
     },
@@ -200,9 +154,9 @@
         "time": 50.9,
         "line": 49
       },
-      "title": "After Hyperdimensional Slash hits you",
-      "cue": "Hyperdimensional Slash hits you",
-      "rule": "with AdelphelLandingBearing as north: 5m south of the centre.",
+      "title": "Stack opposite Adelphel",
+      "cue": "Adelphel lands at the edge",
+      "rule": "Everyone stacks 5m from the centre on the side opposite where Adelphel landed.",
       "tolerance": 2,
       "skip": false
     },
@@ -212,9 +166,9 @@
         "time": 59.2,
         "line": 50
       },
-      "title": "After Shining Blade resolves",
-      "cue": "Shining Blade resolves",
-      "rule": "The spot follows a rule the rolls alone don't show; read the strat (closest roll: AdelphelLandingBearing).",
+      "title": "Hide in the quadrant Adelphel never crosses",
+      "cue": "Shining Blade dashes start",
+      "rule": "Adelphel dashes in an hourglass: group in the quarter between his first dash and the side opposite his landing, about 14m out. The main tank keeps going to the wall there to take Execution with an invuln.",
       "tolerance": 2.5,
       "skip": false
     },
@@ -300,35 +254,9 @@
         "time": 95.4,
         "line": 56
       },
-      "title": "After Holiest of Holy cast starts",
-      "cue": "Holiest of Holy cast starts",
-      "rule": "Each role has its own spot.",
-      "roles": {
-        "MainTank": {
-          "rule": "Depends on SecondDimension: Empty → near 2 (N 4m); Full → near 2 (N 9m)."
-        },
-        "OffTank": {
-          "rule": "Depends on SecondDimension: Empty → near 3 (N 4m); Full → near 3 (N 9m)."
-        },
-        "RegenHealer": {
-          "rule": "Depends on SecondDimension: Empty → near B (S 4m); Full → near C (S 9m)."
-        },
-        "ShieldHealer": {
-          "rule": "Depends on SecondDimension: Empty → near C (S 4m); Full → near B (S 9m)."
-        },
-        "MeleeDpsA": {
-          "rule": "Depends on SecondDimension: Empty → near B (SW 4m); Full → at C."
-        },
-        "MeleeDpsB": {
-          "rule": "Depends on SecondDimension: Empty → near C (SE 4m); Full → at B."
-        },
-        "PhysRangedDps": {
-          "rule": "Stand near waymark B, 5m south of the centre."
-        },
-        "CasterDps": {
-          "rule": "Stand near waymark C, 5m south of the centre."
-        }
-      },
+      "title": "Empty or Full Dimension",
+      "cue": "Grinnaux casts Empty or Full Dimension",
+      "rule": "Empty Dimension is a donut: stay close in at the usual spots, tanks north and party south. Full Dimension hits around Grinnaux: get out to about 9m, tanks on the north side, everyone else on the south side.",
       "tolerance": 2,
       "skip": false
     },

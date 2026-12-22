@@ -80,23 +80,14 @@
         "time": 37.4,
         "line": 58
       },
-      "title": "Move at 37.4s",
-      "rule": "with SafeLineBearing as north: the south wall.",
+      "title": "Spread on the safe line",
+      "rule": "Spread on the safe line, the one no knight dashes along: light party 1 at the numbered end, light party 2 at the lettered end. Healers on the line at the wall, tanks in front of them, melee a little to the healer's left and ranged to the right (facing in).",
       "roles": {
         "MainTank": {
-          "rule": "with SafeLineBearing as north: 12m south of the centre."
+          "rule": "Stand on the line in front of your healer, about 12m out."
         },
         "OffTank": {
-          "rule": "with SafeLineBearing as north: 12m north of the centre."
-        },
-        "ShieldHealer": {
-          "rule": "with SafeLineBearing as north: the north wall."
-        },
-        "MeleeDpsB": {
-          "rule": "with SafeLineBearing as north: the north wall."
-        },
-        "CasterDps": {
-          "rule": "with SafeLineBearing as north: the north wall."
+          "rule": "Stand on the line in front of your healer, about 12m out."
         }
       },
       "tolerance": 2,
@@ -109,14 +100,9 @@
         "to": 49.19,
         "line": 64
       },
-      "title": "After Lightning Storm hits you",
+      "title": "Step into the quake ring",
       "cue": "Lightning Storm hits you",
-      "rule": "with SafeLineBearing as north: 8m south of the centre.",
-      "roles": {
-        "OffTank": {
-          "rule": "with SafeLineBearing as north: 8m north of the centre."
-        }
-      },
+      "rule": "When the quake ring that just went off has passed you, step into it, towards the centre.",
       "tolerance": 2,
       "skip": false
     },
@@ -138,21 +124,7 @@
       },
       "title": "After Lightning Resistance Down II on you",
       "cue": "Lightning Resistance Down II on you",
-      "rule": "The spot follows a rule the rolls alone don't show; read the strat (closest roll: EyeBearing).",
-      "roles": {
-        "MainTank": {
-          "rule": "with SafeLineBearing as north: 5m south-west of the centre."
-        },
-        "OffTank": {
-          "rule": "with SafeLineBearing as north: 5m north-east of the centre."
-        },
-        "RegenHealer": {
-          "rule": "with SafeLineBearing as north: 8m south-west of the centre."
-        },
-        "ShieldHealer": {
-          "rule": "with SafeLineBearing as north: 8m north-east of the centre."
-        }
-      },
+      "rule": "Ascalon's Mercy Concealed: step sideways out of the cone you baited, clockwise round the centre, staying inside the quake rings that already went off. If you're still out on the last ring, slide along it instead: melee clockwise, ranged counter-clockwise.",
       "tolerance": 2.5,
       "skip": false
     },
@@ -162,16 +134,8 @@
         "time": 52.05,
         "line": 68
       },
-      "title": "Move at 52.1s",
-      "rule": "The spot follows a rule the rolls alone don't show; read the strat.",
-      "roles": {
-        "RegenHealer": {
-          "rule": "with SafeLineBearing as north: 14m south-west of the centre."
-        },
-        "ShieldHealer": {
-          "rule": "with SafeLineBearing as north: 14m north-east of the centre."
-        }
-      },
+      "title": "Leave the outer ring",
+      "rule": "If you're still out past the last quake ring, walk straight in to about 14m from the centre once it has gone off.",
       "tolerance": 2.5,
       "skip": false
     },
@@ -183,25 +147,13 @@
       },
       "title": "After a marker lands on you",
       "cue": "A marker lands on you",
-      "rule": "The spot follows a rule the rolls alone don't show; read the strat (closest roll: Defamations).",
+      "rule": "Thordan lands where the two knights looked: treat him as north. Defamations go to the wall west, south and east of him (in party order healers, melee, ranged: first west, second south, third east); everyone else without a defamation stacks under Thordan at the wall.",
       "roles": {
         "MainTank": {
-          "rule": "with ThordanBearing as north: 12m south-east of the centre."
+          "rule": "Stand under Adelphel to pick up his tether."
         },
         "OffTank": {
-          "rule": "with ThordanBearing as north: 12m south-west of the centre."
-        },
-        "ShieldHealer": {
-          "rule": "The spot follows a rule the rolls alone don't show; read the strat (closest roll: EyeBearing)."
-        },
-        "MeleeDpsA": {
-          "rule": "The spot follows a rule the rolls alone don't show; read the strat (closest roll: EyeBearing)."
-        },
-        "PhysRangedDps": {
-          "rule": "The spot follows a rule the rolls alone don't show; read the strat (closest roll: ThordanBearing)."
-        },
-        "CasterDps": {
-          "rule": "The spot follows a rule the rolls alone don't show; read the strat (closest roll: ThordanBearing)."
+          "rule": "Stand under Janlenoux to pick up his tether."
         }
       },
       "tolerance": 2.5,
@@ -213,14 +165,9 @@
         "time": 56.95,
         "line": 71
       },
-      "title": "After a tether lands on another player",
+      "title": "Tanks take the tethers",
       "cue": "A tether lands on another player",
-      "rule": "with ThordanBearing as north: 9m south-east of the centre.",
-      "roles": {
-        "OffTank": {
-          "rule": "with ThordanBearing as north: 9m south-west of the centre."
-        }
-      },
+      "rule": "Tanks: take your knight's tether by stepping between the knight and the player holding it (MT Adelphel's, OT Janlenoux's).",
       "tolerance": 2,
       "skip": false
     },
@@ -230,9 +177,9 @@
         "time": 57.7,
         "line": 72
       },
-      "title": "After a tether lands on you",
+      "title": "Tanks cross the tethers to Thordan",
       "cue": "A tether lands on you",
-      "rule": "with ThordanBearing as north: the north wall.",
+      "rule": "Tanks: cross the tethers over to Thordan, MT on his left and OT on his right as seen from the centre, at the wall so the tethers point out of the arena.",
       "tolerance": 2,
       "skip": false
     },
@@ -242,23 +189,9 @@
         "time": 62,
         "line": 73
       },
-      "title": "After the Dragon's Rage resolves",
+      "title": "Soak the towers",
       "cue": "the Dragon's Rage resolves",
-      "rule": "The spot follows a rule the rolls alone don't show; read the strat (closest roll: EyeBearing).",
-      "roles": {
-        "MeleeDpsA": {
-          "rule": "The spot follows a rule the rolls alone don't show; read the strat (closest roll: AwayGroup)."
-        },
-        "MeleeDpsB": {
-          "rule": "The spot follows a rule the rolls alone don't show; read the strat (closest roll: Defamations)."
-        },
-        "PhysRangedDps": {
-          "rule": "The spot follows a rule the rolls alone don't show; read the strat (closest roll: ThordanBearing)."
-        },
-        "CasterDps": {
-          "rule": "The spot follows a rule the rolls alone don't show; read the strat (closest roll: ThordanBearing)."
-        }
-      },
+      "rule": "Towers: each defamation takes the tower just in front of it (west, south and east of Thordan); the three stackers take the three towers on Thordan's side, in party order from his left to his right.",
       "tolerance": 2.5,
       "skip": false
     },
@@ -306,29 +239,9 @@
         "time": 106.47,
         "line": 76
       },
-      "title": "After a marker lands on another player",
+      "title": "Plunge groups on the wall",
       "cue": "A marker lands on another player",
-      "rule": "When DashBearings includes 225 and FirstTowers includes (120,18), go to the north-east wall; when DashBearings leaves out 225 and FirstTowers leaves out (120,18), go to the north-east wall; when DashBearings includes 225 and FirstTowers leaves out (120,18), go to the south-east wall; when DashBearings leaves out 225 and FirstTowers includes (120,18), go to the north-west wall.",
-      "roles": {
-        "OffTank": {
-          "rule": "When DashBearings includes 225 and FirstTowers includes (120,18), go to the south-west wall; when DashBearings leaves out 225 and FirstTowers leaves out (120,18), go to the south-west wall; when DashBearings includes 225 and FirstTowers leaves out (120,18), go to the north-west wall; when DashBearings leaves out 225 and FirstTowers includes (120,18), go to the south-east wall."
-        },
-        "ShieldHealer": {
-          "rule": "When DashBearings includes 225 and FirstTowers includes (120,18), go to the south-west wall; when DashBearings leaves out 225 and FirstTowers leaves out (120,18), go to the south-west wall; when DashBearings includes 225 and FirstTowers leaves out (120,18), go to the north-west wall; when DashBearings leaves out 225 and FirstTowers includes (120,18), go to the south-east wall."
-        },
-        "MeleeDpsA": {
-          "rule": "The spot follows a rule the rolls alone don't show; read the strat (closest roll: EyeBearing)."
-        },
-        "MeleeDpsB": {
-          "rule": "The spot follows a rule the rolls alone don't show; read the strat (closest roll: EyeBearing)."
-        },
-        "PhysRangedDps": {
-          "rule": "Depends on DarkKnightSpot: (-10.6,10.6) → NE wall; (10.6,-10.6) → NE wall; (-10.6,-10.6) → SE wall; (10.6,10.6) → SE wall."
-        },
-        "CasterDps": {
-          "rule": "Depends on DarkKnightSpot: (-10.6,10.6) → SW wall; (10.6,-10.6) → SW wall; (-10.6,-10.6) → NW wall; (10.6,10.6) → NW wall."
-        }
-      },
+      "rule": "Sword markers pick the groups: the light party with the one-sword marker goes to the wall across from the Dark Knight, the other light party to the wall behind him. If the two-sword marker is in the one-sword party, that player swaps with their partner. Stand a little round the wall in the direction the knights face.",
       "tolerance": 2.5,
       "skip": false
     },
@@ -339,9 +252,9 @@
         "to": 118.64,
         "line": 78
       },
-      "title": "After Bright Flare resolves",
+      "title": "Dodge into the exploded orb",
       "cue": "Bright Flare resolves",
-      "rule": "If you are in AwayGroup: Go to the south wall; otherwise: Go to the north wall.",
+      "rule": "When the orb in front of you explodes, step through it and keep going round the wall the way the knights face, still stacked with your group.",
       "tolerance": 2,
       "skip": false
     },
@@ -351,35 +264,9 @@
         "time": 120.77,
         "line": 80
       },
-      "title": "After Sacred Sever hits you",
+      "title": "Meteor pairs on the cardinals",
       "cue": "Sacred Sever hits you",
-      "rule": "Each role has its own spot.",
-      "roles": {
-        "MainTank": {
-          "rule": "When DashBearings leaves out 45 and MeteorTargets leaves out H2, go to 10m north of the centre; when DashBearings leaves out 45 and MeteorTargets includes H2, go to 10m east of the centre; when DashBearings includes 45 and MeteorTargets includes H2, go to 10m north of the centre."
-        },
-        "OffTank": {
-          "rule": "When DashBearings leaves out 45, go to 10m south of the centre; when DashBearings includes 45, go to 10m east of the centre."
-        },
-        "RegenHealer": {
-          "rule": "Go to 10m west of the centre."
-        },
-        "ShieldHealer": {
-          "rule": "When DashBearings leaves out 45 and MeteorTargets leaves out H2, go to 10m east of the centre; when DashBearings leaves out 45 and MeteorTargets includes H2, go to 10m north of the centre; when DashBearings includes 45 and MeteorTargets includes H2, go to 10m south of the centre."
-        },
-        "MeleeDpsA": {
-          "rule": "If you are in MeteorTargets: Go to 10m south of the centre; otherwise: Go to 10m west of the centre."
-        },
-        "MeleeDpsB": {
-          "rule": "When DashBearings leaves out 270 and BroadSwingFacing leaves out -0.1, go to 10m east of the centre; when DashBearings leaves out 270 and BroadSwingFacing includes -0.1, go to 10m north of the centre; when DashBearings includes 270 and BroadSwingFacing leaves out -0.1, go to 10m south of the centre."
-        },
-        "PhysRangedDps": {
-          "rule": "When BroadSwingFacing leaves out -0.1, go to 10m north of the centre; when BroadSwingFacing includes -0.1, go to 10m east of the centre."
-        },
-        "CasterDps": {
-          "rule": "When DashBearings leaves out 270 and MeteorTargets leaves out M1, go to 10m south of the centre; when DashBearings leaves out 270 and MeteorTargets includes M1, go to 10m west of the centre; when DashBearings includes 270 and MeteorTargets leaves out M1, go to 10m east of the centre."
-        }
-      },
+      "rule": "Pairs on the cardinals, 10m out: MT and phys ranged north, OT and caster south, H1 and M1 west, H2 and M2 east. The two meteors must end north or south: from east or west move clockwise to the next of those (keep going if the other meteor has it), and the same-role player there takes your old spot.",
       "tolerance": 2,
       "skip": false
     },
@@ -389,23 +276,9 @@
         "time": 132.57,
         "line": 81
       },
-      "title": "After Ice Resistance Down II on you",
+      "title": "Soak the first towers",
       "cue": "Ice Resistance Down II on you",
-      "rule": "The spot follows a rule the rolls alone don't show; read the strat (closest roll: Defamations).",
-      "roles": {
-        "OffTank": {
-          "rule": "The spot follows a rule the rolls alone don't show; read the strat (closest roll: EyeBearing)."
-        },
-        "MeleeDpsB": {
-          "rule": "The spot follows a rule the rolls alone don't show; read the strat (closest roll: MeteorTargets)."
-        },
-        "PhysRangedDps": {
-          "rule": "The spot follows a rule the rolls alone don't show; read the strat (closest roll: StackTarget)."
-        },
-        "CasterDps": {
-          "rule": "When DashBearings leaves out 180 and MeteorTargets leaves out M2, go to the south-west wall; when DashBearings includes 180 and MeteorTargets includes M2, go to the south wall; when DashBearings leaves out 180 and MeteorTargets includes M2, go to the east wall; when DashBearings includes 180 and MeteorTargets leaves out M2, stand near waymark A, 5m south-west of the centre."
-        }
-      },
+      "rule": "First towers: the meteor role in each pair takes the wall tower in its quadrant (the one on the cardinal first). The other takes the second wall tower if there is one, or else goes in to the nearest free middle tower clockwise. North and south meteor roles take towers straight across from each other when they can.",
       "tolerance": 2.5,
       "skip": false
     },
@@ -415,35 +288,9 @@
         "time": 136.67,
         "line": 82
       },
-      "title": "After Ice Resistance Down II on you",
+      "title": "Wait for the second towers",
       "cue": "Ice Resistance Down II on you",
-      "rule": "Each role has its own spot.",
-      "roles": {
-        "RegenHealer": {
-          "rule": "When MeteorTargets leaves out M1, go to the west wall; when MeteorTargets includes M1, go to 2m north-west of the centre."
-        },
-        "ShieldHealer": {
-          "rule": "When FirstTowers leaves out (0,18), go to the east wall; when FirstTowers includes (0,18), go to 2m south-east of the centre."
-        },
-        "MeleeDpsA": {
-          "rule": "When AwayGroup leaves out OT, go to 2m north-west of the centre; when AwayGroup includes OT, go to the west wall."
-        },
-        "MeleeDpsB": {
-          "rule": "When Stackers leaves out H2, go to 2m south-east of the centre; when Stackers includes H2, go to the east wall."
-        },
-        "PhysRangedDps": {
-          "rule": "The spot follows a rule the rolls alone don't show; read the strat (closest roll: DashBearings has 180)."
-        },
-        "CasterDps": {
-          "rule": "The spot follows a rule the rolls alone don't show; read the strat (closest roll: StackTarget)."
-        },
-        "MainTank": {
-          "rule": "When DashBearings includes 135 and BroadSwingFacing leaves out 0.25, go to the north wall; when DashBearings leaves out 135 and BroadSwingFacing leaves out 0.25, go to the east wall; when DashBearings leaves out 135 and BroadSwingFacing includes 0.25, go to 2m north-east of the centre."
-        },
-        "OffTank": {
-          "rule": "The spot follows a rule the rolls alone don't show; read the strat (closest roll: ThordanBearing)."
-        }
-      },
+      "rule": "Get ready for the second towers on the wall. The meteor role (not the meteors) waits at the wall on its cardinal; the other role waits at the wall on its cardinal if it soaked a wall tower, or just off the centre towards the intercardinal clockwise of its cardinal if it soaked a middle one.",
       "tolerance": 2.5,
       "skip": false
     },
@@ -454,26 +301,9 @@
         "to": 144.15,
         "line": 87
       },
-      "title": "After Ice Resistance Down II on you",
+      "title": "Meteors sweep clockwise",
       "cue": "Ice Resistance Down II on you",
-      "rule": "The spot follows a rule the rolls alone don't show; read the strat.",
-      "roles": {
-        "MainTank": {
-          "rule": "Go to the north wall."
-        },
-        "OffTank": {
-          "rule": "Go an eighth turn counterclockwise of SanctityThordanSpot, 19m out."
-        },
-        "CasterDps": {
-          "rule": "Go to the south wall."
-        },
-        "PhysRangedDps": {
-          "rule": "Go a quarter turn clockwise of SanctityThordanSpot, 19m out."
-        },
-        "ShieldHealer": {
-          "rule": "The spot follows a rule the rolls alone don't show; read the strat (closest roll: ThordanBearing)."
-        }
-      },
+      "rule": "Meteors: drop your puddles walking clockwise along the wall from your tower, about a third of the way round, keeping them spaced out.",
       "tolerance": 2.5,
       "skip": false
     },
@@ -483,35 +313,9 @@
         "time": 138.87,
         "line": 83
       },
-      "title": "After Ice Resistance Down II on you",
+      "title": "Line up for the knockback",
       "cue": "Ice Resistance Down II on you",
-      "rule": "Each role has its own spot.",
-      "roles": {
-        "MeleeDpsA": {
-          "rule": "If you are in StackTarget: Go to the north-west wall; otherwise: Go to 2m north-west of the centre."
-        },
-        "MeleeDpsB": {
-          "rule": "When DashBearings leaves out 45, go to 2m south-east of the centre; when DashBearings includes 45, go to the south-east wall."
-        },
-        "PhysRangedDps": {
-          "rule": "If you are in Stackers: Go to the north-east wall; otherwise: Go to 2m north-east of the centre."
-        },
-        "CasterDps": {
-          "rule": "When DashBearings leaves out 180, go to the south-west wall; when DashBearings includes 180, go to 2m south-west of the centre."
-        },
-        "MainTank": {
-          "rule": "If you are in FirstPlungeTarget: Go to 2m north-east of the centre; otherwise: Go to the north-east wall."
-        },
-        "OffTank": {
-          "rule": "When DashBearings includes 135, go to 2m south-west of the centre; when DashBearings leaves out 135, go to the south-west wall."
-        },
-        "RegenHealer": {
-          "rule": "If you are in AwayGroup: Go to 2m north-west of the centre; otherwise: Go to the north-west wall."
-        },
-        "ShieldHealer": {
-          "rule": "If you are in SecondPlungeTarget: Go to the south-east wall; otherwise: Go to 2m south-east of the centre."
-        }
-      },
+      "rule": "Once the ice fades, the non-meteor role lines up for the intercardinal tower clockwise of its cardinal: at the wall if you're out there (knockback immunity on Conviction), or just off the centre to ride the knockback out into it.",
       "tolerance": 2,
       "skip": false
     },
@@ -521,23 +325,9 @@
         "time": 145.58,
         "line": 89
       },
-      "title": "After Holy comet appears",
+      "title": "Meteors to the opposite cardinal",
       "cue": "holy comet appears",
-      "rule": "Go to the north wall.",
-      "roles": {
-        "MainTank": {
-          "rule": "Go to the south wall."
-        },
-        "MeleeDpsB": {
-          "rule": "The spot follows a rule the rolls alone don't show; read the strat."
-        },
-        "PhysRangedDps": {
-          "rule": "Go to the south wall."
-        },
-        "ShieldHealer": {
-          "rule": "with GuerriqueBearing as north: the east wall."
-        }
-      },
+      "rule": "Meteors: finish at the wall on the cardinal opposite where you started, and take that tower.",
       "tolerance": 2.5,
       "skip": false
     },
@@ -574,9 +364,9 @@
         "time": 177.42,
         "line": 93
       },
-      "title": "After Broad Swing cast starts",
+      "title": "Stack behind Thordan",
       "cue": "Broad Swing cast starts",
-      "rule": "Go to 11m north of the centre.",
+      "rule": "Stack right behind Thordan as Broad Swing starts.",
       "tolerance": 1.5,
       "skip": false
     },
@@ -586,9 +376,9 @@
         "time": 181.12,
         "line": 94
       },
-      "title": "After Broad Swing resolves",
+      "title": "Dodge into the first slash",
       "cue": "Broad Swing resolves",
-      "rule": "Depends on BroadSwingRightFirst: [false,true] → at 3; [true,true] → at 2; [true,false] → at 2; [false,false] → at 3.",
+      "rule": "Thordan's first slash is left or right: as soon as it lands, move with the group into the side it just hit, staying close to him.",
       "tolerance": 2,
       "skip": false
     },
@@ -598,17 +388,9 @@
         "time": 185.82,
         "line": 95
       },
-      "title": "After Broad Swing cast starts",
+      "title": "Stack behind Thordan again",
       "cue": "Broad Swing cast starts",
-      "rule": "Go to 11m north of the centre.",
-      "roles": {
-        "MeleeDpsA": {
-          "rule": "When BroadSwingFacing leaves out -0.1, stand near waymark 2, 11m north of the centre; when BroadSwingFacing includes -0.1, stand near waymark 3, 10m north of the centre."
-        },
-        "PhysRangedDps": {
-          "rule": "When BroadSwingFacing leaves out -0.1, stand near waymark 2, 10m north of the centre; when BroadSwingFacing includes -0.1, stand near waymark 3, 9m north of the centre."
-        }
-      },
+      "rule": "Stack right behind Thordan again as the second Broad Swing starts.",
       "tolerance": 2,
       "skip": false
     },
@@ -618,29 +400,9 @@
         "time": 189.52,
         "line": 96
       },
-      "title": "After Broad Swing resolves",
+      "title": "Dodge into the first slash again",
       "cue": "Broad Swing resolves",
-      "rule": "Depends on BroadSwingRightFirst: [false,true] → near 2 (N 5m); [true,true] → N 12m; [true,false] → near 2 (N 5m); [false,false] → N 12m.",
-      "roles": {
-        "MainTank": {
-          "rule": "Depends on BroadSwingRightFirst: [false,true] → near 2 (N 6m); [true,true] → N 13m; [true,false] → near 2 (N 6m); [false,false] → N 12m."
-        },
-        "OffTank": {
-          "rule": "Depends on BroadSwingRightFirst: [false,true] → near 2 (N 6m); [true,true] → N 12m; [true,false] → near 2 (N 6m); [false,false] → N 12m."
-        },
-        "RegenHealer": {
-          "rule": "Depends on BroadSwingRightFirst: [false,true] → near 3 (N 6m); [true,true] → N 12m; [true,false] → near 3 (N 6m); [false,false] → N 12m."
-        },
-        "MeleeDpsB": {
-          "rule": "Depends on BroadSwingRightFirst: [false,true] → near 3 (N 5m); [true,true] → N 12m; [true,false] → near 3 (N 5m); [false,false] → N 12m."
-        },
-        "PhysRangedDps": {
-          "rule": "Depends on BroadSwingRightFirst: [false,true] → near 2 (N 5m); [true,true] → N 12m; [true,false] → near 2 (N 5m); [false,false] → N 11m."
-        },
-        "CasterDps": {
-          "rule": "Depends on BroadSwingRightFirst: [false,true] → near 2 (N 5m); [true,true] → N 11m; [true,false] → near 2 (N 5m); [false,false] → near 3 (N 11m)."
-        }
-      },
+      "rule": "Again, as soon as the first slash lands, move with the group into the side it just hit.",
       "tolerance": 2,
       "skip": false
     }
