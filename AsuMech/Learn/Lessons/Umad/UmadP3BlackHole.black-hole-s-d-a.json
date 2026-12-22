@@ -162,18 +162,6 @@
     {
       "key": {
         "cls": "UmadP3BlackHoleAi",
-        "from": 43.5,
-        "to": 46.2,
-        "line": 268
-      },
-      "title": "Keep clear of Exdeath",
-      "rule": "Second tank: wait 10m to the side of the first, out of Thunder III, until the swap.",
-      "tolerance": 2.5,
-      "skip": false
-    },
-    {
-      "key": {
-        "cls": "UmadP3BlackHoleAi",
         "time": 46.5,
         "line": 79
       },
@@ -350,18 +338,6 @@
       },
       "title": "Keep clear of Exdeath",
       "rule": "Stay at least 10m from Exdeath while the tanks take Thunder III; step straight away from him if he closes in.",
-      "tolerance": 2.5,
-      "skip": false
-    },
-    {
-      "key": {
-        "cls": "UmadP3BlackHoleAi",
-        "from": 84.9,
-        "to": 87.5,
-        "line": 268
-      },
-      "title": "Keep clear of Exdeath",
-      "rule": "Second tank: wait 10m to the side of the first, out of Thunder III, until the swap.",
       "tolerance": 2.5,
       "skip": false
     },

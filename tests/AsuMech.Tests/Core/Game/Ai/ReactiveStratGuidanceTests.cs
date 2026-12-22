@@ -1,6 +1,8 @@
 using AsuMech.Core.Game.Ai;
+using AsuMech.Core.Game.Party;
 using AsuMech.Scenarios.Fru.P4CrystallizeTime;
 using AsuMech.Scenarios.Ucob.P5Exaflares;
+using AsuMech.Scenarios.Umad.P3BlackHole;
 using AsuMech.Scenarios.Umad.P5Celestriad;
 using AsuMech.Scenarios.Umad.P5Exaflares;
 
@@ -32,5 +34,25 @@ public class ReactiveStratGuidanceTests
         Assert.That(sink.Orders, Is.Not.Empty);
         Assert.That(sink.Orders.Select(o => o.Key.StratClass).Distinct(), Is.EqualTo(new[] { stratClass }));
         Assert.That(sink.Orders.Select(o => o.Key.Source).Distinct().Count(), Is.GreaterThanOrEqualTo(2), "each phase from its own line");
+    }
+
+    // A lesson step covers the calls by their time, so each call must carry its own.
+    [Test]
+    public void GoingBackForALostTetherIsKeyedAtEachCallsTime()
+    {
+        var sink = new Collect();
+        ScenarioRun.Execute(typeof(UmadP3BlackHoleScenario), 0, 1, new ScenarioRunOptions
+        {
+            WriteArtifactsOnFailure = false,
+            PlayerRole = PartyRole.MeleeDpsA,
+            StopAt = 28.1f,
+            Overrides = o => UmadP3BlackHoleScenarioTests.Pin((UmadP3BlackHoleStateOverrides)o),
+            Takeovers = [new Takeover(26f, new System.Numerics.Vector2(0f, 0f))],
+            Probe = p => p.World.Guidance ??= sink,
+        });
+        var regrabs = sink.Orders.Select(o => o.Key.Time).Where(t => t > 26.5f).ToList();
+        Assert.That(regrabs, Has.Count.GreaterThanOrEqualTo(2));
+        Assert.That(regrabs, Is.Unique);
+        Assert.That(regrabs, Has.All.LessThan(28.2f));
     }
 }

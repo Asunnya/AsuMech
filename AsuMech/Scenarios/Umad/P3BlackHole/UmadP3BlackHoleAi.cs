@@ -660,7 +660,10 @@ public sealed class UmadP3BlackHoleAi(UmadP3BlackHoleAi.TetherOrder tetherOrder,
     private void ScheduleTetherRegrab(float fromTime, float toTime, int tetherIndex, int playerIndex)
     {
         for (var t = fromTime; t < toTime; t += TetherRegrabInterval)
-            world.Events.Add(t, () => RegrabTetherIfLost(tetherIndex, playerIndex, t));
+        {
+            var at = t;
+            world.Events.Add(at, () => RegrabTetherIfLost(tetherIndex, playerIndex, at));
+        }
     }
 
     private void RegrabTetherIfLost(int tetherIndex, int playerIndex, float at)
