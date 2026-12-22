@@ -262,6 +262,22 @@ public class DsrP2ThordanScenarioTests
             .TeleportAt(59.5f, to: Flat(AtBearing(thordan - 55f, 10f)))
             .ShouldKill(ActionId.HolyBladedance, MainTank, MeleeDpsB);
 
+    [Test]
+    public void ATankLeftWithBothTethersDiesToTheTwoCharges([Values(90f, 270f)] float thordan)
+        => Negative<DsrP2ThordanScenario>(MainTank)
+            .Overrides<DsrP2ThordanStateOverrides>(o => o.ThordanBearing = thordan)
+            .TeleportAt(56.5f, to: Flat(AtBearing(thordan + 17f, 20f)))
+            .At(61.8f, p => Assert.That(p.World.Children.OfType<SimTether>().Where(t => t.IsActive && t.TetherId == TetherId.HolyShieldBash).Select(t => t.B),
+                Is.EqualTo(new[] { p.Member(OffTank), p.Member(OffTank) })))
+            .ShouldKill(ActionId.HolyShieldBash, OffTank);
+
+    [Test]
+    public void StandingInTheChargeAtATankIsLethal([Values(90f, 270f)] float thordan)
+        => Negative<DsrP2ThordanScenario>(PhysRangedDps)
+            .Overrides<DsrP2ThordanStateOverrides>(o => (o.ThordanBearing, o.Defamations) = (thordan, [RegenHealer, ShieldHealer, MeleeDpsA]))
+            .TeleportAt(60f, to: Flat(AtBearing(thordan + 23f, 17f)))
+            .ShouldKill(ActionId.HolyShieldBash, PhysRangedDps);
+
     // LPDU walks each light party in along the safe line behind the rings, together for the Mercy bait, then a
     // quarter-ish turn clockwise.
     [Test]
