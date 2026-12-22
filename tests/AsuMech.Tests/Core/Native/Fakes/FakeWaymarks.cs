@@ -7,6 +7,13 @@ namespace AsuMech.Tests;
 
 internal sealed class FakeWaymarks : IWaymarks
 {
-    public bool Place(IReadOnlyList<(WaymarkSlot Slot, Vector3 Position)> markers) => true;
-    public void ClearAll() { }
+    public IReadOnlyList<(WaymarkSlot Slot, Vector3 Position)> Placed { get; private set; } = [];
+
+    public bool Place(IReadOnlyList<(WaymarkSlot Slot, Vector3 Position)> markers)
+    {
+        Placed = markers;
+        return true;
+    }
+
+    public void ClearAll() => Placed = [];
 }

@@ -90,7 +90,7 @@ public sealed class M12sReplication2Scenario : IScenario
             ((IScenarioAi<M12sReplication2State>)AiStrats[idx]).Run(state, world);
 
         world.Events.Add(0f, () => world.EnforceArenaBoundary(new CircleArena(ArenaRadius), "Walked off the arena"));
-        world.Events.Add(0f, () => world.PlaceWaymarks(DnP2Waymarks));
+        world.Events.Add(0f, () => world.PlaceWaymarks(IM12sWaymarkStrat.Of(AiStrats, selectedAi, DnP2Waymarks)));
         world.Events.Add(0f, SpawnActors);
         world.Events.Add(StagingCastAt, () => boss?.Cast(ActionId.Staging, animationLock: 0.2f));
         for (var p = 0; p < M12sReplication2State.ClonePairs.Length; p++)

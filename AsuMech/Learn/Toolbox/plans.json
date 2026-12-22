@@ -759,5 +759,13 @@
       "credits": "LPDU (Intermission)",
       "strat": "EU · LPDU"
     }
+  ],
+  "M12sReplication2Scenario": [
+    {
+      "url": "https://raidplan.io/plan/jaakesbessc2uv7h",
+      "layout": "Banana",
+      "credits": "Banana Codex M12SP2",
+      "strat": "Banana Codex"
+    }
   ]
 }

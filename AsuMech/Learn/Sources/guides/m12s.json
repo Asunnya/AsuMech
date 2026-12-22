@@ -150,6 +150,23 @@
       "rules": []
     },
     {
+      "title": "Banana Codex (Replication 2, relative D north)",
+      "links": [
+        {
+          "label": "Banana Codex M12SP2",
+          "url": "https://raidplan.io/plan/jaakesbessc2uv7h",
+          "kind": "raidplan.io",
+          "section": "Banana Codex (Replication 2, relative D north)",
+          "scenarios": [
+            "M12sReplication2Scenario"
+          ],
+          "strat": "Banana Codex",
+          "layout": "Banana"
+        }
+      ],
+      "rules": []
+    },
+    {
       "title": "General resources",
       "links": [
         {
@@ -217,13 +234,8 @@
           12.366
         ]
       },
-      "originAssumed": [
-        100.0,
-        0.0,
-        100.0
-      ],
-      "closestPreset": null,
-      "maxDeviation": null
+      "closestPreset": "Toxic Friends",
+      "maxDeviation": 0.0
     },
     {
       "name": "M12 P2",
@@ -270,15 +282,77 @@
           0.053
         ]
       },
-      "originAssumed": [
-        100.0,
-        0.0,
-        100.0
-      ],
-      "closestPreset": null,
-      "maxDeviation": null
+      "closestPreset": "M12 P2",
+      "maxDeviation": 0.0
+    },
+    {
+      "name": "Banana",
+      "mapId": 1075,
+      "local": {
+        "A": [
+          0.0,
+          0.0,
+          -10.0
+        ],
+        "B": [
+          10.0,
+          0.0,
+          0.0
+        ],
+        "C": [
+          0.0,
+          0.0,
+          10.0
+        ],
+        "D": [
+          -10.0,
+          0.0,
+          0.0
+        ],
+        "One": [
+          6.17,
+          0.0,
+          -6.17
+        ],
+        "Two": [
+          6.17,
+          0.0,
+          6.17
+        ],
+        "Three": [
+          -6.17,
+          0.0,
+          6.17
+        ],
+        "Four": [
+          -6.17,
+          0.0,
+          -6.17
+        ]
+      },
+      "closestPreset": "Banana",
+      "maxDeviation": 0.0
     }
   ],
-  "scenarios": {},
+  "scenarios": {
+    "M12sReplication2Scenario": {
+      "plans": [
+        {
+          "url": "https://raidplan.io/plan/jaakesbessc2uv7h",
+          "layout": "Banana",
+          "credits": "Banana Codex M12SP2",
+          "strat": "Banana Codex"
+        }
+      ],
+      "sources": [
+        {
+          "label": "Banana Codex M12SP2",
+          "url": "https://raidplan.io/plan/jaakesbessc2uv7h",
+          "strat": "Banana Codex"
+        }
+      ],
+      "rules": []
+    }
+  },
   "guideText": []
 }

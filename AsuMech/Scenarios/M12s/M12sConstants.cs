@@ -34,6 +34,18 @@ public static class M12sConstants
         new(WaymarkSlot.Four,  new Vector3( -8.221f, 0f,   0.053f)),
     ];
 
+    public static IReadOnlyList<Waymark> BananaWaymarks =>
+    [
+        new(WaymarkSlot.A,     new Vector3(  0f,    0f, -10f)),
+        new(WaymarkSlot.B,     new Vector3( 10f,    0f,   0f)),
+        new(WaymarkSlot.C,     new Vector3(  0f,    0f,  10f)),
+        new(WaymarkSlot.D,     new Vector3(-10f,    0f,   0f)),
+        new(WaymarkSlot.One,   new Vector3(  6.17f, 0f,  -6.17f)),
+        new(WaymarkSlot.Two,   new Vector3(  6.17f, 0f,   6.17f)),
+        new(WaymarkSlot.Three, new Vector3( -6.17f, 0f,   6.17f)),
+        new(WaymarkSlot.Four,  new Vector3( -6.17f, 0f,  -6.17f)),
+    ];
+
     // Each light party's healer sits at index 1.
     public static readonly PartyRole[][] LightParties =
     [

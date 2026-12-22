@@ -60,6 +60,15 @@ Cheat sheets for P2
   https://imgur.com/a/aFuveHk
 
 ------------------------------------------------------------------------
+Banana Codex (Replication 2, relative D north)
+------------------------------------------------------------------------
+@scenarios: M12sReplication2Scenario
+@strat: Banana Codex
+@layout: Banana
+Banana Codex M12SP2
+  https://raidplan.io/plan/jaakesbessc2uv7h
+
+------------------------------------------------------------------------
 General resources
 ------------------------------------------------------------------------
 DT Timelines spreadsheet
@@ -94,4 +103,18 @@ Phase 2 - DN markers (for DN Replication 1)
   "Two": { "X": 108.282, "Y": 0.0, "Z": 100.024, "ID": 5, "Active": true },
   "Three": { "X": 100.003, "Y": 0.0, "Z": 108.251, "ID": 6, "Active": true },
   "Four": { "X": 91.779, "Y": 0.0, "Z": 100.053, "ID": 7, "Active": true }
+}
+
+Phase 2 - Banana Codex (from the Banana Codex raidplan notes)
+{
+  "Name": "Banana",
+  "MapID": 1075,
+  "A": { "X": 100.0, "Y": 0.0, "Z": 90.0, "ID": 0, "Active": true },
+  "B": { "X": 110.0, "Y": 0.0, "Z": 100.0, "ID": 1, "Active": true },
+  "C": { "X": 100.0, "Y": 0.0, "Z": 110.0, "ID": 2, "Active": true },
+  "D": { "X": 90.0, "Y": 0.0, "Z": 100.0, "ID": 3, "Active": true },
+  "One": { "X": 106.17, "Y": 0.0, "Z": 93.83, "ID": 5, "Active": true },
+  "Two": { "X": 106.17, "Y": 0.0, "Z": 106.17, "ID": 6, "Active": true },
+  "Three": { "X": 93.83, "Y": 0.0, "Z": 106.17, "ID": 7, "Active": true },
+  "Four": { "X": 93.83, "Y": 0.0, "Z": 93.83, "ID": 4, "Active": true }
 }
