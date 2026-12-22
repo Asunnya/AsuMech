@@ -132,8 +132,6 @@ communicate that with user and try to verify first.
 
 ## Multiplayer
 
-Being rewritten. Existing code doesn't follow it yet.
-
 - **Keep multiplayer out of Core and Scenarios where possible.** The sim runs once, on the host,
   as it does solo, and multiplayer logic belongs in `Multiplayer/`. Avoid host/peer branches,
   multiplayer-only flags, overloads or mirrored state in Core and Scenarios; add them only when
@@ -150,3 +148,12 @@ Being rewritten. Existing code doesn't follow it yet.
   them itself and reports the result through its poses.
 - **Cleanup.** Multiplayer tracks what it spawned on each peer and clears it on run end,
   disconnect or host leave.
+- **Supporting a scenario.** Every strat of a scenario comes with it. Set `SupportsMultiplayer` and
+  implement `IMultiplayerReplayable`, so a bot-controlled peer can play its seat: a replay message in
+  `Protocol.cs` carries the rolls the strat reads, and the `*State` rebuilds from it without rolling.
+  `FruP2LightRampantScenario` is the model.
+- **Strats with several people in the party.** Any seat may be a person's. Ask
+  `world.Party.IsBotDriven` before acting for a member, and make a choice each player has of their
+  own a `PerRoleSetting`.
+- **Tests.** The suites in `tests/AsuMech.Tests/Multiplayer/` pick up every scenario with
+  `SupportsMultiplayer`: what a peer is shown, bot peers on every strat, bad connections, resets.
