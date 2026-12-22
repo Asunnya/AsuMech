@@ -161,8 +161,9 @@ internal static unsafe class InstanceContentDirectorHelper
     public static void Commence()
     {
         ProcessDirectorUpdate(0x4000000C);
-        if (Plugin.Config.HideDutyCommenced) DutyBanner.Without(() => ProcessDirectorUpdate(0x40000001, 0x1C20));
-        else ProcessDirectorUpdate(0x40000001, 0x1C20);
+        // Shows "Duty Commenced" and starts the duty timer. Left out to hide the text: closing its window
+        // (addon _Image) from outside keeps the client from ever opening it again, real duties included.
+        if (!Plugin.Config.HideDutyCommenced) ProcessDirectorUpdate(0x40000001, 0x1C20);
         ProcessDirectorUpdate(0x80000004, 0x1C1F);
     }
 }
