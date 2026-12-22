@@ -181,10 +181,12 @@ internal sealed class PlayerMotion : CharacterMotion, INavigated
                 actorControl.CarryTo(coordinates.ToGlobal(carry.To), Rotation, carry.Timeline);
                 Hold(CarryHoldSeconds);
                 break;
+            // The client ignores a Slide for its own player, whose slides start from their input.
             case ForcedMove.IceSlide slide:
             {
-                var direction = slide.To - Position;
-                actorControl.Slide(coordinates.ToGlobal(slide.To), MathF.Atan2(direction.X, direction.Z));
+                var offset = slide.To - Position;
+                if (offset.LengthSquared() < 1e-6f) return;
+                actorControl.Push(MathF.Atan2(offset.X, offset.Z), offset.Length(), slide.DurationSeconds);
                 Hold(slide.DurationSeconds);
                 break;
             }

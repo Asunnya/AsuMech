@@ -106,9 +106,9 @@ public class FruP2DiamondDustScenarioTests
             .TeleportAt(39.9f, to: new(13.7f, 10.4f), facing: MathF.Atan2(6.3f, -10.4f))
             .ShouldKill(ActionId.ShiningArmor, MainTank);
 
-    [TestCase(true, 46f, 0f, 0f, ActionId.TwinStillnessFirst)]
+    [TestCase(true, 46.1f, 0f, 0f, ActionId.TwinStillnessFirst)]
     [TestCase(true, 48.4f, 0f, -17f, ActionId.TwinStillnessSecond)]
-    [TestCase(false, 46f, 0f, -17f, ActionId.TwinSilenceFirst)]
+    [TestCase(false, 46.1f, 0f, -17f, ActionId.TwinSilenceFirst)]
     [TestCase(false, 48.4f, 0f, 0f, ActionId.TwinSilenceSecond)]
     public void TwinCleaveCatchesWrongSide(bool stillness, float at, float x, float z, uint cleave)
         => DiamondDust(MainTank, o => o.Stillness = stillness)

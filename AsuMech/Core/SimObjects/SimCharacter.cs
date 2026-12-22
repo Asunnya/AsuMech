@@ -173,7 +173,7 @@ public abstract partial class SimCharacter : ISimObject, IPositioned
 
     // Replay (FRU P2 Frost Armor): ActorControl 0xDF on every sliding player, p1/p2 the quantized
     // destination and the slide's heading, p4 ActionTimeline icefloor_short.
-    // Sim: 0xDF for player and bot alike; no ActorMove while it plays.
+    // Sim: 0xDF for a bot, no ActorMove while it plays; the player gets a Push instead.
     public void IceSlideTo(Vector3 destination, float durationSeconds) => Force(new ForcedMove.IceSlide(destination, durationSeconds));
 
     // A mechanic's snap, which a remote player's own client has to make; SetPosition is the
