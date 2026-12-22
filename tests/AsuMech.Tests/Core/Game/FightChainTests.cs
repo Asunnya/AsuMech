@@ -204,4 +204,14 @@ public class FightChainTests
             if (scenario.AiStrats[i].Name == name) return i;
         return -1;
     }
+
+    [Test]
+    public void DsrRunToEndStaysOnLpdu()
+    {
+        var p1 = Of<AsuMech.Scenarios.Dsr.P1Knights.DsrP1KnightsScenario>();
+        var strats = new List<string>();
+        for (var p = FightChain.First(Catalog, Params(p1, Index(p1, "LPDU (PF)"))); p is not null; p = FightChain.Next(Catalog, p))
+            strats.Add(p.Scenario.AiStrats[p.SelectedAi!.Value].Name);
+        Assert.That(strats, Has.Count.GreaterThan(6).And.All.StartsWith("LPDU"), string.Join(", ", strats));
+    }
 }

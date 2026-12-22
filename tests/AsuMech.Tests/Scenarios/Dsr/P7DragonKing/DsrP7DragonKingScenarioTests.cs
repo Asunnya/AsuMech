@@ -138,12 +138,12 @@ public class DsrP7DragonKingScenarioTests
 
     private static System.Collections.Generic.IEnumerable<int> Seeds() => Enumerable.Range(0, 8);
 
-    // OCE keeps 3/3/2 on every Akh Morn: both tanks share the rear tower, six in no tower.
-    [TestCaseSource(nameof(Seeds))]
-    public void OceTanksShareTheRearTowerOnEveryAkhMorn(int seed)
+    // OCE and LPDU keep 3/3/2 on every Akh Morn: both tanks share the rear tower.
+    [Test]
+    public void OceAndLpduTanksShareTheRearTowerOnEveryAkhMorn([Values(1, 2)] int strat, [ValueSource(nameof(Seeds))] int seed)
     {
         var wrong = new System.Collections.Generic.List<string>();
-        var run = ScenarioRun.Execute(typeof(DsrP7DragonKingScenario), 1, seed, new ScenarioRunOptions
+        var run = ScenarioRun.Execute(typeof(DsrP7DragonKingScenario), strat, seed, new ScenarioRunOptions
         {
             Probe = p =>
             {
@@ -165,6 +165,15 @@ public class DsrP7DragonKingScenarioTests
         Assert.That(wrong, Is.Empty);
     }
 
+
+    // From the step back behind the last exaflare to the first Trinity hit.
+    [Test]
+    public void LpduTanksReachTheirTrinitySpotAtAJog()
+    {
+        var walk = DsrP7DragonKingScenario.TrinityHits[0] - DsrP7DragonKingScenario.ExaflareFirstHits[0] - DsrP7DragonKingAi.StepForwardDelay;
+        foreach (var spot in new[] { DsrP7DragonKingAi.MainTankRearLeft, DsrP7DragonKingAi.OffTankRearRight })
+            Assert.That(Vector2.Distance(DsrP7DragonKingAi.StepBackFromTheRearExaflare, spot) / walk, Is.LessThan(5.5f));
+    }
 
     private static readonly Vector2 SecondAkhMornSideTower = new(7.8f, -4.5f);
 

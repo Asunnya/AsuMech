@@ -24,7 +24,7 @@ public sealed class DsrP7DragonKingScenario : IScenario
     public string Name => "Dragon-king Thordan";
     public IPhase Phase => DsrZone.DragonKing;
 
-    public IReadOnlyList<IScenarioAi> AiStrats => [new DsrP7DragonKingAi(), new DsrP7DragonKingAi(oce: true)];
+    public IReadOnlyList<IScenarioAi> AiStrats => [new DsrP7DragonKingAi(), new DsrP7DragonKingAi(DsrStrat.Oce), new DsrP7DragonKingAi(DsrStrat.Lpdu)];
 
     private readonly DsrP7DragonKingSettingsWindow settingsWindow = new();
     public object SettingsOverrides => settingsWindow.Overrides;

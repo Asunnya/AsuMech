@@ -33,7 +33,7 @@ public class DsrP7DragonKingAiTests
             var third = State.ExaflareDelays[2];
             var fifth = State.ExaflareDelays[4];
             var rear = State.Spot(EdgeSpot.Tanks);
-            Vector2[] trinitySpots = [Ai.MiddleOfTheDragonKing, Ai.MainTankFrontLeft, Ai.OffTankFrontRight, Ai.BehindOutsideTheDragonKing];
+            Vector2[] trinitySpots = [Ai.MiddleOfTheDragonKing, Ai.MainTankFrontLeft, Ai.OffTankFrontRight, Ai.MainTankRearLeft, Ai.OffTankRearRight, Ai.BehindOutsideTheDragonKing];
             if (!Clear(Ai.IceExaflareStartInsideRearLeft, e => e.Delay == 0f)
                 || !Clear(Ai.FlamesExaflareStartOutsideRearLeft, e => e.Delay == 0f)
                 || !Clear(rear, e => e.Delay == second)
@@ -57,5 +57,7 @@ public class DsrP7DragonKingAiTests
         Assert.That(Ai.BehindOutsideTheDragonKing.Length() - BotSpread, Is.GreaterThan(State.SpotRadius));
         Assert.That(Ai.MainTankFrontLeft.Length(), Is.GreaterThan(State.SpotRadius));
         Assert.That(Ai.OffTankFrontRight.Length(), Is.GreaterThan(State.SpotRadius));
+        Assert.That(Ai.MainTankRearLeft.Length(), Is.GreaterThan(State.SpotRadius));
+        Assert.That(Ai.OffTankRearRight.Length(), Is.GreaterThan(State.SpotRadius));
     }
 }
