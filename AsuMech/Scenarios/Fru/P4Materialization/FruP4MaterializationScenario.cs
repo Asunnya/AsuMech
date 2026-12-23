@@ -34,7 +34,6 @@ public sealed class FruP4MaterializationScenario : IScenario
         world.Events.Add(MaterializationAt, () => usurper?.Cast(ActionId.Materialization));
         world.Events.Add(16f, () => world.Map.AddEffect(MapEffect.FragmentOfFateShow, MapEffect.FragmentOfFate));
         world.Events.Add(FragmentAt, () => world.SpawnEnemy(FruP4Actors.Fragment()));
-        // UNVERIFIED that this timeline is what reveals them.
         world.Events.Add(17f, () => gaia?.PlayActionTimeline(TimelineId.VisionAppear));
         world.Events.Add(17f, () => ryne?.PlayActionTimeline(TimelineId.VisionAppear));
     }
