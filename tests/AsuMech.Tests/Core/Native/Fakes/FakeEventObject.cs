@@ -20,7 +20,12 @@ internal sealed class FakeEventObject(int slot, uint entityId, Vector3 position,
 
     public void SetState(ushort state) => timeline.Add("eobj-state", entityId, name, state.ToString());
 
-    public void UpdateSharedTimelineState(ushort from, ushort to) => SharedTimelineState = to;
+    public void UpdateSharedTimelineState(ushort from, ushort to)
+    {
+        SharedTimelineState = to;
+        timeline.Add("eobj-timeline", entityId, name, $"{from}->{to}");
+    }
+
     public void ForceSharedGroupActive() { }
     public void DeactivateSharedGroup() { }
 
