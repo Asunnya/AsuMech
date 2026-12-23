@@ -22,9 +22,9 @@
         "time": 2,
         "line": 55
       },
-      "title": "After Kefka Says cast starts",
+      "title": "Gather in the middle",
       "cue": "Kefka Says cast starts",
-      "rule": "Stand at the centre.",
+      "rule": "Stack in the middle: the first Mystery Magic is dodged from there.",
       "tolerance": 1.5,
       "skip": false
     },
@@ -118,9 +118,9 @@
         "time": 81,
         "line": 66
       },
-      "title": "After Death Shriek resolves",
+      "title": "Bait Stray Flames in the middle",
       "cue": "Death Shriek resolves",
-      "rule": "Stand at the centre.",
+      "rule": "Stack in the middle again: Entropy drops where each player stands, so everyone's lands together before you dodge.",
       "tolerance": 1.5,
       "skip": false
     },
@@ -177,9 +177,9 @@
         "time": 106,
         "line": 80
       },
-      "title": "After Death Shriek resolves",
+      "title": "Bait Stray Spray in the middle",
       "cue": "Death Shriek resolves",
-      "rule": "Stand at the centre.",
+      "rule": "Stack in the middle again: Dynamic Fluid drops where each player stands, so everyone's lands together before you dodge.",
       "tolerance": 1.5,
       "skip": false
     },
@@ -211,36 +211,23 @@
     "steps": {
       "UmadP4KefkaSaysAi@2": 0,
       "UmadP4KefkaSaysAi@11.6": 5,
-      "UmadP4KefkaSaysAi@26.4": 7,
-      "UmadP4KefkaSaysAi@41.5": 10,
-      "UmadP4KefkaSaysAi@57.6": 13,
-      "UmadP4KefkaSaysAi@63": 14,
-      "UmadP4KefkaSaysAi@72": 15,
+      "UmadP4KefkaSaysAi@26.4": 8,
+      "UmadP4KefkaSaysAi@41.5": 11,
+      "UmadP4KefkaSaysAi@57.6": 14,
+      "UmadP4KefkaSaysAi@63": 15,
+      "UmadP4KefkaSaysAi@72": 16,
       "UmadP4KefkaSaysAi@78.5": 16,
       "UmadP4KefkaSaysAi@81": 17,
       "UmadP4KefkaSaysAi@88": 18,
       "UmadP4KefkaSaysAi@92.5": 19,
-      "UmadP4KefkaSaysAi@98": 19,
-      "UmadP4KefkaSaysAi@102.5": 19,
-      "UmadP4KefkaSaysAi@106": 20,
-      "UmadP4KefkaSaysAi@111": 21
+      "UmadP4KefkaSaysAi@98": 20,
+      "UmadP4KefkaSaysAi@102.5": 20,
+      "UmadP4KefkaSaysAi@106": 21,
+      "UmadP4KefkaSaysAi@111": 22
     },
     "exampleSeed": 5,
-    "residual": 16.2,
-    "pages": [
-      1,
-      2,
-      3,
-      4,
-      6,
-      8,
-      9,
-      11,
-      12,
-      22,
-      23,
-      24
-    ]
+    "residual": 15.2,
+    "pages": [1, 2, 3, 4, 6, 7, 9, 10, 12, 13, 23, 24]
   },
   "draft": true
 }
