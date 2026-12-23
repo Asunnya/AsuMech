@@ -42,7 +42,7 @@ public sealed class FruP4DarklitDragonsongAi(FruP4DarklitDragonsongAi.Layout lay
         ai.Move(40.6f, () => ByRole(role => role == somberTank ? FromSim(0, baitEast ? 43 : -43) : null), arrivalTime: 43.8f);
         ai.Move(42.4f, () => ByRole(role => role == somberTank ? null : DanceParty(role)), arrivalTime: 43.8f);
         ai.Move(45f, () => ByRole(role => role == somberTank ? JustPastOracleFromCenter() : null), jitter: 0f, arrivalTime: 47f);
-        ai.Move(50.15f, () => ByRole(role => layout.AkhMorn(role)), arrivalTime: 57.7f);
+        ai.Move(50.15f, () => ByRole(role => FruP4AkhMornAi.Spot(role, state.LightPartyAkhMorn)), arrivalTime: 57.7f);
         ai.Move(61.1f, () => ByRole(MornAfahStack), arrivalTime: 66f);
     }
 
@@ -134,8 +134,7 @@ public sealed class FruP4DarklitDragonsongAi(FruP4DarklitDragonsongAi.Layout lay
         Func<IReadOnlyList<PartyRole>, PartyRole[]> Seats,
         Func<PartyRole, PartyRole[], float> FreeSpiritTakerEast,
         Vector3 NorthWaterStack,
-        Vector3 SouthWaterStack,
-        Func<PartyRole, Vector3> AkhMorn)
+        Vector3 SouthWaterStack)
     {
         internal const float S = 1f / 2.358f;
 
@@ -148,8 +147,7 @@ public sealed class FruP4DarklitDragonsongAi(FruP4DarklitDragonsongAi.Layout lay
             lineupOrder => lineupOrder.ToArray(),
             FreeSupportsOutsideOnTheirOwnSide,
             FromSim(17.3f, 15.5f),
-            FromSim(-17.3f, 15.5f),
-            MainTankSoloWestOfThePartyStack);
+            FromSim(-17.3f, 15.5f));
 
         public static readonly Layout Lpdu = new(
             "EU · LPDU", "EU",
@@ -157,16 +155,9 @@ public sealed class FruP4DarklitDragonsongAi(FruP4DarklitDragonsongAi.Layout lay
             SeatHealerTetheredSouthAndFreeSupportsWestDpsEast,
             FreeSupportsWestDpsEast,
             new Vector3(7f, 0, -6f),
-            new Vector3(3f, 0, 10.5f),
-            LightPartiesWestAndEast);
+            new Vector3(3f, 0, 10.5f));
 
         internal static Vector3 FromSim(float north, float east) => new(east * S, 0, -north * S);
-
-        private static Vector3 MainTankSoloWestOfThePartyStack(PartyRole role)
-            => role == PartyRole.MainTank ? new Vector3(-9.3f, 0, 0) : Vector3.Zero;
-
-        private static Vector3 LightPartiesWestAndEast(PartyRole role)
-            => new(role is PartyRole.MainTank or PartyRole.RegenHealer or PartyRole.MeleeDpsA or PartyRole.PhysRangedDps ? -5f : 5f, 0, 2.6f);
 
         private static Vector3 SupportsNorthDpsSouthLineup(PartyRole role) => role switch
         {

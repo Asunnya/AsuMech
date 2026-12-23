@@ -85,7 +85,7 @@ public sealed class FruP4CrystallizeTimeAi(string name = "NA priority / 7-1 Akh 
         }, at: 38.9f, arriveBy: 40.5f));
         world.Events.Add(41.1f, () => MoveEveryBot(RewindSpot, at: 41.1f, arriveBy: 42.5f));
         world.Events.Add(45.9f, spreadSpots.Clear);
-        world.Events.Add(61.7f, () => MoveEveryBot(lpdu ? LightPartyAkhMornSpot : AkhMornSpot, at: 61.7f, arriveBy: 68.9f));
+        world.Events.Add(61.7f, () => MoveEveryBot(role => FruP4AkhMornAi.Spot(role, state.LightPartyAkhMorn), at: 61.7f, arriveBy: 68.9f));
         world.Events.Add(72.4f, () => MoveEveryBot(MornAfahSpot, at: 72.4f, arriveBy: 78.5f));
     }
 
@@ -262,11 +262,7 @@ public sealed class FruP4CrystallizeTimeAi(string name = "NA priority / 7-1 Akh 
         };
     }
 
-    private static Vector3 LightPartyAkhMornSpot(PartyRole role) => new(InGroupOne(role) ? -5f : 5f, 0, 2.6f);
-
     private static Vector3 MornAfahSpot(PartyRole role) => Vector3.Zero;
-
-    private static Vector3 AkhMornSpot(PartyRole role) => role == PartyRole.MainTank ? new Vector3(-9.3f, 0, 0) : Vector3.Zero;
 
     private static Vector3[] CreateSpreadCandidates()
     {

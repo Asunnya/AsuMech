@@ -560,13 +560,13 @@ public sealed class FruP4CrystallizeTimeScenario : IMultiplayerReplayable
 
     public MpMessage? BuildReplayStateMessage()
         => LastState is { } s
-            ? new FruP4CrystallizeTimeAiReplayStateMessage(Enum.GetValues<PartyRole>().Select(s.Debuff).ToArray(), s.SlowNorthwest, s.Corner)
+            ? new FruP4CrystallizeTimeAiReplayStateMessage(Enum.GetValues<PartyRole>().Select(s.Debuff).ToArray(), s.SlowNorthwest, s.Corner, s.LightPartyAkhMorn)
             : null;
 
     public object? StartReplay(MpMessage message, int aiIndex, PartyRole myRole, SimWorld replayWorld)
     {
         if (message is not FruP4CrystallizeTimeAiReplayStateMessage msg || aiIndex < 0 || aiIndex >= AiStrats.Count) return null;
-        var shadowState = FruP4CrystallizeTimeState.FromNetworkReplay(msg.Debuffs, msg.SlowNorthwest, msg.Corner);
+        var shadowState = FruP4CrystallizeTimeState.FromNetworkReplay(msg.Debuffs, msg.SlowNorthwest, msg.Corner, msg.LightPartyAkhMorn);
         if (shadowState == null) return null;
         var replayAi = (IScenarioAi<FruP4CrystallizeTimeState>)AiStrats[aiIndex];
         replayAi.Run(shadowState, replayWorld);

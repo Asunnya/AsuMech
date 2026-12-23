@@ -77,7 +77,7 @@ public sealed class FruP4CrystallizeTimeJpAi : IScenarioAi<FruP4CrystallizeTimeS
         }, arriveBy: 40.5f));
         world.Events.Add(StopCleansingAt, () => MoveEveryBot(RewindSpot, arriveBy: 42.5f));
         world.Events.Add(SpiritTakerSpreadAt, () => MoveEveryBot(SpiritTakerMarkerSpread, arriveBy: SpiritTakerLandsAt));
-        world.Events.Add(61.7f, () => MoveEveryBot(SevenToOneAkhMornWithTheOffTankSolo, arriveBy: 68.9f));
+        world.Events.Add(61.7f, () => MoveEveryBot(role => FruP4AkhMornAi.Spot(role, state.LightPartyAkhMorn, soloTank: PartyRole.OffTank), arriveBy: 68.9f));
         world.Events.Add(72.4f, () => MoveEveryBot(MornAfahStack, arriveBy: 78.5f));
     }
 
@@ -224,7 +224,6 @@ public sealed class FruP4CrystallizeTimeJpAi : IScenarioAi<FruP4CrystallizeTimeS
         return new Vector3(east * ReferenceScale, 0, -north * ReferenceScale);
     }
 
-    private static Vector3 SevenToOneAkhMornWithTheOffTankSolo(PartyRole role) => role == PartyRole.OffTank ? new Vector3(9.3f, 0, 0) : Vector3.Zero;
 
     private Vector3 SpiritTakerMarkerSpread(PartyRole role)
     {

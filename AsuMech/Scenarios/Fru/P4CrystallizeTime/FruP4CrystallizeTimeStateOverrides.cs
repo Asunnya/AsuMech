@@ -18,6 +18,8 @@ public sealed class FruP4CrystallizeTimeStateOverrides
     public IReadOnlyDictionary<PartyRole, CrystallizeDebuff>? Debuffs { get; set; }
     public IReadOnlyList<PartyRole>? Quietus { get; set; }
     public PartyRole? SpiritTakerTarget { get; set; }
+    // 4-4 by light party instead of one tank alone.
+    public bool LightPartyAkhMorn { get; set; }
 
     public PerRoleSetting<CrystallizeDebuffChoice> PlayerDebuffs { get; set; } = new();
 
