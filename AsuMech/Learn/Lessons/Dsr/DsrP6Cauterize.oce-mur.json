@@ -18,9 +18,9 @@
         "time": 99.3,
         "line": 99
       },
-      "title": "After Mortal Atonement on you",
+      "title": "Regroup in the middle",
       "cue": "Mortal Atonement on you",
-      "rule": "Stand at the centre.",
+      "rule": "Stack at the centre.",
       "tolerance": 1.5,
       "skip": false
     },
@@ -42,9 +42,9 @@
         "time": 110.159996,
         "line": 101
       },
-      "title": "After Akh Afah hits you",
+      "title": "Regroup in the middle",
       "cue": "Akh Afah hits you",
-      "rule": "Stand at the centre.",
+      "rule": "Stack at the centre.",
       "tolerance": 1.5,
       "skip": false
     },
@@ -209,12 +209,12 @@
     "roleMap": {
       "OffTank": "tank1",
       "MainTank": "tank2",
-      "ShieldHealer": "healer1",
-      "RegenHealer": "healer2",
+      "ShieldHealer": "healer2",
+      "RegenHealer": "healer1",
       "PhysRangedDps": "dps1",
-      "MeleeDpsA": "dps2",
-      "MeleeDpsB": "dps3",
-      "CasterDps": "dps4"
+      "MeleeDpsA": "dps4",
+      "MeleeDpsB": "dps2",
+      "CasterDps": "dps3"
     },
     "steps": {
       "DsrP6DoubleDragonsAi@99.3": 24,
@@ -230,8 +230,8 @@
       "DsrP6DoubleDragonsAi@162.34": 38,
       "DsrP6DoubleDragonsAi@165.5": 39
     },
-    "exampleSeed": 5,
-    "residual": 12.0,
+    "exampleSeed": 10,
+    "residual": 7.8,
     "pages": [24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39]
   },
   "draft": true

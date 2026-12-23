@@ -14,9 +14,9 @@
         "time": 0.3,
         "line": 114
       },
-      "title": "Stack south",
+      "title": "Stack on Alphinaud",
       "cue": "Nidhogg appears",
-      "rule": "Stack 9m south of the centre.",
+      "rule": "Stack 9m south of the centre on Alphinaud so the souls reach everyone.",
       "tolerance": 1.5,
       "skip": false
     },
@@ -26,35 +26,9 @@
         "time": 18,
         "line": 115
       },
-      "title": "Supports east, DPS west",
+      "title": "Supports to the red eye, DPS to the blue eye",
       "cue": "Soul of Friendship on you",
-      "rule": "Tanks and healers go to the red eye in the east, DPS to the blue eye in the west. Each player has their own spot around it.",
-      "roles": {
-        "MainTank": {
-          "rule": "Go to 7m east of the centre, a little south."
-        },
-        "OffTank": {
-          "rule": "Go to 7m east of the centre, a little north."
-        },
-        "RegenHealer": {
-          "rule": "Go to 8m north-east of the centre."
-        },
-        "ShieldHealer": {
-          "rule": "Go to 8m south-east of the centre."
-        },
-        "MeleeDpsA": {
-          "rule": "Go to 6m west of the centre, a little north."
-        },
-        "MeleeDpsB": {
-          "rule": "Go to 6m west of the centre, a little south."
-        },
-        "PhysRangedDps": {
-          "rule": "Go to 6.5m north-west of the centre."
-        },
-        "CasterDps": {
-          "rule": "Go to 8m south-west of the centre."
-        }
-      },
+      "rule": "Tanks and healers spread a few metres apart west of the red eye (east side), DPS east of the blue eye (west side).",
       "tolerance": 2,
       "skip": false
     },
@@ -79,17 +53,19 @@
       "MainTank": "tank2",
       "RegenHealer": "healer1",
       "ShieldHealer": "healer2",
-      "MeleeDpsB": "dps1",
-      "CasterDps": "dps2",
+      "MeleeDpsB": "dps4",
+      "CasterDps": "dps1",
       "PhysRangedDps": "dps3",
-      "MeleeDpsA": "dps4"
+      "MeleeDpsA": "dps2"
     },
     "steps": {
       "DsrP4EyesAi@0.3": 0,
-      "DsrP4EyesAi@18": 1
+      "DsrP4EyesAi@18": 1,
+      "DsrP4EyesAi@35.5-74.93": 3
     },
-    "exampleSeed": 1,
-    "residual": 2.9518976
+    "exampleSeed": 5,
+    "residual": 1.8,
+    "pages": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]
   },
   "draft": true
 }

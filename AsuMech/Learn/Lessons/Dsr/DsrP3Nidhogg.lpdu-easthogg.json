@@ -396,14 +396,14 @@
   "toolbox": {
     "planId": "275680911422861",
     "roleMap": {
-      "MainTank": "tank1",
-      "OffTank": "tank2",
-      "ShieldHealer": "healer1",
-      "RegenHealer": "healer2",
-      "CasterDps": "dps1",
+      "MainTank": "tank2",
+      "OffTank": "tank1",
+      "ShieldHealer": "healer2",
+      "RegenHealer": "healer1",
+      "CasterDps": "dps3",
       "MeleeDpsA": "dps2",
-      "PhysRangedDps": "dps4",
-      "MeleeDpsB": "dps3"
+      "PhysRangedDps": "dps1",
+      "MeleeDpsB": "dps4"
     },
     "steps": {
       "DsrP3NidhoggAi@0.3": 0,
@@ -429,8 +429,8 @@
       "DsrP3NidhoggAi@91.3": 23,
       "DsrP3NidhoggAi@110.5": 23
     },
-    "exampleSeed": 1,
-    "residual": 10.2,
+    "exampleSeed": 8,
+    "residual": 8.9,
     "pages": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23]
   },
   "draft": true
