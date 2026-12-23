@@ -22,15 +22,15 @@
         "time": 0.3,
         "line": 30
       },
-      "title": "After Red Hot appears",
-      "cue": "Red Hot appears",
-      "rule": "Stack 8m from the centre on the brothers' side: north when they start on the north intercardinals, south otherwise.",
+      "title": "Healers take the middle tower",
+      "cue": "A tower appears in the centre",
+      "rule": "Healers soak and get locked in the Watery Grave. Everyone else stacks 8m from the centre on the brothers' side, north or south.",
       "roles": {
         "RegenHealer": {
-          "rule": "Stand at the centre."
+          "rule": "Stand in the middle tower, left side. You are locked in with the other healer until the grave breaks."
         },
         "ShieldHealer": {
-          "rule": "Stand at the centre."
+          "rule": "Stand in the middle tower, right side. You are locked in with the other healer until the grave breaks."
         }
       },
       "tolerance": 2,
@@ -43,9 +43,9 @@
         "to": 59.09,
         "line": 39
       },
-      "title": "After a tether lands on you",
-      "cue": "A tether lands on you",
-      "rule": "With a tether, stretch it across the arena, keeping both tethers parallel. Rounds alternate sides, starting on the side away from the brothers: the fire tether goes straight out to the wall (a little west on the first round), the water tether 13m west of it, 16m out.",
+      "title": "Stretch your tether, parallel",
+      "cue": "A fire or water tether on you",
+      "rule": "Run to the wall opposite the side of the last round. Fire goes to the middle of the wall, which from round two on sends the wave through the grave. Water goes about 13m west of it. A short tether kills, so go all the way.",
       "tolerance": 2.5,
       "skip": false
     },
@@ -56,9 +56,9 @@
         "to": 64.490005,
         "line": 40
       },
-      "title": "After Xtreme Wave hits you",
-      "cue": "Xtreme Wave hits you",
-      "rule": "Go to 8m east of the centre.",
+      "title": "Tether done, wait east",
+      "cue": "The waves have hit",
+      "rule": "Rejoin the others 8m east of the centre and hit the grave until the next tethers.",
       "tolerance": 1.5,
       "skip": false
     },
@@ -68,9 +68,9 @@
         "time": 67.22,
         "line": 42
       },
-      "title": "After Scathing Steam resolves",
-      "cue": "Scathing Steam resolves",
-      "rule": "Stand at the centre.",
+      "title": "Back to the middle",
+      "cue": "The Watery Grave breaks",
+      "rule": "Stack in the centre for Divers' Dare.",
       "tolerance": 1.5,
       "skip": false
     }
@@ -79,19 +79,22 @@
     "planId": "syjvfhacdxz7awet+qWue79_md0YHCrnW",
     "roleMap": {
       "CasterDps": "dps4",
-      "OffTank": "tank1",
-      "MainTank": "tank2",
+      "MainTank": "tank1",
+      "OffTank": "tank2",
       "RegenHealer": "healer1",
       "ShieldHealer": "healer2",
-      "MeleeDpsB": "dps1",
-      "MeleeDpsA": "dps2",
+      "MeleeDpsA": "dps1",
+      "MeleeDpsB": "dps2",
       "PhysRangedDps": "dps3"
     },
     "steps": {
-      "M10sDeepAerialAi@67.22": 3
+      "M10sDeepAerialAi@0.3": 25,
+      "M10sDeepAerialAi@16.33-59.09": 25,
+      "M10sDeepAerialAi@21.73-64.49": 26
     },
-    "exampleSeed": 1,
-    "residual": 1.8
+    "exampleSeed": 8,
+    "residual": 9.6,
+    "pages": [25, 26, 27]
   },
   "draft": true
 }

@@ -18,9 +18,9 @@
         "time": 0.3,
         "line": 30
       },
-      "title": "After Red Hot appears",
-      "cue": "Red Hot appears",
-      "rule": "Stand at the centre.",
+      "title": "Wait in the middle",
+      "cue": "The brothers are about to appear",
+      "rule": "Stack in the centre.",
       "tolerance": 1.5,
       "skip": false
     },
@@ -30,9 +30,9 @@
         "time": 11.42,
         "line": 31
       },
-      "title": "After Xtreme Spectacular cast starts",
-      "cue": "Xtreme Spectacular cast starts",
-      "rule": "Stand near waymark A, the north wall.",
+      "title": "Xtreme Spectacular: north wall",
+      "cue": "Xtreme Spectacular",
+      "rule": "Run to the north wall and stack there. Seven raidwide hits follow, the last one the hardest.",
       "tolerance": 1.5,
       "skip": false
     },
@@ -42,21 +42,33 @@
         "time": 42.88,
         "line": 32
       },
-      "title": "After Insane Air cast starts",
-      "cue": "Insane Air cast starts",
-      "rule": "Group 1 (MT, H1, M1, R1) plays Deep Blue's surfboard. At each stop of your board: Blasting/Plunging Snap, fan out 4.5m outside it in tank, healer, melee, ranged order; Re-entry, stack 3.5m outside it; Vertical, the tank stands 2m outside and the other three line up side by side 6.5m inside it.",
+      "title": "Insane Air: first stop",
+      "cue": "Insane Air, arrows appear at the two boards",
+      "rule": "Group 1 (MT, H1, M1, R1) follows Deep Blue's board, group 2 (OT, H2, M2, R2) Red Hot's. Read each board's arrow: down for proteans, sideways for a stack, up for a tankbuster.",
       "roles": {
+        "MainTank": {
+          "rule": "Your group follows Deep Blue's board, read the arrow for the next stop. Down arrow (proteans): fan out 4.5m outside the board. Sideways arrow (stack): stack just outside it. Up arrow (buster): stand alone 2m outside the board."
+        },
         "OffTank": {
-          "rule": "Group 2 (OT, H2, M2, R2) plays Red Hot's surfboard. At each stop of your board: Blasting/Plunging Snap, fan out 4.5m outside it in tank, healer, melee, ranged order; Re-entry, stack 3.5m outside it; Vertical, the tank stands 2m outside and the other three line up side by side 6.5m inside it."
+          "rule": "Your group follows Red Hot's board, read the arrow for the next stop. Down arrow (proteans): fan out 4.5m outside the board. Sideways arrow (stack): stack just outside it. Up arrow (buster): stand alone 2m outside the board."
+        },
+        "RegenHealer": {
+          "rule": "Your group follows Deep Blue's board, read the arrow for the next stop. Down arrow (proteans): fan out 4.5m outside the board. Sideways arrow (stack): stack just outside it. Up arrow (buster): move 6.5m to the inside, away from your tank."
         },
         "ShieldHealer": {
-          "rule": "Group 2 (OT, H2, M2, R2) plays Red Hot's surfboard. At each stop of your board: Blasting/Plunging Snap, fan out 4.5m outside it in tank, healer, melee, ranged order; Re-entry, stack 3.5m outside it; Vertical, the tank stands 2m outside and the other three line up side by side 6.5m inside it."
+          "rule": "Your group follows Red Hot's board, read the arrow for the next stop. Down arrow (proteans): fan out 4.5m outside the board. Sideways arrow (stack): stack just outside it. Up arrow (buster): move 6.5m to the inside, away from your tank."
+        },
+        "MeleeDpsA": {
+          "rule": "Your group follows Deep Blue's board, read the arrow for the next stop. Down arrow (proteans): fan out 4.5m outside the board. Sideways arrow (stack): stack just outside it. Up arrow (buster): move 6.5m to the inside, away from your tank."
         },
         "MeleeDpsB": {
-          "rule": "Group 2 (OT, H2, M2, R2) plays Red Hot's surfboard. At each stop of your board: Blasting/Plunging Snap, fan out 4.5m outside it in tank, healer, melee, ranged order; Re-entry, stack 3.5m outside it; Vertical, the tank stands 2m outside and the other three line up side by side 6.5m inside it."
+          "rule": "Your group follows Red Hot's board, read the arrow for the next stop. Down arrow (proteans): fan out 4.5m outside the board. Sideways arrow (stack): stack just outside it. Up arrow (buster): move 6.5m to the inside, away from your tank."
+        },
+        "PhysRangedDps": {
+          "rule": "Your group follows Deep Blue's board, read the arrow for the next stop. Down arrow (proteans): fan out 4.5m outside the board. Sideways arrow (stack): stack just outside it. Up arrow (buster): move 6.5m to the inside, away from your tank."
         },
         "CasterDps": {
-          "rule": "Group 2 (OT, H2, M2, R2) plays Red Hot's surfboard. At each stop of your board: Blasting/Plunging Snap, fan out 4.5m outside it in tank, healer, melee, ranged order; Re-entry, stack 3.5m outside it; Vertical, the tank stands 2m outside and the other three line up side by side 6.5m inside it."
+          "rule": "Your group follows Red Hot's board, read the arrow for the next stop. Down arrow (proteans): fan out 4.5m outside the board. Sideways arrow (stack): stack just outside it. Up arrow (buster): move 6.5m to the inside, away from your tank."
         }
       },
       "tolerance": 2,
@@ -69,21 +81,33 @@
         "to": 66.8,
         "line": 36
       },
-      "title": "After Blasting Snap resolves",
-      "cue": "Blasting Snap resolves",
-      "rule": "Group 1 (MT, H1, M1, R1) plays Deep Blue's surfboard. At each stop of your board: Blasting/Plunging Snap, fan out 4.5m outside it in tank, healer, melee, ranged order; Re-entry, stack 3.5m outside it; Vertical, the tank stands 2m outside and the other three line up side by side 6.5m inside it.",
+      "title": "Insane Air: next stop",
+      "cue": "The boards have hit, new arrows appear",
+      "rule": "Run with your board to its next stop and take the formation its new arrow asks for. Group 1 (MT, H1, M1, R1) follows Deep Blue's board, group 2 (OT, H2, M2, R2) Red Hot's. Read each board's arrow: down for proteans, sideways for a stack, up for a tankbuster.",
       "roles": {
+        "MainTank": {
+          "rule": "Your group follows Deep Blue's board, read the arrow for the next stop. Down arrow (proteans): fan out 4.5m outside the board. Sideways arrow (stack): stack just outside it. Up arrow (buster): stand alone 2m outside the board."
+        },
         "OffTank": {
-          "rule": "Group 2 (OT, H2, M2, R2) plays Red Hot's surfboard. At each stop of your board: Blasting/Plunging Snap, fan out 4.5m outside it in tank, healer, melee, ranged order; Re-entry, stack 3.5m outside it; Vertical, the tank stands 2m outside and the other three line up side by side 6.5m inside it."
+          "rule": "Your group follows Red Hot's board, read the arrow for the next stop. Down arrow (proteans): fan out 4.5m outside the board. Sideways arrow (stack): stack just outside it. Up arrow (buster): stand alone 2m outside the board."
+        },
+        "RegenHealer": {
+          "rule": "Your group follows Deep Blue's board, read the arrow for the next stop. Down arrow (proteans): fan out 4.5m outside the board. Sideways arrow (stack): stack just outside it. Up arrow (buster): move 6.5m to the inside, away from your tank."
         },
         "ShieldHealer": {
-          "rule": "Group 2 (OT, H2, M2, R2) plays Red Hot's surfboard. At each stop of your board: Blasting/Plunging Snap, fan out 4.5m outside it in tank, healer, melee, ranged order; Re-entry, stack 3.5m outside it; Vertical, the tank stands 2m outside and the other three line up side by side 6.5m inside it."
+          "rule": "Your group follows Red Hot's board, read the arrow for the next stop. Down arrow (proteans): fan out 4.5m outside the board. Sideways arrow (stack): stack just outside it. Up arrow (buster): move 6.5m to the inside, away from your tank."
+        },
+        "MeleeDpsA": {
+          "rule": "Your group follows Deep Blue's board, read the arrow for the next stop. Down arrow (proteans): fan out 4.5m outside the board. Sideways arrow (stack): stack just outside it. Up arrow (buster): move 6.5m to the inside, away from your tank."
         },
         "MeleeDpsB": {
-          "rule": "Group 2 (OT, H2, M2, R2) plays Red Hot's surfboard. At each stop of your board: Blasting/Plunging Snap, fan out 4.5m outside it in tank, healer, melee, ranged order; Re-entry, stack 3.5m outside it; Vertical, the tank stands 2m outside and the other three line up side by side 6.5m inside it."
+          "rule": "Your group follows Red Hot's board, read the arrow for the next stop. Down arrow (proteans): fan out 4.5m outside the board. Sideways arrow (stack): stack just outside it. Up arrow (buster): move 6.5m to the inside, away from your tank."
+        },
+        "PhysRangedDps": {
+          "rule": "Your group follows Deep Blue's board, read the arrow for the next stop. Down arrow (proteans): fan out 4.5m outside the board. Sideways arrow (stack): stack just outside it. Up arrow (buster): move 6.5m to the inside, away from your tank."
         },
         "CasterDps": {
-          "rule": "Group 2 (OT, H2, M2, R2) plays Red Hot's surfboard. At each stop of your board: Blasting/Plunging Snap, fan out 4.5m outside it in tank, healer, melee, ranged order; Re-entry, stack 3.5m outside it; Vertical, the tank stands 2m outside and the other three line up side by side 6.5m inside it."
+          "rule": "Your group follows Red Hot's board, read the arrow for the next stop. Down arrow (proteans): fan out 4.5m outside the board. Sideways arrow (stack): stack just outside it. Up arrow (buster): move 6.5m to the inside, away from your tank."
         }
       },
       "tolerance": 2,
@@ -95,9 +119,9 @@
         "time": 74.36,
         "line": 38
       },
-      "title": "After Re-entry Blast resolves",
-      "cue": "Re-entry Blast resolves",
-      "rule": "Stand at the centre.",
+      "title": "Back to the middle",
+      "cue": "The last stop has hit",
+      "rule": "Stack in the centre for Divers' Dare.",
       "tolerance": 1.5,
       "skip": false
     }
@@ -106,19 +130,21 @@
     "planId": "syjvfhacdxz7awet",
     "roleMap": {
       "CasterDps": "dps4",
-      "OffTank": "tank1",
-      "MainTank": "tank2",
-      "ShieldHealer": "healer1",
-      "RegenHealer": "healer2",
-      "MeleeDpsB": "dps1",
-      "MeleeDpsA": "dps2",
+      "MainTank": "tank1",
+      "OffTank": "tank2",
+      "RegenHealer": "healer1",
+      "ShieldHealer": "healer2",
+      "MeleeDpsA": "dps1",
+      "MeleeDpsB": "dps2",
       "PhysRangedDps": "dps3"
     },
     "steps": {
-      "M10sInsaneAirAi@0.3": 3
+      "M10sInsaneAirAi@42.88": 9,
+      "M10sInsaneAirAi@52.1-66.8": 10
     },
     "exampleSeed": 1,
-    "residual": 1.8
+    "residual": 4.7,
+    "pages": [8, 9, 10, 11, 12]
   },
   "draft": true
 }
