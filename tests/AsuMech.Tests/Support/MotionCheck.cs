@@ -80,7 +80,8 @@ internal static class MotionCheck
         void Timing(string problem) => (realTime ? timed : problems).Add(problem);
         var pairs = new List<Pair>();
         // While the fight runs as it should: a death changes what everyone does next.
-        var until = run.Deaths.Select(d => run.StartedAt + d.Time).Append(run.EndedAt).Min();
+        // A drill's run clock starts past zero, so a death is placed back from the clock at the end.
+        var until = run.Deaths.Select(d => run.EndedAt - (run.HostClockAtEnd - d.Time)).Append(run.EndedAt).Min();
         foreach (var viewer in run.Peers.Prepend(run.Host))
         foreach (var (seat, owner) in owners.Where(o => o.Key != viewer.Seat).OrderBy(o => o.Key))
         {
