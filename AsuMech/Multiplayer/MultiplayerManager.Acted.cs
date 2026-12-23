@@ -68,7 +68,10 @@ public sealed partial class MultiplayerManager
         if (actionId == Enmity.ProvokeActionId && Enmity.KnowsProvoke(caster.ClassJob) && LiveEnemy(target) is not null)
             JobActions.ApplyProvoke(member, actionId, targetId);
         if (LiveEnemy(target) is { } enemy)
+        {
+            if (Interrupts.KnownBy(caster.ClassJob, actionId)) enemy.Interrupt(member);
             enemy.NoteAttack(member);
+        }
     }
 
     private static SimEnemy? LiveEnemy(uint actor)
