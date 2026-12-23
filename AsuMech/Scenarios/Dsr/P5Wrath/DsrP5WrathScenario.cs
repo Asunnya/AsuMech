@@ -6,6 +6,7 @@ using AsuMech.Core.Game;
 using AsuMech.Core.Game.Ai;
 using AsuMech.Core.Game.Party;
 using AsuMech.Core.SimObjects;
+using AsuMech.Multiplayer;
 using AsuMech.Scenarios.Legacy;
 using FFXIVClientStructs.FFXIV.Client.Game;
 using FFXIVClientStructs.FFXIV.Client.Game.Object;
@@ -14,10 +15,11 @@ using static AsuMech.Scenarios.Dsr.DsrConstants;
 namespace AsuMech.Scenarios.Dsr.P5Wrath;
 
 // Dark Thordan's arrival through Wrath of the Heavens and the tank busters, up to Death of the Heavens.
-public sealed class DsrP5WrathScenario : IScenario
+public sealed class DsrP5WrathScenario : IMultiplayerReplayable
 {
     public string Name => "Wrath of the Heavens";
     public IPhase Phase => DsrZone.DarkThordan;
+    public bool SupportsMultiplayer => true;
 
     public IReadOnlyList<IScenarioAi> AiStrats => [new DsrP5WrathAi(), new DsrP5WrathAi(DsrStrat.Oce), new DsrP5WrathAi(DsrStrat.Lpdu)];
 
@@ -575,4 +577,21 @@ public sealed class DsrP5WrathScenario : IScenario
     private static float RotationTowards(Vector3 from, Vector3 to) => MathF.Atan2(to.X - from.X, to.Z - from.Z);
 
     public static float FlatDistance(Vector3 a, Vector3 b) => Vector2.Distance(new Vector2(a.X, a.Z), new Vector2(b.X, b.Z));
+
+    public MpMessage? BuildReplayStateMessage()
+        => state is { } s
+            ? new DsrP5WrathAiReplayStateMessage(s.DragonBearing, s.MageOnDragonSide, s.Tethered.ToArray(), s.Defamation, s.Divebomb,
+                s.Lightning.ToArray(), s.LiquidHeaven, s.Eruptions)
+            : null;
+
+    public byte[]? BuildSpawnTemplate(uint baseId, uint nameId, uint maxHp) => DsrNpcSpawn.Build(baseId, nameId, maxHp);
+
+    public object? StartReplay(MpMessage message, int aiIndex, PartyRole myRole, SimWorld replayWorld)
+    {
+        if (message is not DsrP5WrathAiReplayStateMessage msg || aiIndex < 0 || aiIndex >= AiStrats.Count) return null;
+        if (DsrP5WrathState.FromNetworkReplay(msg.DragonBearing, msg.MageOnDragonSide, msg.Tethered, msg.Defamation, msg.Divebomb,
+                msg.Lightning, msg.LiquidHeaven, msg.Eruptions) is not { } shadowState) return null;
+        ((IScenarioAi<DsrP5WrathState>)AiStrats[aiIndex]).Run(shadowState, replayWorld);
+        return shadowState;
+    }
 }
