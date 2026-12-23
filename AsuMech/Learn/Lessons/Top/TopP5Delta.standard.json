@@ -121,13 +121,13 @@
       },
       "title": "Hyper pulse dodge",
       "cue": "Thrice-come Ruin on you",
-      "rule": "Close tethers stack just off the centre on the side Omega\u0027s monitor does not hit, the Beyond Defence target runs 13m out to the close side, far inner tethers go 12m north and south, far outer tethers to the far corners.",
+      "rule": "Close tethers stack just off the centre on the side Omega\u0027s monitor does not hit, the Beyond Defence target runs 13m out to the far side, far inner tethers go 12m north and south, far outer tethers to the far corners.",
       "roles": {
         "MainTank": {
-          "rule": "Close tethers stack just off the centre on the side Omega\u0027s monitor does not hit, the Beyond Defence target runs 13m out to the close side, far inner tethers go 12m north and south, far outer tethers to the far corners."
+          "rule": "Close tethers stack just off the centre on the side Omega\u0027s monitor does not hit, the Beyond Defence target runs 13m out to the far side, far inner tethers go 12m north and south, far outer tethers to the far corners."
         },
         "PhysRangedDps": {
-          "rule": "Close tethers stack just off the centre on the side Omega\u0027s monitor does not hit, the Beyond Defence target runs 13m out to the close side, far inner tethers go 12m north and south, far outer tethers to the far corners."
+          "rule": "Close tethers stack just off the centre on the side Omega\u0027s monitor does not hit, the Beyond Defence target runs 13m out to the far side, far inner tethers go 12m north and south, far outer tethers to the far corners."
         }
       },
       "tolerance": 2.5,
@@ -141,33 +141,7 @@
       },
       "title": "Monitor positions",
       "cue": "Thrice-come Ruin on you",
-      "rule": "Each role has its own spot.",
-      "roles": {
-        "MainTank": {
-          "rule": "Far tethers spread to the four corners, 10m out east-west and 12m north-south: inner pair on the close side, outer pair on the far side; close tethers hold."
-        },
-        "OffTank": {
-          "rule": "Far tethers spread to the four corners, 10m out east-west and 12m north-south: inner pair on the close side, outer pair on the far side; close tethers hold."
-        },
-        "RegenHealer": {
-          "rule": "Far tethers spread to the four corners, 10m out east-west and 12m north-south: inner pair on the close side, outer pair on the far side; close tethers hold."
-        },
-        "ShieldHealer": {
-          "rule": "Far tethers spread to the four corners, 10m out east-west and 12m north-south: inner pair on the close side, outer pair on the far side; close tethers hold."
-        },
-        "MeleeDpsA": {
-          "rule": "Far tethers spread to the four corners, 10m out east-west and 12m north-south: inner pair on the close side, outer pair on the far side; close tethers hold."
-        },
-        "PhysRangedDps": {
-          "rule": "Far tethers spread to the four corners, 10m out east-west and 12m north-south: inner pair on the close side, outer pair on the far side; close tethers hold."
-        },
-        "MeleeDpsB": {
-          "rule": "Far tethers spread to the four corners, 10m out east-west and 12m north-south: inner pair on the close side, outer pair on the far side; close tethers hold."
-        },
-        "CasterDps": {
-          "rule": "Far tethers spread to the four corners, 10m out east-west and 12m north-south: inner pair on the close side, outer pair on the far side; close tethers hold."
-        }
-      },
+      "rule": "Far tethers spread to the four corners, 10m out east-west and 12m north-south: inner pair on the close side, outer pair on the far side; close tethers hold.",
       "tolerance": 2.5,
       "skip": false
     },
@@ -179,18 +153,7 @@
       },
       "title": "Monitor adjustment",
       "cue": "Twice-come Ruin on you",
-      "rule": "Stand near waymark B, 15m east of the centre.",
-      "roles": {
-        "MeleeDpsB": {
-          "rule": "If you hold the monitor, step 2m further out from the close stack and a little sideways so it faces away from the party; everyone else holds."
-        },
-        "ShieldHealer": {
-          "rule": "If you hold the monitor, step 2m further out from the close stack and a little sideways so it faces away from the party; everyone else holds."
-        },
-        "MeleeDpsA": {
-          "rule": "Stand near waymark D, 12m west of the centre."
-        }
-      },
+      "rule": "If you hold the monitor, stand 3m off the centre on the side Omega\u0027s monitor does not hit, just past the close stack, and step about 1m sideways so your monitor fires out on that side, away from the stack. If Beyond Defence picked you too, do this 13m out on the far side instead (east when the eye is north, west when it is south). Everyone else holds.",
       "tolerance": 2.5,
       "skip": false
     },
@@ -265,23 +228,6 @@
       "title": "Break last tether",
       "cue": "Quickening Dynamis  on you",
       "rule": "The two last tethers walk in to 4m either side of the stack to break their tethers.",
-      "roles": {
-        "MainTank": {
-          "rule": "Go to 5m north-west of the centre."
-        },
-        "PhysRangedDps": {
-          "rule": "The two last tethers walk in to 4m either side of the stack to break their tethers."
-        },
-        "MeleeDpsA": {
-          "rule": "The two last tethers walk in to 4m either side of the stack to break their tethers."
-        },
-        "CasterDps": {
-          "rule": "The two last tethers walk in to 4m either side of the stack to break their tethers."
-        },
-        "ShieldHealer": {
-          "rule": "Go to 5m north-east of the centre."
-        }
-      },
       "tolerance": 2.5,
       "skip": false
     }
