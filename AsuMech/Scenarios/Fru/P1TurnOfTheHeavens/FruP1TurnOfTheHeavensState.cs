@@ -29,6 +29,20 @@ public sealed class FruP1TurnOfTheHeavensState
             .Concat(refused).Distinct().Take(2).ToList();
     }
 
+    // A peer's shadow of the host's roll (see IMultiplayerReplayable).
+    private FruP1TurnOfTheHeavensState(bool cyclonicFire, bool heavensFire, bool flameWest, PartyRole[] tethered)
+    {
+        CyclonicFire = cyclonicFire;
+        HeavensFire = heavensFire;
+        FlameWest = flameWest;
+        Tethered = tethered;
+    }
+
+    public static FruP1TurnOfTheHeavensState? FromNetworkReplay(bool cyclonicFire, bool heavensFire, bool flameWest, IReadOnlyList<PartyRole>? tethered)
+        => tethered is { Count: 2 } && tethered.All(Enum.IsDefined) && tethered[0] != tethered[1]
+            ? new(cyclonicFire, heavensFire, flameWest, tethered.ToArray())
+            : null;
+
     // The halos that don't match the element only blast their own spot: the safe half.
     public bool SmallHalosWest => HeavensFire ^ FlameWest;
 

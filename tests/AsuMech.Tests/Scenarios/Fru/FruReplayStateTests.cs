@@ -1,4 +1,7 @@
 using AsuMech.Core.Game.Party;
+using AsuMech.Scenarios.Fru.P1FallOfFaith;
+using AsuMech.Scenarios.Fru.P1TurnOfTheHeavens;
+using AsuMech.Scenarios.Fru.P1UtopianSky;
 using AsuMech.Scenarios.Fru.P2DiamondDust;
 using AsuMech.Scenarios.Fru.P2LightRampant;
 using AsuMech.Scenarios.Fru.P3Apocalypse;
@@ -35,6 +38,9 @@ public class FruReplayStateTests
             Assert.That(FruP4DarklitDragonsongState.FromNetworkReplay(Roles, 1, 2, true, PartyRole.OffTank)?.SomberTank, Is.EqualTo(PartyRole.OffTank));
             Assert.That(FruP5FulgentBladeState.FromNetworkReplay(3, 1, true), Is.Not.Null);
             Assert.That(FruP5ParadiseRegainedState.FromNetworkReplay(2, true, 37.06f), Is.Not.Null);
+            Assert.That(FruP1UtopianSkyState.FromNetworkReplay(true, false, 1, [4, 2, 7])?.ActiveImages, Is.EqualTo(new[] { 4, 2, 7 }));
+            Assert.That(FruP1TurnOfTheHeavensState.FromNetworkReplay(true, true, false, [Roles[6], Roles[1]])?.SmallHalosWest, Is.True);
+            Assert.That(FruP1FallOfFaithState.FromNetworkReplay(Roles[4..], [true, false, false, true], true, false, [1, 3, 2])?.FaithIndex(Roles[5]), Is.EqualTo(1));
         });
     }
 
@@ -58,6 +64,13 @@ public class FruReplayStateTests
             Assert.That(FruP4DarklitDragonsongState.FromNetworkReplay(Roles, 1, 2, true, PartyRole.CasterDps), Is.Null, "a dps baiting Somber Dance");
             Assert.That(FruP5FulgentBladeState.FromNetworkReplay(4, 1, true), Is.Null, "a fifth pocket");
             Assert.That(FruP5ParadiseRegainedState.FromNetworkReplay(3, true, 37.06f), Is.Null, "a fourth rotation");
+            Assert.That(FruP1UtopianSkyState.FromNetworkReplay(true, false, 1, [4, 1, 7]), Is.Null, "an image on the safe axis");
+            Assert.That(FruP1UtopianSkyState.FromNetworkReplay(true, false, 1, [4, 2, -1]), Is.Null, "an image off the clock");
+            Assert.That(FruP1UtopianSkyState.FromNetworkReplay(true, false, 1, null), Is.Null, "no images");
+            Assert.That(FruP1TurnOfTheHeavensState.FromNetworkReplay(true, true, false, [Roles[1], Roles[1]]), Is.Null, "both tethers on one seat");
+            Assert.That(FruP1FallOfFaithState.FromNetworkReplay([Roles[0], .. Roles[..3]], [true, false, false, true], true, false, [1, 3, 2]), Is.Null, "a seat tethered twice");
+            Assert.That(FruP1FallOfFaithState.FromNetworkReplay(Roles[4..], [true, false, false], true, false, [1, 3, 2]), Is.Null, "a tether without its element");
+            Assert.That(FruP1FallOfFaithState.FromNetworkReplay(Roles[4..], [true, false, false, true], true, false, [3, 3, 0]), Is.Null, "towers no split gives");
         });
     }
 }

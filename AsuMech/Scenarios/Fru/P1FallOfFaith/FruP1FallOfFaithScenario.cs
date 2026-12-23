@@ -7,6 +7,7 @@ using AsuMech.Core.Game;
 using AsuMech.Core.Game.Ai;
 using AsuMech.Core.Game.Party;
 using AsuMech.Core.SimObjects;
+using AsuMech.Multiplayer;
 using static AsuMech.Scenarios.Fru.FruConstants;
 using static AsuMech.Scenarios.Fru.P1FallOfFaith.FruP1FallOfFaithState;
 using Actions = AsuMech.Scenarios.Fru.FruActions;
@@ -16,14 +17,16 @@ namespace AsuMech.Scenarios.Fru.P1FallOfFaith;
 // Fall of Faith to the kill: four tethered Sinblaze or Sinsmite hits, Burnished Glory, Powder Mark
 // Trail, Burnt Strike's towers and the enrage Fatebreaker dies casting. t=0 is 3s before Fall of
 // Faith's cast. Fatebreaker's HP is not simulated: he falls when the clear did.
-public sealed class FruP1FallOfFaithScenario : IScenario
+public sealed class FruP1FallOfFaithScenario : IMultiplayerReplayable
 {
     public string Name => "Fall of Faith";
     public IPhase Phase => FruZone.P1;
+    public bool SupportsMultiplayer => true;
 
     public IReadOnlyList<IScenarioAi> AiStrats => [FruP1FallOfFaithAi.LesBin, FruP1FallOfFaithAi.Lpdu];
 
     public void DrawSettings() => settingsWindow.Draw();
+    public bool HasPerPlayerSettings => true;
     public void DrawPerPlayerSettings() => settingsWindow.DrawPerPlayer();
     public object SettingsOverrides => settingsWindow.Overrides;
     public IReadOnlyList<string> SettingsConflicts => settingsWindow.Overrides.Validate().Problems;
@@ -196,4 +199,18 @@ public sealed class FruP1FallOfFaithScenario : IScenario
     }
 
     public void OnStatusLost(StatusLost lost) => FruPowderMarkTrail.Detonate(world, fatebreaker, lost);
+
+    public MpMessage? BuildReplayStateMessage()
+        => state is { } s
+            ? new FruP1FallOfFaithAiReplayStateMessage(s.Tethered.ToArray(), s.FaithFire.ToArray(), s.TowersWest, s.TowersFire, s.TowerSoakers.ToArray())
+            : null;
+
+    public object? StartReplay(MpMessage message, int aiIndex, PartyRole myRole, SimWorld replayWorld)
+    {
+        if (message is not FruP1FallOfFaithAiReplayStateMessage msg || aiIndex < 0 || aiIndex >= AiStrats.Count) return null;
+        var shadowState = FruP1FallOfFaithState.FromNetworkReplay(msg.Tethered, msg.FaithFire, msg.TowersWest, msg.TowersFire, msg.TowerSoakers);
+        if (shadowState == null) return null;
+        ((IScenarioAi<FruP1FallOfFaithState>)AiStrats[aiIndex]).Run(shadowState, replayWorld);
+        return shadowState;
+    }
 }

@@ -6,6 +6,7 @@ using AsuMech.Core.Game;
 using AsuMech.Core.Game.Ai;
 using AsuMech.Core.Game.Party;
 using AsuMech.Core.SimObjects;
+using AsuMech.Multiplayer;
 using static AsuMech.Scenarios.Fru.FruConstants;
 using static AsuMech.Scenarios.Fru.P1UtopianSky.FruP1UtopianSkyState;
 using Actions = AsuMech.Scenarios.Fru.FruActions;
@@ -16,10 +17,11 @@ namespace AsuMech.Scenarios.Fru.P1UtopianSky;
 // images' Blasting Zones with Sinbound Fire III or Thunder III. t=0 is 3s before the opening
 // Cyclonic Break.
 // The three images that cut a line raise their blades, then every image hides until the hit.
-public sealed class FruP1UtopianSkyScenario : IScenario
+public sealed class FruP1UtopianSkyScenario : IMultiplayerReplayable
 {
     public string Name => "Utopian Sky";
     public IPhase Phase => FruZone.P1;
+    public bool SupportsMultiplayer => true;
 
     public IReadOnlyList<IScenarioAi> AiStrats => [FruP1UtopianSkyAi.LesBin, FruP1UtopianSkyAi.Lpdu];
 
@@ -159,4 +161,18 @@ public sealed class FruP1UtopianSkyScenario : IScenario
     }
 
     public void OnStatusLost(StatusLost lost) => FruPowderMarkTrail.Detonate(world, Caster, lost);
+
+    public MpMessage? BuildReplayStateMessage()
+        => state is { } s
+            ? new FruP1UtopianSkyAiReplayStateMessage(s.CyclonicFire, s.UtopianFire, s.SafeAxis, s.ActiveImages.ToArray())
+            : null;
+
+    public object? StartReplay(MpMessage message, int aiIndex, PartyRole myRole, SimWorld replayWorld)
+    {
+        if (message is not FruP1UtopianSkyAiReplayStateMessage msg || aiIndex < 0 || aiIndex >= AiStrats.Count) return null;
+        var shadowState = FruP1UtopianSkyState.FromNetworkReplay(msg.CyclonicFire, msg.UtopianFire, msg.SafeAxis, msg.ActiveImages);
+        if (shadowState == null) return null;
+        ((IScenarioAi<FruP1UtopianSkyState>)AiStrats[aiIndex]).Run(shadowState, replayWorld);
+        return shadowState;
+    }
 }
