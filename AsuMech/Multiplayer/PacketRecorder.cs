@@ -85,6 +85,8 @@ internal sealed class PacketRecorder
     public void TagSeats(SimParty party)
     {
         seats.Clear();
+        // A peer drops its own as its run ends.
+        afflictions.Clear();
         foreach (var role in Enum.GetValues<PartyRole>())
         {
             var member = party.Get(role);

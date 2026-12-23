@@ -170,6 +170,8 @@ internal sealed class PacketReplay(PeerNatives natives, SimWorld world, PartyRol
         // A mirror's own clear goes nowhere, and our player outlives the stay: the next run's doppels
         // take the same entity ids, so a tether left on it would show again, tied to whoever has the id.
         if (natives.LocalPlayer.Inner is { Exists: true } self && self.GetTetherId(0) != 0) self.ActorControl(ClearTetherCategory);
+        // Our player's own cleanup goes nowhere either.
+        if (natives.RealConditions is { StatusAffliction: true } or { ControlAffliction: true }) natives.RealConditions.SetAfflictions(false, false);
         foreach (var status in shownStatuses.Values) status.Despawn();
         shownStatuses.Clear();
         waiting.Clear();
