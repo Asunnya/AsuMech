@@ -22,21 +22,21 @@
         "time": 0.5,
         "line": 39
       },
-      "title": "After the Tyrant appears",
-      "cue": "the Tyrant appears",
-      "rule": "Stand at the centre.",
+      "title": "Healers and ranged out for the markers",
+      "cue": "Ecliptic Stampede is next",
+      "rule": "Two of the furthest players get marked. Tanks and melee stack under the boss.",
       "roles": {
         "RegenHealer": {
-          "rule": "Go to 14m south-west of the centre."
+          "rule": "Stand 14m south-west so the markers land on healers and ranged."
         },
         "ShieldHealer": {
-          "rule": "Go to 14m south-east of the centre."
+          "rule": "Stand 14m south-east so the markers land on healers and ranged."
         },
         "PhysRangedDps": {
-          "rule": "Go to 14m north-west of the centre."
+          "rule": "Stand 14m north-west so the markers land on healers and ranged."
         },
         "CasterDps": {
-          "rule": "Go to 14m north-east of the centre."
+          "rule": "Stand 14m north-east so the markers land on healers and ranged."
         }
       },
       "tolerance": 2,
@@ -48,21 +48,21 @@
         "time": 23.039999,
         "line": 40
       },
-      "title": "After a marker lands on you",
-      "cue": "A marker lands on you",
-      "rule": "Stay under the boss.",
+      "title": "Atomic Impact: marked to the walls",
+      "cue": "Atomic Impact markers on two players",
+      "rule": "Stay under the boss and bait the first meteor there. The marked players go to the walls.",
       "roles": {
         "RegenHealer": {
-          "rule": "If you get Atomic Impact, drop its puddles along your wall (ranged north, healers south; if both marked players share a wall, the one on the Mammoth Meteor's side takes the other), starting at the end away from the Mammoth Meteor and walking across. If not, come back under the boss."
+          "rule": "No marker: stack under the boss. Atomic Impact marker: go to the south wall, to the end away from the Mammoth Meteor, and walk along the wall as you drop six puddles. If both markers are on that wall's pair, the player on the meteor's side takes the other wall."
         },
         "ShieldHealer": {
-          "rule": "If you get Atomic Impact, drop its puddles along your wall (ranged north, healers south; if both marked players share a wall, the one on the Mammoth Meteor's side takes the other), starting at the end away from the Mammoth Meteor and walking across. If not, come back under the boss."
+          "rule": "No marker: stack under the boss. Atomic Impact marker: go to the south wall, to the end away from the Mammoth Meteor, and walk along the wall as you drop six puddles. If both markers are on that wall's pair, the player on the meteor's side takes the other wall."
         },
         "PhysRangedDps": {
-          "rule": "If you get Atomic Impact, drop its puddles along your wall (ranged north, healers south; if both marked players share a wall, the one on the Mammoth Meteor's side takes the other), starting at the end away from the Mammoth Meteor and walking across. If not, come back under the boss."
+          "rule": "No marker: stack under the boss. Atomic Impact marker: go to the north wall, to the end away from the Mammoth Meteor, and walk along the wall as you drop six puddles. If both markers are on that wall's pair, the player on the meteor's side takes the other wall."
         },
         "CasterDps": {
-          "rule": "If you get Atomic Impact, drop its puddles along your wall (ranged north, healers south; if both marked players share a wall, the one on the Mammoth Meteor's side takes the other), starting at the end away from the Mammoth Meteor and walking across. If not, come back under the boss."
+          "rule": "No marker: stack under the boss. Atomic Impact marker: go to the north wall, to the end away from the Mammoth Meteor, and walk along the wall as you drop six puddles. If both markers are on that wall's pair, the player on the meteor's side takes the other wall."
         }
       },
       "tolerance": 2.5,
@@ -75,9 +75,9 @@
         "to": 37.02,
         "line": 49
       },
-      "title": "After Mammoth Meteor resolves",
-      "cue": "Mammoth Meteor resolves",
-      "rule": "Unmarked players bait the meteors together 8.5m from the centre, moving a sixth of a turn per meteor: north first, then round through east to south and on to south-west.",
+      "title": "Bait the meteors clockwise",
+      "cue": "A meteor drops under the group",
+      "rule": "Unmarked players move together 8.5m from the centre after each bait: north first, then clockwise a sixth of a turn at a time.",
       "tolerance": 1.5,
       "skip": false
     },
@@ -98,9 +98,9 @@
         "time": 39.03,
         "line": 51
       },
-      "title": "After Majestic Meteor cast starts",
-      "cue": "Majestic Meteor cast starts",
-      "rule": "Stand at the centre.",
+      "title": "Under the boss",
+      "cue": "The last meteor drops",
+      "rule": "Unmarked players step into the middle and watch for the towers.",
       "tolerance": 1.5,
       "skip": false
     },
@@ -110,21 +110,33 @@
         "time": 42.03,
         "line": 52
       },
-      "title": "After Majestic Meteor resolves",
-      "cue": "Majestic Meteor resolves",
-      "rule": "Towers: unmarked healers and ranged take the first two-player tower clockwise from north-east.",
+      "title": "Towers: one or two players",
+      "cue": "Four towers appear on the intercardinals",
+      "rule": "Two towers need one player, two need a pair. Clockwise from north, the main tank has the first single tower and the off tank the other. Healer and ranged have the first pair tower, melee the other.",
       "roles": {
         "MainTank": {
-          "rule": "Towers: take the first one-player tower clockwise from north-east."
+          "rule": "Two towers need one player, two need a pair. Clockwise from north-east, take the first single tower."
         },
         "OffTank": {
-          "rule": "Towers: take the first one-player tower counter-clockwise from north-west."
+          "rule": "Two towers need one player, two need a pair. Counter-clockwise from north-west, take the first single tower."
+        },
+        "RegenHealer": {
+          "rule": "Not marked: clockwise from north-east, take the first pair tower with the other unmarked player. Marked: finish your puddles."
+        },
+        "ShieldHealer": {
+          "rule": "Not marked: clockwise from north-east, take the first pair tower with the other unmarked player. Marked: finish your puddles."
         },
         "MeleeDpsA": {
-          "rule": "Towers: take the first two-player tower counter-clockwise from north-west."
+          "rule": "Two towers need one player, two need a pair. Counter-clockwise from north-west, both melee take the first pair tower."
         },
         "MeleeDpsB": {
-          "rule": "Towers: take the first two-player tower counter-clockwise from north-west."
+          "rule": "Two towers need one player, two need a pair. Counter-clockwise from north-west, both melee take the first pair tower."
+        },
+        "PhysRangedDps": {
+          "rule": "Not marked: clockwise from north-east, take the first pair tower with the other unmarked player. Marked: finish your puddles."
+        },
+        "CasterDps": {
+          "rule": "Not marked: clockwise from north-east, take the first pair tower with the other unmarked player. Marked: finish your puddles."
         }
       },
       "tolerance": 2.5,
@@ -136,9 +148,9 @@
         "time": 44.100002,
         "line": 53
       },
-      "title": "After Atomic Impact hits you",
-      "cue": "Atomic Impact hits you",
-      "rule": "Stand at the centre.",
+      "title": "Marked players return",
+      "cue": "The last Atomic Impact hits",
+      "rule": "The marked players drop their sixth puddle and run under the boss.",
       "tolerance": 1.5,
       "skip": false
     },
@@ -148,9 +160,9 @@
         "time": 47.48,
         "line": 54
       },
-      "title": "After a tether lands on you",
-      "cue": "A tether lands on you",
-      "rule": "If your tower's shade tethers you (the one-player soaker, or the soaker its pair picks), start taking it to the corner: slide sideways along your tower's row towards the corner across from the shade, one step clockwise (north shade: south-west, east: north-west, south: north-east, west: south-east). Everyone else goes under the boss.",
+      "title": "Tethers: slide towards your corner",
+      "cue": "A shade tethers one player from each tower",
+      "rule": "Tethered: your corner is across the arena from your shade, then one step clockwise. North shade goes south-west, east north-west, south north-east, west south-east. Everyone else goes under the boss.",
       "tolerance": 2.5,
       "skip": false
     },
@@ -160,9 +172,9 @@
         "time": 49.98,
         "line": 55
       },
-      "title": "After a tether lands on you",
-      "cue": "A tether lands on you",
-      "rule": "Tethered players: go into that corner to stretch the tether.",
+      "title": "Stretch into the corner",
+      "cue": "You are level with your corner",
+      "rule": "Tethered players run all the way into their corner. Everyone else stays under the boss.",
       "tolerance": 2.5,
       "skip": false
     },
@@ -172,9 +184,9 @@
         "time": 54.6,
         "line": 56
       },
-      "title": "After Majestic Meteowrath hits you",
-      "cue": "Majestic Meteowrath hits you",
-      "rule": "Two-way Fireball fires lines east and west: tethered players hold 16m out on their corner's side, level with the centre; the two other tower players bait 2m either side of the boss and the two Atomic Impact players 4.5m either side, the earlier role on the west.",
+      "title": "Two-way Fireball: line up east and west",
+      "cue": "Majestic Meteowrath hits",
+      "rule": "The Tyrant fires lines east and west at the closest players. The four untethered players stand west and east of the boss, tower players 2m out and marked players 4.5m. Tethered players go level with the centre, 16m out on their own side, and stay behind.",
       "tolerance": 2.5,
       "skip": false
     },
@@ -184,9 +196,9 @@
         "time": 59.23,
         "line": 57
       },
-      "title": "After Two-way Fireball hits you",
-      "cue": "Two-way Fireball hits you",
-      "rule": "Stand at the centre.",
+      "title": "Back to the middle",
+      "cue": "Two-way Fireball hits",
+      "rule": "Stack in the centre for Crown of Arcadia.",
       "tolerance": 1.5,
       "skip": false
     },
@@ -197,12 +209,15 @@
         "to": 115,
         "line": 62
       },
-      "title": "After Heartbreak Kick cast starts",
-      "cue": "Heartbreak Kick cast starts",
-      "rule": "Stand near waymark C, 8m south of the centre.",
+      "title": "Heartbreak Kick: tank, tank, party",
+      "cue": "Heartbreak Kick, a tower under the boss",
+      "rule": "Three kicks of many hits. First the main tank soaks alone with their invulnerability, then the off tank with theirs. The third is shared by everyone in the middle. While a tank soaks, wait 8m south.",
       "roles": {
         "MainTank": {
-          "rule": "Go to 2m north of the centre."
+          "rule": "Three kicks of many hits. Soak the first one alone with your invulnerability. For the second wait 8m south. Share the third with everyone in the middle."
+        },
+        "OffTank": {
+          "rule": "Three kicks of many hits. For the first wait 8m south. Soak the second one alone with your invulnerability. Share the third with everyone in the middle."
         }
       },
       "tolerance": 2,
@@ -223,15 +238,16 @@
     },
     "steps": {
       "M11sEclipticAi@0.5": 15,
-      "M11sEclipticAi@29-37.02": 16,
-      "M11sEclipticAi@39.03": 17,
+      "M11sEclipticAi@23.04": 16,
+      "M11sEclipticAi@29-37.02": 17,
       "M11sEclipticAi@42.03": 18,
-      "M11sEclipticAi@44.1": 19,
-      "M11sEclipticAi@47.48": 20,
-      "M11sEclipticAi@59.23": 21
+      "M11sEclipticAi@47.48": 19,
+      "M11sEclipticAi@49.98": 19,
+      "M11sEclipticAi@54.6": 20
     },
     "exampleSeed": 8,
-    "residual": 7.3342395
+    "residual": 11.1,
+    "pages": [15, 16, 17, 18, 19, 20]
   },
   "draft": true
 }
