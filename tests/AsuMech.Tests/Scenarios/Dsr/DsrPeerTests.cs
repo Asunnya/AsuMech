@@ -1,0 +1,75 @@
+using AsuMech.Core.Game.Party;
+using AsuMech.Core.Native.Interfaces;
+using AsuMech.Core.SimObjects;
+using AsuMech.Core.UserActions;
+using AsuMech.Scenarios;
+using AsuMech.Scenarios.Dsr.P1Knights;
+using AsuMech.Scenarios.Dsr.P2Thordan;
+using FFXIVClientStructs.FFXIV.Client.Game;
+using static AsuMech.Core.Game.Party.PartyRole;
+using static AsuMech.Scenarios.Dsr.DsrConstants;
+
+namespace AsuMech.Tests;
+
+// What DSR adds to the suites every multiplayer scenario gets: the settings that change a bot
+// peer's run, and a player's own interrupt.
+public class DsrPeerTests
+{
+    private static readonly PlayerSeat Host = new(MeleeDpsA);
+
+    private static readonly Action<DsrP2ThordanStateOverrides>[] ThordanSettings =
+        [o => o.Practice = DsrP2Practice.Meteors, o => o.MainTankKnight = KnightSide.Left, o => o.MainTankKnight = KnightSide.Right];
+
+    [Test]
+    public void BotPeersPlayTheMeteorsDrillAndEitherKnight([Range(0, 2)] int setting, [Range(0, 2)] int strat)
+    {
+        var peers = Enum.GetValues<PartyRole>().Where(r => r != Host.Role).Select(r => new PlayerSeat(r)).ToList();
+        var run = MultiplayerRun.Play(typeof(DsrP2ThordanScenario), strat, 1, Host, peers,
+            configure: client => { if (client.Name == "Host") client.Do(() => ThordanSettings[setting](Thordan(client).SettingsOverrides as DsrP2ThordanStateOverrides ?? throw new InvalidOperationException())); });
+        Assert.That(run.Failure, Is.Null);
+        Assert.That(run.Deaths, Is.Empty);
+        Assert.That(run.HostOutcome, Is.EqualTo(AsuMech.Core.Game.SessionStatus.Succeeded));
+    }
+
+    private static IEnumerable<TestCaseData> DsrScenarios()
+        => from scenario in ScenarioCatalog.Create().Scenarios
+           where scenario.GetType().Namespace!.StartsWith("AsuMech.Scenarios.Dsr.", StringComparison.Ordinal)
+           select new TestCaseData(scenario.GetType()).SetArgDisplayNames(scenario.GetType().Name);
+
+    // Without its template a knight stands T-posed on that client.
+    [TestCaseSource(nameof(DsrScenarios))]
+    public void APeerBuildsEveryKnightFromTheSameTemplateAsTheHost(Type scenarioType)
+    {
+        var run = MultiplayerRun.Play(scenarioType, 0, 1, Host, [new PlayerSeat(CasterDps)], immortal: true);
+        Assert.That(run.Failure, Is.Null);
+        var host = Templates(run.Host);
+        Assert.That(host.Count(t => t.EndsWith(':')), Is.LessThan(host.Count), "some of them need one");
+        Assert.That(Templates(run.Peers[0]), Is.EqualTo(host));
+    }
+
+    private static List<string> Templates(TestClient client)
+        => client.Fake.BattleCharas.SpawnTemplates.Select(s => $"{s.BNpcBaseId}:{(s.Template is { } bytes ? Convert.ToHexString(bytes) : "")}").Order(StringComparer.Ordinal).ToList();
+
+    private static IScenario Thordan(TestClient client) => client.Game.Catalog.Scenarios.Single(s => s is DsrP2ThordanScenario);
+
+    // The second Holiest Hallowing is the physical ranged's, the third the main tank's again.
+    [TestCase(true)]
+    [TestCase(false)]
+    public void APlayersInterruptStopsHoliestHallowing(bool presses)
+    {
+        const double SecondCast = 86.22;
+        var stopped = false;
+        var run = MultiplayerRun.Play(typeof(DsrP1KnightsScenario), 0, 1, Host, [new PlayerSeat(PhysRangedDps, BotControlled: false)], immortal: true,
+            inputs: presses
+                ? [(SecondCast + 1.5, 1, Press), (SecondCast + 3.0, 0, client => stopped = !Adelphel(client).IsCasting)]
+                : [(SecondCast + 3.0, 0, client => stopped = !Adelphel(client).IsCasting)]);
+        Assert.That(run.Failure, Is.Null);
+        Assert.That(run.InputsLeft, Is.Zero);
+        Assert.That(stopped, Is.EqualTo(presses));
+    }
+
+    private static SimEnemy Adelphel(TestClient client) => client.Game.World.Children.OfType<SimEnemy>().Single(e => e.IsActive && e.BNpcBaseId == BNpcBaseId.Adelphel);
+
+    private static void Press(TestClient client)
+        => client.Fake.UserActions.Act(new PlayerAction(PlayerActionStep.Resolved, ActionType.Action, ActionId.HeadGraze, Adelphel(client).GameObjectId));
+}
