@@ -19,7 +19,7 @@ public sealed class AiManager
     // Measured in-game.
     public const float RunSpeed = 6.5f;
     public const float SprintSpeed = 8.3f;
-    private const float DefaultJitter = 0.3f;
+    public const float DefaultJitter = 0.3f;
     // Move's deadline math leaves zero margin, and a move needing speed within a hair of RunSpeed
     // arrives short. Only ever makes arrival earlier.
     private const float MoveDeadlineSafetyMargin = 0.25f;
