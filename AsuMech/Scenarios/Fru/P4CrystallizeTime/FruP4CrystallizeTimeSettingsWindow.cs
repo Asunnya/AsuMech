@@ -50,6 +50,11 @@ public sealed class FruP4CrystallizeTimeSettingsWindow
                 if (ImGui.RadioButton($"{SettingsGrid.RoleLabel(role)}##ctspirit", Overrides.SpiritTakerTarget == role))
                     Overrides.SpiritTakerTarget = role;
             }
+
+            SettingsGrid.Row("Akh Morn:");
+            if (ImGui.RadioButton("7-1, one tank alone##ctmorn", !Overrides.LightPartyAkhMorn)) Overrides.LightPartyAkhMorn = false;
+            ImGui.SameLine();
+            if (ImGui.RadioButton("4-4, light parties##ctmorn", Overrides.LightPartyAkhMorn)) Overrides.LightPartyAkhMorn = true;
             SettingsGrid.End();
         }
     }
@@ -83,5 +88,6 @@ public sealed class FruP4CrystallizeTimeSettingsWindow
         Overrides.SlowNorthwest = null;
         Overrides.Corner = null;
         Overrides.SpiritTakerTarget = null;
+        Overrides.LightPartyAkhMorn = false;
     }
 }

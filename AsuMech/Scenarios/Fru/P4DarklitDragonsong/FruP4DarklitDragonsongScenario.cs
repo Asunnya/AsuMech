@@ -337,13 +337,13 @@ public sealed class FruP4DarklitDragonsongScenario : IMultiplayerReplayable
 
     public MpMessage? BuildReplayStateMessage()
         => LastState is { SomberTank: { } somberTank } s
-            ? new FruP4DarklitDragonsongAiReplayStateMessage(s.LineupOrder.ToArray(), s.TetherWaterIndex, s.FreeWaterIndex, s.EastWing, somberTank)
+            ? new FruP4DarklitDragonsongAiReplayStateMessage(s.LineupOrder.ToArray(), s.TetherWaterIndex, s.FreeWaterIndex, s.EastWing, somberTank, s.LightPartyAkhMorn)
             : null;
 
     public object? StartReplay(MpMessage message, int aiIndex, PartyRole myRole, SimWorld replayWorld)
     {
         if (message is not FruP4DarklitDragonsongAiReplayStateMessage msg || aiIndex < 0 || aiIndex >= AiStrats.Count) return null;
-        var shadowState = FruP4DarklitDragonsongState.FromNetworkReplay(msg.LineupOrder, msg.TetherWaterIndex, msg.FreeWaterIndex, msg.EastWing, msg.SomberTank);
+        var shadowState = FruP4DarklitDragonsongState.FromNetworkReplay(msg.LineupOrder, msg.TetherWaterIndex, msg.FreeWaterIndex, msg.EastWing, msg.SomberTank, msg.LightPartyAkhMorn);
         if (shadowState == null) return null;
         ((IScenarioAi<FruP4DarklitDragonsongState>)AiStrats[aiIndex]).Run(shadowState, replayWorld);
         return shadowState;

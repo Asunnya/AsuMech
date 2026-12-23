@@ -4,9 +4,9 @@
         "Name": "AsuMech",
         "Punchline": "Another FFXIV mechanics simulator: a fork of AnoMech with Savage, more Ultimates and a Learn mode.",
         "Description": "Asunnya's fork of AnoMech: spawns fake party members and bosses client-side so you can practice raid mechanics without a full party. Everything from AnoMech, plus Savage (M9S to M11S), DSR, UCOB and UWU, and a Learn mode that guides you through each strat. Questions, strats and bug reports: https://discord.gg/y6kTkdaXjz",
-        "Changelog": "0.6.1.8: EU LPDU strats for whole fights: FRU (by Venti), DSR, TEA and UMAD, plus TOP P1 Pantokrator, which completes TOP; OCE strats for every DSR phase, with their waymarks; Tuufless (Elemental) for TEA Living Liquid and BJ/CC (Tollgate); DSR P6 with automarkers; Banana Codex waymarks for M12S Replication 2; option to minimize the window when a fight starts (off by default); fixes: clones, tethers and meteors no longer go missing on the first run after zoning in; TOP Pantokrator missiles and puddles leave time to run, its cones always come from Omega, and the NA parties start on the right sides; GNB goes up to 6 cartridges under Bloodfest; UMAD P1 rocks have light party 1 on the left, and standing in two Trine circles kills; DSR P1 Execution and interrupts follow Adelphel's tank; Run to end and Whole phase stay on the strat picked.",
+        "Changelog": "0.6.1.9: multiplayer in every ultimate: all of DSR and UCoB, and everything that was missing in UWU, TOP, FRU and UMAD, plus M12S Idyllic Dream (these pass the automated tests but haven't been tested in game yet, so please send a report if something looks wrong; everyone should be on the same version; parts of this come from Evernow's PR, thank you!); option to hide \"Duty Commenced\"; DSR P2 lets you choose the main tank's knight at Strength of the Ward; FRU Light Rampant has an option to have the bots form up as the cast starts; fixes: M12S Idyllic Dream shows the tower meteors, each with its element, towers only come in the real fight's layouts, and the shield healer cleanses the last Doom; an invisible wall in M12S could stay up between the middle and marker 3; FRU LPDU takes Akh Morn 4-4 in Darklit and Crystallize Time, and its Spirit Taker spread follows the guide; DSR P6 first Mortal Vow spread (NA and LPDU) and last pass (NA, LPDU and OCE) follow the raidplans; in DSR P2 Adelphel and Janlenoux trade sides depending on where Thordan lands, and Holy Shield Bash kills anyone holding both tethers or standing in the charge; TEA P1 Tuufless's second Protean cones no longer hit whoever stands behind; leaving TOP P1 with HP Penalty active no longer leaves your max HP at 1%; UMAD P3 Black Hole's guide back to a stolen tether shows at the right time; waymarks you pick are no longer replaced by the strat's; revised DSR, FRU, TOP and UMAD lessons, the toolbox follows the lesson in 38 of them, and its drawing no longer shrinks; known issues in multiplayer: on bad connections, joining players' bots can die in DSR P7 (exaflares), UCoB P2 Nael (Tuufless) and UWU Ifrit (Crimson Cyclone).",
         "InternalName": "AsuMech",
-        "AssemblyVersion": "0.6.1.8",
+        "AssemblyVersion": "0.6.1.9",
         "RepoUrl": "https://github.com/Asunnya/AsuMech",
         "ApplicableVersion": "any",
         "Tags": [
@@ -18,11 +18,11 @@
         ],
         "DalamudApiLevel": 15,
         "IconUrl": "https://raw.githubusercontent.com/Asunnya/AsuMech/asunnya-release/images/icon6464.png",
-        "DownloadLinkInstall": "https://github.com/Asunnya/AsuMech/releases/download/v0.6.1.8/latest.zip",
-        "DownloadLinkTesting": "https://github.com/Asunnya/AsuMech/releases/download/v0.6.1.8/latest.zip",
-        "DownloadLinkUpdate": "https://github.com/Asunnya/AsuMech/releases/download/v0.6.1.8/latest.zip",
+        "DownloadLinkInstall": "https://github.com/Asunnya/AsuMech/releases/download/v0.6.1.9/latest.zip",
+        "DownloadLinkTesting": "https://github.com/Asunnya/AsuMech/releases/download/v0.6.1.9/latest.zip",
+        "DownloadLinkUpdate": "https://github.com/Asunnya/AsuMech/releases/download/v0.6.1.9/latest.zip",
         "IsHide": false,
         "IsTestingExclusive": false,
-        "LastUpdate": "1797973919"
+        "LastUpdate": "1798059027"
     }
 ]

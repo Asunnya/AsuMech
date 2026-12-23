@@ -46,6 +46,11 @@ public sealed class FruP4DarklitDragonsongSettingsWindow
                 if (ImGui.RadioButton($"{SettingsGrid.RoleLabel(role)}##dlspirit", Overrides.SpiritTakerTarget == role))
                     Overrides.SpiritTakerTarget = role;
             }
+
+            SettingsGrid.Row("Akh Morn:");
+            if (ImGui.RadioButton("7-1, one tank alone##dlmorn", !Overrides.LightPartyAkhMorn)) Overrides.LightPartyAkhMorn = false;
+            ImGui.SameLine();
+            if (ImGui.RadioButton("4-4, light parties##dlmorn", Overrides.LightPartyAkhMorn)) Overrides.LightPartyAkhMorn = true;
             SettingsGrid.End();
         }
     }
@@ -93,6 +98,7 @@ public sealed class FruP4DarklitDragonsongSettingsWindow
         Overrides.Shape = null;
         Overrides.EastWing = null;
         Overrides.SpiritTakerTarget = null;
+        Overrides.LightPartyAkhMorn = false;
         Overrides.Chained.Mine = null;
         Overrides.DarkWater.Mine = null;
     }

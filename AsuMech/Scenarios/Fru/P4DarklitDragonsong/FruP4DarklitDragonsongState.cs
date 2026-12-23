@@ -31,6 +31,7 @@ public sealed class FruP4DarklitDragonsongState
     public int TetherWaterIndex { get; }
     public int FreeWaterIndex { get; }
     public PartyRole SpiritTakerTarget { get; }
+    public bool LightPartyAkhMorn { get; }
     public bool EastWing { get; }
 
     public FruP4DarklitDragonsongState(Rng rng, PartyRole playerRole, FruP4DarklitDragonsongStateOverrides overrides)
@@ -42,6 +43,7 @@ public sealed class FruP4DarklitDragonsongState
         var tetherWaterIndex = overrides.TetherWaterIndex ?? rng.Next(4);
         var freeWaterIndex = overrides.FreeWaterIndex ?? rng.Next(4);
         SpiritTakerTarget = overrides.SpiritTakerTarget ?? rng.NextRole();
+        LightPartyAkhMorn = overrides.LightPartyAkhMorn;
         EastWing = overrides.EastWing ?? rng.NextBool();
 
         var rolled = Loop(tank, healer, dps[0], dps[1], shape).Lineup;
@@ -112,7 +114,7 @@ public sealed class FruP4DarklitDragonsongState
     public PartyRole? SomberTank { get; set; }
 
     // A peer's shadow of the host's roll (see IMultiplayerReplayable): only what the Ai reads.
-    private FruP4DarklitDragonsongState(IReadOnlyList<PartyRole> lineupOrder, int tetherWaterIndex, int freeWaterIndex, bool eastWing, PartyRole somberTank)
+    private FruP4DarklitDragonsongState(IReadOnlyList<PartyRole> lineupOrder, int tetherWaterIndex, int freeWaterIndex, bool eastWing, PartyRole somberTank, bool lightPartyAkhMorn)
     {
         links = [];
         LineupOrder = lineupOrder;
@@ -120,13 +122,14 @@ public sealed class FruP4DarklitDragonsongState
         FreeWaterIndex = freeWaterIndex;
         EastWing = eastWing;
         SomberTank = somberTank;
+        LightPartyAkhMorn = lightPartyAkhMorn;
     }
 
     public static FruP4DarklitDragonsongState? FromNetworkReplay(IReadOnlyList<PartyRole>? lineupOrder, int tetherWaterIndex, int freeWaterIndex,
-        bool eastWing, PartyRole somberTank)
+        bool eastWing, PartyRole somberTank, bool lightPartyAkhMorn = false)
         => lineupOrder is { Count: 8 } && lineupOrder.All(Enum.IsDefined) && lineupOrder.Distinct().Count() == 8
            && tetherWaterIndex is >= 0 and < 4 && freeWaterIndex is >= 0 and < 4 && somberTank.IsTank()
-            ? new(lineupOrder.ToList(), tetherWaterIndex, freeWaterIndex, eastWing, somberTank)
+            ? new(lineupOrder.ToList(), tetherWaterIndex, freeWaterIndex, eastWing, somberTank, lightPartyAkhMorn)
             : null;
 
     public PartyRole TetherWater => LineupOrder[TetherWaterIndex];

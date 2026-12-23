@@ -599,7 +599,7 @@ public sealed record FruP3UltimateRelativityAiReplayStateMessage(
 // The subset FruP4CrystallizeTimeAi reads; Debuffs is indexed by PartyRole. The heads' puddles
 // follow as they drop (FruP4CrystallizeTimeDragonPuddlesUpdateMessage).
 public sealed record FruP4CrystallizeTimeAiReplayStateMessage(
-    CrystallizeDebuff[] Debuffs, bool SlowNorthwest, CrystallizeCorner Corner) : MpMessage, IScenarioReplayStateMessage;
+    CrystallizeDebuff[] Debuffs, bool SlowNorthwest, CrystallizeCorner Corner, bool LightPartyAkhMorn = false) : MpMessage, IScenarioReplayStateMessage;
 
 public sealed record DragonPuddleState(PartyRole Catcher, float X, float Y, float Z);
 
@@ -608,7 +608,7 @@ public sealed record FruP4CrystallizeTimeDragonPuddlesUpdateMessage(List<DragonP
 
 // The subset FruP4DarklitDragonsongAi reads, with the Somber Dance bait the host's strat picked.
 public sealed record FruP4DarklitDragonsongAiReplayStateMessage(
-    PartyRole[] LineupOrder, int TetherWaterIndex, int FreeWaterIndex, bool EastWing, PartyRole SomberTank) : MpMessage, IScenarioReplayStateMessage;
+    PartyRole[] LineupOrder, int TetherWaterIndex, int FreeWaterIndex, bool EastWing, PartyRole SomberTank, bool LightPartyAkhMorn = false) : MpMessage, IScenarioReplayStateMessage;
 
 // The subset FruP5FulgentBladeAi reads: where the pocket is.
 public sealed record FruP5FulgentBladeAiReplayStateMessage(int PositionIndex, int RotationIndex, bool Mirrored) : MpMessage, IScenarioReplayStateMessage;

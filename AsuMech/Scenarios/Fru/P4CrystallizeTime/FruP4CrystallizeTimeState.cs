@@ -45,6 +45,7 @@ public sealed class FruP4CrystallizeTimeState
     public CrystallizeCorner Corner { get; }
     public IReadOnlyList<PartyRole> Quietus { get; }
     public PartyRole SpiritTakerTarget { get; }
+    public bool LightPartyAkhMorn { get; }
 
     public FruP4CrystallizeTimeState(Rng rng, PartyRole playerRole, FruP4CrystallizeTimeStateOverrides overrides)
     {
@@ -60,20 +61,22 @@ public sealed class FruP4CrystallizeTimeState
         if (overrides.Corner is { } corner) Corner = corner;
         Quietus = overrides.Quietus ?? rng.Shuffle(Enum.GetValues<PartyRole>()).Take(3).ToList();
         SpiritTakerTarget = overrides.SpiritTakerTarget ?? rng.NextRole();
+        LightPartyAkhMorn = overrides.LightPartyAkhMorn;
     }
 
     // A peer's shadow of the host's roll (see IMultiplayerReplayable): only what the Ai reads. The
     // puddles follow as the host's heads drop them.
-    private FruP4CrystallizeTimeState(IReadOnlyList<CrystallizeDebuff> debuffs, bool slowNorthwest, CrystallizeCorner corner)
+    private FruP4CrystallizeTimeState(IReadOnlyList<CrystallizeDebuff> debuffs, bool slowNorthwest, CrystallizeCorner corner, bool lightPartyAkhMorn)
     {
         foreach (var role in Enum.GetValues<PartyRole>()) this.debuffs[role] = debuffs[(int)role];
         SlowNorthwest = slowNorthwest;
         Corner = corner;
         Quietus = [];
+        LightPartyAkhMorn = lightPartyAkhMorn;
     }
 
-    public static FruP4CrystallizeTimeState? FromNetworkReplay(IReadOnlyList<CrystallizeDebuff>? debuffs, bool slowNorthwest, CrystallizeCorner corner)
-        => debuffs != null && debuffs.Order().SequenceEqual(Dealt) && Enum.IsDefined(corner) ? new(debuffs, slowNorthwest, corner) : null;
+    public static FruP4CrystallizeTimeState? FromNetworkReplay(IReadOnlyList<CrystallizeDebuff>? debuffs, bool slowNorthwest, CrystallizeCorner corner, bool lightPartyAkhMorn = false)
+        => debuffs != null && debuffs.Order().SequenceEqual(Dealt) && Enum.IsDefined(corner) ? new(debuffs, slowNorthwest, corner, lightPartyAkhMorn) : null;
 
     public CrystallizeDebuff Debuff(PartyRole role) => debuffs[role];
     public IEnumerable<PartyRole> Holders(CrystallizeDebuff debuff) => debuffs.Where(d => d.Value == debuff).Select(d => d.Key);
