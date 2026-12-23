@@ -248,6 +248,12 @@ internal sealed class ToolboxViewer : Window
         draw.AddText(new Vector2(left, at.Y + r + 2f), AsuTheme.U32(AsuTheme.Muted), o.Label);
     }
 
+    // Which seat a player without a job icon is: as the lesson maps it, else as the author wrote it.
+    internal static string SeatLabel(ToolboxObject o, IReadOnlyDictionary<string, string>? roleMap)
+        => roleMap?.FirstOrDefault(kv => kv.Value == o.Key).Key is { } seat && Enum.TryParse<PartyRole>(seat, out var mapped)
+            ? Scenarios.SettingsGrid.RoleLabel(mapped)
+            : o.Job is { Length: > 0 } ? o.Job : o.Label;
+
     private void DrawPlayer(ImDrawListPtr draw, ToolboxObject o, Vector2 at)
     {
         var mine = link != null && link.RoleMap.TryGetValue(role.ToString(), out var slot) && slot == o.Key;
@@ -258,8 +264,8 @@ internal sealed class ToolboxViewer : Window
         else
         {
             draw.AddCircleFilled(at, r, AsuTheme.U32((mine ? AsuTheme.Accent : AsuTheme.Text) with { W = alpha }));
-            if (mine)
-                draw.AddText(at + new Vector2(r + 2f, -ImGui.GetTextLineHeight() * 0.5f), AsuTheme.U32(AsuTheme.Text), o.Job is { Length: > 0 } ? o.Job : o.Key);
+            var label = SeatLabel(o, link?.RoleMap);
+            draw.AddText(at - ImGui.CalcTextSize(label) * 0.5f, AsuTheme.U32(AsuTheme.Element), label);
         }
         if (mine) draw.AddCircle(at, r + 2f, AsuTheme.U32(AsuTheme.Accent), 24, 2f);
         if (o.Buffs is { Count: > 0 })

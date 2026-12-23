@@ -74,6 +74,12 @@ public class ToolboxViewerLayoutTests
     public void AColourIsReadAsAPageWritesIt(string? css, float r, float g, float b)
         => Assert.That(Vector4.Distance(ToolboxViewer.ParseColor(css, new Vector4(0f, 0f, 0f, 1f)), new Vector4(r, g, b, 1f)), Is.LessThan(0.01f));
 
+    [TestCase("healer2", ExpectedResult = "H2")]
+    [TestCase("tank1", ExpectedResult = "MT")]
+    [TestCase("dps9", ExpectedResult = "D9")]
+    public string APlayerIsNamedByTheSeatTheLessonGivesThem(string key)
+        => ToolboxViewer.SeatLabel(Object("player", 0f, 0f) with { Key = key, Label = "D9" }, new Dictionary<string, string> { ["ShieldHealer"] = "healer2", ["MainTank"] = "tank1" });
+
     private static ToolboxObject Zone(string zone)
     {
         var text = """{"steps":[{"instance":{"waymarkA":{"position":{"x":6.5,"y":1.5}},"waymarkB":{"position":{"x":11.5,"y":6.5}},"waymarkC":{"position":{"x":6.5,"y":11.5}},"waymarkD":{"position":{"x":1.5,"y":6.5}},"ZoneManager":{"instances":[""" + zone + "]}}}]}";
