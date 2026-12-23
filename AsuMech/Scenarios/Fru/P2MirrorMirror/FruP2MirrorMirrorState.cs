@@ -30,14 +30,28 @@ public sealed class FruP2MirrorMirrorState
         var pairs = rng.NextBool();
         var supportPairs = rng.NextBool();
         BlueOctant = overrides.BlueOctant ?? blue;
-        var reds = Enumerable.Range(0, 8).Where(RedsClearOfBlue).ToArray();
-        FirstRedOctant = overrides.FirstRedOctant is { } forced && RedsClearOfBlue(forced) ? forced : reds[red];
+        var reds = Enumerable.Range(0, 8).Where(r => RedsClearOfBlue(r, BlueOctant)).ToArray();
+        FirstRedOctant = overrides.FirstRedOctant is { } forced && RedsClearOfBlue(forced, BlueOctant) ? forced : reds[red];
         RayTarget = overrides.RayTarget ?? rayTarget;
         Pairs = overrides.Pairs ?? pairs;
         SupportPairs = overrides.SupportPairs ?? supportPairs;
     }
 
-    private bool RedsClearOfBlue(int first) => first != BlueOctant && (first + 2) % 8 != BlueOctant;
+    // A peer's shadow of the host's roll (see IMultiplayerReplayable): only what the Ai reads.
+    private FruP2MirrorMirrorState(int blueOctant, int firstRedOctant, PartyRole rayTarget, bool pairs)
+    {
+        BlueOctant = blueOctant;
+        FirstRedOctant = firstRedOctant;
+        RayTarget = rayTarget;
+        Pairs = pairs;
+    }
+
+    public static FruP2MirrorMirrorState? FromNetworkReplay(int blueOctant, int firstRedOctant, PartyRole rayTarget, bool pairs)
+        => blueOctant is >= 0 and < 8 && firstRedOctant is >= 0 and < 8 && RedsClearOfBlue(firstRedOctant, blueOctant) && Enum.IsDefined(rayTarget)
+            ? new(blueOctant, firstRedOctant, rayTarget, pairs)
+            : null;
+
+    private static bool RedsClearOfBlue(int first, int blue) => first != blue && (first + 2) % 8 != blue;
 
     public int[] RedOctants => [FirstRedOctant, (FirstRedOctant + 2) % 8];
 

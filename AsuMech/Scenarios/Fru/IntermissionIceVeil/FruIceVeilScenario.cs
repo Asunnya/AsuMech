@@ -4,7 +4,9 @@ using System.Linq;
 using System.Numerics;
 using AsuMech.Core.Game;
 using AsuMech.Core.Game.Ai;
+using AsuMech.Core.Game.Party;
 using AsuMech.Core.SimObjects;
+using AsuMech.Multiplayer;
 using static AsuMech.Scenarios.Fru.FruConstants;
 using static AsuMech.Scenarios.Fru.IntermissionIceVeil.FruIceVeilState;
 using Actions = AsuMech.Scenarios.Fru.FruActions;
@@ -12,10 +14,11 @@ using Actions = AsuMech.Scenarios.Fru.FruActions;
 namespace AsuMech.Scenarios.Fru.IntermissionIceVeil;
 
 // t=0 is two seconds before Absolute Zero, the Usurper back in the centre after Light Rampant.
-public sealed class FruIceVeilScenario : IScenario
+public sealed class FruIceVeilScenario : IMultiplayerReplayable
 {
     public string Name => "Ice Veil";
     public IPhase Phase => FruZone.P2;
+    public bool SupportsMultiplayer => true;
 
     public IReadOnlyList<IScenarioAi> AiStrats => [new FruIceVeilAi("NA · LesBin", "NA"), new FruIceVeilAi("EU · LPDU", "EU")];
     public float BgmSecondsAtStart => 177.3f;
@@ -100,6 +103,10 @@ public sealed class FruIceVeilScenario : IScenario
         }
     }
 
+    // Counted from the clock: carrying on, Run has already moved it back.
+    public void RunInstanceEvents(SimWorld instanceWorld)
+        => instanceWorld.Events.Add(CrystalsTetheredAt - instanceWorld.Events.Elapsed, () => instanceWorld.SwitchBgm(BgmId.Intermission));
+
     private void SpawnUsurperAndGaia()
     {
         if (usurper is not null) return;
@@ -160,7 +167,6 @@ public sealed class FruIceVeilScenario : IScenario
         veil.SetTargetable(true);
         veil.SetVisibleInEnemyList(true);
         veil.AddStatus(StatusId.Invincibility);
-        world.PlayBgm(BgmId.Intermission);
     }
 
     private SimCharacter? NearestTo(Vector3 at)
@@ -267,4 +273,16 @@ public sealed class FruIceVeilScenario : IScenario
     }
 
     private static float Remaining(float now, float from, float to) => Math.Clamp((to - now) / (to - from), 0f, 1f);
+
+    public MpMessage? BuildReplayStateMessage()
+        => state is { } s ? new FruIceVeilAiReplayStateMessage(s.FallOrder.ToArray()) : null;
+
+    public object? StartReplay(MpMessage message, int aiIndex, PartyRole myRole, SimWorld replayWorld)
+    {
+        if (message is not FruIceVeilAiReplayStateMessage msg || aiIndex < 0 || aiIndex >= AiStrats.Count) return null;
+        var shadowState = FruIceVeilState.FromNetworkReplay(msg.FallOrder);
+        if (shadowState == null) return null;
+        ((IScenarioAi<FruIceVeilState>)AiStrats[aiIndex]).Run(shadowState, replayWorld);
+        return shadowState;
+    }
 }

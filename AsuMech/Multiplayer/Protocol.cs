@@ -91,6 +91,13 @@ namespace AsuMech.Multiplayer;
 [JsonDerivedType(typeof(FruP4DarklitDragonsongAiReplayStateMessage), "fruP4DarklitDragonsongAiReplayState")]
 [JsonDerivedType(typeof(FruP5FulgentBladeAiReplayStateMessage), "fruP5FulgentBladeAiReplayState")]
 [JsonDerivedType(typeof(FruP5ParadiseRegainedAiReplayStateMessage), "fruP5ParadiseRegainedAiReplayState")]
+[JsonDerivedType(typeof(FruNoRollsAiReplayStateMessage), "fruNoRollsAiReplayState")]
+[JsonDerivedType(typeof(FruP5PandorasBoxAiReplayStateMessage), "fruP5PandorasBoxAiReplayState")]
+[JsonDerivedType(typeof(FruP1UtopianSkyAiReplayStateMessage), "fruP1UtopianSkyAiReplayState")]
+[JsonDerivedType(typeof(FruP1TurnOfTheHeavensAiReplayStateMessage), "fruP1TurnOfTheHeavensAiReplayState")]
+[JsonDerivedType(typeof(FruP1FallOfFaithAiReplayStateMessage), "fruP1FallOfFaithAiReplayState")]
+[JsonDerivedType(typeof(FruP2MirrorMirrorAiReplayStateMessage), "fruP2MirrorMirrorAiReplayState")]
+[JsonDerivedType(typeof(FruIceVeilAiReplayStateMessage), "fruIceVeilAiReplayState")]
 [JsonDerivedType(typeof(TeaP1LivingLiquidAiReplayStateMessage), "teaP1LivingLiquidAiReplayState")]
 [JsonDerivedType(typeof(TeaI1LimitCutAiReplayStateMessage), "teaI1LimitCutAiReplayState")]
 [JsonDerivedType(typeof(TeaP2BjCcAiReplayStateMessage), "teaP2BjCcAiReplayState")]
@@ -500,6 +507,31 @@ public sealed record FruP5FulgentBladeAiReplayStateMessage(int PositionIndex, in
 
 // The subset FruP5ParadiseRegainedAi reads.
 public sealed record FruP5ParadiseRegainedAiReplayStateMessage(int Rotation, bool DarkFirst) : MpMessage, IScenarioReplayStateMessage;
+
+// For FRU's parts whose strats read no roll: only starts the peer's bot.
+public sealed record FruNoRollsAiReplayStateMessage : MpMessage, IScenarioReplayStateMessage;
+
+// The whole FruP5PandorasBoxState roll.
+public sealed record FruP5PandorasBoxAiReplayStateMessage(PartyRole LimitBreakTank) : MpMessage, IScenarioReplayStateMessage;
+
+// The subset FruP1UtopianSkyAi reads; ActiveImages are octants, one per unsafe axis.
+public sealed record FruP1UtopianSkyAiReplayStateMessage(
+    bool CyclonicFire, bool UtopianFire, int SafeAxis, int[] ActiveImages) : MpMessage, IScenarioReplayStateMessage;
+
+// The whole FruP1TurnOfTheHeavensState roll.
+public sealed record FruP1TurnOfTheHeavensAiReplayStateMessage(
+    bool CyclonicFire, bool HeavensFire, bool FlameWest, PartyRole[] Tethered) : MpMessage, IScenarioReplayStateMessage;
+
+// The whole FruP1FallOfFaithState roll: per tether its holder and element, the towers north to south.
+public sealed record FruP1FallOfFaithAiReplayStateMessage(
+    PartyRole[] Tethered, bool[] FaithFire, bool TowersWest, bool TowersFire, int[] TowerSoakers) : MpMessage, IScenarioReplayStateMessage;
+
+// The subset FruP2MirrorMirrorAi reads.
+public sealed record FruP2MirrorMirrorAiReplayStateMessage(
+    int BlueOctant, int FirstRedOctant, PartyRole RayTarget, bool Pairs) : MpMessage, IScenarioReplayStateMessage;
+
+// The whole FruIceVeilState roll: the lights in the order they fall.
+public sealed record FruIceVeilAiReplayStateMessage(int[] FallOrder) : MpMessage, IScenarioReplayStateMessage;
 
 // Peer -> host: an enemy debuff (Reprisal) applied locally; the peer's enemy doppels
 // are cosmetic, so this is how the host's enemy gets the debuff. Enemies by host entity id.

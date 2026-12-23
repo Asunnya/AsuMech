@@ -34,7 +34,7 @@ public sealed class FruP2MirrorMirrorAi(FruP2MirrorMirrorAi.Layout layout) : ISc
     private static bool BaitsWithBoss(PartyRole role) => role is PartyRole.MainTank or PartyRole.OffTank or PartyRole.MeleeDpsA or PartyRole.MeleeDpsB;
 
     private Vector3 RayStack()
-        => world.Party.Get(state.RayTarget) is { } target && ReferenceEquals(target, world.Party.Player) ? target.Position : RayStackSpot;
+        => world.Party.Get(state.RayTarget) is { } target && !world.Party.IsBotDriven(target) ? target.Position : RayStackSpot;
 
     private Vector3? KickBait(PartyRole role) => BaitsWithBoss(role)
         ? Around(state.BossSpot, Vector3.Normalize(state.BossSpot), role switch

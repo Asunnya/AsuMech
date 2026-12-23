@@ -49,6 +49,15 @@ public class FruP2WholePhaseTests
         }
     }
 
+    [Test]
+    public void TheIntermissionsTrackStartsAsTheVeilTurnsInvincible()
+    {
+        var part = Phase.PartIndex(new FruIceVeilScenario().Name);
+        var music = Phase.Rows.Single(r => r.Part == part && r.Kind == "bgm" && r.Id == BgmId.Intermission);
+        var invincible = Phase.Rows.First(r => r.Part == part && r.Kind == "status_gain" && r.Id == StatusId.Invincibility);
+        Assert.That(music.At, Is.EqualTo(invincible.At).Within(0.05f));
+    }
+
     [TestCase(typeof(FruP2DiamondDustScenario), 23.9f)]
     [TestCase(typeof(FruP2MirrorMirrorScenario), 76.2f)]
     [TestCase(typeof(FruP2LightRampantScenario), 124.8f)]

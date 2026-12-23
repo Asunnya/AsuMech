@@ -53,8 +53,21 @@ public sealed partial class MultiplayerManager
             if (acted.Step == PlayerActionStep.Resolved && LimitBreakHandler.IsLimitBreak(acted.ActionId))
                 Plugin.Game.World.Party.LimitBreak.Spend();
         }
+        else if (acted.Step == PlayerActionStep.Resolved && LimitBreakHandler.IsLimitBreak(acted.ActionId))
+            ShowBotLimitBreak(seat, acted.ActionId);
         if (acted.Step == PlayerActionStep.Resolved && Plugin.Game.World.Party.Get(seat) is ISimPartyMember caster)
             ResolveOnHost(caster, acted.ActionId, acted.Target);
+    }
+
+    // The bot's own client showed its own player's part of it already.
+    private void ShowBotLimitBreak(PartyRole seat, uint actionId)
+    {
+        var party = Plugin.Game.World.Party;
+        if (recorder is not { } r || party.Get(seat) is not { } user) return;
+        foreach (var member in party.AllMembers())
+            if (member == user) r.ShownBy(seat, () => LimitBreakHandler.ShowResolve(party, user, actionId, member));
+            else LimitBreakHandler.ShowResolve(party, user, actionId, member);
+        party.LimitBreak.Spend();
     }
 
     // What a peer's press does that only the host's copy can resolve: the enemies run the fight

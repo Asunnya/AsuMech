@@ -6,6 +6,7 @@ using AsuMech.Core.Game;
 using AsuMech.Core.Game.Ai;
 using AsuMech.Core.Game.Party;
 using AsuMech.Core.SimObjects;
+using AsuMech.Multiplayer;
 using static AsuMech.Scenarios.Fru.FruConstants;
 using Actions = AsuMech.Scenarios.Fru.FruActions;
 
@@ -16,14 +17,16 @@ namespace AsuMech.Scenarios.Fru.P1TurnOfTheHeavens;
 // before the image's Cyclonic Break.
 //
 // Simplification: Fated Burn Mark's blast when its holder dies is not modelled.
-public sealed class FruP1TurnOfTheHeavensScenario : IScenario
+public sealed class FruP1TurnOfTheHeavensScenario : IMultiplayerReplayable
 {
     public string Name => "Turn of the Heavens";
     public IPhase Phase => FruZone.P1;
+    public bool SupportsMultiplayer => true;
 
     public IReadOnlyList<IScenarioAi> AiStrats => [FruP1TurnOfTheHeavensAi.LesBin, FruP1TurnOfTheHeavensAi.Lpdu];
 
     public void DrawSettings() => settingsWindow.Draw();
+    public bool HasPerPlayerSettings => true;
     public void DrawPerPlayerSettings() => settingsWindow.DrawPerPlayer();
     public object SettingsOverrides => settingsWindow.Overrides;
     public IReadOnlyList<string> SettingsConflicts => settingsWindow.Overrides.Validate().Problems;
@@ -176,5 +179,19 @@ public sealed class FruP1TurnOfTheHeavensScenario : IScenario
     {
         foreach (var image in new[] { cyclonicImage, heavensImage, westImage, northImage }.Concat(faithImages))
             image?.FadeOut();
+    }
+
+    public MpMessage? BuildReplayStateMessage()
+        => state is { } s
+            ? new FruP1TurnOfTheHeavensAiReplayStateMessage(s.CyclonicFire, s.HeavensFire, s.FlameWest, s.Tethered.ToArray())
+            : null;
+
+    public object? StartReplay(MpMessage message, int aiIndex, PartyRole myRole, SimWorld replayWorld)
+    {
+        if (message is not FruP1TurnOfTheHeavensAiReplayStateMessage msg || aiIndex < 0 || aiIndex >= AiStrats.Count) return null;
+        var shadowState = FruP1TurnOfTheHeavensState.FromNetworkReplay(msg.CyclonicFire, msg.HeavensFire, msg.FlameWest, msg.Tethered);
+        if (shadowState == null) return null;
+        ((IScenarioAi<FruP1TurnOfTheHeavensState>)AiStrats[aiIndex]).Run(shadowState, replayWorld);
+        return shadowState;
     }
 }

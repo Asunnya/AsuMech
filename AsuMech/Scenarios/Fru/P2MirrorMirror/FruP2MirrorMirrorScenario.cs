@@ -6,16 +6,18 @@ using AsuMech.Core.Game;
 using AsuMech.Core.Game.Ai;
 using AsuMech.Core.Game.Party;
 using AsuMech.Core.SimObjects;
+using AsuMech.Multiplayer;
 using static AsuMech.Scenarios.Fru.FruConstants;
 using Actions = AsuMech.Scenarios.Fru.FruActions;
 
 namespace AsuMech.Scenarios.Fru.P2MirrorMirror;
 
 // t=0 is Diamond Dust's end, as the Usurper reappears targetable in the centre.
-public sealed class FruP2MirrorMirrorScenario : IScenario
+public sealed class FruP2MirrorMirrorScenario : IMultiplayerReplayable
 {
     public string Name => "Mirror, Mirror";
     public IPhase Phase => FruZone.P2;
+    public bool SupportsMultiplayer => true;
 
     public IReadOnlyList<IScenarioAi> AiStrats => [new FruP2MirrorMirrorAi(FruP2MirrorMirrorAi.Layout.LesBin), new FruP2MirrorMirrorAi(FruP2MirrorMirrorAi.Layout.Lpdu)];
 
@@ -135,5 +137,19 @@ public sealed class FruP2MirrorMirrorScenario : IScenario
             : world.Party.ActiveMembers()).ToList();
         foreach (var target in targets)
             usurper.CastFromHelper(state.Pairs ? Actions.BanishPairs : Actions.BanishSpread, target, at: new Placement(usurper.Position, 0f));
+    }
+
+    public MpMessage? BuildReplayStateMessage()
+        => state is { } s
+            ? new FruP2MirrorMirrorAiReplayStateMessage(s.BlueOctant, s.FirstRedOctant, s.RayTarget, s.Pairs)
+            : null;
+
+    public object? StartReplay(MpMessage message, int aiIndex, PartyRole myRole, SimWorld replayWorld)
+    {
+        if (message is not FruP2MirrorMirrorAiReplayStateMessage msg || aiIndex < 0 || aiIndex >= AiStrats.Count) return null;
+        var shadowState = FruP2MirrorMirrorState.FromNetworkReplay(msg.BlueOctant, msg.FirstRedOctant, msg.RayTarget, msg.Pairs);
+        if (shadowState == null) return null;
+        ((IScenarioAi<FruP2MirrorMirrorState>)AiStrats[aiIndex]).Run(shadowState, replayWorld);
+        return shadowState;
     }
 }

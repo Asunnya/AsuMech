@@ -28,10 +28,27 @@ public sealed class FruP1UtopianSkyState
         CyclonicFire = overrides.CyclonicFire ?? cyclonicFire;
         UtopianFire = overrides.UtopianFire ?? utopianFire;
         SafeAxis = overrides.SafeAxis ?? safeAxis;
-        ActiveImages = Enumerable.Range(0, 4).Where(axis => axis != SafeAxis)
+        ActiveImages = UnsafeAxes(SafeAxis)
             .Select(axis => axis + (farEnds[axis] ? 4 : 0)).ToList();
         FireOnTanks = overrides.FireOnTanks ?? fireOnTanks;
     }
+
+    // A peer's shadow of the host's roll (see IMultiplayerReplayable): only what the Ai reads.
+    private FruP1UtopianSkyState(bool cyclonicFire, bool utopianFire, int safeAxis, int[] activeImages)
+    {
+        CyclonicFire = cyclonicFire;
+        UtopianFire = utopianFire;
+        SafeAxis = safeAxis;
+        ActiveImages = activeImages;
+    }
+
+    public static FruP1UtopianSkyState? FromNetworkReplay(bool cyclonicFire, bool utopianFire, int safeAxis, IReadOnlyList<int>? activeImages)
+        => safeAxis is >= 0 and < 4 && activeImages is not null && activeImages.All(octant => octant is >= 0 and < 8)
+           && activeImages.Select(octant => octant % 4).SequenceEqual(UnsafeAxes(safeAxis))
+            ? new(cyclonicFire, utopianFire, safeAxis, activeImages.ToArray())
+            : null;
+
+    private static IEnumerable<int> UnsafeAxes(int safeAxis) => Enumerable.Range(0, 4).Where(axis => axis != safeAxis);
 
     public static Vector3 Point(float octant, float radius)
         => new(MathF.Sin(octant * MathF.PI / 4) * radius, 0, -MathF.Cos(octant * MathF.PI / 4) * radius);

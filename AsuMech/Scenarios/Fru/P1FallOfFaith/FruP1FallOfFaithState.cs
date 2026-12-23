@@ -63,6 +63,23 @@ public sealed class FruP1FallOfFaithState
         TowerSoakers = TowerPatterns[overrides.TowerPattern ?? towerPattern];
     }
 
+    // A peer's shadow of the host's roll (see IMultiplayerReplayable).
+    private FruP1FallOfFaithState(PartyRole[] tethered, bool[] faithFire, bool towersWest, bool towersFire, int[] towerSoakers)
+    {
+        Tethered = tethered;
+        FaithFire = faithFire;
+        TowersWest = towersWest;
+        TowersFire = towersFire;
+        TowerSoakers = towerSoakers;
+    }
+
+    public static FruP1FallOfFaithState? FromNetworkReplay(
+        IReadOnlyList<PartyRole>? tethered, IReadOnlyList<bool>? faithFire, bool towersWest, bool towersFire, IReadOnlyList<int>? towerSoakers)
+        => tethered is { Count: 4 } && tethered.All(Enum.IsDefined) && tethered.Distinct().Count() == 4 && faithFire is { Count: 4 }
+           && towerSoakers is not null && TowerPatterns.Any(pattern => pattern.SequenceEqual(towerSoakers))
+            ? new(tethered.ToArray(), faithFire.ToArray(), towersWest, towersFire, towerSoakers.ToArray())
+            : null;
+
     public int FaithIndex(PartyRole role) => Array.IndexOf(Tethered.ToArray(), role);
 
     public float TowerSide => TowersWest ? -1f : 1f;
