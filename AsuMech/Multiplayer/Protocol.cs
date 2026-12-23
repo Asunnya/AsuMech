@@ -70,6 +70,7 @@ namespace AsuMech.Multiplayer;
 [JsonDerivedType(typeof(UcobP5ExaflaresAiReplayStateMessage), "ucobP5ExaflaresAiReplayState")]
 [JsonDerivedType(typeof(UmadP5CelestriadAiReplayStateMessage), "umadP5CelestriadAiReplayState")]
 [JsonDerivedType(typeof(UltimateSuppressionAiReplayStateMessage), "ultimateSuppressionAiReplayState")]
+[JsonDerivedType(typeof(LivePlanUpdateMessage), "livePlanUpdate")]
 [JsonDerivedType(typeof(FruP2DiamondDustAiReplayStateMessage), "fruP2DiamondDustAiReplayState")]
 [JsonDerivedType(typeof(FruP2LightRampantAiReplayStateMessage), "fruP2LightRampantAiReplayState")]
 [JsonDerivedType(typeof(FruP3ApocalypseAiReplayStateMessage), "fruP3ApocalypseAiReplayState")]
@@ -324,6 +325,11 @@ public sealed record UmadP5CelestriadAiReplayStateMessage(
 public sealed record UltimateSuppressionAiReplayStateMessage(
     PartyRole LightPillar, PartyRole[] MistralSongs, PartyRole[] Eruptions,
     PartyRole Gaol, PartyRole FlamingCrush, int[] SuppressionSpotOrder) : MpMessage, IScenarioReplayStateMessage;
+
+// One step of a strat's LivePlan: a spot per seat in PartyRole order, null for a seat it leaves be.
+public sealed record LivePlanStep(float At, float?[] X, float?[] Z, bool Sprint = false);
+
+public sealed record LivePlanUpdateMessage(List<LivePlanStep> Steps) : MpMessage, IScenarioMidRunUpdateMessage;
 
 // Every roll; the Hand mechanics are decided live and the peer reads them off the Hand.
 public sealed record TeaP1LivingLiquidAiReplayStateMessage(
