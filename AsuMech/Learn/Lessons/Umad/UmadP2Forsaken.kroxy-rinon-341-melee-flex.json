@@ -214,6 +214,8 @@
   "toolbox": {
     "planId": "UATE__aDcw1-bgVv",
     "roleMap": {
+      "MainTank": "tank1",
+      "OffTank": "tank2",
       "RegenHealer": "healer1",
       "ShieldHealer": "healer2",
       "MeleeDpsB": "dps2",
@@ -238,7 +240,7 @@
       "UmadP2ForsakenRinonAiHelper@101.16": 2
     },
     "exampleSeed": 1,
-    "residual": 0.4,
+    "residual": 5.8,
     "pages": [
       0,
       1,

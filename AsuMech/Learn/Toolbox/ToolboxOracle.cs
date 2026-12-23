@@ -27,6 +27,9 @@ public sealed record OracleReport(int ExampleSeed, float TotalResidual, List<Ora
 // or a variant the plan doesn't play.
 public static class ToolboxOracle
 {
+    // Icons drawn past any arena are the author's legend, not where anyone stands.
+    private const float LegendYalms = 25f;
+
     public static OracleReport Check(ToolboxPlan plan, Lesson lesson, LessonToolbox link, OrderDump dump)
     {
         var seeds = dump.Orders.Select(o => o.Seed).Distinct().OrderBy(s => s).ToList();
@@ -49,7 +52,7 @@ public static class ToolboxOracle
         // The lesson's map is role -> toolbox slot.
         var roleBySlot = link.RoleMap.ToDictionary(kv => kv.Value, kv => kv.Key);
         var byRole = new Dictionary<string, float>();
-        foreach (var o in toolbox.Objects.Where(o => o.Kind == "player"))
+        foreach (var o in toolbox.Objects.Where(o => o.Kind == "player" && o.Hidden != true && MathF.Abs(o.X) < LegendYalms && MathF.Abs(o.Z) < LegendYalms))
             if (roleBySlot.TryGetValue(o.Key, out var role) && targets.TryGetValue(role, out var target))
                 byRole[role] = Vector2.Distance(new Vector2(o.X, o.Z), target);
         var residual = byRole.Count == 0 ? 0f : byRole.Values.Average();
