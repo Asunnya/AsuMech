@@ -103,7 +103,8 @@ public partial class DebugBotReplayTests
     // The scheduled time as AiManager logs it, so both clients' lines for one move name it alike.
     // A move made at once after the start is a reaction to what that client was shown (a doll
     // near a boss), which a peer sees a delivery later than the host, so only the scheduled ones
-    // have to match.
+    // have to match. A strat's `Live move@` (AiManager.Move's live) is one too, whatever step it is
+    // keyed by; the run's deaths hold it to its job.
     private static List<Move> Moves(TestClient client, PartyRole seat)
     {
         var moves = new List<Move>();
