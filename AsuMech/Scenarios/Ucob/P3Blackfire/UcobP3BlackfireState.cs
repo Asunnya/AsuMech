@@ -39,6 +39,21 @@ public sealed class UcobP3BlackfireState
         HypernovaTargets = overrides.HypernovaTargets ?? hypernovas;
     }
 
+    private UcobP3BlackfireState(Direction naelFrom, PartyRole liquidHellTarget, IReadOnlyList<PartyRole> stackTargets)
+    {
+        NaelFrom = naelFrom;
+        LiquidHellTarget = liquidHellTarget;
+        StackTargets = stackTargets;
+        HypernovaTargets = [];
+    }
+
+    public static UcobP3BlackfireState? FromNetworkReplay(float naelFromRadians, PartyRole liquidHellTarget, IReadOnlyList<PartyRole>? stackTargets)
+    {
+        if (UcobReplay.Compass(naelFromRadians) is not { } naelFrom || !Enum.IsDefined(liquidHellTarget)) return null;
+        if (!UcobReplay.AreDistinct(stackTargets, 4) || stackTargets!.Count(Dps.Contains) != 2) return null;
+        return new(naelFrom, liquidHellTarget, stackTargets!);
+    }
+
     private static IEnumerable<PartyRole> RollTwo(Rng rng, PartyRole[] pool, PartyRole? include, PartyRole? exclude)
     {
         var picked = rng.Shuffle(pool).Where(r => r != include && r != exclude).ToList();

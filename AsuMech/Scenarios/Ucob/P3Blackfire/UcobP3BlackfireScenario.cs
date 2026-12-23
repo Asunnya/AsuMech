@@ -6,6 +6,7 @@ using AsuMech.Core.Game;
 using AsuMech.Core.Game.Ai;
 using AsuMech.Core.Game.Party;
 using AsuMech.Core.SimObjects;
+using AsuMech.Multiplayer;
 using static AsuMech.Scenarios.Ucob.UcobConstants;
 using Actions = AsuMech.Scenarios.Ucob.UcobActions;
 using State = AsuMech.Scenarios.Ucob.P3Blackfire.UcobP3BlackfireState;
@@ -13,10 +14,11 @@ using State = AsuMech.Scenarios.Ucob.P3Blackfire.UcobP3BlackfireState;
 namespace AsuMech.Scenarios.Ucob.P3Blackfire;
 
 // Bahamut Prime's Blackfire Trio, from the trio cast to Gigaflare. The main tank holds Bahamut.
-public sealed class UcobP3BlackfireScenario : IScenario
+public sealed class UcobP3BlackfireScenario : IMultiplayerReplayable
 {
     public string Name => "Blackfire Trio";
     public IPhase Phase => UcobZone.P3;
+    public bool SupportsMultiplayer => true;
 
     public IReadOnlyList<IScenarioAi> AiStrats => [new UcobP3BlackfireAi(), new UcobP3BlackfireAi(tuufless: true)];
 
@@ -150,6 +152,17 @@ public sealed class UcobP3BlackfireScenario : IScenario
         if (resolved.Action != Actions.MegaflareStackOfFour) return;
         foreach (var marked in Alive(state.StackTargets).Where(m => !resolved.Hits.Contains(m)))
             marked.Die(ActionId.MegaflareStack, "missed the Megaflare stack (the marked players stack together)");
+    }
+
+    public MpMessage? BuildReplayStateMessage()
+        => state is { } s ? new UcobP3BlackfireAiReplayStateMessage(s.NaelFrom.RadiansFromNorth, s.LiquidHellTarget, s.StackTargets.ToArray()) : null;
+
+    public object? StartReplay(MpMessage message, int aiIndex, PartyRole myRole, SimWorld replayWorld)
+    {
+        if (message is not UcobP3BlackfireAiReplayStateMessage msg || aiIndex < 0 || aiIndex >= AiStrats.Count) return null;
+        if (State.FromNetworkReplay(msg.NaelFromRadians, msg.LiquidHellTarget, msg.StackTargets) is not { } shadowState) return null;
+        ((IScenarioAi<State>)AiStrats[aiIndex]).Run(shadowState, replayWorld);
+        return shadowState;
     }
 
     // `bearing` is clockwise of Nael, in degrees.

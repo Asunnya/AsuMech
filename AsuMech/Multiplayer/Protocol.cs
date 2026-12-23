@@ -68,6 +68,10 @@ namespace AsuMech.Multiplayer;
 [JsonDerivedType(typeof(UmadP1TeleTrouncingAiReplayStateMessage), "umadP1TeleTrouncingAiReplayState")]
 [JsonDerivedType(typeof(UmadP5FloodAiReplayStateMessage), "umadP5FloodAiReplayState")]
 [JsonDerivedType(typeof(UcobP5ExaflaresAiReplayStateMessage), "ucobP5ExaflaresAiReplayState")]
+[JsonDerivedType(typeof(UcobP3SeventhUmbralEraAiReplayStateMessage), "ucobP3SeventhUmbralEraAiReplayState")]
+[JsonDerivedType(typeof(UcobP3QuickmarchAiReplayStateMessage), "ucobP3QuickmarchAiReplayState")]
+[JsonDerivedType(typeof(UcobP3BlackfireAiReplayStateMessage), "ucobP3BlackfireAiReplayState")]
+[JsonDerivedType(typeof(UcobP3FellruinAiReplayStateMessage), "ucobP3FellruinAiReplayState")]
 [JsonDerivedType(typeof(UmadP5CelestriadAiReplayStateMessage), "umadP5CelestriadAiReplayState")]
 [JsonDerivedType(typeof(UltimateSuppressionAiReplayStateMessage), "ultimateSuppressionAiReplayState")]
 [JsonDerivedType(typeof(FruP2DiamondDustAiReplayStateMessage), "fruP2DiamondDustAiReplayState")]
@@ -311,6 +315,19 @@ public sealed record UmadP5FloodAiReplayStateMessage(
 // pattern is derived from those two.
 public sealed record UcobP5ExaflaresAiReplayStateMessage(
     float DirectionRadians, float[] LaneOrder) : MpMessage, IScenarioReplayStateMessage;
+
+// Nothing is rolled: it only starts a bot peer's strat.
+public sealed record UcobP3SeventhUmbralEraAiReplayStateMessage : MpMessage, IScenarioReplayStateMessage;
+
+// The subset UcobP3QuickmarchAi reads.
+public sealed record UcobP3QuickmarchAiReplayStateMessage(float DiveFromRadians, PartyRole EarthShakerDps) : MpMessage, IScenarioReplayStateMessage;
+
+// The subset UcobP3BlackfireAi reads.
+public sealed record UcobP3BlackfireAiReplayStateMessage(
+    float NaelFromRadians, PartyRole LiquidHellTarget, PartyRole[] StackTargets) : MpMessage, IScenarioReplayStateMessage;
+
+// The subset UcobP3FellruinAi reads; Quote is an index into UcobP3FellruinState.QuoteChoices.
+public sealed record UcobP3FellruinAiReplayStateMessage(int Quote, int BahamutSlot, bool NaelClockwiseOfBahamut) : MpMessage, IScenarioReplayStateMessage;
 
 // Elements and the Catastrophic Choice travel as indices into UmadP5CelestriadState's own fixed
 // orders; -1 is "free"/"none". Tower indices index AllTowers, which is fixed for a run.

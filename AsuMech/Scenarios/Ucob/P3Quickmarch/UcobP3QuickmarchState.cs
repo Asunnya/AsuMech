@@ -43,6 +43,16 @@ public sealed class UcobP3QuickmarchState
         StackTargets = Dps.Where(r => r != EarthShakerDps).ToList();
     }
 
+    private UcobP3QuickmarchState(Direction diveFrom, PartyRole earthShakerDps)
+    {
+        DiveFrom = diveFrom;
+        EarthShakerDps = earthShakerDps;
+        TwisterTargets = PuddleTargets = SpreadTargets = EarthShakerTargets = StackTargets = [];
+    }
+
+    public static UcobP3QuickmarchState? FromNetworkReplay(float diveFromRadians, PartyRole earthShakerDps)
+        => UcobReplay.Compass(diveFromRadians) is { } diveFrom && Dps.Contains(earthShakerDps) ? new(diveFrom, earthShakerDps) : null;
+
     private static IReadOnlyList<PartyRole> Roll(Rng rng, PartyRole[] pool, int count, PartyRole? include)
     {
         var picked = rng.Shuffle(pool).Where(r => r != include).ToList();

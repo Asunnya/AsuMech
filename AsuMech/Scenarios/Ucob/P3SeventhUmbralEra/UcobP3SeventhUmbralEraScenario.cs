@@ -6,6 +6,7 @@ using AsuMech.Core.Game;
 using AsuMech.Core.Game.Ai;
 using AsuMech.Core.Game.Party;
 using AsuMech.Core.SimObjects;
+using AsuMech.Multiplayer;
 using static AsuMech.Scenarios.Ucob.UcobConstants;
 using Actions = AsuMech.Scenarios.Ucob.UcobActions;
 
@@ -15,10 +16,11 @@ namespace AsuMech.Scenarios.Ucob.P3SeventhUmbralEra;
 // tank picks him up for Flare Breath and Flatten. Ends there: the dragons come in Quickmarch Trio, which
 // the settings can chain on. t=0 is 2.7s before Seventh Umbral Era lands, where P2 ends. The raidwides'
 // HP cost is not simulated.
-public sealed class UcobP3SeventhUmbralEraScenario : IScenario
+public sealed class UcobP3SeventhUmbralEraScenario : IMultiplayerReplayable
 {
     public string Name => "Seventh Umbral Era";
     public IPhase Phase => UcobZone.P3;
+    public bool SupportsMultiplayer => true;
 
     public IReadOnlyList<IScenarioAi> AiStrats => [new UcobP3SeventhUmbralEraAi(), new UcobP3SeventhUmbralEraAi(tuufless: true)];
 
@@ -74,6 +76,17 @@ public sealed class UcobP3SeventhUmbralEraScenario : IScenario
     }
 
     public void Tick(float delta, float elapsed) => neurolinks.Tick(world.Party);
+
+    public MpMessage? BuildReplayStateMessage()
+        => new UcobP3SeventhUmbralEraAiReplayStateMessage();
+
+    public object? StartReplay(MpMessage message, int aiIndex, PartyRole myRole, SimWorld replayWorld)
+    {
+        if (message is not UcobP3SeventhUmbralEraAiReplayStateMessage || aiIndex < 0 || aiIndex >= AiStrats.Count) return null;
+        var markers = UcobMarkers.Of(AiStrats, aiIndex);
+        ((IScenarioAi<UcobMarkers>)AiStrats[aiIndex]).Run(markers, replayWorld);
+        return markers;
+    }
 
     // He lands facing south until the main tank picks him up.
     private void SpawnBahamut()

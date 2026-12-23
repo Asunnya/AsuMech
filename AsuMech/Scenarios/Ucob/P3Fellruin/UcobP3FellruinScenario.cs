@@ -6,6 +6,7 @@ using AsuMech.Core.Game;
 using AsuMech.Core.Game.Ai;
 using AsuMech.Core.Game.Party;
 using AsuMech.Core.SimObjects;
+using AsuMech.Multiplayer;
 using static AsuMech.Scenarios.Ucob.UcobConstants;
 using Actions = AsuMech.Scenarios.Ucob.UcobActions;
 using State = AsuMech.Scenarios.Ucob.P3Fellruin.UcobP3FellruinState;
@@ -14,10 +15,11 @@ namespace AsuMech.Scenarios.Ucob.P3Fellruin;
 
 // Bahamut Prime's Fellruin Trio, through the Flatten that follows it. Twintania's P1 neurolinks are
 // still down; the bosses' HP is not simulated.
-public sealed class UcobP3FellruinScenario : IScenario
+public sealed class UcobP3FellruinScenario : IMultiplayerReplayable
 {
     public string Name => "Fellruin Trio";
     public IPhase Phase => UcobZone.P3;
+    public bool SupportsMultiplayer => true;
 
     public IReadOnlyList<IScenarioAi> AiStrats => [new UcobP3FellruinAi(), new UcobP3FellruinAi(tuufless: true)];
 
@@ -112,6 +114,17 @@ public sealed class UcobP3FellruinScenario : IScenario
     {
         neurolinks.Tick(party);
         tempestWing.Tick();
+    }
+
+    public MpMessage? BuildReplayStateMessage()
+        => state is { } s ? new UcobP3FellruinAiReplayStateMessage(Array.IndexOf(State.QuoteChoices, s.Quote), s.BahamutSlot, s.NaelClockwiseOfBahamut) : null;
+
+    public object? StartReplay(MpMessage message, int aiIndex, PartyRole myRole, SimWorld replayWorld)
+    {
+        if (message is not UcobP3FellruinAiReplayStateMessage msg || aiIndex < 0 || aiIndex >= AiStrats.Count) return null;
+        if (State.FromNetworkReplay(msg.Quote, msg.BahamutSlot, msg.NaelClockwiseOfBahamut) is not { } shadowState) return null;
+        ((IScenarioAi<State>)AiStrats[aiIndex]).Run(shadowState, replayWorld);
+        return shadowState;
     }
 
     private void SpawnBosses()
