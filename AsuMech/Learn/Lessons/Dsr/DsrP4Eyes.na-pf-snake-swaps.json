@@ -14,9 +14,9 @@
         "time": 0.3,
         "line": 114
       },
-      "title": "After Nidhogg appears",
+      "title": "Stack south",
       "cue": "Nidhogg appears",
-      "rule": "Stand near waymark B, 9m south of the centre.",
+      "rule": "Stack 9m south of the centre.",
       "tolerance": 1.5,
       "skip": false
     },
@@ -26,27 +26,33 @@
         "time": 18,
         "line": 115
       },
-      "title": "After Soul of Friendship on you",
+      "title": "Supports east, DPS west",
       "cue": "Soul of Friendship on you",
-      "rule": "Stand on waymark D.",
+      "rule": "Tanks and healers go to the red eye in the east, DPS to the blue eye in the west. Each player has their own spot around it.",
       "roles": {
+        "MainTank": {
+          "rule": "Go to 7m east of the centre, a little south."
+        },
+        "OffTank": {
+          "rule": "Go to 7m east of the centre, a little north."
+        },
         "RegenHealer": {
-          "rule": "Stand near waymark 3, 8m north-east of the centre."
+          "rule": "Go to 8m north-east of the centre."
         },
         "ShieldHealer": {
-          "rule": "Stand on waymark C."
+          "rule": "Go to 8m south-east of the centre."
         },
         "MeleeDpsA": {
-          "rule": "Stand near waymark 1, 6m west of the centre."
+          "rule": "Go to 6m west of the centre, a little north."
         },
         "MeleeDpsB": {
-          "rule": "Stand on waymark A."
+          "rule": "Go to 6m west of the centre, a little south."
         },
         "PhysRangedDps": {
-          "rule": "Stand on waymark 2."
+          "rule": "Go to 6.5m north-west of the centre."
         },
         "CasterDps": {
-          "rule": "Stand on waymark B."
+          "rule": "Go to 8m south-west of the centre."
         }
       },
       "tolerance": 2,

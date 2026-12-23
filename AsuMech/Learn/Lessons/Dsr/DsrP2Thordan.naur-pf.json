@@ -22,12 +22,12 @@
         "time": 0.3,
         "line": 73
       },
-      "title": "After King Thordan appears",
+      "title": "Main tank north, party south",
       "cue": "King Thordan appears",
-      "rule": "Stand near waymark B, 5m south of the centre.",
+      "rule": "Stack 5m south of the centre.",
       "roles": {
         "MainTank": {
-          "rule": "Stand near waymark 2, 6m north of the centre."
+          "rule": "Hold Thordan 6m north of the centre."
         }
       },
       "tolerance": 2,
@@ -39,24 +39,15 @@
         "time": 14,
         "line": 74
       },
-      "title": "After King Thordan appears",
+      "title": "Split east and west out of the cones",
       "cue": "King Thordan appears",
-      "rule": "Stand on waymark A.",
+      "rule": "Healers and M2 go 6m west of the centre, M1 and ranged 6m to the south-east.",
       "roles": {
         "MainTank": {
-          "rule": "Stand on waymark 3."
+          "rule": "Step to 7m north-east of the centre."
         },
         "OffTank": {
-          "rule": "Stand near waymark D, 4m south-east of the centre."
-        },
-        "MeleeDpsA": {
-          "rule": "Stand on waymark D."
-        },
-        "PhysRangedDps": {
-          "rule": "Stand on waymark D."
-        },
-        "CasterDps": {
-          "rule": "Stand near waymark D, 6m south-east of the centre."
+          "rule": "Go to 4m south-east of the centre."
         }
       },
       "tolerance": 2,
@@ -68,9 +59,9 @@
         "time": 16.2,
         "line": 75
       },
-      "title": "After Ascalon's Mercy Concealed resolves",
+      "title": "Main tank back north",
       "cue": "Ascalon's Mercy Concealed resolves",
-      "rule": "Stand near waymark 2, 6m north of the centre.",
+      "rule": "The main tank goes back to 6m north of the centre.",
       "tolerance": 2,
       "skip": false
     },
@@ -201,33 +192,24 @@
         "time": 68.05,
         "line": 85
       },
-      "title": "After Holy Bladedance hits you",
+      "title": "Tanks south and west, party north",
       "cue": "Holy Bladedance hits you",
-      "rule": "Each role has its own spot.",
+      "rule": "The party gathers about 6m north of the centre.",
       "roles": {
         "MainTank": {
-          "rule": "Stand near waymark C, 6m south of the centre."
+          "rule": "Go to 6m south of the centre."
         },
         "OffTank": {
-          "rule": "Stand near waymark A, 6m west of the centre."
+          "rule": "Go to 6m west of the centre."
         },
         "RegenHealer": {
-          "rule": "Stand near waymark 3, 8m north of the centre."
-        },
-        "ShieldHealer": {
-          "rule": "Stand near waymark 2, 6m north of the centre."
+          "rule": "Go to 8m north of the centre."
         },
         "MeleeDpsA": {
-          "rule": "Stand near waymark 1, 6m north-west of the centre."
-        },
-        "MeleeDpsB": {
-          "rule": "Stand on waymark 2."
+          "rule": "Go to 6m north-west of the centre."
         },
         "PhysRangedDps": {
-          "rule": "Stand on waymark 3."
-        },
-        "CasterDps": {
-          "rule": "Stand near waymark 3, 6m north of the centre."
+          "rule": "Go to 6m north-east of the centre."
         }
       },
       "tolerance": 2,

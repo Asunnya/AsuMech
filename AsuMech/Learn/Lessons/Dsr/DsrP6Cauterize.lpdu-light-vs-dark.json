@@ -245,11 +245,22 @@
       "PhysRangedDps": "dps4"
     },
     "steps": {
-      "DsrP6DoubleDragonsAi@110.16": 8,
-      "DsrP6DoubleDragonsAi@155.1": 33
+      "DsrP6DoubleDragonsAi@99.3": 23,
+      "DsrP6DoubleDragonsAi@101.77": 24,
+      "DsrP6DoubleDragonsAi@110.16": 24,
+      "DsrP6DoubleDragonsAi@116.4": 25,
+      "DsrP6DoubleDragonsAi@123.12": 27,
+      "DsrP6DoubleDragonsAi@131.46": 28,
+      "DsrP6DoubleDragonsAi@135.4": 28,
+      "DsrP6DoubleDragonsAi@142.67": 31,
+      "DsrP6DoubleDragonsAi@149.8": 32,
+      "DsrP6DoubleDragonsAi@155.1": 33,
+      "DsrP6DoubleDragonsAi@162.34": 34,
+      "DsrP6DoubleDragonsAi@165.5": 34
     },
     "exampleSeed": 1,
-    "residual": 3.335394
+    "residual": 12.0,
+    "pages": [23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34]
   },
   "draft": true
 }
