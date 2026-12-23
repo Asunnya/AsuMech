@@ -3,7 +3,6 @@ using System.Numerics;
 using System.Text.RegularExpressions;
 using AsuMech.Core.Game.Party;
 using AsuMech.Scenarios;
-using AsuMech.Scenarios.Fru.P2DiamondDust;
 using AsuMech.Scenarios.Fru.P3Apocalypse;
 using AsuMech.Scenarios.Fru.P4DarklitDragonsong;
 using AsuMech.Scenarios.Tea.P2BjCc;
@@ -63,7 +62,6 @@ public partial class DebugBotReplayTests
     {
         [typeof(FruP3ApocalypseScenario)] = "the knockback stack reads where the Oracle stands at 45.15 s, before a peer is shown her Darkest Dance landing",
         [typeof(FruP4DarklitDragonsongScenario)] = "the Somber Dance tank goes just past the Oracle as its client shows her at 45 s, before her jump lands there",
-        [typeof(FruP2DiamondDustScenario)] = "a peer's bots slide on the host's Push a round trip late and leave the arena; the fix (sliding off input on Thin Ice) is UNVERIFIED in game",
         [typeof(TeaP2BjCcScenario)] = "the non-water healer crosses the water holder's lane to the first stacks, each healer's bot steering round the other where its client showed it a round trip ago",
     };
 
