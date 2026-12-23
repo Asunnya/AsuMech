@@ -490,6 +490,6 @@ public sealed record TopP4BlueScreenStacksUpdateMessage(PartyRole[] StackTargets
 public sealed record TopP6AlphaOmegaAiReplayStateMessage(
     bool[] ArrowsInFirst, int[] ExaflareStarts, int[] ExaflareTurns, PartyRole[] WildChargeTargets,
     PartyRole[] FlareTargets, PartyRole StackTarget, PartyRole LeftDiveTank, PartyRole MeteorMiddleHealer,
-    PartyRole FirstWaveCannonInvuln, AsuMech.Scenarios.Top.P6AlphaOmega.P6Practice Practice = AsuMech.Scenarios.Top.P6AlphaOmega.P6Practice.WholePhase)
+    PartyRole FirstWaveCannonInvuln, AsuMech.Scenarios.Top.P6AlphaOmega.P6Practice Practice, int BotSeed)
     : MpMessage, IScenarioReplayStateMessage;
 
