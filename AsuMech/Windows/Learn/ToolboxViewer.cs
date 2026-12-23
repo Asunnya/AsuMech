@@ -287,9 +287,10 @@ internal sealed class ToolboxViewer : Window
         var rot = o.Rotation * MathF.PI / 180f;
         if (o.Shape == "donut")
         {
-            // raidplan.io's donut: inner radius is half the outer.
-            draw.AddCircle(at, half.X, edge, 48, half.X * 0.5f);
-            draw.AddCircle(at, half.X, fill, 48, half.X * 0.5f);
+            // Both sites' donut: the inner radius is half the outer. A stroke is centred on its radius.
+            draw.AddCircle(at, half.X * 0.75f, fill, 48, half.X * 0.5f);
+            draw.AddCircle(at, half.X, edge, 48, 1.5f);
+            draw.AddCircle(at, half.X * 0.5f, edge, 48, 1.5f);
             return;
         }
         if (o.Shape == "cone")
