@@ -91,8 +91,16 @@ public sealed class DsrP1KnightsAi(DsrStrat strat = DsrStrat.Naur) : IScenarioAi
     private void GrinnauxTankWalksThroughShieldBashTether()
     {
         if (world.Party.Get(GrinnauxTank) is not { } tank || !world.Party.IsBotDriven(tank)) return;
-        if (state.ShieldBashTether?.B is not { } holder || holder == tank) return;
-        tank.MoveTo(new Vector3(holder.Position.X * 0.5f, 0f, holder.Position.Z * 0.5f), 6.5f);
+        var walk = state.LivePlan.Decide(0f, () => AiMove.Create(GrinnauxTankIntoTheShieldBashTether(tank)).NaturalOrder());
+        if (walk[(int)GrinnauxTank] is { } spot) tank.MoveTo(new Vector3(spot.X, 0f, spot.Y), 6.5f);
+    }
+
+    private Vector2?[] GrinnauxTankIntoTheShieldBashTether(SimCharacter tank)
+    {
+        var spots = new Vector2?[8];
+        if (state.ShieldBashTether?.B is { } holder && holder != tank)
+            spots[(int)GrinnauxTank] = new Vector2(holder.Position.X * 0.5f, holder.Position.Z * 0.5f);
+        return spots;
     }
 
     private static Vector2?[] TanksNorthPartySouth() =>

@@ -4,6 +4,7 @@ using System.Text.Json.Serialization;
 using AsuMech.Core.Game.Party;
 using AsuMech.Core.Native.Interfaces;
 using AsuMech.Core.SimObjects;
+using AsuMech.Scenarios.Dsr.P1Knights;
 using AsuMech.Scenarios.Dsr.P2Thordan;
 using AsuMech.Scenarios.Fru.P3UltimateRelativity;
 using AsuMech.Scenarios.Fru.P4CrystallizeTime;
@@ -86,6 +87,7 @@ namespace AsuMech.Multiplayer;
 [JsonDerivedType(typeof(TeaI2TemporalStasisAiReplayStateMessage), "teaI2TemporalStasisAiReplayState")]
 [JsonDerivedType(typeof(TeaP3AlexanderPrimeAiReplayStateMessage), "teaP3AlexanderPrimeAiReplayState")]
 [JsonDerivedType(typeof(TeaP4PerfectAlexanderAiReplayStateMessage), "teaP4PerfectAlexanderAiReplayState")]
+[JsonDerivedType(typeof(DsrP1KnightsAiReplayStateMessage), "dsrP1KnightsAiReplayState")]
 [JsonDerivedType(typeof(DsrP2ThordanAiReplayStateMessage), "dsrP2ThordanAiReplayState")]
 [JsonDerivedType(typeof(TopP5DeltaBeyondDefenseUpdateMessage), "topP5DeltaBeyondDefenseUpdate")]
 [JsonDerivedType(typeof(TopP5OmegaHelloWorld2UpdateMessage), "topP5OmegaHelloWorld2Update")]
@@ -365,6 +367,11 @@ public sealed record TeaP4PerfectAlexanderAiReplayStateMessage(
     bool OpticalSpreadFirst, PartyRole[] OpticalStackTargets, PartyRole[] AlphaClones, bool AlphaFirstMotion, bool AlphaSecondMotion,
     int AlphaSafeClone, PartyRole[] BetaClones, bool BetaOpticalStack, int BetaOpticalClone, int BetaDonutClone, int[][] JudgmentOrders,
     PartyRole[] GraceTargets, int BotSeed) : MpMessage, IScenarioReplayStateMessage;
+
+// The subset DsrP1KnightsAi reads; Symbols is indexed by PartyRole.
+public sealed record DsrP1KnightsAiReplayStateMessage(
+    PartyRole[] FirstSlashTargets, PartyRole[] SecondSlashTargets, float AdelphelLandingBearing, float AdelphelFirstDashBearing,
+    ChainSymbol[] Symbols, Dimension SecondDimension) : MpMessage, IScenarioReplayStateMessage;
 
 // The subset DsrP2ThordanAi reads, with the practiced part; the first Sanctity towers travel as
 // parallel arrays. The steps read off the fight follow in LivePlanUpdateMessage.
