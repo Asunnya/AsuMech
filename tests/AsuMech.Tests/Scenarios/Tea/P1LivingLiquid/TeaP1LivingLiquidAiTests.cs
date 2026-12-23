@@ -84,4 +84,32 @@ public class TeaP1LivingLiquidAiTests
             Assert.That(ClosestTo(at, GuideEastPuddle), Is.EqualTo(MeleeDpsB), "east puddle");
         });
     }
+
+    [Test]
+    public void SecondProteanConesStayOffWhoeverStandsBehindTheirTarget()
+    {
+        const float coneHalfAngle = 15f;
+        foreach (var seed in Enumerable.Range(1, 30).Append(521880245))
+        {
+            var gaps = new List<(PartyRole Near, PartyRole Behind, float Degrees)>();
+            var run = ScenarioRun.Execute(typeof(TeaP1LivingLiquidScenario), Tuufless, seed, new ScenarioRunOptions
+            {
+                StopAt = 109f,
+                Probe = p =>
+                {
+                    if (!p.Crossed(107.95f)) return;
+                    var boss = p.World.Children.OfType<AsuMech.Core.SimObjects.SimEnemy>()
+                        .First(e => e.IsActive && e.BNpcBaseId == AsuMech.Scenarios.Tea.TeaConstants.BNpcBaseId.LivingLiquid).Position;
+                    float Heading(PartyRole role) => MathF.Atan2(p.Member(role)!.Position.X - boss.X, p.Member(role)!.Position.Z - boss.Z);
+                    foreach (var near in new[] { MainTank, OffTank, MeleeDpsA, MeleeDpsB })
+                    foreach (var behind in new[] { RegenHealer, ShieldHealer, PhysRangedDps, CasterDps })
+                        gaps.Add((near, behind, float.RadiansToDegrees(MathF.Abs(MathF.IEEERemainder(Heading(near) - Heading(behind), MathF.Tau)))));
+                },
+            });
+            Assert.That(run.Passed, run.ToString);
+            Assert.That(gaps, Has.Count.EqualTo(16));
+            var tightest = gaps.MinBy(g => g.Degrees);
+            Assert.That(tightest.Degrees, Is.GreaterThan(coneHalfAngle + 1.5f), $"seed {seed}: {tightest}");
+        }
+    }
 }

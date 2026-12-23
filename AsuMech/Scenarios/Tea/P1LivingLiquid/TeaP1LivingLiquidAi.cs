@@ -20,6 +20,7 @@ public sealed class TeaP1LivingLiquidAi(bool tuufless = false, bool lpdu = false
     private const float TornadoBaitDistance = 8.8f;
     private const float TornadoArcDistance = 9.1f;
     private const float SecondsToRegroup = 3.3f;
+    private const float ProteanConeClearance = 24f;
     private const float BossesApartForPrayer = 21f;
     private const byte HandOfPrayerTell = 19;
     private const byte HandOfPartingTell = 20;
@@ -170,8 +171,8 @@ public sealed class TeaP1LivingLiquidAi(bool tuufless = false, bool lpdu = false
         ai.UseAction(101.08f, ShieldHealer, Esuna.ActionId, CleanseBottomUp);
         world.Events.Add(103.05f, NoteLivingLiquidFacing);
         ai.Move(103.1f, () => ByRole(
-            (MainTank, AroundFacing(320f, 3f)), (OffTank, AroundFacing(270f, 3f)), (MeleeDpsB, AroundFacing(90f, 3f)),
-            (MeleeDpsA, AroundFacing(255f, 3f)),
+            (MainTank, AroundFacing(320f, 3f)), (OffTank, AroundFacingWithConeOff(ClosedEndUp(Second, -12.3f, 8.4f), 270f, 3f)),
+            (MeleeDpsB, AroundFacingWithConeOff(ClosedEndUp(Second, 12.9f, -8.9f), 90f, 3f)), (MeleeDpsA, AroundFacing(255f, 3f)),
             (RegenHealer, ClosedEndUp(Second, -12.3f, 8.4f)), (ShieldHealer, ClosedEndUp(Second, 12.3f, 8.4f)),
             (PhysRangedDps, ClosedEndUp(Second, 8.7f, -13.5f)), (CasterDps, ClosedEndUp(Second, 12.9f, -8.9f))));
         ai.UseAction(103.48f, RegenHealer, Esuna.ActionId, CleanseTopDown);
@@ -834,6 +835,14 @@ public sealed class TeaP1LivingLiquidAi(bool tuufless = false, bool lpdu = false
 
     private Vector2 AroundFacing(float degreesFromFacing, float radius)
         => Flat(state.Objects.LivingLiquid?.Position ?? Vector3.Zero) + TornadoT.Polar(proteanFacing + degreesFromFacing, radius);
+
+    private Vector2 AroundFacingWithConeOff(Vector2 bystander, float degreesFromFacing, float radius)
+    {
+        var toBystander = bystander - Flat(state.Objects.LivingLiquid?.Position ?? Vector3.Zero);
+        var bystanderFromFacing = Bearing(toBystander) - proteanFacing;
+        var apart = MathF.IEEERemainder(degreesFromFacing - bystanderFromFacing, 360f);
+        return AroundFacing(MathF.Abs(apart) >= ProteanConeClearance ? degreesFromFacing : bystanderFromFacing + MathF.CopySign(ProteanConeClearance, apart), radius);
+    }
 
     private static float DistanceToSegment(Vector2 p, Vector2 a, Vector2 b)
     {
