@@ -64,6 +64,7 @@ namespace AsuMech.Multiplayer;
 [JsonDerivedType(typeof(TopP2PartySynergyAiReplayStateMessage), "topP2PsAiReplayState")]
 [JsonDerivedType(typeof(TopP5SigmaAiReplayStateMessage), "topP5SigmaAiReplayState")]
 [JsonDerivedType(typeof(TopP1ProgramLoopAiReplayStateMessage), "topP1ProgramLoopAiReplayState")]
+[JsonDerivedType(typeof(TopP1PantokratorAiReplayStateMessage), "topP1PantokratorAiReplayState")]
 [JsonDerivedType(typeof(TopP3MonitorsAiReplayStateMessage), "topP3MonitorsAiReplayState")]
 [JsonDerivedType(typeof(TopP3IntermissionAiReplayStateMessage), "topP3IntermissionAiReplayState")]
 [JsonDerivedType(typeof(TopP3HelloWorldAiReplayStateMessage), "topP3HelloWorldAiReplayState")]
@@ -122,6 +123,7 @@ namespace AsuMech.Multiplayer;
 [JsonDerivedType(typeof(DsrP7DragonKingAiReplayStateMessage), "dsrP7DragonKingAiReplayState")]
 [JsonDerivedType(typeof(DsrP7DragonKingFacingUpdateMessage), "dsrP7DragonKingFacingUpdate")]
 [JsonDerivedType(typeof(TopP5DeltaBeyondDefenseUpdateMessage), "topP5DeltaBeyondDefenseUpdate")]
+[JsonDerivedType(typeof(TopP4BlueScreenStacksUpdateMessage), "topP4BlueScreenStacksUpdate")]
 [JsonDerivedType(typeof(TopP5OmegaHelloWorld2UpdateMessage), "topP5OmegaHelloWorld2Update")]
 [JsonDerivedType(typeof(FruP4CrystallizeTimeDragonPuddlesUpdateMessage), "fruP4CrystallizeTimeDragonPuddlesUpdate")]
 [JsonDerivedType(typeof(PeerAppliedEnemyStatusMessage), "peerAppliedEnemyStatus")]
@@ -615,32 +617,40 @@ public sealed record PeerAppliedRoleStatusMessage(Guid PeerId, List<PartyRole> R
 
 // Peer -> host: a step of this player's own action (IUserActions.Acted), which the host shows on
 // the peer's seat for the rest of the party. Target names an actor as a GamePacket does. ByBot:
-// the debug bot's press (IUserActions.BotActed), which nobody is shown.
-public sealed record ActedMessage(Guid PeerId, PlayerActionStep Step, ActionType ActionType, uint ActionId, uint Target, float CastSeconds, bool ByBot = false) : MpMessage, IPeerMessage;
+// the debug bot's press (IUserActions.BotActed), which nobody is shown. Ground*: where a limit break
+// aimed at the ground went, scenario-local.
+public sealed record ActedMessage(Guid PeerId, PlayerActionStep Step, ActionType ActionType, uint ActionId, uint Target, float CastSeconds, bool ByBot = false,
+    float? GroundX = null, float? GroundZ = null) : MpMessage, IPeerMessage;
 
 
 // The whole state surface; tower sets travel flattened, two cardinals per set.
 public sealed record TopP1ProgramLoopAiReplayStateMessage(
     PartyRole[] InLine, int[] TowerCardinals, int[] TowerShifts, PartyRole[] FirstTetherHolders) : MpMessage, IScenarioReplayStateMessage;
 
+// The subset the Pantokrator strats read; the first Flame Thrower travels as its count of steps.
+public sealed record TopP1PantokratorAiReplayStateMessage(PartyRole[] InLine, int FirstFlameThrowerStep, bool Clockwise) : MpMessage, IScenarioReplayStateMessage;
+
 // The whole state surface; each CleaveSide travels as a bool naming the static instance.
-public sealed record TopP3MonitorsAiReplayStateMessage(bool BossIsLeft, PartyRole[] Monitors, bool[] MonitorsAreLeft) : MpMessage, IScenarioReplayStateMessage;
+public sealed record TopP3MonitorsAiReplayStateMessage(bool BossIsLeft, PartyRole[] Monitors, bool[] MonitorsAreLeft, int BotSeed) : MpMessage, IScenarioReplayStateMessage;
 
 // The subset TopP3IntermissionAi reads: the debuff order (four spreads, two stacks, two without)
 // and where the first arm units appear.
-public sealed record TopP3IntermissionAiReplayStateMessage(PartyRole[] Debuffs, bool FirstHandsNorth) : MpMessage, IScenarioReplayStateMessage;
+public sealed record TopP3IntermissionAiReplayStateMessage(PartyRole[] Debuffs, bool FirstHandsNorth, int BotSeed) : MpMessage, IScenarioReplayStateMessage;
 
 // The whole state surface; tower layouts travel as parallel arrays, one entry per patch.
 public sealed record TopP3HelloWorldAiReplayStateMessage(
-    PartyRole[] Pairs, bool DefamationIsRed, bool[] Intercardinal, int[] RedStart) : MpMessage, IScenarioReplayStateMessage;
+    PartyRole[] Pairs, bool DefamationIsRed, bool[] Intercardinal, int[] RedStart, int BotSeed) : MpMessage, IScenarioReplayStateMessage;
 
 // The whole state surface; the three Wave Cannons' stack targets travel flattened, two per set.
 public sealed record TopP4BlueScreenAiReplayStateMessage(PartyRole[] StackTargets) : MpMessage, IScenarioReplayStateMessage;
+
+// The same six once a target died before its marker and someone else took the stack.
+public sealed record TopP4BlueScreenStacksUpdateMessage(PartyRole[] StackTargets) : MpMessage, IScenarioMidRunUpdateMessage;
 
 // The subset TopP6AlphaOmegaAi reads; each exaflare sweep travels as its start octant and turn.
 public sealed record TopP6AlphaOmegaAiReplayStateMessage(
     bool[] ArrowsInFirst, int[] ExaflareStarts, int[] ExaflareTurns, PartyRole[] WildChargeTargets,
     PartyRole[] FlareTargets, PartyRole StackTarget, PartyRole LeftDiveTank, PartyRole MeteorMiddleHealer,
-    PartyRole FirstWaveCannonInvuln, AsuMech.Scenarios.Top.P6AlphaOmega.P6Practice Practice = AsuMech.Scenarios.Top.P6AlphaOmega.P6Practice.WholePhase)
+    PartyRole FirstWaveCannonInvuln, AsuMech.Scenarios.Top.P6AlphaOmega.P6Practice Practice, int BotSeed)
     : MpMessage, IScenarioReplayStateMessage;
 

@@ -343,10 +343,13 @@ public abstract partial class SimCharacter : ISimObject, IPositioned
         SendHealth(Math.Min(health, chara.MaxHealth));
     }
 
+    private uint? uncappedMaxHealth;
+
     // A mechanic capping max HP (TOP's HP Penalty); HP above the new cap is lost.
     public void SetMaxHealth(uint maxHealth)
     {
         if (Proxy is not { Exists: true } chara) return;
+        uncappedMaxHealth ??= chara.MaxHealth;
         chara.SetMaxHealth(maxHealth);
         SendHealth(Math.Min(chara.Health, maxHealth));
     }
@@ -472,6 +475,16 @@ public abstract partial class SimCharacter : ISimObject, IPositioned
         SendStatusList(0, 0);
     }
 
+    // A run can end under a cap, which nothing on the client would lift.
+    protected void RestoreMaxHealth()
+    {
+        if (uncappedMaxHealth is not { } full) return;
+        uncappedMaxHealth = null;
+        if (Proxy is not { Exists: true } chara || chara.MaxHealth == full) return;
+        chara.SetMaxHealth(full);
+        if (!Dead) SendHealth(full);
+    }
+
     protected void Revive()
     {
         if (!Dead) return;
@@ -487,6 +500,7 @@ public abstract partial class SimCharacter : ISimObject, IPositioned
         if (ActorControl.Confused) ActorControl.SetConfused(false);
         confusedChaseHold = 0f;
         Motion.Clear();
+        RestoreMaxHealth();
         if (Dead) Revive();
         else if (Proxy is { } chara) SendStatusList(chara.MaxHealth, chara.MaxMana);
     }

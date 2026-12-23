@@ -57,7 +57,7 @@ public sealed class TopP1ProgramLoopState
         if (inLine is not { Length: 8 } || inLine.Distinct().Count() != 8 || !inLine.All(Enum.IsDefined)
             || towerCardinals is not { Length: 8 } || towerCardinals.Any(c => c is < 0 or > 3)
             || towerShifts is not { Length: 4 } || towerShifts.Any(s => s is not (1 or -1))
-            || firstTetherHolders is not { Length: 2 } || !firstTetherHolders.All(Enum.IsDefined))
+            || firstTetherHolders is not { Length: 2 } || firstTetherHolders[0] == firstTetherHolders[1] || !firstTetherHolders.All(Enum.IsDefined))
             return null;
         var towers = Enumerable.Range(0, 4).Select(i => new LoopTowerSet(towerCardinals[2 * i], towerCardinals[2 * i + 1], towerShifts[i])).ToArray();
         if (towers.Any(set => set.CardinalA == set.CardinalB)) return null;

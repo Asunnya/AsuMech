@@ -6,6 +6,8 @@ using AsuMech.Multiplayer;
 using AsuMech.Scenarios;
 using AsuMech.Scenarios.Fru.P5PandorasBox;
 using AsuMech.Scenarios.Tea.P3AlexanderPrime;
+using AsuMech.Scenarios.Top;
+using AsuMech.Scenarios.Top.P6AlphaOmega;
 using FFXIVClientStructs.FFXIV.Client.Game;
 
 namespace AsuMech.Tests;
@@ -68,6 +70,19 @@ public class PeerTankLimitBreakTests
             inputs: presses is { } role ? [(7.76, 1 + Array.FindIndex(tanks, t => t.Role == role), client => Press(client))] : null);
         Assert.That(run.Failure, Is.Null);
         Assert.That(run.Deaths, presses is null ? Is.Not.Empty : Is.Empty);
+    }
+
+    // The later raidwides want a tank limit break of their own, which nobody here presses.
+    [TestCase(PartyRole.MainTank)]
+    [TestCase(PartyRole.OffTank)]
+    [TestCase(null)]
+    public void CosmoMemoryIsSurvivedOnlyBehindAPeersLimitBreak(PartyRole? presses)
+    {
+        PlayerSeat[] tanks = [new(PartyRole.MainTank, BotControlled: false), new(PartyRole.OffTank, BotControlled: false)];
+        var run = MultiplayerRun.Play(typeof(TopP6AlphaOmegaScenario), 0, 1, Host, tanks,
+            inputs: presses is { } role ? [(8.73, 1 + Array.FindIndex(tanks, t => t.Role == role), client => Press(client))] : null);
+        Assert.That(run.Failure, Is.Null);
+        Assert.That(run.Deaths.Where(d => d.ActionId == TopConstants.ActionId.CosmoMemory), presses is null ? Is.Not.Empty : Is.Empty);
     }
 
     private static bool IsLanding(MpMessage message)

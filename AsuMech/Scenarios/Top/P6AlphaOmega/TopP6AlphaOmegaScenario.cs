@@ -26,6 +26,7 @@ public sealed class TopP6AlphaOmegaScenario : IMultiplayerReplayable, IPartyLimi
     // A practice past the opening finds the arena edge already up.
     public IPhase Phase => Practiced.Start > 0f ? TopZone.P6Continued : TopZone.P6;
     public float BgmSecondsAtStart => 9.73f + Practiced.Start;
+    public bool SupportsMultiplayer => true;
     public void DrawSettings() => settingsWindow.Draw();
     public object SettingsOverrides => settingsWindow.Overrides;
 
@@ -248,6 +249,7 @@ public sealed class TopP6AlphaOmegaScenario : IMultiplayerReplayable, IPartyLimi
     {
         Natives.TimelinePreload.Preload(GimmickTimelines, "TopP6AlphaOmega");
         instanceWorld.Party.LimitBreak.Set(3f);
+        instanceWorld.Party.LimitBreak.Landed -= OnLocalLimitBreak;
         instanceWorld.Party.LimitBreak.Landed += OnLocalLimitBreak;
         if (Practiced.Practice > P6Practice.CosmoMeteor)
             instanceWorld.Events.Add(0f, () => instanceWorld.Map.AddEffect(0x00010001, TopZone.CosmoMeteorArenaSlot));
@@ -727,7 +729,7 @@ public sealed class TopP6AlphaOmegaScenario : IMultiplayerReplayable, IPartyLimi
                                float doneBy = float.MaxValue)
     {
         if (party.Get(role) is not { } member || !member.IsAlive()) return;
-        if (!pressedBeforeStart && member is not SimPartyNpc && !IsDebugBot(member) && member is not SimNetworkPuppet) return;
+        if (!pressedBeforeStart && !party.IsBotDriven(member)) return;
         if (!gauge.Full || elapsed < limitBreakLandsAt)
         {
             if (waited >= LimitBreakWaitLimit)
@@ -740,7 +742,7 @@ public sealed class TopP6AlphaOmegaScenario : IMultiplayerReplayable, IPartyLimi
         }
         if (waited > 0f) DiagnosticLog.Info($"[TopP6AlphaOmega] {role} waited {waited:F2}s for the LB3.");
         var lockedUntil = elapsed + CastOf(kind).Lands + (LimitBreak.ByJob.TryGetValue((member as ISimPartyMember)?.ClassJob ?? 0, out var job) ? LimitBreak.AnimationLockOf(job) : 0f);
-        if (member is not SimNetworkPuppet && lockedUntil > doneBy)
+        if (lockedUntil > doneBy)
         {
             DiagnosticLog.Info($"[TopP6AlphaOmega] {role} holds its {kind} LB3: pressed now it would still be locked at {lockedUntil:F2}s, past {doneBy:F2}s.");
             return;
@@ -751,8 +753,6 @@ public sealed class TopP6AlphaOmegaScenario : IMultiplayerReplayable, IPartyLimi
             npc.PlayAction(actionId, LimitBreak.AnimationLockOf(actionId), target);
         world.Events.Add(lands, () => LandLimitBreak(role, kind, target));
     }
-
-    private bool IsDebugBot(SimCharacter member) => ReferenceEquals(member, party.Player) && DebugBotControl.Enabled;
 
     private void LandLimitBreak(PartyRole role, LimitBreakKind kind, SimCharacter? target)
     {
@@ -815,7 +815,9 @@ public sealed class TopP6AlphaOmegaScenario : IMultiplayerReplayable, IPartyLimi
     private void ApplyTankLimitBreak(SimCharacter user)
     {
         var actionId = LimitBreak.ByJob.TryGetValue((user as ISimPartyMember)?.ClassJob ?? 0, out var own) && TankLimitBreakActionIds.Contains(own) ? own : DarkForce;
-        (user as ISimPartyMember)?.UseAction(actionId);
+        // Another player's client presses nothing for its bot.
+        if (user is SimNetworkPuppet) JobActions.ApplyEffects(user, actionId);
+        else (user as ISimPartyMember)?.UseAction(actionId);
     }
 
     private static readonly uint[] TankLimitBreakActionIds = [199, 4240, 4241, 17105];
@@ -834,7 +836,7 @@ public sealed class TopP6AlphaOmegaScenario : IMultiplayerReplayable, IPartyLimi
     // break reaches the host as a report.
     private void OnLocalLimitBreak(uint actionId, LimitBreakAim aim)
     {
-        if (Plugin.Game is not { } game || game.ActiveScenario != this || game.ActiveScenario != this) return;
+        if (Plugin.Game is not { } game || game.ActiveScenario != this || game.Mode == SessionMode.Peer) return;
         HumanLimitBreakLanded(party.PlayerRole, actionId, aim);
     }
 
@@ -892,14 +894,14 @@ public sealed class TopP6AlphaOmegaScenario : IMultiplayerReplayable, IPartyLimi
             s.Exaflares.Select(e => e.StartOctant).ToArray(),
             s.Exaflares.Select(e => e.Turn).ToArray(),
             s.WildChargeTargets.ToArray(), s.FlareTargets.ToArray(), s.StackTarget,
-            s.LeftDiveTank, s.MeteorMiddleHealer, s.WaveCannonInvulns[0], s.Practice)
+            s.LeftDiveTank, s.MeteorMiddleHealer, s.WaveCannonInvulns[0], s.Practice, s.BotSeed)
         : null;
 
     public object? StartReplay(MpMessage message, int aiIndex, PartyRole myRole, SimWorld replayWorld)
     {
         if (message is not TopP6AlphaOmegaAiReplayStateMessage msg) return null;
         if (TopP6AlphaOmegaState.FromNetworkReplay(msg.ArrowsInFirst, msg.ExaflareStarts, msg.ExaflareTurns, msg.WildChargeTargets, msg.FlareTargets,
-                msg.StackTarget, msg.LeftDiveTank, msg.MeteorMiddleHealer, msg.FirstWaveCannonInvuln, msg.Practice) is not { } shadowState)
+                msg.StackTarget, msg.LeftDiveTank, msg.MeteorMiddleHealer, msg.FirstWaveCannonInvuln, msg.Practice, msg.BotSeed) is not { } shadowState)
             return null;
         ((IScenarioAi<TopP6AlphaOmegaState>)AiStrats[aiIndex]).Run(shadowState, replayWorld);
         return shadowState;

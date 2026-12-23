@@ -522,14 +522,14 @@ public sealed class TopP1ProgramLoopAi(bool automarkers, string name = "NA", Fun
     private int Claim(PartyRole role) => orders[role] = orders.GetValueOrDefault(role) + 1;
 
     private void Go(float time, PartyRole role, Vector2 destination, float jitter, [CallerLineNumber] int line = 0)
-        => At(time, () => MoveNow(role, destination, jitter, time, line));
+        => At(time, () => MoveNow(role, destination, jitter, time, line, live: false));
 
-    private void MoveNow(PartyRole role, Vector2 destination, float jitter, float at, [CallerLineNumber] int line = 0)
+    private void MoveNow(PartyRole role, Vector2 destination, float jitter, float at, [CallerLineNumber] int line = 0, bool live = true)
     {
         var order = Claim(role);
         world.Events.Add(0f, () =>
         {
-            if (orders[role] == order) ai.Move(MovePrompt, () => AiMove.Single(role, destination), jitter: jitter, at: at + MovePrompt, line: line);
+            if (orders[role] == order) ai.Move(MovePrompt, () => AiMove.Single(role, destination), jitter: jitter, at: at + MovePrompt, live: live, line: line);
         });
     }
 
@@ -542,7 +542,7 @@ public sealed class TopP1ProgramLoopAi(bool automarkers, string name = "NA", Fun
             var spot = waypoint;
             world.Events.Add(after, () =>
             {
-                if (orders[role] == order) ai.Move(MovePrompt, () => AiMove.Single(role, spot), jitter: jitter, at: at + MovePrompt, line: line);
+                if (orders[role] == order) ai.Move(MovePrompt, () => AiMove.Single(role, spot), jitter: jitter, at: at + MovePrompt, live: true, line: line);
             });
             after += Vector2.Distance(from, waypoint) / AiManager.RunSpeed + 0.05f;
             from = waypoint;

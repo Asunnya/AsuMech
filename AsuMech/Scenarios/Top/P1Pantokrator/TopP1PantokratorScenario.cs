@@ -8,15 +8,17 @@ using AsuMech.Core.Game;
 using AsuMech.Core.Game.Ai;
 using AsuMech.Core.Game.Party;
 using AsuMech.Core.SimObjects;
+using AsuMech.Multiplayer;
 using static AsuMech.Scenarios.Top.TopConstants;
 using Actions = AsuMech.Scenarios.Top.TopActions;
 
 namespace AsuMech.Scenarios.Top.P1Pantokrator;
 
-public sealed class TopP1PantokratorScenario : IScenario
+public sealed class TopP1PantokratorScenario : IMultiplayerReplayable
 {
     public string Name => "Pantokrator";
     public IPhase Phase => TopZone.P1;
+    public bool SupportsMultiplayer => true;
     // Where Program Loop's track is when its last Blaster's lead-in to Pantokrator has run.
     public float BgmSecondsAtStart => 58.4f;
     public void DrawSettings() => settingsWindow.Draw();
@@ -179,5 +181,19 @@ public sealed class TopP1PantokratorScenario : IScenario
                             .Take(2).ToList();
         foreach (var target in furthest)
             helpers?.Next(new Placement(OmegaSpot, 0f))?.Cast(Actions.DiffuseWaveCannonKyrios, target);
+    }
+
+    public MpMessage? BuildReplayStateMessage()
+        => LastState is { } s ? new TopP1PantokratorAiReplayStateMessage(
+            s.InLine.List, (int)MathF.Round(s.FirstFlameThrower / TopP1PantokratorState.FlameThrowerStep), s.Spin == PantokratorSpin.Clockwise)
+        : null;
+
+    public object? StartReplay(MpMessage message, int aiIndex, PartyRole myRole, SimWorld replayWorld)
+    {
+        if (message is not TopP1PantokratorAiReplayStateMessage msg) return null;
+        if (TopP1PantokratorState.FromNetworkReplay(replayWorld.Party, msg.InLine, msg.FirstFlameThrowerStep, msg.Clockwise) is not { } shadowState)
+            return null;
+        ((IScenarioAi<TopP1PantokratorState>)AiStrats[aiIndex]).Run(shadowState, replayWorld);
+        return shadowState;
     }
 }

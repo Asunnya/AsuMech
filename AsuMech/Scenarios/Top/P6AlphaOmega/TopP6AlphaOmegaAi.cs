@@ -113,7 +113,7 @@ public sealed class TopP6AlphaOmegaAi(TopP6AlphaOmegaAi.Layout layout) : IScenar
     public void Run(TopP6AlphaOmegaState s, SimWorld simWorld)
     {
         state = s;
-        noise = simWorld.Stream("top-p6-alpha-omega-ai");
+        noise = new Rng(state.BotSeed);
         Bind(simWorld, state.Practice);
         var firstInvuln = state.WaveCannonInvulns[0];
         var secondInvuln = state.WaveCannonInvulns[1];
@@ -350,7 +350,7 @@ public sealed class TopP6AlphaOmegaAi(TopP6AlphaOmegaAi.Layout layout) : IScenar
         plannedWalks[role] = new TopP6AlphaOmegaPuddleRun.Walk(current.At(departs), departs, spot, AiManager.RunSpeed);
         world.Events.Add(after, () =>
         {
-            if (walkOrders[role] == order) ai.Move(MovePrompt, () => AiMove.Single(role, spot), jitter: SpotJitter, at: at + MovePrompt, line: line);
+            if (walkOrders[role] == order) ai.Move(MovePrompt, () => AiMove.Single(role, spot), jitter: SpotJitter, at: at + MovePrompt, live: true, line: line);
         });
     }
 
@@ -574,7 +574,7 @@ public sealed class TopP6AlphaOmegaAi(TopP6AlphaOmegaAi.Layout layout) : IScenar
 
     private void Invuln(float time, PartyRole tank)
     {
-        if (Covered) world.Events.Add(time, () => { if (world.Party.Get(tank) is { } member) DamageSolver.GiveBotInvuln(member, 10f); });
+        if (Covered) world.Events.Add(time, () => { if (world.Party.Get(tank) is { } member && InvulnsHere(member)) DamageSolver.GiveBotInvuln(member, 10f); });
     }
 
     private static readonly PartyRole[] TankSeats = [PartyRole.MainTank, PartyRole.OffTank];
@@ -723,15 +723,18 @@ public sealed class TopP6AlphaOmegaAi(TopP6AlphaOmegaAi.Layout layout) : IScenar
 
     private void Go(float time, PartyRole role, Vector2 spot, float jitter = 0.15f, float? at = null, [CallerLineNumber] int line = 0)
     {
-        if (Covered) ai.Move(time + MovePrompt, () => AiMove.Single(role, spot), jitter: jitter, at: at, line: line);
+        if (Covered) ai.Move(time + MovePrompt, () => AiMove.Single(role, spot), jitter: jitter, at: at, live: at != null, line: line);
         else if (time < practiceStart && (!startSpots.TryGetValue(role, out var known) || time >= known.Time)) startSpots[role] = (time, spot);
     }
 
     private float Stagger(float spread) => noise.NextFloat(0f, spread);
 
     private bool Drives(PartyRole role)
-        => world.Party.Get(role) is { } member && (member is SimPartyNpc || (ReferenceEquals(member, world.Party.Player) && DebugBotControl.Enabled));
+        => world.Party.Get(role) is { } member && world.Party.IsBotDriven(member);
 
     private Vector2 Live(PartyRole role)
         => world.Party.Get(role) is { } member ? new Vector2(member.Position.X, member.Position.Z) : Vector2.Zero;
+
+    private bool InvulnsHere(SimCharacter tank)
+        => tank is not SimNetworkPuppet && (world.Party.IsBotDriven(tank) || !PerRole.SeatsActive);
 }

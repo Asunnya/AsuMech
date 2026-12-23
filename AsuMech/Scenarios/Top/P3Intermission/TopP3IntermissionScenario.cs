@@ -25,6 +25,7 @@ public sealed class TopP3IntermissionScenario : IMultiplayerReplayable
 {
     public string Name => "Intermission";
     public IPhase Phase => TopZone.P3Intermission;
+    public bool SupportsMultiplayer => true;
     public float BgmSecondsAtStart => 142.91f;
     public void DrawSettings() => settingsWindow.Draw();
     public bool HasPerPlayerSettings => true;
@@ -486,12 +487,12 @@ public sealed class TopP3IntermissionScenario : IMultiplayerReplayable
     }
 
     public MpMessage? BuildReplayStateMessage()
-        => LastState is { } s ? new TopP3IntermissionAiReplayStateMessage(s.Debuffs.ToArray(), s.FirstHands == FirstHands.North) : null;
+        => LastState is { } s ? new TopP3IntermissionAiReplayStateMessage(s.Debuffs.ToArray(), s.FirstHands == FirstHands.North, s.BotSeed) : null;
 
     public object? StartReplay(MpMessage message, int aiIndex, PartyRole myRole, SimWorld replayWorld)
     {
         if (message is not TopP3IntermissionAiReplayStateMessage msg) return null;
-        if (TopP3IntermissionState.FromNetworkReplay(msg.Debuffs, msg.FirstHandsNorth) is not { } shadowState) return null;
+        if (TopP3IntermissionState.FromNetworkReplay(msg.Debuffs, msg.FirstHandsNorth, msg.BotSeed) is not { } shadowState) return null;
         ((IScenarioAi<TopP3IntermissionState>)AiStrats[aiIndex]).Run(shadowState, replayWorld);
         return shadowState;
     }

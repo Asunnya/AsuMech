@@ -49,6 +49,8 @@ public sealed class TopP6AlphaOmegaState
     public IReadOnlyList<PartyRole> WaveCannonInvulns { get; }
     public float ThirdBarReadyAt { get; }
     public P6Practice Practice { get; }
+    // The bots' own pacing, never an RNG draw of the fight's.
+    public int BotSeed { get; }
 
     public PartyRole RightDiveTank => Other(LeftDiveTank);
 
@@ -86,12 +88,14 @@ public sealed class TopP6AlphaOmegaState
             : [PartyRole.OffTank, PartyRole.MainTank];
         ThirdBarReadyAt = rng.NextFloat(TopP6AlphaOmegaConstants.ThirdBarEarliest, TopP6AlphaOmegaConstants.ThirdBarLatest);
         Practice = overrides.Practice;
+        BotSeed = rng.Fork("top-p6-alpha-omega-ai").Seed;
     }
 
     private TopP6AlphaOmegaState(ArrowPattern[] arrows, ExaflareSweep[] exaflares, PartyRole[] wildChargeTargets, PartyRole[] flareTargets,
-        PartyRole stackTarget, PartyRole leftDiveTank, PartyRole meteorMiddleHealer, PartyRole firstWaveCannonInvuln, P6Practice practice)
+        PartyRole stackTarget, PartyRole leftDiveTank, PartyRole meteorMiddleHealer, PartyRole firstWaveCannonInvuln, P6Practice practice, int botSeed)
     {
         Practice = practice;
+        BotSeed = botSeed;
         Arrows = arrows;
         Exaflares = exaflares;
         ProteanFirstWave = [[], []];
@@ -108,7 +112,7 @@ public sealed class TopP6AlphaOmegaState
 
     public static TopP6AlphaOmegaState? FromNetworkReplay(bool[]? arrowsInFirst, int[]? exaflareStarts, int[]? exaflareTurns, PartyRole[]? wildChargeTargets,
         PartyRole[]? flareTargets, PartyRole stackTarget, PartyRole leftDiveTank, PartyRole meteorMiddleHealer, PartyRole firstWaveCannonInvuln,
-        P6Practice practice)
+        P6Practice practice, int botSeed)
     {
         if (arrowsInFirst is not { Length: 2 }
             || exaflareStarts is not { Length: 2 } || exaflareStarts.Any(o => o is < 0 or > 7)
@@ -121,7 +125,7 @@ public sealed class TopP6AlphaOmegaState
             return null;
         return new(arrowsInFirst.Select(inFirst => new ArrowPattern(inFirst)).ToArray(),
             exaflareStarts.Zip(exaflareTurns, (start, turn) => new ExaflareSweep(start, turn)).ToArray(),
-            wildChargeTargets, flareTargets, stackTarget, leftDiveTank, meteorMiddleHealer, firstWaveCannonInvuln, practice);
+            wildChargeTargets, flareTargets, stackTarget, leftDiveTank, meteorMiddleHealer, firstWaveCannonInvuln, practice, botSeed);
     }
 
     private static List<(PartyRole Role, T Value)> Forced<T>(PerRoleSetting<T> setting, PartyRole me, PartyRole[] seats) where T : struct

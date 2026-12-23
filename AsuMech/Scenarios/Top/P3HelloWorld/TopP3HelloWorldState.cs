@@ -48,6 +48,8 @@ public sealed class TopP3HelloWorldState
     public RoleList Pairs { get; }
     public RotColor DefamationColor { get; }
     public IReadOnlyList<HelloWorldTowers> Towers { get; }
+    // The bots' own pacing, never an RNG draw of the fight's.
+    public int BotSeed { get; }
 
     public TopP3HelloWorldState(Rng rng, SimParty party, TopP3HelloWorldStateOverrides overrides)
     {
@@ -59,22 +61,24 @@ public sealed class TopP3HelloWorldState
         }.Build(rng, party);
         DefamationColor = overrides.DefamationColor switch { DefamationRot.Red => RotColor.Red, DefamationRot.Blue => RotColor.Blue, _ => rng.NextBool() ? RotColor.Red : RotColor.Blue };
         Towers = Enumerable.Range(0, 4).Select(_ => new HelloWorldTowers(rng.NextBool(), rng.NextInt(4))).ToList();
+        BotSeed = rng.Fork("top-p3-hello-world-ai").Seed;
     }
 
-    private TopP3HelloWorldState(SimParty party, PartyRole[] pairs, RotColor defamationColor, HelloWorldTowers[] towers)
+    private TopP3HelloWorldState(SimParty party, PartyRole[] pairs, RotColor defamationColor, HelloWorldTowers[] towers, int botSeed)
     {
         Pairs = new RoleList(party, pairs);
         DefamationColor = defamationColor;
         Towers = towers;
+        BotSeed = botSeed;
     }
 
-    public static TopP3HelloWorldState? FromNetworkReplay(SimParty party, PartyRole[]? pairs, bool defamationIsRed, bool[]? intercardinal, int[]? redStart)
+    public static TopP3HelloWorldState? FromNetworkReplay(SimParty party, PartyRole[]? pairs, bool defamationIsRed, bool[]? intercardinal, int[]? redStart, int botSeed)
     {
         if (pairs is not { Length: 8 } || pairs.Distinct().Count() != 8 || !pairs.All(Enum.IsDefined)
             || intercardinal is not { Length: 4 } || redStart is not { Length: 4 } || redStart.Any(i => i is < 0 or > 3))
             return null;
         return new(party, pairs, defamationIsRed ? RotColor.Red : RotColor.Blue,
-                   Enumerable.Range(0, 4).Select(i => new HelloWorldTowers(intercardinal[i], redStart[i])).ToArray());
+                   Enumerable.Range(0, 4).Select(i => new HelloWorldTowers(intercardinal[i], redStart[i])).ToArray(), botSeed);
     }
 
     public RotColor StackColor => DefamationColor.Other;

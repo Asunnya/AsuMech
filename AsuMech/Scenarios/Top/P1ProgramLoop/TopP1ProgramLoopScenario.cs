@@ -21,6 +21,7 @@ public sealed class TopP1ProgramLoopScenario : IMultiplayerReplayable
 {
     public string Name => "Program Loop";
     public IPhase Phase => TopZone.P1;
+    public bool SupportsMultiplayer => true;
     public void DrawSettings() => settingsWindow.Draw();
     public bool HasPerPlayerSettings => true;
     public void DrawPerPlayerSettings() => settingsWindow.DrawPerPlayer();
@@ -65,6 +66,7 @@ public sealed class TopP1ProgramLoopScenario : IMultiplayerReplayable
     private readonly List<SimTether> tethers = [];
     private readonly List<SimEventObject?>[] towerObjects = [[], [], [], []];
     private readonly List<(SimEventObject Disc, Vector3 At)> towerDiscs = [];
+    private readonly HashSet<SimEventObject> litDiscs = [];
     private readonly HashSet<SimCharacter> loopersCleansed = [];
     private List<SimCharacter> blasterHits = [];
     private List<SimCharacter> obliterationHits = [];
@@ -78,6 +80,7 @@ public sealed class TopP1ProgramLoopScenario : IMultiplayerReplayable
         tethers.Clear();
         foreach (var set in towerObjects) set.Clear();
         towerDiscs.Clear();
+        litDiscs.Clear();
         loopersCleansed.Clear();
         blasterHits = [];
         obliterationHits = [];
@@ -234,8 +237,8 @@ public sealed class TopP1ProgramLoopScenario : IMultiplayerReplayable
         foreach (var (disc, at) in towerDiscs)
         {
             if (!disc.IsAlive) continue;
-            var state = party.Find.InsideCircle(at, Geometry.TowerRadius).Any(member => member.HasStatus(StatusId.Looper)) ? TowerOccupied : TowerEmpty;
-            disc.SetState(state);
+            var occupied = party.Find.InsideCircle(at, Geometry.TowerRadius).Any(member => member.HasStatus(StatusId.Looper));
+            if (occupied ? litDiscs.Add(disc) : litDiscs.Remove(disc)) disc.SetState(occupied ? TowerOccupied : TowerEmpty);
         }
     }
 

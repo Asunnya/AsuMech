@@ -93,6 +93,7 @@ public sealed class SimPlayer : SimCharacter, ISimPartyMember
     public override void Despawn()
     {
         base.Despawn();
+        RestoreMaxHealth();
         Revive();
         if (Natives.PlayerConditions is { StatusAffliction: true } or { ControlAffliction: true })
             Natives.PlayerConditions.SetAfflictions(false, false);

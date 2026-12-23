@@ -23,6 +23,7 @@ public sealed class TopP4BlueScreenScenario : IMultiplayerReplayable, IPartyLimi
 {
     public string Name => "Blue Screen";
     public IPhase Phase => TopZone.P4;
+    public bool SupportsMultiplayer => true;
     public float BgmSecondsAtStart => 169.16f;
     public void DrawSettings() => settingsWindow.Draw();
     public object SettingsOverrides => settingsWindow.Overrides;
@@ -43,6 +44,7 @@ public sealed class TopP4BlueScreenScenario : IMultiplayerReplayable, IPartyLimi
     private float elapsed;
     private float gaugeUnits;
     private float nextGaugeTick;
+    private bool stacksRetargeted;
 
     public TopP4BlueScreenState? LastState { get; private set; }
 
@@ -60,6 +62,7 @@ public sealed class TopP4BlueScreenScenario : IMultiplayerReplayable, IPartyLimi
         elapsed = 0f;
         gaugeUnits = LimitBreak.GaugeFull;
         nextGaugeTick = float.MaxValue;
+        stacksRetargeted = false;
         if (selectedAi is { } idx && idx < AiStrats.Count)
             ((IScenarioAi<TopP4BlueScreenState>)AiStrats[idx]).Run(state, world);
 
@@ -136,6 +139,7 @@ public sealed class TopP4BlueScreenScenario : IMultiplayerReplayable, IPartyLimi
         Natives.TimelinePreload.Preload(GimmickTimelines, "TopP4BlueScreen");
         instanceWorld.Party.LimitBreak.Set(3f);
         instanceWorld.Events.Add(64.33f, () => Natives.Bgm.Silence());
+        instanceWorld.Party.LimitBreak.Landed -= OnLocalLimitBreak;
         instanceWorld.Party.LimitBreak.Landed += OnLocalLimitBreak;
     }
 
@@ -203,6 +207,7 @@ public sealed class TopP4BlueScreenScenario : IMultiplayerReplayable, IPartyLimi
             var spare = alive.Except(targets).ToList();
             if (spare.Count > 0) targets[i] = spare[state.Rng.NextInt(spare.Count)];
         }
+        stacksRetargeted |= !targets.SequenceEqual(state.StackTargets[set]);
         state.Retarget(set, targets);
         foreach (var role in targets)
             if (party.Get(role) is { } target && target.IsAlive())
@@ -313,7 +318,7 @@ public sealed class TopP4BlueScreenScenario : IMultiplayerReplayable, IPartyLimi
     // break reaches the host as a report.
     private void OnLocalLimitBreak(uint actionId, LimitBreakAim aim)
     {
-        if (Plugin.Game is not { } game || game.ActiveScenario != this || game.ActiveScenario != this) return;
+        if (Plugin.Game is not { } game || game.ActiveScenario != this || game.Mode == SessionMode.Peer) return;
         SpendGauge(LimitBreak.LevelOf(actionId));
     }
 
@@ -350,5 +355,19 @@ public sealed class TopP4BlueScreenScenario : IMultiplayerReplayable, IPartyLimi
         if (TopP4BlueScreenState.FromNetworkReplay(msg.StackTargets) is not { } shadowState) return null;
         ((IScenarioAi<TopP4BlueScreenState>)AiStrats[aiIndex]).Run(shadowState, replayWorld);
         return shadowState;
+    }
+
+    public MpMessage? BuildMidRunUpdateMessage()
+    {
+        if (!stacksRetargeted) return null;
+        stacksRetargeted = false;
+        return new TopP4BlueScreenStacksUpdateMessage(state.StackTargets.SelectMany(t => t).ToArray());
+    }
+
+    public void ApplyMidRunUpdate(object shadowState, MpMessage message)
+    {
+        if (shadowState is not TopP4BlueScreenState shadow || message is not TopP4BlueScreenStacksUpdateMessage update
+            || TopP4BlueScreenState.FromNetworkReplay(update.StackTargets) is not { } updated) return;
+        for (var set = 0; set < updated.StackTargets.Count; set++) shadow.Retarget(set, updated.StackTargets[set].ToArray());
     }
 }

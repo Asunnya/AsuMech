@@ -35,7 +35,8 @@ public sealed class AiManager
     /// <param name="arrivalTime">If not empty, this is expected arrival time for bots. They will sprint if there is not enough time to walk, and they will leave as late as possible otherwise</param>
     /// <param name="sprint">Ignored if arrivalTime is set. Sprint towards target instead of walking</param>
     /// <param name="at">The step's time literal for the guidance key when `time` is relative (a move scheduled from inside an event)</param>
-    public void Move(float time, Func<IAiMove> positions, float jitter = DefaultJitter, float? arrivalTime = null, bool sprint = false, float? at = null,
+    /// <param name="live">The spot was picked off where players stand at that moment, so each client's bot picks its own</param>
+    public void Move(float time, Func<IAiMove> positions, float jitter = DefaultJitter, float? arrivalTime = null, bool sprint = false, float? at = null, bool live = false,
         [CallerFilePath] string file = "", [CallerLineNumber] int line = 0)
     {
         var due = world.Events.Elapsed + MathF.Max(0f, time);
@@ -69,8 +70,8 @@ public sealed class AiManager
 
                 if (sprinting) partyMember?.UseSprint(dist / SprintSpeed + 1f);
                 // `for`: the spot before the jitter, which each client rolls on its own stream.
-                // `Move@`: the step as the guidance key names it, alike on every client.
-                AsuMech.Core.DiagnosticLog.Info($"[AiManager] Move@{at ?? time:F1}: {role} ({member.Position.X:F1},{member.Position.Z:F1}) -> ({target.X:F1},{target.Z:F1}) for ({local.X:F2},{local.Y:F2}) {dist:F1}y{(sprinting ? " sprinting" : "")}{(delay > 0f ? $", leaving in {delay:F2}s" : "")}.");
+                // `Move@`: the step as the guidance key names it, alike on every client; a `Live move@` only near the same spot.
+                AsuMech.Core.DiagnosticLog.Info($"[AiManager] {(live ? "Live move" : "Move")}@{at ?? time:F1}: {role} ({member.Position.X:F1},{member.Position.Z:F1}) -> ({target.X:F1},{target.Z:F1}) for ({local.X:F2},{local.Y:F2}) {dist:F1}y{(sprinting ? " sprinting" : "")}{(delay > 0f ? $", leaving in {delay:F2}s" : "")}.");
                 if (delay > 0f) world.Events.Add(delay, () => member.MoveTo(target, speed: speed), file, line);
                 else member.MoveTo(target, speed: speed);
             }

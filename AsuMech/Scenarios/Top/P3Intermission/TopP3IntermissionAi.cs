@@ -59,7 +59,7 @@ public sealed class TopP3IntermissionAi(TopP3IntermissionAi.Layout layout, bool 
     public void Run(TopP3IntermissionState s, SimWorld world)
     {
         state = s;
-        noise = world.Stream("top-p3-intermission-ai");
+        noise = new Rng(state.BotSeed);
         ai = new AiManager(world);
         planned.Clear();
 
