@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using AsuMech.Core.Game.Party;
@@ -15,6 +16,7 @@ public sealed class TopP1PantokratorState
 {
     public const int FlameThrowerCasts = 14;
     public const float FlameThrowerStep = 30f;
+    private const int FirstFlameThrowers = 6;
 
     // InLine[2k] and InLine[2k + 1] are In Line k + 1.
     public RoleList InLine { get; }
@@ -36,7 +38,7 @@ public sealed class TopP1PantokratorState
                              .ToDictionary(r => r.Role, r => new[] { 2 * r.Value - 2, 2 * r.Value - 1 }),
         }.Build(rng, party);
 
-        var firstFlameThrower = rng.NextInt(6) * FlameThrowerStep;
+        var firstFlameThrower = rng.NextInt(FirstFlameThrowers) * FlameThrowerStep;
         var spin = rng.NextObj(PantokratorSpin.Clockwise, PantokratorSpin.CounterClockwise);
         FirstFlameThrower = overrides.FirstFlameThrower ?? firstFlameThrower;
         Spin = overrides.Spin ?? spin;
@@ -51,6 +53,22 @@ public sealed class TopP1PantokratorState
         }.Build(rng, party).List;
         FirstWaveCannons = waveCannons.Take(3).ToList();
         SecondWaveCannons = waveCannons.Skip(3).ToList();
+    }
+
+    private TopP1PantokratorState(SimParty party, PartyRole[] inLine, float firstFlameThrower, PantokratorSpin spin)
+    {
+        InLine = new RoleList(party, inLine);
+        FirstFlameThrower = firstFlameThrower;
+        Spin = spin;
+        FirstWaveCannons = SecondWaveCannons = [];
+    }
+
+    public static TopP1PantokratorState? FromNetworkReplay(SimParty party, PartyRole[]? inLine, int firstFlameThrowerStep, bool clockwise)
+    {
+        if (inLine is not { Length: 8 } || inLine.Distinct().Count() != 8 || !inLine.All(Enum.IsDefined)
+            || firstFlameThrowerStep is < 0 or >= FirstFlameThrowers)
+            return null;
+        return new(party, inLine, firstFlameThrowerStep * FlameThrowerStep, clockwise ? PantokratorSpin.Clockwise : PantokratorSpin.CounterClockwise);
     }
 
     public int NumberOf(PartyRole role) => InLine.List.ToList().IndexOf(role) / 2 + 1;

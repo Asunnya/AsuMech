@@ -17,6 +17,8 @@ public sealed class TopP3IntermissionState
     public FirstHands FirstHands { get; }
     // The six arm spots, north first and clockwise: whether a left arm unit takes it.
     public IReadOnlyList<bool> LeftArms { get; }
+    // The bots' own pacing, never an RNG draw of the fight's.
+    public int BotSeed { get; }
 
     public IEnumerable<PartyRole> Spreads => Debuffs.Take(4);
     public IEnumerable<PartyRole> Stacks => Debuffs.Skip(4).Take(2);
@@ -31,19 +33,21 @@ public sealed class TopP3IntermissionState
         }.Build(rng, party).List;
         FirstHands = overrides.Hands ?? (rng.NextBool() ? FirstHands.North : FirstHands.South);
         LeftArms = rng.Shuffle(true, true, true, false, false, false).ToArray();
+        BotSeed = rng.Fork("top-p3-intermission-ai").Seed;
     }
 
-    private TopP3IntermissionState(PartyRole[] debuffs, FirstHands firstHands)
+    private TopP3IntermissionState(PartyRole[] debuffs, FirstHands firstHands, int botSeed)
     {
         Debuffs = debuffs;
         FirstHands = firstHands;
         LeftArms = new bool[6];
+        BotSeed = botSeed;
     }
 
-    public static TopP3IntermissionState? FromNetworkReplay(PartyRole[]? debuffs, bool firstHandsNorth)
+    public static TopP3IntermissionState? FromNetworkReplay(PartyRole[]? debuffs, bool firstHandsNorth, int botSeed)
     {
         if (debuffs is not { Length: 8 } || !debuffs.All(Enum.IsDefined) || debuffs.Distinct().Count() != 8) return null;
-        return new TopP3IntermissionState(debuffs, firstHandsNorth ? FirstHands.North : FirstHands.South);
+        return new TopP3IntermissionState(debuffs, firstHandsNorth ? FirstHands.North : FirstHands.South, botSeed);
     }
 
     public static float SpotBearing(int spot) => 60f * spot;

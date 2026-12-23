@@ -44,7 +44,7 @@ public sealed class TopP3MonitorsAi(TopP3MonitorsAi.Layout layout, bool automark
     public void Run(TopP3MonitorsState s, SimWorld world)
     {
         state = s;
-        noise = world.Stream("top-p3-monitors-ai");
+        noise = new Rng(state.BotSeed);
         ai = new AiManager(world);
         ai.Move(1f + MovePrompt, CongaWestOfOmega, jitter: 0.2f);
         foreach (var role in MonitorsNorthToSouth())
