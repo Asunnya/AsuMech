@@ -22,28 +22,9 @@
         "time": 0.1,
         "line": 187
       },
-      "title": "Fan out",
-      "rule": "Leave the spawn and spread into the melee ring around Kefka, keeping your own angle so nobody stacks.",
-      "roles": {
-        "OffTank": {
-          "rule": "Go to 7m south of the centre."
-        },
-        "RegenHealer": {
-          "rule": "Stand on waymark C."
-        },
-        "ShieldHealer": {
-          "rule": "Stand near waymark C, 9m south of the centre."
-        },
-        "MeleeDpsB": {
-          "rule": "Walk straight in from your spawn spot, keeping its angle, to anywhere in the melee ring around Kefka."
-        },
-        "PhysRangedDps": {
-          "rule": "Stand near waymark C, 9m south of the centre."
-        },
-        "CasterDps": {
-          "rule": "Stand near waymark C, 8m south of the centre."
-        }
-      },
+      "title": "Fan out around Kefka",
+      "cue": "Kefka appears",
+      "rule": "Spread into the melee ring around Kefka, each on your own angle so nobody stacks.",
       "tolerance": 2.5,
       "skip": false
     },
@@ -54,16 +35,9 @@
         "to": 17.666668,
         "line": 157
       },
-      "title": "Exaflare wave",
+      "title": "Dodge each exaflare wave",
+      "cue": "The next lines of exaflares appear",
       "rule": "Before each wave hits, move straight across its lines into a safe lane, without drifting along them into the wave before it. Tanks and melee take the safe spot closest to Kefka; healers and ranged go only to the nearest lane and leave about 6m to each other. Spread out fully once the last wave is through.",
-      "roles": {
-        "RegenHealer": {
-          "rule": "Stay out where you are instead of closing in on Kefka: before each wave hits, move only as far as the nearest safe lane between its lines, and leave about 6m to the players next to you."
-        },
-        "CasterDps": {
-          "rule": "Stay out where you are instead of closing in on Kefka: before each wave hits, move only as far as the nearest safe lane between its lines, and leave about 6m to the players next to you."
-        }
-      },
       "tolerance": 2.5,
       "skip": false
     }
@@ -86,9 +60,7 @@
     },
     "exampleSeed": 1,
     "residual": 0,
-    "pages": [
-      19
-    ]
+    "pages": [19]
   },
   "draft": true
 }
