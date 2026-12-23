@@ -19,9 +19,9 @@
         "to": 128.31001,
         "line": 122
       },
-      "title": "After Nael deus Darnus appears",
-      "cue": "Nael deus Darnus appears",
-      "rule": "Go to 5m south of the centre.",
+      "title": "Stack north of Nael and answer her quote",
+      "cue": "Nael's quote",
+      "rule": "The party stacks 5m north of Nael and moves as one. Two moves follow each quote: step under her for Lunar Dynamo, out for Iron Chariot, stay together for Thermionic Beam, spread for Raven Dive. The two Thunderstruck players stay on the other side of her, away from the party and each other.",
       "tolerance": 1.5,
       "skip": false
     },
@@ -42,9 +42,9 @@
         "to": 121.32,
         "line": 114
       },
-      "title": "After Deathstorm hits you",
-      "cue": "Deathstorm hits you",
-      "rule": "Go to the south wall.",
+      "title": "Rotate clockwise off the wing puddles",
+      "cue": "Wings of Salvation drops under a player",
+      "rule": "After each puddle the whole stack turns a quarter clockwise around Nael. Players with Doom step into the white circles in order: the shortest timer takes the first one.",
       "tolerance": 1.5,
       "skip": false
     },
@@ -54,9 +54,9 @@
         "time": 57.8,
         "line": 106
       },
-      "title": "After Iceball resolves",
-      "cue": "Iceball resolves",
-      "rule": "Stand near waymark 4, 4m south of the centre.",
+      "title": "Back north, second fire goes out",
+      "cue": "The first rotation ends",
+      "rule": "The stack returns north of Nael. The second player tethered by the fire dragon walks away and takes that Fireball alone; the other three are shared by the stack.",
       "tolerance": 1.5,
       "skip": false
     },
@@ -103,29 +103,13 @@
     "steps": {
       "UcobP2NaelAi@0.3-128.31": 6,
       "UcobP2NaelAi@48.27-121.32": 9,
-      "UcobP2NaelAi@57.8": 10,
-      "UcobP2NaelAi@106.22": 13,
-      "UcobP2NaelAi@112.67": 18
+      "UcobP2NaelAi@57.8": 12,
+      "UcobP2NaelAi@106.22": 19,
+      "UcobP2NaelAi@112.67": 20
     },
     "exampleSeed": 1,
     "residual": 0.0,
-    "pages": [
-      1,
-      2,
-      3,
-      4,
-      7,
-      8,
-      11,
-      12,
-      14,
-      15,
-      16,
-      17,
-      19,
-      20,
-      21
-    ]
+    "pages": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21]
   },
   "draft": true
 }
