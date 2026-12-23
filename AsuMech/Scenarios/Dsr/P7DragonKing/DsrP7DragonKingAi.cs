@@ -73,14 +73,14 @@ public sealed class DsrP7DragonKingAi(DsrStrat strat = DsrStrat.Naur) : IScenari
             var waitAtTheRearLeft = c == 0 ? Scenario.ExaflareCasts[0] + 1.3f : Scenario.TrinityHits[2 * (gigaflarePair - 3)] + StepAfterHit;
             if (c > 0)
                 ai.Move(waitAtTheRearLeft, () => AiMove.Create(TopEnmityTankFacesHimNorth(new Vector2?[8], exaflarePair - 1)).NaturalOrder(), jitter: 0f, sprint: true);
-            ai.Move(c == 0 ? waitAtTheRearLeft : Scenario.ExaflareCasts[c] + AfterTheCastLocks, () => AiMove.Create(Cluster(ExaflareStart(c), Everyone)).NaturalOrder(), jitter: 0f, sprint: true);
+            MoveLive(ai, c == 0 ? waitAtTheRearLeft : Scenario.ExaflareCasts[c] + AfterTheCastLocks, () => Cluster(ExaflareStart(c), Everyone), sprint: true);
             ai.Move(firstHit + StepAfterHit, () => AiMove.Create(Cluster(state.TurnedSpot(EdgeSpot.Tanks), Everyone)).NaturalOrder(), jitter: 0f, sprint: true);
             ai.Move(firstHit + State.ExaflareDelays[1] + 0.1f, () => AiMove.Create(Cluster(state.Turned(StepBackFromTheRearExaflare), Everyone)).NaturalOrder(), jitter: 0f, sprint: true);
             ai.Move(firstHit + StepForwardDelay, () => AiMove.Create(TrinitySpots(exaflarePair, 0)).NaturalOrder(), jitter: 0f, sprint: true);
             ai.Move(firstHit + State.ExaflareDelays[^1] + 0.2f, () => AiMove.Create(TrinitySpots(exaflarePair, 1)).NaturalOrder(), jitter: 0f);
 
             ai.Move(Scenario.TrinityHits[2 * exaflarePair] + StepAfterHit, () => AiMove.Create(TopEnmityTankFacesHimNorth(new Vector2?[8], exaflarePair)).NaturalOrder(), jitter: 0f, sprint: true);
-            ai.Move(Scenario.AkhMornCasts[c] + AfterTheCastLocks, () => AiMove.Create(AkhMornSpots(c)).NaturalOrder(), jitter: 0f, sprint: true);
+            MoveLive(ai, Scenario.AkhMornCasts[c] + AfterTheCastLocks, () => AkhMornSpots(c), sprint: true);
             world.Events.Add(Scenario.AkhMornFirstHits[c] + 0.3f, () => InvulnTheRearTowerTank(c));
             ai.Move(Scenario.AkhMornLastHit(c) + AfterTrinity, () => AiMove.Create(TrinitySpots(akhMornPair, 0)).NaturalOrder(), jitter: 0f);
             ai.Move(Scenario.TrinityHits[2 * akhMornPair] + AfterTrinity, () => AiMove.Create(TrinitySpots(akhMornPair, 1)).NaturalOrder(), jitter: 0f);
@@ -95,8 +95,11 @@ public sealed class DsrP7DragonKingAi(DsrStrat strat = DsrStrat.Naur) : IScenari
         }
         var lastPair = Scenario.TrinityHits.Length / 2 - 1;
         ai.Move(Scenario.TrinityHits[^2] + StepAfterHit, () => AiMove.Create(TopEnmityTankFacesHimNorth(new Vector2?[8], lastPair)).NaturalOrder(), jitter: 0f, sprint: true);
-        ai.Move(Scenario.MornAfahsEdgeCast + 0.5f, () => AiMove.Create(AlwaysThreeThreeTwo ? HealersNorthMainTankRearTakeTheFirstTowers() : HealersAndMainTankTakeTheFirstTowers()).NaturalOrder(), jitter: 0f);
+        MoveLive(ai, Scenario.MornAfahsEdgeCast + 0.5f, () => AlwaysThreeThreeTwo ? HealersNorthMainTankRearTakeTheFirstTowers() : HealersAndMainTankTakeTheFirstTowers());
     }
+
+    private void MoveLive(AiManager ai, float at, Func<Vector2?[]> spots, bool sprint = false, [System.Runtime.CompilerServices.CallerFilePath] string file = "", [System.Runtime.CompilerServices.CallerLineNumber] int line = 0) =>
+        ai.Move(at, () => state.LivePlan.Decide(at, () => AiMove.Create(spots()).NaturalOrder(), sprint), jitter: 0f, sprint: sprint, file: file, line: line);
 
     private static int ExaflarePair(int cycle) => 3 * cycle;
 

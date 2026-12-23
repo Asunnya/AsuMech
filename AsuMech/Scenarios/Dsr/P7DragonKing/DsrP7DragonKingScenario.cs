@@ -7,6 +7,7 @@ using AsuMech.Core.Game.Ai;
 using AsuMech.Core.Game.Geometry;
 using AsuMech.Core.Game.Party;
 using AsuMech.Core.SimObjects;
+using AsuMech.Multiplayer;
 using AsuMech.Scenarios.Legacy;
 using FFXIVClientStructs.FFXIV.Client.Game;
 using FFXIVClientStructs.FFXIV.Client.Game.Object;
@@ -19,10 +20,11 @@ namespace AsuMech.Scenarios.Dsr.P7DragonKing;
 // in the middle facing the tank at the top of enmity, and each Edge is laid out around the way he
 // faces as its cast begins. His HP is not simulated. The run ends as Morn Afah's Edge's first towers land: they kill whoever soaks
 // them, and the enrage wipes whatever happens.
-public sealed class DsrP7DragonKingScenario : IScenario
+public sealed class DsrP7DragonKingScenario : IMultiplayerReplayable
 {
     public string Name => "Dragon-king Thordan";
     public IPhase Phase => DsrZone.DragonKing;
+    public bool SupportsMultiplayer => true;
 
     public IReadOnlyList<IScenarioAi> AiStrats => [new DsrP7DragonKingAi(), new DsrP7DragonKingAi(DsrStrat.Oce), new DsrP7DragonKingAi(DsrStrat.Lpdu)];
 
@@ -90,6 +92,8 @@ public sealed class DsrP7DragonKingScenario : IScenario
     private PartyRole topEnmity;
     // He can't turn from an Edge's cast until it resolves: his swings play the hits around his facing.
     private bool facingHeld;
+    // The Edge facing the peers were last told.
+    private float sentFacing;
     private readonly List<SimEnemy> spawned = [];
     private readonly Queue<SimEnemy> helperPool = [];
 
@@ -105,6 +109,7 @@ public sealed class DsrP7DragonKingScenario : IScenario
         thordan = null;
         topEnmity = DsrP7DragonKingState.TopEnmityTank(0);
         facingHeld = false;
+        sentFacing = state.Facing;
 
         if (selectedAi is { } idx && idx < AiStrats.Count)
             ((IScenarioAi<DsrP7DragonKingState>)AiStrats[idx]).Run(state, world);
@@ -467,4 +472,32 @@ public sealed class DsrP7DragonKingScenario : IScenario
             rotation: rotation, position: at ?? caster.Position, animationTargetId: target ?? caster.GameObjectId);
 
     private static float RotationTowards(Vector3 from, Vector3 to) => MathF.Atan2(to.X - from.X, to.Z - from.Z);
+
+    public MpMessage? BuildReplayStateMessage() => state is { } s ? new DsrP7DragonKingAiReplayStateMessage(s.Elements.ToArray(), s.GigaflareOrder.Select(o => o.ToArray()).ToArray(), s.InvulnTank(1)) : null;
+
+    public byte[]? BuildSpawnTemplate(uint baseId, uint nameId, uint maxHp) => DsrNpcSpawn.Build(baseId, nameId, maxHp);
+
+    public object? StartReplay(MpMessage message, int aiIndex, PartyRole myRole, SimWorld replayWorld)
+    {
+        if (message is not DsrP7DragonKingAiReplayStateMessage msg || aiIndex < 0 || aiIndex >= AiStrats.Count) return null;
+        if (DsrP7DragonKingState.FromNetworkReplay(msg.Elements, msg.GigaflareOrder, msg.FirstInvulnTank) is not { } shadowState) return null;
+        ((IScenarioAi<DsrP7DragonKingState>)AiStrats[aiIndex]).Run(shadowState, replayWorld);
+        replayWorld.Events.KeepWindow(StartAt, End);
+        return shadowState;
+    }
+
+    public MpMessage? BuildMidRunUpdateMessage()
+    {
+        if (state is not { } s) return null;
+        if (s.Facing == sentFacing) return s.LivePlan.TakeUpdate();
+        sentFacing = s.Facing;
+        return new DsrP7DragonKingFacingUpdateMessage(s.Facing);
+    }
+
+    public void ApplyMidRunUpdate(object shadowState, MpMessage message)
+    {
+        if (shadowState is not DsrP7DragonKingState shadow) return;
+        if (message is LivePlanUpdateMessage update) shadow.LivePlan.Apply(update, Plugin.Game.World, jitter: 0f);
+        if (message is DsrP7DragonKingFacingUpdateMessage { Facing: var facing } && float.IsFinite(facing)) shadow.Facing = facing;
+    }
 }
