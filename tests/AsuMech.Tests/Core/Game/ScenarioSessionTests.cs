@@ -1,4 +1,8 @@
+using System.Numerics;
+using AsuMech.Core.Game;
 using AsuMech.Core.Native.Interfaces;
+using AsuMech.Scenarios;
+using AsuMech.Scenarios.Dsr.P6DoubleDragons;
 using AsuMech.Scenarios.Umad.P3BlackHole;
 
 namespace AsuMech.Tests;
@@ -34,6 +38,23 @@ public class ScenarioSessionTests
         Assert.That(run.Failure, Is.Null);
         Assert.That(Rows(timeline, "spawn", MarkHelperBNpcBase), Is.Empty);
         Assert.That(Rows(timeline, "ability", FailureMark), Is.Empty);
+    }
+
+    // A scenario places its strat's layout as it starts; a preset the player picked outlives that.
+    [TestCase(0, false)]
+    [TestCase(1, true)]
+    public void AWaymarkPresetThePlayerPickedOutlivesTheScenariosOwn(int selected, bool keepsThePick)
+    {
+        IReadOnlyList<(WaymarkSlot Slot, Vector3 Position)> placed = [];
+        var run = ScenarioRun.Execute(typeof(DsrP6DoubleDragonsScenario), 0, 1, new ScenarioRunOptions
+        {
+            SelectedWaymark = selected, StopAt = 2f,
+            Probe = p => { if (p.Crossed(1f)) placed = ((FakeWaymarks)Natives.Waymarks).Placed; },
+        });
+        Assert.That(run.Failure, Is.Null);
+        var zone = new DsrP6DoubleDragonsScenario().Phase.Zone;
+        var picked = ZoneWaymarks.For(zone)[selected].Markers.Select(m => (m.Slot, m.Offset + zone.Origin));
+        Assert.That(placed, keepsThePick ? Is.EquivalentTo(picked) : Is.Not.EquivalentTo(picked));
     }
 
     private static void ReportDeathAt1s(ScenarioProbe p)

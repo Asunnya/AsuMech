@@ -213,14 +213,9 @@
         "time": 162.34,
         "line": 112
       },
-      "title": "After Frostbite on you",
-      "cue": "Frostbite on you",
-      "rule": "Go to the north wall.",
-      "roles": {
-        "CasterDps": {
-          "rule": "Go to the north-east wall."
-        }
-      },
+      "title": "Last Mortal Vow pass at the north wall",
+      "cue": "Nidhogg's landing hits",
+      "rule": "The melee with the Vow and R2 stay at the north wall for the pass. Everyone else runs back to the middle, away from them.",
       "tolerance": 2,
       "skip": false
     },
@@ -230,9 +225,9 @@
         "time": 165.5,
         "line": 113
       },
-      "title": "After Mortal Vow hits you",
-      "cue": "Mortal Vow hits you",
-      "rule": "Go to the north wall.",
+      "title": "Group up in the middle",
+      "cue": "The Vow is passed",
+      "rule": "Join the party in the middle and burn both dragons before the enrage.",
       "tolerance": 1.5,
       "skip": false
     }

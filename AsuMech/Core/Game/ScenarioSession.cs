@@ -146,7 +146,7 @@ public sealed class ScenarioSession
         world.Events.Clear();
         var phase = Scenario.Phase;
         var zone = phase.Zone;
-        world.PlaceWaymarks(ResolveWaymarks(zone, run.SelectedWaymark));
+        world.PlacePlayerWaymarks(ResolveWaymarks(zone, run.SelectedWaymark), picked: run.SelectedWaymark > 0);
         // Before ApplyParty: the spawn ring draws from the run's party-spawn stream.
         var seed = run.Seed ?? Random.Shared.Next();
         world.Reseed(seed);
@@ -301,7 +301,7 @@ public sealed class ScenarioSession
             world.PlayBgm(phase.Bgm, MathF.Max(0f, Scenario.BgmSecondsAtStart + MathF.Min(0f, world.Events.Elapsed)));
     }
 
-    // The selected preset, or [0] as the default.
+    // The selected preset, or [0] as the default, which leaves the layout to the scenario.
     private static IReadOnlyList<Waymark> ResolveWaymarks(IZone zone, int selectedWaymark)
     {
         var presets = ZoneWaymarks.For(zone);

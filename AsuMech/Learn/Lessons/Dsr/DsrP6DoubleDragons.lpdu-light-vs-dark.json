@@ -50,35 +50,9 @@
         "time": 22.33,
         "line": 84
       },
-      "title": "After Fire Resistance Down II on you",
-      "cue": "Fire Resistance Down II on you",
-      "rule": "Each role has its own spot.",
-      "roles": {
-        "MainTank": {
-          "rule": "Stand about 8m north-north-east of the centre."
-        },
-        "OffTank": {
-          "rule": "Stand about 7m south-south-east of the centre."
-        },
-        "RegenHealer": {
-          "rule": "Stand about 8m east-north-east of the centre."
-        },
-        "ShieldHealer": {
-          "rule": "Stand about 7m east-south-east of the centre."
-        },
-        "MeleeDpsA": {
-          "rule": "Stand about 7m north-north-west of the centre."
-        },
-        "MeleeDpsB": {
-          "rule": "Stand about 7m south-south-west of the centre."
-        },
-        "PhysRangedDps": {
-          "rule": "Stand about 8m west-north-west of the centre."
-        },
-        "CasterDps": {
-          "rule": "Stand about 7m west-south-west of the centre."
-        }
-      },
+      "title": "DPS out for Mortal Vow",
+      "cue": "The breaths land",
+      "rule": "Mortal Vow goes on a random DPS and hits everyone near them. DPS spread out: M1 west, M2 east, R1 south-west, R2 south-east. Tanks and healers stay in the middle, tanks north and healers south.",
       "tolerance": 2,
       "skip": false
     },

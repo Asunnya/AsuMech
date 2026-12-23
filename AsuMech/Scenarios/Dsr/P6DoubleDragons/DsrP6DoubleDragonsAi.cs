@@ -81,7 +81,7 @@ public sealed class DsrP6DoubleDragonsAi(DsrP6DoubleDragonsAi.Layout layout = Ds
 
         ai.Move(0.3f, () => AiMove.Create(PrePositionForTethers()).NaturalOrder());
         ai.Move(DsrP6DoubleDragonsScenario.TethersOut + 0.4f, () => AiMove.Create(PairUpWithOppositeTethers()).NaturalOrder(), jitter: 0f, sprint: true);
-        ai.Move(DsrP6DoubleDragonsScenario.BreathsLand + 0.5f, () => AiMove.Create(layout == Layout.Oce ? DpsToTheEdgesSupportsMidForMortalVow() : EveryoneSpreadsForMortalVow()).NaturalOrder(), jitter: 0f);
+        ai.Move(DsrP6DoubleDragonsScenario.BreathsLand + 0.5f, () => AiMove.Create(layout switch { Layout.Oce => DpsToTheEdgesSupportsMidForMortalVow(), Layout.Lpdu => SupportsPairUpMidDpsOutForMortalVow(), _ => EveryoneSpreadsForMortalVow() }).NaturalOrder(), jitter: 0f);
         ai.Move(DsrP6DoubleDragonsScenario.VowApplied + 0.4f, () => AiMove.Create(LightPartiesNorthAndSouth()).NaturalOrder(), jitter: 0f);
         ai.Move(DsrP6DoubleDragonsScenario.AkhAfahLands + 0.6f, () => AiMove.Create(Cluster(Vector2.Zero, Enum.GetValues<PartyRole>())).NaturalOrder(), jitter: 0f);
         ai.Move(DsrP6DoubleDragonsScenario.HallowedWingsCast + 0.4f, () => AiMove.Create(Cluster(new Vector2(0f, 6f * SafeWingSide), Enum.GetValues<PartyRole>())).NaturalOrder(), jitter: 0f);
@@ -109,8 +109,8 @@ public sealed class DsrP6DoubleDragonsAi(DsrP6DoubleDragonsAi.Layout layout = Ds
         ai.Move(DsrP6DoubleDragonsScenario.CauterizeCast + 0.1f, () => AiMove.Create(IntoTheOppositeElementsLane()).NaturalOrder(), jitter: 0f, sprint: true);
         if (layout == Layout.Oce) world.Events.Add(DsrP6DoubleDragonsScenario.CauterizeLands - 1.5f, InvulnBothTanksForCauterize);
         ai.Move(DsrP6DoubleDragonsScenario.CauterizeLands + 0.4f, () => AiMove.Create(Cluster(NorthWallSpot, Enum.GetValues<PartyRole>())).NaturalOrder(), jitter: 0f, sprint: true);
-        ai.Move(DsrP6DoubleDragonsScenario.RevengeOfTheHorde - 0.6f, () => AiMove.Create(VowHolderMeetsTank(ThirdVowHolder, LastVowTaker, new Vector2(8f, -19f), new Vector2(-5f, -19f))).NaturalOrder(), jitter: 0f);
-        ai.Move(DsrP6DoubleDragonsScenario.VowPasses[3] + 0.4f, () => AiMove.Create(Cluster(new Vector2(0f, -19f), Enum.GetValues<PartyRole>())).NaturalOrder(), jitter: 0f);
+        ai.Move(DsrP6DoubleDragonsScenario.RevengeOfTheHorde - 0.6f, () => AiMove.Create(layout == Layout.Lpdu ? VowHolderMeetsTank(ThirdVowHolder, LastVowTaker, new Vector2(0f, -18f), new Vector2(0f, -5f)) : VowHolderMeetsTank(ThirdVowHolder, LastVowTaker, new Vector2(8f, -19f), new Vector2(-5f, -19f))).NaturalOrder(), jitter: 0f);
+        ai.Move(DsrP6DoubleDragonsScenario.VowPasses[3] + 0.4f, () => AiMove.Create(Cluster(new Vector2(0f, layout == Layout.Lpdu ? -5f : -19f), Enum.GetValues<PartyRole>())).NaturalOrder(), jitter: 0f);
 
         if (!automarkers) return;
         ai.Automarker(72.1f, WrothFlamesMarkers);
@@ -188,6 +188,20 @@ public sealed class DsrP6DoubleDragonsAi(DsrP6DoubleDragonsAi.Layout layout = Ds
     {
         var spots = new Vector2?[8];
         foreach (var (role, spot) in OceVowSpread) spots[(int)role] = spot;
+        return spots;
+    }
+
+    private static Vector2?[] SupportsPairUpMidDpsOutForMortalVow()
+    {
+        var spots = new Vector2?[8];
+        spots[(int)MainTank] = new Vector2(-0.8f, -2.9f);
+        spots[(int)OffTank] = new Vector2(0.8f, -2.9f);
+        spots[(int)RegenHealer] = new Vector2(-0.9f, 4.4f);
+        spots[(int)ShieldHealer] = new Vector2(0.9f, 4.4f);
+        spots[(int)MeleeDpsA] = new Vector2(-6.7f, 1.2f);
+        spots[(int)MeleeDpsB] = new Vector2(8.2f, 2.1f);
+        spots[(int)PhysRangedDps] = new Vector2(-6.9f, 10.8f);
+        spots[(int)CasterDps] = new Vector2(8.4f, 11.5f);
         return spots;
     }
 

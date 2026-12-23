@@ -173,7 +173,21 @@ public sealed partial class SimWorld : ISimObject, IDisposable
 
     // Places the scenario's waymark layout (scenario-local offsets), replacing any markers already
     // placed.
+    // The scenario's own layout; the player's pick stays instead when there is one.
     public void PlaceWaymarks(IReadOnlyList<Waymark> layout)
+    {
+        if (!playerPickedWaymarks) Place(layout);
+    }
+
+    public void PlacePlayerWaymarks(IReadOnlyList<Waymark> layout, bool picked)
+    {
+        playerPickedWaymarks = picked;
+        Place(layout);
+    }
+
+    private bool playerPickedWaymarks;
+
+    private void Place(IReadOnlyList<Waymark> layout)
         => children.GetOrAdd(() => new SimWaymarks(Coordinates)).Place(layout);
 
     // Per-frame arena fence. Kills any active party member (player included) who leaves `shape`.

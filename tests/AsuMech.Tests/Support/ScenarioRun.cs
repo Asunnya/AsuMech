@@ -14,6 +14,8 @@ internal sealed record MechanicFailure(string Reason, float Time);
 
 internal sealed record ScenarioRunOptions
 {
+    // The preset picked in the waymark list; 0 leaves the layout to the scenario.
+    public int SelectedWaymark { get; init; }
     // Frames a spawned actor takes to arrive, as the engine's NpcSpawn handler takes.
     public (int Min, int Max) PacketSpawnFrames { get; init; }
 
@@ -145,7 +147,7 @@ internal sealed record ScenarioRun(
                 setOverrides(scenario.SettingsOverrides
                              ?? throw new InvalidOperationException($"{scenarioType.Name} has no settings overrides."));
             game.ZoneIn(scenario.Phase.Zone, SessionMode.Local);
-            var start = new RunScenarioParams(scenario, new LocalPartyProvider { RoleOverride = role }, strat, 0, seed);
+            var start = new RunScenarioParams(scenario, new LocalPartyProvider { RoleOverride = role }, strat, options.SelectedWaymark, seed);
             RunScenarioParams? current = null;
             game.RunStarted += (p, _) =>
             {
