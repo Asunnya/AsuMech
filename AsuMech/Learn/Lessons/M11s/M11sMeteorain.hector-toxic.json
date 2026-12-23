@@ -22,15 +22,21 @@
         "time": 0.5,
         "line": 47
       },
-      "title": "After the Tyrant appears",
-      "cue": "the Tyrant appears",
-      "rule": "Go to 7m north-west of the centre.",
+      "title": "First line stack at north-west",
+      "cue": "Meteorain",
+      "rule": "Everyone but the melee stacks 7m north-west for the first Fearsome Fireball, tanks in front.",
       "roles": {
+        "MainTank": {
+          "rule": "Stand in front of the stack, between the boss and the party."
+        },
+        "OffTank": {
+          "rule": "Stand in front of the stack, between the boss and the party."
+        },
         "MeleeDpsA": {
-          "rule": "Go to 2m north-east of the centre."
+          "rule": "Hug the boss on the north-east side, you bait the first meteor there."
         },
         "MeleeDpsB": {
-          "rule": "Go to 2m south-west of the centre."
+          "rule": "Hug the boss on the south-west side, you bait the first meteor there."
         }
       },
       "tolerance": 2,
@@ -42,12 +48,15 @@
         "time": 12.5,
         "line": 48
       },
-      "title": "After a marker lands on you",
-      "cue": "A marker lands on you",
-      "rule": "Go to 7m north-east of the centre.",
+      "title": "Melee bait the first meteors",
+      "cue": "Meteor markers on both melee",
+      "rule": "The meteor order is melee, healers, ranged. The rest stay in the stack.",
       "roles": {
+        "MeleeDpsA": {
+          "rule": "Drop your meteor 7m north-east. It gets destroyed by the next stack."
+        },
         "MeleeDpsB": {
-          "rule": "Go to 7m south-west of the centre."
+          "rule": "Drop your meteor 7m south-west. It is the first of the three that must stay up."
         }
       },
       "tolerance": 2,
@@ -59,9 +68,17 @@
         "time": 19.31,
         "line": 60
       },
-      "title": "After Fearsome Fireball resolves",
-      "cue": "Fearsome Fireball resolves",
-      "rule": "Tanks take the shades' Meteowrath tethers, MT the more northern tethered meteor and OT the more southern: stand on the line from the meteor to its shade, as far towards the shade as you can without reaching the wall.",
+      "title": "Tanks take the first tethers",
+      "cue": "The first line stack hits",
+      "rule": "Two meteors get tethered, always the ones closest to the boss. The tanks step into the tethers and stretch them. The party stays where it is.",
+      "roles": {
+        "MainTank": {
+          "rule": "Two meteors get tethered, always the ones closest to the boss. Take the more northern one: stand on the line between the meteor and its shade, as far from the meteor as you can."
+        },
+        "OffTank": {
+          "rule": "Two meteors get tethered, always the ones closest to the boss. Take the more southern one: stand on the line between the meteor and its shade, as far from the meteor as you can."
+        }
+      },
       "tolerance": 2.5,
       "skip": false
     },
@@ -81,9 +98,9 @@
         "time": 20.51,
         "line": 61
       },
-      "title": "After Cosmic Kiss resolves",
-      "cue": "Cosmic Kiss resolves",
-      "rule": "Go to 10m north-east of the centre.",
+      "title": "Stack behind the north-east meteor",
+      "cue": "The first meteors land",
+      "rule": "Melee and ranged stack behind the north-east meteor. The next line stack goes through it and destroys it. The healers stay out for their own meteors.",
       "tolerance": 1.5,
       "skip": false
     },
@@ -93,12 +110,15 @@
         "time": 22.52,
         "line": 66
       },
-      "title": "After a marker lands on you",
-      "cue": "A marker lands on you",
-      "rule": "Go to 7m north-west of the centre.",
+      "title": "Healers bait the second meteors",
+      "cue": "Meteor markers on both healers",
+      "rule": "Melee and ranged hold the stack behind the north-east meteor.",
       "roles": {
+        "RegenHealer": {
+          "rule": "Drop your meteor 7m north-west. It gets destroyed by the third stack."
+        },
         "ShieldHealer": {
-          "rule": "Go to 14m south-west of the centre."
+          "rule": "Drop your meteor 14m south-west, right behind the first one."
         }
       },
       "tolerance": 2,
@@ -111,9 +131,17 @@
         "to": 42.79,
         "line": 99
       },
-      "title": "After a tether lands on you",
-      "cue": "A tether lands on you",
-      "rule": "Tanks take the shades' Meteowrath tethers, MT the more northern tethered meteor and OT the more southern: stand on the line from the meteor to its shade, as far towards the shade as you can without reaching the wall.",
+      "title": "Tanks take the tethers",
+      "cue": "Two shades tether two meteors",
+      "rule": "Two meteors get tethered, always the ones closest to the boss. The tanks step into the tethers and stretch them. The party stays where it is.",
+      "roles": {
+        "MainTank": {
+          "rule": "Two meteors get tethered, always the ones closest to the boss. Take the more northern one: stand on the line between the meteor and its shade, as far from the meteor as you can."
+        },
+        "OffTank": {
+          "rule": "Two meteors get tethered, always the ones closest to the boss. Take the more southern one: stand on the line between the meteor and its shade, as far from the meteor as you can."
+        }
+      },
       "tolerance": 2.5,
       "skip": false
     },
@@ -123,9 +151,17 @@
         "time": 28.53,
         "line": 79
       },
-      "title": "After Foregone Fatality hits you",
-      "cue": "Foregone Fatality hits you",
-      "rule": "Tanks take the shades' Meteowrath tethers, MT the more northern tethered meteor and OT the more southern: stand on the line from the meteor to its shade, as far towards the shade as you can without reaching the wall.",
+      "title": "Tanks change tethers",
+      "cue": "Foregone Fatality hits the tanks",
+      "rule": "Two meteors get tethered, always the ones closest to the boss. The tanks step into the tethers and stretch them. The party stays where it is.",
+      "roles": {
+        "MainTank": {
+          "rule": "Two meteors get tethered, always the ones closest to the boss. Take the more northern one: stand on the line between the meteor and its shade, as far from the meteor as you can."
+        },
+        "OffTank": {
+          "rule": "Two meteors get tethered, always the ones closest to the boss. Take the more southern one: stand on the line between the meteor and its shade, as far from the meteor as you can."
+        }
+      },
       "tolerance": 2.5,
       "skip": false
     },
@@ -135,15 +171,15 @@
         "time": 29.24,
         "line": 72
       },
-      "title": "After Fearsome Fireball hits you",
-      "cue": "Fearsome Fireball hits you",
-      "rule": "Go to 10m north-west of the centre.",
+      "title": "Melee behind the north-west meteor",
+      "cue": "The second line stack hits",
+      "rule": "The north-east meteor is gone. Melee go behind the north-west one for the third stack.",
       "roles": {
         "PhysRangedDps": {
-          "rule": "Go to 2m west of the centre."
+          "rule": "Hug the boss on the west side and wait for your meteor marker."
         },
         "CasterDps": {
-          "rule": "Go to 2m south of the centre."
+          "rule": "Hug the boss on the south side and wait for your meteor marker."
         }
       },
       "tolerance": 2,
@@ -155,9 +191,9 @@
         "time": 30.53,
         "line": 80
       },
-      "title": "After Cosmic Kiss resolves",
-      "cue": "Cosmic Kiss resolves",
-      "rule": "Go to 10m north-west of the centre.",
+      "title": "Healers join the north-west stack",
+      "cue": "The second meteors land",
+      "rule": "Healers and melee stack behind the north-west meteor. The third line stack goes through it and destroys it.",
       "tolerance": 2,
       "skip": false
     },
@@ -167,12 +203,15 @@
         "time": 32.530003,
         "line": 85
       },
-      "title": "After a marker lands on you",
-      "cue": "A marker lands on you",
-      "rule": "Stand near waymark 4, the south-west wall.",
+      "title": "Ranged bait the last meteors",
+      "cue": "Meteor markers on both ranged",
+      "rule": "Healers and melee hold the stack behind the north-west meteor.",
       "roles": {
+        "PhysRangedDps": {
+          "rule": "Drop your meteor in the south-west corner, in line behind the other two."
+        },
         "CasterDps": {
-          "rule": "Go to 7m north-east of the centre."
+          "rule": "Drop your meteor 7m north-east. It gets destroyed by the last stack."
         }
       },
       "tolerance": 2,
@@ -184,9 +223,17 @@
         "time": 38.550003,
         "line": 94
       },
-      "title": "After Foregone Fatality hits you",
-      "cue": "Foregone Fatality hits you",
-      "rule": "Tanks take the shades' Meteowrath tethers, MT the more northern tethered meteor and OT the more southern: stand on the line from the meteor to its shade, as far towards the shade as you can without reaching the wall.",
+      "title": "Tanks change tethers",
+      "cue": "Foregone Fatality hits the tanks",
+      "rule": "Two meteors get tethered, always the ones closest to the boss. The tanks step into the tethers and stretch them. The party stays where it is.",
+      "roles": {
+        "MainTank": {
+          "rule": "Two meteors get tethered, always the ones closest to the boss. Take the more northern one: stand on the line between the meteor and its shade, as far from the meteor as you can."
+        },
+        "OffTank": {
+          "rule": "Two meteors get tethered, always the ones closest to the boss. Take the more southern one: stand on the line between the meteor and its shade, as far from the meteor as you can."
+        }
+      },
       "tolerance": 2,
       "skip": false
     },
@@ -196,9 +243,9 @@
         "time": 39.21,
         "line": 91
       },
-      "title": "After Fearsome Fireball hits you",
-      "cue": "Fearsome Fireball hits you",
-      "rule": "Go to the north wall.",
+      "title": "Leave the north-west meteor",
+      "cue": "The third line stack hits",
+      "rule": "The north-west meteor is about to explode. Healers and melee run to the north wall.",
       "tolerance": 1.5,
       "skip": false
     },
@@ -208,9 +255,9 @@
         "time": 40.540005,
         "line": 95
       },
-      "title": "After Fearsome Fireball hits you",
-      "cue": "Fearsome Fireball hits you",
-      "rule": "Go to 10m north-east of the centre.",
+      "title": "Last stack behind the north-east meteor",
+      "cue": "The last meteors land",
+      "rule": "All healers and DPS stack behind the north-east meteor. The fourth line stack destroys it.",
       "tolerance": 1.5,
       "skip": false
     },
@@ -220,9 +267,9 @@
         "time": 49.18,
         "line": 101
       },
-      "title": "After Fearsome Fireball hits you",
-      "cue": "Fearsome Fireball hits you",
-      "rule": "Go to the south-west wall.",
+      "title": "Hide behind the south-west meteors",
+      "cue": "The fourth line stack hits",
+      "rule": "Everyone runs to the south-west corner, behind the row of three meteors. Triple Tyrannhilation hits three times, each hit breaks one.",
       "tolerance": 1.5,
       "skip": false
     }
@@ -230,24 +277,30 @@
   "toolbox": {
     "planId": "HJAbE7fuWodELUSB+B82fx_zDqUMr5KFC",
     "roleMap": {
-      "MeleeDpsA": "dps4",
+      "CasterDps": "dps4",
       "MainTank": "tank1",
       "OffTank": "tank2",
-      "ShieldHealer": "healer1",
-      "RegenHealer": "healer2",
-      "CasterDps": "dps1",
+      "RegenHealer": "healer1",
+      "ShieldHealer": "healer2",
+      "MeleeDpsA": "dps1",
       "MeleeDpsB": "dps2",
       "PhysRangedDps": "dps3"
     },
     "steps": {
       "M11sMeteorainAi@0.5": 10,
+      "M11sMeteorainAi@12.5": 10,
+      "M11sMeteorainAi@19.31": 11,
       "M11sMeteorainAi@20.51": 11,
+      "M11sMeteorainAi@22.52": 11,
+      "M11sMeteorainAi@29.24": 12,
       "M11sMeteorainAi@30.53": 12,
-      "M11sMeteorainAi@38.55": 12,
-      "M11sMeteorainAi@40.54": 13
+      "M11sMeteorainAi@32.53": 12,
+      "M11sMeteorainAi@40.54": 13,
+      "M11sMeteorainAi@49.18": 13
     },
-    "exampleSeed": 1,
-    "residual": 1.2054611
+    "exampleSeed": 2,
+    "residual": 5.4,
+    "pages": [10, 11, 12, 13]
   },
   "draft": true
 }

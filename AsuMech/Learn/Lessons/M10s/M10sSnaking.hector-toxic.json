@@ -22,21 +22,33 @@
         "time": 0.3,
         "line": 36
       },
-      "title": "After Red Hot appears",
-      "cue": "Red Hot appears",
-      "rule": "Go to 8m west of the centre.",
+      "title": "Fire/Watersnaking: groups on each side",
+      "cue": "Firesnaking and Watersnaking are next",
+      "rule": "One brother picks the four closest players, the other the rest. Group 1 stacks 8m west and group 2 8m east, so each group gets one colour. Nobody stands between the brothers.",
       "roles": {
+        "MainTank": {
+          "rule": "Stack 8m west with group 1, behind Deep Blue. The whole group then gets the same colour."
+        },
         "OffTank": {
-          "rule": "Go to 8m east of the centre."
+          "rule": "Stack 8m east with group 2, behind Red Hot. The whole group then gets the same colour."
+        },
+        "RegenHealer": {
+          "rule": "Stack 8m west with group 1, behind Deep Blue. The whole group then gets the same colour."
         },
         "ShieldHealer": {
-          "rule": "Go to 8m east of the centre."
+          "rule": "Stack 8m east with group 2, behind Red Hot. The whole group then gets the same colour."
+        },
+        "MeleeDpsA": {
+          "rule": "Stack 8m west with group 1, behind Deep Blue. The whole group then gets the same colour."
         },
         "MeleeDpsB": {
-          "rule": "Go to 8m east of the centre."
+          "rule": "Stack 8m east with group 2, behind Red Hot. The whole group then gets the same colour."
+        },
+        "PhysRangedDps": {
+          "rule": "Stack 8m west with group 1, behind Deep Blue. The whole group then gets the same colour."
         },
         "CasterDps": {
-          "rule": "Go to 8m east of the centre."
+          "rule": "Stack 8m east with group 2, behind Red Hot. The whole group then gets the same colour."
         }
       },
       "tolerance": 2,
@@ -48,9 +60,35 @@
         "time": 13.85,
         "line": 37
       },
-      "title": "After Firesnaking resolves",
-      "cue": "Firesnaking resolves",
-      "rule": "Firesnaking: spread in a box 12 to 19m east of the centre, tank inner-south, healer at the wall south, melee inner-north, ranged at the wall north. Watersnaking: wait 11m west of the centre.",
+      "title": "Fire boxes the east wall, water waits west",
+      "cue": "A snake appears on you, fire or water",
+      "rule": "Fire: place your puddles in a tight box at the east wall. Water: wait 11m west of the centre.",
+      "roles": {
+        "MainTank": {
+          "rule": "Fire: make a tight box at the east wall, you take the inner spot, south. Water: wait 11m west of the centre."
+        },
+        "OffTank": {
+          "rule": "Fire: make a tight box at the east wall, you take the inner spot, south. Water: wait 11m west of the centre."
+        },
+        "RegenHealer": {
+          "rule": "Fire: make a tight box at the east wall, you take the wall spot, south. Water: wait 11m west of the centre."
+        },
+        "ShieldHealer": {
+          "rule": "Fire: make a tight box at the east wall, you take the wall spot, south. Water: wait 11m west of the centre."
+        },
+        "MeleeDpsA": {
+          "rule": "Fire: make a tight box at the east wall, you take the inner spot, north. Water: wait 11m west of the centre."
+        },
+        "MeleeDpsB": {
+          "rule": "Fire: make a tight box at the east wall, you take the inner spot, north. Water: wait 11m west of the centre."
+        },
+        "PhysRangedDps": {
+          "rule": "Fire: make a tight box at the east wall, you take the wall spot, north. Water: wait 11m west of the centre."
+        },
+        "CasterDps": {
+          "rule": "Fire: make a tight box at the east wall, you take the wall spot, north. Water: wait 11m west of the centre."
+        }
+      },
       "tolerance": 2,
       "skip": false
     },
@@ -60,9 +98,35 @@
         "time": 18.6,
         "line": 38
       },
-      "title": "After Watersnaking on you",
-      "cue": "Watersnaking on you",
-      "rule": "Watersnaking: take your protean spot 4.5m around Deep Blue in her west-wall corner: tank on the side towards the middle of the wall, healer the same side but further in, melee on the corner side, ranged the corner side further in.",
+      "title": "Water: proteans around Deep Blue",
+      "cue": "Deep Blue dashes to a corner of the west wall",
+      "rule": "Water players stand 4.5m around Deep Blue, one cone each. Fire players hold the box.",
+      "roles": {
+        "MainTank": {
+          "rule": "Water: take your spot 4.5m around Deep Blue, nearest the middle of the wall, right by it. Fire: hold the box."
+        },
+        "OffTank": {
+          "rule": "Water: take your spot 4.5m around Deep Blue, nearest the middle of the wall, right by it. Fire: hold the box."
+        },
+        "RegenHealer": {
+          "rule": "Water: take your spot 4.5m around Deep Blue, towards the middle, further into the arena. Fire: hold the box."
+        },
+        "ShieldHealer": {
+          "rule": "Water: take your spot 4.5m around Deep Blue, towards the middle, further into the arena. Fire: hold the box."
+        },
+        "MeleeDpsA": {
+          "rule": "Water: take your spot 4.5m around Deep Blue, on the corner side, right by the wall. Fire: hold the box."
+        },
+        "MeleeDpsB": {
+          "rule": "Water: take your spot 4.5m around Deep Blue, on the corner side, right by the wall. Fire: hold the box."
+        },
+        "PhysRangedDps": {
+          "rule": "Water: take your spot 4.5m around Deep Blue, on the corner side, further into the arena. Fire: hold the box."
+        },
+        "CasterDps": {
+          "rule": "Water: take your spot 4.5m around Deep Blue, on the corner side, further into the arena. Fire: hold the box."
+        }
+      },
       "tolerance": 2,
       "skip": false
     },
@@ -72,9 +136,17 @@
         "time": 26.16,
         "line": 39
       },
-      "title": "After Alley-oop Inferno hits you",
-      "cue": "Alley-oop Inferno hits you",
-      "rule": "Firesnaking: Stack in the east lane on Deep Blue's half, 9m from the centre line: tanks 6m east of the middle for the buster, everyone else 14m east.",
+      "title": "Fire: stack for Hot Impact",
+      "cue": "The puddles drop",
+      "rule": "Fire players go to the half Deep Blue is on, 9m off the middle line, and stack 14m east. The tanks stand apart for the shared buster.",
+      "roles": {
+        "MainTank": {
+          "rule": "Fire: go to the half Deep Blue is on, 9m off the middle line, and wait only 6m east for the shared buster."
+        },
+        "OffTank": {
+          "rule": "Fire: go to the half Deep Blue is on, 9m off the middle line, and wait only 6m east for the shared buster."
+        }
+      },
       "tolerance": 2,
       "skip": false
     },
@@ -84,9 +156,9 @@
         "time": 26.64,
         "line": 40
       },
-      "title": "After Alley-oop Double-dip resolves",
-      "cue": "Alley-oop Double-dip resolves",
-      "rule": "Watersnaking: on Alley-oop Double-dip the same cones fire again, so slide a small step round Deep Blue, away from the centre side; on Reverse Alley-oop, hold your spot.",
+      "title": "Double-dip: water steps aside",
+      "cue": "The first cones hit",
+      "rule": "Double-dip fires the same cones again: water players take one small step around Deep Blue, towards the middle of the arena. On Reverse Alley-oop stay where you are.",
       "tolerance": 2,
       "skip": false
     },
@@ -96,9 +168,17 @@
         "time": 29.279999,
         "line": 41
       },
-      "title": "After Alley-oop Double-dip resolves",
-      "cue": "Alley-oop Double-dip resolves",
-      "rule": "Everyone: Stack in the east lane on Deep Blue's half, 9m from the centre line: tanks 6m east of the middle for the buster, everyone else 14m east.",
+      "title": "Hot Impact: tanks share, party stacks east",
+      "cue": "The second cones hit",
+      "rule": "Everyone joins on Deep Blue's half, 9m off the middle line. The party stacks 14m east.",
+      "roles": {
+        "MainTank": {
+          "rule": "Both tanks stack 6m east, on Deep Blue's half, 9m off the middle line, to share the buster away from the party."
+        },
+        "OffTank": {
+          "rule": "Both tanks stack 6m east, on Deep Blue's half, 9m off the middle line, to share the buster away from the party."
+        }
+      },
       "tolerance": 2,
       "skip": false
     },
@@ -108,9 +188,9 @@
         "time": 37.62,
         "line": 42
       },
-      "title": "After Hot Impact resolves",
-      "cue": "Hot Impact resolves",
-      "rule": "Stand at the centre.",
+      "title": "Back to the middle",
+      "cue": "Hot Impact has hit",
+      "rule": "Stack in the centre.",
       "tolerance": 1.5,
       "skip": false
     }
@@ -119,19 +199,23 @@
     "planId": "syjvfhacdxz7awet",
     "roleMap": {
       "CasterDps": "dps4",
-      "OffTank": "tank1",
-      "MainTank": "tank2",
-      "ShieldHealer": "healer1",
-      "RegenHealer": "healer2",
-      "MeleeDpsB": "dps1",
-      "PhysRangedDps": "dps2",
-      "MeleeDpsA": "dps3"
+      "MainTank": "tank1",
+      "OffTank": "tank2",
+      "RegenHealer": "healer1",
+      "ShieldHealer": "healer2",
+      "MeleeDpsA": "dps1",
+      "MeleeDpsB": "dps2",
+      "PhysRangedDps": "dps3"
     },
     "steps": {
-      "M10sSnakingAi@37.62": 3
+      "M10sSnakingAi@0.3": 13,
+      "M10sSnakingAi@13.85": 14,
+      "M10sSnakingAi@18.6": 14,
+      "M10sSnakingAi@26.64": 14
     },
     "exampleSeed": 1,
-    "residual": 1.8
+    "residual": 5.1,
+    "pages": [13, 14]
   },
   "draft": true
 }

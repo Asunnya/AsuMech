@@ -106,7 +106,7 @@
       },
       "title": "Get out before Constrictor",
       "cue": "the seventh Skinsplitter resolves",
-      "rule": "After the last Skinsplitter, every support leaves the coil the same way they stretched their chain; nobody may stay inside.",
+      "rule": "After the last Skinsplitter, every support runs out through the gap the coil ends on; nobody may stay inside.",
       "tolerance": 2,
       "skip": false
     },
@@ -123,5 +123,29 @@
       "skip": false
     }
   ],
+  "toolbox": {
+    "planId": "m1AMDbG_jxkgkPRc",
+    "roleMap": {
+      "MainTank": "tank1",
+      "OffTank": "tank2",
+      "RegenHealer": "healer1",
+      "ShieldHealer": "healer2",
+      "MeleeDpsA": "dps1",
+      "MeleeDpsB": "dps2",
+      "PhysRangedDps": "dps3",
+      "CasterDps": "dps4"
+    },
+    "steps": {
+      "M12sAct2Ai@0.5": 6,
+      "M12sAct2Ai@32.66-47.66": 7,
+      "M12sAct2Ai@35.11-50.11": 8,
+      "M12sAct2Ai@36.01-47.62": 8,
+      "M12sAct2Ai@36.47-41.42": 8,
+      "M12sAct2Ai@57.5": 14
+    },
+    "exampleSeed": 6,
+    "residual": 7.1,
+    "pages": [5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+  },
   "draft": true
 }

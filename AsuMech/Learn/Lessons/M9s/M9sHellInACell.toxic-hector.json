@@ -18,9 +18,9 @@
         "time": 0.5,
         "line": 21
       },
-      "title": "After Vamp Fatale appears",
-      "cue": "Vamp Fatale appears",
-      "rule": "Go to 3m south of the centre.",
+      "title": "Wait under the boss",
+      "cue": "Finale Fatale starts",
+      "rule": "Stack just south of the centre. Finale Fatale hits everyone and shrinks the arena to a circle.",
       "tolerance": 1.5,
       "skip": false
     },
@@ -30,9 +30,9 @@
         "time": 9.8,
         "line": 22
       },
-      "title": "After Pulping Pulse cast starts",
-      "cue": "Pulping Pulse cast starts",
-      "rule": "Step out of the Pulping Pulse puddles to the nearest clear ground, staying close to the group south of the centre.",
+      "title": "Dodge the pulses",
+      "cue": "Pulping Pulse puddles appear",
+      "rule": "Stack on the clear ground closest to the group, just south of the centre.",
       "tolerance": 2.5,
       "skip": false
     },
@@ -42,27 +42,33 @@
         "time": 15,
         "line": 24
       },
-      "title": "After Hell in a Cell cast starts",
-      "cue": "Hell in a Cell cast starts",
-      "rule": "Ultrasonic group: on Ultrasonic Spread, pair up with the other DPS 6m out on the last tower-free spot; on Ultrasonic Amp, stack on the tank.",
+      "title": "Cells 1: group 1 soaks",
+      "cue": "Hell in a Cell, four towers appear",
+      "rule": "Four towers, one player each, clockwise from north in the order tank, healer, melee, ranged. The other group stays under the boss for Ultrasonic.",
       "roles": {
         "MainTank": {
-          "rule": "Tower group: soak the north tower."
+          "rule": "Your group soaks: take the tower at north, the first one, then kill the add in your cell."
         },
         "OffTank": {
-          "rule": "Ultrasonic group: stand 6m out in the middle of the wide gap, where two tower-free spots sit side by side."
+          "rule": "Your group baits Ultrasonic under the boss: stand 6m out in the wide gap, where two tower-free spots sit side by side. This does not change between Spread and Amp."
         },
         "RegenHealer": {
-          "rule": "Tower group: soak the second tower clockwise from north."
+          "rule": "Your group soaks: take the second tower clockwise from north, then kill the add in your cell."
         },
         "ShieldHealer": {
-          "rule": "Ultrasonic group: on Ultrasonic Spread, stand 6m out on the next tower-free spot clockwise from the tank's gap; on Ultrasonic Amp, stack on the tank."
+          "rule": "Your group baits Ultrasonic under the boss. Spread: stand 6m out on the first tower-free spot clockwise of the tank's wide gap. Amp: stack on the tank."
         },
         "MeleeDpsA": {
-          "rule": "Tower group: soak the third tower clockwise from north."
+          "rule": "Your group soaks: take the third tower clockwise from north, then kill the add in your cell."
+        },
+        "MeleeDpsB": {
+          "rule": "Your group baits Ultrasonic under the boss. Spread: both DPS stand together 6m out, on the first tower-free spot counter-clockwise of the tank's wide gap. Amp: stack on the tank."
         },
         "PhysRangedDps": {
-          "rule": "Tower group: soak the fourth tower clockwise from north."
+          "rule": "Your group soaks: take the fourth tower clockwise from north, then kill the add in your cell."
+        },
+        "CasterDps": {
+          "rule": "Your group baits Ultrasonic under the boss. Spread: both DPS stand together 6m out, on the first tower-free spot counter-clockwise of the tank's wide gap. Amp: stack on the tank."
         }
       },
       "tolerance": 2.5,
@@ -74,15 +80,21 @@
         "time": 27.8,
         "line": 25
       },
-      "title": "After Charnel cell appears",
-      "cue": "Ultrasonic resolves",
-      "rule": "Re-form for the second Ultrasonic: on Ultrasonic Spread, pair up with the other DPS 6m out on the last tower-free spot; on Ultrasonic Amp, stack on the tank.",
+      "title": "Second Ultrasonic: the other shape",
+      "cue": "The first Ultrasonic lands",
+      "rule": "Soakers stay in their cells and kill their adds.",
       "roles": {
         "OffTank": {
-          "rule": "Stay in the middle of the wide gap for the second Ultrasonic."
+          "rule": "The shape is now the other one, Spread or Amp. Stay in the wide gap."
         },
         "ShieldHealer": {
-          "rule": "Re-form for the second Ultrasonic: on Ultrasonic Spread, stand 6m out on the next tower-free spot clockwise from the tank's gap; on Ultrasonic Amp, stack on the tank."
+          "rule": "The shape is now the other one. Spread: go to the tower-free spot clockwise of the tank. Amp: stack on the tank."
+        },
+        "MeleeDpsB": {
+          "rule": "The shape is now the other one. Spread: both DPS go to the tower-free spot counter-clockwise of the tank. Amp: stack on the tank."
+        },
+        "CasterDps": {
+          "rule": "The shape is now the other one. Spread: both DPS go to the tower-free spot counter-clockwise of the tank. Amp: stack on the tank."
         }
       },
       "tolerance": 2.5,
@@ -94,27 +106,33 @@
         "time": 37.4,
         "line": 27
       },
-      "title": "After Hell in a Cell cast starts",
-      "cue": "Hell in a Cell cast starts",
-      "rule": "Ultrasonic group: on Ultrasonic Spread, pair up with the other DPS 6m out on the last tower-free spot; on Ultrasonic Amp, stack on the tank.",
+      "title": "Cells 2: group 2 soaks",
+      "cue": "Hell in a Cell again, towers on the other four spots",
+      "rule": "Four towers, one player each, clockwise from north in the order tank, healer, melee, ranged. The other group stays under the boss for Ultrasonic.",
       "roles": {
         "MainTank": {
-          "rule": "Ultrasonic group: stand 6m out in the middle of the wide gap, where two tower-free spots sit side by side."
+          "rule": "Your group baits Ultrasonic under the boss: stand 6m out in the wide gap, where two tower-free spots sit side by side. This does not change between Spread and Amp."
         },
         "OffTank": {
-          "rule": "Tower group: soak the first tower clockwise from north."
+          "rule": "Your group soaks: take the first tower clockwise from north, then kill the add in your cell."
         },
         "RegenHealer": {
-          "rule": "Ultrasonic group: on Ultrasonic Spread, stand 6m out on the next tower-free spot clockwise from the tank's gap; on Ultrasonic Amp, stack on the tank."
+          "rule": "Your group baits Ultrasonic under the boss. Spread: stand 6m out on the first tower-free spot clockwise of the tank's wide gap. Amp: stack on the tank."
         },
         "ShieldHealer": {
-          "rule": "Tower group: soak the second tower clockwise from north."
+          "rule": "Your group soaks: take the second tower clockwise from north, then kill the add in your cell."
+        },
+        "MeleeDpsA": {
+          "rule": "Your group baits Ultrasonic under the boss. Spread: both DPS stand together 6m out, on the first tower-free spot counter-clockwise of the tank's wide gap. Amp: stack on the tank."
         },
         "MeleeDpsB": {
-          "rule": "Tower group: soak the third tower clockwise from north."
+          "rule": "Your group soaks: take the third tower clockwise from north, then kill the add in your cell."
+        },
+        "PhysRangedDps": {
+          "rule": "Your group baits Ultrasonic under the boss. Spread: both DPS stand together 6m out, on the first tower-free spot counter-clockwise of the tank's wide gap. Amp: stack on the tank."
         },
         "CasterDps": {
-          "rule": "Tower group: soak the fourth tower clockwise from north."
+          "rule": "Your group soaks: take the fourth tower clockwise from north, then kill the add in your cell."
         }
       },
       "tolerance": 2.5,
@@ -126,15 +144,21 @@
         "time": 50.2,
         "line": 28
       },
-      "title": "After Charnel cell appears",
-      "cue": "Ultrasonic resolves",
-      "rule": "Re-form for the second Ultrasonic: on Ultrasonic Spread, pair up with the other DPS 6m out on the last tower-free spot; on Ultrasonic Amp, stack on the tank.",
+      "title": "Second Ultrasonic: the other shape",
+      "cue": "The first Ultrasonic lands",
+      "rule": "Soakers stay in their cells and kill their adds.",
       "roles": {
         "MainTank": {
-          "rule": "Stay in the middle of the wide gap for the second Ultrasonic."
+          "rule": "The shape is now the other one, Spread or Amp. Stay in the wide gap."
         },
         "RegenHealer": {
-          "rule": "Re-form for the second Ultrasonic: on Ultrasonic Spread, stand 6m out on the next tower-free spot clockwise from the tank's gap; on Ultrasonic Amp, stack on the tank."
+          "rule": "The shape is now the other one. Spread: go to the tower-free spot clockwise of the tank. Amp: stack on the tank."
+        },
+        "MeleeDpsA": {
+          "rule": "The shape is now the other one. Spread: both DPS go to the tower-free spot counter-clockwise of the tank. Amp: stack on the tank."
+        },
+        "PhysRangedDps": {
+          "rule": "The shape is now the other one. Spread: both DPS go to the tower-free spot counter-clockwise of the tank. Amp: stack on the tank."
         }
       },
       "tolerance": 2.5,
@@ -146,9 +170,9 @@
         "time": 58.5,
         "line": 30
       },
-      "title": "After Pulping Pulse cast starts",
-      "cue": "Pulping Pulse cast starts",
-      "rule": "Step out of the Pulping Pulse puddles to the nearest clear ground, staying close to the group south of the centre.",
+      "title": "Dodge the pulses",
+      "cue": "Pulping Pulse puddles appear",
+      "rule": "Stack on the clear ground closest to the group, just south of the centre.",
       "tolerance": 2.5,
       "skip": false
     },
@@ -158,9 +182,9 @@
         "time": 62.5,
         "line": 31
       },
-      "title": "After Pulping Pulse resolves",
-      "cue": "Pulping Pulse resolves",
-      "rule": "Step out of the Pulping Pulse puddles to the nearest clear ground, staying close to the group south of the centre.",
+      "title": "Dodge the second set of pulses",
+      "cue": "New Pulping Pulse puddles appear",
+      "rule": "Move together again to the closest clear ground near the group.",
       "tolerance": 2.5,
       "skip": false
     }
@@ -178,12 +202,16 @@
       "PhysRangedDps": "dps3"
     },
     "steps": {
-      "M9sHellInACellAi@0.5": 3,
-      "M9sHellInACellAi@27.8": 10,
-      "M9sHellInACellAi@50.2": 14
+      "M9sHellInACellAi@15": 10,
+      "M9sHellInACellAi@27.8|UltrasonicOrder=[[Spread,Amp],[Spread,Amp]]": 12,
+      "M9sHellInACellAi@27.8|UltrasonicOrder=[[Spread,Amp],[Amp,Spread]]": 12,
+      "M9sHellInACellAi@27.8|UltrasonicOrder=[[Amp,Spread],[Spread,Amp]]": 11,
+      "M9sHellInACellAi@27.8|UltrasonicOrder=[[Amp,Spread],[Amp,Spread]]": 11,
+      "M9sHellInACellAi@37.4": 13
     },
-    "exampleSeed": 1,
-    "residual": 3.4
+    "exampleSeed": 3,
+    "residual": 7.0,
+    "pages": [10, 11, 12, 13]
   },
   "draft": true
 }

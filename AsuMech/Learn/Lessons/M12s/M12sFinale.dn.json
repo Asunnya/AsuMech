@@ -52,7 +52,7 @@
         "line": 27
       },
       "title": "Tanks take the Finisher north",
-      "cue": "The first Double Sobat kick lands",
+      "cue": "The second Double Sobat kick lands",
       "rule": "Stay stacked behind the boss on waymark 3: Esoteric Finisher drops a circle on each tank.",
       "roles": {
         "MainTank": {

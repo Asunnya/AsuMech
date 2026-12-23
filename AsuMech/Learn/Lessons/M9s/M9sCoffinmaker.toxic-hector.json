@@ -18,9 +18,9 @@
         "time": 7,
         "line": 25
       },
-      "title": "After Sadistic Screech resolves",
-      "cue": "Sadistic Screech resolves",
-      "rule": "Go to 4m south of the centre.",
+      "title": "Leave the north strip",
+      "cue": "Sadistic Screech, the saw appears north",
+      "rule": "The arena becomes a corridor and the saw advances 10m at a time. Stack a little south of the centre, clear of the first strip, and attack the saw.",
       "tolerance": 1.5,
       "skip": false
     },
@@ -30,9 +30,9 @@
         "time": 17,
         "line": 27
       },
-      "title": "After Half Moon cast starts",
-      "cue": "Half Moon cast starts",
-      "rule": "Stack in one of the two saw lanes the first Coffinfiller wave leaves clear, on the half the first Half Moon cleave misses; take the spot closest to the group.",
+      "title": "Saws 1: lane that fires second",
+      "cue": "Half Moon, two of the four saw lanes light up",
+      "rule": "Two things to dodge at once. Stand in a lane that is not lit, on the half of the arena the first cleave misses. Go to the closest such spot, all together.",
       "tolerance": 2.5,
       "skip": false
     },
@@ -42,9 +42,9 @@
         "time": 21.2,
         "line": 28
       },
-      "title": "After Half Moon resolves",
-      "cue": "Half Moon resolves",
-      "rule": "The first saw lanes have fired: slide into one of them, on the half the second Half Moon cleave misses, as close as you can to where you stand.",
+      "title": "Saws 1: slide into the lit lanes",
+      "cue": "The first saws and the first cleave land",
+      "rule": "Both dangers swap. Step into a lane that has just fired, on the half that was just cleaved.",
       "tolerance": 2,
       "skip": false
     },
@@ -54,9 +54,9 @@
         "time": 24.6,
         "line": 29
       },
-      "title": "After Coffinfiller resolves",
-      "cue": "Coffinfiller resolves",
-      "rule": "Stand near waymark C, 6m south of the centre.",
+      "title": "Regroup south of the centre",
+      "cue": "The second cleave lands",
+      "rule": "The saw burns everything down to the centre line next. Stack 6m south of the centre.",
       "tolerance": 1.5,
       "skip": false
     },
@@ -66,9 +66,9 @@
         "time": 34.4,
         "line": 31
       },
-      "title": "After Half Moon cast starts",
-      "cue": "Half Moon cast starts",
-      "rule": "Stack in one of the two saw lanes the first Coffinfiller wave leaves clear, on the half the first Half Moon cleave misses; take the spot closest to the group.",
+      "title": "Saws 2: lane that fires second",
+      "cue": "Half Moon, two of the four saw lanes light up",
+      "rule": "Two things to dodge at once. Stand in a lane that is not lit, on the half of the arena the first cleave misses. Go to the closest such spot, all together.",
       "tolerance": 2,
       "skip": false
     },
@@ -78,9 +78,9 @@
         "time": 38.6,
         "line": 32
       },
-      "title": "After Half Moon resolves",
-      "cue": "Half Moon resolves",
-      "rule": "The first saw lanes have fired: slide into one of them, on the half the second Half Moon cleave misses, as close as you can to where you stand.",
+      "title": "Saws 2: slide into the lit lanes",
+      "cue": "The first saws and the first cleave land",
+      "rule": "Both dangers swap. Step into a lane that has just fired, on the half that was just cleaved.",
       "tolerance": 2,
       "skip": false
     },
@@ -90,9 +90,9 @@
         "time": 42,
         "line": 33
       },
-      "title": "After Coffinfiller resolves",
-      "cue": "Coffinfiller resolves",
-      "rule": "Go to the south wall.",
+      "title": "Go to the south end",
+      "cue": "The second cleave lands",
+      "rule": "Only the last 10m of the corridor stay safe. Stack 15m south.",
       "tolerance": 1.5,
       "skip": false
     },
@@ -102,9 +102,9 @@
         "time": 51.8,
         "line": 35
       },
-      "title": "After Half Moon cast starts",
-      "cue": "Half Moon cast starts",
-      "rule": "Stack in one of the two saw lanes the first Coffinfiller wave leaves clear, on the half the first Half Moon cleave misses; take the spot closest to the group.",
+      "title": "Saws 3: lane that fires second",
+      "cue": "Half Moon, two of the four saw lanes light up",
+      "rule": "Two things to dodge at once. Stand in a lane that is not lit, on the half of the arena the first cleave misses. Go to the closest such spot, all together.",
       "tolerance": 2.5,
       "skip": false
     },
@@ -114,9 +114,9 @@
         "time": 56,
         "line": 36
       },
-      "title": "After Half Moon resolves",
-      "cue": "Half Moon resolves",
-      "rule": "The first saw lanes have fired: slide into one of them, on the half the second Half Moon cleave misses, as close as you can to where you stand.",
+      "title": "Saws 3: slide into the lit lanes",
+      "cue": "The first saws and the first cleave land",
+      "rule": "Both dangers swap. Step into a lane that has just fired, on the half that was just cleaved.",
       "tolerance": 2.5,
       "skip": false
     },
@@ -126,9 +126,9 @@
         "time": 62,
         "line": 37
       },
-      "title": "After Half Moon cast starts",
-      "cue": "Half Moon cast starts",
-      "rule": "Stack in one of the two saw lanes the first Coffinfiller wave leaves clear, on the half the first Half Moon cleave misses; take the spot closest to the group.",
+      "title": "Saws 4: lane that fires second",
+      "cue": "Half Moon, two of the four saw lanes light up",
+      "rule": "Two things to dodge at once. Stand in a lane that is not lit, on the half of the arena the first cleave misses. Go to the closest such spot, all together.",
       "tolerance": 2.5,
       "skip": false
     },
@@ -138,9 +138,9 @@
         "time": 66.2,
         "line": 38
       },
-      "title": "After Half Moon resolves",
-      "cue": "Half Moon resolves",
-      "rule": "The first saw lanes have fired: slide into one of them, on the half the second Half Moon cleave misses, as close as you can to where you stand.",
+      "title": "Saws 4: slide into the lit lanes",
+      "cue": "The first saws and the first cleave land",
+      "rule": "Both dangers swap. Step into a lane that has just fired, on the half that was just cleaved.",
       "tolerance": 2.5,
       "skip": false
     },
@@ -150,9 +150,9 @@
         "time": 70,
         "line": 39
       },
-      "title": "After Half Moon resolves",
-      "cue": "Half Moon resolves",
-      "rule": "Go to the south wall.",
+      "title": "Regroup at the south end",
+      "cue": "The last cleave lands",
+      "rule": "Stack 15m south and finish the saw before its time runs out.",
       "tolerance": 1.5,
       "skip": false
     }
@@ -170,11 +170,16 @@
       "PhysRangedDps": "dps3"
     },
     "steps": {
-      "M9sCoffinmakerAi@7": 6,
-      "M9sCoffinmakerAi@17": 7
+      "M9sCoffinmakerAi@17": 2,
+      "M9sCoffinmakerAi@21.2": 3,
+      "M9sCoffinmakerAi@34.4": 2,
+      "M9sCoffinmakerAi@38.6": 3,
+      "M9sCoffinmakerAi@51.8": 4,
+      "M9sCoffinmakerAi@62": 4
     },
-    "exampleSeed": 1,
-    "residual": 3.5
+    "exampleSeed": 11,
+    "residual": 8.1,
+    "pages": [2, 3, 4]
   },
   "draft": true
 }

@@ -18,9 +18,9 @@
         "time": 0.5,
         "line": 28
       },
-      "title": "After Vamp Fatale appears",
-      "cue": "Vamp Fatale appears",
-      "rule": "Go to 3m south of the centre.",
+      "title": "Wait under the boss",
+      "cue": "Crowd Kill and Finale Fatale come first",
+      "rule": "Stack just south of the centre and heal through both raidwides. Finale Fatale then shrinks the arena to a circle.",
       "tolerance": 1.5,
       "skip": false
     },
@@ -30,30 +30,33 @@
         "time": 32.6,
         "line": 29
       },
-      "title": "Wait near static spots clear of pulses",
-      "cue": "Pulping Pulse cast starts",
-      "rule": "Wait at your Aetherletting spot on the south-south-east wall; if a Pulping Pulse puddle covers it, step to the nearest clear ground.",
+      "title": "Dodge the pulses near your spot",
+      "cue": "Pulping Pulse puddles appear",
+      "rule": "Aetherletting spots are fixed: everyone has a gap between two markers at the edge, slightly counter-clockwise of a normal clock spot. Go there now, or to the closest clear ground if a puddle covers it.",
       "roles": {
         "MainTank": {
-          "rule": "Wait at your Aetherletting spot on the north-north-west wall; if a Pulping Pulse puddle covers it, step to the nearest clear ground."
+          "rule": "Aetherletting spots are fixed: yours is between A and 1, north. Go there now, or to the closest clear ground if a puddle covers it."
+        },
+        "OffTank": {
+          "rule": "Aetherletting spots are fixed: yours is between C and 3, south. Go there now, or to the closest clear ground if a puddle covers it."
         },
         "RegenHealer": {
-          "rule": "Wait at your Aetherletting spot on the west-south-west wall; if a Pulping Pulse puddle covers it, step to the nearest clear ground."
+          "rule": "Aetherletting spots are fixed: yours is between D and 4, west. Go there now, or to the closest clear ground if a puddle covers it."
         },
         "ShieldHealer": {
-          "rule": "Wait at your Aetherletting spot on the east-north-east wall; if a Pulping Pulse puddle covers it, step to the nearest clear ground."
+          "rule": "Aetherletting spots are fixed: yours is between B and 2, east. Go there now, or to the closest clear ground if a puddle covers it."
         },
         "MeleeDpsA": {
-          "rule": "Wait at your Aetherletting spot on the south-south-west wall; if a Pulping Pulse puddle covers it, step to the nearest clear ground."
+          "rule": "Aetherletting spots are fixed: yours is between C and 4, south-west side. Go there now, or to the closest clear ground if a puddle covers it."
         },
         "MeleeDpsB": {
-          "rule": "Wait at your Aetherletting spot on the east-south-east wall; if a Pulping Pulse puddle covers it, step to the nearest clear ground."
+          "rule": "Aetherletting spots are fixed: yours is between B and 3, east. Go there now, or to the closest clear ground if a puddle covers it."
         },
         "PhysRangedDps": {
-          "rule": "Wait at your Aetherletting spot on the west-north-west wall; if a Pulping Pulse puddle covers it, step to the nearest clear ground."
+          "rule": "Aetherletting spots are fixed: yours is between D and 1, west. Go there now, or to the closest clear ground if a puddle covers it."
         },
         "CasterDps": {
-          "rule": "Wait at your Aetherletting spot on the north-north-east wall; if a Pulping Pulse puddle covers it, step to the nearest clear ground."
+          "rule": "Aetherletting spots are fixed: yours is between A and 2, north. Go there now, or to the closest clear ground if a puddle covers it."
         }
       },
       "tolerance": 2,
@@ -65,27 +68,33 @@
         "time": 36.6,
         "line": 30
       },
-      "title": "After Pulping Pulse resolves",
-      "cue": "Pulping Pulse resolves",
-      "rule": "Go to the north-west wall.",
+      "title": "Aetherletting: edge, on your line",
+      "cue": "The puddles go off, Aetherletting starts",
+      "rule": "Stand at the edge on your spot, on the line between two cone sectors, one step towards the one that fires later. Everyone has their own gap between two markers. Your marked puddle also drops there.",
       "roles": {
+        "MainTank": {
+          "rule": "Stand at the edge on your spot, on the line between two cone sectors, one step towards the one that fires later. Yours is between A and 1, north. Your marked puddle also drops there."
+        },
         "OffTank": {
-          "rule": "Go to the south-east wall."
+          "rule": "Stand at the edge on your spot, on the line between two cone sectors, one step towards the one that fires later. Yours is between C and 3, south. Your marked puddle also drops there."
         },
         "RegenHealer": {
-          "rule": "Go to the west wall."
+          "rule": "Stand at the edge on your spot, on the line between two cone sectors, one step towards the one that fires later. Yours is between D and 4, west. Your marked puddle also drops there."
         },
         "ShieldHealer": {
-          "rule": "Go to the east wall."
+          "rule": "Stand at the edge on your spot, on the line between two cone sectors, one step towards the one that fires later. Yours is between B and 2, east. Your marked puddle also drops there."
         },
         "MeleeDpsA": {
-          "rule": "Go to the south-west wall."
+          "rule": "Stand at the edge on your spot, on the line between two cone sectors, one step towards the one that fires later. Yours is between C and 4, south-west side. Your marked puddle also drops there."
         },
         "MeleeDpsB": {
-          "rule": "Go to the south-east wall."
+          "rule": "Stand at the edge on your spot, on the line between two cone sectors, one step towards the one that fires later. Yours is between B and 3, east. Your marked puddle also drops there."
+        },
+        "PhysRangedDps": {
+          "rule": "Stand at the edge on your spot, on the line between two cone sectors, one step towards the one that fires later. Yours is between D and 1, west. Your marked puddle also drops there."
         },
         "CasterDps": {
-          "rule": "Go to the north-east wall."
+          "rule": "Stand at the edge on your spot, on the line between two cone sectors, one step towards the one that fires later. Yours is between A and 2, north. Your marked puddle also drops there."
         }
       },
       "tolerance": 2,
@@ -98,29 +107,9 @@
         "to": 54.78,
         "line": 37
       },
-      "title": "After Aetherletting resolves",
-      "cue": "Aetherletting resolves",
-      "rule": "Go to the north wall.",
-      "roles": {
-        "OffTank": {
-          "rule": "Go to the south wall."
-        },
-        "RegenHealer": {
-          "rule": "Go to the south-west wall."
-        },
-        "ShieldHealer": {
-          "rule": "Go to the north-east wall."
-        },
-        "MeleeDpsA": {
-          "rule": "Go to the south wall."
-        },
-        "MeleeDpsB": {
-          "rule": "Go to the south-east wall."
-        },
-        "PhysRangedDps": {
-          "rule": "Go to the north-west wall."
-        }
-      },
+      "title": "Step into the fired sector",
+      "cue": "A cone next to you lands",
+      "rule": "The first of the two sectors beside you has just fired. Step over the line into it before the other one goes off. Stay at the edge until your marker has dropped its puddle.",
       "tolerance": 2,
       "skip": false
     },
@@ -131,9 +120,9 @@
         "to": 58.78,
         "line": 40
       },
-      "title": "After Aetherletting hits you",
-      "cue": "Aetherletting hits you",
-      "rule": "Stand at the centre.",
+      "title": "Back to the middle, dodge crosses",
+      "cue": "The last cones land and your puddle is down",
+      "rule": "Run to the centre. Each puddle becomes a + or X across the arena; with every puddle at the edge the middle stays clear. Take small steps out of any arm that touches it.",
       "tolerance": 1.5,
       "skip": false
     },
@@ -162,11 +151,14 @@
       "PhysRangedDps": "dps3"
     },
     "steps": {
-      "M9sAetherlettingAi@0.5": 3,
+      "M9sAetherlettingAi@32.6": 5,
+      "M9sAetherlettingAi@36.6": 5,
+      "M9sAetherlettingAi@50.78-54.78": 5,
       "M9sAetherlettingAi@56.8-58.78": 6
     },
-    "exampleSeed": 1,
-    "residual": 1.9
+    "exampleSeed": 7,
+    "residual": 4.0,
+    "pages": [5, 6]
   },
   "draft": true
 }

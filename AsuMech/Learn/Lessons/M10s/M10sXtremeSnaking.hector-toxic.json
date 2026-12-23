@@ -22,21 +22,33 @@
         "time": 0.3,
         "line": 31
       },
-      "title": "After Red Hot appears",
-      "cue": "Red Hot appears",
-      "rule": "Go to 8m west of the centre.",
+      "title": "Xtreme snaking: groups on each side",
+      "cue": "Xtreme Firesnaking and Watersnaking",
+      "rule": "One brother picks the four closest players, the other the rest. Group 1 stacks 8m west and group 2 8m east, so each group gets one colour. Nobody stands between the brothers.",
       "roles": {
+        "MainTank": {
+          "rule": "Stack 8m west with group 1, behind Deep Blue. The whole group then gets the same colour."
+        },
         "OffTank": {
-          "rule": "Go to 8m east of the centre."
+          "rule": "Stack 8m east with group 2, behind Red Hot. The whole group then gets the same colour."
+        },
+        "RegenHealer": {
+          "rule": "Stack 8m west with group 1, behind Deep Blue. The whole group then gets the same colour."
         },
         "ShieldHealer": {
-          "rule": "Go to 8m east of the centre."
+          "rule": "Stack 8m east with group 2, behind Red Hot. The whole group then gets the same colour."
+        },
+        "MeleeDpsA": {
+          "rule": "Stack 8m west with group 1, behind Deep Blue. The whole group then gets the same colour."
         },
         "MeleeDpsB": {
-          "rule": "Go to 8m east of the centre."
+          "rule": "Stack 8m east with group 2, behind Red Hot. The whole group then gets the same colour."
+        },
+        "PhysRangedDps": {
+          "rule": "Stack 8m west with group 1, behind Deep Blue. The whole group then gets the same colour."
         },
         "CasterDps": {
-          "rule": "Go to 8m east of the centre."
+          "rule": "Stack 8m east with group 2, behind Red Hot. The whole group then gets the same colour."
         }
       },
       "tolerance": 2,
@@ -48,9 +60,35 @@
         "time": 8.57,
         "line": 32
       },
-      "title": "After Xtreme Watersnaking on you",
-      "cue": "Xtreme Watersnaking on you",
-      "rule": "Firesnaking players start at Red Hot's board and Watersnaking players at Deep Blue's, except healers, who play the other board from the first stop. Tanks switch boards on the Vertical stop, melee on the first other stop, ranged on the last. At the board: Snap, fan out 4.5m outside it in tank, healer, melee, ranged order; Re-entry, stack 3.5m outside it; Vertical, the tank stands 2m outside and the rest 7m to the side away from the other board.",
+      "title": "Go to a board, healers swap at once",
+      "cue": "A snake appears on you, Insane Air is next",
+      "rule": "Each snake must be washed off by the other brother. Fire starts at Red Hot's board, water at Deep Blue's, healers the other way round. Take the formation the arrow asks for: down, fan out 4.5m outside the board; sideways, stack just outside it; up, only the tank stays at the board and the rest move 7m aside.",
+      "roles": {
+        "MainTank": {
+          "rule": "Each snake must be washed off by the other brother. Start at your own colour's board and swap boards for the up arrow (buster). Take the formation the arrow asks for: down, fan out 4.5m outside the board; sideways, stack just outside it; up, only the tank stays at the board and the rest move 7m aside."
+        },
+        "OffTank": {
+          "rule": "Each snake must be washed off by the other brother. Start at your own colour's board and swap boards for the up arrow (buster). Take the formation the arrow asks for: down, fan out 4.5m outside the board; sideways, stack just outside it; up, only the tank stays at the board and the rest move 7m aside."
+        },
+        "RegenHealer": {
+          "rule": "Each snake must be washed off by the other brother. Healers swap first: go to the other colour's board from the first stop. Take the formation the arrow asks for: down, fan out 4.5m outside the board; sideways, stack just outside it; up, only the tank stays at the board and the rest move 7m aside."
+        },
+        "ShieldHealer": {
+          "rule": "Each snake must be washed off by the other brother. Healers swap first: go to the other colour's board from the first stop. Take the formation the arrow asks for: down, fan out 4.5m outside the board; sideways, stack just outside it; up, only the tank stays at the board and the rest move 7m aside."
+        },
+        "MeleeDpsA": {
+          "rule": "Each snake must be washed off by the other brother. Start at your own colour's board and swap at the second stop that is not a buster. Take the formation the arrow asks for: down, fan out 4.5m outside the board; sideways, stack just outside it; up, only the tank stays at the board and the rest move 7m aside."
+        },
+        "MeleeDpsB": {
+          "rule": "Each snake must be washed off by the other brother. Start at your own colour's board and swap at the second stop that is not a buster. Take the formation the arrow asks for: down, fan out 4.5m outside the board; sideways, stack just outside it; up, only the tank stays at the board and the rest move 7m aside."
+        },
+        "PhysRangedDps": {
+          "rule": "Each snake must be washed off by the other brother. Start at your own colour's board and swap at the last stop that is not a buster. Take the formation the arrow asks for: down, fan out 4.5m outside the board; sideways, stack just outside it; up, only the tank stays at the board and the rest move 7m aside."
+        },
+        "CasterDps": {
+          "rule": "Each snake must be washed off by the other brother. Start at your own colour's board and swap at the last stop that is not a buster. Take the formation the arrow asks for: down, fan out 4.5m outside the board; sideways, stack just outside it; up, only the tank stays at the board and the rest move 7m aside."
+        }
+      },
       "tolerance": 2.5,
       "skip": false
     },
@@ -61,9 +99,35 @@
         "to": 47.14,
         "line": 36
       },
-      "title": "After Bailout cast starts",
-      "cue": "Bailout cast starts",
-      "rule": "Firesnaking players start at Red Hot's board and Watersnaking players at Deep Blue's, except healers, who play the other board from the first stop. Tanks switch boards on the Vertical stop, melee on the first other stop, ranged on the last. At the board: Snap, fan out 4.5m outside it in tank, healer, melee, ranged order; Re-entry, stack 3.5m outside it; Vertical, the tank stands 2m outside and the rest 7m to the side away from the other board.",
+      "title": "Next stop, next swap",
+      "cue": "The boards have hit, new arrows appear",
+      "rule": "Each snake must be washed off by the other brother. One player per board swaps at each stop: healers first, then melee, then ranged, and the tanks on the buster. Take the formation the arrow asks for: down, fan out 4.5m outside the board; sideways, stack just outside it; up, only the tank stays at the board and the rest move 7m aside.",
+      "roles": {
+        "MainTank": {
+          "rule": "Each snake must be washed off by the other brother. Start at your own colour's board and swap boards for the up arrow (buster). Take the formation the arrow asks for: down, fan out 4.5m outside the board; sideways, stack just outside it; up, only the tank stays at the board and the rest move 7m aside."
+        },
+        "OffTank": {
+          "rule": "Each snake must be washed off by the other brother. Start at your own colour's board and swap boards for the up arrow (buster). Take the formation the arrow asks for: down, fan out 4.5m outside the board; sideways, stack just outside it; up, only the tank stays at the board and the rest move 7m aside."
+        },
+        "RegenHealer": {
+          "rule": "Each snake must be washed off by the other brother. Healers swap first: go to the other colour's board from the first stop. Take the formation the arrow asks for: down, fan out 4.5m outside the board; sideways, stack just outside it; up, only the tank stays at the board and the rest move 7m aside."
+        },
+        "ShieldHealer": {
+          "rule": "Each snake must be washed off by the other brother. Healers swap first: go to the other colour's board from the first stop. Take the formation the arrow asks for: down, fan out 4.5m outside the board; sideways, stack just outside it; up, only the tank stays at the board and the rest move 7m aside."
+        },
+        "MeleeDpsA": {
+          "rule": "Each snake must be washed off by the other brother. Start at your own colour's board and swap at the second stop that is not a buster. Take the formation the arrow asks for: down, fan out 4.5m outside the board; sideways, stack just outside it; up, only the tank stays at the board and the rest move 7m aside."
+        },
+        "MeleeDpsB": {
+          "rule": "Each snake must be washed off by the other brother. Start at your own colour's board and swap at the second stop that is not a buster. Take the formation the arrow asks for: down, fan out 4.5m outside the board; sideways, stack just outside it; up, only the tank stays at the board and the rest move 7m aside."
+        },
+        "PhysRangedDps": {
+          "rule": "Each snake must be washed off by the other brother. Start at your own colour's board and swap at the last stop that is not a buster. Take the formation the arrow asks for: down, fan out 4.5m outside the board; sideways, stack just outside it; up, only the tank stays at the board and the rest move 7m aside."
+        },
+        "CasterDps": {
+          "rule": "Each snake must be washed off by the other brother. Start at your own colour's board and swap at the last stop that is not a buster. Take the formation the arrow asks for: down, fan out 4.5m outside the board; sideways, stack just outside it; up, only the tank stays at the board and the rest move 7m aside."
+        }
+      },
       "tolerance": 2.5,
       "skip": false
     },
@@ -73,9 +137,9 @@
         "time": 57.68,
         "line": 38
       },
-      "title": "After Bailout cast starts",
-      "cue": "Bailout cast starts",
-      "rule": "Stand at the centre.",
+      "title": "Back to the middle",
+      "cue": "The last stop has hit",
+      "rule": "Every snake must be gone by now. Stack in the centre for Divers' Dare.",
       "tolerance": 1.5,
       "skip": false
     }
@@ -84,19 +148,21 @@
     "planId": "syjvfhacdxz7awet",
     "roleMap": {
       "CasterDps": "dps4",
-      "OffTank": "tank1",
-      "MainTank": "tank2",
-      "ShieldHealer": "healer1",
-      "RegenHealer": "healer2",
-      "MeleeDpsB": "dps1",
-      "PhysRangedDps": "dps2",
-      "MeleeDpsA": "dps3"
+      "MainTank": "tank1",
+      "OffTank": "tank2",
+      "RegenHealer": "healer1",
+      "ShieldHealer": "healer2",
+      "MeleeDpsA": "dps1",
+      "MeleeDpsB": "dps2",
+      "PhysRangedDps": "dps3"
     },
     "steps": {
-      "M10sXtremeSnakingAi@57.68": 3
+      "M10sXtremeSnakingAi@0.3": 13,
+      "M10sXtremeSnakingAi@8.57": 22
     },
     "exampleSeed": 1,
-    "residual": 1.8
+    "residual": 4.5,
+    "pages": [13, 22]
   },
   "draft": true
 }

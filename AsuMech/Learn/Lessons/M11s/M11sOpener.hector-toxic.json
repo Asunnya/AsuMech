@@ -22,15 +22,15 @@
         "time": 0.3,
         "line": 33
       },
-      "title": "After the Tyrant appears",
-      "cue": "the Tyrant appears",
-      "rule": "Stand near waymark C, 7m south of the centre.",
+      "title": "Tanks in front, party behind",
+      "cue": "The Tyrant is pulled to the middle",
+      "rule": "The party stacks 7m south, behind the boss.",
       "roles": {
         "MainTank": {
-          "rule": "Go to 5m north of the centre."
+          "rule": "Stand 5m north and keep the Tyrant facing north."
         },
         "OffTank": {
-          "rule": "Go to 5m north of the centre."
+          "rule": "Stand 5m north and keep the Tyrant facing north."
         }
       },
       "tolerance": 2,
@@ -42,9 +42,35 @@
         "time": 15.74,
         "line": 34
       },
-      "title": "After Raw Steel Trophy cast starts",
-      "cue": "Raw Steel Trophy cast starts",
-      "rule": "Raw Steel Trophy: with the axe, tanks share the buster 6m north of the boss while the rest spread behind her, melee 5m out at south-west and south-east, healers about 15m south a little to each side, ranged out towards the west and east walls (H1, M1, R1 west; H2, M2, R2 east). With the scythe, tanks take their cones at north-west and north-east and the party stacks 7m south.",
+      "title": "Raw Steel Trophy: axe or scythe",
+      "cue": "Raw Steel Trophy, look at the weapon in the Tyrant's hand",
+      "rule": "Axe: the tanks share a buster in front of the boss, everyone else spreads behind. Scythe: the tanks split and the party stacks 7m south.",
+      "roles": {
+        "MainTank": {
+          "rule": "Axe: stack with the off tank 6m north to share the buster. Scythe: take your own cone at north-west."
+        },
+        "OffTank": {
+          "rule": "Axe: stack with the main tank 6m north to share the buster. Scythe: take your own cone at north-east."
+        },
+        "RegenHealer": {
+          "rule": "Axe: spread 15m south, a little west. Scythe: stack with the party 7m south."
+        },
+        "ShieldHealer": {
+          "rule": "Axe: spread 15m south, a little east. Scythe: stack with the party 7m south."
+        },
+        "MeleeDpsA": {
+          "rule": "Axe: spread close behind the boss, south-west. Scythe: stack with the party 7m south."
+        },
+        "MeleeDpsB": {
+          "rule": "Axe: spread close behind the boss, south-east. Scythe: stack with the party 7m south."
+        },
+        "PhysRangedDps": {
+          "rule": "Axe: spread far west, a little south. Scythe: stack with the party 7m south."
+        },
+        "CasterDps": {
+          "rule": "Axe: spread far east, a little south. Scythe: stack with the party 7m south."
+        }
+      },
       "tolerance": 2,
       "skip": false
     },
@@ -54,9 +80,9 @@
         "time": 25.59,
         "line": 35
       },
-      "title": "After Raw Steel hits you",
-      "cue": "Raw Steel hits you",
-      "rule": "Go to 2m south of the centre.",
+      "title": "Back to the middle",
+      "cue": "Raw Steel has hit",
+      "rule": "Stack just south of the centre and wait for the three weapons.",
       "tolerance": 1.5,
       "skip": false
     },
@@ -67,9 +93,35 @@
         "to": 90.06,
         "line": 40
       },
-      "title": "After Assault Evolved cast starts",
-      "cue": "Assault Evolved cast starts",
-      "rule": "Read each weapon as the Tyrant dashes onto it. Axe: stack 2m from the centre on the side away from it. Scythe: take your protean spot 3.5m around it, MT straight ahead along the Tyrant's dash, then R1, H1, M1 round to the left and R2, H2, M2 round to the right, OT behind. Sword: light parties 8.5m from it, light party 1 back-left and light party 2 back-right of the dash.",
+      "title": "Assault Evolved: first weapon",
+      "cue": "Assault Evolved, the Tyrant turns to one of the three weapons",
+      "rule": "The Tyrant dashes to the weapon they face, then to the other two clockwise. Axe: stack just past the centre, on the side away from it. Scythe: protean spots right around it. Sword: two light party stacks behind it.",
+      "roles": {
+        "MainTank": {
+          "rule": "The Tyrant dashes to the weapon they face. Axe: stack just past the centre, on the side away from it. Scythe: stand right around it, straight ahead of the dash as the Tyrant dashes in. Sword: group 1 stacks behind it on the left."
+        },
+        "OffTank": {
+          "rule": "The Tyrant dashes to the weapon they face. Axe: stack just past the centre, on the side away from it. Scythe: stand right around it, behind as the Tyrant dashes in. Sword: group 2 stacks behind it on the right."
+        },
+        "RegenHealer": {
+          "rule": "The Tyrant dashes to the weapon they face. Axe: stack just past the centre, on the side away from it. Scythe: stand right around it, left as the Tyrant dashes in. Sword: group 1 stacks behind it on the left."
+        },
+        "ShieldHealer": {
+          "rule": "The Tyrant dashes to the weapon they face. Axe: stack just past the centre, on the side away from it. Scythe: stand right around it, right as the Tyrant dashes in. Sword: group 2 stacks behind it on the right."
+        },
+        "MeleeDpsA": {
+          "rule": "The Tyrant dashes to the weapon they face. Axe: stack just past the centre, on the side away from it. Scythe: stand right around it, behind-left as the Tyrant dashes in. Sword: group 1 stacks behind it on the left."
+        },
+        "MeleeDpsB": {
+          "rule": "The Tyrant dashes to the weapon they face. Axe: stack just past the centre, on the side away from it. Scythe: stand right around it, behind-right as the Tyrant dashes in. Sword: group 2 stacks behind it on the right."
+        },
+        "PhysRangedDps": {
+          "rule": "The Tyrant dashes to the weapon they face. Axe: stack just past the centre, on the side away from it. Scythe: stand right around it, ahead-left as the Tyrant dashes in. Sword: group 1 stacks behind it on the left."
+        },
+        "CasterDps": {
+          "rule": "The Tyrant dashes to the weapon they face. Axe: stack just past the centre, on the side away from it. Scythe: stand right around it, ahead-right as the Tyrant dashes in. Sword: group 2 stacks behind it on the right."
+        }
+      },
       "tolerance": 2.5,
       "skip": false
     },
@@ -80,9 +132,35 @@
         "to": 100.39,
         "line": 44
       },
-      "title": "After Sweeping Victory hits you",
-      "cue": "Sweeping Victory hits you",
-      "rule": "Read each weapon as the Tyrant dashes onto it. Axe: stack 2m from the centre on the side away from it. Scythe: take your protean spot 3.5m around it, MT straight ahead along the Tyrant's dash, then R1, H1, M1 round to the left and R2, H2, M2 round to the right, OT behind. Sword: light parties 8.5m from it, light party 1 back-left and light party 2 back-right of the dash.",
+      "title": "Assault Evolved: next weapon",
+      "cue": "The last weapon has hit",
+      "rule": "Go on to the next weapon clockwise and read it. Axe: stack just past the centre, on the side away from it. Scythe: protean spots right around it. Sword: two light party stacks behind it.",
+      "roles": {
+        "MainTank": {
+          "rule": "Go on to the next weapon clockwise. Axe: stack just past the centre, on the side away from it. Scythe: stand right around it, straight ahead of the dash as the Tyrant dashes in. Sword: group 1 stacks behind it on the left."
+        },
+        "OffTank": {
+          "rule": "Go on to the next weapon clockwise. Axe: stack just past the centre, on the side away from it. Scythe: stand right around it, behind as the Tyrant dashes in. Sword: group 2 stacks behind it on the right."
+        },
+        "RegenHealer": {
+          "rule": "Go on to the next weapon clockwise. Axe: stack just past the centre, on the side away from it. Scythe: stand right around it, left as the Tyrant dashes in. Sword: group 1 stacks behind it on the left."
+        },
+        "ShieldHealer": {
+          "rule": "Go on to the next weapon clockwise. Axe: stack just past the centre, on the side away from it. Scythe: stand right around it, right as the Tyrant dashes in. Sword: group 2 stacks behind it on the right."
+        },
+        "MeleeDpsA": {
+          "rule": "Go on to the next weapon clockwise. Axe: stack just past the centre, on the side away from it. Scythe: stand right around it, behind-left as the Tyrant dashes in. Sword: group 1 stacks behind it on the left."
+        },
+        "MeleeDpsB": {
+          "rule": "Go on to the next weapon clockwise. Axe: stack just past the centre, on the side away from it. Scythe: stand right around it, behind-right as the Tyrant dashes in. Sword: group 2 stacks behind it on the right."
+        },
+        "PhysRangedDps": {
+          "rule": "Go on to the next weapon clockwise. Axe: stack just past the centre, on the side away from it. Scythe: stand right around it, ahead-left as the Tyrant dashes in. Sword: group 1 stacks behind it on the left."
+        },
+        "CasterDps": {
+          "rule": "Go on to the next weapon clockwise. Axe: stack just past the centre, on the side away from it. Scythe: stand right around it, ahead-right as the Tyrant dashes in. Sword: group 2 stacks behind it on the right."
+        }
+      },
       "tolerance": 2.5,
       "skip": false
     },
@@ -93,9 +171,9 @@
         "to": 105.46001,
         "line": 52
       },
-      "title": "After Void Stardust cast starts",
-      "cue": "Void Stardust cast starts",
-      "rule": "Stand near waymark A, 7m north of the centre.",
+      "title": "Void Stardust: first bait",
+      "cue": "Void Stardust",
+      "rule": "Everyone stacks for three baits, each lands where you stand. The first time start 7m north of the boss. After the second set of weapons start 7m behind the boss, as seen from their last dash.",
       "tolerance": 1.5,
       "skip": false
     },
@@ -106,9 +184,9 @@
         "to": 107.61,
         "line": 53
       },
-      "title": "After Cometite cast starts",
-      "cue": "Cometite cast starts",
-      "rule": "Stand near waymark B, 7m east of the centre.",
+      "title": "Second bait, quarter turn clockwise",
+      "cue": "The first Cometite circles appear",
+      "rule": "Move together a quarter turn clockwise around the boss, out of the circles.",
       "tolerance": 1.5,
       "skip": false
     },
@@ -119,9 +197,9 @@
         "to": 109.61,
         "line": 54
       },
-      "title": "After Cometite cast starts",
-      "cue": "Cometite cast starts",
-      "rule": "Stand near waymark C, 7m south of the centre.",
+      "title": "Third bait, quarter turn clockwise",
+      "cue": "The second Cometite circles appear",
+      "rule": "Move together another quarter turn clockwise.",
       "tolerance": 1.5,
       "skip": false
     },
@@ -132,9 +210,9 @@
         "to": 112.61,
         "line": 55
       },
-      "title": "After a marker lands on you",
-      "cue": "A marker lands on you",
-      "rule": "Get ready for the Void Stardust finish while staying 7.5m clear of the last Cometite puddle. Comet spreads: spread like the axe Raw Steel (tanks at north-west and north-east of the boss, melee at her back corners, healers and ranged far out), turned to face away from the boss. Crushing Comet: stack 7m from the boss one more quarter-turn along.",
+      "title": "Read the finish: stack or spread",
+      "cue": "One stack marker, or a marker on everyone",
+      "rule": "Get out of the last circles first. Stack marker: one more quarter turn together. Spread markers: tanks and melee stay close, one on each corner of the boss, healers and ranged run far out.",
       "tolerance": 2,
       "skip": false
     },
@@ -145,9 +223,9 @@
         "to": 114.61,
         "line": 56
       },
-      "title": "After a marker lands on you",
-      "cue": "A marker lands on you",
-      "rule": "Comet spreads: spread like the axe Raw Steel (tanks at north-west and north-east of the boss, melee at her back corners, healers and ranged far out), turned to face away from the boss. Crushing Comet: stack 7m from the boss one more quarter-turn along.",
+      "title": "Take your final spot",
+      "cue": "The last Cometite hits",
+      "rule": "Stack marker: stack 7m from the boss, one quarter turn past the last bait. Spread markers: tanks and melee close to the boss, one on each corner, healers and ranged far out.",
       "tolerance": 2,
       "skip": false
     },
@@ -157,9 +235,9 @@
         "time": 116.86,
         "line": 58
       },
-      "title": "After Crushing Comet hits you",
-      "cue": "Crushing Comet hits you",
-      "rule": "Stand at the centre.",
+      "title": "Back to the middle",
+      "cue": "The comet has hit",
+      "rule": "Stack in the centre for Crown of Arcadia.",
       "tolerance": 1.5,
       "skip": false
     }
@@ -170,8 +248,8 @@
       "CasterDps": "dps4",
       "MainTank": "tank1",
       "OffTank": "tank2",
-      "ShieldHealer": "healer1",
-      "RegenHealer": "healer2",
+      "RegenHealer": "healer1",
+      "ShieldHealer": "healer2",
       "MeleeDpsA": "dps1",
       "MeleeDpsB": "dps2",
       "PhysRangedDps": "dps3"
@@ -179,18 +257,51 @@
     "steps": {
       "M11sOpenerAi@15.74": 0,
       "M11sOpenerAi@15.74|AxeTrophyFirst=false": 1,
-      "M11sOpenerAi@25.59": 0,
-      "M11sOpenerAi@25.59|AxeTrophyFirst=false": 1,
-      "M11sOpenerAi@42.92-90.06": 2,
-      "M11sOpenerAi@50.27-100.39": 3,
+      "M11sOpenerAi@42.92-90.06|Weapons=[[Axe,Scythe,Sword],[Axe,Scythe,Sword]]": 2,
+      "M11sOpenerAi@42.92-90.06|Weapons=[[Axe,Scythe,Sword],[Axe,Sword,Scythe]]": 2,
+      "M11sOpenerAi@42.92-90.06|Weapons=[[Axe,Scythe,Sword],[Scythe,Axe,Sword]]": 2,
+      "M11sOpenerAi@42.92-90.06|Weapons=[[Axe,Scythe,Sword],[Scythe,Sword,Axe]]": 2,
+      "M11sOpenerAi@42.92-90.06|Weapons=[[Axe,Scythe,Sword],[Sword,Axe,Scythe]]": 2,
+      "M11sOpenerAi@42.92-90.06|Weapons=[[Axe,Scythe,Sword],[Sword,Scythe,Axe]]": 2,
+      "M11sOpenerAi@42.92-90.06|Weapons=[[Axe,Sword,Scythe],[Axe,Scythe,Sword]]": 2,
+      "M11sOpenerAi@42.92-90.06|Weapons=[[Axe,Sword,Scythe],[Axe,Sword,Scythe]]": 2,
+      "M11sOpenerAi@42.92-90.06|Weapons=[[Axe,Sword,Scythe],[Scythe,Axe,Sword]]": 2,
+      "M11sOpenerAi@42.92-90.06|Weapons=[[Axe,Sword,Scythe],[Scythe,Sword,Axe]]": 2,
+      "M11sOpenerAi@42.92-90.06|Weapons=[[Axe,Sword,Scythe],[Sword,Axe,Scythe]]": 2,
+      "M11sOpenerAi@42.92-90.06|Weapons=[[Axe,Sword,Scythe],[Sword,Scythe,Axe]]": 2,
+      "M11sOpenerAi@42.92-90.06|Weapons=[[Scythe,Axe,Sword],[Axe,Scythe,Sword]]": 4,
+      "M11sOpenerAi@42.92-90.06|Weapons=[[Scythe,Axe,Sword],[Axe,Sword,Scythe]]": 4,
+      "M11sOpenerAi@42.92-90.06|Weapons=[[Scythe,Axe,Sword],[Scythe,Axe,Sword]]": 4,
+      "M11sOpenerAi@42.92-90.06|Weapons=[[Scythe,Axe,Sword],[Scythe,Sword,Axe]]": 4,
+      "M11sOpenerAi@42.92-90.06|Weapons=[[Scythe,Axe,Sword],[Sword,Axe,Scythe]]": 4,
+      "M11sOpenerAi@42.92-90.06|Weapons=[[Scythe,Axe,Sword],[Sword,Scythe,Axe]]": 4,
+      "M11sOpenerAi@42.92-90.06|Weapons=[[Scythe,Sword,Axe],[Axe,Scythe,Sword]]": 4,
+      "M11sOpenerAi@42.92-90.06|Weapons=[[Scythe,Sword,Axe],[Axe,Sword,Scythe]]": 4,
+      "M11sOpenerAi@42.92-90.06|Weapons=[[Scythe,Sword,Axe],[Scythe,Axe,Sword]]": 4,
+      "M11sOpenerAi@42.92-90.06|Weapons=[[Scythe,Sword,Axe],[Scythe,Sword,Axe]]": 4,
+      "M11sOpenerAi@42.92-90.06|Weapons=[[Scythe,Sword,Axe],[Sword,Axe,Scythe]]": 4,
+      "M11sOpenerAi@42.92-90.06|Weapons=[[Scythe,Sword,Axe],[Sword,Scythe,Axe]]": 4,
+      "M11sOpenerAi@42.92-90.06|Weapons=[[Sword,Axe,Scythe],[Axe,Scythe,Sword]]": 3,
+      "M11sOpenerAi@42.92-90.06|Weapons=[[Sword,Axe,Scythe],[Axe,Sword,Scythe]]": 3,
+      "M11sOpenerAi@42.92-90.06|Weapons=[[Sword,Axe,Scythe],[Scythe,Axe,Sword]]": 3,
+      "M11sOpenerAi@42.92-90.06|Weapons=[[Sword,Axe,Scythe],[Scythe,Sword,Axe]]": 3,
+      "M11sOpenerAi@42.92-90.06|Weapons=[[Sword,Axe,Scythe],[Sword,Axe,Scythe]]": 3,
+      "M11sOpenerAi@42.92-90.06|Weapons=[[Sword,Axe,Scythe],[Sword,Scythe,Axe]]": 3,
+      "M11sOpenerAi@42.92-90.06|Weapons=[[Sword,Scythe,Axe],[Axe,Scythe,Sword]]": 3,
+      "M11sOpenerAi@42.92-90.06|Weapons=[[Sword,Scythe,Axe],[Axe,Sword,Scythe]]": 3,
+      "M11sOpenerAi@42.92-90.06|Weapons=[[Sword,Scythe,Axe],[Scythe,Axe,Sword]]": 3,
+      "M11sOpenerAi@42.92-90.06|Weapons=[[Sword,Scythe,Axe],[Scythe,Sword,Axe]]": 3,
+      "M11sOpenerAi@42.92-90.06|Weapons=[[Sword,Scythe,Axe],[Sword,Axe,Scythe]]": 3,
+      "M11sOpenerAi@42.92-90.06|Weapons=[[Sword,Scythe,Axe],[Sword,Scythe,Axe]]": 3,
       "M11sOpenerAi@75.83-105.46": 5,
-      "M11sOpenerAi@116.86": 5
+      "M11sOpenerAi@81-107.61": 5,
+      "M11sOpenerAi@83-109.61": 5,
+      "M11sOpenerAi@86-112.61": 5,
+      "M11sOpenerAi@88.01-114.61": 5
     },
-    "exampleSeed": 3,
-    "residual": 7.32,
-    "pages": [
-      4
-    ]
+    "exampleSeed": 10,
+    "residual": 7.7,
+    "pages": [0, 1, 2, 3, 4, 5]
   },
   "draft": true
 }

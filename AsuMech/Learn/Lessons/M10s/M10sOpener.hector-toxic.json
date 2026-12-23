@@ -18,15 +18,15 @@
         "time": 0.3,
         "line": 49
       },
-      "title": "After Red Hot appears",
-      "cue": "Red Hot appears",
-      "rule": "Go to 9m north of the centre.",
+      "title": "Hot Impact: tanks share the buster",
+      "cue": "Red Hot walks to the middle",
+      "rule": "The party waits 9m north so that only the tanks are hit.",
       "roles": {
         "MainTank": {
-          "rule": "Go to 2m south of the centre."
+          "rule": "Both tanks stack just south of the centre to share the tankbuster."
         },
         "OffTank": {
-          "rule": "Go to 2m south of the centre."
+          "rule": "Both tanks stack just south of the centre to share the tankbuster."
         }
       },
       "tolerance": 2,
@@ -38,9 +38,9 @@
         "time": 21.4,
         "line": 50
       },
-      "title": "After Directional Disregard on Red Hot",
-      "cue": "Directional Disregard on Red Hot",
-      "rule": "Red Hot leaps to a wall: gather 7m from the centre towards her, a little to your right as you face her.",
+      "title": "Flame Floater: gather in front of Red Hot",
+      "cue": "Red Hot jumps to a wall",
+      "rule": "Stack 7m from the centre towards Red Hot. Four players will get a number and a tether, in order.",
       "tolerance": 2,
       "skip": false
     },
@@ -51,9 +51,9 @@
         "to": 29.09,
         "line": 54
       },
-      "title": "After a tether lands on you",
-      "cue": "A tether lands on you",
-      "rule": "With a Flame Floater number, go to your spot as your tether appears: 1 in the corner on Red Hot's wall to your left as you face her, 2 at the middle of that left-hand wall, 3 just inside the left corner, 4 on Red Hot's wall a few metres right of her.",
+      "title": "Take your Flame Floater spot",
+      "cue": "A number and a tether on you",
+      "rule": "Facing Red Hot's wall: 1 goes to the left corner, 2 to the middle of the left wall, 3 just inside the left corner, 4 on Red Hot's own wall, a few metres to the right. The charge kills anyone close to where it starts, so go all the way.",
       "tolerance": 2.5,
       "skip": false
     },
@@ -64,9 +64,9 @@
         "to": 39.98,
         "line": 55
       },
-      "title": "After Flame Floater hits you",
-      "cue": "Flame Floater hits you",
-      "rule": "Once your charge goes off, come back to the group spot 7m towards Red Hot; number 3 first steps out of the corner, 10m in along the left side.",
+      "title": "Back to the group after your charge",
+      "cue": "The charge hits you",
+      "rule": "Return to the group 7m from the centre towards Red Hot. Number 3 first steps out of the corner along the left side, then joins.",
       "tolerance": 2.5,
       "skip": false
     },
@@ -76,9 +76,9 @@
         "time": 37.82,
         "line": 57
       },
-      "title": "After Flame Floater hits you",
-      "cue": "Flame Floater hits you",
-      "rule": "Flame Floater 3: come back to the group spot 7m towards Red Hot.",
+      "title": "Number 3 joins the group",
+      "cue": "You are out of the corner",
+      "rule": "Return to the group 7m from the centre towards Red Hot.",
       "tolerance": 2,
       "skip": false
     },
@@ -88,9 +88,35 @@
         "time": 41.38,
         "line": 58
       },
-      "title": "After Flame Floater hits you",
-      "cue": "Flame Floater hits you",
-      "rule": "Spread for Alley-oop Inferno along the fire trail, starting near Red Hot on her right and curving round to the far side: H2, OT, M2, M1, MT, H1, R2, R1.",
+      "title": "Alley-oop Inferno: line up the puddles",
+      "cue": "The last charge hits",
+      "rule": "Keep the puddles near the walls, in a line along the fire trail, starting on Red Hot's wall and curving round the left corner to the far side. The order is H2, OT, M2, M1, MT, H1, R2, R1.",
+      "roles": {
+        "MainTank": {
+          "rule": "Keep the puddles near the walls, in a line along the fire trail. You are fifth, just after the corner."
+        },
+        "OffTank": {
+          "rule": "Keep the puddles near the walls, in a line along the fire trail. You are second, straight out from Red Hot's wall."
+        },
+        "RegenHealer": {
+          "rule": "Keep the puddles near the walls, in a line along the fire trail. You are sixth, on the far side of the corner."
+        },
+        "ShieldHealer": {
+          "rule": "Keep the puddles near the walls, in a line along the fire trail. You are first in line, on Red Hot's wall to their right."
+        },
+        "MeleeDpsA": {
+          "rule": "Keep the puddles near the walls, in a line along the fire trail. You are fourth, at the corner."
+        },
+        "MeleeDpsB": {
+          "rule": "Keep the puddles near the walls, in a line along the fire trail. You are third, just before the corner."
+        },
+        "PhysRangedDps": {
+          "rule": "Keep the puddles near the walls, in a line along the fire trail. You are last, at the far end of the line."
+        },
+        "CasterDps": {
+          "rule": "Keep the puddles near the walls, in a line along the fire trail. You are seventh, far along the side wall."
+        }
+      },
       "tolerance": 2,
       "skip": false
     },
@@ -100,9 +126,9 @@
         "time": 53.2,
         "line": 59
       },
-      "title": "After Alley-oop Inferno hits you",
-      "cue": "Alley-oop Inferno hits you",
-      "rule": "Stack about 7m from the centre, between Red Hot and the left-hand wall, to bait Cutback Blaze.",
+      "title": "Cutback Blaze: bait between boss and fire",
+      "cue": "The spreads drop their puddles",
+      "rule": "Stack tight between Red Hot and the fire in the corner. Cutback Blaze spares only the narrow slice towards the closest player, so nobody moves until it hits.",
       "tolerance": 2,
       "skip": false
     },
@@ -112,9 +138,9 @@
         "time": 63.41,
         "line": 60
       },
-      "title": "After Cutback Blaze resolves",
-      "cue": "Cutback Blaze resolves",
-      "rule": "Stand at the centre.",
+      "title": "Cross behind Red Hot",
+      "cue": "Cutback Blaze hits",
+      "rule": "The slice you stood in burns next. Run to the other side of Red Hot and stack for Pyrotation, a few metres from the boss.",
       "tolerance": 1.5,
       "skip": false
     },
@@ -125,9 +151,9 @@
         "to": 73.729996,
         "line": 64
       },
-      "title": "After Pyrotation hits you",
-      "cue": "Pyrotation hits you",
-      "rule": "Pyrotation stacks on a healer three times: after each hit, move together 5 to 6m past the puddle it left, keeping the same direction, clear of every puddle and of the burning Cutback slice.",
+      "title": "Pyrotation: move after each hit",
+      "cue": "A Pyrotation hit lands",
+      "rule": "Three shared hits on a healer, each leaves a puddle. After each one move together 5 to 6m further in the same direction, off the puddle and out of the fire.",
       "tolerance": 2,
       "skip": false
     },
@@ -137,9 +163,9 @@
         "time": 83.16,
         "line": 68
       },
-      "title": "After Divers' Dare resolves",
-      "cue": "Divers' Dare resolves",
-      "rule": "Stand at the centre.",
+      "title": "Back to the middle",
+      "cue": "Divers' Dare has hit and the fire fades",
+      "rule": "Return to the centre.",
       "tolerance": 1.5,
       "skip": false
     }
@@ -152,15 +178,23 @@
       "OffTank": "tank2",
       "RegenHealer": "healer1",
       "ShieldHealer": "healer2",
-      "MeleeDpsB": "dps1",
-      "MeleeDpsA": "dps2",
+      "MeleeDpsA": "dps1",
+      "MeleeDpsB": "dps2",
       "PhysRangedDps": "dps3"
     },
     "steps": {
-      "M10sOpenerAi@83.16": 3
+      "M10sOpenerAi@21.4": 0,
+      "M10sOpenerAi@23.07-29.09": 0,
+      "M10sOpenerAi@30.27-39.98": 0,
+      "M10sOpenerAi@37.82": 0,
+      "M10sOpenerAi@41.38": 1,
+      "M10sOpenerAi@53.2": 2,
+      "M10sOpenerAi@63.41": 3,
+      "M10sOpenerAi@69.7-73.73": 3
     },
-    "exampleSeed": 1,
-    "residual": 1.8
+    "exampleSeed": 8,
+    "residual": 6.3,
+    "pages": [0, 1, 2, 3]
   },
   "draft": true
 }

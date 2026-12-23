@@ -18,9 +18,17 @@
         "time": 0.5,
         "line": 33
       },
-      "title": "After Vamp Fatale appears",
-      "cue": "Vamp Fatale appears",
-      "rule": "Go to 2m south of the centre.",
+      "title": "Flails and Doornail, three rounds",
+      "cue": "Sadistic Screech, the arena becomes a corridor",
+      "rule": "Start just south of the centre. Three rounds follow: dodge the saws, stay out of the red circle, then kill the Doornail that appears in it before the next round goes off. Its puddle keeps growing.",
+      "roles": {
+        "MainTank": {
+          "rule": "Start just south of the centre. Three rounds follow: each time soak the north tower while dodging the saws, then break the flail it leaves. The party handles the Doornail."
+        },
+        "OffTank": {
+          "rule": "Start just south of the centre. Three rounds follow: each time soak the south tower while dodging the saws, then break the flail it leaves. The party handles the Doornail."
+        }
+      },
       "tolerance": 1.5,
       "skip": false
     }
@@ -38,10 +46,11 @@
       "PhysRangedDps": "dps3"
     },
     "steps": {
-      "M9sFlailsAi@0.5": 3
+      "M9sFlailsAi@0.5": 8
     },
     "exampleSeed": 1,
-    "residual": 3.3
+    "residual": 4.0,
+    "pages": [8, 9]
   },
   "draft": true
 }

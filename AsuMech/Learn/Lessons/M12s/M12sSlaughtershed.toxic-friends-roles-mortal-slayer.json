@@ -166,5 +166,28 @@
       "cue": "The second arm lands"
     }
   ],
+  "toolbox": {
+    "planId": "m1AMDbG_jxkgkPRc+KbxeCHoPkzWbt_HB",
+    "roleMap": {
+      "MainTank": "tank1",
+      "OffTank": "tank2",
+      "RegenHealer": "healer1",
+      "ShieldHealer": "healer2",
+      "MeleeDpsA": "dps1",
+      "MeleeDpsB": "dps2",
+      "PhysRangedDps": "dps3",
+      "CasterDps": "dps4"
+    },
+    "steps": {
+      "M12sSlaughtershedAi@4.81": 40,
+      "M12sSlaughtershedAi@15.65-21.67": 41,
+      "M12sSlaughtershedAi@44.29-102.12": 31,
+      "M12sSlaughtershedAi@51.55-109.38": 32,
+      "M12sSlaughtershedAi@62.57-120.4": 30
+    },
+    "exampleSeed": 2,
+    "residual": 6.2,
+    "pages": [30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44]
+  },
   "draft": true
 }
