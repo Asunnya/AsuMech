@@ -93,7 +93,7 @@
       },
       "title": "Towers and Powder Mark",
       "cue": "Burnt Strike cast and towers appear",
-      "rule": "Towers appear on one edge. H1 takes the north tower, R2 the middle, H2 the south; M1, then M2, then R1 fill the towers still missing players, north first. Lightning Burnt Strike: stand in your tower, clear of the wide line. Fire Burnt Strike: wait 7m in from your tower to get knocked into it.",
+      "rule": "Towers appear on one edge. H1 takes the north tower, R2 the middle, H2 the south; M1, then M2, then R1 fill the towers still missing players, north first. Lightning Burnt Strike: stand in your tower, clear of the wide line. Fire Burnt Strike: wait about 7m from the centre, level with your tower; the knockback will carry you in.",
       "roles": {
         "MainTank": {
           "rule": "Go to the side away from the towers, north, apart from everyone: the Powder Mark on the OT also hits the nearest player."

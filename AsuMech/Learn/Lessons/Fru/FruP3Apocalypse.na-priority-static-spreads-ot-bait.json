@@ -76,7 +76,7 @@
       },
       "title": "Static spreads for Dark Eruption",
       "cue": "The Apocalypse lights start turning",
-      "rule": "Read the first lit spoke and which way the lights turn, then spread on the line they reach fourth: supports on its west end (north end if it runs north-south), DPS on the other. Healers and ranged at the wall, tanks and melee halfway, the second of them one spoke back toward the first lights.",
+      "rule": "Find the first pair of lights and go one direction from them against the way they turn: that line is safe. Supports take its west end (north if it runs north-south), DPS the other. Healers and ranged stand at the wall a little either side of it, H1 and R1 clockwise. The two halfway out split between the safe line and the next direction, again against the turn: MT and M1 take the clockwise one of the two.",
       "tolerance": 2.5,
       "skip": false
     },
@@ -112,7 +112,7 @@
       },
       "title": "OT baits Darkest Dance",
       "cue": "Darkest Dance cast starts",
-      "rule": "OT: head out on the line one spoke back from the stack line, on your group\u0027s end, ready to be the farthest player.",
+      "rule": "OT: head out on your group's end, one direction further against the lights' turn than the safe line, ready to be the farthest player.",
       "tolerance": 2.5,
       "skip": false
     },
@@ -148,7 +148,7 @@
       },
       "title": "Stack against Gaia",
       "cue": "Darkest Dance hits the OT",
-      "rule": "Gaia lands next to the OT: everyone runs to her and stacks tight on her centre side, supports and DPS slightly apart.",
+      "rule": "Gaia lands next to the OT: everyone runs to her and stacks tight on her centre side, supports a step left and DPS a step right as you face her, so the knockback sends each group its own way.",
       "tolerance": 2.5,
       "skip": false
     },
@@ -158,9 +158,9 @@
         "time": 48.4,
         "line": 47
       },
-      "title": "Split for the last Dark Water",
-      "cue": "Darkest Dance knockback cast starts",
-      "rule": "Spread into your two groups either side of Gaia, about 4 m apart on her centre side, ready for the knockback and the last Dark Water stacks.",
+      "title": "Back in for the last Dark Water",
+      "cue": "Darkest Dance knocks everyone back",
+      "rule": "Run back to Gaia after the knockback and stack in your two groups on her centre side, 4 m either side of her: facing her, supports left and DPS right, counting any swap.",
       "tolerance": 2.5,
       "skip": false
     }
@@ -168,19 +168,28 @@
   "toolbox": {
     "planId": "gU44027CtpmKs-sC",
     "roleMap": {
+      "CasterDps": "dps4",
+      "MainTank": "tank1",
+      "OffTank": "tank2",
       "RegenHealer": "healer1",
       "ShieldHealer": "healer2",
       "MeleeDpsA": "dps1",
       "MeleeDpsB": "dps2",
-      "PhysRangedDps": "dps3",
-      "CasterDps": "dps4"
+      "PhysRangedDps": "dps3"
     },
     "steps": {
       "FruP3ApocalypseAi@2.2": 0,
+      "FruP3ApocalypseAi@16.9": 2,
       "FruP3ApocalypseAi@20.2": 4,
+      "FruP3ApocalypseAi@22.85": 6,
+      "FruP3ApocalypseAi@24.85": 7,
       "FruP3ApocalypseAi@28": 8,
+      "FruP3ApocalypseAi@36.05": 10,
       "FruP3ApocalypseAi@37": 11,
-      "FruP3ApocalypseAi@42": 13
+      "FruP3ApocalypseAi@41.7": 12,
+      "FruP3ApocalypseAi@42": 13,
+      "FruP3ApocalypseAi@45.15": 14,
+      "FruP3ApocalypseAi@48.4": 16
     },
     "exampleSeed": 1,
     "example": {
@@ -188,7 +197,8 @@
       "Clockwise": "true",
       "WaterDurations": "[1,3,1,2,3,2,0,0]"
     },
-    "residual": 2.2579553
+    "residual": 4.0,
+    "pages": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]
   },
   "draft": true
 }

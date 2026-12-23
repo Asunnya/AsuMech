@@ -68,7 +68,7 @@
       },
       "title": "Out of both Burnt Strikes",
       "cue": "Turn of the Heavens and the west Burnt Strike cast",
-      "rule": "Run to the half where the halos don't match Turn of the Heavens' element (fire cast: the levin side), and stay north or south of the west Burnt Strike line on the half your clock spot was: MT, H1, R1, R2 north; OT, H2, M1, M2 south.",
+      "rule": "Run to the half where the halos don't match Turn of the Heavens' element (fire cast: the lightning side; lightning cast: the fire side), and stay north or south of the west Burnt Strike line on the half your clock spot was: MT, H1, R1, R2 north; OT, H2, M1, M2 south.",
       "tolerance": 2.0,
       "skip": false
     },
@@ -90,9 +90,9 @@
         "time": 24.75,
         "line": 34
       },
-      "title": "Hug the north line",
+      "title": "Step in for Blastburn",
       "cue": "North Burnt Strike goes off",
-      "rule": "Right after the north Burnt Strike line goes off, step in next to where it hit on the safe side, so Blastburn only pushes you a few metres into the safe half.",
+      "rule": "As soon as the north-south Burnt Strike line goes off, step in right beside it on the safe side, so Blastburn only pushes you a few metres into the safe half.",
       "tolerance": 1.5,
       "skip": false
     },

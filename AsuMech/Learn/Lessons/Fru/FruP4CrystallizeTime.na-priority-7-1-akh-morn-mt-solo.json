@@ -62,9 +62,9 @@
         "time": 28.5,
         "line": 67
       },
-      "title": "Aeros into the south circle",
+      "title": "Aeros step in to the dragon heads",
       "cue": "The second hourglasses explode",
-      "rule": "Both Aeros step in to the south circle to meet their dragon heads; the red Ice on the south-purple side moves up to the north corner on its side.",
+      "rule": "Both Aeros step in from the south wall, one either side of C, to meet their dragon heads; the red Ice on the south-purple side moves up to the north corner on its side.",
       "tolerance": 2.5,
       "skip": false
     },
@@ -86,9 +86,9 @@
         "time": 30.566372,
         "line": 199
       },
-      "title": "Aero: back to the south circle",
+      "title": "Aero: run due south",
       "cue": "Your dragon head pops on you",
-      "rule": "Aero: as soon as your dragon head pops on you, run back to the south circle.",
+      "rule": "Aero: as soon as your dragon head pops on you, run to the south edge behind C, clear of the last hourglasses.",
       "tolerance": 1.5,
       "skip": false
     },
@@ -171,7 +171,7 @@
       },
       "title": "Place Return at the corner waymark",
       "cue": "The last exaline passes",
-      "rule": "Split into light parties on the corner waymark: group 1 (MT, H1, M1, R1) on the left and group 2 on the right as you face the wall, tanks a few steps further out than their group. Hold still while Return saves your spot.",
+      "rule": "Split into light parties on the corner waymark: group 1 (MT, H1, M1, R1) on the left and group 2 on the right as you face the wall, tanks a step further out than their group. Hold still while Return saves your spot.",
       "tolerance": 2.0,
       "skip": false
     },
@@ -183,7 +183,7 @@
       },
       "title": "Akh Morn: MT solo, party stacks",
       "cue": "Hallowed Wings resolves",
-      "rule": "7-1 Akh Morn: everyone stacks in the middle while the MT takes his share alone about 9 m west.",
+      "rule": "7-1 Akh Morn: everyone stacks in the middle while the MT takes their share alone about 9 m west.",
       "roles": {
         "MainTank": {
           "rule": "Take Akh Morn alone about 9 m west of the middle, away from the party stack."

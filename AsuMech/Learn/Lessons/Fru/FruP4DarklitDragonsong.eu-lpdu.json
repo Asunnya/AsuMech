@@ -50,9 +50,9 @@
         "time": 24.2,
         "line": 37
       },
-      "title": "Chains: take your corner",
+      "title": "Chains: take your tower",
       "cue": "Refulgent Chain links four players",
-      "rule": "Chained: the healer goes north-west and the chained player not linked to the healer goes north-east, about 8 m out; of the two linked to the healer, the one earlier in MT, OT, M1, M2, R1, R2 order goes south-west and the other south-east. Free: the healer goes west just north of the middle and the tank west just south of it; the free DPS go east, the one earlier in that order south-east, the other north-east.",
+      "rule": "Chained: the healer goes to the north tower, west side, with the chained player not linked to them on its east side. The two linked to the healer go to the south tower, the one earlier in MT, OT, M1, M2, R1, R2 order west, the other east. Free: the healer goes west just north of the middle and the tank west just south of it; the free DPS go east, the one earlier in that order south-east, the other north-east.",
       "tolerance": 2.5,
       "skip": false
     },
@@ -64,7 +64,7 @@
       },
       "title": "One Dark Water north, one south",
       "cue": "The Path of Light cast starts",
-      "rule": "If both Dark Waters sit on the same half, the free player with water swaps with the other free player on their side (west: healer and tank; east: the two DPS), so one water is north and one south. Chained players then hold their corner to soak a tower; free players stay close to the boss for the cones.",
+      "rule": "If both Dark Waters sit on the same half, the free player with water swaps with the other free player on their side (west: healer and tank; east: the two DPS), so one water is north and one south. Chained players hold their tower; free players stay close to the boss for the cones.",
       "tolerance": 2.5,
       "skip": false
     },

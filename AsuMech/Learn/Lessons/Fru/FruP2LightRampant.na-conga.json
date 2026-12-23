@@ -14,9 +14,9 @@
         "time": 3,
         "line": 30
       },
-      "title": "Arc up: supports north, DPS south",
+      "title": "Line up: supports north, DPS south",
       "cue": "Light Rampant cast starts",
-      "rule": "Line up in an arc just inside the inner circle. Supports north, west to east H1, H2, MT, OT; DPS south, west to east R1, R2, M1, M2.",
+      "rule": "Stand in a ring 8m out. Supports take the north half, west to east H1, H2, MT, OT; DPS the south half, west to east R1, R2, M1, M2.",
       "tolerance": 2.0,
       "skip": false
     },
@@ -28,7 +28,7 @@
       },
       "title": "Puddle players to the east and west walls",
       "cue": "Purple AoE marker on you",
-      "rule": "If you have the purple puddle marker, go to the wall. Of the two puddle players, the one earlier in R1, H1, R2, H2, M1, MT, M2, OT takes the west wall, the other the east wall.",
+      "rule": "If you have the purple puddle marker, go to the wall. Of the two puddle players, the one earlier in R1, H1, R2, H2, M1, MT, M2, OT takes the west wall, the other the east wall. The toolbox sends these two north and south instead; everyone else plays the same.",
       "tolerance": 2.5,
       "skip": false
     },
@@ -52,7 +52,7 @@
       },
       "title": "Cross into the towers",
       "cue": "Hexagon formed, towers appear at the wall",
-      "rule": "Make the star: north and south swap, north-east and north-west swap, south-east and south-west keep their side. Run out and stand in the tower on your new spoke.",
+      "rule": "Make the star: north and south swap, north-east and north-west swap, south-east and south-west keep their side. Run out and stand in the tower at your new spot.",
       "tolerance": 1.5,
       "skip": false
     },
@@ -149,7 +149,7 @@
       },
       "title": "Banish spreads or pairs",
       "cue": "Banish III cast starts",
-      "rule": "Four orbs: spread to your clock spot about 8m out, MT north, OT east, H2 south, H1 west, R1 north-west, R2 north-east, M2 south-east, M1 south-west. One orb: DPS keep their intercard and each support joins one: MT with R1, OT with R2, H1 with M1, H2 with M2.",
+      "rule": "Four orbs: spread to your clock spot about 8m out, MT north, OT east, H2 south, H1 west, R1 north-west, R2 north-east, M2 south-east, M1 south-west. One orb: pairs. DPS keep their intercardinal and a support joins each: MT with R1, OT with R2, H1 with M1, H2 with M2.",
       "tolerance": 2.5,
       "skip": false
     },
@@ -180,10 +180,25 @@
     },
     "steps": {
       "FruP2LightRampantAi@3": 0,
-      "FruP2LightRampantAi@37.15": 9
+      "FruP2LightRampantAi@10.75": 1,
+      "FruP2LightRampantAi@12.3": 4,
+      "FruP2LightRampantAi@19.1": 5,
+      "FruP2LightRampantAi@23.3": 6,
+      "FruP2LightRampantAi@25.05": 6,
+      "FruP2LightRampantAi@27.2": 7,
+      "FruP2LightRampantAi@30.15": 8,
+      "FruP2LightRampantAi@33.85": 10,
+      "FruP2LightRampantAi@33.85|Pairs=true": 9,
+      "FruP2LightRampantAi@37.15": 11
     },
     "exampleSeed": 1,
-    "residual": 2.3
+    "example": {
+      "NorthOrbsFirst": "true",
+      "Pairs": "false",
+      "Duty": "[(OffTank,Bait),(ShieldHealer,Bait)]"
+    },
+    "residual": 5.0,
+    "pages": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
   },
   "draft": true
 }

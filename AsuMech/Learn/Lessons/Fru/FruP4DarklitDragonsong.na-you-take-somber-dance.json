@@ -56,7 +56,7 @@
       },
       "title": "Chains make the bowtie",
       "cue": "Refulgent Chain links four players",
-      "rule": "Chained: healer north-west, tank north-east, the west DPS south-west and the east DPS south-east, about 8 m out; if the chains make a box the tank swaps with the east DPS, if an hourglass with the west DPS. Free: healer west and tank east just north of the middle, DPS south-west and south-east (ranged west, melee east; R2 or M1 takes west when the roles match).",
+      "rule": "Chained: the healer and the tank go to the north tower (healer west, tank east), the two DPS to the south one, keeping their west-east order. If the chains make a box the tank swaps with the east DPS, if an hourglass with the west DPS. Free: healer west and tank east just north of the middle, DPS south-west and south-east (ranged west, melee east; R2 or M1 takes west when the roles match).",
       "tolerance": 2.5,
       "skip": false
     },
@@ -68,7 +68,7 @@
       },
       "title": "One Dark Water north, one south",
       "cue": "The Path of Light cast starts",
-      "rule": "If both Dark Waters sit on the same half, the free player with water swaps straight across with the free player on the other half. Chained players then hold their corner to soak a tower; free players stay close to the boss for the cones.",
+      "rule": "If both Dark Waters sit on the same half, the free player with water swaps straight across with the free player on the other half. Chained players hold their tower; free players stay close to the boss for the cones.",
       "tolerance": 2.5,
       "skip": false
     },
@@ -80,7 +80,7 @@
       },
       "title": "Spread for Spirit Taker",
       "cue": "The Path of Light resolves",
-      "rule": "Chained players move out to their intercardinal; free supports go out on their side (the west one to the wall, the east one halfway); free DPS stay in, the east one under the boss. Keep clear of the crystal north.",
+      "rule": "Chained players move out to their intercardinal. Free players spread on an east-west line through the middle: the west support at the wall, the west DPS halfway, the east DPS under the boss, the east support halfway. Keep clear of the crystal north.",
       "tolerance": 2.5,
       "skip": false
     },
@@ -140,7 +140,7 @@
       },
       "title": "Akh Morn: MT solo, party stacks",
       "cue": "Somber Dance resolves",
-      "rule": "7-1 Akh Morn: everyone stacks in the middle while the MT takes his share alone about 9 m west.",
+      "rule": "7-1 Akh Morn: everyone stacks in the middle while the MT takes their share alone about 9 m west.",
       "roles": {
         "MainTank": {
           "rule": "Take Akh Morn alone about 9 m west of the middle, away from the party stack."
@@ -165,21 +165,39 @@
   "toolbox": {
     "planId": "pcrbL0iqrAYMKFV3",
     "roleMap": {
+      "CasterDps": "dps4",
       "MainTank": "tank1",
       "OffTank": "tank2",
       "RegenHealer": "healer1",
       "ShieldHealer": "healer2",
       "MeleeDpsA": "dps1",
       "MeleeDpsB": "dps2",
-      "PhysRangedDps": "dps3",
-      "CasterDps": "dps4"
+      "PhysRangedDps": "dps3"
     },
     "steps": {
       "FruP4DarklitDragonsongAi@6.65": 1,
+      "FruP4DarklitDragonsongAi@14.5": 2,
+      "FruP4DarklitDragonsongAi@24.2": 6,
+      "FruP4DarklitDragonsongAi@28.2": 7,
+      "FruP4DarklitDragonsongAi@33.1": 9,
+      "FruP4DarklitDragonsongAi@35.65": 10,
+      "FruP4DarklitDragonsongAi@40.6": 11,
+      "FruP4DarklitDragonsongAi@42.4": 11,
       "FruP4DarklitDragonsongAi@61.1": 14
     },
     "exampleSeed": 1,
-    "residual": 1.1910473
+    "example": {
+      "EastWing": "true",
+      "ChainedTank": "OffTank",
+      "ChainedHealer": "RegenHealer",
+      "DpsOrder": "[CasterDps,MeleeDpsA,PhysRangedDps,MeleeDpsB]",
+      "Shape": "1",
+      "TetherWaterIndex": "0",
+      "FreeWaterIndex": "0",
+      "SpiritTakerTarget": "CasterDps"
+    },
+    "residual": 3.6,
+    "pages": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 14]
   },
   "draft": true
 }

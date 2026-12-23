@@ -5,6 +5,10 @@
     {
       "label": "NAUR LesBin - Ultimate Relativity - G1 Adjust Role Quadrant, Buddy Swaps",
       "url": "https://docs.google.com/presentation/d/1ncHCSP8NUA_XlrdiRYVmHUgtuMiT_g0q_TpISp6KbyI/edit?usp=sharing"
+    },
+    {
+      "label": "Materia Raiding Ultimate Relativity raidplan (the waves match; who goes west or east follows another priority)",
+      "url": "https://raidplan.io/plan/oYnDQe4ZbVaoxA5r"
     }
   ],
   "steps": [
@@ -139,5 +143,36 @@
       "skip": false
     }
   ],
+  "toolbox": {
+    "planId": "oYnDQe4ZbVaoxA5r",
+    "roleMap": {
+      "CasterDps": "dps4",
+      "MainTank": "tank1",
+      "OffTank": "tank2",
+      "RegenHealer": "healer1",
+      "ShieldHealer": "healer2",
+      "MeleeDpsA": "dps1",
+      "MeleeDpsB": "dps2",
+      "PhysRangedDps": "dps3"
+    },
+    "steps": {
+      "FruP3UltimateRelativityAi@19.2": 7,
+      "FruP3UltimateRelativityAi@23.9": 8,
+      "FruP3UltimateRelativityAi@28.6": 9,
+      "FruP3UltimateRelativityAi@30.6": 9,
+      "FruP3UltimateRelativityAi@34": 10,
+      "FruP3UltimateRelativityAi@38.7": 11,
+      "FruP3UltimateRelativityAi@45": 12,
+      "FruP3UltimateRelativityAi@55.9": 14
+    },
+    "exampleSeed": 1,
+    "example": {
+      "North": "0",
+      "DpsIce": "true",
+      "Debuffs": "[(MainTank,MediumSupport),(OffTank,LongSupport),(RegenHealer,ShortSupport),(ShieldHealer,LongSupport),(MeleeDpsA,ShortDps),(MeleeDpsB,MediumDps),(PhysRangedDps,LongDps),(CasterDps,ShortDps)]"
+    },
+    "residual": 4.2,
+    "pages": [6, 7, 8, 9, 10, 11, 12, 13, 14]
+  },
   "draft": true
 }

@@ -16,7 +16,7 @@
       },
       "title": "Partner swap: take your bait spot",
       "cue": "Axe or Scythe Kick cast, Frigid Stone markers on four players",
-      "rule": "Your spot: MT north, OT east, H2 south, H1 west, R2 north-east, M2 south-east, M1 south-west, R1 north-west. Marked players go on the other kind of spot than the first ice circles (circles on cardinals: marked on intercards), unmarked on the same kind. If your spot is the wrong kind, swap with your partner: supports one spot counter-clockwise, DPS one spot clockwise. Axe Kick: get out past it, marked at the wall, unmarked just inside it. Scythe Kick: stay in, unmarked hugging the centre to bait the cones, marked 3m out.",
+      "rule": "Your spot: MT north, OT east, H2 south, H1 west, R2 north-east, M2 south-east, M1 south-west, R1 north-west. Marked players go on the other kind of spot than the first ice circles (circles on cardinals: marked on intercards), unmarked on the same kind. If your spot is the wrong kind, swap with your partner: supports one spot counter-clockwise, DPS one spot clockwise. Axe Kick: get out past it, marked at the wall, unmarked just inside them. Scythe Kick: stay in, unmarked hugging the centre to bait the cones, marked 3m out.",
       "tolerance": 2.5,
       "skip": false
     },
@@ -28,7 +28,7 @@
       },
       "title": "Drop the Frigid Stones",
       "cue": "The second ice circles appear",
-      "rule": "Stay on your spot. Marked: drop your stone where the strat puts it, at the wall after Axe Kick or 8m out after Scythe Kick, then come back in. Unmarked: after Axe Kick walk in to 4m as soon as the kick ends; after Scythe Kick stay at the centre.",
+      "rule": "Marked: after Axe Kick stay at the wall, after Scythe Kick step out to 8m, and hold until your stone goes off. Unmarked: after Axe Kick walk in to 4m as soon as the kick ends; after Scythe Kick stay hugging the centre.",
       "tolerance": 2.5,
       "skip": false
     },
@@ -77,7 +77,7 @@
       },
       "title": "Rotate away from the light clone",
       "cue": "Sinbound Holy hits your group",
-      "rule": "After each Sinbound Holy, move with your group half a spoke along the wall, away from the light clone inside the arena, so the next stack lands out of the puddle the last one left. If the clone sat on your landing end, both groups go clockwise.",
+      "rule": "After each Sinbound Holy, take a short step with your group along the wall (half the way to the next cardinal or intercardinal), away from the light clone inside the arena, so the next stack lands out of the last puddle. If the clone sits on your end or right across from it, go clockwise.",
       "tolerance": 2.5,
       "skip": false
     },
@@ -119,10 +119,31 @@
       "PhysRangedDps": "dps3"
     },
     "steps": {
-      "FruP2DiamondDustAi@23.35": 7
+      "FruP2DiamondDustAi@15.3": 9,
+      "FruP2DiamondDustAi@15.3|Axe=false&FirstIcicle=1": 7,
+      "FruP2DiamondDustAi@15.3|Axe=false&FirstIcicle=3": 7,
+      "FruP2DiamondDustAi@15.3|Axe=true&FirstIcicle=0": 1,
+      "FruP2DiamondDustAi@15.3|Axe=true&FirstIcicle=1": 4,
+      "FruP2DiamondDustAi@15.3|Axe=true&FirstIcicle=2": 2,
+      "FruP2DiamondDustAi@15.3|Axe=true&FirstIcicle=3": 3,
+      "FruP2DiamondDustAi@20.7": 10,
+      "FruP2DiamondDustAi@20.7|Axe=false&FirstIcicle=1": 8,
+      "FruP2DiamondDustAi@20.7|Axe=false&FirstIcicle=3": 8,
+      "FruP2DiamondDustAi@20.7|Axe=true": 5,
+      "FruP2DiamondDustAi@23.35": 11,
+      "FruP2DiamondDustAi@29.05": 13,
+      "FruP2DiamondDustAi@29.05|Axe=true": 12,
+      "FruP2DiamondDustAi@30.1": 13,
+      "FruP2DiamondDustAi@30.1|Axe=true": 12
     },
-    "exampleSeed": 2,
-    "residual": 2.3
+    "exampleSeed": 1,
+    "example": {
+      "FirstIcicle": "2",
+      "SupportsMarked": "true",
+      "Axe": "false"
+    },
+    "residual": 3.5,
+    "pages": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]
   },
   "draft": true
 }

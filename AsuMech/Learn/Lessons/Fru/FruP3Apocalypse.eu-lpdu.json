@@ -64,7 +64,7 @@
       },
       "title": "Spread for Dark Eruption on your line",
       "cue": "Spirit Taker cast starts",
-      "rule": "Read the first lit spoke and which way the lights turn: the line they reach fourth is the safe line. Supports take its end on a red or purple waymark (A, 1, D, 4), DPS the end on a yellow or blue waymark (B, 2, C, 3). Healers and ranged go to the wall a little either side of that end (H1 and R1 clockwise); tanks and melee stand halfway out, one on the safe line and one on the spoke back toward the first lights, MT and M1 on the clockwise one.",
+      "rule": "Find the first pair of lights and go one direction from them against the way they turn: that line is safe. Supports take its end on a red or purple waymark (A, 1, D, 4), DPS the end on a yellow or blue one (B, 2, C, 3). Healers and ranged stand at the wall a little either side of that end, H1 and R1 clockwise. The two halfway out split between the safe line and the next direction, again against the turn: MT and M1 take the clockwise one of the two.",
       "tolerance": 2.5,
       "skip": false
     },
@@ -124,7 +124,7 @@
       },
       "title": "MT baits Darkest Dance across",
       "cue": "The second Dark Water resolves",
-      "rule": "MT: run from the middle straight out to the wall on the far side, on the spoke one step back from the safe line toward the first lights, so Darkest Dance jumps to you.",
+      "rule": "MT: run from the middle straight out to the wall across from your group's end, one direction further against the lights' turn than the safe line, so Darkest Dance jumps to you.",
       "tolerance": 2.5,
       "skip": false
     },
@@ -136,7 +136,7 @@
       },
       "title": "Stack against Gaia",
       "cue": "Darkest Dance hits the MT",
-      "rule": "Gaia lands next to the MT: everyone runs to her and stacks tight on her centre side, supports and DPS slightly apart.",
+      "rule": "Gaia lands next to the MT: everyone runs to her and stacks tight on her centre side, supports a step left and DPS a step right as you face her, so the knockback sends each group its own way.",
       "tolerance": 2.5,
       "skip": false
     },
@@ -146,9 +146,9 @@
         "time": 48.4,
         "line": 61
       },
-      "title": "Split for the last Dark Water",
-      "cue": "Darkest Dance knockback cast starts",
-      "rule": "Spread into your two groups either side of Gaia, about 4 m apart on her centre side, ready for the knockback and the last Dark Water stacks.",
+      "title": "Back in for the last Dark Water",
+      "cue": "Darkest Dance knocks everyone back",
+      "rule": "Run back to Gaia after the knockback and stack in your two groups on her centre side, 4 m either side of her: facing her, supports left and DPS right, counting any swap.",
       "tolerance": 2.5,
       "skip": false
     }
