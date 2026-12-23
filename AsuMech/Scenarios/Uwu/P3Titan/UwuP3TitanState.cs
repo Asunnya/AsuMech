@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Numerics;
 using AsuMech.Core.Game.Party;
+using AsuMech.Multiplayer;
 
 using AsuMech.Scenarios;
 
@@ -43,6 +44,7 @@ public sealed class UwuP3TitanState
     public Vector3 TitanPosition { get; set; }
     public AwakenedLandslideCast? AwakenedLandslide { get; set; }
     public HashSet<PartyRole> Jailed { get; } = [];
+    public LivePlan LivePlan { get; private init; } = LivePlan.Own();
 
     public UwuP3TitanState(Rng rng, UwuP3TitanStateOverrides? overrides = null, PartyRole? player = null)
     {
@@ -52,8 +54,8 @@ public sealed class UwuP3TitanState
         var everyone = Enum.GetValues<PartyRole>();
         var gaolable = everyone.Where(r => r != PartyRole.MainTank).ToArray();
         var gaolTargets = rng.Shuffle(gaolable).Take(3).ToList();
-        if (overrides?.PlayerAlwaysInFirstGaols == true && player is { } me && me != PartyRole.MainTank && !gaolTargets.Contains(me))
-            gaolTargets[rng.Next(3)] = me;
+        if (overrides is not null && player is { } me)
+            overrides.FirstGaol.SeatInto(gaolTargets, me, rng, allowed: r => r != PartyRole.MainTank);
         GaolTargets = gaolTargets.OrderBy(r => (int)r).ToList();
         JailedHealer = rng.Next(2) == 0 ? PartyRole.RegenHealer : PartyRole.ShieldHealer;
         WeightTargets = new[] { 4, 4, 2, 2, 2, 2, 2 }
@@ -63,6 +65,30 @@ public sealed class UwuP3TitanState
         var notJailed = everyone.Where(r => !GaolTargets.Contains(r)).ToArray();
         GaolWindowLandslideTarget = notJailed[rng.Next(notJailed.Length)];
         AwakenedLandslideTargets = [everyone[rng.Next(everyone.Length)], everyone[rng.Next(everyone.Length)]];
+    }
+
+    private UwuP3TitanState(int firstJumpCardinal, int secondJumpCardinal, bool safeSideRight, IReadOnlyList<PartyRole> gaolTargets, PartyRole jailedHealer)
+    {
+        FirstJumpBearing = firstJumpCardinal * 90f;
+        SecondJumpBearing = secondJumpCardinal * 90f;
+        SafeSide = safeSideRight ? 1 : -1;
+        GaolTargets = gaolTargets;
+        JailedHealer = jailedHealer;
+        WeightTargets = [];
+        AwakenedLandslideTargets = [];
+        LivePlan = LivePlan.FromHost();
+    }
+
+    // The Weights', Landslides' and late bombs' rolls are the host's alone: the Ai reads what they
+    // put on the floor, in the LivePlan's steps.
+    public static UwuP3TitanState? FromNetworkReplay(
+        int firstJumpCardinal, int secondJumpCardinal, bool safeSideRight, IReadOnlyList<PartyRole>? gaolTargets, PartyRole jailedHealer)
+    {
+        if (firstJumpCardinal is < 0 or > 3 || secondJumpCardinal is < 0 or > 3 || firstJumpCardinal == secondJumpCardinal) return null;
+        if (gaolTargets is not { Count: 3 } || gaolTargets.Distinct().Count() != 3
+            || gaolTargets.Any(r => !Enum.IsDefined(r) || r == PartyRole.MainTank)) return null;
+        if (jailedHealer is not (PartyRole.RegenHealer or PartyRole.ShieldHealer)) return null;
+        return new(firstJumpCardinal, secondJumpCardinal, safeSideRight, gaolTargets, jailedHealer);
     }
 
     public IReadOnlyList<Vector3> UpheavalBombs =>
@@ -107,6 +133,8 @@ public sealed class UwuP3TitanState
     }
 
     public static float BearingOf(Vector2 direction) => (MathF.Atan2(direction.X, -direction.Y) * 180f / MathF.PI + 360f) % 360f;
+
+    public static int CardinalOf(float bearing) => (int)MathF.Round(bearing / 90f) % 4;
 
     public static float FacingCentre(Vector3 from) => MathF.Atan2(-from.X, -from.Z);
 

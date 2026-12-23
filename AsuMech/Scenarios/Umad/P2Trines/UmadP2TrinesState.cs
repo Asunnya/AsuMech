@@ -31,6 +31,20 @@ public sealed class UmadP2TrinesState
         ThirdSet = [Middle, outer[4], outer[5]];
     }
 
+    private UmadP2TrinesState(bool cleaveWest, bool middleLoneEast, IReadOnlyList<int> outer)
+    {
+        CleaveWest = cleaveWest;
+        MiddleLoneEast = middleLoneEast;
+        FirstSet = outer.Take(3).ToList();
+        SecondSet = outer[3];
+        ThirdSet = [Middle, outer[4], outer[5]];
+    }
+
+    public static UmadP2TrinesState? FromNetworkReplay(bool cleaveWest, bool middleLoneEast, IReadOnlyList<int>? outer)
+        => outer is { Count: 6 } && outer.All(i => i is >= 1 and <= 6) && outer.Distinct().Count() == 6
+            ? new(cleaveWest, middleLoneEast, outer)
+            : null;
+
     public bool LoneEast(int trine) => trine == Middle ? MiddleLoneEast : UmadP2TrinesScenario.Trines[trine].LoneEast;
 
     public IEnumerable<Vector2> Circles(int trine) => UmadP2TrinesScenario.Circles(UmadP2TrinesScenario.Trines[trine].Centre, LoneEast(trine));

@@ -37,10 +37,18 @@ public sealed class PrimalRouletteState
         Order = Orders[overrides.Order is { } fixedOrder && fixedOrder >= 0 && fixedOrder < Orders.Length ? fixedOrder : rng.Next(Orders.Length)];
 
         var targets = rng.Shuffle(Enumerable.Range(0, 8).Select(i => (PartyRole)i)).Take(3).ToList();
-        if (overrides.ViscousOnPlayer && player is { } me && !targets.Contains(me))
-            targets[rng.Next(3)] = me;
+        if (player is { } me) overrides.Viscous.SeatInto(targets, me, rng);
         ViscousTargets = targets;
     }
+
+    private PrimalRouletteState(IReadOnlyList<Primal> order)
+    {
+        Order = order;
+        ViscousTargets = [];
+    }
+
+    // Who carries Viscous Aetheroplasm is the host's alone: no Ai reads it.
+    public static PrimalRouletteState? FromNetworkReplay(int order) => order >= 0 && order < Orders.Length ? new(Orders[order]) : null;
 
     // Ifrit's dash leaves the party on the north-west intercard; every other primal sends it back to 2.
     public Vector2 StartAnchor(int segment) =>

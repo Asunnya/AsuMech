@@ -38,6 +38,9 @@ public sealed class TopHelpers
         }
     }
 
+    // For IMultiplayerReplayable.BuildSpawnTemplate.
+    public static byte[]? SpawnTemplate(uint baseId) => baseId == BNpcBaseId.OmegaHelper ? TopRealPackets.HelperNpcSpawn : null;
+
     // Round-robin past any helper still casting or playing its last hit, or dropped by the engine (its
     // plain stand-in plays no hit). None free, one more is spawned: moving a busy one would send its
     // pending hit off from the new spot.

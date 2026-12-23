@@ -349,6 +349,8 @@ public sealed class TopP4BlueScreenScenario : IMultiplayerReplayable, IPartyLimi
     public MpMessage? BuildReplayStateMessage()
         => LastState is { } s ? new TopP4BlueScreenAiReplayStateMessage(s.StackTargets.SelectMany(t => t).ToArray()) : null;
 
+    public byte[]? BuildSpawnTemplate(uint baseId, uint nameId, uint maxHp) => TopHelpers.SpawnTemplate(baseId);
+
     public object? StartReplay(MpMessage message, int aiIndex, PartyRole myRole, SimWorld replayWorld)
     {
         if (message is not TopP4BlueScreenAiReplayStateMessage msg) return null;

@@ -700,6 +700,8 @@ public sealed class TopP3HelloWorldScenario : IMultiplayerReplayable
             s.Towers.Select(towers => towers.Intercardinal).ToArray(), s.Towers.Select(towers => towers.RedStart).ToArray(), s.BotSeed)
         : null;
 
+    public byte[]? BuildSpawnTemplate(uint baseId, uint nameId, uint maxHp) => TopHelpers.SpawnTemplate(baseId);
+
     public object? StartReplay(MpMessage message, int aiIndex, PartyRole myRole, SimWorld replayWorld)
     {
         if (message is not TopP3HelloWorldAiReplayStateMessage msg) return null;

@@ -6,6 +6,7 @@ using AsuMech.Core.Game;
 using AsuMech.Core.Game.Ai;
 using AsuMech.Core.Game.Party;
 using AsuMech.Core.SimObjects;
+using AsuMech.Multiplayer;
 using FFXIVClientStructs.FFXIV.Client.Game;
 using AsuMech.Scenarios.Legacy;
 using static AsuMech.Scenarios.Uwu.UwuConstants;
@@ -13,13 +14,17 @@ using static AsuMech.Scenarios.Uwu.UwuUtils;
 
 namespace AsuMech.Scenarios.Uwu.PrimalRoulette;
 
-public sealed class PrimalRouletteScenario : IScenario
+public sealed class PrimalRouletteScenario : IMultiplayerReplayable
 {
     public string Name => "Primal Roulette";
     public IPhase Phase => UwuZone.Ultima;
+    public bool SupportsMultiplayer => true;
     public IReadOnlyList<IScenarioAi> AiStrats => [new PrimalRouletteAi()];
     public void DrawSettings() => settingsWindow.Draw();
     public object SettingsOverrides => settingsWindow.Overrides;
+    public bool HasPerPlayerSettings => true;
+    public void DrawPerPlayerSettings() => settingsWindow.DrawPerPlayer();
+    public IReadOnlyList<string> SettingsConflicts => settingsWindow.Overrides.Validate().Problems;
     public float BgmSecondsAtStart => TrackAtZero + startsAt;
 
     private const float TrackAtZero = 241.5f;
@@ -76,6 +81,8 @@ public sealed class PrimalRouletteScenario : IScenario
     private UwuUtils utils = null!;
     private DamageSolver damage = null!;
     private PrimalRouletteState state = null!;
+
+    public PrimalRouletteState? LastState { get; private set; }
     private float startsAt;
 
     private SimEnemy? ultima;
@@ -116,6 +123,7 @@ public sealed class PrimalRouletteScenario : IScenario
         utils = new UwuUtils(world);
         damage = new DamageSolver(party);
         state = new PrimalRouletteState(world.Rng, party.Player != null ? party.PlayerRole : null, settingsWindow.Overrides);
+        LastState = state;
         orbs.Clear();
         crimsonCycloneSnapshot = [];
         wickedWheelSnapshot = [];
@@ -471,5 +479,18 @@ public sealed class PrimalRouletteScenario : IScenario
         orbs.Clear();
         Array.Clear(dummies);
         ultima = garuda = ifrit = titan = crimsonSouth = crimsonEast = null;
+    }
+
+    public MpMessage? BuildReplayStateMessage()
+        => LastState is { } s
+            ? new PrimalRouletteAiReplayStateMessage(Array.IndexOf(PrimalRouletteState.Orders, s.Order))
+            : null;
+
+    public object? StartReplay(MpMessage message, int aiIndex, PartyRole myRole, SimWorld replayWorld)
+    {
+        if (message is not PrimalRouletteAiReplayStateMessage msg || aiIndex < 0 || aiIndex >= AiStrats.Count) return null;
+        if (PrimalRouletteState.FromNetworkReplay(msg.Order) is not { } shadowState) return null;
+        ((IScenarioAi<PrimalRouletteState>)AiStrats[aiIndex]).Run(shadowState, replayWorld);
+        return shadowState;
     }
 }

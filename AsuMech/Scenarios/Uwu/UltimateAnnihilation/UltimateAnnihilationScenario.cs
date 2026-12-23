@@ -6,6 +6,7 @@ using AsuMech.Core.Game;
 using AsuMech.Core.Game.Ai;
 using AsuMech.Core.Game.Party;
 using AsuMech.Core.SimObjects;
+using AsuMech.Multiplayer;
 using FFXIVClientStructs.FFXIV.Client.Game;
 using AsuMech.Scenarios.Legacy;
 using static AsuMech.Scenarios.Uwu.UwuConstants;
@@ -13,13 +14,17 @@ using static AsuMech.Scenarios.Uwu.UwuUtils;
 
 namespace AsuMech.Scenarios.Uwu.UltimateAnnihilation;
 
-public sealed class UltimateAnnihilationScenario : IScenario
+public sealed class UltimateAnnihilationScenario : IMultiplayerReplayable
 {
     public string Name => "Ultimate Annihilation";
     public IPhase Phase => UwuZone.Ultima;
+    public bool SupportsMultiplayer => true;
     public IReadOnlyList<IScenarioAi> AiStrats => [new UltimateAnnihilationAi()];
     public void DrawSettings() => settingsWindow.Draw();
     public object SettingsOverrides => settingsWindow.Overrides;
+    public bool HasPerPlayerSettings => true;
+    public void DrawPerPlayerSettings() => settingsWindow.DrawPerPlayer();
+    public IReadOnlyList<string> SettingsConflicts => settingsWindow.Overrides.Validate().Problems;
     public float BgmSecondsAtStart => TrackAtZero + startsAt;
 
     private const float TrackAtZero = 146.2f;
@@ -79,6 +84,8 @@ public sealed class UltimateAnnihilationScenario : IScenario
     private UwuUtils utils = null!;
     private DamageSolver damage = null!;
     private UltimateAnnihilationState state = null!;
+
+    public UltimateAnnihilationState? LastState { get; private set; }
     private float startsAt;
 
     private SimEnemy? ultima;
@@ -115,6 +122,7 @@ public sealed class UltimateAnnihilationScenario : IScenario
         utils = new UwuUtils(world);
         damage = new DamageSolver(party);
         state = new UltimateAnnihilationState(world.Rng, party, settingsWindow.Overrides);
+        LastState = state;
         orbs.Clear();
         superCycloneSpots.Clear();
         crimsonCycloneSnapshot = [];
@@ -540,5 +548,25 @@ public sealed class UltimateAnnihilationScenario : IScenario
     private void ResolveHomingLasers()
     {
         UwuUtils.KillSnapshot(damage, homingLasersSnapshot.Where(hit => !IsTank(hit)), ActionId.HomingLasers, "tank buster");
+    }
+
+    public MpMessage? BuildReplayStateMessage()
+        => LastState is { } s
+            ? new UltimateAnnihilationAiReplayStateMessage(s.SearingWindTarget, s.UltimaAboveHalf, s.IfritSouthWest)
+            : null;
+
+    public object? StartReplay(MpMessage message, int aiIndex, PartyRole myRole, SimWorld replayWorld)
+    {
+        if (message is not UltimateAnnihilationAiReplayStateMessage msg || aiIndex < 0 || aiIndex >= AiStrats.Count) return null;
+        if (UltimateAnnihilationState.FromNetworkReplay(msg.SearingWindTarget, msg.UltimaAboveHalf, msg.IfritSouthWest) is not { } shadowState) return null;
+        ((IScenarioAi<UltimateAnnihilationState>)AiStrats[aiIndex]).Run(shadowState, replayWorld);
+        return shadowState;
+    }
+
+    public MpMessage? BuildMidRunUpdateMessage() => LastState?.LivePlan.TakeUpdate();
+
+    public void ApplyMidRunUpdate(object shadowState, MpMessage message)
+    {
+        if (shadowState is UltimateAnnihilationState shadow && message is LivePlanUpdateMessage update) shadow.LivePlan.Apply(update, Plugin.Game.World, jitter: AiManager.DefaultJitter);
     }
 }

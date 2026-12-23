@@ -168,6 +168,8 @@ public sealed class TopP3MonitorsScenario : IMultiplayerReplayable
             s.BossSide == CleaveSide.Left, s.Monitors.ToArray(), s.MonitorSides.Select(side => side == CleaveSide.Left).ToArray(), s.BotSeed)
         : null;
 
+    public byte[]? BuildSpawnTemplate(uint baseId, uint nameId, uint maxHp) => TopHelpers.SpawnTemplate(baseId);
+
     public object? StartReplay(MpMessage message, int aiIndex, PartyRole myRole, SimWorld replayWorld)
     {
         if (message is not TopP3MonitorsAiReplayStateMessage msg) return null;

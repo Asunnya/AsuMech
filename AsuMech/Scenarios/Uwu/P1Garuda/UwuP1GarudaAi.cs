@@ -39,7 +39,7 @@ public sealed class UwuP1GarudaAi : IScenarioAi<UwuP1GarudaState>
         ai.Move(0.5f, () => AiMove.Create(OpenerSpots()).NaturalOrder());
         ai.Move(5.4f, MistralSongTargetJoinsHealersEast);
         ai.Move(11.2f, DragGarudaWestPartyBehind);
-        ai.Move(34.3f, () => DodgeFeathers(-1f, Keepout.Around(UwuP1GarudaState.GigastormSpot, GigastormClearance)), jitter: 0f);
+        ai.Move(34.3f, () => DodgeFeathers(34.3f, -1f, Keepout.Around(UwuP1GarudaState.GigastormSpot, GigastormClearance)), jitter: 0f);
         ai.Move(38.4f, LeaveGigastormAndTankCentre);
         ai.Move(43.6f, () => AiMove.Create(BubbleGroupSpots()).NaturalOrder());
         ai.Move(46.8f, OffTankAndMeleeStepOutForFirstFriction);
@@ -47,17 +47,17 @@ public sealed class UwuP1GarudaAi : IScenarioAi<UwuP1GarudaState>
         ai.Move(57.3f, () => SingleIntoBubble(PartyRole.MeleeDpsB));
         ai.Move(60.3f, () => SingleIntoBubble(PartyRole.MeleeDpsA));
         ai.Move(63.3f, () => StackAt(SouthStack, new Vector2(0f, -3.2f)));
-        ai.Move(69.2f, () => DodgeFeathers(1f), jitter: 0f);
+        ai.Move(69.2f, () => DodgeFeathers(69.2f, 1f), jitter: 0f);
         ai.Move(72.3f, () => StackAt(new Vector2(0f, 2.8f), new Vector2(0f, -3.2f)));
-        ai.Move(90.1f, () => DodgeFeathers(1f), jitter: 0f);
+        ai.Move(90.1f, () => DodgeFeathers(90.1f, 1f), jitter: 0f);
         ai.Move(94.3f, TanksInterceptSistersSongsPartyStackSouthEast);
-        ai.Move(101.35f, () => DodgeFeathers(-ArenaReach, Keepout.Around(state.SuparnaSongIntercept, TornadoClearance), Keepout.Around(state.ChiradaSongIntercept, TornadoClearance)), jitter: 0f);
+        ai.Move(101.35f, () => DodgeFeathers(101.35f, -ArenaReach, Keepout.Around(state.SuparnaSongIntercept, TornadoClearance), Keepout.Around(state.ChiradaSongIntercept, TornadoClearance)), jitter: 0f);
         ai.Move(106.0f, () => StackAt(new Vector2(0f, 4.2f), new Vector2(0f, -3.2f)));
         ai.Move(112.4f, () => StackAt(new Vector2(0f, 4.2f), new Vector2(0f, -8.8f)));
         for (var t = 119.7f; t < 123.9f; t += 0.3f)
-            ai.Move(t, TakeMesohighTethers, jitter: 0f);
+            ai.Move(t, TakeMesohighTethersAt(t), jitter: 0f);
         ai.Move(125.0f, () => StackAt(new Vector2(0f, 4.2f), new Vector2(0f, -8.8f)));
-        ai.Move(127.1f, () => DodgeFeathers(-5f), jitter: 0f);
+        ai.Move(127.1f, () => DodgeFeathers(127.1f, -5f), jitter: 0f);
     }
 
     private static Vector2?[] OpenerSpots() =>
@@ -169,6 +169,8 @@ public sealed class UwuP1GarudaAi : IScenarioAi<UwuP1GarudaState>
         return start + direction * along;
     }
 
+    private Func<IAiMove> TakeMesohighTethersAt(float now) => () => state.LivePlan.Decide(now, TakeMesohighTethers);
+
     private IAiMove TakeMesohighTethers()
     {
         var spots = StackSpots(new Vector2(0f, 4.2f), new Vector2(0f, -8.8f));
@@ -190,7 +192,10 @@ public sealed class UwuP1GarudaAi : IScenarioAi<UwuP1GarudaState>
         public static Keepout Around(Vector3 centre, float radius) => new(Flat(centre), radius);
     }
 
-    private IAiMove DodgeFeathers(float nonMainTankMinZ, params Keepout[] hazards)
+    private IAiMove DodgeFeathers(float now, float nonMainTankMinZ, params Keepout[] hazards) =>
+        state.LivePlan.Decide(now, () => EveryoneOffTheFeathers(nonMainTankMinZ, hazards));
+
+    private IAiMove EveryoneOffTheFeathers(float nonMainTankMinZ, Keepout[] hazards)
     {
         var puddles = new List<Vector2>();
         for (var slot = 0; slot < 8; slot++)

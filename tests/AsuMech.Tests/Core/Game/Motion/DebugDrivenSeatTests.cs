@@ -6,6 +6,8 @@ using AsuMech.Scenarios;
 using AsuMech.Scenarios.Ucob.P5Exaflares;
 using AsuMech.Scenarios.Ucob.P5GoldenBahamut;
 using AsuMech.Scenarios.Umad.P5Exaflares;
+using AsuMech.Scenarios.Uwu.P1Garuda;
+using AsuMech.Scenarios.Uwu.P3Titan;
 
 namespace AsuMech.Tests;
 
@@ -27,7 +29,8 @@ public class DebugDrivenSeatTests
     // a debug bot, and the strats that plan around where people stand. The exaflare dodges plan each wave from where
     // everyone then stands, so a step's difference early on is another lane by the next wave, and
     // this strat gives the bait to the player, whoever that is.
-    private static readonly Type[] PlannedLive = [typeof(UmadP5ExaflaresScenario), typeof(UcobP5ExaflaresScenario), typeof(UcobP5GoldenBahamutScenario)];
+    private static readonly Type[] PlannedLive = [typeof(UmadP5ExaflaresScenario), typeof(UcobP5ExaflaresScenario), typeof(UcobP5GoldenBahamutScenario),
+        typeof(UwuP1GarudaScenario), typeof(UwuP3TitanScenario)];
     private const string PlayerTakesTheBait = "you take Somber Dance";
 
     private static bool Compares(IScenario scenario, string strat)

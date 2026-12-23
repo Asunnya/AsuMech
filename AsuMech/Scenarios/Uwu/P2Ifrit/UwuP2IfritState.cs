@@ -4,6 +4,7 @@ using System.Linq;
 using System.Numerics;
 using AsuMech.Core.Game.Party;
 using AsuMech.Core.SimObjects;
+using AsuMech.Multiplayer;
 
 using AsuMech.Scenarios;
 
@@ -42,6 +43,7 @@ public sealed class UwuP2IfritState
     public int AwakenedDash { get; }
     public IReadOnlyList<Lane> AwakenedCrossLanes { get; }
     public IReadOnlyList<Lane> FinalLanes { get; }
+    public LivePlan LivePlan { get; private init; } = LivePlan.Own();
 
     public UwuP2IfritState(Rng rng, SimParty party, UwuP2IfritStateOverrides overrides)
     {
@@ -61,16 +63,13 @@ public sealed class UwuP2IfritState
         NailKillBearings = [Normalize(NailBearing + 225f), NailBearing, Normalize(NailBearing + 135f), Normalize(NailBearing + 90f)];
 
         FettersDps = Dps[rng.Next(Dps.Length)];
-        var playerRole = party.PlayerRole;
-        var playerIsHealer = Healers.Contains(playerRole);
         HowlFirst = Healers[rng.Next(Healers.Length)];
         HowlSecond = Healers[rng.Next(Healers.Length)];
-        if (playerIsHealer && overrides.SearingWindOnPlayer == SearingWindChoice.FirstAndThirdHowl)
+        foreach (var (healer, choice) in overrides.SearingWind.Resolve(party.PlayerRole).Where(s => Healers.Contains(s.Role)))
         {
-            HowlFirst = playerRole;
-            HowlSecond = OtherHealer(playerRole);
+            if (choice == SearingWindChoice.FirstAndThirdHowl) HowlFirst = healer;
+            HowlSecond = choice == SearingWindChoice.SecondHowl ? healer : OtherHealer(healer);
         }
-        if (playerIsHealer && overrides.SearingWindOnPlayer == SearingWindChoice.SecondHowl) HowlSecond = playerRole;
         HowlThird = OtherHealer(HowlSecond);
         FlamingCrushTargets = [Dps[rng.Next(Dps.Length)], Dps[rng.Next(Dps.Length)]];
 
@@ -86,6 +85,26 @@ public sealed class UwuP2IfritState
         lanes.AddRange(AwakenedCrossLanes);
         FinalLanes = lanes.OrderBy(l => l.At).ToList();
     }
+
+    private UwuP2IfritState(int openerSafeCardinal, int nailCardinal, PartyRole howlFirst, PartyRole howlSecond)
+    {
+        OpenerSafeSpot = AtBearing(openerSafeCardinal * 90f, OpenerSafeSpotRadius);
+        NailBearing = nailCardinal * 90f;
+        HowlFirst = howlFirst;
+        HowlSecond = howlSecond;
+        HowlThird = OtherHealer(howlSecond);
+        RadiantPlumes = [];
+        NailKillBearings = [];
+        FlamingCrushTargets = [];
+        AwakenedCrossLanes = FinalLanes = [];
+        LivePlan = LivePlan.FromHost();
+    }
+
+    // The final dashes' lanes stay the host's: only the LivePlan's steps read them.
+    public static UwuP2IfritState? FromNetworkReplay(int openerSafeCardinal, int nailCardinal, PartyRole howlFirst, PartyRole howlSecond)
+        => openerSafeCardinal is >= 0 and <= 3 && nailCardinal is >= 0 and <= 3 && Healers.Contains(howlFirst) && Healers.Contains(howlSecond)
+            ? new(openerSafeCardinal, nailCardinal, howlFirst, howlSecond)
+            : null;
 
     private static PartyRole OtherHealer(PartyRole healer) =>
         healer == PartyRole.RegenHealer ? PartyRole.ShieldHealer : PartyRole.RegenHealer;
@@ -113,6 +132,10 @@ public sealed class UwuP2IfritState
         var rad = bearingDegrees * MathF.PI / 180f;
         return new Vector3(radius * MathF.Sin(rad), 0f, -radius * MathF.Cos(rad));
     }
+
+    public static int CardinalOf(float bearing) => (int)MathF.Round(Normalize(bearing) / 90f) % 4;
+
+    public static int CardinalOf(Vector3 point) => CardinalOf(MathF.Atan2(point.X, -point.Z) * 180f / MathF.PI);
 
     public static float FacingCentre(Vector3 from) => MathF.Atan2(-from.X, -from.Z);
 

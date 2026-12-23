@@ -73,7 +73,7 @@ public class UwuP3TitanScenarioTests
         {
             PlayerRole = MeleeDpsB,
             WriteArtifactsOnFailure = false,
-            Overrides = o => ((UwuP3TitanStateOverrides)o).PlayerAlwaysInFirstGaols = true,
+            Overrides = o => ((UwuP3TitanStateOverrides)o).FirstGaol[MeleeDpsB] = true,
             Takeovers = [new Takeover(52f, null)],
         });
         Assert.That(run.Deaths.Select(d => (d.Role, d.Cause)), Does.Contain((MeleeDpsB, "Died to Sludge (stayed in a broken gaol's puddle)")));

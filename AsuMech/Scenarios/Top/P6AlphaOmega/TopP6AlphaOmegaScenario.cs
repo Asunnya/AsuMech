@@ -897,6 +897,8 @@ public sealed class TopP6AlphaOmegaScenario : IMultiplayerReplayable, IPartyLimi
             s.LeftDiveTank, s.MeteorMiddleHealer, s.WaveCannonInvulns[0], s.Practice, s.BotSeed)
         : null;
 
+    public byte[]? BuildSpawnTemplate(uint baseId, uint nameId, uint maxHp) => TopHelpers.SpawnTemplate(baseId);
+
     public object? StartReplay(MpMessage message, int aiIndex, PartyRole myRole, SimWorld replayWorld)
     {
         if (message is not TopP6AlphaOmegaAiReplayStateMessage msg) return null;

@@ -54,7 +54,7 @@ public class PrimalRouletteStateTests
     {
         for (var seed = 0; seed < 50; seed++)
         {
-            var state = new PrimalRouletteState(new Rng(seed), AsuMech.Core.Game.Party.PartyRole.MeleeDpsB, new PrimalRouletteStateOverrides { ViscousOnPlayer = true });
+            var state = new PrimalRouletteState(new Rng(seed), AsuMech.Core.Game.Party.PartyRole.MeleeDpsB, new PrimalRouletteStateOverrides { Viscous = { Mine = true } });
             Assert.That(state.ViscousTargets, Does.Contain(AsuMech.Core.Game.Party.PartyRole.MeleeDpsB));
             Assert.That(state.ViscousTargets.Distinct().Count(), Is.EqualTo(3));
         }

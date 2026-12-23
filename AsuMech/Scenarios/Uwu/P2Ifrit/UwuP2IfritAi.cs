@@ -65,7 +65,7 @@ public sealed class UwuP2IfritAi : IScenarioAi<UwuP2IfritState>
         for (var t = 123.0f; t < 133.3f; t += 0.3f)
         {
             var at = t;
-            ai.Move(at, () => DodgeCrimsonCyclones(at), jitter: 0f);
+            ai.Move(at, () => state.LivePlan.Decide(at, () => DodgeCrimsonCyclones(at)), jitter: 0f);
         }
 
         ai.Move(134.9f, TankIfritWestPartyEastOfHim);

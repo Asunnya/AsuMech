@@ -4,6 +4,7 @@ using System.Linq;
 using System.Numerics;
 using AsuMech.Core.Game.Party;
 using AsuMech.Core.SimObjects;
+using AsuMech.Multiplayer;
 
 using AsuMech.Scenarios;
 
@@ -48,6 +49,7 @@ public sealed class UwuP1GarudaState
     public Vector3 ChiradaSongIntercept { get; set; }
     public SimTether? SuparnaMesohigh { get; set; }
     public SimTether? ChiradaMesohigh { get; set; }
+    public LivePlan LivePlan { get; private init; } = LivePlan.Own();
 
     public UwuP1GarudaState(Rng rng, UwuP1GarudaStateOverrides? overrides = null)
     {
@@ -70,6 +72,22 @@ public sealed class UwuP1GarudaState
         MesohighTargets = forced.MesohighTargets ?? mesohighTargets;
     }
 
+    private UwuP1GarudaState(int suparnaSongCardinal, int chiradaSongCardinal, PartyRole mistralSongTarget)
+    {
+        SuparnaSongSpot = AtBearing(suparnaSongCardinal * 90f, SongSpotRadius);
+        ChiradaSongSpot = AtBearing(chiradaSongCardinal * 90f, SongSpotRadius);
+        MistralSongTarget = mistralSongTarget;
+        SistersSongTargets = FrictionTargets = MesohighTargets = [];
+        SatinPlumesFirst = SatinPlumesSecond = [];
+        LivePlan = LivePlan.FromHost();
+    }
+
+    // The plumes and the other target lists are the host's alone: no Ai reads them.
+    public static UwuP1GarudaState? FromNetworkReplay(int suparnaSongCardinal, int chiradaSongCardinal, PartyRole mistralSongTarget)
+        => suparnaSongCardinal is >= 0 and <= 3 && chiradaSongCardinal is >= 0 and <= 3 && Healers.Contains(mistralSongTarget)
+            ? new(suparnaSongCardinal, chiradaSongCardinal, mistralSongTarget)
+            : null;
+
     // Pinned plumes snap to the nearest of the twelve spawn spots; fewer than four means no pin.
     private static IReadOnlyList<Vector3>? Plumes(List<Vector2>? pinned)
         => pinned is { Count: 4 } ? pinned.Select(p => SatinPlumeSpots.MinBy(s => Vector2.Distance(new Vector2(s.X, s.Z), p))).ToList() : null;
@@ -80,6 +98,8 @@ public sealed class UwuP1GarudaState
         var rad = bearingDegrees * MathF.PI / 180f;
         return new Vector3(radius * MathF.Sin(rad), 0f, -radius * MathF.Cos(rad));
     }
+
+    public static int CardinalOf(Vector3 point) => (int)MathF.Round(BearingOf(point) / 90f) % 4;
 
     public static float BearingOf(Vector3 point) => (MathF.Atan2(point.X, -point.Z) * 180f / MathF.PI + 360f) % 360f;
 }

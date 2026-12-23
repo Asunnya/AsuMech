@@ -6,18 +6,20 @@ using AsuMech.Core.Game;
 using AsuMech.Core.Game.Ai;
 using AsuMech.Core.Game.Party;
 using AsuMech.Core.SimObjects;
+using AsuMech.Multiplayer;
 using static AsuMech.Scenarios.Umad.UmadConstants;
 
 namespace AsuMech.Scenarios.Umad.P2Trines;
 
 // Dancing Mad P2 after Forsaken: Trine, both Wings of Destruction, Ultimate Embrace and Aero III Assault.
 // t=0 = pull +5:48.0 (Trine starts at 1.96).
-public sealed class UmadP2TrinesScenario : IScenario
+public sealed class UmadP2TrinesScenario : IMultiplayerReplayable
 {
     public string Name => "Trines";
     public IPhase Phase => UmadZone.P2;
     public float BgmSecondsAtStart => 148.1f;
     public bool SupportsSolo => true;
+    public bool SupportsMultiplayer => true;
     public IReadOnlyList<IScenarioAi> AiStrats => [new UmadP2TrinesAi(), UmadP2TrinesAi.Lpdu];
     public void DrawSettings() => settingsWindow.Draw();
     public object SettingsOverrides => settingsWindow.Overrides;
@@ -51,6 +53,9 @@ public sealed class UmadP2TrinesScenario : IScenario
         (new(-11.55f, -10f), false, 0xBC17F5U, 0x00410003U),
         (new(-2.89f, 15f), false, 0xBC17E0U, 0x00440003U),
     ];
+
+    // On its own field: a peer only loads the ids SimAssets finds.
+    public static readonly uint[] TrineLayoutIds = Trines.Select(t => t.LayoutId).ToArray();
 
     public static IEnumerable<Vector2> Circles(Vector2 centre, bool loneEast)
     {
@@ -173,5 +178,18 @@ public sealed class UmadP2TrinesScenario : IScenario
             foreach (var target in new[] { near, far }.OfType<SimCharacter>().Where(t => t.IsAlive()))
                 kefka?.CastFromHelper(UmadActions.WingsOfDestructionBuster, target);
         });
+    }
+
+    public MpMessage? BuildReplayStateMessage()
+        => LastState is { } s
+            ? new UmadP2TrinesAiReplayStateMessage(s.CleaveWest, s.MiddleLoneEast, [.. s.FirstSet, s.SecondSet, .. s.ThirdSet.Skip(1)])
+            : null;
+
+    public object? StartReplay(MpMessage message, int aiIndex, PartyRole myRole, SimWorld replayWorld)
+    {
+        if (message is not UmadP2TrinesAiReplayStateMessage msg || aiIndex < 0 || aiIndex >= AiStrats.Count) return null;
+        if (UmadP2TrinesState.FromNetworkReplay(msg.CleaveWest, msg.MiddleLoneEast, msg.Outer) is not { } shadowState) return null;
+        ((IScenarioAi<UmadP2TrinesState>)AiStrats[aiIndex]).Run(shadowState, replayWorld);
+        return shadowState;
     }
 }

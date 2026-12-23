@@ -1,26 +1,56 @@
+using AsuMech.Core.Game.Party;
 using Dalamud.Bindings.ImGui;
 
 namespace AsuMech.Scenarios.Uwu.UltimateAnnihilation;
 
-public class UltimateAnnihilationSettingsWindow
+public sealed class UltimateAnnihilationSettingsWindow
 {
     public UltimateAnnihilationStateOverrides Overrides { get; } = new();
 
+    // Which seat the per-player rows are showing. UI state only; never broadcast.
+    private PartyRole editingSeat = PartyRole.MainTank;
+
+    // Solo, the player's own rows sit in this panel; a host assigns seats from the Multiplayer window.
     public void Draw()
+    {
+        var solo = !PerRole.SeatsActive;
+        if (ImGui.Button("Auto"))
+        {
+            Overrides.IfritCorner = IfritCorner.Random;
+            Overrides.UltimaPushedBelowHalf = false;
+            if (solo) Overrides.SearingWind.Mine = null;
+            if (solo) Overrides.FlamingCrush.Mine = null;
+        }
+
+        if (!SettingsGrid.Begin("##ultimateannihilation")) return;
+        DrawIfritCorner();
+        DrawUltimaHp();
+        if (solo) DrawPlayerRows();
+        SettingsGrid.End();
+    }
+
+    public void DrawPerPlayer()
     {
         if (ImGui.Button("Auto"))
         {
-            ResetAll();
+            Overrides.SearingWind.Clear();
+            Overrides.FlamingCrush.Clear();
         }
-
-        if (SettingsGrid.Begin("##ultimateannihilation"))
+        if (SettingsGrid.Begin("##ultimateannihilationplayers"))
         {
-            DrawIfritCorner();
-            DrawSearingWind();
-            DrawFlamingCrush();
-            DrawUltimaHp();
+            editingSeat = SettingsGrid.SeatRow("##ultimateannihilationseat", editingSeat);
+            DrawPlayerRows();
+            SettingsGrid.ForcedRecapRow("Searing Wind set:", Overrides.SearingWind);
+            SettingsGrid.ForcedRecapRow("Flaming Crush set:", Overrides.FlamingCrush);
             SettingsGrid.End();
         }
+        SettingsGrid.ConflictRows(Overrides.Validate());
+    }
+
+    private void DrawPlayerRows()
+    {
+        UwuSettings.CarryRow("Searing Wind (healer only):", "searingwind", Overrides.SearingWind, editingSeat);
+        UwuSettings.CarryRow("Flaming Crush (DPS only):", "flamingcrush", Overrides.FlamingCrush, editingSeat);
     }
 
     private void DrawIfritCorner()
@@ -34,24 +64,6 @@ public class UltimateAnnihilationSettingsWindow
         if (ImGui.RadioButton("South-west##ifritcorner", v == IfritCorner.SouthWest)) Overrides.IfritCorner = IfritCorner.SouthWest;
     }
 
-    private void DrawSearingWind()
-    {
-        var v = Overrides.SearingWindOnPlayer;
-        SettingsGrid.Row("Searing Wind (Healer Only):");
-        if (ImGui.RadioButton("Random##searingwind", !v)) Overrides.SearingWindOnPlayer = false;
-        ImGui.SameLine();
-        if (ImGui.RadioButton("Me##searingwind", v)) Overrides.SearingWindOnPlayer = true;
-    }
-
-    private void DrawFlamingCrush()
-    {
-        var v = Overrides.FlamingCrushOnPlayer;
-        SettingsGrid.Row("Flaming Crush (DPS Only):");
-        if (ImGui.RadioButton("Random##flamingcrush", !v)) Overrides.FlamingCrushOnPlayer = false;
-        ImGui.SameLine();
-        if (ImGui.RadioButton("Me##flamingcrush", v)) Overrides.FlamingCrushOnPlayer = true;
-    }
-
     private void DrawUltimaHp()
     {
         var v = Overrides.UltimaPushedBelowHalf;
@@ -59,13 +71,5 @@ public class UltimateAnnihilationSettingsWindow
         if (ImGui.RadioButton("Above 50%##ultimahp", !v)) Overrides.UltimaPushedBelowHalf = false;
         ImGui.SameLine();
         if (ImGui.RadioButton("Pushed below 50%##ultimahp", v)) Overrides.UltimaPushedBelowHalf = true;
-    }
-
-    private void ResetAll()
-    {
-        Overrides.IfritCorner = IfritCorner.Random;
-        Overrides.SearingWindOnPlayer = false;
-        Overrides.FlamingCrushOnPlayer = false;
-        Overrides.UltimaPushedBelowHalf = false;
     }
 }

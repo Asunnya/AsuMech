@@ -92,7 +92,7 @@ public sealed class UwuP3TitanAi : IScenarioAi<UwuP3TitanState>
         ai.Move(126.0f, PartyBehindTitanRangedInFront, jitter: 0f);
         PlanEvery(ai, 128.3f, 141.0f, _ => [], holderJoinsTheGroup: true);
         PlanEvery(ai, 141.0f, 147.9f, _ => [(int)PartyRole.MainTank]);
-        ai.Move(141.0f, () => TankOppositeTheParty(PartyRole.MainTank));
+        ai.Move(141.0f, () => state.LivePlan.Decide(141.0f, () => TankOppositeTheParty(PartyRole.MainTank)));
         ai.Move(148.1f, () => Group(Vector2.Zero));
     }
 
@@ -136,7 +136,7 @@ public sealed class UwuP3TitanAi : IScenarioAi<UwuP3TitanState>
             ai.Move(at, () =>
             {
                 if (first) ForgetWhereBotsAreHeading();
-                return GroupDodgesKnownHazards(at, excluded(at), holderJoinsTheGroup);
+                return state.LivePlan.Decide(at, () => GroupDodgesKnownHazards(at, excluded(at), holderJoinsTheGroup));
             }, jitter: 0f);
         }
     }
@@ -408,9 +408,9 @@ public sealed class UwuP3TitanAi : IScenarioAi<UwuP3TitanState>
             && ClearOfHazardsOnTheWay(at, spot, now, hazards, margin, reaction: 0f, slowest: slowest);
     }
 
-    private static Vector2 CentreOfTheBots(List<SimCharacter> members)
+    private Vector2 CentreOfTheBots(List<SimCharacter> members)
     {
-        var bots = members.Where(m => m is not SimPlayer).ToList();
+        var bots = members.Except(world.Party.Players()).ToList();
         var counted = bots.Count > 0 ? bots : members;
         return counted.Aggregate(Vector2.Zero, (sum, m) => sum + Flat(m.Position)) / counted.Count;
     }

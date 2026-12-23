@@ -188,6 +188,8 @@ public sealed class TopP1PantokratorScenario : IMultiplayerReplayable
             s.InLine.List, (int)MathF.Round(s.FirstFlameThrower / TopP1PantokratorState.FlameThrowerStep), s.Spin == PantokratorSpin.Clockwise)
         : null;
 
+    public byte[]? BuildSpawnTemplate(uint baseId, uint nameId, uint maxHp) => TopHelpers.SpawnTemplate(baseId);
+
     public object? StartReplay(MpMessage message, int aiIndex, PartyRole myRole, SimWorld replayWorld)
     {
         if (message is not TopP1PantokratorAiReplayStateMessage msg) return null;

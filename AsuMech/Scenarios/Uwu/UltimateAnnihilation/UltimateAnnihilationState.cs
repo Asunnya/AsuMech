@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using System.Numerics;
 using AsuMech.Core.Game.Party;
 using AsuMech.Core.SimObjects;
+using AsuMech.Multiplayer;
 
 namespace AsuMech.Scenarios.Uwu.UltimateAnnihilation;
 
@@ -27,14 +28,14 @@ public class UltimateAnnihilationState
 
     public SimTether? Mesohigh;
 
+    public LivePlan LivePlan { get; private init; } = LivePlan.Own();
+
     public UltimateAnnihilationState(Rng rng, SimParty party, UltimateAnnihilationStateOverrides overrides)
     {
         Rng = rng;
         var playerRole = party.PlayerRole;
-        var playerIsHealer = !playerRole.IsTank() && !playerRole.IsDps();
-
-        SearingWindTarget = overrides.SearingWindOnPlayer && playerIsHealer ? playerRole : Rng.NextHealerRole();
-        FlamingCrushTarget = overrides.FlamingCrushOnPlayer && playerRole.IsDps() ? playerRole : Rng.NextDpsRole();
+        SearingWindTarget = overrides.SearingWind.Asked(playerRole, r => !r.IsTank() && !r.IsDps()) ?? Rng.NextHealerRole();
+        FlamingCrushTarget = overrides.FlamingCrush.Asked(playerRole, r => r.IsDps()) ?? Rng.NextDpsRole();
         UltimaAboveHalf = !overrides.UltimaPushedBelowHalf;
         IfritSouthWest = overrides.IfritCorner switch
         {
@@ -43,4 +44,19 @@ public class UltimateAnnihilationState
             _ => Rng.Next(2) == 1,
         };
     }
+
+    private UltimateAnnihilationState(PartyRole searingWindTarget, bool ultimaAboveHalf, bool ifritSouthWest)
+    {
+        Rng = Rng.Detached;
+        SearingWindTarget = searingWindTarget;
+        UltimaAboveHalf = ultimaAboveHalf;
+        IfritSouthWest = ifritSouthWest;
+        LivePlan = LivePlan.FromHost();
+    }
+
+    // Flaming Crush, the puddles and the orbs stay the host's: only the LivePlan's steps read them.
+    public static UltimateAnnihilationState? FromNetworkReplay(PartyRole searingWindTarget, bool ultimaAboveHalf, bool ifritSouthWest)
+        => searingWindTarget is PartyRole.RegenHealer or PartyRole.ShieldHealer
+            ? new(searingWindTarget, ultimaAboveHalf, ifritSouthWest)
+            : null;
 }
