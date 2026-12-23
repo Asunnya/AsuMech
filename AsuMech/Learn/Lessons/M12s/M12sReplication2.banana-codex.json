@@ -121,5 +121,31 @@
       "skip": false
     }
   ],
+  "toolbox": {
+    "planId": "jaakesbessc2uv7h",
+    "roleMap": {
+      "MainTank": "tank1",
+      "OffTank": "tank2",
+      "RegenHealer": "healer1",
+      "ShieldHealer": "healer2",
+      "MeleeDpsA": "dps1",
+      "MeleeDpsB": "dps2",
+      "PhysRangedDps": "dps3",
+      "CasterDps": "dps4"
+    },
+    "steps": {
+      "M12sReplication2BananaCodexAi@0.3": 13,
+      "M12sReplication2BananaCodexAi@29.37": 17,
+      "M12sReplication2BananaCodexAi@39.59": 18,
+      "M12sReplication2BananaCodexAi@47.7": 20,
+      "M12sReplication2BananaCodexAi@54.96": 21,
+      "M12sReplication2BananaCodexAi@58.82": 23,
+      "M12sReplication2BananaCodexAi@78.57": 28,
+      "M12sReplication2BananaCodexAi@82.71": 29
+    },
+    "exampleSeed": 11,
+    "residual": 13.8,
+    "pages": [13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30]
+  },
   "draft": true
 }

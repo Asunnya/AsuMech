@@ -134,5 +134,27 @@
       "skip": false
     }
   ],
+  "toolbox": {
+    "planId": "m1AMDbG_jxkgkPRc",
+    "roleMap": {
+      "MainTank": "tank1",
+      "OffTank": "tank2",
+      "RegenHealer": "healer1",
+      "ShieldHealer": "healer2",
+      "MeleeDpsA": "dps1",
+      "MeleeDpsB": "dps2",
+      "PhysRangedDps": "dps3",
+      "CasterDps": "dps4"
+    },
+    "steps": {
+      "M12sCurtainCallAi@15.61": 26,
+      "M12sCurtainCallAi@22.01": 27,
+      "M12sCurtainCallAi@27.09": 28,
+      "M12sCurtainCallAi@29.94": 29
+    },
+    "exampleSeed": 6,
+    "residual": 7.0,
+    "pages": [23, 24, 25, 26, 27, 28, 29]
+  },
   "draft": true
 }
