@@ -128,27 +128,7 @@
       },
       "title": "After Hallowed Wings cast starts",
       "cue": "Hallowed Wings cast starts",
-      "rule": "Depends on WingsNorth: true → near B (S 6m); false → near 2 (N 7m).",
-      "roles": {
-        "RegenHealer": {
-          "rule": "Depends on WingsNorth: true → near C (S 6m); false → near 3 (N 7m)."
-        },
-        "ShieldHealer": {
-          "rule": "Depends on WingsNorth: true → near B (S 6m); false → near 2 (N 6m)."
-        },
-        "MeleeDpsA": {
-          "rule": "Depends on WingsNorth: true → near B (S 6m); false → near 2 (N 6m)."
-        },
-        "MeleeDpsB": {
-          "rule": "Depends on WingsNorth: true → near C (S 6m); false → near 3 (N 6m)."
-        },
-        "PhysRangedDps": {
-          "rule": "Depends on WingsNorth: true → near B (S 7m); false → near 2 (N 6m)."
-        },
-        "CasterDps": {
-          "rule": "Depends on WingsNorth: true → near B (S 7m); false → near 2 (N 6m)."
-        }
-      },
+      "rule": "Everyone stacks 6m from the centre on the half Hraesvelgr's wing does not cover: south when it cleaves the north, north when it cleaves the south.",
       "tolerance": 2,
       "skip": false
     },

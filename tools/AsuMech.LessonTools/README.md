@@ -101,5 +101,5 @@ what the sim showed before it, and the run's rolls.
 Flow for a new scenario: `learn-ready` → register the plan link in `plans.json` → `author` (or
 `author-all --family`) → read the context, rewrite the drafted `rule`/`cue` in player language where
 the draft is a table → `check` → embed under `AsuMech/Learn/Lessons/<Family>/` with `draft: true`
-until reviewed in game. A reviewed lesson (`draft: false`) may not keep a "Depends on …" rule; the
+until reviewed in game. No embedded lesson may keep a "Depends on …: … → …" table, draft or not; the
 family's `glossary.json` words State members and values so fewer rules come out as tables.

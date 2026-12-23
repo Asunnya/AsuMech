@@ -50,7 +50,7 @@ public class LessonQualityTests
     [Test]
     public void NoLessonShowsTheDraftPlaceholderRule()
     {
-        static bool IsPlaceholder(string text) => text.Contains("Read the strat's") || text.Contains("rolls alone don't show");
+        static bool IsPlaceholder(string text) => text.Contains("Read the strat's") || text.Contains("rolls alone don't show") || (text.StartsWith("Depends on ") && text.Contains('→'));
         var left = File.ReadAllLines(Baseline("placeholder-rules-left.txt")).Where(l => l.Length > 0 && !l.StartsWith('#')).Select(l => l.Split('\t')).ToList();
         bool Listed(Lesson l) => left.Any(b => b[0] == l.Scenario && b[1] == l.Strat);
         var carrying = LessonLoader.All.Where(l => LessonTextTests.Texts(l).Any(t => IsPlaceholder(t.Text))).ToList();

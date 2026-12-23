@@ -72,7 +72,7 @@
           "rule": "Inner tethers take the punch slots: close inner 10m out on the close side, far inner 8.5m out by the far corners; swap north and south with your partner when the two punches on your side share a colour."
         },
         "OffTank": {
-          "rule": "Depends on EyeSpawn: North \u2192 W 10m; South \u2192 E 10m."
+          "rule": "Inner tethers take the punch slots: close inner 10m out on the close side, far inner 8.5m out by the far corners; swap north and south with your partner when the two punches on your side share a colour."
         },
         "MeleeDpsB": {
           "rule": "Inner tethers take the punch slots: close inner 10m out on the close side, far inner 8.5m out by the far corners; swap north and south with your partner when the two punches on your side share a colour."
@@ -269,7 +269,7 @@
           "rule": "Back to the stack 6m off the centre on the safe half, except the two last tethers: 8m out on the far side and 9m out on the close side."
         },
         "MeleeDpsB": {
-          "rule": "Depends on OmegaMonitorSide: Right \u2192 N 7m; Left \u2192 S 6m."
+          "rule": "Back to the stack 6m off the centre on the safe half, except the two last tethers: 8m out on the far side and 9m out on the close side."
         }
       },
       "tolerance": 2.5,
@@ -283,7 +283,7 @@
       },
       "title": "Tank forward",
       "cue": "Thrice-come Ruin on you",
-      "rule": "Depends on OmegaMonitorSide: Right \u2192 S 8m; Left \u2192 N 8m.",
+      "rule": "Step out to 8m from the centre on the half Swivel Cannon hit, opposite the party\u0027s stack.",
       "tolerance": 2,
       "skip": false
     },
@@ -301,7 +301,7 @@
           "rule": "Go to 5m north-west of the centre."
         },
         "PhysRangedDps": {
-          "rule": "Depends on OmegaMonitorSide: Right \u2192 NW 5m; Left \u2192 SE 5m."
+          "rule": "The two last tethers walk in to 4m either side of the stack to break their tethers."
         },
         "MeleeDpsA": {
           "rule": "The two last tethers walk in to 4m either side of the stack to break their tethers."
