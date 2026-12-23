@@ -287,7 +287,7 @@ internal sealed class PacketRecorder
             Add(new SpawnNpcPacket(entityId, config.BNpcBaseId, config.NameId, config.Level, config.Targetable, config.EnemyList,
                 config.Visibility, config.ModelCharaId, config.InitialModeAttributeFlags, config.DisplayFlags, config.Engaged, config.LayoutId,
                 config.IsHostile, placement.Position.X, placement.Position.Y, placement.Position.Z, placement.Rotation,
-                config.ModelState, config.ModelScale, config.Appearance, config.Statuses?.ToList()));
+                config.ModelState, config.ModelScale, config.Appearance, config.Statuses?.ToList(), config.AnimationState));
         }
         return new RecordingBattleChara(chara, this, entityId);
     }
@@ -307,7 +307,7 @@ internal sealed class PacketRecorder
             Add(new SpawnObjPacket(obj.EntityId, config.EObjId, config.ObjectIndex, config.TargetableStatus, config.Hidden, config.EntityId,
                 config.LayoutId, (uint)config.EventId, ActorOf(config.OwnerId), config.GimmickId, config.Radius, config.FateId, config.EventState,
                 config.Arg2, config.TimelineState, placement.Position.X, placement.Position.Y, placement.Position.Z, placement.Rotation,
-                config.ForceSharedGroupActive, config.RestoreStateOnDespawn));
+                config.ForceSharedGroupActive, config.RestoreStateOnDespawn, config.SpawnVisible));
         }
         return new RecordingEventObject(obj, this);
     }

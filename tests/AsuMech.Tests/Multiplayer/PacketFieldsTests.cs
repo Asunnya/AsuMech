@@ -19,7 +19,9 @@ public class PacketFieldsTests
     // The ids a peer checks against what this build sends, the actors it names as its own, and
     // where things stand: the fight's own calls cover those.
     private static readonly HashSet<string> Kept = ["BNpcBaseId", "ModelCharaId", "LayoutId", "EObjId", "EventId", "ActionId",
-        "EntityId", "OwnerId", "Target", "Ballista", "AnimationTarget", "Targets", "Placement", "Position"];
+        "EntityId", "OwnerId", "Target", "Ballista", "AnimationTarget", "Targets", "Placement", "Position",
+        // A raw packet body: no peer takes one off the network, it builds the spawn from the rest.
+        "NpcSpawnTemplate"];
 
     [Test]
     public void EveryFieldOfWhatTheHostsClientIsGivenReachesThePeers()
