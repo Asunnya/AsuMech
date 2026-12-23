@@ -192,22 +192,42 @@
   "toolbox": {
     "planId": "732288275415761",
     "roleMap": {
-      "OffTank": "tank1",
       "MainTank": "tank2",
+      "OffTank": "tank1",
       "RegenHealer": "healer1",
       "ShieldHealer": "healer2",
-      "CasterDps": "dps1",
-      "PhysRangedDps": "dps2",
-      "MeleeDpsB": "dps3",
-      "MeleeDpsA": "dps4"
+      "MeleeDpsA": "dps3",
+      "MeleeDpsB": "dps2",
+      "PhysRangedDps": "dps1",
+      "CasterDps": "dps4"
     },
     "steps": {
       "TopP5DeltaAi@0.5": 0,
-      "TopP5DeltaAi@40": 12,
+      "TopP5DeltaAi@13": 4,
+      "TopP5DeltaAi@21": 6,
+      "TopP5DeltaAi@28.8": 9,
+      "TopP5DeltaAi@31.2": 12,
+      "TopP5DeltaAi@36.2": 15,
+      "TopP5DeltaAi@38.4": 16,
+      "TopP5DeltaAi@40": 16,
+      "TopP5DeltaAi@46": 21,
+      "TopP5DeltaTuuflessAi@49.2": 19,
+      "TopP5DeltaTuuflessAi@51": 19,
+      "TopP5DeltaAi@56": 25,
+      "TopP5DeltaAi@56.5": 26,
       "TopP5DeltaAi@61": 25
     },
-    "exampleSeed": 1,
-    "residual": 2.7616806
+    "exampleSeed": 27777,
+    "example": {
+      "EyeSpawn": "North",
+      "SwivelCannonSide": "Left",
+      "Tether": "[(MainTank,CloseOuter),(OffTank,FarInner),(RegenHealer,CloseOuter),(ShieldHealer,CloseInner),(MeleeDpsA,CloseInner),(MeleeDpsB,FarInner),(PhysRangedDps,FarOuter),(CasterDps,FarOuter)]",
+      "HelloWorld": "[(MeleeDpsA,Near),(MainTank,Far)]",
+      "Monitor": "[(ShieldHealer,true)]",
+      "BeyondDefence": "[(MeleeDpsA,true)]"
+    },
+    "residual": 3.8,
+    "pages": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26]
   },
   "draft": true
 }

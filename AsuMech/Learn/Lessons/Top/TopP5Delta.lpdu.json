@@ -14,8 +14,8 @@
         "time": 0.5,
         "line": 46
       },
-      "title": "Initial positions",
-      "cue": "Omega-M appears",
+      "title": "Tanks north, party south",
+      "cue": "Omega-M starts Run: mi, Delta Version",
       "rule": "Tanks in front of Omega-M, everyone else stacks behind it to the south.",
       "roles": {
         "MainTank": {
@@ -180,18 +180,37 @@
       "OffTank": "tank2",
       "RegenHealer": "healer1",
       "ShieldHealer": "healer2",
+      "MeleeDpsA": "dps3",
+      "MeleeDpsB": "dps2",
       "PhysRangedDps": "dps1",
-      "CasterDps": "dps2",
-      "MeleeDpsB": "dps3",
-      "MeleeDpsA": "dps4"
+      "CasterDps": "dps4"
     },
     "steps": {
       "TopP5DeltaAi@0.5": 0,
-      "TopP5DeltaAi@40": 1,
-      "TopP5DeltaAi@61": 62
+      "TopP5DeltaAi@13": 3,
+      "TopP5DeltaAi@21": 5,
+      "TopP5DeltaAi@28.8": 8,
+      "TopP5DeltaAi@31.2": 9,
+      "TopP5DeltaAi@36.2": 11,
+      "TopP5DeltaAi@38.4": 12,
+      "TopP5DeltaAi@40": 12,
+      "TopP5DeltaAi@46": 15,
+      "TopP5DeltaAi@50": 15,
+      "TopP5DeltaAi@56": 19,
+      "TopP5DeltaAi@56.5": 20,
+      "TopP5DeltaAi@61": 19
     },
-    "exampleSeed": 1,
-    "residual": 3.2266352
+    "exampleSeed": 321,
+    "example": {
+      "EyeSpawn": "North",
+      "SwivelCannonSide": "Left",
+      "Tether": "[(MainTank,CloseInner),(OffTank,FarInner),(RegenHealer,FarInner),(ShieldHealer,FarOuter),(MeleeDpsA,FarOuter),(MeleeDpsB,CloseInner),(PhysRangedDps,CloseOuter),(CasterDps,CloseOuter)]",
+      "HelloWorld": "[(MainTank,Near),(CasterDps,Far)]",
+      "Monitor": "[(CasterDps,true)]",
+      "BeyondDefence": "[(MainTank,true)]"
+    },
+    "residual": 3.1,
+    "pages": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20]
   },
   "draft": true
 }

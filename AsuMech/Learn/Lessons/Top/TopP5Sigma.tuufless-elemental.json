@@ -19,7 +19,7 @@
         "line": 36
       },
       "title": "Tanks north, party south",
-      "cue": "Omega-M appears",
+      "cue": "Omega-M starts Run: mi, Sigma Version",
       "rule": "Party stacks 6\u20137 m south of the centre in two short columns; tanks wait 5 m north.",
       "roles": {
         "MainTank": {
@@ -50,9 +50,9 @@
         "time": 20,
         "line": 38
       },
-      "title": "Wave Cannon spread",
-      "cue": "Wave Cannon markers land",
-      "rule": "Spread to a clock spot, north toward Omega-M, 12.5 m out (to the wall with the far glitch). Pairs where both partners are marked take the cardinals facing each other; in each half-marked pair, the unmarked player and their partner take opposite intercardinals.",
+      "title": "Wave Cannon: go to your clock spot",
+      "cue": "Six players get a Wave Cannon marker",
+      "rule": "Treat Omega-M as north. The pairs where both are marked take the cardinals: the first such pair north and south, the next west and east, left player first. The pairs with one unmarked player take the diagonals: in the first pair the unmarked player goes north-west and the marked one south-east, in the second the unmarked goes north-east and the marked south-west. Mid glitch: 12.5m out. Far glitch: at the wall.",
       "tolerance": 2.5,
       "skip": false
     },
@@ -62,9 +62,9 @@
         "time": 32,
         "line": 39
       },
-      "title": "Collapse in for the knockback",
-      "cue": "Looper on you",
-      "rule": "Walk straight in to 4 m from the centre on the same clock spot.",
+      "title": "Come in for the knockback",
+      "cue": "The Wave Cannons and arm lasers go off",
+      "rule": "Step in to 4m from the centre on the same line, and remember the waymark you stood by: it picks your tower.",
       "tolerance": 1.5,
       "skip": false
     },
@@ -74,9 +74,9 @@
         "time": 36,
         "line": 40
       },
-      "title": "Knockback spot",
-      "cue": "Discharger cast starts",
-      "rule": "Stand 1\u20132 m from the centre on the side of your tower so the Discharger throws you into it.",
+      "title": "Set up the knockback to your tower",
+      "cue": "The towers appear; Discharger comes next",
+      "rule": "Stand 1-2m off the centre on the side of your tower, so the knockback throws you into it. With the mid glitch, north is the side with only two towers: 1 and 2 take those two solos, B and C the two south solos, A and 3 share the west pair tower, D and 4 the east one. With the far glitch, north is the pair tower standing alone: 1 and 2 share it, B and 3 the south-west pair, C and 4 the south-east pair, A and D the solos west and east.",
       "tolerance": 1.5,
       "skip": false
     },
@@ -86,9 +86,9 @@
         "time": 41.5,
         "line": 41
       },
-      "title": "Take your tower",
-      "cue": "Discharger resolves",
-      "rule": "Stand in the tower your clock spot was knocked into: with the mid glitch the two west-ish and two east-ish spots share the pair towers and the rest take solos; with the far glitch the north pair, south-west pair and south-east pair share and west and east take solos.",
+      "title": "Stand in your tower",
+      "cue": "Discharger knocked you back",
+      "rule": "Adjust until you are inside your tower: in its middle with the mid glitch, at the wall end of it with the far glitch.",
       "tolerance": 2.5,
       "skip": false
     },
@@ -98,17 +98,9 @@
         "time": 44,
         "line": 43
       },
-      "title": "Back to the stack",
-      "cue": "Towers resolve",
-      "rule": "Return to the start: party 6\u20137 m south, tanks 5 m north.",
-      "roles": {
-        "MainTank": {
-          "rule": "Wait 5 m north of the centre, a little west."
-        },
-        "OffTank": {
-          "rule": "Wait 5 m north of the centre, a little east."
-        }
-      },
+      "title": "Back to the middle",
+      "cue": "The towers go off",
+      "rule": "Come back to the middle and check your marker and whether you have Hello, Near World or Hello, Distant World.",
       "tolerance": 2,
       "skip": false
     },
@@ -143,7 +135,7 @@
         "line": 47
       },
       "title": "Hello World spread by marker",
-      "cue": "Head markers land",
+      "cue": "Omega-F\u0027s attack goes off; follow the lasers around",
       "rule": "Spread by your marker, north toward Omega-M, mirrored by the spin: Attack 1 and Attack 2 bait the arms at the two north corners, Ignore 1 the north wall, Bind 1 the east wall with Bind 2 just south of it, Ignore 2 the south wall. Triangle and Cross (Hello World) stand 10 m east and 10 m south.",
       "tolerance": 2.5,
       "skip": false
@@ -172,20 +164,42 @@
   "toolbox": {
     "planId": "107380954136761\u002Bstgy-f3f6e30d\u002Bstgy-cd5e154e\u002Bstgy-74f579c7",
     "roleMap": {
-      "OffTank": "tank1",
       "MainTank": "tank2",
+      "OffTank": "tank1",
       "RegenHealer": "healer1",
       "ShieldHealer": "healer2",
-      "CasterDps": "dps1",
-      "PhysRangedDps": "dps2",
-      "MeleeDpsB": "dps3",
-      "MeleeDpsA": "dps4"
+      "MeleeDpsA": "dps3",
+      "MeleeDpsB": "dps2",
+      "PhysRangedDps": "dps1",
+      "CasterDps": "dps4"
     },
     "steps": {
-      "TopP5SigmaAi@0.5": 0
+      "TopP5SigmaAi@0.5": 0,
+      "TopP5SigmaAi@20": 12,
+      "TopP5SigmaAi@20|GlitchType=Far": 13,
+      "TopP5SigmaAi@32": 14,
+      "TopP5SigmaAi@36": 17,
+      "TopP5SigmaAi@36|GlitchType=Far": 21,
+      "TopP5SigmaAi@41.5": 18,
+      "TopP5SigmaAi@41.5|GlitchType=Far": 22,
+      "TopP5SigmaAi@44": 23,
+      "TopP5SigmaAi@50": 27,
+      "TopP5SigmaAi@62": 35,
+      "TopP5SigmaAi@73": 39
     },
-    "exampleSeed": 1,
-    "residual": 3.2806418
+    "exampleSeed": 276149,
+    "example": {
+      "NewNorthA": "N",
+      "CloseFarTether": "Mid",
+      "TowerNorthFlip": "false",
+      "NewNorthB": "N",
+      "SpinnerRotation": "CounterClockwise",
+      "OmegaFForm": "Staff",
+      "HelloWorld": "[(PhysRangedDps,Near),(ShieldHealer,Far)]",
+      "Dynamis": "[(MainTank,true),(OffTank,true),(RegenHealer,false)]"
+    },
+    "residual": 9.2,
+    "pages": [0, 1, 2, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39]
   },
   "draft": true
 }
