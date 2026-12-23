@@ -401,7 +401,7 @@ public class RealRecordingsTests
 
     private static bool SameAction(CastRow a, CastRow b) => a.ActionId == b.ActionId || SameName(a.ActionId, b.ActionId);
 
-    private static readonly DataminingGameData Data = new(new FakeRsvFunctions());
+    private static readonly DataminingGameData Data = new(new FakeRsvFunctions(new SimTimeline()));
 
     // Recordings come from clients in any language; the sheet's name is the same for both.
     private static bool SameName(uint a, uint b)

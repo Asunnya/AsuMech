@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Numerics;
+using AsuMech.Core;
 using AsuMech.Core.Game;
 using AsuMech.Core.Game.Party;
 
@@ -30,6 +31,13 @@ public sealed class FruP4CrystallizeTimeState
     public const float DragonHitCooldown = 2f;
     public static readonly Vector3 FragmentPosition = new(0, 0, -16);
 
+    // The eight debuffs, in enum order.
+    public static readonly IReadOnlyList<CrystallizeDebuff> Dealt =
+    [
+        CrystallizeDebuff.RedAero, CrystallizeDebuff.RedAero, CrystallizeDebuff.RedIce, CrystallizeDebuff.RedIce,
+        CrystallizeDebuff.BlueEruption, CrystallizeDebuff.BlueIce, CrystallizeDebuff.BlueDarkness, CrystallizeDebuff.BlueWater,
+    ];
+
     private readonly Dictionary<PartyRole, CrystallizeDebuff> debuffs = new();
     private readonly Dictionary<PartyRole, Vector3> dragonPuddles = new();
 
@@ -40,14 +48,11 @@ public sealed class FruP4CrystallizeTimeState
 
     public FruP4CrystallizeTimeState(Rng rng, PartyRole playerRole, FruP4CrystallizeTimeStateOverrides overrides)
     {
-        var deck = rng.Shuffle(CrystallizeDebuff.RedAero, CrystallizeDebuff.RedAero, CrystallizeDebuff.RedIce, CrystallizeDebuff.RedIce,
-            CrystallizeDebuff.BlueEruption, CrystallizeDebuff.BlueIce, CrystallizeDebuff.BlueDarkness, CrystallizeDebuff.BlueWater).ToArray();
-        if (overrides.PlayerDebuffs is { } wanted)
-        {
-            var choices = Enumerable.Range(0, 8).Where(i => wanted.Contains(deck[i])).ToArray();
-            var chosen = choices[rng.Next(choices.Length)];
-            (deck[(int)playerRole], deck[chosen]) = (deck[chosen], deck[(int)playerRole]);
-        }
+        var deck = rng.Shuffle(Dealt).ToArray();
+        foreach (var (role, pick) in ForcedDeal.Swap(rng, deck, overrides.PlayerDebuffs.Resolve(playerRole),
+                     (wanted, card) => FruP4CrystallizeTimeStateOverrides.Matching(wanted).Contains(card)))
+            DiagnosticLog.Warn($"[FruP4CrystallizeTime] {role} asked for {FruP4CrystallizeTimeStateOverrides.Label(pick)}, "
+                + $"already held by other seats -- leaving {role} to the roll.");
         foreach (var role in Enum.GetValues<PartyRole>()) debuffs[role] = overrides.Debuffs?[role] ?? deck[(int)role];
         SlowNorthwest = rng.NextBool();
         Corner = (CrystallizeCorner)rng.Next(4);
@@ -66,12 +71,6 @@ public sealed class FruP4CrystallizeTimeState
         Corner = corner;
         Quietus = [];
     }
-
-    private static readonly CrystallizeDebuff[] Dealt =
-    [
-        CrystallizeDebuff.RedAero, CrystallizeDebuff.RedAero, CrystallizeDebuff.RedIce, CrystallizeDebuff.RedIce,
-        CrystallizeDebuff.BlueEruption, CrystallizeDebuff.BlueIce, CrystallizeDebuff.BlueDarkness, CrystallizeDebuff.BlueWater,
-    ];
 
     public static FruP4CrystallizeTimeState? FromNetworkReplay(IReadOnlyList<CrystallizeDebuff>? debuffs, bool slowNorthwest, CrystallizeCorner corner)
         => debuffs != null && debuffs.Order().SequenceEqual(Dealt) && Enum.IsDefined(corner) ? new(debuffs, slowNorthwest, corner) : null;

@@ -75,7 +75,8 @@ public static class ScenarioSettingsSync
     // System.Text.Json takes any number for an enum, defined or not.
     private static bool IsAcceptable(Type declared, object? value)
     {
-        if (value == null) return true;
+        // A per-player setting is never null here; a build before it had seats sends null for one.
+        if (value == null) return !typeof(IPerRoleSetting).IsAssignableFrom(declared);
         var type = Nullable.GetUnderlyingType(declared) ?? declared;
         return !type.IsEnum || Enum.IsDefined(type, value);
     }

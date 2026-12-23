@@ -94,7 +94,8 @@ internal sealed class FakeBattleChara(FakeBattleCharas owner, int slot) : IBattl
             {
                 ["omen_delay"] = SimTimeline.F(cast.OmenDelay, "F1"),
                 ["ballista"] = Id(cast.Ballista) is var b and not 0 ? b.ToString("X8") : "",
-            });
+            },
+            data: cast);
         a.IsCasting = true;
         a.CastActionId = cast.ActionId;
         a.CurrentCastTime = 0f;
@@ -126,7 +127,8 @@ internal sealed class FakeBattleChara(FakeBattleCharas owner, int slot) : IBattl
                 ["effects"] = string.Join(" ", (effect.Targets ?? []).Where(t => t.Effects is { Count: > 0 }).Select(t =>
                     $"{Id(t.Id):X8}:" + string.Join("+", t.Effects!.Where(e => e.Type != 0)
                         .Select(e => $"{e.Type:X2}.{e.Param0:X2}.{e.Param1:X2}.{e.Param2:X2}.{e.Param3:X2}.{e.Param4:X2}.{e.Value:X4}")))),
-            });
+            },
+            data: effect);
         owner.RecordEffect(sequence, EntityId, effect.ActionId);
         if (Actor is { } caster)
             foreach (var target in effect.Targets ?? [])
@@ -200,7 +202,7 @@ internal sealed class FakeBattleChara(FakeBattleCharas owner, int slot) : IBattl
                 if (Actor is { } tethered) tethered.Tethers[0] = (ushort)arg2;
                 break;
             case 0x2F: // tether clear, slot 0
-                if (Actor is { } cleared) cleared.Tethers[0] = 0;
+                Actor?.Tethers.Remove(0);
                 break;
             case 0x36: // targetable
                 if (Actor is { } t)
@@ -234,15 +236,21 @@ internal sealed class FakeBattleChara(FakeBattleCharas owner, int slot) : IBattl
             case 0x603: // forced march end, p1..p3 = point, p4 = heading
                 Actor?.EndMarch(new Vector3(Float(arg1), Float(arg2), Float(arg3)), Float(arg4));
                 break;
+            case 0x48 when slot < 0: // limit break resolve; the client empties its gauge
+                if (Actor is { } user) user.LimitBreak = user.LimitBreak with { CurrentUnits = 0 };
+                break;
+            case 0x1F9 when slot < 0: // limit break gauge, p1 = bars, p2 = units, p3 = units per bar
+                if (Actor is { } own) own.LimitBreak = new LimitBreakBars((byte)arg1, (ushort)arg2, (ushort)arg3);
+                break;
         }
     }
 
     private void Record(string kind, string id = "", string name = "", uint target = 0, Vector3? position = null, float? rotation = null,
-        string detail = "", string p = "", IReadOnlyDictionary<string, string>? extra = null)
+        string detail = "", string p = "", IReadOnlyDictionary<string, string>? extra = null, object? data = null)
     {
         if (Actor is not { } a) return;
         owner.Timeline.Add(kind, a.EntityId, a.Name, id, name, target, target == 0 ? "" : owner.Find(target)?.Name ?? "",
-            position, rotation, detail, p, extra);
+            position, rotation, detail, p, extra, data);
     }
 
     private static string ActionName(uint actionId) => Natives.Data.Action(actionId)?.Name ?? "";

@@ -27,6 +27,7 @@ public sealed class FruP2LightRampantScenario : IMultiplayerReplayable
     public IReadOnlyList<IScenarioAi> AiStrats => [new FruP2LightRampantAi(FruP2LightRampantAi.Layout.Conga), new FruP2LightRampantJpAi(), new FruP2LightRampantAi(FruP2LightRampantAi.Layout.Lpdu)];
 
     public void DrawSettings() => settingsWindow.Draw();
+    public bool HasPerPlayerSettings => true;
     public void DrawPerPlayerSettings() => settingsWindow.DrawPerPlayer();
     public object SettingsOverrides => settingsWindow.Overrides;
     public IReadOnlyList<string> SettingsConflicts => settingsWindow.Overrides.Validate().Problems;
@@ -55,6 +56,8 @@ public sealed class FruP2LightRampantScenario : IMultiplayerReplayable
 
     private SimWorld world = null!;
     private FruP2LightRampantState state = null!;
+    // Polled by the multiplayer host; null until Run has rolled it.
+    public FruP2LightRampantState? LastState { get; private set; }
     private SimEnemy? usurper;
     private readonly List<SimEnemy?>[] orbs = [[], []];
     private readonly List<SimTether> links = [];
@@ -68,6 +71,7 @@ public sealed class FruP2LightRampantScenario : IMultiplayerReplayable
         world = worldParam;
         var chainRing = selectedAi is { } strat && strat < AiStrats.Count && AiStrats[strat] is IFruP2LightRampantChainRing ring ? ring.ClockwiseRing : null;
         state = new FruP2LightRampantState(world.Rng, world.Party.PlayerRole, settingsWindow.Overrides, chainRing);
+        LastState = state;
         foreach (var wave in orbs) wave.Clear();
         links.Clear();
         loop.Clear();
@@ -331,7 +335,7 @@ public sealed class FruP2LightRampantScenario : IMultiplayerReplayable
     }
 
     public MpMessage? BuildReplayStateMessage()
-        => state is { } s
+        => LastState is { } s
             ? new FruP2LightRampantAiReplayStateMessage(Enumerable.Range(0, 8).Select(s.Slot).ToArray(), s.NorthOrbsFirst, s.Pairs)
             : null;
 

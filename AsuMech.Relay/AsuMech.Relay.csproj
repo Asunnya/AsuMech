@@ -9,5 +9,6 @@
 
   <ItemGroup>
     <InternalsVisibleTo Include="AsuMech.Relay.Tests" />
+    <InternalsVisibleTo Include="AsuMech.Tests" />
   </ItemGroup>
 </Project>

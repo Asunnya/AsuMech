@@ -55,6 +55,8 @@ public class FruP5FulgentBladeScenario : IMultiplayerReplayable
 
     private SimWorld world = null!;
     private FruP5FulgentBladeState state = null!;
+    // Polled by the multiplayer host; null until Run has rolled it.
+    public FruP5FulgentBladeState? LastState { get; private set; }
     private SimEnemy? pandora;
     private readonly SimEventObject?[,] seams = new SimEventObject?[GroupCount, SeamsPerGroup];
     private SimCharacter? akhMornLeftTarget;
@@ -64,6 +66,7 @@ public class FruP5FulgentBladeScenario : IMultiplayerReplayable
     {
         world = worldParam;
         state = new FruP5FulgentBladeState(world.Rng, settingsWindow.Overrides);
+        LastState = state;
         var solo = selectedAi is null;
         if (selectedAi is { } idx && idx < AiStrats.Count)
             ((IScenarioAi<FruP5FulgentBladeState>)AiStrats[idx]).Run(state, world);
@@ -212,7 +215,7 @@ public class FruP5FulgentBladeScenario : IMultiplayerReplayable
     }
 
     public MpMessage? BuildReplayStateMessage()
-        => state is { } s ? new FruP5FulgentBladeAiReplayStateMessage(s.PositionIndex, s.RotationIndex, s.Mirrored) : null;
+        => LastState is { } s ? new FruP5FulgentBladeAiReplayStateMessage(s.PositionIndex, s.RotationIndex, s.Mirrored) : null;
 
     public object? StartReplay(MpMessage message, int aiIndex, PartyRole myRole, SimWorld replayWorld)
     {
