@@ -37,6 +37,7 @@ public sealed class SimNetworkPuppet : SimNpc, ISimPartyMember
 
     public Vector3 PoseVelocity => motion.PoseVelocity;
     public bool PoseJumping => motion.PoseJumping;
+    public override bool FlyingLate => PoseVelocity.Length() > RemoteMotion.FastestRun;
 
     // A forced move here only moves the host's copy through the owner's poses; MultiplayerManager
     // drains these to tell the owning peer to apply them to their real character.

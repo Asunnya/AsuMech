@@ -107,6 +107,10 @@ public abstract partial class SimCharacter : ISimObject, IPositioned
     // Teleport: an ActorSetPos.
     public void SetPosition(Vector3 position) => Motion.SetPosition(position);
     public void SetPosition(Placement placement) => Motion.SetPlacement(placement);
+    // Still flying on a knockback: a remote player's own client starts theirs a trip after the host
+    // sent it. False for whoever the host moves itself.
+    public virtual bool FlyingLate => false;
+
     public void SetRotation(float rotation) => Motion.SetPlacement(new Placement(Position, rotation));
 
     public void TurnTo(float rotation) => Motion.TurnTo(rotation);
