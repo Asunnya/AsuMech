@@ -69,7 +69,7 @@ public sealed class UmadP1OpeningAi(UmadP1OpeningAi.Layout layout = UmadP1Openin
         ai.Move(FireAt + 0.3f, () => ByRole(LaserLineSpot), jitter: 0f, arrivalTime: LaserAt - 0.4f);
         ai.Move(TowersAt + 0.1f, () => ByRole(TowerOrStepOutOfIt), jitter: 0f, arrivalTime: TowersAt + 2.6f);
         ai.Move(38.1f, () => ByRole(role => ConfettiAcrossTheMiddle(role, 0)), jitter: 0f, arrivalTime: FirstConfettiAt - 0.4f);
-        ai.Move(43.05f, () => ByRole(NearestSpotClearOfIceAndThunder), jitter: 0f, arrivalTime: SecondMysteryResolveAt - 0.3f);
+        ai.Move(43.05f, () => ByRole(NearestSpotClearOfIceAndThunder), jitter: 0f, arrivalTime: SecondMysteryResolveAt - 0.3f, live: true);
         ai.Move(SecondMysteryResolveAt + 0.4f, () => ByRole(role => OpeningSpot(role, PartyRole.OffTank, PartyRole.MainTank)), jitter: 0f);
 
         ai.Move(ThirdIceAt + 0.1f, () => ByRole(role => QuadStackNorthClearOfIce(role)), jitter: 0f, arrivalTime: GravitasAt[0] - 0.6f);

@@ -21,6 +21,7 @@ public class UltimateAnnihilationAi : IScenarioAi<UltimateAnnihilationState>
     private const int ReplanSteps = 24;
     private const float Margin = 1f;
     private const float TightMargin = 0.5f;
+    private static readonly float[] EscapeMargins = [TightMargin, 0.35f, 0.2f];
     private const float PlayerDrift = 2f;
     private const float FeatherRainRadius = 3f;
     private const float OrbTouchRadius = 1.5f;
@@ -124,20 +125,25 @@ public class UltimateAnnihilationAi : IScenarioAi<UltimateAnnihilationState>
             if (!IsBot(slot) || planned[slot] is not { } heading) continue;
             if (ClearOnTheWay(Flat(world.Party.Get(slot)!.Position), heading, now, now, TightMargin)) continue;
             var from = Projected(slot, depart, now);
-            Vector2? best = null;
-            var bestDistance = float.MaxValue;
-            for (var i = -ReplanSteps; i <= ReplanSteps; i++)
-                for (var j = -ReplanSteps; j <= ReplanSteps; j++)
-                {
-                    var spot = from + new Vector2(i, j) * SearchStep;
-                    var distance = Vector2.Distance(spot, heading);
-                    if (spot.Length() > ArenaReach || distance >= bestDistance || !ClearOnTheWay(from, spot, now, depart, TightMargin)) continue;
-                    best = spot;
-                    bestDistance = distance;
-                }
-            spots[slot] = best;
+            spots[slot] = EscapeMargins.Select(margin => ClosestEscape(from, heading, now, depart, margin)).FirstOrDefault(spot => spot != null);
         }
         return Plan(spots);
+    }
+
+    private Vector2? ClosestEscape(Vector2 from, Vector2 heading, float now, float depart, float margin)
+    {
+        Vector2? best = null;
+        var bestDistance = float.MaxValue;
+        for (var i = -ReplanSteps; i <= ReplanSteps; i++)
+            for (var j = -ReplanSteps; j <= ReplanSteps; j++)
+            {
+                var spot = from + new Vector2(i, j) * SearchStep;
+                var distance = Vector2.Distance(spot, heading);
+                if (spot.Length() > ArenaReach || distance >= bestDistance || !ClearOnTheWay(from, spot, now, depart, margin)) continue;
+                best = spot;
+                bestDistance = distance;
+            }
+        return best;
     }
 
     private IAiMove ClearOfTheFirstMesohigh(float now, Vector2?[] spots)

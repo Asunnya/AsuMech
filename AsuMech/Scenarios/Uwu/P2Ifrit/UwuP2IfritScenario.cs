@@ -290,7 +290,7 @@ public sealed class UwuP2IfritScenario : IMultiplayerReplayable
         for (var slot = 0; slot < 8; slot++)
         {
             var angle = slot * MathF.PI / 4f;
-            party.Get(slot)?.SetPosition(new Placement(new Vector3(MathF.Cos(angle) * 1.2f, 0f, MathF.Sin(angle) * 1.2f), MathF.PI));
+            party.Get(slot)?.TeleportTo(new Placement(new Vector3(MathF.Cos(angle) * 1.2f, 0f, MathF.Sin(angle) * 1.2f), MathF.PI));
         }
     }
 

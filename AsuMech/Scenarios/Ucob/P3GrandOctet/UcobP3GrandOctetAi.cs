@@ -72,8 +72,8 @@ public class UcobP3GrandOctetAi(bool tankLimitBreak) : IScenarioAi<UcobP3GrandOc
         ai.Move(tankLimitBreak ? LimitBreakCheck : Scenario.StackMarkers + 0.03f, () => AiMove.Create(StackersToTheirSpots()).NaturalOrder(), jitter: 0f);
         ai.Move(BaitLeaves, () => AiMove.Create(BaitToItsPost()).NaturalOrder(), jitter: 0f, sprint: true);
         ai.Move(StackSplits, () => AiMove.Create(StackSplitsForTheTwisters()).NaturalOrder(), jitter: 0f);
-        ai.Move(TwisterTargetsStepOff, () => AiMove.Create(StepOffTheTwisters(towerSoakers: false)).NaturalOrder(), jitter: 0f, sprint: true);
-        ai.Move(TowerTwisterTargetsStepOff, () => AiMove.Create(StepOffTheTwisters(towerSoakers: true)).NaturalOrder(), jitter: 0f, sprint: true);
+        ai.Move(TwisterTargetsStepOff, () => AiMove.Create(StepOffTheTwisters(towerSoakers: false)).NaturalOrder(), jitter: 0f, sprint: true, live: true);
+        ai.Move(TowerTwisterTargetsStepOff, () => AiMove.Create(StepOffTheTwisters(towerSoakers: true)).NaturalOrder(), jitter: 0f, sprint: true, live: true);
     }
 
     private int OppositeBahamutSkippingNael()

@@ -102,8 +102,8 @@ public class UcobP2NaelAi : IScenarioAi<UcobP2NaelState>
             return Formation();
         }, jitter: 0f, sprint: true);
         ai.Move(DanceStarts[2], StartTheLastDanceWhereTheStackStands, jitter: 0f, sprint: true);
-        ai.Move(DanceStarts[1], () => { ResetDance(); return Formation(); }, jitter: 0f, sprint: true);
-        ai.Move(StackRegroupsAfterFirstDance, () => { ResetDance(); return Formation(); }, jitter: 0f, sprint: true);
+        ai.Move(DanceStarts[1], () => { ResetDance(); return Formation(DanceStarts[1]); }, jitter: 0f, sprint: true);
+        ai.Move(StackRegroupsAfterFirstDance, () => { ResetDance(); return Formation(StackRegroupsAfterFirstDance); }, jitter: 0f, sprint: true);
 
         for (var set = 0; set < Scenario.WingsCasts.Length; set++)
         {

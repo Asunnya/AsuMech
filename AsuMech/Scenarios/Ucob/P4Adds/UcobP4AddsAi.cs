@@ -66,7 +66,7 @@ public sealed class UcobP4AddsAi : IScenarioAi<UcobP4AddsState>
             }
             ai.Move(Scenario.GenerateCasts[s], () => AiMove.Create(HatchSpots(s)).NaturalOrder(), jitter: 0f, sprint: true);
             var hatchTwister = Scenario.TwisterSnapshots[2 * s];
-            ai.Move(hatchTwister + StepOff, () => AiMove.Create(StepOffTwistersIntoTheFarNeurolink(s)).NaturalOrder(), jitter: 0f, sprint: true);
+            ai.Move(hatchTwister + StepOff, () => AiMove.Create(StepOffTwistersIntoTheFarNeurolink(s)).NaturalOrder(), jitter: 0f, sprint: true, live: true);
 
             var moves = Scenario.QuoteMoves[s];
             var quote = state.NaelQuotes[s];
@@ -77,7 +77,7 @@ public sealed class UcobP4AddsAi : IScenarioAi<UcobP4AddsState>
                 ai.Move(moves[k - 1] + AfterMove, () => AiMove.Create(QuoteSpots(move)).NaturalOrder(), jitter: 0f, sprint: true);
             }
             var quoteTwister = Scenario.TwisterSnapshots[2 * s + 1];
-            ai.Move(quoteTwister + StepOff, () => AiMove.Create(StepOffTwisters()).NaturalOrder(), jitter: 0f, sprint: true);
+            ai.Move(quoteTwister + StepOff, () => AiMove.Create(StepOffTwisters()).NaturalOrder(), jitter: 0f, sprint: true, live: true);
             ai.Move(TwistersGone(quoteTwister), () => AiMove.Create(Uptime(world.Events.Elapsed)).NaturalOrder(), jitter: 0f, sprint: true);
         }
         ai.Move(Scenario.AggroSwap + AfterMove, () => AiMove.Create(Uptime(world.Events.Elapsed)).NaturalOrder(), jitter: 0f, sprint: true);
