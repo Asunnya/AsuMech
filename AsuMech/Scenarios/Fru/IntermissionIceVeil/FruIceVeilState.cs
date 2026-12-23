@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using System.Numerics;
 
@@ -26,12 +27,19 @@ public sealed class FruIceVeilState
     private static readonly float[] FallTimes = [58.55f, 59.18f, 61.42f, 63.37f];
 
     // Light i stands on cardinal i clockwise from north; dark i on the intercard after it.
+    public IReadOnlyList<int> FallOrder => fallOrder;
     private readonly int[] fallOrder;
 
     public FruIceVeilState(Rng rng)
     {
         fallOrder = rng.Shuffle(Enumerable.Range(0, 4).ToArray()).ToArray();
     }
+
+    // A peer's shadow of the host's roll (see IMultiplayerReplayable).
+    private FruIceVeilState(int[] fallOrder) => this.fallOrder = fallOrder;
+
+    public static FruIceVeilState? FromNetworkReplay(IReadOnlyList<int>? fallOrder)
+        => fallOrder is not null && fallOrder.Order().SequenceEqual(Enumerable.Range(0, 4)) ? new(fallOrder.ToArray()) : null;
 
     public float LightFallsAt(int light) => FallTimes[Array.IndexOf(fallOrder, light)];
     public static float LastLightFallsAt => FallTimes[^1];

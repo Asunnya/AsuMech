@@ -1,4 +1,5 @@
 using AsuMech.Core.Game.Party;
+using AsuMech.Scenarios.Fru.IntermissionIceVeil;
 using AsuMech.Scenarios.Fru.P1FallOfFaith;
 using AsuMech.Scenarios.Fru.P1TurnOfTheHeavens;
 using AsuMech.Scenarios.Fru.P1UtopianSky;
@@ -44,6 +45,7 @@ public class FruReplayStateTests
             Assert.That(FruP1TurnOfTheHeavensState.FromNetworkReplay(true, true, false, [Roles[6], Roles[1]])?.SmallHalosWest, Is.True);
             Assert.That(FruP1FallOfFaithState.FromNetworkReplay(Roles[4..], [true, false, false, true], true, false, [1, 3, 2])?.FaithIndex(Roles[5]), Is.EqualTo(1));
             Assert.That(FruP2MirrorMirrorState.FromNetworkReplay(0, 7, PartyRole.CasterDps, true)?.RedOctants, Is.EqualTo(new[] { 7, 1 }));
+            Assert.That(FruIceVeilState.FromNetworkReplay([2, 0, 3, 1])?.LightFallsAt(1), Is.EqualTo(FruIceVeilState.LastLightFallsAt));
             Assert.That(FruP5PandorasBoxState.FromNetworkReplay(PartyRole.OffTank)?.LimitBreakTank, Is.EqualTo(PartyRole.OffTank));
         });
     }
@@ -77,6 +79,7 @@ public class FruReplayStateTests
             Assert.That(FruP1FallOfFaithState.FromNetworkReplay(Roles[4..], [true, false, false, true], true, false, [3, 3, 0]), Is.Null, "towers no split gives");
             Assert.That(FruP2MirrorMirrorState.FromNetworkReplay(1, 7, PartyRole.CasterDps, true), Is.Null, "a red mirror on the blue one");
             Assert.That(FruP2MirrorMirrorState.FromNetworkReplay(0, 7, (PartyRole)8, true), Is.Null, "a ninth seat");
+            Assert.That(FruIceVeilState.FromNetworkReplay([2, 0, 3, 3]), Is.Null, "a light falling twice");
             Assert.That(FruP5PandorasBoxState.FromNetworkReplay(PartyRole.RegenHealer), Is.Null, "a healer's tank limit break");
         });
     }

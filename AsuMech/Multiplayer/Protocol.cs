@@ -84,6 +84,7 @@ namespace AsuMech.Multiplayer;
 [JsonDerivedType(typeof(FruP1TurnOfTheHeavensAiReplayStateMessage), "fruP1TurnOfTheHeavensAiReplayState")]
 [JsonDerivedType(typeof(FruP1FallOfFaithAiReplayStateMessage), "fruP1FallOfFaithAiReplayState")]
 [JsonDerivedType(typeof(FruP2MirrorMirrorAiReplayStateMessage), "fruP2MirrorMirrorAiReplayState")]
+[JsonDerivedType(typeof(FruIceVeilAiReplayStateMessage), "fruIceVeilAiReplayState")]
 [JsonDerivedType(typeof(TeaP1LivingLiquidAiReplayStateMessage), "teaP1LivingLiquidAiReplayState")]
 [JsonDerivedType(typeof(TeaI1LimitCutAiReplayStateMessage), "teaI1LimitCutAiReplayState")]
 [JsonDerivedType(typeof(TeaP2BjCcAiReplayStateMessage), "teaP2BjCcAiReplayState")]
@@ -471,6 +472,9 @@ public sealed record FruP1FallOfFaithAiReplayStateMessage(
 // The subset FruP2MirrorMirrorAi reads.
 public sealed record FruP2MirrorMirrorAiReplayStateMessage(
     int BlueOctant, int FirstRedOctant, PartyRole RayTarget, bool Pairs) : MpMessage, IScenarioReplayStateMessage;
+
+// The whole FruIceVeilState roll: the lights in the order they fall.
+public sealed record FruIceVeilAiReplayStateMessage(int[] FallOrder) : MpMessage, IScenarioReplayStateMessage;
 
 // Peer -> host: an enemy debuff (Reprisal) applied locally; the peer's enemy doppels
 // are cosmetic, so this is how the host's enemy gets the debuff. Enemies by host entity id.
