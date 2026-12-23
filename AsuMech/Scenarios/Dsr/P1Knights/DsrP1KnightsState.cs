@@ -4,6 +4,7 @@ using System.Linq;
 using System.Numerics;
 using AsuMech.Core.Game.Party;
 using AsuMech.Core.SimObjects;
+using AsuMech.Multiplayer;
 
 namespace AsuMech.Scenarios.Dsr.P1Knights;
 
@@ -43,6 +44,7 @@ public sealed class DsrP1KnightsState
     public Dimension SecondDimension { get; }
 
     public SimTether? ShieldBashTether { get; set; }
+    public LivePlan LivePlan { get; private init; } = LivePlan.Own();
 
     public DsrP1KnightsState(Rng rng)
     {
@@ -72,6 +74,29 @@ public sealed class DsrP1KnightsState
         };
         Symbols = symbols;
         SecondDimension = rng.Next(2) == 0 ? Dimension.Empty : Dimension.Full;
+    }
+
+    // A peer's shadow of the host's roll (see IMultiplayerReplayable): only what the Ai reads.
+    private DsrP1KnightsState(PartyRole[] firstSlashTargets, PartyRole[] secondSlashTargets, float adelphelLandingBearing,
+        float adelphelFirstDashBearing, ChainSymbol[] symbols, Dimension secondDimension)
+    {
+        FirstSlashTargets = firstSlashTargets;
+        SecondSlashTargets = secondSlashTargets;
+        AdelphelLandingBearing = adelphelLandingBearing;
+        AdelphelFirstDashBearing = adelphelFirstDashBearing;
+        Symbols = Enum.GetValues<PartyRole>().ToDictionary(r => r, r => symbols[(int)r]);
+        SecondDimension = secondDimension;
+        LivePlan = LivePlan.FromHost();
+    }
+
+    public static DsrP1KnightsState? FromNetworkReplay(PartyRole[]? firstSlashTargets, PartyRole[]? secondSlashTargets, float adelphelLandingBearing,
+        float adelphelFirstDashBearing, ChainSymbol[]? symbols, Dimension secondDimension)
+    {
+        if (!DsrReplayData.AreRoles(firstSlashTargets, 4) || !DsrReplayData.AreRoles(secondSlashTargets, 4)) return null;
+        if (firstSlashTargets.Intersect(secondSlashTargets).Any()) return null;
+        if (!DsrReplayData.AreBearings(adelphelLandingBearing, adelphelFirstDashBearing) || !Enum.IsDefined(secondDimension)) return null;
+        if (symbols is not { Length: 8 } || Enum.GetValues<ChainSymbol>().Any(symbol => symbols.Count(s => s == symbol) != 2)) return null;
+        return new(firstSlashTargets, secondSlashTargets, adelphelLandingBearing, adelphelFirstDashBearing, symbols, secondDimension);
     }
 
     public IEnumerable<(PartyRole A, PartyRole B, ChainSymbol Symbol)> ChainPairs() =>

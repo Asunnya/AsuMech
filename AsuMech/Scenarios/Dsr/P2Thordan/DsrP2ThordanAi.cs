@@ -102,10 +102,10 @@ public sealed class DsrP2ThordanAi(DsrStrat strat = DsrStrat.Naur) : IScenarioAi
         ai.Move(148.47f, () => AiMove.Create(MeteorsToSecondTowers()).NaturalOrder(), jitter: 0f);
 
         ai.Move(150.67f, () => AiMove.Create(StackSouthOfUltimateEndThordan()).NaturalOrder());
-        ai.Move(177.42f, () => AiMove.Create(StackBehindThordan(0)).NaturalOrder(), jitter: 0f, sprint: true);
-        ai.Move(181.12f, () => AiMove.Create(DodgeIntoFirstBroadSwing(0)).NaturalOrder(), jitter: 0f);
-        ai.Move(185.82f, () => AiMove.Create(StackBehindThordan(1)).NaturalOrder(), jitter: 0f, sprint: true);
-        ai.Move(189.52f, () => AiMove.Create(DodgeIntoFirstBroadSwing(1)).NaturalOrder(), jitter: 0f);
+        MoveLive(ai, 177.42f, () => StackBehindThordan(0), sprint: true);
+        MoveLive(ai, 181.12f, () => DodgeIntoFirstBroadSwing(0));
+        MoveLive(ai, 185.82f, () => StackBehindThordan(1), sprint: true);
+        MoveLive(ai, 189.52f, () => DodgeIntoFirstBroadSwing(1));
     }
 
     private void StepThroughTheRingsFromTheSpread(AiManager ai)
@@ -118,7 +118,7 @@ public sealed class DsrP2ThordanAi(DsrStrat strat = DsrStrat.Naur) : IScenarioAi
             ai.Move(stepIn, () => AiMove.Create(Only(role, StepIntoFiredRing(role, wave))).NaturalOrder(), jitter: 0f, sprint: true);
         }
         ai.Move(AfterLightningStorm, () => AiMove.Create(FarSupportsMoveUpTowardsTheirPartner()).NaturalOrder(), jitter: 0f);
-        ai.Move(50.18f, () => AiMove.Create(DodgeWardMercy()).NaturalOrder(), jitter: 0f, sprint: true);
+        MoveLive(ai, 50.18f, () => DodgeWardMercy(), sprint: true);
         ai.Move(52.05f, () => AiMove.Create(LeaveOuterRing()).NaturalOrder(), jitter: 0f, sprint: true);
     }
 
@@ -128,6 +128,9 @@ public sealed class DsrP2ThordanAi(DsrStrat strat = DsrStrat.Naur) : IScenarioAi
         ai.Move(HeavyImpactWaves[1] + 0.05f, () => AiMove.Create(BaitMercyOnTheSafeLine()).NaturalOrder(), jitter: 0f, sprint: true);
         ai.Move(50.25f, () => AiMove.Create(RotateClockwiseOutOfTheMercyCones()).NaturalOrder(), jitter: 0f, sprint: true);
     }
+
+    private void MoveLive(AiManager ai, float at, Func<Vector2?[]> spots, bool sprint = false, [System.Runtime.CompilerServices.CallerFilePath] string file = "", [System.Runtime.CompilerServices.CallerLineNumber] int line = 0) =>
+        ai.Move(at, () => state.LivePlan.Decide(at, () => AiMove.Create(spots()).NaturalOrder(), sprint), jitter: 0f, sprint: sprint, file: file, line: line);
 
     private Vector2 MercyBaitSpot(PartyRole role, float rotated, float radius) =>
         Flat(AtBearing(state.SpreadSideBearing(role) + rotated, radius + MercyBaitSpacing * ((int)role / 2)));
@@ -199,7 +202,7 @@ public sealed class DsrP2ThordanAi(DsrStrat strat = DsrStrat.Naur) : IScenarioAi
                 bestMargin = margin;
                 bestFacing = facing;
             }
-            member.SetRotation(bestFacing);
+            member.TurnTo(bestFacing);
         }
     }
 

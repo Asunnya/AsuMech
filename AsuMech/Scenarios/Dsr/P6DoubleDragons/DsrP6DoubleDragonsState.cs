@@ -103,6 +103,48 @@ public sealed class DsrP6DoubleDragonsState
         AkhMornTargets = overrides.AkhMornTarget is { } pinned ? [pinned, pinned, pinned, pinned] : [akhMorn, .. laterAkhMorns];
     }
 
+    // A peer's shadow of the host's roll (see IMultiplayerReplayable): only what the Ai reads.
+    private DsrP6DoubleDragonsState(PartyRole[] nidhoggTethers, BreathGlow glow, PartyRole vowTarget, bool wingsNorth, bool plumesNear,
+        bool nidhoggDivesEast, PartyRole[] spreads, PartyRole[] stacks, int hraesvelgrLane, (int X, int Z) secondSetCorner, bool hotWing,
+        PartyRole[] secondNidhoggTethers, BreathGlow secondGlow, bool secondWingsNorth, bool secondPlumesNear, bool secondHotWing,
+        bool nidhoggCauterizesWest)
+    {
+        NidhoggTethers = nidhoggTethers;
+        Glow = glow;
+        VowTarget = vowTarget;
+        WingsNorth = wingsNorth;
+        PlumesNear = plumesNear;
+        NidhoggDivesEast = nidhoggDivesEast;
+        Spreads = spreads;
+        Stacks = stacks;
+        AkhMornTargets = [];
+        HraesvelgrLane = hraesvelgrLane;
+        SecondSetCorner = secondSetCorner;
+        OrbColumns = [];
+        HotWing = hotWing;
+        SecondNidhoggTethers = secondNidhoggTethers;
+        SecondGlow = secondGlow;
+        SecondWingsNorth = secondWingsNorth;
+        SecondPlumesNear = secondPlumesNear;
+        SecondHotWing = secondHotWing;
+        NidhoggCauterizesWest = nidhoggCauterizesWest;
+    }
+
+    public static DsrP6DoubleDragonsState? FromNetworkReplay(PartyRole[]? nidhoggTethers, BreathGlow glow, PartyRole vowTarget, bool wingsNorth,
+        bool plumesNear, bool nidhoggDivesEast, PartyRole[]? spreads, PartyRole[]? stacks, int hraesvelgrLane, int secondSetCornerX,
+        int secondSetCornerZ, bool hotWing, PartyRole[]? secondNidhoggTethers, BreathGlow secondGlow, bool secondWingsNorth,
+        bool secondPlumesNear, bool secondHotWing, bool nidhoggCauterizesWest)
+    {
+        if (!DsrReplayData.AreRoles(nidhoggTethers, 3) || !DsrReplayData.AreRoles(secondNidhoggTethers, 3)) return null;
+        if (nidhoggTethers.Concat(secondNidhoggTethers).Any(r => r.IsTank())) return null;
+        if (!DsrReplayData.AreRoles(spreads, 4) || !DsrReplayData.AreRoles(stacks, 2) || spreads.Intersect(stacks).Any()) return null;
+        if (!Enum.IsDefined(glow) || !Enum.IsDefined(secondGlow) || !Enum.IsDefined(vowTarget) || !vowTarget.IsDps()) return null;
+        if (hraesvelgrLane is < -1 or > 1 || secondSetCornerX is not (1 or -1) || secondSetCornerZ is not (1 or -1)) return null;
+        return new(nidhoggTethers, glow, vowTarget, wingsNorth, plumesNear, nidhoggDivesEast, spreads, stacks, hraesvelgrLane,
+            (secondSetCornerX, secondSetCornerZ), hotWing, secondNidhoggTethers, secondGlow, secondWingsNorth, secondPlumesNear, secondHotWing,
+            nidhoggCauterizesWest);
+    }
+
     public IReadOnlyCollection<PartyRole> NidhoggTethersAt(int wyrmsbreath) => wyrmsbreath == 0 ? NidhoggTethers : SecondNidhoggTethers;
     public BreathGlow GlowAt(int wyrmsbreath) => wyrmsbreath == 0 ? Glow : SecondGlow;
     public bool WingsNorthAt(int wings) => wings == 0 ? WingsNorth : SecondWingsNorth;

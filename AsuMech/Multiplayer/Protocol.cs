@@ -4,6 +4,11 @@ using System.Text.Json.Serialization;
 using AsuMech.Core.Game.Party;
 using AsuMech.Core.Native.Interfaces;
 using AsuMech.Core.SimObjects;
+using AsuMech.Scenarios.Dsr.P1Knights;
+using AsuMech.Scenarios.Dsr.P2Thordan;
+using AsuMech.Scenarios.Dsr.P3Nidhogg;
+using AsuMech.Scenarios.Dsr.P6DoubleDragons;
+using AsuMech.Scenarios.Dsr.P7DragonKing;
 using AsuMech.Scenarios.Fru.P3UltimateRelativity;
 using AsuMech.Scenarios.Fru.P4CrystallizeTime;
 using AsuMech.Scenarios.M12s.IdyllicDream;
@@ -84,6 +89,7 @@ namespace AsuMech.Multiplayer;
 [JsonDerivedType(typeof(UcobP5GoldenBahamutAiReplayStateMessage), "ucobP5GoldenBahamutAiReplayState")]
 [JsonDerivedType(typeof(UmadP5CelestriadAiReplayStateMessage), "umadP5CelestriadAiReplayState")]
 [JsonDerivedType(typeof(UltimateSuppressionAiReplayStateMessage), "ultimateSuppressionAiReplayState")]
+[JsonDerivedType(typeof(LivePlanUpdateMessage), "livePlanUpdate")]
 [JsonDerivedType(typeof(FruP2DiamondDustAiReplayStateMessage), "fruP2DiamondDustAiReplayState")]
 [JsonDerivedType(typeof(FruP2LightRampantAiReplayStateMessage), "fruP2LightRampantAiReplayState")]
 [JsonDerivedType(typeof(FruP3ApocalypseAiReplayStateMessage), "fruP3ApocalypseAiReplayState")]
@@ -106,6 +112,15 @@ namespace AsuMech.Multiplayer;
 [JsonDerivedType(typeof(TeaP3AlexanderPrimeAiReplayStateMessage), "teaP3AlexanderPrimeAiReplayState")]
 [JsonDerivedType(typeof(TeaP4PerfectAlexanderAiReplayStateMessage), "teaP4PerfectAlexanderAiReplayState")]
 [JsonDerivedType(typeof(M12sIdyllicDreamAiReplayStateMessage), "m12sIdyllicDreamAiReplayState")]
+[JsonDerivedType(typeof(DsrP1KnightsAiReplayStateMessage), "dsrP1KnightsAiReplayState")]
+[JsonDerivedType(typeof(DsrP2ThordanAiReplayStateMessage), "dsrP2ThordanAiReplayState")]
+[JsonDerivedType(typeof(DsrP3NidhoggAiReplayStateMessage), "dsrP3NidhoggAiReplayState")]
+[JsonDerivedType(typeof(DsrP4EyesAiReplayStateMessage), "dsrP4EyesAiReplayState")]
+[JsonDerivedType(typeof(DsrP5WrathAiReplayStateMessage), "dsrP5WrathAiReplayState")]
+[JsonDerivedType(typeof(DsrP5DeathAiReplayStateMessage), "dsrP5DeathAiReplayState")]
+[JsonDerivedType(typeof(DsrP6DoubleDragonsAiReplayStateMessage), "dsrP6DoubleDragonsAiReplayState")]
+[JsonDerivedType(typeof(DsrP7DragonKingAiReplayStateMessage), "dsrP7DragonKingAiReplayState")]
+[JsonDerivedType(typeof(DsrP7DragonKingFacingUpdateMessage), "dsrP7DragonKingFacingUpdate")]
 [JsonDerivedType(typeof(TopP5DeltaBeyondDefenseUpdateMessage), "topP5DeltaBeyondDefenseUpdate")]
 [JsonDerivedType(typeof(TopP5OmegaHelloWorld2UpdateMessage), "topP5OmegaHelloWorld2Update")]
 [JsonDerivedType(typeof(FruP4CrystallizeTimeDragonPuddlesUpdateMessage), "fruP4CrystallizeTimeDragonPuddlesUpdate")]
@@ -391,6 +406,11 @@ public sealed record UltimateSuppressionAiReplayStateMessage(
     PartyRole LightPillar, PartyRole[] MistralSongs, PartyRole[] Eruptions,
     PartyRole Gaol, PartyRole FlamingCrush, int[] SuppressionSpotOrder) : MpMessage, IScenarioReplayStateMessage;
 
+// One step of a strat's LivePlan: a spot per seat in PartyRole order, null for a seat it leaves be.
+public sealed record LivePlanStep(float At, float?[] X, float?[] Z, bool Sprint = false);
+
+public sealed record LivePlanUpdateMessage(List<LivePlanStep> Steps) : MpMessage, IScenarioMidRunUpdateMessage;
+
 // Every roll; the Hand mechanics are decided live and the peer reads them off the Hand.
 public sealed record TeaP1LivingLiquidAiReplayStateMessage(
     int FirstOpenSide, int SecondOpenSide, int FirstCalmTornado, int SecondCalmTornado,
@@ -423,6 +443,51 @@ public sealed record TeaP4PerfectAlexanderAiReplayStateMessage(
     bool OpticalSpreadFirst, PartyRole[] OpticalStackTargets, PartyRole[] AlphaClones, bool AlphaFirstMotion, bool AlphaSecondMotion,
     int AlphaSafeClone, PartyRole[] BetaClones, bool BetaOpticalStack, int BetaOpticalClone, int BetaDonutClone, int[][] JudgmentOrders,
     PartyRole[] GraceTargets, int BotSeed) : MpMessage, IScenarioReplayStateMessage;
+
+// The subset DsrP1KnightsAi reads; Symbols is indexed by PartyRole.
+public sealed record DsrP1KnightsAiReplayStateMessage(
+    PartyRole[] FirstSlashTargets, PartyRole[] SecondSlashTargets, float AdelphelLandingBearing, float AdelphelFirstDashBearing,
+    ChainSymbol[] Symbols, Dimension SecondDimension) : MpMessage, IScenarioReplayStateMessage;
+
+// The subset DsrP2ThordanAi reads, with the practiced part; the first Sanctity towers travel as
+// parallel arrays. The steps read off the fight follow in LivePlanUpdateMessage.
+public sealed record DsrP2ThordanAiReplayStateMessage(
+    DsrP2Practice Practice, float ThordanBearing, float SafeLineBearing, float GuerriqueBearing, PartyRole[] Defamations,
+    PartyRole[] ShieldBashTethers, KnightSide? MainTankKnight, bool SanctityClockwise, float DarkKnightBearing,
+    float SanctityThordanBearing, float EyeBearing, PartyRole FirstPlungeTarget, PartyRole SecondPlungeTarget,
+    PartyRole[] MeteorTargets, float[] FirstTowerBearings, float[] FirstTowerRadii, bool[] BroadSwingRightFirst)
+    : MpMessage, IScenarioReplayStateMessage;
+
+// The subset DsrP3NidhoggAi reads; Lines and Arrows are indexed by PartyRole. The steps read off
+// where the dives' towers land follow in LivePlanUpdateMessage.
+public sealed record DsrP3NidhoggAiReplayStateMessage(
+    int[] Lines, DiveArrow[] Arrows, bool[] LashFirst, int[] TowerSoakers) : MpMessage, IScenarioReplayStateMessage;
+
+// DsrP4EyesAi reads no roll: who holds which tether and who was dived, it reads off the fight.
+public sealed record DsrP4EyesAiReplayStateMessage : MpMessage, IScenarioReplayStateMessage;
+
+// The whole DsrP5WrathState roll.
+public sealed record DsrP5WrathAiReplayStateMessage(
+    float DragonBearing, bool MageOnDragonSide, PartyRole[] Tethered, PartyRole Defamation, PartyRole Divebomb,
+    PartyRole[] Lightning, PartyRole LiquidHeaven, PartyRole Eruptions) : MpMessage, IScenarioReplayStateMessage;
+
+// The subset DsrP5DeathAi reads; CongaSlots is indexed by PartyRole, -1 for the strat's own spot.
+public sealed record DsrP5DeathAiReplayStateMessage(
+    float WarriorBearing, PartyRole[] Dooms, float ThordanBearing, float EyeBearing, int[] CongaSlots) : MpMessage, IScenarioReplayStateMessage;
+
+// The subset DsrP6DoubleDragonsAi reads, for both halves of the phase.
+public sealed record DsrP6DoubleDragonsAiReplayStateMessage(
+    PartyRole[] NidhoggTethers, BreathGlow Glow, PartyRole VowTarget, bool WingsNorth, bool PlumesNear, bool NidhoggDivesEast,
+    PartyRole[] Spreads, PartyRole[] Stacks, int HraesvelgrLane, int SecondSetCornerX, int SecondSetCornerZ, bool HotWing,
+    PartyRole[] SecondNidhoggTethers, BreathGlow SecondGlow, bool SecondWingsNorth, bool SecondPlumesNear, bool SecondHotWing,
+    bool NidhoggCauterizesWest) : MpMessage, IScenarioReplayStateMessage;
+
+// The subset DsrP7DragonKingAi reads. Every spot turns with the way he faces as an Edge cast begins,
+// which follows; the steps right after a cast follow in LivePlanUpdateMessage.
+public sealed record DsrP7DragonKingAiReplayStateMessage(
+    AscalonElement[] Elements, int[][] GigaflareOrder, PartyRole FirstInvulnTank) : MpMessage, IScenarioReplayStateMessage;
+
+public sealed record DsrP7DragonKingFacingUpdateMessage(float Facing) : MpMessage, IScenarioMidRunUpdateMessage;
 
 // InFirst is TopP6WaveCannon2Ai's entire read set.
 public sealed record TopP6WaveCannon2AiReplayStateMessage(bool InFirst) : MpMessage, IScenarioReplayStateMessage;

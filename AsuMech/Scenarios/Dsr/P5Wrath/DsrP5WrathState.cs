@@ -41,6 +41,29 @@ public sealed class DsrP5WrathState
         Eruptions = overrides.Eruptions ?? eruptions;
     }
 
+    // A peer's copy of the host's roll (see IMultiplayerReplayable).
+    private DsrP5WrathState(float dragonBearing, bool mageOnDragonSide, PartyRole[] tethered, PartyRole defamation, PartyRole divebomb,
+        PartyRole[] lightning, PartyRole liquidHeaven, PartyRole eruptions)
+    {
+        DragonBearing = dragonBearing;
+        MageOnDragonSide = mageOnDragonSide;
+        Tethered = tethered;
+        Defamation = defamation;
+        Divebomb = divebomb;
+        Lightning = lightning;
+        LiquidHeaven = liquidHeaven;
+        Eruptions = eruptions;
+    }
+
+    public static DsrP5WrathState? FromNetworkReplay(float dragonBearing, bool mageOnDragonSide, PartyRole[]? tethered, PartyRole defamation,
+        PartyRole divebomb, PartyRole[]? lightning, PartyRole liquidHeaven, PartyRole eruptions)
+    {
+        if (!DsrReplayData.AreBearings(dragonBearing) || !DsrReplayData.AreRoles(tethered, 2) || !DsrReplayData.AreRoles(lightning, 2)) return null;
+        if (!DsrReplayData.AreRoles([.. tethered, defamation, divebomb], 4)) return null;
+        var state = new DsrP5WrathState(dragonBearing, mageOnDragonSide, tethered, defamation, divebomb, lightning, liquidHeaven, eruptions);
+        return state.Plain.Contains(liquidHeaven) && state.Marked.Contains(eruptions) ? state : null;
+    }
+
     // Lightning can land on anyone, but the fire baits skip a Thunderstruck player.
     private PartyRole PickUnstruck(Rng rng, IEnumerable<PartyRole> pool)
     {

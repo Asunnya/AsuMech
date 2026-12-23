@@ -130,11 +130,13 @@ public sealed class DsrP4EyesAi(DsrStrat strat = DsrStrat.Naur) : IScenarioAi<Ds
         world.Events.Add(DsrP4EyesScenario.DiveTimes[0] + 0.2f, RememberFirstDiveCorners);
     }
 
-    private static void Every(AiManager ai, float from, float to, Func<Vector2?[]> spots)
+    private void Every(AiManager ai, float from, float to, Func<Vector2?[]> spots)
     {
         for (var t = from; t <= to + 0.001f; t += Step)
-            ai.Move(t, () => AiMove.Create(spots()).NaturalOrder(), jitter: 0f, sprint: true);
+            ai.Move(t, Live(t, spots), jitter: 0f, sprint: true);
     }
+
+    private Func<IAiMove> Live(float at, Func<Vector2?[]> spots) => () => state.LivePlan.Decide(at, () => AiMove.Create(spots()).NaturalOrder(), sprint: true);
 
     private static Vector2?[] SupportsToRedEyeDpsToBlueEye()
     {

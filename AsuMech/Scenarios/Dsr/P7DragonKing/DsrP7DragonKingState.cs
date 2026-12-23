@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Numerics;
 using AsuMech.Core.Game.Party;
+using AsuMech.Multiplayer;
 
 namespace AsuMech.Scenarios.Dsr.P7DragonKing;
 
@@ -44,6 +45,7 @@ public sealed class DsrP7DragonKingState
     // The Dragon-king's facing as his last Edge cast began; every Edge spot turns with it.
     public float Facing { get; set; } = NorthFacing;
     public const float NorthFacing = MathF.PI;
+    public LivePlan LivePlan { get; private init; } = LivePlan.Own();
 
     public DsrP7DragonKingState(Rng rng, DsrP7DragonKingStateOverrides? overrides = null)
     {
@@ -55,6 +57,23 @@ public sealed class DsrP7DragonKingState
         var order = Enumerable.Range(0, GigaflareCycles).Select(_ => (IReadOnlyList<int>)rng.Shuffle(0, 1, 2).ToList()).ToList();
         GigaflareOrder = overrides.GigaflareOrder ?? order;
         firstInvulnTank = overrides.FirstInvulnTank;
+    }
+
+    // A peer's shadow of the host's roll (see IMultiplayerReplayable): only what the Ai reads.
+    private DsrP7DragonKingState(AscalonElement[] elements, int[][] gigaflareOrder, PartyRole firstInvulnTank)
+    {
+        ExaflareHeadings = [];
+        Elements = elements;
+        GigaflareOrder = gigaflareOrder;
+        this.firstInvulnTank = firstInvulnTank;
+        LivePlan = LivePlan.FromHost();
+    }
+
+    public static DsrP7DragonKingState? FromNetworkReplay(AscalonElement[]? elements, int[][]? gigaflareOrder, PartyRole firstInvulnTank)
+    {
+        if (elements is not { Length: Cycles * 3 - 1 } || !elements.All(Enum.IsDefined)) return null;
+        if (gigaflareOrder is not { Length: GigaflareCycles } || !gigaflareOrder.All(o => o is { Length: 3 } && o.Order().SequenceEqual([0, 1, 2]))) return null;
+        return firstInvulnTank is PartyRole.MainTank or PartyRole.OffTank ? new(elements, gigaflareOrder, firstInvulnTank) : null;
     }
 
     private readonly PartyRole firstInvulnTank;

@@ -141,6 +141,8 @@ internal sealed class PacketRecorder
     private enum SeatKind { Bot, Remote, LocalPlayer }
 
     private const uint SetTetherCategory = 0x23;
+    // SpawnNpcPacket.Common (+0x10), its max health (+0x50).
+    private const int TemplateMaxHpOffset = 0x10 + 0x50;
 
     private bool TryAddress(IBattleCharaProxy proxy, Delivery delivery, out uint actor, out bool ownerOnly)
     {
@@ -289,7 +291,8 @@ internal sealed class PacketRecorder
             Add(new SpawnNpcPacket(entityId, config.BNpcBaseId, config.NameId, config.Level, config.Targetable, config.EnemyList,
                 config.Visibility, config.ModelCharaId, config.InitialModeAttributeFlags, config.DisplayFlags, config.Engaged, config.LayoutId,
                 config.IsHostile, placement.Position.X, placement.Position.Y, placement.Position.Z, placement.Rotation,
-                config.ModelState, config.ModelScale, config.Appearance, config.Statuses?.ToList(), config.AnimationState));
+                config.ModelState, config.ModelScale, config.Appearance, config.Statuses?.ToList(), config.AnimationState,
+                config.NpcSpawnTemplate is { Length: >= TemplateMaxHpOffset + sizeof(uint) } template ? BitConverter.ToUInt32(template, TemplateMaxHpOffset) : 0));
         }
         return new RecordingBattleChara(chara, this, entityId);
     }

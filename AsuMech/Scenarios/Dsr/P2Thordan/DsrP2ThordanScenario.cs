@@ -9,6 +9,7 @@ using AsuMech.Core.Game.Party;
 using AsuMech.Core.Native.Interfaces;
 using AsuMech.Core.SimObjects;
 using AsuMech.Core.UserActions;
+using AsuMech.Multiplayer;
 using FFXIVClientStructs.FFXIV.Client.Game;
 using FFXIVClientStructs.FFXIV.Client.Game.Object;
 using AsuMech.Scenarios.Legacy;
@@ -18,7 +19,7 @@ namespace AsuMech.Scenarios.Dsr.P2Thordan;
 
 // From Thordan's arrival through Strength and Sanctity of the Ward to Ultimate End and Broad Swing.
 // Thordan's HP is not simulated: the run ends as the enrage (never reached in the logs) would fire.
-public sealed class DsrP2ThordanScenario : ISectionedScenario
+public sealed class DsrP2ThordanScenario : ISectionedScenario, IMultiplayerReplayable
 {
     // The meteors drill: just Sanctity of the Ward's second half, from the knights reappearing to the last towers.
     private const float MeteorsStart = 119.67f;
@@ -28,6 +29,7 @@ public sealed class DsrP2ThordanScenario : ISectionedScenario
 
     public string Name => "Thordan";
     public IPhase Phase => DsrZone.Thordan;
+    public bool SupportsMultiplayer => true;
     public float BgmSecondsAtStart => meteorsOnly ? MeteorsStart : 0f;
 
     public IReadOnlyList<IScenarioAi> AiStrats => [new DsrP2ThordanAi(), new DsrP2ThordanAi(DsrStrat.Oce), new DsrP2ThordanAi(DsrStrat.Lpdu)];
@@ -47,6 +49,8 @@ public sealed class DsrP2ThordanScenario : ISectionedScenario
     private readonly DsrP2ThordanSettingsWindow settingsWindow = new();
     public object SettingsOverrides => settingsWindow.Overrides;
     public void DrawSettings() => settingsWindow.Draw();
+    public void DrawPerPlayerSettings() => settingsWindow.DrawPerPlayer();
+    public IReadOnlyList<string> SettingsConflicts => settingsWindow.Overrides.Validate().Problems;
 
     // UNVERIFIED: Spiral Thrust and Heavy Impact show their omen only for the end of the 5.7s cast.
     private const float StrengthOmenDelay = 2.7f;
@@ -1139,7 +1143,7 @@ public sealed class DsrP2ThordanScenario : ISectionedScenario
     {
         var centres = bleedPuddles.Where(p => p.EObjId == eobjId).Select(p => p.At).ToList();
         if (world.Events.Elapsed < knockbackLandsAt) return;
-        foreach (var member in AliveMembers().Where(m => !m.HasStatus(bleed)).ToList())
+        foreach (var member in AliveMembers().Where(m => !m.HasStatus(bleed) && !m.FlyingLate).ToList())
         {
             if (!centres.Any(c => FlatDistance(c, member.Position) < BleedPuddleRadius)) continue;
             member.AddStatus(bleed, BleedSeconds);
@@ -1334,5 +1338,33 @@ public sealed class DsrP2ThordanScenario : ISectionedScenario
         DespawnComets();
         DespawnPuddles();
         thordan?.Despawn();
+    }
+
+    public MpMessage? BuildReplayStateMessage()
+        => state is { } s
+            ? new DsrP2ThordanAiReplayStateMessage(settingsWindow.Overrides.Practice, s.ThordanBearing, s.SafeLineBearing, s.GuerriqueBearing,
+                s.Defamations.ToArray(), s.ShieldBashTethers.ToArray(), s.ChosenMainTankKnight, s.SanctityClockwise, s.DarkKnightBearing,
+                s.SanctityThordanBearing, s.EyeBearing, s.FirstPlungeTarget, s.SecondPlungeTarget, s.MeteorTargets.ToArray(),
+                s.FirstTowers.Select(t => t.Bearing).ToArray(), s.FirstTowers.Select(t => t.Radius).ToArray(), s.BroadSwingRightFirst.ToArray())
+            : null;
+
+    public byte[]? BuildSpawnTemplate(uint baseId, uint nameId, uint maxHp) => DsrNpcSpawn.Build(baseId, nameId, maxHp);
+
+    public object? StartReplay(MpMessage message, int aiIndex, PartyRole myRole, SimWorld replayWorld)
+    {
+        if (message is not DsrP2ThordanAiReplayStateMessage msg || aiIndex < 0 || aiIndex >= AiStrats.Count) return null;
+        if (DsrP2ThordanState.FromNetworkReplay(msg.ThordanBearing, msg.SafeLineBearing, msg.GuerriqueBearing, msg.Defamations, msg.ShieldBashTethers,
+                msg.MainTankKnight, msg.SanctityClockwise, msg.DarkKnightBearing, msg.SanctityThordanBearing, msg.EyeBearing, msg.FirstPlungeTarget,
+                msg.SecondPlungeTarget, msg.MeteorTargets, msg.FirstTowerBearings, msg.FirstTowerRadii, msg.BroadSwingRightFirst) is not { } shadowState) return null;
+        ((IScenarioAi<DsrP2ThordanState>)AiStrats[aiIndex]).Run(shadowState, replayWorld);
+        if (msg.Practice == DsrP2Practice.Meteors) replayWorld.Events.KeepWindow(MeteorsStart, MeteorsEnd);
+        return shadowState;
+    }
+
+    public MpMessage? BuildMidRunUpdateMessage() => state?.LivePlan.TakeUpdate();
+
+    public void ApplyMidRunUpdate(object shadowState, MpMessage message)
+    {
+        if (shadowState is DsrP2ThordanState shadow && message is LivePlanUpdateMessage update) shadow.LivePlan.Apply(update, Plugin.Game.World, jitter: 0f);
     }
 }

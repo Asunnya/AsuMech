@@ -18,7 +18,7 @@ internal sealed class RemoteMotion(Func<IBattleCharaProxy?> proxy, Coordinates c
     private const float AngularCatchUpSpeed = MathF.PI * 20f;
     private const float MaxPoseExtrapolationSeconds = 1f;
     // Faster than any run: a forced move or a teleport, which carrying on would overshoot.
-    private const float FastestRun = 10f;
+    public const float FastestRun = 10f;
     // An ActorMove's speed byte holds tenths of a y/s, up to this.
     private const float MaxWalkSpeed = 25.5f;
 

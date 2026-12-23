@@ -76,7 +76,7 @@ public class PeerCleanupTests
             });
         Assert.That(run.Failure, Is.Null);
         var most = held.Select(h => Longest(h.Key, h.Value)).MaxBy(s => (s.Weight, s.Seconds));
-        return Scanned[scenarioType] = (most.Seat, most.At);
+        return Scanned[scenarioType] = (most.Seat, most.At - run.RunClockAtStart);
     }
 
     private static (int Weight, double Seconds, PartyRole Seat, double At) Longest(PartyRole seat, List<(double At, int Weight)> track)

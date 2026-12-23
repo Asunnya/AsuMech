@@ -288,6 +288,11 @@ public sealed partial class SimEnemy : SimNpc
 
     public void Provoke(SimCharacter by) => Provoked?.Invoke(by);
 
+    // Another player's interrupt (Interject, Head Graze) landed on this enemy, for a scenario that lets its cast be stopped.
+    public event Action<SimCharacter>? Interrupted;
+
+    public void Interrupt(SimCharacter by) => Interrupted?.Invoke(by);
+
     // A party member's attack landed on this enemy, for a scenario that hands it to its first attacker.
     public event Action<SimCharacter>? Attacked;
 

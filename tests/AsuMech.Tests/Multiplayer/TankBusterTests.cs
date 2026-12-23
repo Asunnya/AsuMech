@@ -4,6 +4,10 @@ using AsuMech.Core.Game.Party;
 using AsuMech.Core.Native.Interfaces;
 using AsuMech.Core.UserActions;
 using AsuMech.Scenarios;
+using AsuMech.Scenarios.Dsr.P1Knights;
+using AsuMech.Scenarios.Dsr.P2Thordan;
+using AsuMech.Scenarios.Dsr.P7DragonKing;
+using AsuMech.Scenarios.Fru.P5PandorasBox;
 using static AsuMech.Core.Game.Party.PartyRole;
 
 namespace AsuMech.Tests;
@@ -30,13 +34,21 @@ public class TankBusterTests
         (JobId.DarkKnight, JobId.Gunbreaker), (JobId.Gunbreaker, JobId.Paladin),
     ];
 
+    // These judge what a tank owes them on their own, not as an EnemyAction's mitigation, so the busters can't be listed:
+    // Pandora's Box is a tank limit break, the DSR ones an invuln or a DamageSolver hit.
+    private static readonly Type[] JudgedByTheScenario =
+        [typeof(FruP5PandorasBoxScenario), typeof(DsrP1KnightsScenario), typeof(DsrP2ThordanScenario), typeof(DsrP7DragonKingScenario)];
+
+    private static bool Covered(IScenario scenario)
+        => scenario.SupportsMultiplayer && scenario.AiStrats.Count > 0 && !JudgedByTheScenario.Contains(scenario.GetType());
+
     private static IEnumerable<TestCaseData> Strats() =>
-        from scenario in ScenarioCatalog.Create().Scenarios.Where(s => s.SupportsMultiplayer)
+        from scenario in ScenarioCatalog.Create().Scenarios.Where(Covered)
         from strat in scenario.AiStrats.Select((ai, index) => (ai, index))
         select new TestCaseData(scenario.GetType(), strat.index).SetArgDisplayNames(scenario.FullName(), strat.ai.Name);
 
     private static IEnumerable<TestCaseData> FirstStrats() =>
-        from scenario in ScenarioCatalog.Create().Scenarios.Where(s => s.SupportsMultiplayer && s.AiStrats.Count > 0)
+        from scenario in ScenarioCatalog.Create().Scenarios.Where(Covered)
         select new TestCaseData(scenario.GetType(), 0).SetArgDisplayNames(scenario.FullName(), scenario.AiStrats[0].Name);
 
     [TestCaseSource(nameof(FirstStrats))]

@@ -4,6 +4,7 @@ using AsuMech.Core.Native.Interfaces;
 using AsuMech.Core.UserActions;
 using AsuMech.Multiplayer;
 using AsuMech.Scenarios;
+using AsuMech.Scenarios.Fru.P5PandorasBox;
 using AsuMech.Scenarios.Tea.P3AlexanderPrime;
 using FFXIVClientStructs.FFXIV.Client.Game;
 
@@ -54,6 +55,19 @@ public class PeerTankLimitBreakTests
                 if (land.Count == 1) Assert.That(land[0].At - taken[k].At, Is.EqualTo(0.0).Within(0.04), $"{seat}'s landing on the host");
             }
         });
+    }
+
+    // Both tanks are people, so no bot covers for the one who should press.
+    [TestCase(PartyRole.MainTank)]
+    [TestCase(PartyRole.OffTank)]
+    [TestCase(null)]
+    public void PandorasBoxIsSurvivedOnlyBehindAPeersLimitBreak(PartyRole? presses)
+    {
+        PlayerSeat[] tanks = [new(PartyRole.MainTank, BotControlled: false), new(PartyRole.OffTank, BotControlled: false)];
+        var run = MultiplayerRun.Play(typeof(FruP5PandorasBoxScenario), 0, 1, Host, tanks,
+            inputs: presses is { } role ? [(7.76, 1 + Array.FindIndex(tanks, t => t.Role == role), client => Press(client))] : null);
+        Assert.That(run.Failure, Is.Null);
+        Assert.That(run.Deaths, presses is null ? Is.Not.Empty : Is.Empty);
     }
 
     private static bool IsLanding(MpMessage message)

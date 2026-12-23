@@ -9,6 +9,7 @@ using AsuMech.Core.Game.Geometry;
 using AsuMech.Core.Game.Party;
 using AsuMech.Core.Native.Interfaces;
 using AsuMech.Core.SimObjects;
+using AsuMech.Multiplayer;
 using AsuMech.Core.UserActions;
 using FFXIVClientStructs.FFXIV.Client.Game;
 using FFXIVClientStructs.FFXIV.Client.Game.Object;
@@ -20,10 +21,11 @@ namespace AsuMech.Scenarios.Dsr.P1Knights;
 // From the pull until Thordan arrives for phase 2; the knights' HP push is scripted.
 // UNVERIFIED: the third Holiest Hallowing (104.27) and everything after it are 7s later than the
 // log, which killed the knights before that cast; 104.27 keeps the 18s cadence of the first two.
-public sealed class DsrP1KnightsScenario : IScenario
+public sealed class DsrP1KnightsScenario : IMultiplayerReplayable
 {
     public string Name => "Knights";
     public IPhase Phase => DsrZone.Knights;
+    public bool SupportsMultiplayer => true;
 
     public IReadOnlyList<IScenarioAi> AiStrats => [new DsrP1KnightsAi(), new DsrP1KnightsAi(DsrStrat.Oce), new DsrP1KnightsAi(DsrStrat.Lpdu)];
 
@@ -522,6 +524,7 @@ public sealed class DsrP1KnightsScenario : IScenario
     {
         var landing = state.AdelphelLanding;
         adelphel = SpawnKnight(BNpcBaseId.Adelphel, BNpcNameId.Adelphel, KnightMaxHp, new Placement(landing, RotationTowards(landing, Vector3.Zero)), true, EnemyListMode.Always);
+        if (adelphel is not null) adelphel.Interrupted += _ => InterruptHallowing();
         world.Events.Add(WarpInDelay, () => adelphel?.PlayActionTimeline(TimelineId.WarpEnd));
     }
 
@@ -888,5 +891,29 @@ public sealed class DsrP1KnightsScenario : IScenario
             enemy?.Despawn();
         foreach (var helper in helpers) helper.Despawn();
         helpers.Clear();
+    }
+
+    public MpMessage? BuildReplayStateMessage()
+        => state is { } s
+            ? new DsrP1KnightsAiReplayStateMessage(s.FirstSlashTargets.ToArray(), s.SecondSlashTargets.ToArray(), s.AdelphelLandingBearing,
+                s.AdelphelFirstDashBearing, Enum.GetValues<PartyRole>().Select(r => s.Symbols[r]).ToArray(), s.SecondDimension)
+            : null;
+
+    public byte[]? BuildSpawnTemplate(uint baseId, uint nameId, uint maxHp) => DsrNpcSpawn.Build(baseId, nameId, maxHp);
+
+    public object? StartReplay(MpMessage message, int aiIndex, PartyRole myRole, SimWorld replayWorld)
+    {
+        if (message is not DsrP1KnightsAiReplayStateMessage msg || aiIndex < 0 || aiIndex >= AiStrats.Count) return null;
+        if (DsrP1KnightsState.FromNetworkReplay(msg.FirstSlashTargets, msg.SecondSlashTargets, msg.AdelphelLandingBearing, msg.AdelphelFirstDashBearing,
+                msg.Symbols, msg.SecondDimension) is not { } shadowState) return null;
+        ((IScenarioAi<DsrP1KnightsState>)AiStrats[aiIndex]).Run(shadowState, replayWorld);
+        return shadowState;
+    }
+
+    public MpMessage? BuildMidRunUpdateMessage() => state?.LivePlan.TakeUpdate();
+
+    public void ApplyMidRunUpdate(object shadowState, MpMessage message)
+    {
+        if (shadowState is DsrP1KnightsState shadow && message is LivePlanUpdateMessage update) shadow.LivePlan.Apply(update, Plugin.Game.World, jitter: 0f);
     }
 }

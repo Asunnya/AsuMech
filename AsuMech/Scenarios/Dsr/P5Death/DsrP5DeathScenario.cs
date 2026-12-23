@@ -7,6 +7,7 @@ using AsuMech.Core.Game;
 using AsuMech.Core.Game.Ai;
 using AsuMech.Core.Game.Party;
 using AsuMech.Core.SimObjects;
+using AsuMech.Multiplayer;
 using AsuMech.Scenarios.Dsr.P1Knights;
 using AsuMech.Scenarios.Legacy;
 using FFXIVClientStructs.FFXIV.Client.Game;
@@ -17,16 +18,19 @@ namespace AsuMech.Scenarios.Dsr.P5Death;
 
 // Death of the Heavens, from its cast to the Holy Meteor spawn. The meteors are not simulated:
 // they fade on their own and the run ends.
-public sealed class DsrP5DeathScenario : IScenario
+public sealed class DsrP5DeathScenario : IMultiplayerReplayable
 {
     public string Name => "Death of the Heavens";
     public IPhase Phase => DsrZone.DarkThordan;
+    public bool SupportsMultiplayer => true;
 
     public IReadOnlyList<IScenarioAi> AiStrats => [new DsrP5DeathAi(), new DsrP5DeathAi(DsrStrat.Oce), new DsrP5DeathAi(DsrStrat.Lpdu)];
 
     private readonly DsrP5DeathSettingsWindow settingsWindow = new();
     public object SettingsOverrides => settingsWindow.Overrides;
     public void DrawSettings() => settingsWindow.Draw();
+    public void DrawPerPlayerSettings() => settingsWindow.DrawPerPlayer();
+    public IReadOnlyList<string> SettingsConflicts => settingsWindow.Overrides.Validate().Problems;
     public float BgmSecondsAtStart => TrackAtZero + startsAt;
 
     private const float TrackAtZero = 83.26f;
@@ -110,7 +114,7 @@ public sealed class DsrP5DeathScenario : IScenario
         waymarks = DsrWaymarks.Of(AiStrats, selectedAi);
         party = world.Party;
         damage = new DamageSolver(party);
-        state = new DsrP5DeathState(world.Rng, settingsWindow.Overrides);
+        state = new DsrP5DeathState(world.Rng, settingsWindow.Overrides, party.PlayerRole);
         spawned.Clear();
         carriers.Clear();
         meteors.Clear();
@@ -568,4 +572,27 @@ public sealed class DsrP5DeathScenario : IScenario
     private static float RotationTowards(Vector3 from, Vector3 to) => MathF.Atan2(to.X - from.X, to.Z - from.Z);
 
     public static float FlatDistance(Vector3 a, Vector3 b) => Vector2.Distance(new Vector2(a.X, a.Z), new Vector2(b.X, b.Z));
+
+    public MpMessage? BuildReplayStateMessage()
+        => state is { } s
+            ? new DsrP5DeathAiReplayStateMessage(s.WarriorBearing, s.Dooms.ToArray(), s.ThordanBearing, s.EyeBearing,
+                Enum.GetValues<PartyRole>().Select(r => s.ChosenCongaSlots.TryGetValue(r, out var slot) ? slot : -1).ToArray())
+            : null;
+
+    public byte[]? BuildSpawnTemplate(uint baseId, uint nameId, uint maxHp) => DsrNpcSpawn.Build(baseId, nameId, maxHp);
+
+    public object? StartReplay(MpMessage message, int aiIndex, PartyRole myRole, SimWorld replayWorld)
+    {
+        if (message is not DsrP5DeathAiReplayStateMessage msg || aiIndex < 0 || aiIndex >= AiStrats.Count) return null;
+        if (DsrP5DeathState.FromNetworkReplay(msg.WarriorBearing, msg.Dooms, msg.ThordanBearing, msg.EyeBearing, msg.CongaSlots) is not { } shadowState) return null;
+        ((IScenarioAi<DsrP5DeathState>)AiStrats[aiIndex]).Run(shadowState, replayWorld);
+        return shadowState;
+    }
+
+    public MpMessage? BuildMidRunUpdateMessage() => state?.LivePlan.TakeUpdate();
+
+    public void ApplyMidRunUpdate(object shadowState, MpMessage message)
+    {
+        if (shadowState is DsrP5DeathState shadow && message is LivePlanUpdateMessage update) shadow.LivePlan.Apply(update, Plugin.Game.World, jitter: 0f);
+    }
 }

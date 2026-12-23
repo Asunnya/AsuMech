@@ -53,7 +53,7 @@ public sealed class DsrP5DeathAi(DsrStrat strat = DsrStrat.Naur) : IScenarioAi<D
     {
         state = stateParam;
         world = worldParam;
-        CongaLine = CongaLineWithThePlayerAt(state.PlayerCongaSlot, world.Party.PlayerRole, StratCongaLine);
+        CongaLine = CongaLineWithPlayersAt(state.ChosenCongaSlots, StratCongaLine);
         var ai = new AiManager(world);
 
         ai.Move(0.3f, () => AiMove.Create(MainTankSouthPartyNorth()).NaturalOrder());
@@ -64,20 +64,26 @@ public sealed class DsrP5DeathAi(DsrStrat strat = DsrStrat.Naur) : IScenarioAi<D
         ai.Move(DsrP5DeathScenario.Earthquakes[2] + 0.1f, () => AiMove.Create(WallNonDoomsInBehindTheThirdQuake()).NaturalOrder(), jitter: 0f, sprint: true);
         ai.Move(DsrP5DeathScenario.Earthquakes[3] + 0.07f, () => AiMove.Create(SouthIntercardsInBehindTheFourthQuake()).NaturalOrder(), jitter: 0f, sprint: true);
         ai.Move(D + 27.0f, () => AiMove.Create(AnchorForKnockback()).NaturalOrder(), jitter: 0f, sprint: true);
-        ai.Move(DsrP5DeathScenario.SymbolsMarked + 0.2f, () => AiMove.Create(TakeSymbolSpots()).NaturalOrder(), jitter: 0f, sprint: true);
+        MoveLive(ai, DsrP5DeathScenario.SymbolsMarked + 0.2f, () => TakeSymbolSpots(), sprint: true);
         world.Events.Add(DsrP5DeathScenario.Knockback - 0.15f, FaceAwayFromBothGazes);
-        ai.Move(DsrP5DeathScenario.Knockback + 0.9f, () => AiMove.Create(DoomsIntoPuddles()).NaturalOrder(), jitter: 0f, sprint: true);
+        MoveLive(ai, DsrP5DeathScenario.Knockback + 0.9f, () => DoomsIntoPuddles(), sprint: true);
         ai.Move(D + 38.5f, () => AiMove.Create(Stacked(Vector2.Zero)).NaturalOrder());
     }
+
+    private void MoveLive(AiManager ai, float at, Func<Vector2?[]> spots, bool sprint = false, [System.Runtime.CompilerServices.CallerFilePath] string file = "", [System.Runtime.CompilerServices.CallerLineNumber] int line = 0) =>
+        ai.Move(at, () => state.LivePlan.Decide(at, () => AiMove.Create(spots()).NaturalOrder(), sprint), jitter: 0f, sprint: sprint, file: file, line: line);
 
     public static PartyRole[] CongaLineWithThePlayerAt(int? slot, PartyRole player) => CongaLineWithThePlayerAt(slot, player, RoleCongaLine);
 
     public static PartyRole[] CongaLineWithThePlayerAt(int? slot, PartyRole player, PartyRole[] roleLine)
     {
-        if (slot is not { } at || at is < 0 or > 7) return roleLine;
-        var line = roleLine.Where(r => r != player).ToList();
-        line.Insert(at, player);
-        return line.ToArray();
+        return CongaLineWithPlayersAt(slot is >= 0 and <= 7 and var at ? new Dictionary<PartyRole, int> { [player] = at } : new Dictionary<PartyRole, int>(), roleLine);
+    }
+
+    public static PartyRole[] CongaLineWithPlayersAt(IReadOnlyDictionary<PartyRole, int> slots, PartyRole[] roleLine)
+    {
+        var rest = new Queue<PartyRole>(roleLine.Where(r => !slots.ContainsKey(r)));
+        return Enumerable.Range(0, roleLine.Length).Select(i => slots.Where(kv => kv.Value == i).Select(kv => (PartyRole?)kv.Key).FirstOrDefault() ?? rest.Dequeue()).ToArray();
     }
 
     private static Vector2?[] MainTankSouthPartyNorth()
@@ -248,7 +254,7 @@ public sealed class DsrP5DeathAi(DsrStrat strat = DsrStrat.Naur) : IScenarioAi<D
                 bestMargin = margin;
                 bestFacing = facing;
             }
-            member.SetRotation(bestFacing);
+            member.TurnTo(bestFacing);
         }
     }
 

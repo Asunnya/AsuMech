@@ -33,7 +33,7 @@ public class DsrP5DeathScenarioTests
     [Test]
     public void ThePlayerLinesUpAtTheChosenCongaSpot()
         => Negative<DsrP5DeathScenario>(MeleeDpsB)
-            .Overrides<DsrP5DeathStateOverrides>(o => { Pinned(o); o.PlayerCongaSlot = 0; })
+            .Overrides<DsrP5DeathStateOverrides>(o => { Pinned(o); o.PlayerCongaSlot[MeleeDpsB] = 0; })
             .At(D + 11.5f, p => Assert.That(Enumerable.Range(0, 8).Select(i => p.World.Party.Get(i)!).Where(m => m != p.Member(MeleeDpsB)).Min(m => m.Position.X), Is.GreaterThan(p.Member(MeleeDpsB)!.Position.X)))
             .At(D + 35.5f, p => p.Member(MeleeDpsB)!.AddStatus(StatusId.Doom, 2.3f))
             .ShouldKill(ActionId.Deathstorm, MeleeDpsB);

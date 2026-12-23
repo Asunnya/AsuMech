@@ -28,7 +28,7 @@ public class DsrP3NidhoggStateTests
         foreach (var arrow in new DiveArrow?[] { null, DiveArrow.Circle, DiveArrow.Up, DiveArrow.Down })
         for (var seed = 0; seed < 40; seed++)
         {
-            var state = new DsrP3NidhoggState(new Rng(seed), new DsrP3NidhoggStateOverrides { PlayerLine = line, PlayerArrow = arrow }, player);
+            var state = new DsrP3NidhoggState(new Rng(seed), new DsrP3NidhoggStateOverrides { PlayerLine = { Mine = line }, PlayerArrow = { Mine = arrow } }, player);
             if (line is { } l) Assert.That(state.Lines[player], Is.EqualTo(l));
             if (arrow is { } a) Assert.That(state.Arrows[player], Is.EqualTo(a));
             Assert.That(new[] { 1, 2, 3 }.Select(n => state.Line(n).Count()), Is.EqualTo(new[] { 3, 2, 3 }));
