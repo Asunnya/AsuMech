@@ -4,6 +4,7 @@ using System.Text.Json.Serialization;
 using AsuMech.Core.Game.Party;
 using AsuMech.Core.Native.Interfaces;
 using AsuMech.Core.SimObjects;
+using AsuMech.Scenarios.Dsr.P2Thordan;
 using AsuMech.Scenarios.Fru.P3UltimateRelativity;
 using AsuMech.Scenarios.Fru.P4CrystallizeTime;
 using AsuMech.Scenarios.Tea.P3AlexanderPrime;
@@ -85,6 +86,7 @@ namespace AsuMech.Multiplayer;
 [JsonDerivedType(typeof(TeaI2TemporalStasisAiReplayStateMessage), "teaI2TemporalStasisAiReplayState")]
 [JsonDerivedType(typeof(TeaP3AlexanderPrimeAiReplayStateMessage), "teaP3AlexanderPrimeAiReplayState")]
 [JsonDerivedType(typeof(TeaP4PerfectAlexanderAiReplayStateMessage), "teaP4PerfectAlexanderAiReplayState")]
+[JsonDerivedType(typeof(DsrP2ThordanAiReplayStateMessage), "dsrP2ThordanAiReplayState")]
 [JsonDerivedType(typeof(TopP5DeltaBeyondDefenseUpdateMessage), "topP5DeltaBeyondDefenseUpdate")]
 [JsonDerivedType(typeof(TopP5OmegaHelloWorld2UpdateMessage), "topP5OmegaHelloWorld2Update")]
 [JsonDerivedType(typeof(FruP4CrystallizeTimeDragonPuddlesUpdateMessage), "fruP4CrystallizeTimeDragonPuddlesUpdate")]
@@ -363,6 +365,15 @@ public sealed record TeaP4PerfectAlexanderAiReplayStateMessage(
     bool OpticalSpreadFirst, PartyRole[] OpticalStackTargets, PartyRole[] AlphaClones, bool AlphaFirstMotion, bool AlphaSecondMotion,
     int AlphaSafeClone, PartyRole[] BetaClones, bool BetaOpticalStack, int BetaOpticalClone, int BetaDonutClone, int[][] JudgmentOrders,
     PartyRole[] GraceTargets, int BotSeed) : MpMessage, IScenarioReplayStateMessage;
+
+// The subset DsrP2ThordanAi reads, with the practiced part; the first Sanctity towers travel as
+// parallel arrays. The steps read off the fight follow in LivePlanUpdateMessage.
+public sealed record DsrP2ThordanAiReplayStateMessage(
+    DsrP2Practice Practice, float ThordanBearing, float SafeLineBearing, float GuerriqueBearing, PartyRole[] Defamations,
+    PartyRole[] ShieldBashTethers, KnightSide? MainTankKnight, bool SanctityClockwise, float DarkKnightBearing,
+    float SanctityThordanBearing, float EyeBearing, PartyRole FirstPlungeTarget, PartyRole SecondPlungeTarget,
+    PartyRole[] MeteorTargets, float[] FirstTowerBearings, float[] FirstTowerRadii, bool[] BroadSwingRightFirst)
+    : MpMessage, IScenarioReplayStateMessage;
 
 // InFirst is TopP6WaveCannon2Ai's entire read set.
 public sealed record TopP6WaveCannon2AiReplayStateMessage(bool InFirst) : MpMessage, IScenarioReplayStateMessage;

@@ -96,7 +96,7 @@ public class DsrP2ThordanStateTests
         foreach (var player in AllRoles)
             for (var seed = 0; seed < 20; seed++)
             {
-                var state = new DsrP2ThordanState(new Rng(seed), new DsrP2ThordanStateOverrides { MeteorOnMe = true }, player);
+                var state = new DsrP2ThordanState(new Rng(seed), new DsrP2ThordanStateOverrides { Meteor = { Mine = true } }, player);
                 Assert.That(state.MeteorTargets, Has.Member(player));
                 Assert.That(state.MeteorTargets.Distinct().Count(), Is.EqualTo(2));
                 Assert.That(state.MeteorTargets.Select(DsrP2ThordanState.IsSupport).Distinct().Count(), Is.EqualTo(1));

@@ -4,6 +4,7 @@ using System.Linq;
 using System.Numerics;
 using AsuMech.Core.Game.Party;
 using AsuMech.Core.SimObjects;
+using AsuMech.Multiplayer;
 using static AsuMech.Scenarios.Dsr.DsrConstants;
 
 namespace AsuMech.Scenarios.Dsr.P2Thordan;
@@ -64,6 +65,7 @@ public sealed class DsrP2ThordanState
     public IReadOnlyList<PartyRole> MeteorTargets { get; }
     public IReadOnlyList<(float Bearing, float Radius)> FirstTowers { get; }
     public IReadOnlyList<bool> BroadSwingRightFirst { get; }
+    public LivePlan LivePlan { get; private init; } = LivePlan.Own();
 
     public DsrP2ThordanState(Rng rng, DsrP2ThordanStateOverrides? overrides = null, PartyRole player = PartyRole.MainTank)
     {
@@ -96,16 +98,66 @@ public sealed class DsrP2ThordanState
         var meteorSupports = rng.NextBool();
         var meteorPool = Enum.GetValues<PartyRole>().Where(r => IsSupport(r) == meteorSupports);
         var meteors = rng.Shuffle(meteorPool).Take(2).OrderBy(r => r).ToList();
-        if (overrides.MeteorOnMe == true)
+        var wanted = overrides.Meteor.Resolve(player).Where(m => m.Value).Select(m => m.Role).ToList();
+        if (wanted.Count > 0)
         {
-            var partner = rng.Shuffle(Enum.GetValues<PartyRole>().Where(r => r != player && IsSupport(r) == IsSupport(player))).First();
-            meteors = new[] { player, partner }.OrderBy(r => r).ToList();
+            var first = wanted[0];
+            var partner = wanted.Skip(1).Append(rng.Shuffle(Enum.GetValues<PartyRole>().Where(r => r != first && IsSupport(r) == IsSupport(first))).First())
+                .First(r => IsSupport(r) == IsSupport(first));
+            meteors = new[] { first, partner }.OrderBy(r => r).ToList();
         }
         MeteorTargets = overrides.MeteorTargets ?? meteors;
         var towers = RollFirstTowers(rng);
         FirstTowers = overrides.FirstTowers ?? towers;
         var swings = new[] { rng.NextBool(), rng.NextBool() };
         BroadSwingRightFirst = overrides.BroadSwingRightFirst ?? swings;
+    }
+
+    // A peer's shadow of the host's roll (see IMultiplayerReplayable): only what the Ai reads.
+    private DsrP2ThordanState(float thordanBearing, float safeLineBearing, float guerriqueBearing, PartyRole[] defamations,
+        PartyRole[] shieldBashTethers, KnightSide? mainTankKnight, bool sanctityClockwise, float darkKnightBearing, float sanctityThordanBearing,
+        float eyeBearing, PartyRole firstPlungeTarget, PartyRole secondPlungeTarget, PartyRole[] meteorTargets,
+        List<(float Bearing, float Radius)> firstTowers, bool[] broadSwingRightFirst)
+    {
+        ThordanBearing = thordanBearing;
+        SafeLineBearing = safeLineBearing;
+        DashBearings = [];
+        GuerriqueBearing = guerriqueBearing;
+        Defamations = defamations;
+        Stackers = NonTanks.Except(defamations).ToList();
+        ShieldBashTethers = shieldBashTethers;
+        ChosenMainTankKnight = mainTankKnight;
+        SanctityClockwise = sanctityClockwise;
+        DarkKnightBearing = darkKnightBearing;
+        SanctityThordanBearing = sanctityThordanBearing;
+        EyeBearing = eyeBearing;
+        FirstPlungeTarget = firstPlungeTarget;
+        SecondPlungeTarget = secondPlungeTarget;
+        (AwayGroup, BehindGroup) = PlungeGroups(firstPlungeTarget, secondPlungeTarget);
+        MeteorTargets = meteorTargets;
+        FirstTowers = firstTowers;
+        BroadSwingRightFirst = broadSwingRightFirst;
+        LivePlan = LivePlan.FromHost();
+    }
+
+    public static DsrP2ThordanState? FromNetworkReplay(float thordanBearing, float safeLineBearing, float guerriqueBearing, PartyRole[]? defamations,
+        PartyRole[]? shieldBashTethers, KnightSide? mainTankKnight, bool sanctityClockwise, float darkKnightBearing, float sanctityThordanBearing,
+        float eyeBearing, PartyRole firstPlungeTarget, PartyRole secondPlungeTarget, PartyRole[]? meteorTargets,
+        float[]? firstTowerBearings, float[]? firstTowerRadii, bool[]? broadSwingRightFirst)
+    {
+        if (!DsrReplayData.AreBearings(thordanBearing, safeLineBearing, guerriqueBearing, darkKnightBearing, sanctityThordanBearing, eyeBearing)) return null;
+        if (!DsrReplayData.AreRoles(defamations, 3) || !DsrReplayData.AreRoles(shieldBashTethers, 2) || !DsrReplayData.AreRoles(meteorTargets, 2)) return null;
+        if (!DsrReplayData.AreRoles([firstPlungeTarget, secondPlungeTarget], 2)) return null;
+        if (!defamations.All(NonTanks.Contains) || !shieldBashTethers.All(NonTanks.Except(defamations).Contains)) return null;
+        if (IsSupport(meteorTargets[0]) != IsSupport(meteorTargets[1])) return null;
+        if (mainTankKnight is { } side && !Enum.IsDefined(side)) return null;
+        if (broadSwingRightFirst is not { Length: 2 } || firstTowerBearings is not { Length: 8 } || firstTowerRadii is not { Length: 8 }) return null;
+        if (!DsrReplayData.AreBearings(firstTowerBearings) || !firstTowerRadii.All(r => r is InnerTowerRadius or OuterTowerRadius)) return null;
+        var state = new DsrP2ThordanState(thordanBearing, safeLineBearing, guerriqueBearing, defamations, shieldBashTethers, mainTankKnight,
+            sanctityClockwise, darkKnightBearing, sanctityThordanBearing, eyeBearing, firstPlungeTarget, secondPlungeTarget, meteorTargets,
+            firstTowerBearings.Zip(firstTowerRadii).ToList(), broadSwingRightFirst);
+        var everyWallHasATower = new[] { 0f, 90f, 180f, 270f }.All(cardinal => state.WallTowersNear(cardinal).Count > 0);
+        return everyWallHasATower && state.FirstTowerSoaks().Count == 8 ? state : null;
     }
 
     private static float Pick(float rolled, float? pinned) => pinned ?? rolled;
