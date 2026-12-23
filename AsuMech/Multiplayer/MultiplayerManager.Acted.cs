@@ -1,11 +1,13 @@
 using System;
 using System.Linq;
+using System.Numerics;
 using AsuMech.Core;
 using AsuMech.Core.Game;
 using AsuMech.Core.Game.Party;
 using AsuMech.Core.Native.Interfaces;
 using AsuMech.Core.SimObjects;
 using AsuMech.Core.UserActions;
+using AsuMech.Scenarios;
 using FFXIVClientStructs.FFXIV.Client.Game;
 using FFXIVClientStructs.FFXIV.Client.Game.Object;
 
@@ -30,8 +32,17 @@ public sealed partial class MultiplayerManager
             if (hostScenarioStarted) ShowAction(seat, action.Step, action.ActionId, ObjectIdOf(action.TargetId), action.CastSeconds);
         }
         else if (peerRunStarted && replay is { } r)
-            _ = Send(new ActedMessage(MyPeerId, action.Step, action.ActionType, action.ActionId, r.HostActorOfObject(action.TargetId), action.CastSeconds));
+        {
+            var ground = action.Step == PlayerActionStep.Resolved ? LimitBreakGround(action.ActionId) : null;
+            _ = Send(new ActedMessage(MyPeerId, action.Step, action.ActionType, action.ActionId, r.HostActorOfObject(action.TargetId), action.CastSeconds,
+                GroundX: ground?.X, GroundZ: ground?.Z));
+        }
     }
+
+    private static Vector3? LimitBreakGround(uint actionId)
+        => LimitBreakHandler.IsLimitBreak(actionId) && Natives.PlayerInput.LastLimitBreakAim.Location is { } at
+            ? Plugin.Game.World.Coordinates.ToLocal(at)
+            : null;
 
     // Nothing to show for it, but the host's copy still has to resolve what only it can.
     private void OnBotActed(PlayerAction action)
@@ -51,10 +62,23 @@ public sealed partial class MultiplayerManager
             // The party has one gauge, the host's, which every client shows: a peer's own client only
             // emptied its copy.
             if (acted.Step == PlayerActionStep.Resolved && LimitBreakHandler.IsLimitBreak(acted.ActionId))
+            {
                 Plugin.Game.World.Party.LimitBreak.Spend();
+                LandLimitBreak(seat, acted);
+            }
         }
         if (acted.Step == PlayerActionStep.Resolved && Plugin.Game.World.Party.Get(seat) is ISimPartyMember caster)
             ResolveOnHost(caster, acted.ActionId, acted.Target);
+    }
+
+    // Aimed as LimitBreakHandler does the host's own.
+    private static void LandLimitBreak(PartyRole seat, ActedMessage acted)
+    {
+        var world = Plugin.Game.World;
+        if (Plugin.Game.ActiveScenario is not IPartyLimitBreakScenario scenario || world.Party.Get(seat) is not { } user) return;
+        var from = LiveEnemy(acted.Target) is { } enemy ? user.Placement().Face(enemy.Position) : user.Placement();
+        Vector3? ground = acted is { GroundX: { } x, GroundZ: { } z } && NetGuard.TryPosition(x, 0f, z, out var at) ? at : null;
+        scenario.OnPartyLimitBreak(seat, acted.ActionId, new LimitBreakAim(from.Position, from.Rotation, ground));
     }
 
     // What a peer's press does that only the host's copy can resolve: the enemies run the fight

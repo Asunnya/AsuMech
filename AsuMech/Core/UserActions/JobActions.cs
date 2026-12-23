@@ -751,6 +751,10 @@ internal static unsafe class JobActions
         foreach (var effect in effects) effect.Apply(ctx);
     }
 
+    // An action used on its caster.
+    public static void ApplyEffects(SimCharacter caster, uint actionId)
+        => ApplyEffects(caster, actionId, (ulong)caster.GameObjectId, System.Random.Shared);
+
     // Only the cleanse the action makes, for a copy of the world that holds the statuses but
     // didn't see the rest of the press.
     public static void ApplyDispel(SimCharacter caster, uint actionId, ulong targetId)

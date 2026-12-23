@@ -454,8 +454,10 @@ public sealed record PeerAppliedRoleStatusMessage(Guid PeerId, List<PartyRole> R
 
 // Peer -> host: a step of this player's own action (IUserActions.Acted), which the host shows on
 // the peer's seat for the rest of the party. Target names an actor as a GamePacket does. ByBot:
-// the debug bot's press (IUserActions.BotActed), which nobody is shown.
-public sealed record ActedMessage(Guid PeerId, PlayerActionStep Step, ActionType ActionType, uint ActionId, uint Target, float CastSeconds, bool ByBot = false) : MpMessage, IPeerMessage;
+// the debug bot's press (IUserActions.BotActed), which nobody is shown. Ground*: where a limit break
+// aimed at the ground went, scenario-local.
+public sealed record ActedMessage(Guid PeerId, PlayerActionStep Step, ActionType ActionType, uint ActionId, uint Target, float CastSeconds, bool ByBot = false,
+    float? GroundX = null, float? GroundZ = null) : MpMessage, IPeerMessage;
 
 
 // The whole state surface; tower sets travel flattened, two cardinals per set.
