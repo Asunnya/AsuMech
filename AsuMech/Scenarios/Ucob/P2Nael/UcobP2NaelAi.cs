@@ -63,6 +63,8 @@ public class UcobP2NaelAi : IScenarioAi<UcobP2NaelState>
         doomWalks.Clear();
         fixedEars.Clear();
         livePuddles.Clear();
+        Array.Clear(sentTo);
+        Array.Clear(arrivesAt);
         ai = new AiManager(world);
         var times = new SortedSet<float> { 0.3f, Scenario.Heavensfall + 0.2f, Scenario.ThermionicBurstCasts[0] + Scenario.ThermionicBurstCastSeconds + After };
         ai.Move(Scenario.DalamudDive + After, () => { nael = WhereItStands(MainTank) ?? nael; return Formation(); }, jitter: 0f, sprint: true);
