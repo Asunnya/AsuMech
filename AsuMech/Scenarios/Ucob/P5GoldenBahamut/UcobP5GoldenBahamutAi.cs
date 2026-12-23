@@ -40,7 +40,7 @@ public class UcobP5GoldenBahamutAi : IScenarioAi<State>
             if (State.IsInvulnAkhMorn(k))
                 world.Events.Add(Scenario.AkhMornCasts[k] + Scenario.AkhMornResolve - InvulnBeforeTheFirstHit, () => InvulnTheLoneTank(akhMorn));
         }
-        for (var i = 0; i < Scenario.MornAfahCasts.Length; i++)
+        for (var i = 1; i < Scenario.MornAfahCasts.Length; i++)
             ai.Move(TimeToLeaveForMornAfah(i), () => AiMove.All(CenterOfTheBoss), sprint: true);
 
         foreach (var exaflares in state.Exaflares) new UcobExaflareDodge(exaflares, world, MoveToTheSafestLaneSpot, HoldOnTheLane).Schedule();

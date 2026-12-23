@@ -6,6 +6,7 @@ using AsuMech.Core.Game;
 using AsuMech.Core.Game.Ai;
 using AsuMech.Core.Game.Party;
 using AsuMech.Core.SimObjects;
+using AsuMech.Multiplayer;
 using static AsuMech.Scenarios.Ucob.UcobConstants;
 using Actions = AsuMech.Scenarios.Ucob.UcobActions;
 using State = AsuMech.Scenarios.Ucob.P5GoldenBahamut.UcobP5GoldenBahamutState;
@@ -16,10 +17,11 @@ namespace AsuMech.Scenarios.Ucob.P5GoldenBahamut;
 // four Exaflare sets, and the enrage Morn Afah he dies casting. The Teraflare that wipes the party
 // before the revive is skipped, and his HP is not simulated: he stays in the middle facing the
 // tank who holds him, and falls when the clear did.
-public sealed class UcobP5GoldenBahamutScenario : IScenario
+public sealed class UcobP5GoldenBahamutScenario : IMultiplayerReplayable
 {
     public string Name => "Golden Bahamut";
     public IPhase Phase => UcobZone.P5;
+    public bool SupportsMultiplayer => true;
 
     public IReadOnlyList<IScenarioAi> AiStrats => [new UcobP5GoldenBahamutAi(), new UcobP5GoldenBahamutTuuflessAi()];
 
@@ -92,6 +94,19 @@ public sealed class UcobP5GoldenBahamutScenario : IScenario
         world.Events.Add(Clear, () => bahamut?.Defeat());
         // Events.Add counts from the clock, so the window goes last.
         world.Events.KeepWindow(StartsAt, float.MaxValue);
+    }
+
+    public MpMessage? BuildReplayStateMessage()
+        => state is { } s
+            ? new UcobP5GoldenBahamutAiReplayStateMessage(s.Exaflares.Select(e => e.Direction.RadiansFromNorth).ToArray(), s.Exaflares.Select(e => e.LaneOrder.ToArray()).ToArray(), s.FirstInvulnTank)
+            : null;
+
+    public object? StartReplay(MpMessage message, int aiIndex, PartyRole myRole, SimWorld replayWorld)
+    {
+        if (message is not UcobP5GoldenBahamutAiReplayStateMessage msg || aiIndex < 0 || aiIndex >= AiStrats.Count) return null;
+        if (State.FromNetworkReplay(msg.DirectionsRadians, msg.LaneOrders, msg.FirstInvulnTank) is not { } shadowState) return null;
+        ((IScenarioAi<State>)AiStrats[aiIndex]).Run(shadowState, replayWorld);
+        return shadowState;
     }
 
     public static float AkhMornFollowUpAt(int akhMorn, int hit) => AkhMornCasts[akhMorn] + AkhMornFollowUpDelay + hit * AkhMornFollowUpInterval;

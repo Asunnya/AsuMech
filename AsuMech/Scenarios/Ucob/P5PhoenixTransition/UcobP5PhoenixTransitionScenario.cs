@@ -16,6 +16,7 @@ public sealed class UcobP5PhoenixTransitionScenario : IScenario
     public string Name => "Phoenix Transition";
     public IPhase Phase => UcobZone.P5;
     public bool SupportsSolo => true;
+    public bool SupportsMultiplayer => true;
     public IReadOnlyList<IScenarioAi> AiStrats => [];
 
     public const float PhoenixCry = 0.94f;

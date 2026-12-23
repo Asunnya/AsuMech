@@ -72,6 +72,7 @@ namespace AsuMech.Multiplayer;
 [JsonDerivedType(typeof(UcobP3QuickmarchAiReplayStateMessage), "ucobP3QuickmarchAiReplayState")]
 [JsonDerivedType(typeof(UcobP3BlackfireAiReplayStateMessage), "ucobP3BlackfireAiReplayState")]
 [JsonDerivedType(typeof(UcobP3FellruinAiReplayStateMessage), "ucobP3FellruinAiReplayState")]
+[JsonDerivedType(typeof(UcobP5GoldenBahamutAiReplayStateMessage), "ucobP5GoldenBahamutAiReplayState")]
 [JsonDerivedType(typeof(UmadP5CelestriadAiReplayStateMessage), "umadP5CelestriadAiReplayState")]
 [JsonDerivedType(typeof(UltimateSuppressionAiReplayStateMessage), "ultimateSuppressionAiReplayState")]
 [JsonDerivedType(typeof(FruP2DiamondDustAiReplayStateMessage), "fruP2DiamondDustAiReplayState")]
@@ -328,6 +329,10 @@ public sealed record UcobP3BlackfireAiReplayStateMessage(
 
 // The subset UcobP3FellruinAi reads; Quote is an index into UcobP3FellruinState.QuoteChoices.
 public sealed record UcobP3FellruinAiReplayStateMessage(int Quote, int BahamutSlot, bool NaelClockwiseOfBahamut) : MpMessage, IScenarioReplayStateMessage;
+
+// The subset UcobP5GoldenBahamutAi reads: each Exaflare set as in UcobP5ExaflaresAiReplayStateMessage.
+public sealed record UcobP5GoldenBahamutAiReplayStateMessage(
+    float[] DirectionsRadians, float[][] LaneOrders, PartyRole FirstInvulnTank) : MpMessage, IScenarioReplayStateMessage;
 
 // Elements and the Catastrophic Choice travel as indices into UmadP5CelestriadState's own fixed
 // orders; -1 is "free"/"none". Tower indices index AllTowers, which is fixed for a run.
