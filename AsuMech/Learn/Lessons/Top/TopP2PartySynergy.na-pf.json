@@ -18,26 +18,9 @@
         "time": 1,
         "line": 18
       },
-      "title": "Conga line",
-      "cue": "Omega-M on Omega",
-      "rule": "Go to 2m south-west of the centre.",
-      "roles": {
-        "RegenHealer": {
-          "rule": "Go to 9m west of the centre."
-        },
-        "ShieldHealer": {
-          "rule": "Go to 9m east of the centre."
-        },
-        "MeleeDpsB": {
-          "rule": "Go to 4m south-east of the centre."
-        },
-        "PhysRangedDps": {
-          "rule": "Go to 6m east of the centre."
-        },
-        "CasterDps": {
-          "rule": "Go to 6m west of the centre."
-        }
-      },
+      "title": "Line up by priority",
+      "cue": "Omega-M and Omega-F start Party Synergy",
+      "rule": "Line up west to east just south of the middle: H1, R2, M1, MT, OT, M2, R1, H2. The line shows who goes west and who goes east of each pair.",
       "tolerance": 2,
       "skip": false
     },
@@ -47,9 +30,9 @@
         "time": 11,
         "line": 19
       },
-      "title": "Attack dodge",
-      "cue": "A tether lands on another player",
-      "rule": "Stand on the diagonal 45 degrees clockwise of an Omega: with Omega-F on legs, 2.5m from the centre on Omega-F's side against the sword or Omega-M's side against the shield; with Omega-F on staff, on Omega-M's side, 17m out against the sword or 10m out against the shield.",
+      "title": "First dodge: read both weapons",
+      "cue": "The Omega clones appear and draw their weapons",
+      "rule": "Read both clones and stack in the gap on the diagonal between them. Omega-F with legs: 2.5m from the middle, on her side if Omega-M has the sword, on his side if he has the shield. Omega-F with the staff: always on Omega-M's side, 10m out if he has the shield, 17m out if he has the sword.",
       "tolerance": 2.5,
       "skip": false
     },
@@ -59,17 +42,9 @@
         "time": 16,
         "line": 20
       },
-      "title": "Spread positions",
-      "cue": "Superfluid on Omega",
-      "rule": "With the eye as north, take your symbol's row (Cross nearest the eye, then Square, Circle, Triangle) 11m out: of each pair, the one earlier in the line H1, caster, D1, MT, OT, D2, ranged, H2 goes west. Far glitch: the east Cross and east Triangle players trade places and the Square and Circle rows widen to 18m.",
-      "roles": {
-        "MeleeDpsA": {
-          "rule": "With the eye as north, take your symbol's row (Cross nearest the eye, then Square, Circle, Triangle) 11m out: of each pair, the one earlier in the line H1, caster, D1, MT, OT, D2, ranged, H2 goes west. Far glitch: the east Cross and east Triangle players trade places and the Square and Circle rows widen to 18m."
-        },
-        "CasterDps": {
-          "rule": "With the eye as north, take your symbol's row (Cross nearest the eye, then Square, Circle, Triangle) 11m out: of each pair, the one earlier in the line H1, caster, D1, MT, OT, D2, ranged, H2 goes west. Far glitch: the east Cross and east Triangle players trade places and the Square and Circle rows widen to 18m."
-        }
-      },
+      "title": "Spread by symbol, the eye is north",
+      "cue": "The first attack goes off",
+      "rule": "Treat the eye as north and make four rows by symbol, Cross nearest the eye, then Square, Circle, Triangle, 11m out on each side of the eye's beam. Of each pair, the one earlier in H1, R2, M1, MT, OT, M2, R1, H2 goes west. With the far glitch the east Cross and the east Triangle trade places, and the two middle rows go out to the wall.",
       "tolerance": 2.5,
       "skip": false
     },
@@ -79,26 +54,9 @@
         "time": 23,
         "line": 21
       },
-      "title": "Knockback positions",
-      "cue": "Optimized Fire III hits you",
-      "rule": "With Omega-F as north, the west side stands 2m west of the centre and the east side 2m south (mid glitch) or 2.5m east (far glitch, west at 2.5m too). If both stack markers ended on one side, the marked player in the row nearer the eye swaps sides with their tether partner.",
-      "roles": {
-        "MainTank": {
-          "rule": "With Omega-F as north, the west side stands 2m west of the centre and the east side 2m south (mid glitch) or 2.5m east (far glitch, west at 2.5m too). If both stack markers ended on one side, the marked player in the row nearer the eye swaps sides with their tether partner."
-        },
-        "OffTank": {
-          "rule": "With Omega-F as north, the west side stands 2m west of the centre and the east side 2m south (mid glitch) or 2.5m east (far glitch, west at 2.5m too). If both stack markers ended on one side, the marked player in the row nearer the eye swaps sides with their tether partner."
-        },
-        "RegenHealer": {
-          "rule": "Go to 3m west of the centre."
-        },
-        "ShieldHealer": {
-          "rule": "With Omega-F as north, the west side stands 2m west of the centre and the east side 2m south (mid glitch) or 2.5m east (far glitch, west at 2.5m too). If both stack markers ended on one side, the marked player in the row nearer the eye swaps sides with their tether partner."
-        },
-        "MeleeDpsA": {
-          "rule": "With Omega-F as north, the west side stands 2m west of the centre and the east side 2m south (mid glitch) or 2.5m east (far glitch, west at 2.5m too). If both stack markers ended on one side, the marked player in the row nearer the eye swaps sides with their tether partner."
-        }
-      },
+      "title": "Set up the knockback",
+      "cue": "Optimized Fire III hits; two stack markers appear",
+      "rule": "Omega-F is in the middle: treat the side with the three Omega-Ms standing side by side as north. The west side stands 2m west of the centre. The east side stands 2m south with the mid glitch, or 2.5m east with the far glitch. If both stack markers are on one side, the one nearer the eye swaps sides with their tether partner.",
       "tolerance": 2.5,
       "skip": false
     },
@@ -108,17 +66,9 @@
         "time": 30,
         "line": 22
       },
-      "title": "Stack positions",
-      "cue": "Discharger resolves",
-      "rule": "With Omega-F as north, the west side stacks 15m west and the east side 15m south on mid glitch; on far glitch the sides stack 19m out west and east.",
-      "roles": {
-        "MainTank": {
-          "rule": "With Omega-F as north, the west side stacks 15m west and the east side 15m south on mid glitch; on far glitch the sides stack 19m out west and east."
-        },
-        "PhysRangedDps": {
-          "rule": "With Omega-F as north, the west side stacks 15m west and the east side 15m south on mid glitch; on far glitch the sides stack 19m out west and east."
-        }
-      },
+      "title": "Stack where you were knocked",
+      "cue": "Discharger knocks you back",
+      "rule": "Stay with your group for the stack. Mid glitch: the west side ends 15m west, the east side 15m south. Far glitch: both sides end at the wall, west and east.",
       "tolerance": 2.5,
       "skip": false
     }
@@ -128,20 +78,35 @@
     "roleMap": {
       "MainTank": "tank1",
       "OffTank": "tank2",
+      "RegenHealer": "dps3",
       "ShieldHealer": "healer1",
       "MeleeDpsA": "healer2",
       "MeleeDpsB": "dps1",
       "PhysRangedDps": "dps2",
-      "RegenHealer": "dps3",
       "CasterDps": "dps4"
     },
     "steps": {
-      "TopP2PartySynergyAi@1": 0,
-      "TopP2PartySynergyAi@16": 8,
-      "TopP2PartySynergyAi@23": 11
+      "TopP2PartySynergyAi@1": 2,
+      "TopP2PartySynergyAi@11": 5,
+      "TopP2PartySynergyAi@16": 7,
+      "TopP2PartySynergyAi@16|Glitch=Far": 8,
+      "TopP2PartySynergyAi@23": 11,
+      "TopP2PartySynergyAi@30": 13,
+      "TopP2PartySynergyAi@30|Glitch=Far": 12
     },
     "exampleSeed": 1,
-    "residual": 2.7
+    "example": {
+      "NewNorthA": "NE",
+      "NewNorthB": "NW",
+      "AttackDir": "337.5°",
+      "Glitch": "Mid",
+      "AttackM": "Shield",
+      "AttackF": "Staff",
+      "Symbol": "[(MainTank,Cross),(PhysRangedDps,Cross),(MeleeDpsA,Square),(OffTank,Square),(RegenHealer,Circle),(CasterDps,Circle),(MeleeDpsB,Triangle),(ShieldHealer,Triangle)]",
+      "Stack": "[(MainTank,true),(OffTank,true)]"
+    },
+    "residual": 3.6,
+    "pages": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]
   },
   "draft": true
 }

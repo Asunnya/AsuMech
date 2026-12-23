@@ -16,7 +16,7 @@
       },
       "title": "Stack south",
       "cue": "Omega appears",
-      "rule": "Everyone stacks on C, south of Omega.",
+      "rule": "Everyone stacks on waymark C, south of Omega.",
       "tolerance": 2.0,
       "skip": false
     },
@@ -26,7 +26,7 @@
         "time": 3.5,
         "line": 85
       },
-      "title": "Main tank pulls Omega",
+      "title": "Main tank pulls Omega north-west",
       "cue": "Omega appears",
       "rule": "Pull Omega about 5m north-west of the middle; the party stays south on C.",
       "tolerance": 2.0,
@@ -216,10 +216,21 @@
       "CasterDps": "dps4"
     },
     "steps": {
-      "TopP1ProgramLoopAi@10.62": 3
+      "TopP1ProgramLoopAi@15.62": 1,
+      "TopP1ProgramLoopAi@20.92": 2,
+      "TopP1ProgramLoopAi@20.92-49.69": 2,
+      "TopP1ProgramLoopAi@25.92-52.99": 3,
+      "TopP1ProgramLoopAi@28.86-46.79": 3,
+      "TopP1ProgramLoopAi@29.16-47.09": 4,
+      "TopP1ProgramLoopAi@29.86-47.79": 4,
+      "TopP1ProgramLoopAi@31.76-49.69": 4
     },
-    "exampleSeed": 1,
-    "residual": 4.385731
+    "exampleSeed": 6,
+    "example": {
+      "Number": "[(MainTank,2),(OffTank,3),(RegenHealer,2),(ShieldHealer,3),(MeleeDpsA,1),(MeleeDpsB,1),(PhysRangedDps,4),(CasterDps,4)]"
+    },
+    "residual": 8.2,
+    "pages": [0, 1, 2, 3, 4, 5]
   },
   "draft": true
 }

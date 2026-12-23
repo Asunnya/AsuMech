@@ -18,15 +18,15 @@
         "time": 0.5,
         "line": 46
       },
-      "title": "Initial positions",
-      "cue": "Omega-M appears",
-      "rule": "Go to 7m south of the centre.",
+      "title": "Tanks north, party south",
+      "cue": "Omega-M starts Run: mi, Delta Version",
+      "rule": "The tanks hold Omega-M north of the middle. Everyone else stacks about 6m south.",
       "roles": {
         "MainTank": {
-          "rule": "Go to 5m north of the centre."
+          "rule": "Stand 5m north of the centre, a little west."
         },
         "OffTank": {
-          "rule": "Go to 5m north of the centre."
+          "rule": "Stand 5m north of the centre, a little east."
         }
       },
       "tolerance": 2,
@@ -38,17 +38,9 @@
         "time": 13,
         "line": 47
       },
-      "title": "Tether pre position",
-      "cue": "A tether lands on another player",
-      "rule": "Close tethers on the west half (east when the eye is south), far tethers on the other half; in each group the inner pair stands nearer the centre and the outer pair further out, partners north and south of the line.",
-      "roles": {
-        "MeleeDpsA": {
-          "rule": "Close tethers on the west half (east when the eye is south), far tethers on the other half; in each group the inner pair stands nearer the centre and the outer pair further out, partners north and south of the line."
-        },
-        "CasterDps": {
-          "rule": "Close tethers on the west half (east when the eye is south), far tethers on the other half; in each group the inner pair stands nearer the centre and the outer pair further out, partners north and south of the line."
-        }
-      },
+      "title": "Blues to Beetle, greens to Final Omega",
+      "cue": "Blue and green tethers land",
+      "rule": "Treat the eye as north and line up north-south with your partner. Blue tethers go to Beetle Omega\u0027s side, green tethers to Final Omega\u0027s side. In each colour one pair stands nearer the middle (inner) and the other further out (outer). Keep the outer blues far apart so their tether breaks as soon as it goes live.",
       "tolerance": 2.5,
       "skip": false
     },
@@ -58,26 +50,9 @@
         "time": 21,
         "line": 48
       },
-      "title": "Fist resolve slots",
-      "cue": "Archive Peripheral resolves",
-      "rule": "Inner tethers take the punch slots: close inner 10m out on the close side, far inner 8.5m out by the far corners; swap north and south with your partner when the two punches on your side share a colour.",
-      "roles": {
-        "ShieldHealer": {
-          "rule": "Inner tethers take the punch slots: close inner 10m out on the close side, far inner 8.5m out by the far corners; swap north and south with your partner when the two punches on your side share a colour."
-        },
-        "MeleeDpsA": {
-          "rule": "Inner tethers take the punch slots: close inner 10m out on the close side, far inner 8.5m out by the far corners; swap north and south with your partner when the two punches on your side share a colour."
-        },
-        "MainTank": {
-          "rule": "Inner tethers take the punch slots: close inner 10m out on the close side, far inner 8.5m out by the far corners; swap north and south with your partner when the two punches on your side share a colour."
-        },
-        "OffTank": {
-          "rule": "Inner tethers take the punch slots: close inner 10m out on the close side, far inner 8.5m out by the far corners; swap north and south with your partner when the two punches on your side share a colour."
-        },
-        "MeleeDpsB": {
-          "rule": "Inner tethers take the punch slots: close inner 10m out on the close side, far inner 8.5m out by the far corners; swap north and south with your partner when the two punches on your side share a colour."
-        }
-      },
+      "title": "Check your fists, inner pairs swap",
+      "cue": "Rocket Punches appear next to you",
+      "rule": "Every fist has to go off together with one of the other colour. Inner pairs look at the fists on their side: if your fist and the outer player\u0027s are the same colour, swap north and south with your partner. Inner greens then stack with the outer green on their side; inner blues stay close to the outer blues.",
       "tolerance": 2.5,
       "skip": false
     },
@@ -87,9 +62,9 @@
         "time": 28.8,
         "line": 49
       },
-      "title": "Tether resolve step",
-      "cue": "Thrice-come Ruin on you",
-      "rule": "Close outer tethers step in to 3m from the middle line, 10m out on the close side (west when the eye is north, east when it is south), each staying north or south as they were. Everyone else holds.",
+      "title": "Outer blues: break, then stack fists",
+      "cue": "The tethers go live and the outer blue tether breaks",
+      "rule": "As soon as the outer blue tether breaks, each outer blue runs onto the inner blue on their side so both fists go off together. Everyone else holds.",
       "tolerance": 2.5,
       "skip": false
     },
@@ -99,17 +74,9 @@
         "time": 31.2,
         "line": 50
       },
-      "title": "Hyper pulse bait arms",
-      "cue": "Thrice-come Ruin on you",
-      "rule": "Close inner tethers wait 6m north and south of the centre; everyone else stands just in front of their arm unit, nudged the way its arrow turns: close outer at the close-side arms, far inner at the north and south arms, far outer at the far-side arms.",
-      "roles": {
-        "MeleeDpsA": {
-          "rule": "Close inner tethers wait 6m north and south of the centre; everyone else stands just in front of their arm unit, nudged the way its arrow turns: close outer at the close-side arms, far inner at the north and south arms, far outer at the far-side arms."
-        },
-        "PhysRangedDps": {
-          "rule": "Close inner tethers wait 6m north and south of the centre; everyone else stands just in front of their arm unit, nudged the way its arrow turns: close outer at the close-side arms, far inner at the north and south arms, far outer at the far-side arms."
-        }
-      },
+      "title": "Bait the arm units, inner blues in the middle",
+      "cue": "The eye\u0027s laser fires and the fist circles lock in",
+      "rule": "Inner blues go 6m north and south of the centre to bait Beyond Defense. Everyone else stands right in front of an arm unit, a step to the side its arrow turns: outer blues the two arms by Beetle, inner greens the north and south arms, outer greens the two by Final Omega.",
       "tolerance": 2.5,
       "skip": false
     },
@@ -119,17 +86,9 @@
         "time": 36.2,
         "line": 51
       },
-      "title": "Hyper pulse dodge",
-      "cue": "Thrice-come Ruin on you",
-      "rule": "Close tethers stack just off the centre on the side Omega\u0027s monitor does not hit, the Beyond Defence target runs 13m out to the far side, far inner tethers go 12m north and south, far outer tethers to the far corners.",
-      "roles": {
-        "MainTank": {
-          "rule": "Close tethers stack just off the centre on the side Omega\u0027s monitor does not hit, the Beyond Defence target runs 13m out to the far side, far inner tethers go 12m north and south, far outer tethers to the far corners."
-        },
-        "PhysRangedDps": {
-          "rule": "Close tethers stack just off the centre on the side Omega\u0027s monitor does not hit, the Beyond Defence target runs 13m out to the far side, far inner tethers go 12m north and south, far outer tethers to the far corners."
-        }
-      },
+      "title": "Blues stack for Pile Pitch",
+      "cue": "Beyond Defense hits an inner blue",
+      "rule": "Blues stack just off the centre, on the half Final Omega\u0027s monitor does not hit. Whoever took Beyond Defense can\u0027t share the stack and runs 13m out toward Final Omega. Inner greens go to the north and south wall, outer greens to the corners by Final Omega.",
       "tolerance": 2.5,
       "skip": false
     },
@@ -139,9 +98,9 @@
         "time": 38.4,
         "line": 52
       },
-      "title": "Monitor positions",
-      "cue": "Thrice-come Ruin on you",
-      "rule": "Far tethers spread to the four corners, 10m out east-west and 12m north-south: inner pair on the close side, outer pair on the far side; close tethers hold.",
+      "title": "Greens to the four corners",
+      "cue": "The arm unit lasers go off",
+      "rule": "Greens take the four corners for the monitor hits, out of the blues\u0027 way: the inner pair on Beetle\u0027s side, the outer pair on Final Omega\u0027s side. Blues hold the stack.",
       "tolerance": 2.5,
       "skip": false
     },
@@ -151,9 +110,9 @@
         "time": 40,
         "line": 53
       },
-      "title": "Monitor adjustment",
-      "cue": "Twice-come Ruin on you",
-      "rule": "If you hold the monitor, stand 3m off the centre on the side Omega\u0027s monitor does not hit, just past the close stack, and step about 1m sideways so your monitor fires out on that side, away from the stack. If Beyond Defence picked you too, do this 13m out on the far side instead (east when the eye is north, west when it is south). Everyone else holds.",
+      "title": "Monitor: aim away from the stack",
+      "cue": "The monitors are about to fire",
+      "rule": "If you hold the monitor, stand a couple of metres behind the blue stack and face so your lit side covers the half Final Omega\u0027s monitor is not hitting. If you also took Beyond Defense, do it 13m out toward Final Omega. Everyone else holds.",
       "tolerance": 2.5,
       "skip": false
     },
@@ -163,9 +122,9 @@
         "time": 46,
         "line": 54
       },
-      "title": "Swivel dodge",
-      "cue": "Twice-come Ruin on you",
-      "rule": "Get to the half Swivel Cannon leaves safe: Distant World 19m out and Near World 6m out on the middle line, the other tethers at their spots on that half, far inner tethers holding their corners.",
+      "title": "Swivel Cannon: go to the safe half",
+      "cue": "Beetle Omega starts Swivel Cannon: see which side glows",
+      "rule": "Go to the half it leaves safe. Hello, Near World stands 6m out on the north-south line, Hello, Distant World at the wall on the same line. The two blues without a debuff go to the wall away from Beetle. Of the outer greens, one goes to the wall by the edge of the cannon, the other to the wall by Beetle. Inner greens stay by Beetle.",
       "tolerance": 2.5,
       "skip": false
     },
@@ -175,9 +134,9 @@
         "time": 50,
         "line": 258
       },
-      "title": "Rescue unsafe",
-      "cue": "Swivel Cannon cast starts",
-      "rule": "The far inner tether whose corner is on the Swivel Cannon side stays 9.5m out on the close side (west when the eye is north, east when it is south) and walks over the middle line to 3.5m into the safe half. Everyone else holds.",
+      "title": "Break the green tether nearest Beetle",
+      "cue": "Every Twice-come Ruin has fallen off",
+      "rule": "The inner green who is still on the cannon side walks to just inside the safe half, 9.5m out by Beetle, which breaks the tether. Their partner stays planted and everyone else holds.",
       "tolerance": 2.5,
       "skip": false
     },
@@ -187,23 +146,9 @@
         "time": 56,
         "line": 56
       },
-      "title": "Return to middle",
-      "cue": "Thrice-come Ruin on you",
-      "rule": "Back to the stack 6m off the centre on the safe half, except the two last tethers: 8m out on the far side and 9m out on the close side.",
-      "roles": {
-        "MainTank": {
-          "rule": "Back to the stack 6m off the centre on the safe half, except the two last tethers: 8m out on the far side and 9m out on the close side."
-        },
-        "OffTank": {
-          "rule": "Back to the stack 6m off the centre on the safe half, except the two last tethers: 8m out on the far side and 9m out on the close side."
-        },
-        "ShieldHealer": {
-          "rule": "Back to the stack 6m off the centre on the safe half, except the two last tethers: 8m out on the far side and 9m out on the close side."
-        },
-        "MeleeDpsB": {
-          "rule": "Back to the stack 6m off the centre on the safe half, except the two last tethers: 8m out on the far side and 9m out on the close side."
-        }
-      },
+      "title": "Back in after Hello World",
+      "cue": "The last Hello World hit goes off",
+      "rule": "Stack 6m off the centre on the safe half. The last green pair stays apart on either side of the stack so its tether holds.",
       "tolerance": 2.5,
       "skip": false
     },
@@ -213,9 +158,9 @@
         "time": 56.5,
         "line": 57
       },
-      "title": "Tank forward",
-      "cue": "Thrice-come Ruin on you",
-      "rule": "Step out to 8m from the centre on the half Swivel Cannon hit, opposite the party\u0027s stack.",
+      "title": "Off tank picks up Omega-M",
+      "cue": "Omega-M comes back",
+      "rule": "The off tank steps 8m out on the side opposite the party. Everyone else holds.",
       "tolerance": 2,
       "skip": false
     },
@@ -225,9 +170,9 @@
         "time": 61,
         "line": 58
       },
-      "title": "Break last tether",
-      "cue": "Quickening Dynamis  on you",
-      "rule": "The two last tethers walk in to 4m either side of the stack to break their tethers.",
+      "title": "Break the last green tether",
+      "cue": "The magic vulnerability falls off",
+      "rule": "The last green pair walks in to the stack from both sides to break the tether.",
       "tolerance": 2.5,
       "skip": false
     }
@@ -235,22 +180,41 @@
   "toolbox": {
     "planId": "732288275415761",
     "roleMap": {
-      "OffTank": "tank1",
       "MainTank": "tank2",
+      "OffTank": "tank1",
       "RegenHealer": "healer1",
       "ShieldHealer": "healer2",
-      "CasterDps": "dps1",
-      "PhysRangedDps": "dps2",
-      "MeleeDpsB": "dps3",
-      "MeleeDpsA": "dps4"
+      "MeleeDpsA": "dps3",
+      "MeleeDpsB": "dps2",
+      "PhysRangedDps": "dps1",
+      "CasterDps": "dps4"
     },
     "steps": {
       "TopP5DeltaAi@0.5": 0,
-      "TopP5DeltaAi@40": 12,
+      "TopP5DeltaAi@13": 4,
+      "TopP5DeltaAi@21": 6,
+      "TopP5DeltaAi@28.8": 9,
+      "TopP5DeltaAi@31.2": 12,
+      "TopP5DeltaAi@36.2": 15,
+      "TopP5DeltaAi@38.4": 16,
+      "TopP5DeltaAi@40": 16,
+      "TopP5DeltaAi@46": 21,
+      "TopP5DeltaAi@50": 19,
+      "TopP5DeltaAi@56": 25,
+      "TopP5DeltaAi@56.5": 26,
       "TopP5DeltaAi@61": 25
     },
-    "exampleSeed": 1,
-    "residual": 2.8
+    "exampleSeed": 27777,
+    "example": {
+      "EyeSpawn": "North",
+      "SwivelCannonSide": "Left",
+      "Tether": "[(MainTank,CloseOuter),(OffTank,FarInner),(RegenHealer,CloseOuter),(ShieldHealer,CloseInner),(MeleeDpsA,CloseInner),(MeleeDpsB,FarInner),(PhysRangedDps,FarOuter),(CasterDps,FarOuter)]",
+      "HelloWorld": "[(MeleeDpsA,Near),(MainTank,Far)]",
+      "Monitor": "[(ShieldHealer,true)]",
+      "BeyondDefence": "[(MeleeDpsA,true)]"
+    },
+    "residual": 3.5,
+    "pages": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26]
   },
   "draft": true
 }

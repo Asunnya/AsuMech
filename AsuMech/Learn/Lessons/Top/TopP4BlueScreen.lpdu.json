@@ -14,21 +14,21 @@
         "time": 0.8,
         "line": 68
       },
-      "title": "Spread to your Quickmarch spots",
-      "cue": "Debuggers land on the party",
-      "rule": "Take your Quickmarch spot on the ring, TRHM west and MHRT east: tanks top west/east, phys ranged on D and caster on B, healers below them, melee on 3 and 2. Each half stays on its own side for the whole mechanic.",
+      "title": "Spread to your spot on the ring",
+      "cue": "Phase 4 starts: Omega stops casting Ion Efflux",
+      "rule": "Spread on the ring in two halves, north to south: west MT, R1, H1, M1 and east OT, R2, H2, M2. Each half stays on its own side for the whole mechanic.",
       "roles": {
         "MainTank": {
-          "rule": "Go to 14m west of the centre."
+          "rule": "Stand on the west side of the ring, just north of waymark D."
         },
         "OffTank": {
-          "rule": "Go to 14m east of the centre."
+          "rule": "Stand on the east side of the ring, just north of waymark B."
         },
         "RegenHealer": {
-          "rule": "Go to 13m south-west of the centre."
+          "rule": "Stand on the ring between waymarks D and 3."
         },
         "ShieldHealer": {
-          "rule": "Go to 13m south-east of the centre."
+          "rule": "Stand on the ring between waymarks B and 2."
         },
         "MeleeDpsA": {
           "rule": "Stand on waymark 3."
@@ -53,7 +53,7 @@
         "line": 69
       },
       "title": "Move south for the first stacks",
-      "cue": "Wave Cannon resolves",
+      "cue": "The Wave Cannon lasers fire; two players have a stack marker",
       "rule": "Walk south along your side and stand in your half's stack: west half on the west stack, east half on the east one, about 5m either side of C. If both stack markers are on the same half, the lower of the two in the lineup swaps sides and the melee from the other half swaps with them.",
       "tolerance": 2,
       "skip": false
@@ -65,8 +65,8 @@
         "line": 70
       },
       "title": "Walk back along the ring",
-      "cue": "Wave Cannon resolves",
-      "rule": "After the stacks go off, walk back to your Quickmarch spot along the outer ring, not through the middle where the Wave Repeater rings land.",
+      "cue": "The stacks go off",
+      "rule": "Walk back to your spot along the outer ring, not through the middle where the Wave Repeater rings land.",
       "tolerance": 2.5,
       "skip": false
     },
@@ -77,9 +77,9 @@
         "to": 36.2,
         "line": 71
       },
-      "title": "Duck inside the repeater, then stack",
-      "cue": "Wave Repeater fires its first ring",
-      "rule": "Cut in to about 9-10m between your spot and your stack to dodge the outer repeater ring, then step out onto your half's stack as soon as it passes. Same swap rule as before if both markers are on one half.",
+      "title": "Step inside the ring, then stack",
+      "cue": "Wave Repeater's outer ring is next, right as the lasers fire",
+      "rule": "Cut in to about 9-10m, halfway between your spot and your stack, while the ring behind you goes off. Then step out onto your half's stack. The same swap applies if both markers are on one half.",
       "tolerance": 2,
       "skip": false
     },
@@ -89,21 +89,21 @@
         "time": 39.899998,
         "line": 72
       },
-      "title": "Back to Quickmarch spots",
-      "cue": "Wave Cannon resolves",
-      "rule": "Return to your Quickmarch spot on the outer ring for the next protean; stay on the third ring out until the exa-rings pass.",
+      "title": "Back to your spot on the ring",
+      "cue": "The stacks go off",
+      "rule": "Spread on the ring in two halves, north to south: west MT, R1, H1, M1 and east OT, R2, H2, M2. Get there before the next lasers aim.",
       "roles": {
         "MainTank": {
-          "rule": "Go to 14m west of the centre."
+          "rule": "Stand on the west side of the ring, just north of waymark D."
         },
         "OffTank": {
-          "rule": "Go to 14m east of the centre."
+          "rule": "Stand on the east side of the ring, just north of waymark B."
         },
         "RegenHealer": {
-          "rule": "Go to 13m south-west of the centre."
+          "rule": "Stand on the ring between waymarks D and 3."
         },
         "ShieldHealer": {
-          "rule": "Go to 13m south-east of the centre."
+          "rule": "Stand on the ring between waymarks B and 2."
         },
         "MeleeDpsA": {
           "rule": "Stand on waymark 3."
@@ -128,7 +128,7 @@
         "line": 73
       },
       "title": "South again for the last stacks",
-      "cue": "Wave Cannon resolves",
+      "cue": "The Wave Cannon lasers fire; two players have a stack marker",
       "rule": "Walk south to your half's stack while staying on the outer ring until the exa-rings resolve. Same swap rule if both markers are on one half.",
       "tolerance": 2.5,
       "skip": false
@@ -140,8 +140,8 @@
         "line": 74
       },
       "title": "Clump south for Blue Screen",
-      "cue": "The last Wave Repeater ring hits",
-      "rule": "As soon as the last ring passes, move in and clump just south of the middle, 7-9m out, ready for Blue Screen.",
+      "cue": "The Wave Repeater ring inside your spot goes off",
+      "rule": "Move in onto the ground that ring just hit and stack just south of the middle, 7-9m out. The outer rings pass behind you while Omega casts Blue Screen.",
       "tolerance": 2,
       "skip": false
     }
@@ -161,12 +161,20 @@
     "steps": {
       "TopP4BlueScreenAi@0.8": 0,
       "TopP4BlueScreenAi@24.7": 3,
-      "TopP4BlueScreenAi@39.9": 5,
+      "TopP4BlueScreenAi@29.75": 5,
+      "TopP4BlueScreenAi@34.75-36.2": 6,
+      "TopP4BlueScreenAi@39.9": 9,
       "TopP4BlueScreenAi@45.1": 11,
       "TopP4BlueScreenAi@51.55": 13
     },
-    "exampleSeed": 4,
-    "residual": 1.7843745
+    "exampleSeed": 1934,
+    "example": {
+      "FirstStacks": "OnePerSide",
+      "SecondStacks": "OneSide",
+      "ThirdStacks": "OnePerSide"
+    },
+    "residual": 2.8,
+    "pages": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]
   },
   "draft": true
 }
