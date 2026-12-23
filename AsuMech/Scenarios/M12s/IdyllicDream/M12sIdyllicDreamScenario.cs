@@ -8,6 +8,7 @@ using AsuMech.Core.Game.Ai;
 using AsuMech.Core.Game.Geometry;
 using AsuMech.Core.Game.Party;
 using AsuMech.Core.SimObjects;
+using AsuMech.Multiplayer;
 using static AsuMech.Scenarios.M12s.M12sConstants;
 using Actions = AsuMech.Scenarios.M12s.M12sActions;
 using State = AsuMech.Scenarios.M12s.IdyllicDream.M12sIdyllicDreamState;
@@ -20,10 +21,13 @@ namespace AsuMech.Scenarios.M12s.IdyllicDream;
 // resolve on the platforms (wind, doom, fire, earth, then the portents), and the Reenactment replays
 // the tethers from the player clones while the three clones repeat their cleaves from the platforms
 // and the tear; until the second Idyllic Dream.
-public sealed class M12sIdyllicDreamScenario : IScenario
+public sealed class M12sIdyllicDreamScenario : IMultiplayerReplayable
 {
     public string Name => "Idyllic Dream";
     public IPhase Phase => M12sZone.P2;
+    public bool SupportsMultiplayer => true;
+    // The healers' Esunas go to whoever this client shows Doomed.
+    public bool MirrorsHostStatuses => true;
 
     public IReadOnlyList<IScenarioAi> AiStrats => [new M12sIdyllicDreamAi(), new M12sIdyllicDreamAi(uptime: true)];
 
@@ -585,6 +589,22 @@ public sealed class M12sIdyllicDreamScenario : IScenario
     {
         TearClone?.SetPosition(new Placement(TearClonePosition, 0f));
         TearClone?.Cast(ActionId.PowerGusherFromTheTear, animationLock: 0.6f);
+    }
+
+    public MpMessage? BuildReplayStateMessage()
+        => state is { } s
+            ? new M12sIdyllicDreamAiReplayStateMessage(Enum.GetValues<PartyRole>().Select(r => s.CloneDirection[r]).ToArray(),
+                s.CardinalClonesFirst, s.CardinalBossClonesDefa, s.EastWestConesZ < 0f, s.TearTakesEastWestClone, s.KickPlatform, s.SpreadOnSupports, s.TowerKinds)
+            : null;
+
+    public object? StartReplay(MpMessage message, int aiIndex, PartyRole myRole, SimWorld replayWorld)
+    {
+        if (message is not M12sIdyllicDreamAiReplayStateMessage msg || aiIndex < 0 || aiIndex >= AiStrats.Count) return null;
+        var shadowState = State.FromNetworkReplay(msg.CloneDirections, msg.CardinalClonesFirst, msg.CardinalBossClonesDefa,
+            msg.EastWestConesNorth, msg.TearTakesEastWestClone, msg.KickPlatform, msg.SpreadOnSupports, msg.TowerKinds);
+        if (shadowState == null) return null;
+        ((IScenarioAi<State>)AiStrats[aiIndex]).Run(shadowState, replayWorld);
+        return shadowState;
     }
 
     // Runs like UMAD's passable tethers, but a player may hold more than one: whoever steps into the
