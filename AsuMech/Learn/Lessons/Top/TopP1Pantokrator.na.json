@@ -96,5 +96,32 @@
       "skip": false
     }
   ],
+  "toolbox": {
+    "planId": "832999250798471",
+    "roleMap": {
+      "MainTank": "tank2",
+      "OffTank": "tank1",
+      "RegenHealer": "healer2",
+      "ShieldHealer": "healer1",
+      "MeleeDpsA": "dps4",
+      "MeleeDpsB": "dps2",
+      "PhysRangedDps": "dps1",
+      "CasterDps": "dps3"
+    },
+    "steps": {
+      "TopP1PantokratorAi@0.5": 10,
+      "TopP1PantokratorAi@10.7": 12,
+      "TopP1PantokratorAi@12.8-42.3": 15,
+      "TopP1PantokratorAi@42.4": 22
+    },
+    "exampleSeed": 1,
+    "example": {
+      "Spin": "CounterClockwise",
+      "FirstFlameThrower": "60",
+      "Number": "[(MainTank,1),(OffTank,3),(RegenHealer,4),(ShieldHealer,1),(MeleeDpsA,3),(MeleeDpsB,2),(PhysRangedDps,2),(CasterDps,4)]"
+    },
+    "residual": 6.8,
+    "pages": [10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22]
+  },
   "draft": true
 }
