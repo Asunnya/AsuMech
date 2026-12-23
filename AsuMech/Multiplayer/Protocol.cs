@@ -74,6 +74,11 @@ namespace AsuMech.Multiplayer;
 [JsonDerivedType(typeof(UmadP5CelestriadAiReplayStateMessage), "umadP5CelestriadAiReplayState")]
 [JsonDerivedType(typeof(UltimateSuppressionAiReplayStateMessage), "ultimateSuppressionAiReplayState")]
 [JsonDerivedType(typeof(LivePlanUpdateMessage), "livePlanUpdate")]
+[JsonDerivedType(typeof(UwuP1GarudaAiReplayStateMessage), "uwuP1GarudaAiReplayState")]
+[JsonDerivedType(typeof(UwuP2IfritAiReplayStateMessage), "uwuP2IfritAiReplayState")]
+[JsonDerivedType(typeof(UwuP3TitanAiReplayStateMessage), "uwuP3TitanAiReplayState")]
+[JsonDerivedType(typeof(UltimateAnnihilationAiReplayStateMessage), "ultimateAnnihilationAiReplayState")]
+[JsonDerivedType(typeof(PrimalRouletteAiReplayStateMessage), "primalRouletteAiReplayState")]
 [JsonDerivedType(typeof(FruP2DiamondDustAiReplayStateMessage), "fruP2DiamondDustAiReplayState")]
 [JsonDerivedType(typeof(FruP2LightRampantAiReplayStateMessage), "fruP2LightRampantAiReplayState")]
 [JsonDerivedType(typeof(FruP3ApocalypseAiReplayStateMessage), "fruP3ApocalypseAiReplayState")]
@@ -346,6 +351,24 @@ public sealed record UltimateSuppressionAiReplayStateMessage(
 public sealed record LivePlanStep(float At, float?[] X, float?[] Z, bool Sprint = false);
 
 public sealed record LivePlanUpdateMessage(List<LivePlanStep> Steps) : MpMessage, IScenarioMidRunUpdateMessage;
+
+// The subset UwuP1GarudaAi reads: each sister's cardinal clockwise from north, and who the first
+// song picks. The steps read off the party follow in LivePlanUpdateMessage, as in the next three.
+public sealed record UwuP1GarudaAiReplayStateMessage(int SuparnaSongCardinal, int ChiradaSongCardinal, PartyRole MistralSongTarget) : MpMessage, IScenarioReplayStateMessage;
+
+// The subset UwuP2IfritAi reads; cardinals clockwise from north.
+public sealed record UwuP2IfritAiReplayStateMessage(
+    int OpenerSafeCardinal, int NailCardinal, PartyRole HowlFirst, PartyRole HowlSecond) : MpMessage, IScenarioReplayStateMessage;
+
+// The subset UwuP3TitanAi reads; cardinals clockwise from north.
+public sealed record UwuP3TitanAiReplayStateMessage(
+    int FirstJumpCardinal, int SecondJumpCardinal, bool SafeSideRight, PartyRole[] GaolTargets, PartyRole JailedHealer) : MpMessage, IScenarioReplayStateMessage;
+
+// The subset UltimateAnnihilationAi reads.
+public sealed record UltimateAnnihilationAiReplayStateMessage(PartyRole SearingWindTarget, bool UltimaAboveHalf, bool IfritSouthWest) : MpMessage, IScenarioReplayStateMessage;
+
+// The primals' order, as its index in PrimalRouletteState.Orders.
+public sealed record PrimalRouletteAiReplayStateMessage(int Order) : MpMessage, IScenarioReplayStateMessage;
 
 // Every roll; the Hand mechanics are decided live and the peer reads them off the Hand.
 public sealed record TeaP1LivingLiquidAiReplayStateMessage(

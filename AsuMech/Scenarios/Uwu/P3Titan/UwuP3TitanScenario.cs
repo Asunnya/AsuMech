@@ -7,6 +7,7 @@ using AsuMech.Core.Game;
 using AsuMech.Core.Game.Ai;
 using AsuMech.Core.Game.Party;
 using AsuMech.Core.SimObjects;
+using AsuMech.Multiplayer;
 using FFXIVClientStructs.FFXIV.Client.Game;
 using FFXIVClientStructs.FFXIV.Client.Game.Object;
 using FFXIVClientStructs.FFXIV.Client.Network;
@@ -18,14 +19,18 @@ using static AsuMech.Scenarios.Uwu.P3Titan.UwuP3TitanState;
 namespace AsuMech.Scenarios.Uwu.P3Titan;
 
 // Landslides follow Titan's facing at cast start.
-public class UwuP3TitanScenario : IScenario
+public class UwuP3TitanScenario : IMultiplayerReplayable
 {
     public virtual string Name => "Titan";
     public IPhase Phase => UwuZone.Titan;
+    public bool SupportsMultiplayer => true;
 
     public IReadOnlyList<IScenarioAi> AiStrats => [new UwuP3TitanAi()];
     public void DrawSettings() => settingsWindow.Draw();
     public object SettingsOverrides => settingsWindow.Overrides;
+    public bool HasPerPlayerSettings => true;
+    public void DrawPerPlayerSettings() => settingsWindow.DrawPerPlayer();
+    public IReadOnlyList<string> SettingsConflicts => settingsWindow.Overrides.Validate().Problems;
 
     private readonly UwuP3TitanSettingsWindow settingsWindow = new();
 
@@ -75,6 +80,8 @@ public class UwuP3TitanScenario : IScenario
     private DamageSolver damage = null!;
     private UwuP3TitanState state = null!;
 
+    public UwuP3TitanState? LastState { get; private set; }
+
     private SimEnemy? titan;
     private SimEventObject? floor;
     private bool titanFacesTank;
@@ -105,6 +112,7 @@ public class UwuP3TitanScenario : IScenario
         utils = new UwuUtils(world);
         damage = new DamageSolver(party);
         state = new UwuP3TitanState(world.Rng, settingsWindow.Overrides, party.Player != null ? party.PlayerRole : null);
+        LastState = state;
         titan = null;
         floor = null;
         titanFacesTank = false;
@@ -772,4 +780,25 @@ public class UwuP3TitanScenario : IScenario
     private static float BearingOfRotation(float rotation) => BearingOf(new Vector2(MathF.Sin(rotation), MathF.Cos(rotation)));
 
     private static Vector2 Flat(Vector3 p) => new(p.X, p.Z);
+
+    public MpMessage? BuildReplayStateMessage()
+        => LastState is { } s
+            ? new UwuP3TitanAiReplayStateMessage(CardinalOf(s.FirstJumpBearing), CardinalOf(s.SecondJumpBearing), s.SafeSide == 1, s.GaolTargets.ToArray(), s.JailedHealer)
+            : null;
+
+    public object? StartReplay(MpMessage message, int aiIndex, PartyRole myRole, SimWorld replayWorld)
+    {
+        if (message is not UwuP3TitanAiReplayStateMessage msg || aiIndex < 0 || aiIndex >= AiStrats.Count) return null;
+        if (UwuP3TitanState.FromNetworkReplay(msg.FirstJumpCardinal, msg.SecondJumpCardinal, msg.SafeSideRight, msg.GaolTargets, msg.JailedHealer) is not { } shadowState) return null;
+        ((IScenarioAi<UwuP3TitanState>)AiStrats[aiIndex]).Run(shadowState, replayWorld);
+        if (GaolsOnly) replayWorld.Events.KeepWindow(GaolsFrom, GaolsTo);
+        return shadowState;
+    }
+
+    public MpMessage? BuildMidRunUpdateMessage() => LastState?.LivePlan.TakeUpdate();
+
+    public void ApplyMidRunUpdate(object shadowState, MpMessage message)
+    {
+        if (shadowState is UwuP3TitanState shadow && message is LivePlanUpdateMessage update) shadow.LivePlan.Apply(update, Plugin.Game.World, jitter: 0f);
+    }
 }

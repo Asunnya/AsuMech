@@ -40,7 +40,7 @@ public partial class UwuUtils
         ObjectIndex = 2,
         TargetableStatus = 5,
         EntityId = 0x4000829D,
-        LayoutId = 7372736,
+        LayoutId = EObjId.TitanArenaLayoutId,
         GimmickId = 7372735,
         TimelineState = 1,
         RestoreStateOnDespawn = true,

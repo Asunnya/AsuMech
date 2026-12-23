@@ -220,7 +220,9 @@ public class UwuConstants
     {
         public const uint Arena = 2007457;
         public const uint ArenaLayoutId = 7538913;
+        public const uint TitanArenaLayoutId = 7372736;
         public const uint Sludge = 0x1EA988;
+        public const uint SuperCycloneBubble = 0x1E8F68;
     }
 
     public class LockonId

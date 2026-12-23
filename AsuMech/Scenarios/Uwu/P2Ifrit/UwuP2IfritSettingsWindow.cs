@@ -1,33 +1,49 @@
+using AsuMech.Core.Game.Party;
 using Dalamud.Bindings.ImGui;
 
 namespace AsuMech.Scenarios.Uwu.P2Ifrit;
 
-public class UwuP2IfritSettingsWindow
+public sealed class UwuP2IfritSettingsWindow
 {
     public UwuP2IfritStateOverrides Overrides { get; } = new();
 
+    // Which seat the per-player rows are showing. UI state only; never broadcast.
+    private PartyRole editingSeat = PartyRole.MainTank;
+
+    // Solo, the player's own rows sit in this panel; a host assigns seats from the Multiplayer window.
     public void Draw()
+    {
+        if (PerRole.SeatsActive) return;
+        if (ImGui.Button("Auto")) Overrides.SearingWind.Mine = null;
+        if (!SettingsGrid.Begin("##uwup2ifrit")) return;
+        DrawPlayerRows();
+        SettingsGrid.End();
+    }
+
+    public void DrawPerPlayer()
     {
         if (ImGui.Button("Auto"))
         {
-            Overrides.SearingWindOnPlayer = SearingWindChoice.Random;
+            Overrides.SearingWind.Clear();
         }
-
-        if (SettingsGrid.Begin("##uwup2ifrit"))
+        if (SettingsGrid.Begin("##uwup2ifritplayers"))
         {
-            DrawSearingWind();
+            editingSeat = SettingsGrid.SeatRow("##uwup2ifritseat", editingSeat);
+            DrawPlayerRows();
+            SettingsGrid.ForcedRecapRow("Searing Wind set:", Overrides.SearingWind);
             SettingsGrid.End();
         }
+        SettingsGrid.ConflictRows(Overrides.Validate());
     }
 
-    private void DrawSearingWind()
+    private void DrawPlayerRows()
     {
-        var v = Overrides.SearingWindOnPlayer;
-        SettingsGrid.Row("Searing Wind (Healer Only):");
-        if (ImGui.RadioButton("Random##searingwind", v == SearingWindChoice.Random)) Overrides.SearingWindOnPlayer = SearingWindChoice.Random;
+        SettingsGrid.PlayerRow("Searing Wind (healer only):");
+        var choice = Overrides.SearingWind.Effective(editingSeat);
+        if (ImGui.RadioButton("Random##searingwind", choice is null)) Overrides.SearingWind.Set(editingSeat, null);
         ImGui.SameLine();
-        if (ImGui.RadioButton("Me: 1st + 3rd Howl##searingwind", v == SearingWindChoice.FirstAndThirdHowl)) Overrides.SearingWindOnPlayer = SearingWindChoice.FirstAndThirdHowl;
+        if (ImGui.RadioButton("1st + 3rd Howl##searingwind", choice == SearingWindChoice.FirstAndThirdHowl)) Overrides.SearingWind.Set(editingSeat, SearingWindChoice.FirstAndThirdHowl);
         ImGui.SameLine();
-        if (ImGui.RadioButton("Me: 2nd Howl##searingwind", v == SearingWindChoice.SecondHowl)) Overrides.SearingWindOnPlayer = SearingWindChoice.SecondHowl;
+        if (ImGui.RadioButton("2nd Howl##searingwind", choice == SearingWindChoice.SecondHowl)) Overrides.SearingWind.Set(editingSeat, SearingWindChoice.SecondHowl);
     }
 }

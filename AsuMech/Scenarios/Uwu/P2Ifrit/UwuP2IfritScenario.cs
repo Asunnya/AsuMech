@@ -6,6 +6,7 @@ using AsuMech.Core.Game;
 using AsuMech.Core.Game.Ai;
 using AsuMech.Core.Game.Party;
 using AsuMech.Core.SimObjects;
+using AsuMech.Multiplayer;
 using FFXIVClientStructs.FFXIV.Client.Game;
 using AsuMech.Scenarios.Legacy;
 using static AsuMech.Scenarios.Uwu.UwuConstants;
@@ -14,12 +15,16 @@ using static AsuMech.Scenarios.Uwu.P2Ifrit.UwuP2IfritState;
 
 namespace AsuMech.Scenarios.Uwu.P2Ifrit;
 
-public sealed class UwuP2IfritScenario : IScenario
+public sealed class UwuP2IfritScenario : IMultiplayerReplayable
 {
     public string Name => "Ifrit";
     public IPhase Phase => UwuZone.Ifrit;
+    public bool SupportsMultiplayer => true;
     public void DrawSettings() => settingsWindow.Draw();
     public object SettingsOverrides => settingsWindow.Overrides;
+    public bool HasPerPlayerSettings => true;
+    public void DrawPerPlayerSettings() => settingsWindow.DrawPerPlayer();
+    public IReadOnlyList<string> SettingsConflicts => settingsWindow.Overrides.Validate().Problems;
 
     public IReadOnlyList<IScenarioAi> AiStrats => [new UwuP2IfritAi()];
 
@@ -41,6 +46,8 @@ public sealed class UwuP2IfritScenario : IScenario
     private DamageSolver damage = null!;
     private UwuP2IfritState state = null!;
 
+    public UwuP2IfritState? LastState { get; private set; }
+
     private SimEnemy? ifrit;
     private bool ifritTanked;
     private bool followTankAfterMove;
@@ -61,6 +68,7 @@ public sealed class UwuP2IfritScenario : IScenario
         utils = new UwuUtils(world);
         damage = new DamageSolver(party);
         state = new UwuP2IfritState(world.Rng, party, settingsWindow.Overrides);
+        LastState = state;
         helpers.Clear();
         radiantPlumeCasters.Clear();
         nails.Clear();
@@ -518,5 +526,25 @@ public sealed class UwuP2IfritScenario : IScenario
         radiantPlumeCasters.Clear();
         Array.Clear(eruptionCasters);
         Array.Clear(crossCasters);
+    }
+
+    public MpMessage? BuildReplayStateMessage()
+        => LastState is { } s
+            ? new UwuP2IfritAiReplayStateMessage(CardinalOf(s.OpenerSafeSpot), CardinalOf(s.NailBearing), s.HowlFirst, s.HowlSecond)
+            : null;
+
+    public object? StartReplay(MpMessage message, int aiIndex, PartyRole myRole, SimWorld replayWorld)
+    {
+        if (message is not UwuP2IfritAiReplayStateMessage msg || aiIndex < 0 || aiIndex >= AiStrats.Count) return null;
+        if (UwuP2IfritState.FromNetworkReplay(msg.OpenerSafeCardinal, msg.NailCardinal, msg.HowlFirst, msg.HowlSecond) is not { } shadowState) return null;
+        ((IScenarioAi<UwuP2IfritState>)AiStrats[aiIndex]).Run(shadowState, replayWorld);
+        return shadowState;
+    }
+
+    public MpMessage? BuildMidRunUpdateMessage() => LastState?.LivePlan.TakeUpdate();
+
+    public void ApplyMidRunUpdate(object shadowState, MpMessage message)
+    {
+        if (shadowState is UwuP2IfritState shadow && message is LivePlanUpdateMessage update) shadow.LivePlan.Apply(update, Plugin.Game.World, jitter: 0f);
     }
 }

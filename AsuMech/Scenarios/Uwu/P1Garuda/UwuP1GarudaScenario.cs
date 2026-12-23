@@ -6,6 +6,7 @@ using AsuMech.Core.Game;
 using AsuMech.Core.Game.Ai;
 using AsuMech.Core.Game.Party;
 using AsuMech.Core.SimObjects;
+using AsuMech.Multiplayer;
 using FFXIVClientStructs.FFXIV.Client.Game;
 using AsuMech.Scenarios.Legacy;
 using static AsuMech.Scenarios.Uwu.UwuConstants;
@@ -14,10 +15,11 @@ using static AsuMech.Scenarios.Uwu.UwuUtils;
 namespace AsuMech.Scenarios.Uwu.P1Garuda;
 
 // Thermal Low cleansed at two stacks charges Garuda; four charges wake her.
-public sealed class UwuP1GarudaScenario : IScenario
+public sealed class UwuP1GarudaScenario : IMultiplayerReplayable
 {
     public string Name => "Garuda";
     public IPhase Phase => UwuZone.Garuda;
+    public bool SupportsMultiplayer => true;
 
     public IReadOnlyList<IScenarioAi> AiStrats => [new UwuP1GarudaAi()];
     public void DrawSettings() => settingsWindow.Draw();
@@ -41,7 +43,6 @@ public sealed class UwuP1GarudaScenario : IScenario
     private const float MesohighRadius = 3f;
     private const float PassableHalfWidth = 1f;
     private const int MaxThermalLow = 3;
-    private const uint BubbleEObjId = 0x1E8F68;
     private const int ChargesToWake = 4;
     private const uint SatinPlumeMaxHp = 35827;
     private const float SatinPlumeWalkSpeed = 7f;
@@ -53,6 +54,8 @@ public sealed class UwuP1GarudaScenario : IScenario
     private UwuUtils utils = null!;
     private DamageSolver damage = null!;
     private UwuP1GarudaState state = null!;
+
+    public UwuP1GarudaState? LastState { get; private set; }
 
     private SimEnemy? garuda;
     private SimEnemy? suparna;
@@ -79,6 +82,7 @@ public sealed class UwuP1GarudaScenario : IScenario
         utils = new UwuUtils(world);
         damage = new DamageSolver(party);
         state = new UwuP1GarudaState(world.Rng, settingsWindow.Overrides);
+        LastState = state;
         satinPlumes.Clear();
         satinPlumeHp.Clear();
         satinPlumeBotDrain.Clear();
@@ -377,7 +381,7 @@ public sealed class UwuP1GarudaScenario : IScenario
     {
         bubble = world.SpawnEventObject(new EventObjectSpawnConfig
         {
-            EObjId = BubbleEObjId,
+            EObjId = EObjId.SuperCycloneBubble,
             Placement = new Placement(bubbleCenter, 0f),
             TimelineState = 1,
             SpawnVisible = false,
@@ -565,4 +569,24 @@ public sealed class UwuP1GarudaScenario : IScenario
     }
 
     private static float FlatDistance(Vector3 a, Vector3 b) => Vector2.Distance(new Vector2(a.X, a.Z), new Vector2(b.X, b.Z));
+
+    public MpMessage? BuildReplayStateMessage()
+        => LastState is { } s
+            ? new UwuP1GarudaAiReplayStateMessage(UwuP1GarudaState.CardinalOf(s.SuparnaSongSpot), UwuP1GarudaState.CardinalOf(s.ChiradaSongSpot), s.MistralSongTarget)
+            : null;
+
+    public object? StartReplay(MpMessage message, int aiIndex, PartyRole myRole, SimWorld replayWorld)
+    {
+        if (message is not UwuP1GarudaAiReplayStateMessage msg || aiIndex < 0 || aiIndex >= AiStrats.Count) return null;
+        if (UwuP1GarudaState.FromNetworkReplay(msg.SuparnaSongCardinal, msg.ChiradaSongCardinal, msg.MistralSongTarget) is not { } shadowState) return null;
+        ((IScenarioAi<UwuP1GarudaState>)AiStrats[aiIndex]).Run(shadowState, replayWorld);
+        return shadowState;
+    }
+
+    public MpMessage? BuildMidRunUpdateMessage() => LastState?.LivePlan.TakeUpdate();
+
+    public void ApplyMidRunUpdate(object shadowState, MpMessage message)
+    {
+        if (shadowState is UwuP1GarudaState shadow && message is LivePlanUpdateMessage update) shadow.LivePlan.Apply(update, Plugin.Game.World, jitter: 0f);
+    }
 }
