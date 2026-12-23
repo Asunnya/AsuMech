@@ -7,6 +7,7 @@ using AsuMech.Core.Game.Ai;
 using AsuMech.Core.Game.Party;
 using AsuMech.Core.Game.Geometry;
 using AsuMech.Core.SimObjects;
+using AsuMech.Multiplayer;
 using AsuMech.Scenarios.Legacy;
 using FFXIVClientStructs.FFXIV.Client.Game;
 using FFXIVClientStructs.FFXIV.Client.Game.Object;
@@ -17,17 +18,23 @@ namespace AsuMech.Scenarios.Dsr.P6DoubleDragons;
 // Nidhogg and Hraesvelgr from their arrival to Revenge of the Horde, played in two halves: up to the
 // second Mortal Vow pass after Wroth Flames, then from there to the enrage cast. The dragons' shared
 // HP check and the kill are not simulated.
-public sealed class DsrP6DoubleDragonsScenario : IScenario
+public sealed class DsrP6DoubleDragonsScenario : IMultiplayerReplayable
 {
     private readonly bool secondHalf;
 
     public DsrP6DoubleDragonsScenario() : this(secondHalf: false) { }
 
-    internal DsrP6DoubleDragonsScenario(bool secondHalf) => this.secondHalf = secondHalf;
+    internal DsrP6DoubleDragonsScenario(bool secondHalf)
+    {
+        this.secondHalf = secondHalf;
+        // Read by a peer too, which never runs Run.
+        startsAt = secondHalf ? SecondHalfStart : 0f;
+    }
 
     public string Name => secondHalf ? "Hallowed Wings 2 to Cauterize" : "Wyrmsbreath to Wroth Flames";
     public float BgmSecondsAtStart => startsAt;
     public IPhase Phase => DsrZone.DoubleDragons;
+    public bool SupportsMultiplayer => true;
 
     // Only Wroth Flames gets marked, so the second half has nothing to mark.
     public IReadOnlyList<IScenarioAi> AiStrats => secondHalf ? [NaPf, Lpdu, Oce] : [NaPf, NaPfAutomarkers, Lpdu, Oce];
@@ -122,7 +129,8 @@ public sealed class DsrP6DoubleDragonsScenario : IScenario
     private const float FireShowsAfterHit = 0.97f;
     private const float FireFadesAfterShowing = 13.87f;
     private const float SpentFireFadeOut = 2.9f;
-    private const uint DirectorEventId = 0x8003759A;
+    // Public: SimAssets only lets a peer spawn on an id it can harvest.
+    public const uint DirectorEventId = 0x8003759A;
     public const float SpreadRadius = 5f;
     public const float StackRadius = 4f;
     private const float FlamesDamage = 0.4f;
@@ -297,10 +305,12 @@ public sealed class DsrP6DoubleDragonsScenario : IScenario
         world.Events.Add(FirstHalfEnd, DespawnAll);
     }
 
+    private static float StartOfTheSecondHalf(SimWorld world) => world.Continued ? ContinuedHalfStart : SecondHalfStart;
+
     // The Vow sits on the off tank as the second half opens; the main tank and the first holder are atoned.
     private void StartAtTheSecondAkhAfah()
     {
-        startsAt = world.Continued ? ContinuedHalfStart : SecondHalfStart;
+        startsAt = StartOfTheSecondHalf(world);
         world.Events.KeepWindow(startsAt, SecondHalfEnd);
         world.Events.Add(0f, () => world.EnforceArenaBoundary(new SquareArena(Geometry.ArenaHalfWidth), "Touched the arena wall"));
         world.Events.Add(0f, () => world.PlaceWaymarks(waymarks.Arena));
@@ -942,4 +952,25 @@ public sealed class DsrP6DoubleDragonsScenario : IScenario
     private static float RotationTowards(Vector3 from, Vector3 to) => MathF.Atan2(to.X - from.X, to.Z - from.Z);
 
     public static float FlatDistance(Vector3 a, Vector3 b) => Vector2.Distance(new Vector2(a.X, a.Z), new Vector2(b.X, b.Z));
+
+    public MpMessage? BuildReplayStateMessage()
+        => state is { } s
+            ? new DsrP6DoubleDragonsAiReplayStateMessage(s.NidhoggTethers.ToArray(), s.Glow, s.VowTarget, s.WingsNorth, s.PlumesNear, s.NidhoggDivesEast,
+                s.Spreads.ToArray(), s.Stacks.ToArray(), s.HraesvelgrLane, s.SecondSetCorner.X, s.SecondSetCorner.Z, s.HotWing,
+                s.SecondNidhoggTethers.ToArray(), s.SecondGlow, s.SecondWingsNorth, s.SecondPlumesNear, s.SecondHotWing, s.NidhoggCauterizesWest)
+            : null;
+
+    public byte[]? BuildSpawnTemplate(uint baseId, uint nameId, uint maxHp) => DsrNpcSpawn.Build(baseId, nameId, maxHp);
+
+    public object? StartReplay(MpMessage message, int aiIndex, PartyRole myRole, SimWorld replayWorld)
+    {
+        if (message is not DsrP6DoubleDragonsAiReplayStateMessage msg || aiIndex < 0 || aiIndex >= AiStrats.Count) return null;
+        if (DsrP6DoubleDragonsState.FromNetworkReplay(msg.NidhoggTethers, msg.Glow, msg.VowTarget, msg.WingsNorth, msg.PlumesNear, msg.NidhoggDivesEast,
+                msg.Spreads, msg.Stacks, msg.HraesvelgrLane, msg.SecondSetCornerX, msg.SecondSetCornerZ, msg.HotWing, msg.SecondNidhoggTethers,
+                msg.SecondGlow, msg.SecondWingsNorth, msg.SecondPlumesNear, msg.SecondHotWing, msg.NidhoggCauterizesWest) is not { } shadowState) return null;
+        ((IScenarioAi<DsrP6DoubleDragonsState>)AiStrats[aiIndex]).Run(shadowState, replayWorld);
+        if (secondHalf) replayWorld.Events.KeepWindow(StartOfTheSecondHalf(replayWorld), SecondHalfEnd);
+        else replayWorld.Events.KeepWindow(0f, FirstHalfEnd);
+        return shadowState;
+    }
 }

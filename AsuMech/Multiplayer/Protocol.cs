@@ -7,6 +7,7 @@ using AsuMech.Core.SimObjects;
 using AsuMech.Scenarios.Dsr.P1Knights;
 using AsuMech.Scenarios.Dsr.P2Thordan;
 using AsuMech.Scenarios.Dsr.P3Nidhogg;
+using AsuMech.Scenarios.Dsr.P6DoubleDragons;
 using AsuMech.Scenarios.Fru.P3UltimateRelativity;
 using AsuMech.Scenarios.Fru.P4CrystallizeTime;
 using AsuMech.Scenarios.Tea.P3AlexanderPrime;
@@ -94,6 +95,7 @@ namespace AsuMech.Multiplayer;
 [JsonDerivedType(typeof(DsrP4EyesAiReplayStateMessage), "dsrP4EyesAiReplayState")]
 [JsonDerivedType(typeof(DsrP5WrathAiReplayStateMessage), "dsrP5WrathAiReplayState")]
 [JsonDerivedType(typeof(DsrP5DeathAiReplayStateMessage), "dsrP5DeathAiReplayState")]
+[JsonDerivedType(typeof(DsrP6DoubleDragonsAiReplayStateMessage), "dsrP6DoubleDragonsAiReplayState")]
 [JsonDerivedType(typeof(TopP5DeltaBeyondDefenseUpdateMessage), "topP5DeltaBeyondDefenseUpdate")]
 [JsonDerivedType(typeof(TopP5OmegaHelloWorld2UpdateMessage), "topP5OmegaHelloWorld2Update")]
 [JsonDerivedType(typeof(FruP4CrystallizeTimeDragonPuddlesUpdateMessage), "fruP4CrystallizeTimeDragonPuddlesUpdate")]
@@ -403,6 +405,13 @@ public sealed record DsrP5WrathAiReplayStateMessage(
 // The subset DsrP5DeathAi reads; CongaSlots is indexed by PartyRole, -1 for the strat's own spot.
 public sealed record DsrP5DeathAiReplayStateMessage(
     float WarriorBearing, PartyRole[] Dooms, float ThordanBearing, float EyeBearing, int[] CongaSlots) : MpMessage, IScenarioReplayStateMessage;
+
+// The subset DsrP6DoubleDragonsAi reads, for both halves of the phase.
+public sealed record DsrP6DoubleDragonsAiReplayStateMessage(
+    PartyRole[] NidhoggTethers, BreathGlow Glow, PartyRole VowTarget, bool WingsNorth, bool PlumesNear, bool NidhoggDivesEast,
+    PartyRole[] Spreads, PartyRole[] Stacks, int HraesvelgrLane, int SecondSetCornerX, int SecondSetCornerZ, bool HotWing,
+    PartyRole[] SecondNidhoggTethers, BreathGlow SecondGlow, bool SecondWingsNorth, bool SecondPlumesNear, bool SecondHotWing,
+    bool NidhoggCauterizesWest) : MpMessage, IScenarioReplayStateMessage;
 
 // InFirst is TopP6WaveCannon2Ai's entire read set.
 public sealed record TopP6WaveCannon2AiReplayStateMessage(bool InFirst) : MpMessage, IScenarioReplayStateMessage;
