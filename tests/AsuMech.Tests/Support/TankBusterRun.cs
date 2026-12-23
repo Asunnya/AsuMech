@@ -102,9 +102,9 @@ internal sealed class TankBusterRun
     {
         var refused = new List<string>();
         var gauge = new List<(float Time, int Bars)>();
-        var inputs = presses.Select(p => (At: (double)p.At, Client: layout.ClientOf(p.Seat),
+        var inputs = presses.Select(p => (At: p.At - reference.Run.RunClockAtStart, Client: layout.ClientOf(p.Seat),
             Input: (Action<TestClient>)(client => Press(client, p.Button, refused))))
-            .Concat(reference.Provokes.Where(p => humans.ContainsKey(p.Seat)).Select(p => (At: (double)p.At, Client: layout.ClientOf(p.Seat),
+            .Concat(reference.Provokes.Where(p => humans.ContainsKey(p.Seat)).Select(p => (At: p.At - reference.Run.RunClockAtStart, Client: layout.ClientOf(p.Seat),
                 Input: (Action<TestClient>)(client => Provoke(client, p.BNpcBaseId)))))
             .ToList();
         var run = Play(scenarioType, strat, seed, layout, humans, bystanders, inputs, out var checks,

@@ -50,6 +50,8 @@ internal sealed class MultiplayerRun
     // On the relay's clock, from the host's last run starting to its end.
     public double StartedAt { get; private set; } = double.NaN;
     public double EndedAt { get; private set; } = double.NaN;
+    // The host's run clock at StartedAt: past zero in a scenario that opens partway through its timeline.
+    public double RunClockAtStart { get; private set; }
     // Every run's, in order.
     public List<(double StartedAt, double EndedAt)> Fights { get; } = [];
     public string? Failure { get; private set; }
@@ -180,6 +182,7 @@ internal sealed class MultiplayerRun
         bool Refused() => Host.Multiplayer.StartCheckFailureReason != null || Host.Multiplayer.RunEndReason != null;
         RunUntil(() => Host.Game.ActiveScenario != null || Refused(), StartSeconds, "the host starting the fight");
         StartedAt = Network.Now;
+        RunClockAtStart = Host.Game.Events.Elapsed;
         RunUntil(() => Peers.All(p => p.Game.ActiveScenario != null) || Refused(), StartSeconds, "everyone entering the fight");
         if ((Host.Multiplayer.StartCheckFailureReason ?? Host.Multiplayer.RunEndReason) is { } refused) throw new InvalidOperationException(refused);
         RunUntil(() => Host.Game.Status is SessionStatus.Succeeded or SessionStatus.CompletedWithMistake or SessionStatus.CompletedFailed or SessionStatus.Frozen
