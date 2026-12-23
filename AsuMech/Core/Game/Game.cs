@@ -230,6 +230,7 @@ public sealed class Game : IDisposable
         if (instance?.CatchFall() == true && run is not null)
             World.Party.Player?.Die(SimCharacterDeathExtensions.Environment, "Fell off the arena");
         if (Paused || Held) return;
+        DebugBotControl.TimeScale = EventTimeScale;
         Events.Tick(deltaSeconds * EventTimeScale);
         World.Tick(deltaSeconds * EventTimeScale);
         run?.Tick(deltaSeconds * EventTimeScale);

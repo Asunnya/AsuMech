@@ -28,6 +28,7 @@ internal sealed class PlayerMotion : CharacterMotion, INavigated
     private readonly ActorControl actorControl;
     private readonly ObstacleField obstacles;
     private readonly Navigator navigator;
+    private readonly WalkPace pace = new();
 
     // The last transform read off the model, for while there is none (a zone change).
     private Vector3 lastPosition;
@@ -267,6 +268,8 @@ internal sealed class PlayerMotion : CharacterMotion, INavigated
         }
         TickMarch(deltaSeconds);
         TickForcedFollow(deltaSeconds);
+        if (IsHeld || !DebugBotControl.Enabled) pace.Rest();
+        else if (pace.Settle(Position, deltaSeconds, DebugBotControl.TimeScale) is { } onPace) SetPosition(onPace);
         if (!DebugBotControl.Enabled || gates.MovementLocked) navigator.DropUnforced();
         navigator.Tick(deltaSeconds, held: IsHeld || gates.AnimationLocked, gates.SpeedFactor);
     }
@@ -277,12 +280,18 @@ internal sealed class PlayerMotion : CharacterMotion, INavigated
     {
         if (arrived)
         {
+            pace.Rest();
             Natives.PlayerInput.Steer(null, 0f);
             return;
         }
+        pace.Walking(Position, speed);
         var d = next - Position;
         Natives.PlayerInput.Steer(new Vector2(d.X, d.Z), speed);
     }
 
-    void INavigated.Halt() => Natives.PlayerInput.Steer(null, 0f);
+    void INavigated.Halt()
+    {
+        pace.Rest();
+        Natives.PlayerInput.Steer(null, 0f);
+    }
 }
