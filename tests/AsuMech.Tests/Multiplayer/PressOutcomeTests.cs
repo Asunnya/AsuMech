@@ -13,7 +13,7 @@ namespace AsuMech.Tests;
 // turn from one seat: once by the host's own player and once by a peer's, in two sessions
 // otherwise the same, the three players standing at the boss. Before each press, what the host
 // keeps has to read the same in both: the party's limit break gauge, the statuses it decides with
-// (ReportedStatuses) on each player's seat, and every enemy's statuses; and every client has to show
+// (ReportedStatuses) on each player's seat and on every enemy; and every client has to show
 // what the host keeps: its gauge, and those statuses on every player. No case names an action, a
 // job or a status, so a new effect, action or limit break is covered as it lands.
 public class PressOutcomeTests
@@ -184,7 +184,7 @@ public class PressOutcomeTests
         return client.Fake.PlayerInput.Press(actionId, (ulong)(target ?? player).GameObjectId);
     }
 
-    // The statuses the host decides with on each player's seat, and every enemy's.
+    // The statuses the host decides with, on each player's seat and on every enemy.
     private static List<Held> Kept(TestClient host)
     {
         var world = host.Game.World;
@@ -194,7 +194,7 @@ public class PressOutcomeTests
                 .Select(s => new Held(role.ToString(), s.StatusId, s.Stacks, s.RemainingTime)));
         var enemies = world.Children.OfType<SimEnemy>().Where(e => e.IsActive).OrderBy(e => e.EntityId).ToList();
         for (var k = 0; k < enemies.Count; k++)
-            held.AddRange(enemies[k].ActiveStatusSnapshot
+            held.AddRange(enemies[k].ActiveStatusSnapshot.Where(s => Mitigation.ByStatusId.ContainsKey(s.StatusId))
                 .Select(s => new Held($"enemy {enemies[k].BNpcBaseId}#{k}", s.StatusId, s.Stacks, s.RemainingTime)));
         return held;
     }

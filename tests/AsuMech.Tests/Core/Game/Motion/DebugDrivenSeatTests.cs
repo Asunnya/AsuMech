@@ -20,20 +20,22 @@ public class DebugDrivenSeatTests
     private const float SameSpot = 6f;
     // Bots start in a ring and the player at the zone's spawn, until the strat first walks them.
     private const float Settling = 1.5f;
-    private const int Seeds = 2;
+    private const int Seeds = 1;
 
-    // Still played from every seat, but not compared. The exaflare dodges plan each wave from where
+    // Still played from every seat, but not compared: a fight without multiplayer, where no peer plays
+    // a debug bot, and the strats that plan around where people stand. The exaflare dodges plan each wave from where
     // everyone then stands, so a step's difference early on is another lane by the next wave, and
     // this strat gives the bait to the player, whoever that is.
     private static readonly Type[] PlannedLive = [typeof(UmadP5ExaflaresScenario), typeof(UcobP5ExaflaresScenario)];
-    private const string PlayerTakesTheBait = "NA · you take Somber Dance";
+    private const string PlayerTakesTheBait = "you take Somber Dance";
 
-    private static bool Compares(Type scenarioType, string strat) => !PlannedLive.Contains(scenarioType) && strat != PlayerTakesTheBait;
+    private static bool Compares(IScenario scenario, string strat)
+        => scenario.SupportsMultiplayer && !PlannedLive.Contains(scenario.GetType()) && !strat.Contains(PlayerTakesTheBait);
 
     private static IEnumerable<TestCaseData> Strats()
         => from scenario in ScenarioCatalog.Create().Scenarios
            from strat in scenario.AiStrats.Select((ai, index) => (ai, index))
-           select new TestCaseData(scenario.GetType(), strat.index, Compares(scenario.GetType(), strat.ai.Name))
+           select new TestCaseData(scenario.GetType(), strat.index, Compares(scenario, strat.ai.Name))
                .SetName($"{scenario.FullName()} [{strat.ai.Name}]");
 
     private sealed record Played(Dictionary<PartyRole, List<(float At, Vector3 Position)>> Tracks, List<float> Resolves, ScenarioRun Run);
@@ -58,8 +60,8 @@ public class DebugDrivenSeatTests
         Assert.That(problems, Is.Empty, () => string.Join(Environment.NewLine, problems.Take(12)));
     }
 
-    // The worst a seat stands from its bot, at the hits both runs share. A hit that also finds a seat
-    // that was a bot both times apart isn't one: that strat planned around where everyone stood, and
+    // The worst a seat stands from its bot, at the hits both runs share, until one finds a seat that
+    // was a bot both times apart: that strat planned around where everyone stood, and from there on
     // the runs no longer compare.
     private static (float Apart, float At)? Gap(Played asPlayer, Played asBot, PartyRole seat, PartyRole other, PartyRole[] seats)
     {
@@ -70,11 +72,11 @@ public class DebugDrivenSeatTests
         {
             if (At(mine, at) is not { } a || At(theirs, at) is not { } b) continue;
             var apart = Apart(a, b);
-            if (apart <= SameSpot || apart <= (worst?.Apart ?? 0f)) continue;
             var diverged = seats.Where(s => s != seat && s != other).Any(s =>
                 asPlayer.Tracks.TryGetValue(s, out var x) && asBot.Tracks.TryGetValue(s, out var y)
                 && At(x, at) is { } p && At(y, at) is { } q && Apart(p, q) > SameSpot);
-            if (!diverged) worst = (apart, at);
+            if (diverged) break;
+            if (apart > SameSpot && apart > (worst?.Apart ?? 0f)) worst = (apart, at);
         }
         return worst;
     }

@@ -7,10 +7,12 @@ using static AsuMech.Scenarios.Fru.FruConstants;
 
 namespace AsuMech.Tests;
 
-// The NA bots run from the middle straight to their conga spots, and never set foot in the
-// Usurper's hitbox on the way or while they wait for the chains.
+// The NA bots run from the middle straight to their conga spots: out of the Usurper's hitbox as she
+// starts Light Rampant, never back in on the way, and clear of it as the chains land.
 public class FruP2LightRampantAiTests
 {
+    // She has just jumped to the middle, onto the party.
+    private const float CastStartsAt = 3f;
     private const float ChainsLandAt = 8.75f;
     private const float Settled = 0.5f;
     private const float StandingStill = 0.01f;
@@ -39,15 +41,17 @@ public class FruP2LightRampantAiTests
     }
 
     [Test]
-    public void NoBotSetsFootInTheUsurpersHitboxBeforeTheChains([Range(1, 8)] int seed)
+    public void ABotOutOfTheUsurpersHitboxStaysOut([Range(1, 8)] int seed)
     {
-        var inside = RunUntilTheChains(seed)
-            .Where(f => f.Boss is not null)
-            .SelectMany(f => f.Bots
-                .Where(m => Vector2.Distance(m.Value, f.Boss!.Value) < f.BossHitbox)
-                .Select(m => $"{m.Key} {Vector2.Distance(m.Value, f.Boss!.Value):F2}y from the boss at {f.Time:F2}s"))
-            .ToList();
-        Assert.That(inside, Is.Empty);
+        var frames = RunUntilTheChains(seed).Where(f => f.Time >= CastStartsAt).ToList();
+        Assert.Multiple(() =>
+        {
+            foreach (var role in frames[^1].Bots.Keys)
+            {
+                Assert.That(Inside(frames[^1], role), Is.False, $"{role} waits for the chains inside");
+                Assert.That(frames.SkipWhile(f => Inside(f, role)).Where(f => Inside(f, role)).Select(f => f.Time), Is.Empty, $"{role} back inside");
+            }
+        });
     }
 
     private sealed record Frame(float Time, Dictionary<PartyRole, Vector2> Bots, Vector2? Boss, float BossHitbox);
@@ -87,6 +91,8 @@ public class FruP2LightRampantAiTests
         Assert.That(run.Passed, Is.True, run.ToString);
         return frames;
     }
+
+    private static bool Inside(Frame frame, PartyRole role) => Vector2.Distance(frame.Bots[role], frame.Boss!.Value) < frame.BossHitbox;
 
     private static Vector2 Flat(Vector3 v) => new(v.X, v.Z);
 }

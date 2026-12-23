@@ -35,11 +35,15 @@ public class TankBusterTests
         from strat in scenario.AiStrats.Select((ai, index) => (ai, index))
         select new TestCaseData(scenario.GetType(), strat.index).SetArgDisplayNames(scenario.FullName(), strat.ai.Name);
 
-    [TestCaseSource(nameof(Strats))]
+    private static IEnumerable<TestCaseData> FirstStrats() =>
+        from scenario in ScenarioCatalog.Create().Scenarios.Where(s => s.SupportsMultiplayer)
+        select new TestCaseData(scenario.GetType(), 0).SetArgDisplayNames(scenario.FullName(), scenario.AiStrats[0].Name);
+
+    [TestCaseSource(nameof(FirstStrats))]
     public void EveryHumanTankSurvivesEveryBusterOnItsOwnPresses(Type scenarioType, int strat)
         => Verify(scenarioType, strat, CoveringPairs);
 
-    [Explicit("Every pair of tank jobs; the default run covers each job in each seat.")]
+    [Explicit("Every strat and pair of tank jobs; the default run covers each job in each seat on each scenario's first strat.")]
     [Category("TankBusterMatrix")]
     [TestCaseSource(nameof(Strats))]
     public void EveryPairOfHumanTanksSurvivesEveryBusterOnTheirOwnPresses(Type scenarioType, int strat)
@@ -63,6 +67,9 @@ public class TankBusterTests
         var scenario = ScenarioCatalog.Create().Scenarios.Single(s => s.GetType() == scenarioType);
         var level = new DataminingGameData(new FakeRsvFunctions(new SimTimeline())).DutyLevel(scenario.Phase.Zone.TerritoryId) ?? 100;
         foreach (var job in TankKit.Jobs) TankKit.Of(job, level);
+        var limitBreakLands = scenario.Phase.Zone.TankLimitBreakLanding is { } landing
+            ? landing.OnCaster + landing.EachNext * (Enum.GetValues<PartyRole>().Length - 1)
+            : 0f;
         var problems = new List<string>();
         var references = new Dictionary<TankLayout, TankBusterRun>();
         TankBusterRun Reference(TankLayout layout)
@@ -89,7 +96,7 @@ public class TankBusterTests
             .SelectMany(b => b.Grants.Concat(b.PartyGrants)).Select(g => g.StatusId).ToHashSet();
         var seatSets = new HashSet<string>();
         foreach (var @case in Cases(anyBusters, partyBusters, pairs))
-            Play(scenarioType, strat, level, @case, Reference(@case.Layout), limitBreakStatuses, seatSets, problems);
+            Play(scenarioType, strat, level, limitBreakLands, @case, Reference(@case.Layout), limitBreakStatuses, seatSets, problems);
 
         TestContext.Out.WriteLine($"{scenario.FullName()} [{scenario.AiStrats[strat].Name}]: {clock.Elapsed.TotalSeconds:F1}s");
         foreach (var problem in problems.Take(60)) TestContext.Out.WriteLine(problem);
@@ -131,8 +138,8 @@ public class TankBusterTests
 
     // seatSets: the layouts and seats already played once. A seat set with no busters has nothing
     // to press, and pressing nothing doesn't depend on the job, so each of those runs once a set.
-    private static void Play(Type scenarioType, int strat, byte level, Case @case, TankBusterRun reference, IReadOnlySet<ushort> limitBreakStatuses,
-        HashSet<string> seatSets, List<string> problems)
+    private static void Play(Type scenarioType, int strat, byte level, float limitBreakLands, Case @case, TankBusterRun reference,
+        IReadOnlySet<ushort> limitBreakStatuses, HashSet<string> seatSets, List<string> problems)
     {
         var busters = Busters(reference, @case.HumanSeats);
         var firstOfItsSeats = seatSets.Add($"{@case.Layout.Name}: {string.Join(",", @case.Humans.Keys.Order())} / {string.Join(",", @case.Bystanders.Order())}");
@@ -143,7 +150,7 @@ public class TankBusterTests
         var seats = @case.Humans.Select(h => new PressPlan.Seat(h.Key, h.Value, TankKit.Of(h.Value, level),
             at => reference.Walks[h.Key].FreeToAct(at - 0.3f, at + 0.3f), early)).ToList();
         // With no human tank, the strat's own bots cover whoever presses nothing.
-        var (schedule, failure) = seats.Count > 0 ? PressPlan.Solve(seats, busters, reference.LimitBreakReadyAt) : (PressPlan.Schedule.None, null);
+        var (schedule, failure) = seats.Count > 0 ? PressPlan.Solve(seats, busters, reference.LimitBreakReadyAt, limitBreakLands) : (PressPlan.Schedule.None, null);
         if (schedule is null)
         {
             problems.Add($"{@case}: no legal press schedule: {failure}");

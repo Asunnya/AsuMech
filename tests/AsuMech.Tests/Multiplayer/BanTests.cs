@@ -9,13 +9,15 @@ namespace AsuMech.Tests;
 public class BanTests
 {
     private const double BanAt = 20;
+    // The housemate hears of the ban as its client redials.
+    private const double PastTheFirstReconnect = 5;
 
     [Test]
     public void ABanTakesEveryoneOnTheBannedPlayersNetworkOutOfTheSession()
     {
         var run = MultiplayerRun.Play(typeof(UmadP3BlackHoleScenario), 0, 1, new PlayerSeat(PartyRole.MeleeDpsA),
             [new PlayerSeat(PartyRole.CasterDps), new PlayerSeat(PartyRole.RegenHealer), new PlayerSeat(PartyRole.MainTank)],
-            immortal: true, interrupt: relay => relay.SameNetwork(1, 2),
+            immortal: true, flush: PastTheFirstReconnect, interrupt: relay => relay.SameNetwork(1, 2),
             inputs: [(BanAt, 0, host => host.Multiplayer.BanPeer(host.Multiplayer.Session.ClaimedBy[PartyRole.CasterDps]))]);
         Assert.That(run.Failure, Is.Null);
         Assert.That(run.InputsLeft, Is.Zero, "the fight ended before the ban");

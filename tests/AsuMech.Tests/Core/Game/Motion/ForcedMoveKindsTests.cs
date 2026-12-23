@@ -36,6 +36,7 @@ public class ForcedMoveKindsTests
             who.IceSlideTo(to, 1.6f);
         }),
         new(typeof(ForcedMove.Teleport), (who, to, _) => who.TeleportTo(new Placement(to, 0f))),
+        new(typeof(ForcedMove.March), (who, to, _) => who.MarchTo(to, 6f)),
         new(typeof(ForcedMove.Follow), (who, to, target) => who.ForceFollow(target)),
     ];
 

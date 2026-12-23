@@ -34,6 +34,8 @@ public class FakeClientTests
         new(0xDF, (control, to) => control.Slide(to, 0f), OwnPlayer: false, Others: true),
         new(0xE1, (control, _) => control.Push(0f, Far, 1f), OwnPlayer: true, Others: null),
         new(0xF1, (control, to) => control.CarryTo(to, 0f), OwnPlayer: true, Others: true),
+        new(0x602, (control, to) => control.ForcedMarchStep(to, 0f, 6f), null, null),
+        new(0x603, (control, to) => control.ForcedMarchEnd(to, 0f), null, null),
     ];
 
     [Test]
@@ -82,9 +84,7 @@ public class FakeClientTests
         Assert.That(charas.Player.Position, Is.EqualTo(start));
     }
 
-    // Press to stop, measured on real clients: 21.9y along 1.06 s after the press, and done inside
-    // 1.7 s. Mid-slide they cover 26-28 y/s, behind about 0.25 s of wind-up; the two windows take
-    // in what the sampling can't tell apart. A strat times its slides to this.
+    // From the press: 21.9y along after 1.06 s, and done inside 1.7 s.
     [TestCase(1.06f, 19f, 24f)]
     [TestCase(1.4f, 26f, 32f)]
     [TestCase(1.7f, 31.9f, 32.1f)]

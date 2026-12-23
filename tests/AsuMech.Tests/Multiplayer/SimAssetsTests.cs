@@ -5,7 +5,7 @@ using AsuMech.Multiplayer;
 namespace AsuMech.Tests;
 
 // A peer drops what names an id SimAssets doesn't know. Every id a run gives the client, in every
-// strat of every scenario played solo, has to be one it knows: each spawn's BNpcBase, model,
+// strat of every multiplayer scenario played solo, has to be one it knows: each spawn's BNpcBase, model,
 // layout, event object and EventId, each tether, and each action cast or played. The zone-in's
 // are each client's own.
 public class SimAssetsTests
@@ -16,8 +16,9 @@ public class SimAssetsTests
     public void EveryIdTheSimGivesTheClientIsOneAPeerTakes()
     {
         var unknown = new Dictionary<(SimAssetKind Kind, ulong Id), string>();
-        ScenarioCensus.EveryStrat((run, fake) =>
+        ScenarioCensus.EveryStrat((scenario, run, fake) =>
         {
+            if (!scenario.SupportsMultiplayer) return;
             void Check(SimAssetKind kind, ulong id)
             {
                 if (id != 0 && !SimAssets.IsKnown(kind, id)) unknown.TryAdd((kind, id), run);

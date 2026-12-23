@@ -62,6 +62,8 @@ internal sealed class TankBusterRun
     public required MultiplayerRun Run { get; init; }
     public required IReadOnlyList<MitigationCheck> Checks { get; init; }
     public IReadOnlyDictionary<PartyRole, StratWalk> Walks { get; init; } = new Dictionary<PartyRole, StratWalk>();
+    // When each seat's debug bot provoked, and which enemy: the strat's own tank swaps, which a human following it makes too.
+    public IReadOnlyList<(PartyRole Seat, float At, uint BNpcBaseId)> Provokes { get; init; } = [];
     // The host's run clock when the party's gauge first held three bars; null if it never did.
     public float? LimitBreakReadyAt { get; init; }
     // Presses the player's client refused: dead, stunned, or the module off.
@@ -73,6 +75,7 @@ internal sealed class TankBusterRun
     public static TankBusterRun Reference(Type scenarioType, int strat, int seed, TankLayout layout)
     {
         var walks = layout.Seats.ToDictionary(seat => seat, _ => new StratWalk());
+        var provokes = new List<(PartyRole, float, uint)>();
         float? limitBreakReadyAt = null;
         var run = Play(scenarioType, strat, seed, layout, humans: new Dictionary<PartyRole, JobId>(), bystanders: [], inputs: [], out var checks,
             client =>
@@ -81,12 +84,18 @@ internal sealed class TankBusterRun
                     && client.Game.World.Party.LimitBreak.FilledBars >= 3)
                     limitBreakReadyAt = client.Game.Events.Elapsed;
                 if (walks.TryGetValue(client.Seat, out var walk)) walk.Record(client);
+            },
+            client => client.Fake.UserActions.BotActed += action =>
+            {
+                if (action is { Step: PlayerActionStep.Resolved, ActionId: Enmity.ProvokeActionId }
+                    && Enemies(client).FirstOrDefault(e => (ulong)e.GameObjectId == action.TargetId) is { } enemy)
+                    provokes.Add((client.Seat, client.Game.Events.Elapsed, enemy.BNpcBaseId));
             });
-        return new TankBusterRun { Run = run, Checks = checks, Walks = walks, LimitBreakReadyAt = limitBreakReadyAt };
+        return new TankBusterRun { Run = run, Checks = checks, Walks = walks, Provokes = provokes, LimitBreakReadyAt = limitBreakReadyAt };
     }
 
     // `humans` are played by people on the jobs given, walking the reference's walks and pressing
-    // `presses`, `bystanders` by people who walk theirs and press nothing; every other seat a client
+    // `presses` and its Provokes, `bystanders` by people who walk theirs and press nothing; every other seat a client
     // holds is its debug bot.
     public static TankBusterRun Humans(Type scenarioType, int strat, int seed, TankLayout layout, IReadOnlyDictionary<PartyRole, JobId> humans,
         IReadOnlyList<PartyRole> bystanders, TankBusterRun reference, IReadOnlyList<PressPlan.Press> presses)
@@ -94,7 +103,10 @@ internal sealed class TankBusterRun
         var refused = new List<string>();
         var gauge = new List<(float Time, int Bars)>();
         var inputs = presses.Select(p => (At: (double)p.At, Client: layout.ClientOf(p.Seat),
-            Input: (Action<TestClient>)(client => Press(client, p.Button, refused)))).ToList();
+            Input: (Action<TestClient>)(client => Press(client, p.Button, refused))))
+            .Concat(reference.Provokes.Where(p => humans.ContainsKey(p.Seat)).Select(p => (At: (double)p.At, Client: layout.ClientOf(p.Seat),
+                Input: (Action<TestClient>)(client => Provoke(client, p.BNpcBaseId)))))
+            .ToList();
         var run = Play(scenarioType, strat, seed, layout, humans, bystanders, inputs, out var checks,
             client =>
             {
@@ -108,7 +120,7 @@ internal sealed class TankBusterRun
 
     private static MultiplayerRun Play(Type scenarioType, int strat, int seed, TankLayout layout, IReadOnlyDictionary<PartyRole, JobId> humans,
         IReadOnlyList<PartyRole> bystanders, IReadOnlyList<(double At, int Client, Action<TestClient> Input)> inputs, out List<MitigationCheck> checks,
-        Action<TestClient> beforeFrame)
+        Action<TestClient> beforeFrame, Action<TestClient>? watch = null)
     {
         var seen = new List<MitigationCheck>();
         void Seen(MitigationNeed need)
@@ -128,6 +140,7 @@ internal sealed class TankBusterRun
                 configure: client =>
                 {
                     client.Fake.UserActions.Enabled = true;
+                    watch?.Invoke(client);
                     if (humans.TryGetValue(client.Seat, out var job)) client.Fake.BattleCharas.Player.ClassJob = (byte)job;
                 });
             checks = seen;
@@ -137,6 +150,14 @@ internal sealed class TankBusterRun
         {
             DamageCheck.NeedsMitigation -= Seen;
         }
+    }
+
+    private static IEnumerable<SimEnemy> Enemies(TestClient client) => client.Game.World.Children.OfType<SimEnemy>().Where(e => e.IsActive);
+
+    private static void Provoke(TestClient client, uint bnpcBaseId)
+    {
+        if (client.Game.Player is { Dead: false } && Enemies(client).FirstOrDefault(e => e.BNpcBaseId == bnpcBaseId) is { } enemy)
+            client.Fake.PlayerInput.Press(Enmity.ProvokeActionId, (ulong)enemy.GameObjectId);
     }
 
     // The player's own press, as their client takes it (FakeLocalPlayerInput).

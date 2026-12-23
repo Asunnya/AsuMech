@@ -47,16 +47,19 @@ internal static class PressPlan
 
     // seats: the human tanks; a buster on any other seat is a human's who presses nothing.
     // limitBreakReadyAt: when the party's gauge first holds the bars a limit break 3 needs.
-    public static (Schedule? Schedule, string? Failure) Solve(IReadOnlyList<Seat> seats, IReadOnlyList<Buster> busters, float? limitBreakReadyAt)
+    // limitBreakLands: how long after the press its status is on everyone (IZone.TankLimitBreakLanding).
+    public static (Schedule? Schedule, string? Failure) Solve(IReadOnlyList<Seat> seats, IReadOnlyList<Buster> busters, float? limitBreakReadyAt,
+        float limitBreakLands)
     {
         var tanks = seats.ToDictionary(s => s.Role);
         // In a frame, the seats with no buttons first: what covers them may cover the tanks too.
         var ordered = busters.OrderBy(b => b.Time).ThenBy(b => tanks.ContainsKey(b.Seat)).ToList();
-        var search = new Search(tanks, ordered, limitBreakReadyAt);
+        var search = new Search(tanks, ordered, limitBreakReadyAt, limitBreakLands);
         return search.Run();
     }
 
-    private sealed class Search(IReadOnlyDictionary<PartyRole, Seat> seats, IReadOnlyList<Buster> busters, float? limitBreakReadyAt)
+    private sealed class Search(IReadOnlyDictionary<PartyRole, Seat> seats, IReadOnlyList<Buster> busters, float? limitBreakReadyAt,
+        float limitBreakLands)
     {
         private readonly List<Press> presses = [];
         private readonly Dictionary<Buster, IReadOnlyList<ushort>> counted = new();
@@ -164,7 +167,7 @@ internal static class PressPlan
         private float Ceiling(Buster buster, Buster? previous, float to)
         {
             var all = Pressers(buster)
-                .SelectMany(p => p.Kit.Select(b => new Press(p.Presser.Role, to, b)).Where(press => Allowed(p.Presser, [press], apart: false)))
+                .SelectMany(p => p.Kit.Select(b => new Press(p.Presser.Role, LastMoment(b, to), b)).Where(press => Allowed(p.Presser, [press], apart: false)))
                 .ToList();
             presses.AddRange(all);
             var (margin, _) = Margin(buster, previous);
@@ -191,9 +194,11 @@ internal static class PressPlan
         private static IEnumerable<TankButton> Members(IReadOnlyList<TankButton> kit, int set)
             => kit.Where((_, i) => (set & (1 << i)) != 0);
 
+        private float LastMoment(TankButton button, float to) => button.IsLimitBreak ? to - limitBreakLands : to;
+
         // Slots a weave apart in [from, to], the shortest-lived status pressed last and a limit
         // break, with its long animation lock, after everything.
-        private static List<(float At, TankButton Button)>? Times(Seat seat, List<TankButton> buttons, float from, float to, float hit, bool early)
+        private List<(float At, TankButton Button)>? Times(Seat seat, List<TankButton> buttons, float from, float to, float hit, bool early)
         {
             var ordered = buttons
                 .OrderBy(b => b.IsLimitBreak)
@@ -202,10 +207,10 @@ internal static class PressPlan
             return early ? EarliestTimes(seat, ordered, from, to, hit) : LatestTimes(seat, ordered, from, to);
         }
 
-        private static List<(float At, TankButton Button)>? LatestTimes(Seat seat, List<TankButton> ordered, float from, float to)
+        private List<(float At, TankButton Button)>? LatestTimes(Seat seat, List<TankButton> ordered, float from, float to)
         {
             var times = new List<(float, TankButton)>();
-            var at = to;
+            var at = LastMoment(ordered[^1], to);
             for (var i = ordered.Count - 1; i >= 0; i--)
             {
                 while (at >= from && !seat.FreeToAct(at)) at -= ScenarioRun.FrameSeconds;
@@ -218,15 +223,16 @@ internal static class PressPlan
         }
 
         // Each press no earlier than every status it grants still outlasts the hit.
-        private static List<(float At, TankButton Button)>? EarliestTimes(Seat seat, List<TankButton> ordered, float from, float to, float hit)
+        private List<(float At, TankButton Button)>? EarliestTimes(Seat seat, List<TankButton> ordered, float from, float to, float hit)
         {
             var times = new List<(float, TankButton)>();
             var at = from;
             foreach (var button in ordered)
             {
                 at = MathF.Max(at, hit + HoldMargin + ScenarioRun.FrameSeconds - button.Grants.Concat(button.PartyGrants).Min(g => g.Duration));
-                while (at <= to && !seat.FreeToAct(at)) at += ScenarioRun.FrameSeconds;
-                if (at > to) return null;
+                var last = LastMoment(button, to);
+                while (at <= last && !seat.FreeToAct(at)) at += ScenarioRun.FrameSeconds;
+                if (at > last) return null;
                 times.Add((at, button));
                 at += Weave;
             }
@@ -288,7 +294,7 @@ internal static class PressPlan
         private List<ushort> Up(PartyRole role, float time, float? lastHit)
         {
             var latest = new Dictionary<ushort, (float At, float Duration)>();
-            foreach (var press in presses.Where(p => p.At < time))
+            foreach (var press in presses.Where(p => p.At + (p.Button.IsLimitBreak ? limitBreakLands : 0f) < time))
                 foreach (var (statusId, duration) in press.Seat == role ? press.Button.Grants : press.Button.PartyGrants)
                     if (!latest.TryGetValue(statusId, out var seen) || press.At >= seen.At)
                         latest[statusId] = (press.At, duration);
