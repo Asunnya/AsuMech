@@ -933,7 +933,7 @@ public sealed partial class MultiplayerManager : IDisposable
             return;
         }
         // A region with no strats leaves SelectedStrat at -1, which a debug-bot peer would index with.
-        if (selection.Strat is not { } strat)
+        if (selection.SessionStrat is not { } strat)
         {
             DiagnosticLog.Warn("[Multiplayer] Cannot start: no strat available for the selected scenario/region.");
             return;
