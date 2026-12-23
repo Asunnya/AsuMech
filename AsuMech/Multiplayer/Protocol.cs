@@ -82,6 +82,7 @@ namespace AsuMech.Multiplayer;
 [JsonDerivedType(typeof(FruP1UtopianSkyAiReplayStateMessage), "fruP1UtopianSkyAiReplayState")]
 [JsonDerivedType(typeof(FruP1TurnOfTheHeavensAiReplayStateMessage), "fruP1TurnOfTheHeavensAiReplayState")]
 [JsonDerivedType(typeof(FruP1FallOfFaithAiReplayStateMessage), "fruP1FallOfFaithAiReplayState")]
+[JsonDerivedType(typeof(FruP2MirrorMirrorAiReplayStateMessage), "fruP2MirrorMirrorAiReplayState")]
 [JsonDerivedType(typeof(TeaP1LivingLiquidAiReplayStateMessage), "teaP1LivingLiquidAiReplayState")]
 [JsonDerivedType(typeof(TeaI1LimitCutAiReplayStateMessage), "teaI1LimitCutAiReplayState")]
 [JsonDerivedType(typeof(TeaP2BjCcAiReplayStateMessage), "teaP2BjCcAiReplayState")]
@@ -462,6 +463,10 @@ public sealed record FruP1TurnOfTheHeavensAiReplayStateMessage(
 // The whole FruP1FallOfFaithState roll: per tether its holder and element, the towers north to south.
 public sealed record FruP1FallOfFaithAiReplayStateMessage(
     PartyRole[] Tethered, bool[] FaithFire, bool TowersWest, bool TowersFire, int[] TowerSoakers) : MpMessage, IScenarioReplayStateMessage;
+
+// The subset FruP2MirrorMirrorAi reads.
+public sealed record FruP2MirrorMirrorAiReplayStateMessage(
+    int BlueOctant, int FirstRedOctant, PartyRole RayTarget, bool Pairs) : MpMessage, IScenarioReplayStateMessage;
 
 // Peer -> host: an enemy debuff (Reprisal) applied locally; the peer's enemy doppels
 // are cosmetic, so this is how the host's enemy gets the debuff. Enemies by host entity id.

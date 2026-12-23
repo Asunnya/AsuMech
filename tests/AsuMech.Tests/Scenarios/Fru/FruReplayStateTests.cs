@@ -4,6 +4,7 @@ using AsuMech.Scenarios.Fru.P1TurnOfTheHeavens;
 using AsuMech.Scenarios.Fru.P1UtopianSky;
 using AsuMech.Scenarios.Fru.P2DiamondDust;
 using AsuMech.Scenarios.Fru.P2LightRampant;
+using AsuMech.Scenarios.Fru.P2MirrorMirror;
 using AsuMech.Scenarios.Fru.P3Apocalypse;
 using AsuMech.Scenarios.Fru.P3UltimateRelativity;
 using AsuMech.Scenarios.Fru.P4CrystallizeTime;
@@ -41,6 +42,7 @@ public class FruReplayStateTests
             Assert.That(FruP1UtopianSkyState.FromNetworkReplay(true, false, 1, [4, 2, 7])?.ActiveImages, Is.EqualTo(new[] { 4, 2, 7 }));
             Assert.That(FruP1TurnOfTheHeavensState.FromNetworkReplay(true, true, false, [Roles[6], Roles[1]])?.SmallHalosWest, Is.True);
             Assert.That(FruP1FallOfFaithState.FromNetworkReplay(Roles[4..], [true, false, false, true], true, false, [1, 3, 2])?.FaithIndex(Roles[5]), Is.EqualTo(1));
+            Assert.That(FruP2MirrorMirrorState.FromNetworkReplay(0, 7, PartyRole.CasterDps, true)?.RedOctants, Is.EqualTo(new[] { 7, 1 }));
         });
     }
 
@@ -71,6 +73,8 @@ public class FruReplayStateTests
             Assert.That(FruP1FallOfFaithState.FromNetworkReplay([Roles[0], .. Roles[..3]], [true, false, false, true], true, false, [1, 3, 2]), Is.Null, "a seat tethered twice");
             Assert.That(FruP1FallOfFaithState.FromNetworkReplay(Roles[4..], [true, false, false], true, false, [1, 3, 2]), Is.Null, "a tether without its element");
             Assert.That(FruP1FallOfFaithState.FromNetworkReplay(Roles[4..], [true, false, false, true], true, false, [3, 3, 0]), Is.Null, "towers no split gives");
+            Assert.That(FruP2MirrorMirrorState.FromNetworkReplay(1, 7, PartyRole.CasterDps, true), Is.Null, "a red mirror on the blue one");
+            Assert.That(FruP2MirrorMirrorState.FromNetworkReplay(0, 7, (PartyRole)8, true), Is.Null, "a ninth seat");
         });
     }
 }
