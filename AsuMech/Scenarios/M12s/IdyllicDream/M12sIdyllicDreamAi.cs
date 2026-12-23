@@ -188,7 +188,7 @@ public sealed class M12sIdyllicDreamAi(bool uptime = false) : IScenarioAi<State>
 
     private static SimCharacter? Doomed(SimWorld world, int index)
         => Enum.GetValues<PartyRole>().Select(r => world.Party.Get(r)).OfType<SimCharacter>()
-            .Where(m => m.IsAlive() && m.HasStatus(M12sConstants.StatusId.Doom)).Skip(index).FirstOrDefault();
+            .Where(m => m.IsAlive() && m.HasStatus(M12sConstants.StatusId.Doom)).Take(index + 1).LastOrDefault();
 
     private Vector2? ReenactedStackSpot(int set, PartyRole role)
     {
