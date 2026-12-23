@@ -109,12 +109,57 @@ public sealed class UcobP2NaelState
         var rolledQuote = rng.NextObj(DivebombQuoteChoices);
         DivebombQuote = overrides.DivebombQuote is { } quote ? DivebombQuoteChoices[quote] : rolledQuote;
         DivebombTargets = RollDivebombs(rng, overrides.DivebombPicks);
-        var clockwise = DragonSlots.Order().ToList();
-        DiveDragons = [clockwise.Take(2).ToList(), clockwise.Skip(2).Take(1).ToList(), clockwise.Skip(3).ToList()];
+        DiveDragons = DiveOrder(DragonSlots);
         var rolledSpreads = rng.Shuffle(roles).Take(DivebombSpreadCount).ToList();
         DivebombSpreads = overrides.DivebombSpreads ?? rolledSpreads;
         var rolledStack = rng.NextObj(roles);
         DivebombStackTarget = overrides.DivebombStackTarget ?? rolledStack;
+    }
+
+    private UcobP2NaelState(IReadOnlyList<NaelQuote> quotes, IReadOnlyList<PartyRole> fireTargets, IReadOnlyList<IReadOnlyList<PartyRole>> thunderTargets,
+        IReadOnlyList<IReadOnlyList<PartyRole>> doomTargets, IReadOnlyList<IReadOnlyList<PartyRole>> wingsTargets, PartyRole ravenDiveTarget,
+        IReadOnlyList<int> dragonSlots, NaelPush push, NaelQuote divebombQuote, IReadOnlyList<PartyRole> divebombTargets,
+        IReadOnlyList<PartyRole> divebombSpreads, PartyRole divebombStackTarget)
+    {
+        Quotes = quotes;
+        FireTargets = fireTargets;
+        ThunderTargets = thunderTargets;
+        DoomTargets = doomTargets;
+        WingsTargets = wingsTargets;
+        RavenDiveTarget = ravenDiveTarget;
+        DragonSlots = dragonSlots;
+        Push = push;
+        DivebombQuote = divebombQuote;
+        DivebombTargets = divebombTargets;
+        DiveDragons = DiveOrder(dragonSlots);
+        DivebombSpreads = divebombSpreads;
+        DivebombStackTarget = divebombStackTarget;
+        MeteorOrder = IceOrder = BeamTargets = [];
+    }
+
+    // quotes: each an index into its own pair; divebombQuote: into DivebombQuoteChoices.
+    public static UcobP2NaelState? FromNetworkReplay(int[]? quotes, PartyRole[]? fireTargets, PartyRole[]?[]? thunderTargets, PartyRole[]?[]? doomTargets,
+        PartyRole[]?[]? wingsTargets, PartyRole ravenDiveTarget, int[]? dragonSlots, NaelPush push, int divebombQuote, PartyRole[]? divebombTargets,
+        PartyRole[]? divebombSpreads, PartyRole divebombStackTarget)
+    {
+        if (quotes is null || quotes.Length != QuoteChoices.Length || quotes.Any(q => q is not (0 or 1)) || divebombQuote is not (0 or 1)) return null;
+        if (fireTargets is not { Length: FireTethers } || !fireTargets.All(Enum.IsDefined)) return null;
+        if (!AreSets(thunderTargets, ThunderCounts, distinct: true) || !AreSets(doomTargets, DoomCounts, distinct: true) || !AreSets(wingsTargets, WingsCounts, distinct: false)) return null;
+        if (dragonSlots is not { Length: 5 } || dragonSlots.Distinct().Count() != 5 || dragonSlots.Any(s => s is < 0 or > 7)) return null;
+        if (!Enum.IsDefined(push) || !Enum.IsDefined(ravenDiveTarget) || !Enum.IsDefined(divebombStackTarget)) return null;
+        if (!UcobReplay.AreDistinct(divebombTargets, Divebombs) || !UcobReplay.AreDistinct(divebombSpreads, DivebombSpreadCount)) return null;
+        return new(quotes.Select((q, i) => QuoteChoices[i][q]).ToList(), fireTargets, thunderTargets!, doomTargets!, wingsTargets!, ravenDiveTarget, dragonSlots,
+            push, DivebombQuoteChoices[divebombQuote], divebombTargets!, divebombSpreads!, divebombStackTarget);
+    }
+
+    private static bool AreSets(PartyRole[]?[]? sets, int[] counts, bool distinct)
+        => sets is not null && sets.Length == counts.Length && sets.Zip(counts).All(s =>
+            distinct ? UcobReplay.AreDistinct(s.First, s.Second) : s.First is { } roles && roles.Length == s.Second && roles.All(Enum.IsDefined));
+
+    private static IReadOnlyList<IReadOnlyList<int>> DiveOrder(IReadOnlyList<int> dragonSlots)
+    {
+        var clockwise = dragonSlots.Order().ToList();
+        return [clockwise.Take(2).ToList(), clockwise.Skip(2).Take(1).ToList(), clockwise.Skip(3).ToList()];
     }
 
     private static IReadOnlyList<PartyRole> RollDivebombs(Rng rng, PartyRole?[] picks)

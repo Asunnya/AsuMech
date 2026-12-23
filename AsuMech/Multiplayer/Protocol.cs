@@ -9,6 +9,7 @@ using AsuMech.Scenarios.Fru.P4CrystallizeTime;
 using AsuMech.Scenarios.Tea.P3AlexanderPrime;
 using AsuMech.Scenarios.Tea.P4PerfectAlexander;
 using AsuMech.Scenarios.Top;
+using AsuMech.Scenarios.Ucob.P2Nael;
 using AsuMech.Scenarios.Ucob.P3Heavensfall;
 using AsuMech.Scenarios.Umad.P1TeleTrouncing;
 using AsuMech.Scenarios.Umad.P2Forsaken;
@@ -70,6 +71,7 @@ namespace AsuMech.Multiplayer;
 [JsonDerivedType(typeof(UmadP5FloodAiReplayStateMessage), "umadP5FloodAiReplayState")]
 [JsonDerivedType(typeof(UcobP5ExaflaresAiReplayStateMessage), "ucobP5ExaflaresAiReplayState")]
 [JsonDerivedType(typeof(UcobP1TwintaniaAiReplayStateMessage), "ucobP1TwintaniaAiReplayState")]
+[JsonDerivedType(typeof(UcobP2NaelAiReplayStateMessage), "ucobP2NaelAiReplayState")]
 [JsonDerivedType(typeof(UcobP3SeventhUmbralEraAiReplayStateMessage), "ucobP3SeventhUmbralEraAiReplayState")]
 [JsonDerivedType(typeof(UcobP3QuickmarchAiReplayStateMessage), "ucobP3QuickmarchAiReplayState")]
 [JsonDerivedType(typeof(UcobP3BlackfireAiReplayStateMessage), "ucobP3BlackfireAiReplayState")]
@@ -326,6 +328,13 @@ public sealed record UcobP5ExaflaresAiReplayStateMessage(
 // The subset UcobP1TwintaniaAi reads; HatchTargets: one set per Generate.
 public sealed record UcobP1TwintaniaAiReplayStateMessage(
     PartyRole FirstFireballTarget, PartyRole[][] HatchTargets, PartyRole LiquidHellTarget) : MpMessage, IScenarioReplayStateMessage;
+
+// The subset UcobP2NaelAi reads; each quote is an index into its own choices in UcobP2NaelState.
+// Doom and the cleansing circles it reads off its own screen.
+public sealed record UcobP2NaelAiReplayStateMessage(
+    int[] Quotes, PartyRole[] FireTargets, PartyRole[][] ThunderTargets, PartyRole[][] DoomTargets, PartyRole[][] WingsTargets, PartyRole RavenDiveTarget,
+    int[] DragonSlots, NaelPush Push, int DivebombQuote, PartyRole[] DivebombTargets, PartyRole[] DivebombSpreads,
+    PartyRole DivebombStackTarget) : MpMessage, IScenarioReplayStateMessage;
 
 // Nothing is rolled: it only starts a bot peer's strat.
 public sealed record UcobP3SeventhUmbralEraAiReplayStateMessage : MpMessage, IScenarioReplayStateMessage;
