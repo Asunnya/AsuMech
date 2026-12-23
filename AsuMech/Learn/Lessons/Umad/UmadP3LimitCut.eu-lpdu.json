@@ -18,8 +18,8 @@
         "time": 0.5,
         "line": 27
       },
-      "title": "Stack at bosses",
-      "cue": "Tailwind on another player",
+      "title": "Stack on the bosses by the wind crystal",
+      "cue": "Headwind or Tailwind on you",
       "rule": "Stack with the party about 6m from the centre, toward the wind crystal. The main tank holds Chaos there, a step further out.",
       "roles": {
         "OffTank": {
@@ -35,8 +35,8 @@
         "time": 4.5,
         "line": 28
       },
-      "title": "Bait out",
-      "cue": "Headwind on you",
+      "title": "Umbra Smash: one player baits it far out",
+      "cue": "Chaos is about to cast Umbra Smash",
       "rule": "The player baiting Umbra Smash (the physical ranged, unless you chose someone else) runs to the wall opposite the wind crystal, to be the farthest from Chaos.",
       "tolerance": 2,
       "skip": false
@@ -47,8 +47,8 @@
         "time": 8.3,
         "line": 29
       },
-      "title": "Tanks into stack",
-      "cue": "Vacuum Wave cast starts",
+      "title": "Tanks join the stack",
+      "cue": "Exdeath casts Vacuum Wave",
       "rule": "Tanks step in from the bosses to the party's stack, about 6m from the centre toward the wind crystal.",
       "tolerance": 2,
       "skip": false
@@ -59,8 +59,8 @@
         "time": 8.4,
         "line": 30
       },
-      "title": "Bait back",
-      "cue": "Vacuum Wave cast starts",
+      "title": "Baiter: run back to the stack",
+      "cue": "Umbra Smash starts casting",
       "rule": "Umbra Smash is locked to where you stood when its cast started, so run straight back to the party's stack, toward the wind crystal.",
       "tolerance": 2,
       "skip": false
@@ -71,8 +71,8 @@
         "time": 17.5,
         "line": 33
       },
-      "title": "Stack for cyclones",
-      "cue": "Ultima Blaster resolves",
+      "title": "Stack for the Cyclones",
+      "cue": "Vacuum Wave has knocked you back",
       "rule": "Everyone stacks about 5m past the centre, on the side opposite Exdeath and the wind crystal.",
       "tolerance": 2,
       "skip": false
@@ -83,29 +83,9 @@
         "time": 20.6,
         "line": 34
       },
-      "title": "Charge spots",
-      "cue": "Cyclone hits you",
+      "title": "Limit Cut: go to your number's spot",
+      "cue": "A number over your head",
       "rule": "Find the clone that charges on your number and stand at the wall straight across from it, half a spot further along the way the charges walk.",
-      "roles": {
-        "MainTank": {
-          "rule": "Find the clone that charges on your number and stand at the wall straight across from it, half a spot further along the way the charges walk."
-        },
-        "OffTank": {
-          "rule": "Find the clone that charges on your number and stand at the wall straight across from it, half a spot further along the way the charges walk."
-        },
-        "ShieldHealer": {
-          "rule": "Find the clone that charges on your number and stand at the wall straight across from it, half a spot further along the way the charges walk."
-        },
-        "MeleeDpsB": {
-          "rule": "Find the clone that charges on your number and stand at the wall straight across from it, half a spot further along the way the charges walk."
-        },
-        "PhysRangedDps": {
-          "rule": "Find the clone that charges on your number and stand at the wall straight across from it, half a spot further along the way the charges walk."
-        },
-        "CasterDps": {
-          "rule": "Find the clone that charges on your number and stand at the wall straight across from it, half a spot further along the way the charges walk."
-        }
-      },
       "tolerance": 2.5,
       "skip": false
     },
@@ -115,8 +95,8 @@
         "time": 32.7,
         "line": 35
       },
-      "title": "Clear for thunder",
-      "cue": "Ultima Blaster resolves",
+      "title": "Leave Thunder III to the tank",
+      "cue": "The last charge goes off",
       "rule": "The tank taking Thunder III stays on Exdeath. The party stacks about 6m past the centre, opposite the corner where the wind crystal was, and keeps at least 10m from Exdeath so the hit goes to the tank.",
       "roles": {
         "OffTank": {
@@ -132,8 +112,8 @@
         "time": 47,
         "line": 39
       },
-      "title": "Stack at bosses",
-      "cue": "Epic Hero on you",
+      "title": "Back to the bosses",
+      "cue": "Epic Hero or Fated Hero on you",
       "rule": "Stack with the party about 6m from the centre, toward the corner where the wind crystal was. The main tank holds Chaos there, a step further out.",
       "roles": {
         "OffTank": {
