@@ -9,6 +9,7 @@ using AsuMech.Scenarios.Fru.P4CrystallizeTime;
 using AsuMech.Scenarios.Tea.P3AlexanderPrime;
 using AsuMech.Scenarios.Tea.P4PerfectAlexander;
 using AsuMech.Scenarios.Top;
+using AsuMech.Scenarios.Ucob.P3Heavensfall;
 using AsuMech.Scenarios.Umad.P1TeleTrouncing;
 using AsuMech.Scenarios.Umad.P2Forsaken;
 using AsuMech.Scenarios.Umad.P3BlackHole;
@@ -72,6 +73,9 @@ namespace AsuMech.Multiplayer;
 [JsonDerivedType(typeof(UcobP3QuickmarchAiReplayStateMessage), "ucobP3QuickmarchAiReplayState")]
 [JsonDerivedType(typeof(UcobP3BlackfireAiReplayStateMessage), "ucobP3BlackfireAiReplayState")]
 [JsonDerivedType(typeof(UcobP3FellruinAiReplayStateMessage), "ucobP3FellruinAiReplayState")]
+[JsonDerivedType(typeof(UcobP3HeavensfallAiReplayStateMessage), "ucobP3HeavensfallAiReplayState")]
+[JsonDerivedType(typeof(UcobP3TenstrikeAiReplayStateMessage), "ucobP3TenstrikeAiReplayState")]
+[JsonDerivedType(typeof(UcobP3GrandOctetAiReplayStateMessage), "ucobP3GrandOctetAiReplayState")]
 [JsonDerivedType(typeof(UcobP5GoldenBahamutAiReplayStateMessage), "ucobP5GoldenBahamutAiReplayState")]
 [JsonDerivedType(typeof(UmadP5CelestriadAiReplayStateMessage), "umadP5CelestriadAiReplayState")]
 [JsonDerivedType(typeof(UltimateSuppressionAiReplayStateMessage), "ultimateSuppressionAiReplayState")]
@@ -329,6 +333,19 @@ public sealed record UcobP3BlackfireAiReplayStateMessage(
 
 // The subset UcobP3FellruinAi reads; Quote is an index into UcobP3FellruinState.QuoteChoices.
 public sealed record UcobP3FellruinAiReplayStateMessage(int Quote, int BahamutSlot, bool NaelClockwiseOfBahamut) : MpMessage, IScenarioReplayStateMessage;
+
+// The subset UcobP3HeavensfallAi reads.
+public sealed record UcobP3HeavensfallAiReplayStateMessage(
+    HeavensfallFormation Formation, int NaelStep, int[] TowerSlots, PartyRole MegaflareDiveTarget, PartyRole TwistingDiveTarget,
+    PartyRole[] TwisterTargets, PartyRole[] MegaflarePuddleTargets, bool BurstsClockwise) : MpMessage, IScenarioReplayStateMessage;
+
+// The subset UcobP3TenstrikeAi reads; the second Earth Shakers are the four left over.
+public sealed record UcobP3TenstrikeAiReplayStateMessage(PartyRole[] HatchTargets, PartyRole[] FirstEarthShakers) : MpMessage, IScenarioReplayStateMessage;
+
+// The subset UcobP3GrandOctetAi reads.
+public sealed record UcobP3GrandOctetAiReplayStateMessage(
+    int BahamutSlot, int NaelSlot, int TwintaniaSlot, PartyRole TwintaniaTarget, PartyRole[] StackTargets,
+    PartyRole[] TwisterTargets) : MpMessage, IScenarioReplayStateMessage;
 
 // The subset UcobP5GoldenBahamutAi reads: each Exaflare set as in UcobP5ExaflaresAiReplayStateMessage.
 public sealed record UcobP5GoldenBahamutAiReplayStateMessage(

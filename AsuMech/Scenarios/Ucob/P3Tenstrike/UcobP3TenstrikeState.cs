@@ -40,6 +40,19 @@ public sealed class UcobP3TenstrikeState
         SecondEarthShakers = everyone.Except(FirstEarthShakers).ToList();
     }
 
+    private UcobP3TenstrikeState(IReadOnlyList<PartyRole> hatchTargets, IReadOnlyList<PartyRole> firstEarthShakers)
+    {
+        HatchTargets = hatchTargets;
+        MeteorOrder = [];
+        FirstEarthShakers = firstEarthShakers;
+        SecondEarthShakers = Enum.GetValues<PartyRole>().Except(firstEarthShakers).ToList();
+    }
+
+    public static UcobP3TenstrikeState? FromNetworkReplay(PartyRole[]? hatchTargets, PartyRole[]? firstEarthShakers)
+        => UcobReplay.AreDistinct(hatchTargets, HatchCount) && UcobReplay.AreDistinct(firstEarthShakers, EarthShakersPerSet)
+            ? new(hatchTargets!, firstEarthShakers!)
+            : null;
+
     // Swaps `role` into [from, to) if it isn't there, so a pin never changes how much is rolled.
     private static void MoveInto(List<PartyRole> rolled, PartyRole role, int from, int to)
     {

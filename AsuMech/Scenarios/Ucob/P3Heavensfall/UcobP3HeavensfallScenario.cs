@@ -5,8 +5,10 @@ using System.Numerics;
 using AsuMech.Core.EnemyActions;
 using AsuMech.Core.Game;
 using AsuMech.Core.Game.Ai;
+using AsuMech.Core.Game.Geometry;
 using AsuMech.Core.Game.Party;
 using AsuMech.Core.SimObjects;
+using AsuMech.Multiplayer;
 using static AsuMech.Scenarios.Ucob.UcobConstants;
 using Actions = AsuMech.Scenarios.Ucob.UcobActions;
 using State = AsuMech.Scenarios.Ucob.P3Heavensfall.UcobP3HeavensfallState;
@@ -15,10 +17,11 @@ namespace AsuMech.Scenarios.Ucob.P3Heavensfall;
 
 // Bahamut Prime's Heavensfall Trio, through the Gigaflare that ends it. The bosses' HP is not
 // simulated.
-public sealed class UcobP3HeavensfallScenario : IScenario
+public sealed class UcobP3HeavensfallScenario : IMultiplayerReplayable
 {
     public string Name => "Heavensfall Trio";
     public IPhase Phase => UcobZone.P3;
+    public bool SupportsMultiplayer => true;
 
     public IReadOnlyList<IScenarioAi> AiStrats => [new UcobP3HeavensfallAi(), new UcobP3HeavensfallTuuflessAi()];
 
@@ -77,7 +80,8 @@ public sealed class UcobP3HeavensfallScenario : IScenario
     private SimEnemy? bahamut;
     private SimEnemy? nael;
     private SimEnemy? twintania;
-    private readonly UcobTwisters twisters = new() { BotsAvoidRadius = UcobTwisters.TriggerRadius + 0.6f };
+    private const float TwisterAvoidRadius = UcobTwisters.TriggerRadius + 0.6f;
+    private readonly UcobTwisters twisters = new() { BotsAvoidRadius = TwisterAvoidRadius };
     private readonly List<SimEventObject> puddles = [];
 
     public void Run(SimWorld worldParam, int? selectedAi)
@@ -153,6 +157,25 @@ public sealed class UcobP3HeavensfallScenario : IScenario
 
     public void OnActionResolved(ActionResolved resolved)
         => Towers.ResolveTower(world, resolved, ActionId.MegaflareTower, Actions.MegaflareStrike, minSoakers: 1);
+
+    public MpMessage? BuildReplayStateMessage()
+        => state is { } s
+            ? new UcobP3HeavensfallAiReplayStateMessage(s.Formation, (int)MathF.Round(s.NaelBearing / 45f), s.TowerSlotsTaken.ToArray(), s.MegaflareDiveTarget, s.TwistingDiveTarget,
+                s.TwisterTargets.ToArray(), s.MegaflarePuddleTargets.ToArray(), s.BurstsClockwise)
+            : null;
+
+    public object? StartReplay(MpMessage message, int aiIndex, PartyRole myRole, SimWorld replayWorld)
+    {
+        if (message is not UcobP3HeavensfallAiReplayStateMessage msg || aiIndex < 0 || aiIndex >= AiStrats.Count) return null;
+        if (State.FromNetworkReplay(msg.Formation, msg.NaelStep, msg.TowerSlots, msg.MegaflareDiveTarget, msg.TwistingDiveTarget,
+                msg.TwisterTargets, msg.MegaflarePuddleTargets, msg.BurstsClockwise) is not { } shadowState) return null;
+        ((IScenarioAi<State>)AiStrats[aiIndex]).Run(shadowState, replayWorld);
+        return shadowState;
+    }
+
+    public void RebuildPeerObstacles(ObstacleField obstacles, IReadOnlyDictionary<int, SimEnemy> peerEnemies,
+        IReadOnlyDictionary<int, SimEventObject> peerEventObjects, SimCharacter? localPlayer)
+        => UcobTwisters.AddPeerObstacles(obstacles, peerEventObjects.Values, TwisterAvoidRadius);
 
     private void SpawnBosses()
     {
