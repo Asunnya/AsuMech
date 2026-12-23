@@ -12,7 +12,7 @@
       "key": {
         "cls": "TeaP1LivingLiquidAi",
         "time": 0,
-        "line": 62
+        "line": 63
       },
       "title": "Keep clear of the bosses",
       "cue": "Living Liquid splits off the Liquid Hand",
@@ -24,7 +24,7 @@
       "key": {
         "cls": "TeaP1LivingLiquidAi",
         "time": 0,
-        "line": 70
+        "line": 71
       },
       "title": "Off tank on the hands far side",
       "tolerance": 2.5,
@@ -34,7 +34,7 @@
       "key": {
         "cls": "TeaP1LivingLiquidAi",
         "time": 0,
-        "line": 726
+        "line": 727
       },
       "title": "After living liquid appears",
       "tolerance": 2.5,
@@ -44,7 +44,7 @@
       "key": {
         "cls": "TeaP1LivingLiquidAi",
         "time": 0,
-        "line": 720
+        "line": 721
       },
       "title": "After living liquid appears",
       "tolerance": 2.5,
@@ -54,7 +54,7 @@
       "key": {
         "cls": "TeaP1LivingLiquidAi",
         "time": 3,
-        "line": 57
+        "line": 58
       },
       "title": "Pull Living Liquid to the middle",
       "cue": "The pull",
@@ -66,7 +66,7 @@
       "key": {
         "cls": "TeaP1LivingLiquidAi",
         "time": 4,
-        "line": 58
+        "line": 59
       },
       "title": "After living liquid appears",
       "tolerance": 2,
@@ -76,7 +76,7 @@
       "key": {
         "cls": "TeaP1LivingLiquidAi",
         "time": 24.8,
-        "line": 66
+        "line": 67
       },
       "title": "First puddle waves",
       "cue": "The puddles appear",
@@ -88,7 +88,7 @@
       "key": {
         "cls": "TeaP1LivingLiquidAi",
         "time": 26.8,
-        "line": 73
+        "line": 74
       },
       "title": "Hold the Hand, take your doll",
       "cue": "The dolls appear",
@@ -100,7 +100,7 @@
       "key": {
         "cls": "TeaP1LivingLiquidAi",
         "time": 30.2,
-        "line": 77
+        "line": 78
       },
       "title": "MT provokes the Hand",
       "cue": "The Hand shows an open palm",
@@ -112,7 +112,7 @@
       "key": {
         "cls": "TeaP1LivingLiquidAi",
         "time": 33.6,
-        "line": 95
+        "line": 96
       },
       "title": "Melee back beside their dolls",
       "cue": "The telegraphed puddle waves go out",
@@ -124,7 +124,7 @@
       "key": {
         "cls": "TeaP1LivingLiquidAi",
         "time": 37.6,
-        "line": 97
+        "line": 98
       },
       "title": "Melee sit on their dolls",
       "cue": "A doll tethers to you",
@@ -136,7 +136,7 @@
       "key": {
         "cls": "TeaP1LivingLiquidAi",
         "time": 40.6,
-        "line": 111
+        "line": 112
       },
       "title": "ST takes the Hand back, feed the dolls",
       "cue": "Your doll is under 25%",
@@ -149,7 +149,7 @@
         "cls": "TeaP1LivingLiquidAi",
         "from": 46.5,
         "to": 53.6,
-        "line": 715
+        "line": 716
       },
       "title": "After Luminous Aetheroplasm on you",
       "tolerance": 2.5,
@@ -159,7 +159,7 @@
       "key": {
         "cls": "TeaP1LivingLiquidAi",
         "time": 53.8,
-        "line": 114
+        "line": 115
       },
       "title": "Tanks split north-west and north-east",
       "cue": "Fluid Swing is next",
@@ -171,7 +171,7 @@
       "key": {
         "cls": "TeaP1LivingLiquidAi",
         "time": 58,
-        "line": 115
+        "line": 116
       },
       "title": "Line up north/south",
       "cue": "Living Liquid's waves are coming",
@@ -183,7 +183,7 @@
       "key": {
         "cls": "TeaP1LivingLiquidAi",
         "time": 65.9,
-        "line": 117
+        "line": 118
       },
       "title": "First hidden set: melee in",
       "cue": "The telegraphed waves go out",
@@ -195,7 +195,7 @@
       "key": {
         "cls": "TeaP1LivingLiquidAi",
         "time": 70.95,
-        "line": 118
+        "line": 119
       },
       "title": "Second hidden set: ranged in",
       "cue": "The first hidden set lands",
@@ -207,7 +207,7 @@
       "key": {
         "cls": "TeaP1LivingLiquidAi",
         "time": 74.1,
-        "line": 120
+        "line": 121
       },
       "title": "Tanks take the tethers",
       "cue": "Two puddles tether",
@@ -219,7 +219,7 @@
       "key": {
         "cls": "TeaP1LivingLiquidAi",
         "time": 85.8,
-        "line": 123
+        "line": 124
       },
       "title": "After Drainage hits you",
       "tolerance": 2.5,
@@ -229,7 +229,7 @@
       "key": {
         "cls": "TeaP1LivingLiquidAi",
         "time": 92.7,
-        "line": 164
+        "line": 165
       },
       "title": "Throttle stacks",
       "cue": "The second Cascade",
@@ -241,7 +241,7 @@
       "key": {
         "cls": "TeaP1LivingLiquidAi",
         "time": 103.1,
-        "line": 172
+        "line": 173
       },
       "title": "Bait next to the puddles",
       "cue": "Living Liquid's telegraphed waves go out",
@@ -253,7 +253,7 @@
       "key": {
         "cls": "TeaP1LivingLiquidAi",
         "time": 107,
-        "line": 179
+        "line": 180
       },
       "title": "D1 behind Living Liquid",
       "cue": "The telegraphed waves are done",
@@ -265,7 +265,7 @@
       "key": {
         "cls": "TeaP1LivingLiquidAi",
         "time": 109,
-        "line": 180
+        "line": 181
       },
       "title": "Second set: ranged in",
       "cue": "The puddles' telegraphs appear",
@@ -277,7 +277,7 @@
       "key": {
         "cls": "TeaP1LivingLiquidAi",
         "time": 111.3,
-        "line": 184
+        "line": 185
       },
       "title": "Bait the last puddle waves",
       "cue": "Living Liquid's second set is out",
@@ -289,7 +289,7 @@
       "key": {
         "cls": "TeaP1LivingLiquidAi",
         "time": 113.3,
-        "line": 187
+        "line": 188
       },
       "title": "ST takes the Hand north-east",
       "cue": "The puddles' telegraphs are out",
@@ -301,7 +301,7 @@
       "key": {
         "cls": "TeaP1LivingLiquidAi",
         "time": 114.3,
-        "line": 190
+        "line": 191
       },
       "title": "Gather in the middle",
       "cue": "The hidden puddle waves are out",
@@ -313,7 +313,7 @@
       "key": {
         "cls": "TeaP1LivingLiquidAi",
         "time": 115,
-        "line": 188
+        "line": 189
       },
       "title": "MT comes back in",
       "cue": "The north puddle's wave has gone off",
@@ -325,7 +325,7 @@
       "key": {
         "cls": "TeaP1LivingLiquidAi",
         "time": 119.2,
-        "line": 194
+        "line": 195
       },
       "title": "Stack the bosses",
       "cue": "The Hand shows an open palm",

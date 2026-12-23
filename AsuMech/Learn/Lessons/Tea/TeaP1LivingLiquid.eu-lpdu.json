@@ -12,7 +12,7 @@
       "key": {
         "cls": "TeaP1LivingLiquidAi",
         "time": 0,
-        "line": 62
+        "line": 63
       },
       "title": "Clear a path for the bosses",
       "cue": "Living Liquid splits off the Liquid Hand",
@@ -24,7 +24,7 @@
       "key": {
         "cls": "TeaP1LivingLiquidAi",
         "time": 0,
-        "line": 70
+        "line": 71
       },
       "title": "Off tank on the hands far side",
       "tolerance": 2.5,
@@ -34,7 +34,7 @@
       "key": {
         "cls": "TeaP1LivingLiquidAi",
         "time": 0,
-        "line": 726
+        "line": 727
       },
       "title": "After living liquid appears",
       "tolerance": 2.5,
@@ -44,7 +44,7 @@
       "key": {
         "cls": "TeaP1LivingLiquidAi",
         "time": 0,
-        "line": 720
+        "line": 721
       },
       "title": "After living liquid appears",
       "tolerance": 2.5,
@@ -54,7 +54,7 @@
       "key": {
         "cls": "TeaP1LivingLiquidAi",
         "time": 3,
-        "line": 57
+        "line": 58
       },
       "title": "Pull Living Liquid to the middle",
       "cue": "The pull",
@@ -66,7 +66,7 @@
       "key": {
         "cls": "TeaP1LivingLiquidAi",
         "time": 4,
-        "line": 58
+        "line": 59
       },
       "title": "After living liquid appears",
       "tolerance": 2,
@@ -76,7 +76,7 @@
       "key": {
         "cls": "TeaP1LivingLiquidAi",
         "time": 24.8,
-        "line": 66
+        "line": 67
       },
       "title": "First tornado waves",
       "cue": "Three tornadoes appear",
@@ -88,7 +88,7 @@
       "key": {
         "cls": "TeaP1LivingLiquidAi",
         "time": 26.8,
-        "line": 73
+        "line": 74
       },
       "title": "Take your doll",
       "cue": "The Hand is on its way north",
@@ -100,7 +100,7 @@
       "key": {
         "cls": "TeaP1LivingLiquidAi",
         "time": 30.2,
-        "line": 77
+        "line": 78
       },
       "title": "OT brings the Hand closer",
       "cue": "The Hand shows an open palm",
@@ -112,7 +112,7 @@
       "key": {
         "cls": "TeaP1LivingLiquidAi",
         "time": 33.6,
-        "line": 95
+        "line": 96
       },
       "title": "Melees back to their dolls",
       "cue": "The dolls land",
@@ -124,7 +124,7 @@
       "key": {
         "cls": "TeaP1LivingLiquidAi",
         "time": 37.6,
-        "line": 97
+        "line": 98
       },
       "title": "Stand on your doll",
       "cue": "A doll tethers to you",
@@ -136,7 +136,7 @@
       "key": {
         "cls": "TeaP1LivingLiquidAi",
         "time": 38.65,
-        "line": 105
+        "line": 106
       },
       "title": "First two dolls, healers in",
       "cue": "The first Exhaust goes off",
@@ -148,7 +148,7 @@
       "key": {
         "cls": "TeaP1LivingLiquidAi",
         "time": 40.6,
-        "line": 111
+        "line": 112
       },
       "title": "OT back to the middle",
       "cue": "The first dolls are fed",
@@ -161,7 +161,7 @@
         "cls": "TeaP1LivingLiquidAi",
         "from": 46.5,
         "to": 53.6,
-        "line": 715
+        "line": 716
       },
       "title": "Back in after feeding",
       "cue": "Your doll is gone",
@@ -173,7 +173,7 @@
       "key": {
         "cls": "TeaP1LivingLiquidAi",
         "time": 53.8,
-        "line": 114
+        "line": 115
       },
       "title": "Point the cleaves apart",
       "cue": "Fluid Swing and Fluid Strike are next",
@@ -185,7 +185,7 @@
       "key": {
         "cls": "TeaP1LivingLiquidAi",
         "time": 58,
-        "line": 115
+        "line": 116
       },
       "title": "Line up north and south",
       "cue": "The cleaves have hit",
@@ -197,7 +197,7 @@
       "key": {
         "cls": "TeaP1LivingLiquidAi",
         "time": 65.9,
-        "line": 117
+        "line": 118
       },
       "title": "First hits: melee in",
       "cue": "Protean Wave starts casting",
@@ -209,7 +209,7 @@
       "key": {
         "cls": "TeaP1LivingLiquidAi",
         "time": 70.95,
-        "line": 118
+        "line": 119
       },
       "title": "Swap: ranged in",
       "cue": "The first waves hit",
@@ -221,7 +221,7 @@
       "key": {
         "cls": "TeaP1LivingLiquidAi",
         "time": 74.1,
-        "line": 120
+        "line": 121
       },
       "title": "Tanks take the tethers",
       "cue": "Two tornadoes tether the tanks",
@@ -233,7 +233,7 @@
       "key": {
         "cls": "TeaP1LivingLiquidAi",
         "time": 85.8,
-        "line": 123
+        "line": 124
       },
       "title": "Regroup for the second Cascade",
       "cue": "The tethers have hit",
@@ -245,7 +245,7 @@
       "key": {
         "cls": "TeaP1LivingLiquidAi",
         "time": 92.7,
-        "line": 132
+        "line": 133
       },
       "title": "Throttle stacks",
       "cue": "New tornadoes appear and Throttle lands",
@@ -257,7 +257,7 @@
       "key": {
         "cls": "TeaP1LivingLiquidAi",
         "time": 103.1,
-        "line": 140
+        "line": 141
       },
       "title": "Second set: ranged to the tornadoes",
       "cue": "Protean Wave starts casting",
@@ -269,7 +269,7 @@
       "key": {
         "cls": "TeaP1LivingLiquidAi",
         "time": 106.1,
-        "line": 147
+        "line": 148
       },
       "title": "M1 fills the south",
       "cue": "The line waves have gone off",
@@ -281,7 +281,7 @@
       "key": {
         "cls": "TeaP1LivingLiquidAi",
         "time": 109,
-        "line": 148
+        "line": 149
       },
       "title": "Swap: ranged in",
       "cue": "The first waves hit",
@@ -293,7 +293,7 @@
       "key": {
         "cls": "TeaP1LivingLiquidAi",
         "time": 111.25,
-        "line": 152
+        "line": 153
       },
       "title": "M2 to the east tornado",
       "cue": "Living Liquid hits the ranged",
@@ -305,7 +305,7 @@
       "key": {
         "cls": "TeaP1LivingLiquidAi",
         "time": 112.05,
-        "line": 153
+        "line": 154
       },
       "title": "M1 and OT to the other tornadoes",
       "cue": "The ranged waves are done",
@@ -317,7 +317,7 @@
       "key": {
         "cls": "TeaP1LivingLiquidAi",
         "time": 114.3,
-        "line": 155
+        "line": 156
       },
       "title": "Keep the bosses apart",
       "cue": "The tornado waves are out",
@@ -329,7 +329,7 @@
       "key": {
         "cls": "TeaP1LivingLiquidAi",
         "time": 119.2,
-        "line": 159
+        "line": 160
       },
       "title": "Bring the bosses back together",
       "cue": "The Hand has shown its cast",
