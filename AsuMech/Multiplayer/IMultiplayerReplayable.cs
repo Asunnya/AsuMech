@@ -34,6 +34,10 @@ public interface IMultiplayerReplayable : IScenario
     // show, for a strat that reads them and the locks they bring. Off, it holds only its own.
     bool MirrorsHostStatuses => false;
 
+    // Optional, peer-only: the NpcSpawnTemplate of an enemy the host spawned from one, built here from
+    // its ids. The host's own bytes never travel.
+    byte[]? BuildSpawnTemplate(uint baseId, uint nameId, uint maxHp) => null;
+
     // Optional, peer-only, every frame: per-frame Ai work the scenario's own Tick drives on the
     // host, since a peer never runs that Tick.
     void TickReplay(object shadowState, float deltaSeconds) { }

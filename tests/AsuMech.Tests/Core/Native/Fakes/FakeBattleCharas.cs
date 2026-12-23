@@ -16,6 +16,9 @@ internal sealed class FakeBattleCharas : IBattleCharas
     internal const int SlotCount = 100;
     private const uint DoppelEntityIdBase = 0x10FFFE00u;
     private const uint PacketSpawnEntityIdBase = 0x4000FE00u;
+    // What each enemy was spawned from, in order; no template for the hand-built ones.
+    public List<(uint BNpcBaseId, byte[]? Template)> SpawnTemplates { get; } = [];
+
     private const uint DoppelMaxHealth = 100_000;
     private const uint EnemyMaxHealth = 1_000_000;
     private const float DoppelHitboxRadius = 0.5f;
@@ -95,6 +98,7 @@ internal sealed class FakeBattleCharas : IBattleCharas
         if (Natives.Data.ModelChara(config.ModelCharaId != 0 ? config.ModelCharaId : bnpc.ModelChara) is not { } modelChara) return null;
         var slot = FindFreeSlot();
         if (slot < 0) return null;
+        SpawnTemplates.Add((config.BNpcBaseId, config.NpcSpawnTemplate));
         entityId = PacketSpawnEntityIdBase + (uint)slot;
         var name = Natives.Data.BNpcName(config.NameId) ?? $"BNpc {config.BNpcBaseId:X}";
         var actor = new FakeCharacter(entityId, name)

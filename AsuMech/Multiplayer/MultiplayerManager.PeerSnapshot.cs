@@ -138,6 +138,7 @@ public sealed partial class MultiplayerManager
             replay = new PacketReplay(peerNatives, Plugin.Game.World, myRole);
             replay.Copied += (local, host) => ActorReplayed?.Invoke(local, host);
         }
+        replay.BuildSpawnTemplate = scenario is IMultiplayerReplayable templated ? templated.BuildSpawnTemplate : null;
         // Only a debug bot's strat reads them; a player's own client is left as before.
         replay.MirrorStatuses = debugBotControlled && scenario is IMultiplayerReplayable { MirrorsHostStatuses: true };
         earlyPackets.Clear();

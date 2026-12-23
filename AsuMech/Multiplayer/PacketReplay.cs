@@ -58,6 +58,9 @@ internal sealed class PacketReplay(PeerNatives natives, SimWorld world, PartyRol
 
     // Set per run (IMultiplayerReplayable.MirrorsHostStatuses).
     public bool MirrorStatuses { get; set; }
+
+    // Set per run (IMultiplayerReplayable.BuildSpawnTemplate).
+    public Func<uint, uint, uint, byte[]?>? BuildSpawnTemplate { get; set; }
     private readonly Dictionary<uint, SimTether> tethers = new();
     private readonly Dictionary<uint, uint> effectSequences = new();
     private readonly Queue<uint> effectOrder = new();
@@ -183,6 +186,7 @@ internal sealed class PacketReplay(PeerNatives natives, SimWorld world, PartyRol
 
     private static uint ActorOf(GamePacket packet) => packet switch
     {
+        ObjStatePacket p => p.Actor,
         DespawnPacket p => p.Actor,
         SetPosPacket p => p.Actor,
         MovePacket p => p.Actor,
@@ -290,7 +294,10 @@ internal sealed class PacketReplay(PeerNatives natives, SimWorld world, PartyRol
         var placement = new Placement(position, NetGuard.Rotation(p.Rotation));
         var config = new EnemySpawnConfig(p.BNpcBaseId, p.NameId, p.Level, p.Targetable, p.EnemyList, p.Visibility,
             world.Coordinates.ToLocal(placement), p.ModelCharaId, p.InitialModeAttributeFlags, p.DisplayFlags, p.Engaged, p.LayoutId, p.IsHostile,
-            p.Appearance, p.Statuses is { } statuses ? NetGuard.Cap(statuses, SpawnStatuses).ToList() : null, p.ModelState, p.ModelScale);
+            p.Appearance, p.Statuses is { } statuses ? NetGuard.Cap(statuses, SpawnStatuses).ToList() : null, p.ModelState, p.ModelScale)
+        {
+            NpcSpawnTemplate = p.TemplateMaxHp > 0 ? BuildSpawnTemplate?.Invoke(p.BNpcBaseId, p.NameId, Math.Min(p.TemplateMaxHp, NetGuard.MaxHp)) : null,
+        };
         if (natives.RealCharas.SpawnBattleNpcFromPacket(config, placement, out var entityId) is not { } chara)
         {
             DiagnosticLog.Warn($"[Multiplayer] Peer: the host's BNpcBase {p.BNpcBaseId} (0x{p.Actor:X}) didn't spawn here -- its packets will be dropped.");
@@ -326,6 +333,8 @@ internal sealed class PacketReplay(PeerNatives natives, SimWorld world, PartyRol
             EventState = p.EventState,
             Arg2 = p.Arg2,
             TimelineState = p.TimelineState,
+            ForceSharedGroupActive = p.ForceActive,
+            RestoreStateOnDespawn = p.RestoreState,
         };
         if (natives.RealObjects.Spawn(config, placement) is not { } obj)
         {
@@ -362,6 +371,10 @@ internal sealed class PacketReplay(PeerNatives natives, SimWorld world, PartyRol
             case DespawnPacket p:
                 Despawn(p.Actor);
                 break;
+            case ObjStatePacket p when spawned.GetValueOrDefault(p.Actor)?.Object is { } prop:
+                if (p.From is { } from) prop.UpdateSharedTimelineState(from, p.State);
+                else prop.SetState(p.State);
+                break;
             case SetPosPacket p when NetGuard.TryPosition(p.X, p.Y, p.Z, out var position):
                 Character(p.Actor)?.SetPos(position, NetGuard.Rotation(p.Rotation));
                 Follow(p.Actor, position, NetGuard.Rotation(p.Rotation));
@@ -375,7 +388,7 @@ internal sealed class PacketReplay(PeerNatives natives, SimWorld world, PartyRol
                 Follow(p.Actor, position, NetGuard.Rotation(p.Rotation));
                 break;
             case YellPacket p:
-                Character(p.Actor)?.Yell(NetGuard.Clean(p.Text), NetGuard.Clamp(p.Seconds, 0f, MaxYellSeconds));
+                Character(p.Actor)?.Yell(NetGuard.CleanLines(p.Text), NetGuard.Clamp(p.Seconds, 0f, MaxYellSeconds));
                 break;
             case CastPacket p: Cast(p); break;
             case EffectPacket p: Effect(p); break;

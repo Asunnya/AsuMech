@@ -34,6 +34,7 @@ internal static class PacketActor
 [JsonPolymorphic(TypeDiscriminatorPropertyName = "k")]
 [JsonDerivedType(typeof(SpawnNpcPacket), "npc")]
 [JsonDerivedType(typeof(SpawnObjPacket), "obj")]
+[JsonDerivedType(typeof(ObjStatePacket), "objState")]
 [JsonDerivedType(typeof(DespawnPacket), "despawn")]
 [JsonDerivedType(typeof(SetPosPacket), "setPos")]
 [JsonDerivedType(typeof(MovePacket), "move")]
@@ -61,17 +62,21 @@ public abstract record GamePacket
     public PartyRole? ShownBy { get; init; }
 }
 
-// Positions and rotations are world space, as the natives take them.
+// Positions and rotations are world space, as the natives take them. TemplateMaxHp: the max HP of an
+// enemy spawned from an NpcSpawnTemplate, which the peer builds itself; 0 for the rest.
 public sealed record SpawnNpcPacket(
     uint Actor, uint BNpcBaseId, uint NameId, byte Level, bool Targetable, EnemyListMode EnemyList, SpawnVisibility Visibility,
     uint ModelCharaId, byte? InitialModeAttributeFlags, uint? DisplayFlags, bool Engaged, uint LayoutId, bool IsHostile,
-    float X, float Y, float Z, float Rotation, byte ModelState, byte ModelScale, NpcAppearance? Appearance, List<SpawnStatus>? Statuses)
-    : GamePacket;
+    float X, float Y, float Z, float Rotation, byte ModelState, byte ModelScale, NpcAppearance? Appearance, List<SpawnStatus>? Statuses,
+    uint TemplateMaxHp = 0) : GamePacket;
 
 public sealed record SpawnObjPacket(
     uint Actor, uint EObjId, sbyte ObjectIndex, byte TargetableStatus, bool Hidden, uint EntityId, uint LayoutId, uint EventId,
     uint Owner, uint GimmickId, float Radius, ushort FateId, byte EventState, uint Arg2, ushort TimelineState,
-    float X, float Y, float Z, float Rotation) : GamePacket;
+    float X, float Y, float Z, float Rotation, bool ForceActive = false, bool RestoreState = false) : GamePacket;
+
+// The direct SharedGroup writes. From: animates from that state (UpdateSharedTimelineState); null sets it (SetState).
+public sealed record ObjStatePacket(uint Actor, ushort State, ushort? From = null) : GamePacket;
 
 public sealed record DespawnPacket(uint Actor) : GamePacket;
 
