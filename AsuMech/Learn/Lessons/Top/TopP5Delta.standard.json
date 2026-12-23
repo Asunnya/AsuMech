@@ -89,24 +89,7 @@
       },
       "title": "Tether resolve step",
       "cue": "Thrice-come Ruin on you",
-      "rule": "Go to 10m east of the centre.",
-      "roles": {
-        "MeleeDpsB": {
-          "rule": "Close outer tethers step to 10m out on the close side, just off the middle line; everyone else holds."
-        },
-        "ShieldHealer": {
-          "rule": "Go to 10m west of the centre."
-        },
-        "MainTank": {
-          "rule": "Go to 10m west of the centre."
-        },
-        "RegenHealer": {
-          "rule": "Close outer tethers step to 10m out on the close side, just off the middle line; everyone else holds."
-        },
-        "MeleeDpsA": {
-          "rule": "Go to 10m west of the centre."
-        }
-      },
+      "rule": "Close outer tethers step in to 3m from the middle line, 10m out on the close side (west when the eye is north, east when it is south), each staying north or south as they were. Everyone else holds.",
       "tolerance": 2.5,
       "skip": false
     },
@@ -231,21 +214,7 @@
       },
       "title": "Rescue unsafe",
       "cue": "Swivel Cannon cast starts",
-      "rule": "The far inner tether whose corner is on the Swivel Cannon side walks to 9.5m out on the close side, 3.5m into the safe half.",
-      "roles": {
-        "MainTank": {
-          "rule": "Go to 10m west of the centre."
-        },
-        "MeleeDpsB": {
-          "rule": "Go to 10m east of the centre."
-        },
-        "ShieldHealer": {
-          "rule": "Go to 10m east of the centre."
-        },
-        "PhysRangedDps": {
-          "rule": "Go to 10m west of the centre."
-        }
-      },
+      "rule": "The far inner tether whose corner is on the Swivel Cannon side stays 9.5m out on the close side (west when the eye is north, east when it is south) and walks over the middle line to 3.5m into the safe half. Everyone else holds.",
       "tolerance": 2.5,
       "skip": false
     },
