@@ -51,6 +51,25 @@ public class M12sIdyllicDreamScenarioTests
             .ShouldKill(ActionId.LindwurmsDarkII, MeleeDpsB);
 
     [Test]
+    public void TheShieldHealerBotCleansesTheLastDoomedOnceTheOtherIsClean()
+    {
+        var doomed = new List<int>();
+        ScenarioRun.Execute(typeof(Scenario), 0, 1, new ScenarioRunOptions
+        {
+            PlayerRole = RegenHealer,
+            StopAt = 143f,
+            Takeovers = [new Takeover(140f, null)],
+            Probe = p =>
+            {
+                var holders = PerRole.All.Select(p.Member).Where(m => m!.HasStatus(StatusId.Doom)).ToList();
+                if (p.Crossed(140.5f) || p.Crossed(142.5f)) doomed.Add(holders.Count);
+                if (p.Crossed(140.5f)) holders[0]!.RemoveStatus(StatusId.Doom);
+            },
+        });
+        Assert.That(doomed, Is.EqualTo(new[] { 2, 0 }));
+    }
+
+    [Test]
     public void ALoneTankLeavesTheOtherAloneInTheReplayedStack()
         => Negative<Scenario>(OffTank)
             .Overrides<M12sIdyllicDreamStateOverrides>(o => o.CardinalClonesFirst = true)

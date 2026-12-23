@@ -81,6 +81,42 @@ public sealed class M12sIdyllicDreamState
         SpreadOnSupports = overrides.SpreadOnSupports ?? spreadSupports;
     }
 
+    // A peer's shadow of the host's roll (see IMultiplayerReplayable): only what the Ai reads.
+    private M12sIdyllicDreamState(IReadOnlyDictionary<PartyRole, int> cloneDirection, bool cardinalClonesFirst, bool cardinalBossClonesDefa,
+        bool eastWestConesNorth, bool tearTakesEastWestClone, int kickPlatform, bool spreadOnSupports, IReadOnlyList<DreamTower> towers)
+    {
+        CloneDirection = cloneDirection;
+        CardinalClonesFirst = cardinalClonesFirst;
+        CardinalBossClonesDefa = cardinalBossClonesDefa;
+        EastWestConesZ = eastWestConesNorth ? -MemoryCloneZ : MemoryCloneZ;
+        TearTakesEastWestClone = tearTakesEastWestClone;
+        KickPlatform = kickPlatform;
+        SpreadOnSupports = spreadOnSupports;
+        Towers = towers;
+        FirstHolders = [];
+    }
+
+    // The order TowerKinds travels in: west before east, inner before outer, north before south.
+    private static readonly (int Side, bool Inner, int ZSign)[] TowerSpots =
+    [
+        (-1, true, -1), (-1, true, 1), (-1, false, -1), (-1, false, 1),
+        (1, true, -1), (1, true, 1), (1, false, -1), (1, false, 1),
+    ];
+
+    public TowerKind[] TowerKinds => TowerSpots.Select(t => TowerAt(t.Side, t.Inner, t.ZSign).Kind).ToArray();
+
+    public static M12sIdyllicDreamState? FromNetworkReplay(int[]? cloneDirections, bool cardinalClonesFirst, bool cardinalBossClonesDefa,
+        bool eastWestConesNorth, bool tearTakesEastWestClone, int kickPlatform, bool spreadOnSupports, TowerKind[]? towerKinds)
+    {
+        if (cloneDirections is null || !cloneDirections.Order().SequenceEqual(Enumerable.Range(0, Directions))) return null;
+        if (kickPlatform is not (-1 or 1) || towerKinds is null || towerKinds.Length != TowerSpots.Length) return null;
+        var towers = TowerSpots.Zip(towerKinds, (t, kind) => new DreamTower(t.Side, t.Inner, t.ZSign, kind)).ToList();
+        if (towers.GroupBy(t => t.Side).Any(platform => !platform.Select(t => t.Kind).Order().SequenceEqual(Enum.GetValues<TowerKind>()))) return null;
+        if (towers.GroupBy(t => (t.Side, t.Inner)).Any(pair => pair.Count(t => t.Triple) != 1)) return null;
+        var clones = Enum.GetValues<PartyRole>().ToDictionary(r => r, r => cloneDirections[(int)r]);
+        return new(clones, cardinalClonesFirst, cardinalBossClonesDefa, eastWestConesNorth, tearTakesEastWestClone, kickPlatform, spreadOnSupports, towers);
+    }
+
     // Each platform has one tower of each kind; the inner pair and the outer pair each hold one triple.
     private static IEnumerable<DreamTower> RollTowers(Rng rng, int side)
     {

@@ -40,7 +40,6 @@ public sealed class FruP5PandorasBoxScenario : IMultiplayerReplayable
         if (selectedAi is { } idx && idx < AiStrats.Count)
             ((IScenarioAi<FruP5PandorasBoxState>)AiStrats[idx]).Run(state, world);
 
-        world.Events.Add(0f, () => world.Party.LimitBreak.Set(LimitBreakBars));
         world.Events.Add(1f, () => pandora?.SetTarget(world.Party.Get(PartyRole.MainTank), follow: false));
         world.Events.Add(1.5f, () => pandora?.KeepFacing(world.Party.Get(PartyRole.MainTank)));
         world.Events.Add(1.5f, () => pandora?.Cast(Actions.PandorasBox));
@@ -50,6 +49,10 @@ public sealed class FruP5PandorasBoxScenario : IMultiplayerReplayable
         // Added last, so a delayed part still brings Pandora back at once.
         world.Events.Add(0f, SpawnActors);
     }
+
+    // Host and peer alike: each client fakes the gauge for its own player.
+    public void RunInstanceEvents(SimWorld instanceWorld)
+        => instanceWorld.Events.Add(-instanceWorld.Events.Elapsed, () => instanceWorld.Party.LimitBreak.Set(LimitBreakBars));
 
     private void SpawnActors()
     {

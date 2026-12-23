@@ -6,6 +6,7 @@ using AsuMech.Core.Native.Interfaces;
 using AsuMech.Core.SimObjects;
 using AsuMech.Scenarios.Fru.P3UltimateRelativity;
 using AsuMech.Scenarios.Fru.P4CrystallizeTime;
+using AsuMech.Scenarios.M12s.IdyllicDream;
 using AsuMech.Scenarios.Tea.P3AlexanderPrime;
 using AsuMech.Scenarios.Tea.P4PerfectAlexander;
 using AsuMech.Scenarios.Top;
@@ -104,6 +105,7 @@ namespace AsuMech.Multiplayer;
 [JsonDerivedType(typeof(TeaI2TemporalStasisAiReplayStateMessage), "teaI2TemporalStasisAiReplayState")]
 [JsonDerivedType(typeof(TeaP3AlexanderPrimeAiReplayStateMessage), "teaP3AlexanderPrimeAiReplayState")]
 [JsonDerivedType(typeof(TeaP4PerfectAlexanderAiReplayStateMessage), "teaP4PerfectAlexanderAiReplayState")]
+[JsonDerivedType(typeof(M12sIdyllicDreamAiReplayStateMessage), "m12sIdyllicDreamAiReplayState")]
 [JsonDerivedType(typeof(TopP5DeltaBeyondDefenseUpdateMessage), "topP5DeltaBeyondDefenseUpdate")]
 [JsonDerivedType(typeof(TopP5OmegaHelloWorld2UpdateMessage), "topP5OmegaHelloWorld2Update")]
 [JsonDerivedType(typeof(FruP4CrystallizeTimeDragonPuddlesUpdateMessage), "fruP4CrystallizeTimeDragonPuddlesUpdate")]
@@ -532,6 +534,11 @@ public sealed record FruP2MirrorMirrorAiReplayStateMessage(
 
 // The whole FruIceVeilState roll: the lights in the order they fall.
 public sealed record FruIceVeilAiReplayStateMessage(int[] FallOrder) : MpMessage, IScenarioReplayStateMessage;
+// The subset M12sIdyllicDreamAi reads. CloneDirections is indexed by PartyRole; TowerKinds go west
+// before east, inner before outer, north before south.
+public sealed record M12sIdyllicDreamAiReplayStateMessage(
+    int[] CloneDirections, bool CardinalClonesFirst, bool CardinalBossClonesDefa, bool EastWestConesNorth, bool TearTakesEastWestClone,
+    int KickPlatform, bool SpreadOnSupports, TowerKind[] TowerKinds) : MpMessage, IScenarioReplayStateMessage;
 
 // Peer -> host: an enemy debuff (Reprisal) applied locally; the peer's enemy doppels
 // are cosmetic, so this is how the host's enemy gets the debuff. Enemies by host entity id.

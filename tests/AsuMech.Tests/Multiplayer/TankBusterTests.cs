@@ -36,7 +36,7 @@ public class TankBusterTests
         select new TestCaseData(scenario.GetType(), strat.index).SetArgDisplayNames(scenario.FullName(), strat.ai.Name);
 
     private static IEnumerable<TestCaseData> FirstStrats() =>
-        from scenario in ScenarioCatalog.Create().Scenarios.Where(s => s.SupportsMultiplayer)
+        from scenario in ScenarioCatalog.Create().Scenarios.Where(s => s.SupportsMultiplayer && s.AiStrats.Count > 0)
         select new TestCaseData(scenario.GetType(), 0).SetArgDisplayNames(scenario.FullName(), scenario.AiStrats[0].Name);
 
     [TestCaseSource(nameof(FirstStrats))]
