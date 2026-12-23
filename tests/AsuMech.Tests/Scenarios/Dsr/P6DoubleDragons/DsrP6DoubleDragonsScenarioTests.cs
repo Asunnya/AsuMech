@@ -122,7 +122,7 @@ public class DsrP6DoubleDragonsScenarioTests
     public void StandingNextToTheVowTargetKills()
         => Negative<DsrP6DoubleDragonsScenario>(MeleeDpsA)
             .Overrides<DsrP6DoubleDragonsStateOverrides>(Pinned)
-            .TeleportAt(28f, to: new Vector2(-6f, -3f))
+            .TeleportAt(28f, to: new Vector2(-6f, 9.5f))
             .ShouldKill(ActionId.MortalVow, MeleeDpsA);
 
     // LPDU pairs by role: healers south-west, ranged south-east, melee in front; G1 anchors, G2 adjusts.
@@ -150,7 +150,7 @@ public class DsrP6DoubleDragonsScenarioTests
     }
 
     [Test]
-    public void EveryoneSpreadsBeforeTheVow()
+    public void EveryDpsIsClearOfTheRestBeforeTheVow()
     {
         var checkedIt = false;
         var run = ScenarioRun.Execute(typeof(DsrP6DoubleDragonsScenario), 0, 3, new ScenarioRunOptions
@@ -160,7 +160,7 @@ public class DsrP6DoubleDragonsScenarioTests
             {
                 if (!p.Crossed(DsrP6DoubleDragonsScenario.VowApplied - 0.05f)) return;
                 var members = p.World.Party.ActiveMembers().ToList();
-                foreach (var a in members)
+                foreach (var a in members.Where(m => ((ISimPartyMember)m).Role.IsDps()))
                 foreach (var b in members.Where(b => b != a))
                     Assert.That(DsrP6DoubleDragonsScenario.FlatDistance(a.Position, b.Position), Is.GreaterThan(5f));
                 checkedIt = true;

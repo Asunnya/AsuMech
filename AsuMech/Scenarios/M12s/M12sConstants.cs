@@ -89,6 +89,19 @@ public static class M12sConstants
         public const uint DirectorEventId = 0x800375D1;
     }
 
+    // Where each Idyllic Dream tower's meteor hangs.
+    public static class MeteorLayoutId
+    {
+        public const uint WestOuterSouth = 0xB8B15B;
+        public const uint WestOuterNorth = 0xB8B15A;
+        public const uint WestInnerSouth = 0xB8B159;
+        public const uint WestInnerNorth = 0xB8B158;
+        public const uint EastInnerSouth = 0xB8B157;
+        public const uint EastInnerNorth = 0xB8B156;
+        public const uint EastOuterSouth = 0xB8B155;
+        public const uint EastOuterNorth = 0xB8B152;
+    }
+
     public static class BNpcNameId
     {
         public const uint LindwurmP1 = 14378;

@@ -16,7 +16,7 @@
       "key": {
         "cls": "DsrP6DoubleDragonsAi",
         "time": 0.3,
-        "line": 82
+        "line": 80
       },
       "title": "Wait in the triangle south",
       "cue": "Nidhogg appears",
@@ -28,7 +28,7 @@
       "key": {
         "cls": "DsrP6DoubleDragonsAi",
         "time": 15.049999,
-        "line": 83
+        "line": 81
       },
       "title": "Pair up so each spot holds fire and ice",
       "cue": "Dread Wyrmsbreath cast starts",
@@ -48,7 +48,7 @@
       "key": {
         "cls": "DsrP6DoubleDragonsAi",
         "time": 22.33,
-        "line": 84
+        "line": 82
       },
       "title": "DPS out for Mortal Vow",
       "cue": "The breaths land",
@@ -60,7 +60,7 @@
       "key": {
         "cls": "DsrP6DoubleDragonsAi",
         "time": 29.4,
-        "line": 85
+        "line": 83
       },
       "title": "After Wyrmclaw hits you",
       "cue": "Wyrmclaw hits you",
@@ -86,7 +86,7 @@
       "key": {
         "cls": "DsrP6DoubleDragonsAi",
         "time": 40.96,
-        "line": 86
+        "line": 84
       },
       "title": "After Akh Afah hits you",
       "cue": "Akh Afah hits you",
@@ -98,7 +98,7 @@
       "key": {
         "cls": "DsrP6DoubleDragonsAi",
         "time": 46.38,
-        "line": 87
+        "line": 85
       },
       "title": "After Hallowed Wings cast starts",
       "cue": "Hallowed Wings cast starts",
@@ -110,7 +110,7 @@
       "key": {
         "cls": "DsrP6DoubleDragonsAi",
         "time": 49.829998,
-        "line": 88
+        "line": 86
       },
       "title": "Find the open square for Hallowed Wings",
       "cue": "Cauterize cast starts",
@@ -130,7 +130,7 @@
       "key": {
         "cls": "DsrP6DoubleDragonsAi",
         "time": 55.059998,
-        "line": 89
+        "line": 87
       },
       "title": "After Hallowed Plume hits you",
       "cue": "Hallowed Plume hits you",
@@ -159,7 +159,7 @@
       "key": {
         "cls": "DsrP6DoubleDragonsAi",
         "time": 63.370003,
-        "line": 90
+        "line": 88
       },
       "title": "After Mortal Vow hits you",
       "cue": "Mortal Vow hits you",
@@ -171,7 +171,7 @@
       "key": {
         "cls": "DsrP6DoubleDragonsAi",
         "time": 74.71,
-        "line": 91
+        "line": 89
       },
       "title": "Start the J for Akh Morn",
       "cue": "Akh Morn cast starts",
@@ -184,7 +184,7 @@
         "cls": "DsrP6DoubleDragonsAi",
         "from": 79.41,
         "to": 84.18,
-        "line": 95
+        "line": 93
       },
       "title": "Walk the J",
       "cue": "Akh Morn hits you",
@@ -196,7 +196,7 @@
       "key": {
         "cls": "DsrP6DoubleDragonsAi",
         "time": 87.74,
-        "line": 97
+        "line": 95
       },
       "title": "Line up for Wroth Flames",
       "cue": "Wyrmclaw hits you",
@@ -225,7 +225,7 @@
       "key": {
         "cls": "DsrP6DoubleDragonsAi",
         "time": 93.310005,
-        "line": 98
+        "line": 96
       },
       "title": "After Spreading Flames hits you",
       "cue": "Spreading Flames hits you",
@@ -245,7 +245,7 @@
       "key": {
         "cls": "DsrP6DoubleDragonsAi",
         "time": 97.43,
-        "line": 99
+        "line": 97
       },
       "title": "After Mortal Atonement on you",
       "cue": "Mortal Atonement on you",
@@ -257,7 +257,7 @@
       "key": {
         "cls": "DsrP6DoubleDragonsAi",
         "time": 99.3,
-        "line": 101
+        "line": 99
       },
       "title": "After Wyrmclaw hits you",
       "tolerance": 1.5,

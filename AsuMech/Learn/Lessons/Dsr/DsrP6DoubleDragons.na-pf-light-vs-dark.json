@@ -12,7 +12,7 @@
       "key": {
         "cls": "DsrP6DoubleDragonsAi",
         "time": 0.3,
-        "line": 82
+        "line": 80
       },
       "title": "After Nidhogg appears",
       "cue": "Nidhogg appears",
@@ -38,7 +38,7 @@
       "key": {
         "cls": "DsrP6DoubleDragonsAi",
         "time": 15.049999,
-        "line": 83
+        "line": 81
       },
       "title": "Pair up with the opposite tether",
       "cue": "Wyrmsbreath tethers appear",
@@ -58,37 +58,11 @@
       "key": {
         "cls": "DsrP6DoubleDragonsAi",
         "time": 22.33,
-        "line": 84
+        "line": 82
       },
-      "title": "After Fire Resistance Down II on you",
-      "cue": "Fire Resistance Down II on you",
-      "rule": "Each role has its own spot.",
-      "roles": {
-        "MainTank": {
-          "rule": "Stand on waymark 3."
-        },
-        "OffTank": {
-          "rule": "Stand on waymark C."
-        },
-        "RegenHealer": {
-          "rule": "Stand on waymark 4."
-        },
-        "ShieldHealer": {
-          "rule": "Stand on waymark D."
-        },
-        "MeleeDpsA": {
-          "rule": "Stand on waymark 2."
-        },
-        "MeleeDpsB": {
-          "rule": "Stand on waymark B."
-        },
-        "PhysRangedDps": {
-          "rule": "Stand on waymark 1."
-        },
-        "CasterDps": {
-          "rule": "Stand on waymark A."
-        }
-      },
+      "title": "DPS out for Mortal Vow",
+      "cue": "The breaths land",
+      "rule": "Mortal Vow goes on a random DPS and hits everyone near them. DPS spread out: M1 west, M2 east, R1 south-west, R2 south-east. Tanks and healers stay in the middle, tanks north and healers south.",
       "tolerance": 2,
       "skip": false
     },
@@ -96,7 +70,7 @@
       "key": {
         "cls": "DsrP6DoubleDragonsAi",
         "time": 29.4,
-        "line": 85
+        "line": 83
       },
       "title": "After Wyrmclaw hits you",
       "cue": "Wyrmclaw hits you",
@@ -122,7 +96,7 @@
       "key": {
         "cls": "DsrP6DoubleDragonsAi",
         "time": 40.96,
-        "line": 86
+        "line": 84
       },
       "title": "After Akh Afah hits you",
       "cue": "Akh Afah hits you",
@@ -134,7 +108,7 @@
       "key": {
         "cls": "DsrP6DoubleDragonsAi",
         "time": 46.38,
-        "line": 87
+        "line": 85
       },
       "title": "Stack on the side Hallowed Wings leaves safe",
       "cue": "Hallowed Wings cast starts",
@@ -146,7 +120,7 @@
       "key": {
         "cls": "DsrP6DoubleDragonsAi",
         "time": 49.829998,
-        "line": 88
+        "line": 86
       },
       "title": "Hallowed Wings: tanks take the plumes",
       "cue": "Cauterize cast starts",
@@ -158,7 +132,7 @@
       "key": {
         "cls": "DsrP6DoubleDragonsAi",
         "time": 55.059998,
-        "line": 89
+        "line": 87
       },
       "title": "Pass Mortal Vow to the main tank",
       "cue": "Hallowed Plume hits you",
@@ -175,7 +149,7 @@
       "key": {
         "cls": "DsrP6DoubleDragonsAi",
         "time": 63.370003,
-        "line": 90
+        "line": 88
       },
       "title": "After Mortal Vow hits you",
       "cue": "Mortal Vow hits you",
@@ -187,7 +161,7 @@
       "key": {
         "cls": "DsrP6DoubleDragonsAi",
         "time": 74.71,
-        "line": 91
+        "line": 89
       },
       "title": "Wroth Flames: start in the corner",
       "cue": "Hraesvelgr's Cauterize cast starts",
@@ -200,7 +174,7 @@
         "cls": "DsrP6DoubleDragonsAi",
         "from": 79.41,
         "to": 84.18,
-        "line": 95
+        "line": 93
       },
       "title": "Walk the Akh Morn stacks in",
       "cue": "Akh Morn hits you",
@@ -212,7 +186,7 @@
       "key": {
         "cls": "DsrP6DoubleDragonsAi",
         "time": 87.74,
-        "line": 97
+        "line": 95
       },
       "title": "Wroth Flames: line up for spreads and stacks",
       "cue": "Nidhogg casts Hot Wing or Hot Tail",
@@ -224,7 +198,7 @@
       "key": {
         "cls": "DsrP6DoubleDragonsAi",
         "time": 93.31,
-        "line": 98
+        "line": 96
       },
       "title": "After Spreading Flames hits you",
       "cue": "Spreading Flames hits you",
@@ -244,7 +218,7 @@
       "key": {
         "cls": "DsrP6DoubleDragonsAi",
         "time": 97.43,
-        "line": 99
+        "line": 97
       },
       "title": "After Mortal Atonement on you",
       "cue": "Mortal Atonement on you",
@@ -256,7 +230,7 @@
       "key": {
         "cls": "DsrP6DoubleDragonsAi",
         "time": 99.3,
-        "line": 101
+        "line": 99
       },
       "title": "After Wyrmclaw hits you",
       "tolerance": 1.5,

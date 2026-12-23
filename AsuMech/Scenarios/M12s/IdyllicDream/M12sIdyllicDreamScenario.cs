@@ -405,14 +405,14 @@ public sealed class M12sIdyllicDreamScenario : IMultiplayerReplayable
 
     private static (uint LayoutId, uint Index) MeteorPlacement(DreamTower tower) => (tower.Side, tower.Inner, tower.ZSign) switch
     {
-        (-1, false, 1) => (0xB8B15B, 0x4C),
-        (-1, false, _) => (0xB8B15A, 0x4B),
-        (-1, true, 1) => (0xB8B159, 0x4A),
-        (-1, true, _) => (0xB8B158, 0x49),
-        (_, true, 1) => (0xB8B157, 0x48),
-        (_, true, _) => (0xB8B156, 0x47),
-        (_, false, 1) => (0xB8B155, 0x46),
-        _ => (0xB8B152, 0x45),
+        (-1, false, 1) => (MeteorLayoutId.WestOuterSouth, 0x4C),
+        (-1, false, _) => (MeteorLayoutId.WestOuterNorth, 0x4B),
+        (-1, true, 1) => (MeteorLayoutId.WestInnerSouth, 0x4A),
+        (-1, true, _) => (MeteorLayoutId.WestInnerNorth, 0x49),
+        (_, true, 1) => (MeteorLayoutId.EastInnerSouth, 0x48),
+        (_, true, _) => (MeteorLayoutId.EastInnerNorth, 0x47),
+        (_, false, 1) => (MeteorLayoutId.EastOuterSouth, 0x46),
+        _ => (MeteorLayoutId.EastOuterNorth, 0x45),
     };
 
     private void AnimateMeteors(ushort oldState, ushort newState)

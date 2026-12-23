@@ -35,8 +35,6 @@ public sealed class DsrP6DoubleDragonsAi(DsrP6DoubleDragonsAi.Layout layout = Ds
     private static readonly Vector2 MainTankCornerSpot = new(-12.5f, -14.5f);
     private static readonly Vector2 OffTankCornerSpot = new(12.5f, -14.5f);
     private static readonly Vector2 SharedBusterSpot = new(0f, -9f);
-    private const float VowSpreadRadius = 8f;
-    private static readonly PartyRole[] VowSpreadClockwiseFromNorthNorthEast = [MainTank, RegenHealer, ShieldHealer, OffTank, MeleeDpsB, CasterDps, PhysRangedDps, MeleeDpsA];
     private static readonly float[] SpreadLineX = [-20f, -13.5f, -7f, -0.5f];
     private const float NearStackX = 7.5f;
     private const float WallStackX = 17f;
@@ -81,7 +79,7 @@ public sealed class DsrP6DoubleDragonsAi(DsrP6DoubleDragonsAi.Layout layout = Ds
 
         ai.Move(0.3f, () => AiMove.Create(PrePositionForTethers()).NaturalOrder());
         ai.Move(DsrP6DoubleDragonsScenario.TethersOut + 0.4f, () => AiMove.Create(PairUpWithOppositeTethers()).NaturalOrder(), jitter: 0f, sprint: true);
-        ai.Move(DsrP6DoubleDragonsScenario.BreathsLand + 0.5f, () => AiMove.Create(layout switch { Layout.Oce => DpsToTheEdgesSupportsMidForMortalVow(), Layout.Lpdu => SupportsPairUpMidDpsOutForMortalVow(), _ => EveryoneSpreadsForMortalVow() }).NaturalOrder(), jitter: 0f);
+        ai.Move(DsrP6DoubleDragonsScenario.BreathsLand + 0.5f, () => AiMove.Create(layout == Layout.Oce ? DpsToTheEdgesSupportsMidForMortalVow() : SupportsPairUpMidDpsOutForMortalVow()).NaturalOrder(), jitter: 0f);
         ai.Move(DsrP6DoubleDragonsScenario.VowApplied + 0.4f, () => AiMove.Create(LightPartiesNorthAndSouth()).NaturalOrder(), jitter: 0f);
         ai.Move(DsrP6DoubleDragonsScenario.AkhAfahLands + 0.6f, () => AiMove.Create(Cluster(Vector2.Zero, Enum.GetValues<PartyRole>())).NaturalOrder(), jitter: 0f);
         ai.Move(DsrP6DoubleDragonsScenario.HallowedWingsCast + 0.4f, () => AiMove.Create(Cluster(new Vector2(0f, 6f * SafeWingSide), Enum.GetValues<PartyRole>())).NaturalOrder(), jitter: 0f);
@@ -109,8 +107,8 @@ public sealed class DsrP6DoubleDragonsAi(DsrP6DoubleDragonsAi.Layout layout = Ds
         ai.Move(DsrP6DoubleDragonsScenario.CauterizeCast + 0.1f, () => AiMove.Create(IntoTheOppositeElementsLane()).NaturalOrder(), jitter: 0f, sprint: true);
         if (layout == Layout.Oce) world.Events.Add(DsrP6DoubleDragonsScenario.CauterizeLands - 1.5f, InvulnBothTanksForCauterize);
         ai.Move(DsrP6DoubleDragonsScenario.CauterizeLands + 0.4f, () => AiMove.Create(Cluster(NorthWallSpot, Enum.GetValues<PartyRole>())).NaturalOrder(), jitter: 0f, sprint: true);
-        ai.Move(DsrP6DoubleDragonsScenario.RevengeOfTheHorde - 0.6f, () => AiMove.Create(layout == Layout.Lpdu ? VowHolderMeetsTank(ThirdVowHolder, LastVowTaker, new Vector2(0f, -18f), new Vector2(0f, -5f)) : VowHolderMeetsTank(ThirdVowHolder, LastVowTaker, new Vector2(8f, -19f), new Vector2(-5f, -19f))).NaturalOrder(), jitter: 0f);
-        ai.Move(DsrP6DoubleDragonsScenario.VowPasses[3] + 0.4f, () => AiMove.Create(Cluster(new Vector2(0f, layout == Layout.Lpdu ? -5f : -19f), Enum.GetValues<PartyRole>())).NaturalOrder(), jitter: 0f);
+        ai.Move(DsrP6DoubleDragonsScenario.RevengeOfTheHorde - 0.6f, () => AiMove.Create(VowHolderMeetsTank(ThirdVowHolder, LastVowTaker, new Vector2(0f, -18f), new Vector2(0f, -5f))).NaturalOrder(), jitter: 0f);
+        ai.Move(DsrP6DoubleDragonsScenario.VowPasses[3] + 0.4f, () => AiMove.Create(Cluster(new Vector2(0f, -5f), Enum.GetValues<PartyRole>())).NaturalOrder(), jitter: 0f);
 
         if (!automarkers) return;
         ai.Automarker(72.1f, WrothFlamesMarkers);
@@ -300,17 +298,6 @@ public sealed class DsrP6DoubleDragonsAi(DsrP6DoubleDragonsAi.Layout layout = Ds
     }
 
     private float StandAwayFromYourDragon(PartyRole role) => state.NidhoggTethers.Contains(role) ? PairOffset : -PairOffset;
-
-    private static Vector2?[] EveryoneSpreadsForMortalVow()
-    {
-        var spots = new Vector2?[8];
-        for (var i = 0; i < VowSpreadClockwiseFromNorthNorthEast.Length; i++)
-        {
-            var bearing = MathF.PI / 8f + i * MathF.PI / 4f;
-            spots[(int)VowSpreadClockwiseFromNorthNorthEast[i]] = VowSpreadRadius * new Vector2(MathF.Sin(bearing), -MathF.Cos(bearing));
-        }
-        return spots;
-    }
 
     private static Vector2?[] LightPartiesNorthAndSouth()
     {
