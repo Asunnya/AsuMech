@@ -64,6 +64,11 @@ public sealed class UcobExaflarePattern
         return new UcobExaflarePattern(bossCastAt, rolledDirection, order);
     }
 
+    public static UcobExaflarePattern? FromNetworkReplay(float bossCastAt, float directionRadians, IReadOnlyList<float>? laneOrder)
+        => UcobReplay.Compass(directionRadians) is { } direction && laneOrder is not null && laneOrder.Order().SequenceEqual(LaneOffsets)
+            ? new UcobExaflarePattern(bossCastAt, direction, laneOrder)
+            : null;
+
     public UcobExaflarePattern(float bossCastAt, Direction direction, IReadOnlyList<float> laneOrder)
     {
         BossCastAt = bossCastAt;

@@ -6,6 +6,7 @@ using AsuMech.Core.Game;
 using AsuMech.Core.Game.Ai;
 using AsuMech.Core.Game.Party;
 using AsuMech.Core.SimObjects;
+using AsuMech.Multiplayer;
 using AsuMech.Scenarios.Legacy;
 using FFXIVClientStructs.FFXIV.Client.Game;
 using FFXIVClientStructs.FFXIV.Client.Game.Object;
@@ -16,10 +17,11 @@ namespace AsuMech.Scenarios.Ucob.P1Twintania;
 
 // Twintania from the pull until she flies off. Her HP pushes run on a fixed clock at a group's
 // real pace, so every mechanic lands at the same time each run; the enrage is never reached.
-public sealed class UcobP1TwintaniaScenario : IScenario
+public sealed class UcobP1TwintaniaScenario : IMultiplayerReplayable
 {
     public string Name => "Twintania";
     public IPhase Phase => UcobZone.P1;
+    public bool SupportsMultiplayer => true;
 
     public IReadOnlyList<IScenarioAi> AiStrats => [UcobP1TwintaniaAi.NeurolinksAt123, UcobP1TwintaniaAi.Tuufless];
 
@@ -160,6 +162,19 @@ public sealed class UcobP1TwintaniaScenario : IScenario
 
         world.Events.Add(FliesOff, FlyOff);
         world.Events.Add(End, DespawnAll);
+    }
+
+    public MpMessage? BuildReplayStateMessage()
+        => state is { } s
+            ? new UcobP1TwintaniaAiReplayStateMessage(s.FireballTargets[0], s.HatchTargets.Select(t => t.ToArray()).ToArray(), s.LiquidHellTarget)
+            : null;
+
+    public object? StartReplay(MpMessage message, int aiIndex, PartyRole myRole, SimWorld replayWorld)
+    {
+        if (message is not UcobP1TwintaniaAiReplayStateMessage msg || aiIndex < 0 || aiIndex >= AiStrats.Count) return null;
+        if (State.FromNetworkReplay(msg.FirstFireballTarget, msg.HatchTargets, msg.LiquidHellTarget) is not { } shadowState) return null;
+        ((IScenarioAi<State>)AiStrats[aiIndex]).Run(shadowState, replayWorld);
+        return shadowState;
     }
 
     // The tank a strat that swaps on time has on her at `at`.

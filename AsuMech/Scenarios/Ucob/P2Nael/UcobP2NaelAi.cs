@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Numerics;
+using System.Runtime.CompilerServices;
 using AsuMech.Core.Game.Ai;
 using AsuMech.Core.Game.Party;
 using AsuMech.Core.SimObjects;
@@ -62,10 +63,11 @@ public class UcobP2NaelAi : IScenarioAi<UcobP2NaelState>
         doomWalks.Clear();
         fixedEars.Clear();
         livePuddles.Clear();
-        var ai = new AiManager(world);
-
+        Array.Clear(sentTo);
+        Array.Clear(arrivesAt);
+        ai = new AiManager(world);
         var times = new SortedSet<float> { 0.3f, Scenario.Heavensfall + 0.2f, Scenario.ThermionicBurstCasts[0] + Scenario.ThermionicBurstCastSeconds + After };
-        ai.Move(Scenario.DalamudDive + After, () => { nael = Flat(world.Party.Get(MainTank)?.Position) ?? nael; return Formation(); }, jitter: 0f, sprint: true);
+        ai.Move(Scenario.DalamudDive + After, () => { nael = WhereItStands(MainTank) ?? nael; return Formation(); }, jitter: 0f, sprint: true);
         times.Add(Scenario.DalamudDive + 0.15f);
 
         for (var i = 0; i < Scenario.ThunderMarks.Length; i++)
@@ -95,7 +97,7 @@ public class UcobP2NaelAi : IScenarioAi<UcobP2NaelState>
         ai.Move(Scenario.QuoteMoves[2][0] + After, () =>
         {
             var home = nael;
-            nael = Flat(world.Party.Get(state.RavenDiveTarget)?.Position) ?? nael;
+            nael = WhereItStands(state.RavenDiveTarget) ?? nael;
             ravenSpot = nael + Vector2.Normalize(home - nael + new Vector2(0.001f, 0f)) * (state.Quotes[2].Second == NaelMove.LunarDynamo ? RavenDynamoDistance : RavenChariotDistance);
             return Formation();
         }, jitter: 0f, sprint: true);
@@ -117,7 +119,7 @@ public class UcobP2NaelAi : IScenarioAi<UcobP2NaelState>
         }
 
         foreach (var at in times)
-            ai.Move(at, () => AiMove.Create(Spots(world.Events.Elapsed)).NaturalOrder(), jitter: 0f, sprint: true);
+            ai.Move(at, () => Formation(at), jitter: 0f, sprint: true);
 
         if (state.Push == NaelPush.NoPush) BaitTheDivebombs(ai);
     }
@@ -347,15 +349,15 @@ public class UcobP2NaelAi : IScenarioAi<UcobP2NaelState>
         danceRadius = StackRadius;
     }
 
-    private ISwapStep Formation() => AiMove.Create(Spots(world.Events.Elapsed)).NaturalOrder();
+    private ISwapStep Formation(float? at = null, [CallerLineNumber] int step = 0) => SendTo(Spots(world.Events.Elapsed), at, step);
 
-    private ISwapStep DodgeWings(int set, int index, float cast)
+    private ISwapStep DodgeWings(int set, int index, float cast, [CallerLineNumber] int step = 0)
     {
         var now = world.Events.Elapsed;
         var spots = Spots(now);
         if (world.Party.Get(state.WingsTargets[set][index]) is { } target && target.IsAlive())
         {
-            var puddle = Flat(target.Position)!.Value;
+            var puddle = WhereItStands(state.WingsTargets[set][index])!.Value;
             var until = cast + Scenario.WingsCastSeconds + After;
             livePuddles.Add((puddle, until));
             TurnTheStackAQuarterClockwise();
@@ -365,7 +367,7 @@ public class UcobP2NaelAi : IScenarioAi<UcobP2NaelState>
                 if (later[(int)role] is not { } walking) continue;
                 var spot = Spot(role, until - 0.3f, afterWalk: true);
                 if (IsInCluster(spot)) continue;
-                var at = Flat(world.Party.Get(role)?.Position) ?? spot;
+                var at = WhereItStands(role) ?? spot;
                 if (new[] { walking, spot, at }.All(p => Vector2.Distance(p, puddle) > DodgeTrigger)) continue;
                 var from = now;
                 while (from < until && IsInCluster(Spot(role, from)))
@@ -379,7 +381,7 @@ public class UcobP2NaelAi : IScenarioAi<UcobP2NaelState>
                 doomWalks.Add(new CleanseWalk(state.DoomTargets[set][circle], puddle, go, go + DoomWalk));
             }
         }
-        return AiMove.Create(Spots(now)).NaturalOrder();
+        return SendTo(Spots(now), cast + 0.08f, step, reactingToAPuddle: true);
     }
 
     private void TurnTheStackAQuarterClockwise()
@@ -498,7 +500,7 @@ public class UcobP2NaelAi : IScenarioAi<UcobP2NaelState>
     private Vector2 OffOthersCircles(PartyRole role, Vector2 spot, float now)
     {
         if (now > world.Events.Elapsed + 0.05f || world.Party.Get(role) is not { } member || !member.HasStatus(UcobConstants.StatusId.Doom)) return spot;
-        var from = Flat(member.Position) ?? spot;
+        var from = WhereItStands(role) ?? spot;
         foreach (var walk in doomWalks)
         {
             if (Walker(walk, now) == role || now < walk.From - 0.7f || now > walk.Until) continue;
@@ -599,6 +601,43 @@ public class UcobP2NaelAi : IScenarioAi<UcobP2NaelState>
             i++;
         }
         return spots;
+    }
+
+    private AiManager ai = null!;
+    private const float ArrivedWithin = 0.4f;
+    private readonly Vector2?[] sentTo = new Vector2?[8];
+    private readonly float[] arrivesAt = new float[8];
+
+    private ISwapStep SendTo(Vector2?[] spots, float? at, int step, bool reactingToAPuddle = false)
+    {
+        Place(sentTo, spots);
+        foreach (var role in Enum.GetValues<PartyRole>())
+            if (spots[(int)role] is { } spot && world.Party.Get(role) is { } member)
+                arrivesAt[(int)role] = world.Events.Elapsed + Vector2.Distance(Flat(member.Position)!.Value, spot) / AiManager.SprintSpeed;
+        if (!reactingToAPuddle && !SomeoneIsWalkingToCleanse(world.Events.Elapsed)) return AiMove.Create(spots).NaturalOrder();
+        ReactAtOnce(spots, at, step);
+        return AiMove.Create(new Vector2?[8]).NaturalOrder();
+    }
+
+    private bool SomeoneIsWalkingToCleanse(float now) => doomWalks.Any(walk => now >= walk.From - 0.7f && now <= walk.Until);
+
+    private void ReactAtOnce(Vector2?[] spots, float? at, int step)
+    {
+        foreach (var role in Enum.GetValues<PartyRole>())
+        {
+            if (spots[(int)role] is not { } spot || world.Party.Get(role) is not { } member || !member.IsAlive()) continue;
+            var target = new Vector3(spot.X, 0f, spot.Y);
+            (member as ISimPartyMember)?.UseSprint(Vector3.Distance(member.Position, target) / AiManager.SprintSpeed + 1f);
+            ai.MoveNow(member, target, AiManager.SprintSpeed, at, line: step);
+        }
+    }
+
+    private Vector2? WhereItStands(PartyRole role)
+    {
+        if (world.Party.Get(role) is not { } member) return null;
+        var at = Flat(member.Position)!.Value;
+        var botAtRest = world.Party.IsBotDriven(member) && member.IsAlive() && world.Events.Elapsed > arrivesAt[(int)role];
+        return botAtRest && sentTo[(int)role] is { } spot && Vector2.Distance(at, spot) <= ArrivedWithin ? spot : at;
     }
 
     private sealed class CleanseWalk(PartyRole planned, Vector2 circle, float from, float until)

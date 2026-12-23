@@ -64,6 +64,28 @@ public sealed class UcobP3GrandOctetState
         TwisterTargets = (overrides.TwisterTargets ?? twisters).OrderBy(r => r).ToList();
     }
 
+    private UcobP3GrandOctetState(int bahamutSlot, int naelSlot, int twintaniaSlot, PartyRole twintaniaTarget,
+        IReadOnlyList<PartyRole> stackTargets, IReadOnlyList<PartyRole> twisterTargets)
+    {
+        BahamutSlot = bahamutSlot;
+        NaelSlot = naelSlot;
+        TwintaniaSlot = twintaniaSlot;
+        TwintaniaTarget = twintaniaTarget;
+        StackTargets = stackTargets;
+        TwisterTargets = twisterTargets;
+        DragonSlots = DiveOrder = [];
+        DragonTargets = [];
+    }
+
+    public static UcobP3GrandOctetState? FromNetworkReplay(int bahamutSlot, int naelSlot, int twintaniaSlot, PartyRole twintaniaTarget,
+        PartyRole[]? stackTargets, PartyRole[]? twisterTargets)
+    {
+        int[] slots = [bahamutSlot, naelSlot, twintaniaSlot];
+        if (slots.Any(s => s is < 0 or >= SlotCount) || slots.Distinct().Count() != slots.Length || !Enum.IsDefined(twintaniaTarget)) return null;
+        if (!UcobReplay.AreDistinct(stackTargets, StackCount) || !UcobReplay.AreDistinct(twisterTargets, TwisterCount)) return null;
+        return new(bahamutSlot, naelSlot, twintaniaSlot, twintaniaTarget, stackTargets!, twisterTargets!);
+    }
+
     // 1 for the spot next to Bahamut the way the dragons dive, up to 7.
     public int StepsFromBahamut(int slot) => ((slot - BahamutSlot) * Step % SlotCount + SlotCount) % SlotCount;
 

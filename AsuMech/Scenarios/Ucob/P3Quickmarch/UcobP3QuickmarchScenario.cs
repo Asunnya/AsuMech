@@ -6,6 +6,7 @@ using AsuMech.Core.Game;
 using AsuMech.Core.Game.Ai;
 using AsuMech.Core.Game.Party;
 using AsuMech.Core.SimObjects;
+using AsuMech.Multiplayer;
 using static AsuMech.Scenarios.Ucob.UcobConstants;
 using Actions = AsuMech.Scenarios.Ucob.UcobActions;
 using State = AsuMech.Scenarios.Ucob.P3Quickmarch.UcobP3QuickmarchState;
@@ -13,10 +14,11 @@ using State = AsuMech.Scenarios.Ucob.P3Quickmarch.UcobP3QuickmarchState;
 namespace AsuMech.Scenarios.Ucob.P3Quickmarch;
 
 // Bahamut Prime's Quickmarch Trio, from the trio cast to Flare Breath. The main tank holds Bahamut.
-public sealed class UcobP3QuickmarchScenario : IScenario
+public sealed class UcobP3QuickmarchScenario : IMultiplayerReplayable
 {
     public string Name => "Quickmarch Trio";
     public IPhase Phase => UcobZone.P3;
+    public bool SupportsMultiplayer => true;
 
     public IReadOnlyList<IScenarioAi> AiStrats => [new UcobP3QuickmarchAi(), new UcobP3QuickmarchAi(tuufless: true)];
 
@@ -156,6 +158,17 @@ public sealed class UcobP3QuickmarchScenario : IScenario
         if (resolved.Action != Actions.MegaflareStackOfThree) return;
         foreach (var marked in Alive(state.StackTargets).Where(m => !resolved.Hits.Contains(m)))
             marked.Die(ActionId.MegaflareStack, "missed the Megaflare stack (the marked players stack together)");
+    }
+
+    public MpMessage? BuildReplayStateMessage()
+        => state is { } s ? new UcobP3QuickmarchAiReplayStateMessage(s.DiveFrom.RadiansFromNorth, s.EarthShakerDps) : null;
+
+    public object? StartReplay(MpMessage message, int aiIndex, PartyRole myRole, SimWorld replayWorld)
+    {
+        if (message is not UcobP3QuickmarchAiReplayStateMessage msg || aiIndex < 0 || aiIndex >= AiStrats.Count) return null;
+        if (State.FromNetworkReplay(msg.DiveFromRadians, msg.EarthShakerDps) is not { } shadowState) return null;
+        ((IScenarioAi<State>)AiStrats[aiIndex]).Run(shadowState, replayWorld);
+        return shadowState;
     }
 
     private void SpawnDragons()

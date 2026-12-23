@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Numerics;
+using AsuMech.Core.EnemyActions;
 using AsuMech.Core.Game;
 using AsuMech.Core.Game.Ai;
 using AsuMech.Core.Game.Party;
@@ -81,7 +82,7 @@ public class UcobP3HeavensfallAi : IScenarioAi<UcobP3HeavensfallState>
     private Vector2?[] DiveSpreadSpotsOutOfTheLines()
     {
         spreadSpots.Clear();
-        var dives = Casting(ActionId.MegaflareDive, ActionId.TwistingDive);
+        var dives = Casting(ActionId.MegaflareDive, ActionId.TwistingDive) is { Count: > 0 } cast ? cast : DivesAboutToBeCast();
         foreach (var role in Enum.GetValues<PartyRole>())
             spreadSpots[role] = NearestSpot(DiveSpreadBearing(role), DiveSpreadRadius, spot =>
                 OutOf(dives, spot) && spreadSpots.Values.All(other => Vector2.Distance(other, spot) >= SpreadSpacing));
@@ -104,7 +105,7 @@ public class UcobP3HeavensfallAi : IScenarioAi<UcobP3HeavensfallState>
 
     private Vector2?[] InsideThePuddlesClearOfThem()
     {
-        var puddles = Casting(ActionId.MegaflarePuddle);
+        var puddles = Casting(ActionId.MegaflarePuddle) is { Count: > 0 } cast ? cast : PuddlesAboutToBeCast();
         return Enum.GetValues<PartyRole>()
             .Select(r => (Vector2?)NearestSpot(TowerBearing(r), InsideThePuddlesRadius,
                 spot => OutOf(puddles, spot) && ClearOfTheTwisters(spot) && ReachableBeforeThePuddles(r, spot)))
@@ -114,10 +115,10 @@ public class UcobP3HeavensfallAi : IScenarioAi<UcobP3HeavensfallState>
     private Vector2?[] KnockbackStartsClearOfTheTwisters()
         => Enum.GetValues<PartyRole>().Select(r => (Vector2?)NearestSpot(TowerBearing(r), KnockbackStartRadius, ClearOfTheTwisters)).ToArray();
 
-    private List<HazardArea> Casting(params uint[] actionIds)
-        => world.Hazards.Where(h => actionIds.Contains(h.Action.ActionId)).ToList();
+    private List<AoeQuery> Casting(params uint[] actionIds)
+        => world.Hazards.Where(h => actionIds.Contains(h.Action.ActionId)).Select(h => h.Query()).ToList();
 
-    private static bool OutOf(IEnumerable<HazardArea> hazards, Vector2 spot)
+    private static bool OutOf(IEnumerable<AoeQuery> hazards, Vector2 spot)
         => hazards.All(h => h.SignedDistance(new Vector3(spot.X, 0f, spot.Y)) is not { } d || d >= HazardClearance);
 
     private bool ReachableBeforeThePuddles(PartyRole role, Vector2 spot)
@@ -176,6 +177,21 @@ public class UcobP3HeavensfallAi : IScenarioAi<UcobP3HeavensfallState>
         var d = MathF.Abs((a - b) % 360f);
         return d > 180f ? 360f - d : d;
     }
+
+    private List<AoeQuery> DivesAboutToBeCast()
+        => new[] { (UcobActions.MegaflareDive, state.BahamutBearing, state.MegaflareDiveTarget), (UcobActions.TwistingDive, state.TwintaniaBearing, state.TwistingDiveTarget) }
+            .Select(dive => (Action: dive.Item1, From: State.OnBearing(dive.Item2, State.DiverDistance), Aim: Standing(dive.Item3) ?? Vector2.Zero))
+            .Select(dive => Area(dive.Action, dive.From, State.FacingOf(dive.From, dive.Aim)))
+            .ToList();
+
+    private List<AoeQuery> PuddlesAboutToBeCast()
+        => state.MegaflarePuddleTargets.Select(Standing).OfType<Vector2>().Select(at => Area(UcobActions.MegaflarePuddle, at, 0f)).ToList();
+
+    private Vector2? Standing(PartyRole role)
+        => world.Party.Get(role) is { } member && member.IsAlive() ? new Vector2(member.Position.X, member.Position.Z) : null;
+
+    private static AoeQuery Area(EnemyAction action, Vector2 from, float rotation)
+        => new(action.ActionId, new Placement(new Vector3(from.X, 0f, from.Y), rotation), action.Cast.Rotation + action.Area.Rotation, action.Area.Size, action.Area.CastTypeOverride);
 
     private static Vector2?[] StackAt(Vector2 centre)
     {

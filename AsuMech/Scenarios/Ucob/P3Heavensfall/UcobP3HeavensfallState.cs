@@ -60,6 +60,29 @@ public sealed class UcobP3HeavensfallState
         BurstsClockwise = overrides.BurstsClockwise ?? clockwise;
     }
 
+    private UcobP3HeavensfallState(HeavensfallFormation formation, int naelStep, IReadOnlyList<int> towerSlots, PartyRole megaflareDiveTarget,
+        PartyRole twistingDiveTarget, IReadOnlyList<PartyRole> twisterTargets, IReadOnlyList<PartyRole> megaflarePuddleTargets, bool burstsClockwise)
+    {
+        Formation = formation;
+        NaelBearing = 45f * naelStep;
+        TowerSlotsTaken = towerSlots;
+        MegaflareDiveTarget = megaflareDiveTarget;
+        TwistingDiveTarget = twistingDiveTarget;
+        TwisterTargets = twisterTargets;
+        MegaflarePuddleTargets = megaflarePuddleTargets;
+        BurstsClockwise = burstsClockwise;
+    }
+
+    public static UcobP3HeavensfallState? FromNetworkReplay(HeavensfallFormation formation, int naelStep, int[]? towerSlots, PartyRole megaflareDiveTarget,
+        PartyRole twistingDiveTarget, PartyRole[]? twisterTargets, PartyRole[]? megaflarePuddleTargets, bool burstsClockwise)
+    {
+        if (!Enum.IsDefined(formation) || naelStep is < 0 or > 7) return null;
+        if (towerSlots is not { Length: Towers } || towerSlots.Distinct().Count() != Towers || towerSlots.Any(s => s is < 0 or >= TowerSlots)) return null;
+        if (!UcobReplay.AreDistinct([megaflareDiveTarget, twistingDiveTarget], 2)) return null;
+        if (!UcobReplay.AreDistinct(twisterTargets, Twisters) || !UcobReplay.AreDistinct(megaflarePuddleTargets, MegaflarePuddles)) return null;
+        return new(formation, naelStep, towerSlots, megaflareDiveTarget, twistingDiveTarget, twisterTargets!, megaflarePuddleTargets!, burstsClockwise);
+    }
+
     private static IReadOnlyList<PartyRole> Roll(Rng rng, int count, PartyRole? include)
     {
         var pool = rng.Shuffle(Enum.GetValues<PartyRole>()).ToList();

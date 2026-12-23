@@ -7,6 +7,7 @@ using AsuMech.Core.Game;
 using AsuMech.Core.Game.Ai;
 using AsuMech.Core.Game.Party;
 using AsuMech.Core.SimObjects;
+using AsuMech.Multiplayer;
 using AsuMech.Scenarios.Legacy;
 using FFXIVClientStructs.FFXIV.Client.Game;
 using FFXIVClientStructs.FFXIV.Client.Game.Object;
@@ -19,10 +20,13 @@ namespace AsuMech.Scenarios.Ucob.P2Nael;
 // Nael deus Darnus from Heavensfall to the Ravensbeak that ends the dragons' elements. Pushed, she
 // leaves with her dragons, as a clear does; not pushed, the divebombs follow. Her HP is not
 // simulated. The main tank holds her throughout.
-public sealed class UcobP2NaelScenario : ISectionedScenario
+public sealed class UcobP2NaelScenario : ISectionedScenario, IMultiplayerReplayable
 {
     public string Name => "Nael deus Darnus";
     public IPhase Phase => UcobZone.P2;
+    public bool SupportsMultiplayer => true;
+    // The strat reads who still holds Doom, and for how long.
+    public bool MirrorsHostStatuses => true;
 
     public IReadOnlyList<IScenarioAi> AiStrats => [new UcobP2NaelAi(), new UcobP2NaelTuuflessAi()];
 
@@ -275,6 +279,23 @@ public sealed class UcobP2NaelScenario : ISectionedScenario
             boss.Face(tank);
         CleanseDooms(world.Events.Elapsed);
         BurnInHypernovaPuddles(world.Events.Elapsed);
+    }
+
+    public MpMessage? BuildReplayStateMessage()
+        => state is { } s
+            ? new UcobP2NaelAiReplayStateMessage(s.Quotes.Select((q, i) => Array.IndexOf(State.QuoteChoices[i], q)).ToArray(), s.FireTargets.ToArray(),
+                s.ThunderTargets.Select(t => t.ToArray()).ToArray(), s.DoomTargets.Select(t => t.ToArray()).ToArray(), s.WingsTargets.Select(t => t.ToArray()).ToArray(),
+                s.RavenDiveTarget, s.DragonSlots.ToArray(), s.Push, Array.IndexOf(State.DivebombQuoteChoices, s.DivebombQuote), s.DivebombTargets.ToArray(),
+                s.DivebombSpreads.ToArray(), s.DivebombStackTarget)
+            : null;
+
+    public object? StartReplay(MpMessage message, int aiIndex, PartyRole myRole, SimWorld replayWorld)
+    {
+        if (message is not UcobP2NaelAiReplayStateMessage msg || aiIndex < 0 || aiIndex >= AiStrats.Count) return null;
+        if (State.FromNetworkReplay(msg.Quotes, msg.FireTargets, msg.ThunderTargets, msg.DoomTargets, msg.WingsTargets, msg.RavenDiveTarget,
+                msg.DragonSlots, msg.Push, msg.DivebombQuote, msg.DivebombTargets, msg.DivebombSpreads, msg.DivebombStackTarget) is not { } shadowState) return null;
+        ((IScenarioAi<State>)AiStrats[aiIndex]).Run(shadowState, replayWorld);
+        return shadowState;
     }
 
     private void SpawnNael()

@@ -6,16 +6,20 @@ using AsuMech.Core.Game;
 using AsuMech.Core.Game.Ai;
 using AsuMech.Core.Game.Party;
 using AsuMech.Core.SimObjects;
+using AsuMech.Multiplayer;
 using static AsuMech.Scenarios.Ucob.UcobConstants;
 using State = AsuMech.Scenarios.Ucob.P3GrandOctet.UcobP3GrandOctetState;
 
 namespace AsuMech.Scenarios.Ucob.P3GrandOctet;
 
 // Grand Octet: the eight take the rim, each player gets one marker, and each one dives at its own.
-public sealed class UcobP3GrandOctetScenario : IScenario
+public sealed class UcobP3GrandOctetScenario : IMultiplayerReplayable
 {
     public string Name => "Grand Octet";
     public IPhase Phase => UcobZone.P3;
+    public bool SupportsMultiplayer => true;
+    // The strat reads whether a tank limit break is up.
+    public bool MirrorsHostStatuses => true;
 
     public IReadOnlyList<IScenarioAi> AiStrats =>
     [
@@ -92,7 +96,6 @@ public sealed class UcobP3GrandOctetScenario : IScenario
 
         world.Events.Add(0f, () => world.EnforceArenaBoundary(Geometry.P1ArenaRadius, "Fell into the death wall"));
         world.Events.Add(0f, () => world.PlaceWaymarks(UcobMarkers.Of(AiStrats, selectedAi).Waymarks));
-        world.Events.Add(0f, () => party.LimitBreak.Set(LimitBreakBars));
         world.Events.Add(0f, SpawnBahamut);
 
         world.Events.Add(GrandOctetCast, () => bahamut?.Cast(ActionId.GrandOctet, animationLock: 3.1f));
@@ -150,6 +153,23 @@ public sealed class UcobP3GrandOctetScenario : IScenario
         world.Events.Add(TwintaniaLeaves + FadesAfterLeaving, () => twintania?.FadeOut());
         world.Events.Add(End, DespawnAll);
         BetweenTrios.Play(world, SpawnBahamut, () => bahamut);
+    }
+
+    // Host and peer alike: each client fakes the gauge for its own player.
+    public void RunInstanceEvents(SimWorld instanceWorld)
+        => instanceWorld.Events.Add(-instanceWorld.Events.Elapsed, () => instanceWorld.Party.LimitBreak.Set(LimitBreakBars));
+
+    public MpMessage? BuildReplayStateMessage()
+        => state is { } s
+            ? new UcobP3GrandOctetAiReplayStateMessage(s.BahamutSlot, s.NaelSlot, s.TwintaniaSlot, s.TwintaniaTarget, s.StackTargets.ToArray(), s.TwisterTargets.ToArray())
+            : null;
+
+    public object? StartReplay(MpMessage message, int aiIndex, PartyRole myRole, SimWorld replayWorld)
+    {
+        if (message is not UcobP3GrandOctetAiReplayStateMessage msg || aiIndex < 0 || aiIndex >= AiStrats.Count) return null;
+        if (State.FromNetworkReplay(msg.BahamutSlot, msg.NaelSlot, msg.TwintaniaSlot, msg.TwintaniaTarget, msg.StackTargets, msg.TwisterTargets) is not { } shadowState) return null;
+        ((IScenarioAi<State>)AiStrats[aiIndex]).Run(shadowState, replayWorld);
+        return shadowState;
     }
 
     private void SpawnBahamut()

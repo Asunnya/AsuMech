@@ -47,6 +47,20 @@ public sealed class UcobP3FellruinState
         MeteorTargets = overrides.MeteorTargets ?? meteors.Take(MeteorStreams).ToList();
     }
 
+    private UcobP3FellruinState(NaelQuote quote, int bahamutSlot, bool naelClockwiseOfBahamut)
+    {
+        Quote = quote;
+        BahamutSlot = bahamutSlot;
+        NaelClockwiseOfBahamut = naelClockwiseOfBahamut;
+        MeteorTargets = [];
+    }
+
+    // quote: index into QuoteChoices.
+    public static UcobP3FellruinState? FromNetworkReplay(int quote, int bahamutSlot, bool naelClockwiseOfBahamut)
+        => quote >= 0 && quote < QuoteChoices.Length && bahamutSlot >= 0 && bahamutSlot < BossBearings.Length
+            ? new(QuoteChoices[quote], bahamutSlot, naelClockwiseOfBahamut)
+            : null;
+
     public float BahamutBearing => BossBearings[BahamutSlot];
     public float NaelBearing => BahamutBearing + (NaelClockwiseOfBahamut ? 120f : -120f);
     public float TwintaniaBearing => BahamutBearing + (NaelClockwiseOfBahamut ? -120f : 120f);

@@ -6,16 +6,18 @@ using AsuMech.Core.Game;
 using AsuMech.Core.Game.Ai;
 using AsuMech.Core.Game.Party;
 using AsuMech.Core.SimObjects;
+using AsuMech.Multiplayer;
 using static AsuMech.Scenarios.Ucob.UcobConstants;
 using State = AsuMech.Scenarios.Ucob.P3Tenstrike.UcobP3TenstrikeState;
 
 namespace AsuMech.Scenarios.Ucob.P3Tenstrike;
 
 // Tenstrike Trio to its Gigaflare: two Generates on the same three, Meteor Streams, two Earth Shaker sets.
-public sealed class UcobP3TenstrikeScenario : IScenario
+public sealed class UcobP3TenstrikeScenario : IMultiplayerReplayable
 {
     public string Name => "Tenstrike Trio";
     public IPhase Phase => UcobZone.P3;
+    public bool SupportsMultiplayer => true;
 
     public IReadOnlyList<IScenarioAi> AiStrats => [new UcobP3TenstrikeAi(), new UcobP3TenstrikeTuuflessAi()];
 
@@ -143,6 +145,17 @@ public sealed class UcobP3TenstrikeScenario : IScenario
     {
         hatches.Tick();
         KillInPuddles(world.Events.Elapsed);
+    }
+
+    public MpMessage? BuildReplayStateMessage()
+        => state is { } s ? new UcobP3TenstrikeAiReplayStateMessage(s.HatchTargets.ToArray(), s.FirstEarthShakers.ToArray()) : null;
+
+    public object? StartReplay(MpMessage message, int aiIndex, PartyRole myRole, SimWorld replayWorld)
+    {
+        if (message is not UcobP3TenstrikeAiReplayStateMessage msg || aiIndex < 0 || aiIndex >= AiStrats.Count) return null;
+        if (State.FromNetworkReplay(msg.HatchTargets, msg.FirstEarthShakers) is not { } shadowState) return null;
+        ((IScenarioAi<State>)AiStrats[aiIndex]).Run(shadowState, replayWorld);
+        return shadowState;
     }
 
     private void SpawnTrio()

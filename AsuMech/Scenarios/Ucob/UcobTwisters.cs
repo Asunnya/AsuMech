@@ -105,6 +105,13 @@ public sealed class UcobTwisters
         twister.Obstacle = null;
     }
 
+    // A bot-controlled peer steers round the twisters its own client shows.
+    public static void AddPeerObstacles(ObstacleField obstacles, IEnumerable<SimEventObject> shown, float radius)
+    {
+        foreach (var twister in shown.Where(e => e.IsActive && e.EObjRowId == EObjId.Twister))
+            obstacles.Add(new CircleObstacle(new Vector2(twister.Position.X, twister.Position.Z), radius));
+    }
+
     public void Clear()
     {
         foreach (var eobj in eobjs) eobj.Despawn();

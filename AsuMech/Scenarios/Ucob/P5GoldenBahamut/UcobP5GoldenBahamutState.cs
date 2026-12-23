@@ -37,6 +37,21 @@ public sealed class UcobP5GoldenBahamutState
         StartsAt = Scenario.StartsAt;
     }
 
+    private UcobP5GoldenBahamutState(IReadOnlyList<UcobExaflarePattern> exaflares, PartyRole firstInvulnTank)
+    {
+        Exaflares = exaflares;
+        MornAfahTargets = [];
+        FirstInvulnTank = firstInvulnTank;
+        StartsAt = Scenario.StartsAt;
+    }
+
+    public static UcobP5GoldenBahamutState? FromNetworkReplay(float[]? directionsRadians, float[]?[]? laneOrders, PartyRole firstInvulnTank)
+    {
+        if (directionsRadians is not { Length: ExaflareSets } || laneOrders is not { Length: ExaflareSets } || !firstInvulnTank.IsTank()) return null;
+        var exaflares = directionsRadians.Zip(laneOrders).Select((set, i) => UcobExaflarePattern.FromNetworkReplay(Scenario.ExaflareCasts[i], set.First, set.Second)).ToList();
+        return exaflares.Contains(null) ? null : new(exaflares!, firstInvulnTank);
+    }
+
     // Rolled whether pinned or not, so a pin leaves every later roll of the seed where it was.
     private static UcobExaflarePattern Pinned(UcobExaflarePattern rolled, Direction? direction, IReadOnlyList<float>? laneOrder)
         => direction is null && laneOrder is null ? rolled : new UcobExaflarePattern(rolled.BossCastAt, direction ?? rolled.Direction, laneOrder ?? rolled.LaneOrder);
