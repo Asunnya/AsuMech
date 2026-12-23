@@ -43,6 +43,9 @@ public class LessonQualityTests
         Assert.That(baseline, Is.Not.Empty);
     }
 
+    // "VowTarget": a State member's name. The three letters before the second capital let "AoEs" through.
+    private static readonly System.Text.RegularExpressions.Regex CodeName = new(@"\b[A-Z][a-z]{2,}(?:[A-Z][a-z]+)+\b");
+
     // The key's line in the strat source holds the call the step was cut from (its time literal);
     // a strat edit that moves lines shows up here, and `rekey` follows the lines.
     // The draft chain's stand-in for a rule it couldn't read off the rolls; players see it as is.
@@ -50,7 +53,7 @@ public class LessonQualityTests
     [Test]
     public void NoLessonShowsTheDraftPlaceholderRule()
     {
-        static bool IsPlaceholder(string text) => text.Contains("Read the strat's") || text.Contains("rolls alone don't show") || (text.StartsWith("Depends on ") && text.Contains('→'));
+        static bool IsPlaceholder(string text) => text.Contains("Read the strat's") || text.Contains("rolls alone don't show") || (text.StartsWith("Depends on ") && text.Contains('→')) || CodeName.IsMatch(text);
         var left = File.ReadAllLines(Baseline("placeholder-rules-left.txt")).Where(l => l.Length > 0 && !l.StartsWith('#')).Select(l => l.Split('\t')).ToList();
         bool Listed(Lesson l) => left.Any(b => b[0] == l.Scenario && b[1] == l.Strat);
         var carrying = LessonLoader.All.Where(l => LessonTextTests.Texts(l).Any(t => IsPlaceholder(t.Text))).ToList();

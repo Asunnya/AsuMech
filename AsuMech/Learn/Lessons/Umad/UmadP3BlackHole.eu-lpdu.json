@@ -323,7 +323,7 @@
       "rule": "Thunder III tanks trade places after the first hit: the first tank slides to the second's seat and the second takes the hit spot; everyone else holds.",
       "roles": {
         "OffTank": {
-          "rule": "When KefkaPosition leaves out NE and BlackHoleDirections includes W, go to 4m south-east of the centre; when KefkaPosition includes NE and BlackHoleDirections includes W, go to 3m west of the centre; when KefkaPosition includes NE and BlackHoleDirections leaves out W, go to 4m south-east of the centre."
+          "rule": "Thunder III tanks trade places after the first hit: the first tank slides to the second's seat and the second takes the hit spot; everyone else holds."
         }
       },
       "tolerance": 2.5,

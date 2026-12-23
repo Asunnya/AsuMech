@@ -92,7 +92,7 @@
       "rule": "Go to 10m east of the centre.",
       "roles": {
         "MeleeDpsB": {
-          "rule": "If you are in FarWorldRole: Go to 10m west of the centre; otherwise: Go to 10m east of the centre."
+          "rule": "Close outer tethers step to 10m out on the close side, just off the middle line; everyone else holds."
         },
         "ShieldHealer": {
           "rule": "Go to 10m west of the centre."
