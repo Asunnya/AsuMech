@@ -18,29 +18,9 @@
         "time": 2,
         "line": 21
       },
-      "title": "After Brilliant Dynamis on you",
-      "cue": "Brilliant Dynamis on you",
-      "rule": "Middle cross first: stand about 8m from the centre toward waymark 1, just outside the cross. Outer lines first: stand on waymark 1, just inside them.",
-      "roles": {
-        "OffTank": {
-          "rule": "Middle cross first: stand about 8m from the centre toward waymark 3, just outside the cross. Outer lines first: stand on waymark 3, just inside them."
-        },
-        "RegenHealer": {
-          "rule": "Middle cross first: stand about 8m from the centre toward waymark 4, just outside the cross. Outer lines first: stand on waymark 4, just inside them."
-        },
-        "ShieldHealer": {
-          "rule": "Middle cross first: stand about 8m from the centre toward waymark 2, just outside the cross. Outer lines first: stand on waymark 2, just inside them."
-        },
-        "MeleeDpsA": {
-          "rule": "Middle cross first: stand about 8m from the centre toward waymark 3, just outside the cross. Outer lines first: stand on waymark 3, just inside them."
-        },
-        "MeleeDpsB": {
-          "rule": "Middle cross first: stand about 8m from the centre toward waymark 2, just outside the cross. Outer lines first: stand on waymark 2, just inside them."
-        },
-        "CasterDps": {
-          "rule": "Middle cross first: stand about 8m from the centre toward waymark 4, just outside the cross. Outer lines first: stand on waymark 4, just inside them."
-        }
-      },
+      "title": "Start in your quadrant",
+      "cue": "Cosmo Arrow: see whether the middle cross or the outer lines show first",
+      "rule": "Quadrants: MT and R1 north-east, H2 and M2 south-east, OT and M1 south-west, H1 and R2 north-west. If the middle cross fires first, stand about 8m out, just outside the cross. If the outer lines fire first, stand on your corner waymark, between the lines and the cross.",
       "tolerance": 2,
       "skip": false
     },
@@ -50,29 +30,9 @@
         "time": 10.5,
         "line": 22
       },
-      "title": "After Cosmo Arrow resolves",
-      "cue": "Cosmo Arrow resolves",
-      "rule": "Middle cross first: once it hits, step in to about 6m from the centre on waymark 1's diagonal. Outer lines first: once they hit, step just outside waymark 1. Either way you stand on ground that was just hit.",
-      "roles": {
-        "OffTank": {
-          "rule": "Middle cross first: once it hits, step in to about 6m from the centre on waymark 3's diagonal. Outer lines first: once they hit, step just outside waymark 3. Either way you stand on ground that was just hit."
-        },
-        "RegenHealer": {
-          "rule": "Middle cross first: once it hits, step in to about 6m from the centre on waymark 4's diagonal. Outer lines first: once they hit, step just outside waymark 4. Either way you stand on ground that was just hit."
-        },
-        "ShieldHealer": {
-          "rule": "Middle cross first: once it hits, step in to about 6m from the centre on waymark 2's diagonal. Outer lines first: once they hit, step just outside waymark 2. Either way you stand on ground that was just hit."
-        },
-        "MeleeDpsA": {
-          "rule": "Middle cross first: once it hits, step in to about 6m from the centre on waymark 3's diagonal. Outer lines first: once they hit, step just outside waymark 3. Either way you stand on ground that was just hit."
-        },
-        "MeleeDpsB": {
-          "rule": "Middle cross first: once it hits, step in to about 6m from the centre on waymark 2's diagonal. Outer lines first: once they hit, step just outside waymark 2. Either way you stand on ground that was just hit."
-        },
-        "CasterDps": {
-          "rule": "Middle cross first: once it hits, step in to about 6m from the centre on waymark 4's diagonal. Outer lines first: once they hit, step just outside waymark 4. Either way you stand on ground that was just hit."
-        }
-      },
+      "title": "Step onto the ground that was just hit",
+      "cue": "The first Exasquares go off",
+      "rule": "Middle cross first: step in, to about 6m from the centre on your diagonal. Outer lines first: step out, just past your corner waymark. Stay with your partner.",
       "tolerance": 2,
       "skip": false
     },
@@ -82,29 +42,9 @@
         "time": 14.5,
         "line": 32
       },
-      "title": "After Cosmo Arrow resolves",
-      "cue": "Cosmo Arrow resolves",
-      "rule": "Stand on waymark 1.",
-      "roles": {
-        "OffTank": {
-          "rule": "Stand on waymark 3."
-        },
-        "RegenHealer": {
-          "rule": "Stand on waymark 4."
-        },
-        "ShieldHealer": {
-          "rule": "Stand on waymark 2."
-        },
-        "MeleeDpsA": {
-          "rule": "Stand on waymark 3."
-        },
-        "MeleeDpsB": {
-          "rule": "Stand on waymark 2."
-        },
-        "CasterDps": {
-          "rule": "Stand on waymark 4."
-        }
-      },
+      "title": "Out first: back to your corner waymark",
+      "cue": "The third Exasquares go off",
+      "rule": "Step back in to your corner waymark with your partner: MT and R1 waymark 1, H2 and M2 waymark 2, OT and M1 waymark 3, H1 and R2 waymark 4.",
       "tolerance": 2,
       "skip": false
     },
@@ -114,9 +54,25 @@
         "time": 14.5,
         "line": 26
       },
-      "title": "After Cosmo Arrow resolves",
+      "title": "In first: run out and split",
+      "cue": "The third Exasquares go off",
+      "rule": "Run out to the wall as the lines cross your spot. DPS go behind their corner waymark; tanks and healers go to the wall on their own cardinal side of it.",
+      "roles": {
+        "MainTank": {
+          "rule": "Go to the wall north-north-east, on your way to waymark A."
+        },
+        "OffTank": {
+          "rule": "Go to the wall south-south-west, on your way to waymark C."
+        },
+        "RegenHealer": {
+          "rule": "Go to the wall west-north-west, on your way to waymark D."
+        },
+        "ShieldHealer": {
+          "rule": "Go to the wall east-south-east, on your way to waymark B."
+        }
+      },
       "tolerance": 2,
-      "skip": true
+      "skip": false
     },
     {
       "key": {
@@ -124,33 +80,21 @@
         "time": 16.5,
         "line": 33
       },
-      "title": "After Wave Cannon cast starts",
-      "cue": "Wave Cannon cast starts",
-      "rule": "Each role has its own spot.",
+      "title": "Out first: spread to your clock spot",
+      "cue": "Omega casts Wave Cannon",
+      "rule": "DPS step out again behind their corner waymark. Tanks and healers go to their cardinal, so nobody shares a line from the boss.",
       "roles": {
         "MainTank": {
-          "rule": "Stand near waymark A, 11m north of the centre."
+          "rule": "Go to 11m north, just inside waymark A."
         },
         "OffTank": {
-          "rule": "Stand near waymark C, 11m south of the centre."
+          "rule": "Go to 11m south, just inside waymark C."
         },
         "RegenHealer": {
-          "rule": "Stand near waymark D, 11m west of the centre."
+          "rule": "Go to 11m west, just inside waymark D."
         },
         "ShieldHealer": {
-          "rule": "Stand near waymark B, 11m east of the centre."
-        },
-        "MeleeDpsA": {
-          "rule": "Stand on waymark 3."
-        },
-        "MeleeDpsB": {
-          "rule": "Stand on waymark 2."
-        },
-        "PhysRangedDps": {
-          "rule": "Stand on waymark 1."
-        },
-        "CasterDps": {
-          "rule": "Stand on waymark 4."
+          "rule": "Go to 11m east, just inside waymark B."
         }
       },
       "tolerance": 2,
@@ -162,33 +106,21 @@
         "time": 18.5,
         "line": 34
       },
-      "title": "After Cosmo Arrow resolves",
-      "cue": "Cosmo Arrow resolves",
-      "rule": "Each role has its own spot.",
+      "title": "Out first: step in for the proteans",
+      "cue": "The first Wave Cannon lasers are about to fire",
+      "rule": "Step in on your own line. DPS go to their corner waymark, tanks and healers to 9m on their cardinal. Stay there for both sets of lasers.",
       "roles": {
         "MainTank": {
-          "rule": "Go to 9m north of the centre."
+          "rule": "Step in to 9m north, on the line of waymark A."
         },
         "OffTank": {
-          "rule": "Go to 9m south of the centre."
+          "rule": "Step in to 9m south, on the line of waymark C."
         },
         "RegenHealer": {
-          "rule": "Go to 9m west of the centre."
+          "rule": "Step in to 9m west, on the line of waymark D."
         },
         "ShieldHealer": {
-          "rule": "Go to 9m east of the centre."
-        },
-        "MeleeDpsA": {
-          "rule": "Stand on waymark 3."
-        },
-        "MeleeDpsB": {
-          "rule": "Stand on waymark 2."
-        },
-        "PhysRangedDps": {
-          "rule": "Stand on waymark 1."
-        },
-        "CasterDps": {
-          "rule": "Stand on waymark 4."
+          "rule": "Step in to 9m east, on the line of waymark B."
         }
       },
       "tolerance": 2,
@@ -200,9 +132,25 @@
         "time": 18.5,
         "line": 27
       },
-      "title": "After Cosmo Arrow resolves",
+      "title": "In first: supports to your cardinal",
+      "cue": "The first Wave Cannon lasers are about to fire",
+      "rule": "DPS stay behind their corner waymark. Tanks and healers finish the split onto their cardinal, so nobody shares a line from the boss.",
+      "roles": {
+        "MainTank": {
+          "rule": "Go to 11m north, just inside waymark A."
+        },
+        "OffTank": {
+          "rule": "Go to 11m south, just inside waymark C."
+        },
+        "RegenHealer": {
+          "rule": "Go to 11m west, just inside waymark D."
+        },
+        "ShieldHealer": {
+          "rule": "Go to 11m east, just inside waymark B."
+        }
+      },
       "tolerance": 2,
-      "skip": true
+      "skip": false
     },
     {
       "key": {
@@ -210,9 +158,17 @@
         "time": 20,
         "line": 36
       },
-      "title": "Wild charge stack",
-      "cue": "Cosmo Arrow resolves",
-      "rule": "Stand near waymark C, 11m south of the centre.",
+      "title": "Wave Cannon stack south",
+      "cue": "The second set of lasers fires",
+      "rule": "Once your laser is done, everyone lines up south of the boss, near waymark C. The tanks stand in front to take most of the hit.",
+      "roles": {
+        "MainTank": {
+          "rule": "Stand in front of the party, 9m south."
+        },
+        "OffTank": {
+          "rule": "Stand in front of the party, 9m south."
+        }
+      },
       "tolerance": 1.5,
       "skip": false
     },
@@ -222,33 +178,21 @@
         "time": 20.5,
         "line": 28
       },
-      "title": "After Wave Cannon hits you",
-      "cue": "Wave Cannon hits you",
-      "rule": "Each role has its own spot.",
+      "title": "In first: step in for the second lasers",
+      "cue": "The first set of lasers fires",
+      "rule": "Step in on your own line. DPS go to their corner waymark, tanks and healers to 9m on their cardinal.",
       "roles": {
         "MainTank": {
-          "rule": "Go to 9m north of the centre."
+          "rule": "Step in to 9m north, on the line of waymark A."
         },
         "OffTank": {
-          "rule": "Go to 9m south of the centre."
+          "rule": "Step in to 9m south, on the line of waymark C."
         },
         "RegenHealer": {
-          "rule": "Go to 9m west of the centre."
+          "rule": "Step in to 9m west, on the line of waymark D."
         },
         "ShieldHealer": {
-          "rule": "Go to 9m east of the centre."
-        },
-        "MeleeDpsA": {
-          "rule": "Stand on waymark 3."
-        },
-        "MeleeDpsB": {
-          "rule": "Stand on waymark 2."
-        },
-        "PhysRangedDps": {
-          "rule": "Stand on waymark 1."
-        },
-        "CasterDps": {
-          "rule": "Stand on waymark 4."
+          "rule": "Step in to 9m east, on the line of waymark B."
         }
       },
       "tolerance": 2,
@@ -268,14 +212,16 @@
       "CasterDps": "dps4"
     },
     "steps": {
-      "TopP6WaveCannon2Ai@2": 35,
-      "TopP6WaveCannon2Ai@10.5": 42,
-      "TopP6WaveCannon2Ai@16.5": 46,
-      "TopP6WaveCannon2Ai@18.5": 48,
-      "TopP6WaveCannon2Ai@20": 49
+      "TopP6WaveCannon2Ai@2|InFirst=true": 36,
+      "TopP6WaveCannon2Ai@10.5|InFirst=true": 38,
+      "TopP6WaveCannon2Ai@14.5|InFirst=true": 44,
+      "TopP6WaveCannon2Ai@18.5|InFirst=true": 46,
+      "TopP6WaveCannon2Ai@20": 50,
+      "TopP6WaveCannon2Ai@20.5": 48
     },
-    "exampleSeed": 1,
-    "residual": 2.3
+    "exampleSeed": 5,
+    "residual": 2.5,
+    "pages": [34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50]
   },
   "draft": true
 }
