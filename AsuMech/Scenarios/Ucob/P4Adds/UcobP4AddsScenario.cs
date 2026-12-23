@@ -4,8 +4,10 @@ using System.Linq;
 using System.Numerics;
 using AsuMech.Core.Game;
 using AsuMech.Core.Game.Ai;
+using AsuMech.Core.Game.Geometry;
 using AsuMech.Core.Game.Party;
 using AsuMech.Core.SimObjects;
+using AsuMech.Multiplayer;
 using AsuMech.Scenarios.Legacy;
 using static AsuMech.Scenarios.Ucob.UcobConstants;
 using State = AsuMech.Scenarios.Ucob.P4Adds.UcobP4AddsState;
@@ -16,10 +18,11 @@ namespace AsuMech.Scenarios.Ucob.P4Adds;
 // die when a clear killed them, before their second Death Sentence and Megaflare. Each chases
 // whichever tank holds her; the tanks trade them on a fixed clock after the busters.
 // UNVERIFIED: Nael stands still from a quote until its third move.
-public sealed class UcobP4AddsScenario : IScenario
+public sealed class UcobP4AddsScenario : IMultiplayerReplayable
 {
     public string Name => "Adds";
     public IPhase Phase => UcobZone.P4;
+    public bool SupportsMultiplayer => true;
 
     public IReadOnlyList<IScenarioAi> AiStrats => [new UcobP4AddsAi(), new UcobP4AddsTuuflessAi()];
 
@@ -193,6 +196,23 @@ public sealed class UcobP4AddsScenario : IScenario
         liquidHell.Tick(now);
         hatches.Tick();
     }
+
+    public MpMessage? BuildReplayStateMessage()
+        => state is { } s
+            ? new UcobP4AddsAiReplayStateMessage(s.TwintaniaTank, s.NaelQuotes.Select(q => Array.IndexOf(State.QuoteChoices, q)).ToArray(), s.HatchTargets.Select(t => t.ToArray()).ToArray())
+            : null;
+
+    public object? StartReplay(MpMessage message, int aiIndex, PartyRole myRole, SimWorld replayWorld)
+    {
+        if (message is not UcobP4AddsAiReplayStateMessage msg || aiIndex < 0 || aiIndex >= AiStrats.Count) return null;
+        if (State.FromNetworkReplay(msg.TwintaniaTank, msg.Quotes, msg.HatchTargets) is not { } shadowState) return null;
+        ((IScenarioAi<State>)AiStrats[aiIndex]).Run(shadowState, replayWorld);
+        return shadowState;
+    }
+
+    public void RebuildPeerObstacles(ObstacleField obstacles, IReadOnlyDictionary<int, SimEnemy> peerEnemies,
+        IReadOnlyDictionary<int, SimEventObject> peerEventObjects, SimCharacter? localPlayer)
+        => UcobTwisters.AddPeerObstacles(obstacles, peerEventObjects.Values, AddsTwisters.AvoidRadius);
 
     private SimCharacter? TwintaniaTank() => party.Get(TwintaniaHolder(state, world.Events.Elapsed));
 

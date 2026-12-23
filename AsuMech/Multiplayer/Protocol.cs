@@ -69,6 +69,7 @@ namespace AsuMech.Multiplayer;
 [JsonDerivedType(typeof(UmadP1TeleTrouncingAiReplayStateMessage), "umadP1TeleTrouncingAiReplayState")]
 [JsonDerivedType(typeof(UmadP5FloodAiReplayStateMessage), "umadP5FloodAiReplayState")]
 [JsonDerivedType(typeof(UcobP5ExaflaresAiReplayStateMessage), "ucobP5ExaflaresAiReplayState")]
+[JsonDerivedType(typeof(UcobP1TwintaniaAiReplayStateMessage), "ucobP1TwintaniaAiReplayState")]
 [JsonDerivedType(typeof(UcobP3SeventhUmbralEraAiReplayStateMessage), "ucobP3SeventhUmbralEraAiReplayState")]
 [JsonDerivedType(typeof(UcobP3QuickmarchAiReplayStateMessage), "ucobP3QuickmarchAiReplayState")]
 [JsonDerivedType(typeof(UcobP3BlackfireAiReplayStateMessage), "ucobP3BlackfireAiReplayState")]
@@ -76,6 +77,7 @@ namespace AsuMech.Multiplayer;
 [JsonDerivedType(typeof(UcobP3HeavensfallAiReplayStateMessage), "ucobP3HeavensfallAiReplayState")]
 [JsonDerivedType(typeof(UcobP3TenstrikeAiReplayStateMessage), "ucobP3TenstrikeAiReplayState")]
 [JsonDerivedType(typeof(UcobP3GrandOctetAiReplayStateMessage), "ucobP3GrandOctetAiReplayState")]
+[JsonDerivedType(typeof(UcobP4AddsAiReplayStateMessage), "ucobP4AddsAiReplayState")]
 [JsonDerivedType(typeof(UcobP5GoldenBahamutAiReplayStateMessage), "ucobP5GoldenBahamutAiReplayState")]
 [JsonDerivedType(typeof(UmadP5CelestriadAiReplayStateMessage), "umadP5CelestriadAiReplayState")]
 [JsonDerivedType(typeof(UltimateSuppressionAiReplayStateMessage), "ultimateSuppressionAiReplayState")]
@@ -321,6 +323,10 @@ public sealed record UmadP5FloodAiReplayStateMessage(
 public sealed record UcobP5ExaflaresAiReplayStateMessage(
     float DirectionRadians, float[] LaneOrder) : MpMessage, IScenarioReplayStateMessage;
 
+// The subset UcobP1TwintaniaAi reads; HatchTargets: one set per Generate.
+public sealed record UcobP1TwintaniaAiReplayStateMessage(
+    PartyRole FirstFireballTarget, PartyRole[][] HatchTargets, PartyRole LiquidHellTarget) : MpMessage, IScenarioReplayStateMessage;
+
 // Nothing is rolled: it only starts a bot peer's strat.
 public sealed record UcobP3SeventhUmbralEraAiReplayStateMessage : MpMessage, IScenarioReplayStateMessage;
 
@@ -346,6 +352,9 @@ public sealed record UcobP3TenstrikeAiReplayStateMessage(PartyRole[] HatchTarget
 public sealed record UcobP3GrandOctetAiReplayStateMessage(
     int BahamutSlot, int NaelSlot, int TwintaniaSlot, PartyRole TwintaniaTarget, PartyRole[] StackTargets,
     PartyRole[] TwisterTargets) : MpMessage, IScenarioReplayStateMessage;
+
+// The subset UcobP4AddsAi reads; Quotes: indices into UcobP4AddsState.QuoteChoices.
+public sealed record UcobP4AddsAiReplayStateMessage(PartyRole TwintaniaTank, int[] Quotes, PartyRole[][] HatchTargets) : MpMessage, IScenarioReplayStateMessage;
 
 // The subset UcobP5GoldenBahamutAi reads: each Exaflare set as in UcobP5ExaflaresAiReplayStateMessage.
 public sealed record UcobP5GoldenBahamutAiReplayStateMessage(

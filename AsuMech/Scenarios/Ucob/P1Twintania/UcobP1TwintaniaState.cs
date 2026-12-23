@@ -44,6 +44,23 @@ public sealed class UcobP1TwintaniaState
         LiquidHellTarget = overrides.LiquidHellTarget ?? rng.NextObj(Enum.GetValues<PartyRole>());
     }
 
+    private UcobP1TwintaniaState(PartyRole firstFireballTarget, IReadOnlyList<IReadOnlyList<PartyRole>> hatchTargets, PartyRole liquidHellTarget)
+    {
+        TwisterTargets = [];
+        FireballTargets = [firstFireballTarget];
+        HatchTargets = hatchTargets;
+        LiquidHellTarget = liquidHellTarget;
+    }
+
+    public static UcobP1TwintaniaState? FromNetworkReplay(PartyRole firstFireballTarget, PartyRole[]?[]? hatchTargets, PartyRole liquidHellTarget)
+    {
+        if (!Enum.IsDefined(firstFireballTarget) || !Enum.IsDefined(liquidHellTarget)) return null;
+        if (hatchTargets is null || hatchTargets.Length != HatchCounts.Length) return null;
+        for (var set = 0; set < HatchCounts.Length; set++)
+            if (!UcobReplay.AreDistinct(hatchTargets[set], HatchCounts[set]) || !hatchTargets[set]!.All(Dps.Contains)) return null;
+        return new(firstFireballTarget, hatchTargets!, liquidHellTarget);
+    }
+
     private static IReadOnlyList<PartyRole> RollHatch(Rng rng, int count, PartyRole? include)
     {
         var pool = rng.Shuffle(Dps).Where(r => r != include).ToList();

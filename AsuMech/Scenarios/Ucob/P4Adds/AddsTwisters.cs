@@ -21,7 +21,7 @@ public sealed class AddsTwisters(SimWorld world, UcobHelperPool helpers)
     public const float Fades = 5.56f;
     private const float Gone = 6.62f;
     // Bots steer this far around an armed twister.
-    private const float AvoidRadius = TriggerRadius + 0.6f;
+    public const float AvoidRadius = TriggerRadius + 0.6f;
 
     private sealed class Twister(Vector2 at, SimEventObject? eobj, CircleObstacle obstacle, float armsAt, float fadesAt)
     {

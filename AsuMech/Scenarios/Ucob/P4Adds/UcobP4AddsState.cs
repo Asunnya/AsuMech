@@ -57,6 +57,23 @@ public sealed class UcobP4AddsState
         BeamTargets = overrides.BeamTargets.Select(pin => (pin, rolled: rng.NextObj(roles))).Select(r => r.pin ?? r.rolled).ToList();
     }
 
+    private UcobP4AddsState(PartyRole twintaniaTank, IReadOnlyList<NaelTripleQuote> naelQuotes, IReadOnlyList<IReadOnlyList<PartyRole>> hatchTargets)
+    {
+        TwintaniaTank = twintaniaTank;
+        NaelQuotes = naelQuotes;
+        HatchTargets = hatchTargets;
+        TwisterTargets = [];
+        RavenDiveTargets = BeamTargets = [];
+    }
+
+    // quotes: indices into QuoteChoices.
+    public static UcobP4AddsState? FromNetworkReplay(PartyRole twintaniaTank, int[]? quotes, PartyRole[]?[]? hatchTargets)
+    {
+        if (!twintaniaTank.IsTank() || quotes is not { Length: Quotes } || quotes.Any(q => q < 0 || q >= QuoteChoices.Length)) return null;
+        if (hatchTargets is not { Length: Generates } || hatchTargets.Any(t => !UcobReplay.AreDistinct(t, HatchCount) || !t!.All(Dps.Contains))) return null;
+        return new(twintaniaTank, quotes.Select(q => QuoteChoices[q]).ToList(), hatchTargets!);
+    }
+
     public PartyRole NaelTank => TwintaniaTank == MainTank ? OffTank : MainTank;
 
     private static IReadOnlyList<PartyRole> RollHatch(Rng rng, PartyRole? include)
