@@ -478,7 +478,7 @@ public sealed record TopP3IntermissionAiReplayStateMessage(PartyRole[] Debuffs, 
 
 // The whole state surface; tower layouts travel as parallel arrays, one entry per patch.
 public sealed record TopP3HelloWorldAiReplayStateMessage(
-    PartyRole[] Pairs, bool DefamationIsRed, bool[] Intercardinal, int[] RedStart) : MpMessage, IScenarioReplayStateMessage;
+    PartyRole[] Pairs, bool DefamationIsRed, bool[] Intercardinal, int[] RedStart, int BotSeed) : MpMessage, IScenarioReplayStateMessage;
 
 // The whole state surface; the three Wave Cannons' stack targets travel flattened, two per set.
 public sealed record TopP4BlueScreenAiReplayStateMessage(PartyRole[] StackTargets) : MpMessage, IScenarioReplayStateMessage;

@@ -91,7 +91,7 @@ public sealed class TopP3HelloWorldAi(TopP3HelloWorldAi.Layout layout) : IScenar
     {
         state = s;
         world = w;
-        noise = w.Stream("top-p3-hello-world-ai");
+        noise = new Rng(state.BotSeed);
         ai = new AiManager(world);
         routes.Clear();
         foreach (var meeting in meetings) meeting.Clear();
@@ -375,7 +375,7 @@ public sealed class TopP3HelloWorldAi(TopP3HelloWorldAi.Layout layout) : IScenar
         var partner = Members(HelloWorldRole.Local, patch).FirstOrDefault(role => role != local);
         var oldRots = Members(HelloWorldRole.Stack, patch).Concat(Members(HelloWorldRole.Defamation, patch)).ToList();
         var clearOnce = false;
-        Vector2? heading = null;
+        var (apart, heading) = (false, (Vector2?)null);
         void Look()
         {
             if (!IsAlive(local)) return;
@@ -393,16 +393,16 @@ public sealed class TopP3HelloWorldAi(TopP3HelloWorldAi.Layout layout) : IScenar
                 return;
             }
             var here = Live(local);
-            if (heading is not { } target)
+            if (heading is not { } target || apart && !WaitsOutTheFirstRots(partner, patch))
             {
-                var candidates = new[] { TopCompass.Point(DefamationSpot, spots.First), TopCompass.Point(DefamationSpot, spots.Second) };
+                var candidates = CloseSpots(spots, apart = heading is null && WaitsOutTheFirstRots(partner, patch));
                 heading = OwnSpotOfTheTwo(local, Members(HelloWorldRole.Local, patch), candidates)
                           ?? candidates.MinBy(candidate => Vector2.Distance(candidate, here));
                 GoNow(local, [heading.Value], 0f, at, line);
             }
             else if (world.Party.Get(local) is not { } self || !self.HasStatus(StatusId.HWLocalTether))
                 return;
-            else if (Vector2.Distance(here, target) < 0.5f && Vector2.Distance(here, Live(partner)) > Geometry.HwTetherBreakDistance - 0.5f
+            else if (!apart && Vector2.Distance(here, target) < 0.5f && Vector2.Distance(here, Live(partner)) > Geometry.HwTetherBreakDistance - 0.5f
                      && CloserToThePartner(here, Live(partner), StillTicking(oldRots)) is { } closer)
             {
                 heading = closer;
@@ -496,7 +496,7 @@ public sealed class TopP3HelloWorldAi(TopP3HelloWorldAi.Layout layout) : IScenar
             fires.Add(world.Events.Elapsed + delay);
             world.Events.Add(delay, () =>
             {
-                if (routes[role] == route) ai.Move(PromptMoveDelay, () => AiMove.Single(role, waypoint), jitter: jitter, at: at + PromptMoveDelay, line: line);
+                if (routes[role] == route) ai.Move(PromptMoveDelay, () => AiMove.Single(role, waypoint), jitter: jitter, at: at + PromptMoveDelay, live: true, line: line);
             });
             delay += Vector2.Distance(from, waypoint) / AiManager.RunSpeed + 0.05f;
             from = waypoint;
@@ -710,5 +710,17 @@ public sealed class TopP3HelloWorldAi(TopP3HelloWorldAi.Layout layout) : IScenar
         var turn = TopCompass.Turn(start, bearing);
         var steps = Math.Max(1, (int)MathF.Ceiling(MathF.Abs(turn) / 30f));
         return [TopCompass.Point(ring, start), .. Enumerable.Range(1, steps).Select(i => TopCompass.Point(ring, start + turn * i / steps)), TopCompass.Point(spot, bearing)];
+    }
+
+    private const float FirstRotsGoneOff = 38.2f;
+    private const float TooFarToBreak = 5.5f;
+
+    private bool WaitsOutTheFirstRots(PartyRole partner, int patch)
+        => patch == 0 && world.Events.Elapsed < FirstRotsGoneOff && world.Party.Get(partner) is SimNetworkPuppet { BotDriven: true };
+
+    private static Vector2[] CloseSpots((float First, float Second) spots, bool apart)
+    {
+        var wider = apart ? TooFarToBreak : 0f;
+        return [TopCompass.Point(DefamationSpot, spots.First - wider), TopCompass.Point(DefamationSpot, spots.Second + wider)];
     }
 }

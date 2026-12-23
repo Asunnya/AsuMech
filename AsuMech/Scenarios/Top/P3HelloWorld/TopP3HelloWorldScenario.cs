@@ -22,6 +22,9 @@ public sealed class TopP3HelloWorldScenario : IMultiplayerReplayable
     private readonly HashSet<SimTether> resolvedTethers = [];
     public string Name => "Hello World";
     public IPhase Phase => TopZone.P3;
+    public bool SupportsMultiplayer => true;
+    // The strat reads everyone's rots, debuggers and tethers.
+    public bool MirrorsHostStatuses => true;
     public float BgmSecondsAtStart => 21.29f + (world is { Continued: true } ? LeadInSkippedWhenContinued : 0f);
     public void DrawSettings() => settingsWindow.Draw();
     public bool HasPerPlayerSettings => true;
@@ -250,7 +253,7 @@ public sealed class TopP3HelloWorldScenario : IMultiplayerReplayable
     // The loop needs every player for every patch.
     private void WipeForADeath(PartyRole role, string cause, uint? actionId, ushort? statusId)
     {
-        if (wiped || Plugin.Game is not { } game || game.ActiveScenario != this) return;
+        if (wiped || Plugin.Game is not { } game || game.ActiveScenario != this || game.Mode == SessionMode.Peer) return;
         var now = world.Events.Elapsed;
         if (now < LoopStarts || now > LoopEnds) return;
         Wipe($"{role} died ({cause}), and the loop can't go on without them");
@@ -694,13 +697,13 @@ public sealed class TopP3HelloWorldScenario : IMultiplayerReplayable
     public MpMessage? BuildReplayStateMessage()
         => LastState is { } s ? new TopP3HelloWorldAiReplayStateMessage(
             s.Pairs.List, s.DefamationColor == RotColor.Red,
-            s.Towers.Select(towers => towers.Intercardinal).ToArray(), s.Towers.Select(towers => towers.RedStart).ToArray())
+            s.Towers.Select(towers => towers.Intercardinal).ToArray(), s.Towers.Select(towers => towers.RedStart).ToArray(), s.BotSeed)
         : null;
 
     public object? StartReplay(MpMessage message, int aiIndex, PartyRole myRole, SimWorld replayWorld)
     {
         if (message is not TopP3HelloWorldAiReplayStateMessage msg) return null;
-        if (TopP3HelloWorldState.FromNetworkReplay(replayWorld.Party, msg.Pairs, msg.DefamationIsRed, msg.Intercardinal, msg.RedStart) is not { } shadowState)
+        if (TopP3HelloWorldState.FromNetworkReplay(replayWorld.Party, msg.Pairs, msg.DefamationIsRed, msg.Intercardinal, msg.RedStart, msg.BotSeed) is not { } shadowState)
             return null;
         ((IScenarioAi<TopP3HelloWorldState>)AiStrats[aiIndex]).Run(shadowState, replayWorld);
         return shadowState;
