@@ -5,16 +5,18 @@ using AsuMech.Core.Game;
 using AsuMech.Core.Game.Ai;
 using AsuMech.Core.Game.Party;
 using AsuMech.Core.SimObjects;
+using AsuMech.Multiplayer;
 using static AsuMech.Scenarios.Fru.FruConstants;
 using Actions = AsuMech.Scenarios.Fru.FruActions;
 
 namespace AsuMech.Scenarios.Fru.P5PandorasBox;
 
 // A tank LB3 check: the raidwide kills everyone the LB3's status doesn't cover.
-public sealed class FruP5PandorasBoxScenario : IScenario
+public sealed class FruP5PandorasBoxScenario : IMultiplayerReplayable
 {
     public string Name => "Pandora's Box";
     public IPhase Phase => FruZone.P5;
+    public bool SupportsMultiplayer => true;
     public float BgmSecondsAtStart => 110.75f;
 
     public IReadOnlyList<IScenarioAi> AiStrats => [new FruP5PandorasBoxAi()];
@@ -28,12 +30,13 @@ public sealed class FruP5PandorasBoxScenario : IScenario
     private const float CarriedOnDelay = 2.2f;
 
     private SimWorld world = null!;
+    private FruP5PandorasBoxState state = null!;
     private SimEnemy? pandora;
 
     public void Run(SimWorld worldParam, int? selectedAi)
     {
         world = worldParam;
-        var state = new FruP5PandorasBoxState(world.Rng, settingsWindow.Overrides);
+        state = new FruP5PandorasBoxState(world.Rng, settingsWindow.Overrides);
         if (selectedAi is { } idx && idx < AiStrats.Count)
             ((IScenarioAi<FruP5PandorasBoxState>)AiStrats[idx]).Run(state, world);
 
@@ -58,5 +61,17 @@ public sealed class FruP5PandorasBoxScenario : IScenario
             EnemyList: EnemyListMode.Always,
             Placement: new Placement(Vector3.Zero, MathF.PI),
             LayoutId: LayoutId.PandoraP5));
+    }
+
+    public MpMessage? BuildReplayStateMessage()
+        => state is { } s ? new FruP5PandorasBoxAiReplayStateMessage(s.LimitBreakTank) : null;
+
+    public object? StartReplay(MpMessage message, int aiIndex, PartyRole myRole, SimWorld replayWorld)
+    {
+        if (message is not FruP5PandorasBoxAiReplayStateMessage msg || aiIndex < 0 || aiIndex >= AiStrats.Count) return null;
+        var shadowState = FruP5PandorasBoxState.FromNetworkReplay(msg.LimitBreakTank);
+        if (shadowState == null) return null;
+        ((IScenarioAi<FruP5PandorasBoxState>)AiStrats[aiIndex]).Run(shadowState, replayWorld);
+        return shadowState;
     }
 }

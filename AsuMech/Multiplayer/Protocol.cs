@@ -79,6 +79,7 @@ namespace AsuMech.Multiplayer;
 [JsonDerivedType(typeof(FruP5FulgentBladeAiReplayStateMessage), "fruP5FulgentBladeAiReplayState")]
 [JsonDerivedType(typeof(FruP5ParadiseRegainedAiReplayStateMessage), "fruP5ParadiseRegainedAiReplayState")]
 [JsonDerivedType(typeof(FruNoRollsAiReplayStateMessage), "fruNoRollsAiReplayState")]
+[JsonDerivedType(typeof(FruP5PandorasBoxAiReplayStateMessage), "fruP5PandorasBoxAiReplayState")]
 [JsonDerivedType(typeof(FruP1UtopianSkyAiReplayStateMessage), "fruP1UtopianSkyAiReplayState")]
 [JsonDerivedType(typeof(FruP1TurnOfTheHeavensAiReplayStateMessage), "fruP1TurnOfTheHeavensAiReplayState")]
 [JsonDerivedType(typeof(FruP1FallOfFaithAiReplayStateMessage), "fruP1FallOfFaithAiReplayState")]
@@ -451,6 +452,9 @@ public sealed record FruP5ParadiseRegainedAiReplayStateMessage(int Rotation, boo
 
 // For FRU's parts whose strats read no roll: only starts the peer's bot.
 public sealed record FruNoRollsAiReplayStateMessage : MpMessage, IScenarioReplayStateMessage;
+
+// The whole FruP5PandorasBoxState roll.
+public sealed record FruP5PandorasBoxAiReplayStateMessage(PartyRole LimitBreakTank) : MpMessage, IScenarioReplayStateMessage;
 
 // The subset FruP1UtopianSkyAi reads; ActiveImages are octants, one per unsafe axis.
 public sealed record FruP1UtopianSkyAiReplayStateMessage(
