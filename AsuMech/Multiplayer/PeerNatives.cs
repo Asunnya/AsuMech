@@ -157,9 +157,10 @@ internal sealed class PeerNatives
         public void ActorControl(uint category, uint arg1 = 0, uint arg2 = 0, uint arg3 = 0, uint arg4 = 0, uint arg5 = 0, uint arg6 = 0, uint arg7 = 0, uint arg8 = 0) { }
         public void SetState(ushort state) { }
         public ushort SharedTimelineState => inner.SharedTimelineState;
-        public void UpdateSharedTimelineState(ushort from, ushort to) { }
-        public void ForceSharedGroupActive() { }
-        public void DeactivateSharedGroup() { }
+        // Holding the SharedGroup and putting it back on the way out are this client's own, off the spawn's config.
+        public void UpdateSharedTimelineState(ushort from, ushort to) => inner.UpdateSharedTimelineState(from, to);
+        public void ForceSharedGroupActive() => inner.ForceSharedGroupActive();
+        public void DeactivateSharedGroup() => inner.DeactivateSharedGroup();
         public void Despawn() { }
     }
 

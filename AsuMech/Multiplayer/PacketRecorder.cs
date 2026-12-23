@@ -306,7 +306,8 @@ internal sealed class PacketRecorder
             spawned.Add(obj.EntityId);
             Add(new SpawnObjPacket(obj.EntityId, config.EObjId, config.ObjectIndex, config.TargetableStatus, config.Hidden, config.EntityId,
                 config.LayoutId, (uint)config.EventId, ActorOf(config.OwnerId), config.GimmickId, config.Radius, config.FateId, config.EventState,
-                config.Arg2, config.TimelineState, placement.Position.X, placement.Position.Y, placement.Position.Z, placement.Rotation));
+                config.Arg2, config.TimelineState, placement.Position.X, placement.Position.Y, placement.Position.Z, placement.Rotation,
+                config.ForceSharedGroupActive, config.RestoreStateOnDespawn));
         }
         return new RecordingEventObject(obj, this);
     }
@@ -317,6 +318,11 @@ internal sealed class PacketRecorder
         if (!Recording || !spawned.Contains(entityId) || Rule(PacketRules.Controls, category, "ActorControl") is not { } rule) return;
         var (sent, index, argActor) = WithEntityArg(args, rule.ActorArg);
         Add(new ControlPacket(entityId, category, sent, index, argActor));
+    }
+
+    private void RecordObjectState(IEventObjectProxy obj, ushort state, ushort? from = null)
+    {
+        if (spawned.Contains(obj.EntityId)) Add(new ObjStatePacket(obj.EntityId, state, from));
     }
 
     private void RecordWorld(GamePacket packet) => Add(packet);
@@ -478,9 +484,20 @@ internal sealed class PacketRecorder
             inner.ActorControl(category, arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8);
         }
 
-        public void SetState(ushort state) => inner.SetState(state);
+        public void SetState(ushort state)
+        {
+            recorder.RecordObjectState(inner, state);
+            inner.SetState(state);
+        }
+
         public ushort SharedTimelineState => inner.SharedTimelineState;
-        public void UpdateSharedTimelineState(ushort from, ushort to) => inner.UpdateSharedTimelineState(from, to);
+
+        public void UpdateSharedTimelineState(ushort from, ushort to)
+        {
+            recorder.RecordObjectState(inner, to, from);
+            inner.UpdateSharedTimelineState(from, to);
+        }
+
         public void ForceSharedGroupActive() => inner.ForceSharedGroupActive();
         public void DeactivateSharedGroup() => inner.DeactivateSharedGroup();
 
