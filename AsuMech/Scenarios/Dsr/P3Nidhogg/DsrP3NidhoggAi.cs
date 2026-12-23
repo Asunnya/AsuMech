@@ -72,35 +72,38 @@ public sealed class DsrP3NidhoggAi(DsrP3NidhoggAi.Layout layout = DsrP3NidhoggAi
         ai.Move(23.5f, () => AiMove.Create(ClaimDiveSpotsByNumber()).NaturalOrder(), jitter: 0f);
         ai.Move(30.5f, () => AiMove.Create(DiveSpotsAndNorthStack(1)).NaturalOrder(), jitter: 0f);
         world.Events.Add(36.7f, () => FaceArrows(1));
-        ai.Move(37.5f, () => AiMove.Create(WaitOnTowerBearingsForFirstWheel(0, 1)).NaturalOrder(), jitter: 0f, sprint: true);
-        ai.Move(41.4f, () => AiMove.Create(SoakDiveTowers(1, 0)).NaturalOrder(), jitter: 0f, sprint: true);
-        ai.Move(44.2f, () => AiMove.Create(BaitGeirskoguls(1)).NaturalOrder(), jitter: 0f, sprint: true);
+        MoveLive(ai, 37.5f, () => WaitOnTowerBearingsForFirstWheel(0, 1), sprint: true);
+        MoveLive(ai, 41.4f, () => SoakDiveTowers(1, 0), sprint: true);
+        MoveLive(ai, 44.2f, () => BaitGeirskoguls(1), sprint: true);
         ai.Move(44.2f, () => AiMove.Create(EvenDiveSpots()).NaturalOrder(), jitter: 0f, sprint: true);
         world.Events.Add(46.7f, () => FaceArrows(2));
-        ai.Move(47.45f, () => AiMove.Create(BaitersToNorthStack(1)).NaturalOrder(), jitter: 0f, sprint: true);
+        MoveLive(ai, 47.45f, () => BaitersToNorthStack(1), sprint: true);
 
         ai.Move(47.5f, () => AiMove.Create(EvenDiversToNorthStack()).NaturalOrder(), jitter: 0f, sprint: true);
-        ai.Move(47.5f, () => AiMove.Create(SoakDiveTowers(2, null)).NaturalOrder(), jitter: 0f, sprint: true);
-        ai.Move(53.95f, () => AiMove.Create(BaitGeirskoguls(2)).NaturalOrder(), jitter: 0f, sprint: true);
+        MoveLive(ai, 47.5f, () => SoakDiveTowers(2, null), sprint: true);
+        MoveLive(ai, 53.95f, () => BaitGeirskoguls(2), sprint: true);
         ai.Move(53.95f, () => AiMove.Create(OddDiveSpots(3)).NaturalOrder(), jitter: 0f, sprint: true);
         world.Events.Add(57.7f, () => FaceArrows(3));
-        ai.Move(56.6f, () => AiMove.Create(BaitersToNorthStack(2)).NaturalOrder(), jitter: 0f, sprint: true);
+        MoveLive(ai, 56.6f, () => BaitersToNorthStack(2), sprint: true);
 
-        ai.Move(59.1f, () => AiMove.Create(WaitOnTowerBearingsForFirstWheel(1, 3)).NaturalOrder(), jitter: 0f, sprint: true);
-        ai.Move(62.5f, () => AiMove.Create(SoakDiveTowers(3, 1)).NaturalOrder(), jitter: 0f, sprint: true);
-        ai.Move(65.6f, () => AiMove.Create(BaitGeirskoguls(3)).NaturalOrder(), jitter: 0f, sprint: true);
+        MoveLive(ai, 59.1f, () => WaitOnTowerBearingsForFirstWheel(1, 3), sprint: true);
+        MoveLive(ai, 62.5f, () => SoakDiveTowers(3, 1), sprint: true);
+        MoveLive(ai, 65.6f, () => BaitGeirskoguls(3), sprint: true);
         ai.Move(67.6f, () => AiMove.Create(EveryoneButMainTankNorthWest()).NaturalOrder(), jitter: 0f, sprint: true);
         ai.Move(72.5f, () => AiMove.Create(MainTankNorthPartySouth()).NaturalOrder(), sprint: true);
 
         ai.Move(74.3f, () => AiMove.Create(MainTankStepsOutOfDrachenlance()).NaturalOrder(), jitter: 0f, sprint: true);
         ai.Move(77.8f, () => AiMove.Create(SoakFourTowers()).NaturalOrder(), jitter: 0f, sprint: true);
         ai.Move(84.2f, () => AiMove.Create(BaitFourTowerGeirskoguls()).NaturalOrder(), jitter: 0f, sprint: true);
-        ai.Move(86.8f, () => AiMove.Create(CollapseEastOrWestAndTanksIntercept()).NaturalOrder(), jitter: 0f, sprint: true);
+        MoveLive(ai, 86.8f, () => CollapseEastOrWestAndTanksIntercept(), sprint: true);
         foreach (var at in new[] { 87.6f, 88.6f, 89.6f })
-            ai.Move(at, () => AiMove.Create(TanksHoldTheirSoulTetherAndTheIdleOneTakesTheFree()).NaturalOrder(), jitter: 0f, sprint: true);
+            MoveLive(ai, at, () => TanksHoldTheirSoulTetherAndTheIdleOneTakesTheFree(), sprint: true);
         ai.Move(91.3f, () => AiMove.Create(MainTankSouthPartyNorth()).NaturalOrder(), sprint: true);
         ai.Move(110.5f, () => AiMove.Create(Stacked(NorthStack)).NaturalOrder(), sprint: true);
     }
+
+    private void MoveLive(AiManager ai, float at, Func<Vector2?[]> spots, bool sprint = false, [System.Runtime.CompilerServices.CallerFilePath] string file = "", [System.Runtime.CompilerServices.CallerLineNumber] int line = 0) =>
+        ai.Move(at, () => state.LivePlan.Decide(at, () => AiMove.Create(spots()).NaturalOrder(), sprint), jitter: 0f, sprint: sprint, file: file, line: line);
 
     private static Vector2?[] MainTankStepsOutOfDrachenlance()
     {
@@ -180,7 +183,7 @@ public sealed class DsrP3NidhoggAi(DsrP3NidhoggAi.Layout layout = DsrP3NidhoggAi
     {
         foreach (var role in state.Line(line).Where(r => state.Arrows[r] != DiveArrow.Circle))
             if (world.Party.Get(role) is { } member && world.Party.IsBotDriven(member))
-                member.SetRotation(ArrowsFaceWest ? FacingWest : FacingEast);
+                member.TurnTo(ArrowsFaceWest ? FacingWest : FacingEast);
     }
 
     private IEnumerable<(PartyRole Role, Vector3 Spot)> TowerSoakers(int line)

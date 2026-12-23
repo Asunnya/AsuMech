@@ -6,6 +6,7 @@ using AsuMech.Core.Native.Interfaces;
 using AsuMech.Core.SimObjects;
 using AsuMech.Scenarios.Dsr.P1Knights;
 using AsuMech.Scenarios.Dsr.P2Thordan;
+using AsuMech.Scenarios.Dsr.P3Nidhogg;
 using AsuMech.Scenarios.Fru.P3UltimateRelativity;
 using AsuMech.Scenarios.Fru.P4CrystallizeTime;
 using AsuMech.Scenarios.Tea.P3AlexanderPrime;
@@ -89,6 +90,7 @@ namespace AsuMech.Multiplayer;
 [JsonDerivedType(typeof(TeaP4PerfectAlexanderAiReplayStateMessage), "teaP4PerfectAlexanderAiReplayState")]
 [JsonDerivedType(typeof(DsrP1KnightsAiReplayStateMessage), "dsrP1KnightsAiReplayState")]
 [JsonDerivedType(typeof(DsrP2ThordanAiReplayStateMessage), "dsrP2ThordanAiReplayState")]
+[JsonDerivedType(typeof(DsrP3NidhoggAiReplayStateMessage), "dsrP3NidhoggAiReplayState")]
 [JsonDerivedType(typeof(TopP5DeltaBeyondDefenseUpdateMessage), "topP5DeltaBeyondDefenseUpdate")]
 [JsonDerivedType(typeof(TopP5OmegaHelloWorld2UpdateMessage), "topP5OmegaHelloWorld2Update")]
 [JsonDerivedType(typeof(FruP4CrystallizeTimeDragonPuddlesUpdateMessage), "fruP4CrystallizeTimeDragonPuddlesUpdate")]
@@ -381,6 +383,11 @@ public sealed record DsrP2ThordanAiReplayStateMessage(
     float SanctityThordanBearing, float EyeBearing, PartyRole FirstPlungeTarget, PartyRole SecondPlungeTarget,
     PartyRole[] MeteorTargets, float[] FirstTowerBearings, float[] FirstTowerRadii, bool[] BroadSwingRightFirst)
     : MpMessage, IScenarioReplayStateMessage;
+
+// The subset DsrP3NidhoggAi reads; Lines and Arrows are indexed by PartyRole. The steps read off
+// where the dives' towers land follow in LivePlanUpdateMessage.
+public sealed record DsrP3NidhoggAiReplayStateMessage(
+    int[] Lines, DiveArrow[] Arrows, bool[] LashFirst, int[] TowerSoakers) : MpMessage, IScenarioReplayStateMessage;
 
 // InFirst is TopP6WaveCannon2Ai's entire read set.
 public sealed record TopP6WaveCannon2AiReplayStateMessage(bool InFirst) : MpMessage, IScenarioReplayStateMessage;

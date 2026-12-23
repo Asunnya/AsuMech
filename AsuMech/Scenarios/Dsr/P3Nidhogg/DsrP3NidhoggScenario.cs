@@ -6,6 +6,7 @@ using AsuMech.Core.Game;
 using AsuMech.Core.Game.Ai;
 using AsuMech.Core.Game.Party;
 using AsuMech.Core.SimObjects;
+using AsuMech.Multiplayer;
 using FFXIVClientStructs.FFXIV.Client.Game;
 using FFXIVClientStructs.FFXIV.Client.Game.Object;
 using AsuMech.Scenarios.Legacy;
@@ -15,10 +16,11 @@ namespace AsuMech.Scenarios.Dsr.P3Nidhogg;
 
 // From Nidhogg's arrival through Dive from Grace and Darkdragon Dive to the enrage. Nidhogg's HP
 // is not simulated: the run ends before Revenge of the Horde lands.
-public sealed class DsrP3NidhoggScenario : IScenario
+public sealed class DsrP3NidhoggScenario : IMultiplayerReplayable
 {
     public string Name => "Nidhogg";
     public IPhase Phase => DsrZone.Nidhogg;
+    public bool SupportsMultiplayer => true;
 
     public IReadOnlyList<IScenarioAi> AiStrats =>
         [new DsrP3NidhoggAi(DsrP3NidhoggAi.Layout.Naur), new DsrP3NidhoggAi(DsrP3NidhoggAi.Layout.Lpdu), new DsrP3NidhoggAi(DsrP3NidhoggAi.Layout.Oce)];
@@ -26,6 +28,8 @@ public sealed class DsrP3NidhoggScenario : IScenario
     private readonly DsrP3NidhoggSettingsWindow settingsWindow = new();
     public object SettingsOverrides => settingsWindow.Overrides;
     public void DrawSettings() => settingsWindow.Draw();
+    public void DrawPerPlayerSettings() => settingsWindow.DrawPerPlayer();
+    public IReadOnlyList<string> SettingsConflicts => settingsWindow.Overrides.Validate().Problems;
 
     private const uint NidhoggMaxHp = 10000000;
     // UNVERIFIED: Nidhogg's hitbox.
@@ -594,4 +598,27 @@ public sealed class DsrP3NidhoggScenario : IScenario
     private static float RotationTowards(Vector3 from, Vector3 to) => MathF.Atan2(to.X - from.X, to.Z - from.Z);
 
     private static float FlatDistance(Vector3 a, Vector3 b) => Vector2.Distance(new Vector2(a.X, a.Z), new Vector2(b.X, b.Z));
+
+    public MpMessage? BuildReplayStateMessage()
+        => state is { } s
+            ? new DsrP3NidhoggAiReplayStateMessage(Enum.GetValues<PartyRole>().Select(r => s.Lines[r]).ToArray(),
+                Enum.GetValues<PartyRole>().Select(r => s.Arrows[r]).ToArray(), s.LashFirst.ToArray(), s.TowerSoakers.ToArray())
+            : null;
+
+    public byte[]? BuildSpawnTemplate(uint baseId, uint nameId, uint maxHp) => DsrNpcSpawn.Build(baseId, nameId, maxHp);
+
+    public object? StartReplay(MpMessage message, int aiIndex, PartyRole myRole, SimWorld replayWorld)
+    {
+        if (message is not DsrP3NidhoggAiReplayStateMessage msg || aiIndex < 0 || aiIndex >= AiStrats.Count) return null;
+        if (DsrP3NidhoggState.FromNetworkReplay(msg.Lines, msg.Arrows, msg.LashFirst, msg.TowerSoakers) is not { } shadowState) return null;
+        ((IScenarioAi<DsrP3NidhoggState>)AiStrats[aiIndex]).Run(shadowState, replayWorld);
+        return shadowState;
+    }
+
+    public MpMessage? BuildMidRunUpdateMessage() => state?.LivePlan.TakeUpdate();
+
+    public void ApplyMidRunUpdate(object shadowState, MpMessage message)
+    {
+        if (shadowState is DsrP3NidhoggState shadow && message is LivePlanUpdateMessage update) shadow.LivePlan.Apply(update, Plugin.Game.World, jitter: 0f);
+    }
 }
