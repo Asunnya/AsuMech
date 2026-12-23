@@ -20,25 +20,25 @@
       },
       "title": "After Brilliant Dynamis on you",
       "cue": "Brilliant Dynamis on you",
-      "rule": "Stand on waymark 1.",
+      "rule": "Middle cross first: stand about 8m from the centre toward waymark 1, just outside the cross. Outer lines first: stand on waymark 1, just inside them.",
       "roles": {
         "OffTank": {
-          "rule": "Stand on waymark 3."
+          "rule": "Middle cross first: stand about 8m from the centre toward waymark 3, just outside the cross. Outer lines first: stand on waymark 3, just inside them."
         },
         "RegenHealer": {
-          "rule": "Stand on waymark 4."
+          "rule": "Middle cross first: stand about 8m from the centre toward waymark 4, just outside the cross. Outer lines first: stand on waymark 4, just inside them."
         },
         "ShieldHealer": {
-          "rule": "Stand on waymark 2."
+          "rule": "Middle cross first: stand about 8m from the centre toward waymark 2, just outside the cross. Outer lines first: stand on waymark 2, just inside them."
         },
         "MeleeDpsA": {
-          "rule": "Stand on waymark 3."
+          "rule": "Middle cross first: stand about 8m from the centre toward waymark 3, just outside the cross. Outer lines first: stand on waymark 3, just inside them."
         },
         "MeleeDpsB": {
-          "rule": "Stand on waymark 2."
+          "rule": "Middle cross first: stand about 8m from the centre toward waymark 2, just outside the cross. Outer lines first: stand on waymark 2, just inside them."
         },
         "CasterDps": {
-          "rule": "Stand on waymark 4."
+          "rule": "Middle cross first: stand about 8m from the centre toward waymark 4, just outside the cross. Outer lines first: stand on waymark 4, just inside them."
         }
       },
       "tolerance": 2,

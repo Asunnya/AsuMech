@@ -51,7 +51,7 @@
         "line": 157
       },
       "title": "Exaflare wave",
-      "rule": "Dodge each wave by sliding along its line into a safe lane, staying close to the group; spread out properly only once the last wave is through.",
+      "rule": "Before each wave hits, move straight across its lines into a safe lane, without drifting along them into the wave before it. Tanks and melee take the safe spot closest to Kefka; healers and ranged go only to the nearest lane and leave about 6m to each other. Spread out fully once the last wave is through.",
       "roles": {
         "RegenHealer": {
           "rule": "Stay out where you are instead of closing in on Kefka: before each wave hits, move only as far as the nearest safe lane between its lines, and leave about 6m to the players next to you."

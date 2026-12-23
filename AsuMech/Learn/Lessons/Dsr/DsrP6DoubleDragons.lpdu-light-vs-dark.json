@@ -160,7 +160,7 @@
       },
       "title": "After Hallowed Plume hits you",
       "cue": "Hallowed Plume hits you",
-      "rule": "If you are in VowTarget: Stand at the centre; otherwise: Stand 9m south of the centre.",
+      "rule": "If you have Mortal Vow, go to the centre and pass it to the main tank; otherwise wait 9m south of the centre.",
       "roles": {
         "MainTank": {
           "rule": "Stand at the centre."
@@ -175,7 +175,7 @@
           "rule": "Stand 9m south of the centre."
         },
         "CasterDps": {
-          "rule": "If you are in VowTarget: Stand at the centre; otherwise: Stand 9m south of the centre."
+          "rule": "If you have Mortal Vow, go to the centre and pass it to the main tank; otherwise wait 9m south of the centre."
         }
       },
       "tolerance": 2,

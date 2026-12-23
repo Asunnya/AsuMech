@@ -243,13 +243,13 @@
           "rule": "Stand near waymark D, 8m south of the centre."
         },
         "MeleeDpsB": {
-          "rule": "When HatchTargets leaves out [MeleeDpsA], stand near waymark D, 12m south of the centre; when HatchTargets includes [MeleeDpsA], stand near waymark D, 8m south of the centre."
+          "rule": "Spread on the half circle about 6.5m from the party\u0027s stack, after melee A. If a player before you in the order (healers, melee A) is the Hatch target, close up one spot."
         },
         "CasterDps": {
           "rule": "Go to 14m south of the centre."
         },
         "PhysRangedDps": {
-          "rule": "When HatchTargets leaves out [CasterDps], stand near waymark D, 12m south of the centre; when HatchTargets includes [CasterDps], go to 14m south of the centre."
+          "rule": "Spread on the half circle about 6.5m from the party\u0027s stack, after melee B. If a player before you in the order (healers, melee A, melee B) is the Hatch target, close up one spot."
         }
       },
       "tolerance": 2,
