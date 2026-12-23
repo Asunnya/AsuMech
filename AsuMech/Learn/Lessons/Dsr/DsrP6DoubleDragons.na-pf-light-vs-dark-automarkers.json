@@ -276,13 +276,24 @@
       "PhysRangedDps": "dps4"
     },
     "steps": {
-      "DsrP6DoubleDragonsAi@0.3": 1,
-      "DsrP6DoubleDragonsAi@40.96": 8,
-      "DsrP6DoubleDragonsAi@74.71": 16,
-      "DsrP6DoubleDragonsAi@97.43": 20
+      "DsrP6DoubleDragonsAi@0.3": 0,
+      "DsrP6DoubleDragonsAi@15.05": 1,
+      "DsrP6DoubleDragonsAi@22.33": 7,
+      "DsrP6DoubleDragonsAi@29.4": 8,
+      "DsrP6DoubleDragonsAi@40.96": 9,
+      "DsrP6DoubleDragonsAi@46.38": 9,
+      "DsrP6DoubleDragonsAi@49.83": 10,
+      "DsrP6DoubleDragonsAi@55.06": 12,
+      "DsrP6DoubleDragonsAi@63.37": 12,
+      "DsrP6DoubleDragonsAi@74.71": 14,
+      "DsrP6DoubleDragonsAi@79.41-84.18": 16,
+      "DsrP6DoubleDragonsAi@87.74": 20,
+      "DsrP6DoubleDragonsAi@93.31": 23,
+      "DsrP6DoubleDragonsAi@97.43": 23
     },
     "exampleSeed": 1,
-    "residual": 2.8581526
+    "residual": 9.9,
+    "pages": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23]
   },
   "draft": true
 }

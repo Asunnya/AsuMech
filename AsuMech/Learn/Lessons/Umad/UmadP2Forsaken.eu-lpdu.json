@@ -1,6 +1,6 @@
 {
   "scenario": "UmadP2ForsakenScenario",
-  "strat": "EU \u00B7 LPDU",
+  "strat": "EU \u00b7 LPDU",
   "sources": [
     {
       "label": "WTFDIG (kefkabin), MIT",
@@ -52,7 +52,7 @@
       },
       "title": "Towers 1: group 1 soaks",
       "cue": "Forsaken resolves",
-      "rule": "Group 1 = both stack markers and their buddies (MT\u002BH1, OT\u002BH2, M1\u002Bphysical ranged, M2\u002Bcaster): towers 1-3 and 8; the other four: towers 4-7. Left/right = facing Kefka from the towers. Odd towers: left tower = a stack on Kefka\u0027s side \u002B the cone at the far point; right tower = the other stack facing the left tower \u002B the spread on the outer side. Helpers: the tank stands inside by the left stack, the healer baits the cone past the left tower, both DPS join the right stack between the towers. Set 1: support stack left, DPS stack right.",
+      "rule": "Group 1 = both stack markers and their buddies (MT+H1, OT+H2, M1+physical ranged, M2+caster): towers 1-3 and 8; the other four: towers 4-7. Left/right = facing Kefka from the towers. Odd towers: left tower = a stack on Kefka's side + the cone at the far point; right tower = the other stack facing the left tower + the spread on the outer side. Helpers: the tank stands inside by the left stack, the healer baits the cone past the left tower, both DPS join the right stack between the towers. Set 1: support stack left, DPS stack right.",
       "tolerance": 2.5,
       "skip": false
     },
@@ -64,7 +64,7 @@
       },
       "title": "Towers 2: group 1 soaks",
       "cue": "Towers 2 appear",
-      "rule": "Group 1 soaks. Even towers: each tower = a cone on the inner edge \u002B a spread on the far edge. Helpers: the healer and the ranged bait the cones wide of the left and right tower; the tank (left) and the melee (right) bait the clones on Kefka\u0027s ring, away from the towers. Same marker: healer \u003E tank \u003E melee \u003E ranged, the first goes left.",
+      "rule": "Group 1 soaks. Even towers: each tower = a cone on the inner edge + a spread on the far edge. Helpers: the healer and the ranged bait the cones wide of the left and right tower; the tank (left) and the melee (right) bait the clones on Kefka's ring, away from the towers. Same marker: healer > tank > melee > ranged, the first goes left.",
       "tolerance": 2.5,
       "skip": false
     },
@@ -74,9 +74,9 @@
         "time": 33.3,
         "line": 48
       },
-      "title": "Bait Past\u0027s or Future\u0027s End (1)",
-      "cue": "Kefka casts Past\u0027s End or Future\u0027s End",
-      "rule": "Read Kefka\u0027s cast. Past\u0027s End: everyone at max melee between where the next two towers spawn (one more step around); Future\u0027s End: everyone at max melee on the opposite side, away from them.",
+      "title": "Bait Past's or Future's End (1)",
+      "cue": "Kefka casts Past's End or Future's End",
+      "rule": "Read Kefka's cast. Past's End: everyone at max melee between where the next two towers spawn (one more step around); Future's End: everyone at max melee on the opposite side, away from them.",
       "tolerance": 2.5,
       "skip": false
     },
@@ -88,7 +88,7 @@
       },
       "title": "Towers 3: group 1 soaks",
       "cue": "Towers 3 appear",
-      "rule": "Group 1 soaks. Odd towers: left tower = a stack on Kefka\u0027s side \u002B the cone at the far point; right tower = the other stack facing the left tower \u002B the spread on the outer side. Helpers: the tank stands inside by the left stack, the healer baits the cone past the left tower, both DPS join the right stack between the towers. Same marker: healer \u003E tank \u003E melee \u003E ranged, the first goes left.",
+      "rule": "Group 1 soaks. Odd towers: left tower = a stack on Kefka's side + the cone at the far point; right tower = the other stack facing the left tower + the spread on the outer side. Helpers: the tank stands inside by the left stack, the healer baits the cone past the left tower, both DPS join the right stack between the towers. Same marker: healer > tank > melee > ranged, the first goes left.",
       "tolerance": 2.5,
       "skip": false
     },
@@ -100,7 +100,7 @@
       },
       "title": "Towers 4: group 2 soaks",
       "cue": "Towers 4 appear",
-      "rule": "Group 2 (not group 1) soaks. Even towers: each tower = a cone on the inner edge \u002B a spread on the far edge. Helpers: the healer and the ranged bait the cones wide of the left and right tower; the tank (left) and the melee (right) bait the clones on Kefka\u0027s ring, away from the towers. Same marker: healer \u003E tank \u003E melee \u003E ranged, the first goes left.",
+      "rule": "Group 2 (not group 1) soaks. Even towers: each tower = a cone on the inner edge + a spread on the far edge. Helpers: the healer and the ranged bait the cones wide of the left and right tower; the tank (left) and the melee (right) bait the clones on Kefka's ring, away from the towers. Same marker: healer > tank > melee > ranged, the first goes left.",
       "tolerance": 2.5,
       "skip": false
     },
@@ -110,9 +110,9 @@
         "time": 54.35,
         "line": 51
       },
-      "title": "Bait Past\u0027s or Future\u0027s End (2)",
-      "cue": "Kefka casts Past\u0027s End or Future\u0027s End",
-      "rule": "Read Kefka\u0027s cast. Past\u0027s End: everyone at max melee between where the next two towers spawn (one more step around); Future\u0027s End: everyone at max melee on the opposite side, away from them.",
+      "title": "Bait Past's or Future's End (2)",
+      "cue": "Kefka casts Past's End or Future's End",
+      "rule": "Read Kefka's cast. Past's End: everyone at max melee between where the next two towers spawn (one more step around); Future's End: everyone at max melee on the opposite side, away from them.",
       "tolerance": 2.5,
       "skip": false
     },
@@ -124,7 +124,7 @@
       },
       "title": "Towers 5: group 2 soaks",
       "cue": "Towers 5 appear",
-      "rule": "Group 2 (not group 1) soaks. Odd towers: left tower = a stack on Kefka\u0027s side \u002B the cone at the far point; right tower = the other stack facing the left tower \u002B the spread on the outer side. Helpers: the tank stands inside by the left stack, the healer baits the cone past the left tower, both DPS join the right stack between the towers. Same marker: healer \u003E tank \u003E melee \u003E ranged, the first goes left.",
+      "rule": "Group 2 (not group 1) soaks. Odd towers: left tower = a stack on Kefka's side + the cone at the far point; right tower = the other stack facing the left tower + the spread on the outer side. Helpers: the tank stands inside by the left stack, the healer baits the cone past the left tower, both DPS join the right stack between the towers. Same marker: healer > tank > melee > ranged, the first goes left.",
       "tolerance": 2.5,
       "skip": false
     },
@@ -136,7 +136,7 @@
       },
       "title": "Towers 6: group 2 soaks",
       "cue": "Towers 6 appear",
-      "rule": "Group 2 (not group 1) soaks. Even towers: each tower = a cone on the inner edge \u002B a spread on the far edge. Helpers: the healer and the ranged bait the cones wide of the left and right tower; the tank (left) and the melee (right) bait the clones on Kefka\u0027s ring, away from the towers. Same marker: healer \u003E tank \u003E melee \u003E ranged, the first goes left.",
+      "rule": "Group 2 (not group 1) soaks. Even towers: each tower = a cone on the inner edge + a spread on the far edge. Helpers: the healer and the ranged bait the cones wide of the left and right tower; the tank (left) and the melee (right) bait the clones on Kefka's ring, away from the towers. Same marker: healer > tank > melee > ranged, the first goes left.",
       "tolerance": 2.5,
       "skip": false
     },
@@ -146,9 +146,9 @@
         "time": 75.4,
         "line": 54
       },
-      "title": "Bait Past\u0027s or Future\u0027s End (3)",
-      "cue": "Kefka casts Past\u0027s End or Future\u0027s End",
-      "rule": "Read Kefka\u0027s cast. Past\u0027s End: everyone at max melee between where the next two towers spawn (one more step around); Future\u0027s End: everyone at max melee on the opposite side, away from them.",
+      "title": "Bait Past's or Future's End (3)",
+      "cue": "Kefka casts Past's End or Future's End",
+      "rule": "Read Kefka's cast. Past's End: everyone at max melee between where the next two towers spawn (one more step around); Future's End: everyone at max melee on the opposite side, away from them.",
       "tolerance": 2.5,
       "skip": false
     },
@@ -160,7 +160,7 @@
       },
       "title": "Towers 7: group 2 soaks",
       "cue": "Towers 7 appear",
-      "rule": "Group 2 (not group 1) soaks. Odd towers: left tower = a stack on Kefka\u0027s side \u002B the cone at the far point; right tower = the other stack facing the left tower \u002B the spread on the outer side. Helpers: the tank stands inside by the left stack, the healer baits the cone past the left tower, both DPS join the right stack between the towers. Same marker: healer \u003E tank \u003E melee \u003E ranged, the first goes left.",
+      "rule": "Group 2 (not group 1) soaks. Odd towers: left tower = a stack on Kefka's side + the cone at the far point; right tower = the other stack facing the left tower + the spread on the outer side. Helpers: the tank stands inside by the left stack, the healer baits the cone past the left tower, both DPS join the right stack between the towers. Same marker: healer > tank > melee > ranged, the first goes left.",
       "tolerance": 2.5,
       "skip": false
     },
@@ -172,7 +172,7 @@
       },
       "title": "Towers 8: group 1 soaks",
       "cue": "Towers 8 appear",
-      "rule": "Group 1 soaks. Even towers: each tower = a cone on the inner edge \u002B a spread on the far edge. Helpers: the healer and the ranged bait the cones wide of the left and right tower; the tank (left) and the melee (right) bait the clones on Kefka\u0027s ring, away from the towers. Same marker: healer \u003E tank \u003E melee \u003E ranged, the first goes left.",
+      "rule": "Group 1 soaks. Even towers: each tower = a cone on the inner edge + a spread on the far edge. Helpers: the healer and the ranged bait the cones wide of the left and right tower; the tank (left) and the melee (right) bait the clones on Kefka's ring, away from the towers. Same marker: healer > tank > melee > ranged, the first goes left.",
       "tolerance": 2.5,
       "skip": false
     },
@@ -184,7 +184,7 @@
       },
       "title": "Gather between the last towers",
       "cue": "The last towers resolve",
-      "rule": "Everyone gathers at max melee between the last two towers for the final Past\u0027s or Future\u0027s End.",
+      "rule": "Everyone gathers at max melee between the last two towers for the final Past's or Future's End.",
       "tolerance": 2.5,
       "skip": false
     },
@@ -194,9 +194,9 @@
         "time": 101.16,
         "line": 62
       },
-      "title": "Last Past\u0027s or Future\u0027s End",
+      "title": "Last Past's or Future's End",
       "cue": "Kefka turns to face the party",
-      "rule": "Past\u0027s End: stay between the last towers. Future\u0027s End: move straight through to the opposite side of Kefka, max melee.",
+      "rule": "Past's End: stay between the last towers. Future's End: move straight through to the opposite side of Kefka, max melee.",
       "tolerance": 2.5,
       "skip": false
     }
@@ -214,10 +214,24 @@
       "PhysRangedDps": "dps3"
     },
     "steps": {
-      "UmadP2ForsakenLpduBuddiesAiHelper@1": 3
+      "UmadP2ForsakenLpduBuddiesAiHelper@1": 1,
+      "UmadP2ForsakenLpduBuddiesAiHelper@10.16": 5,
+      "UmadP2ForsakenLpduBuddiesAiHelper@25.17": 9,
+      "UmadP2ForsakenLpduBuddiesAiHelper@33.3": 14,
+      "UmadP2ForsakenLpduBuddiesAiHelper@39.21": 15,
+      "UmadP2ForsakenLpduBuddiesAiHelper@47.22": 17,
+      "UmadP2ForsakenLpduBuddiesAiHelper@54.35": 14,
+      "UmadP2ForsakenLpduBuddiesAiHelper@59.26": 19,
+      "UmadP2ForsakenLpduBuddiesAiHelper@66.4": 21,
+      "UmadP2ForsakenLpduBuddiesAiHelper@75.4": 14,
+      "UmadP2ForsakenLpduBuddiesAiHelper@81.31": 22,
+      "UmadP2ForsakenLpduBuddiesAiHelper@90.32": 23,
+      "UmadP2ForsakenLpduBuddiesAiHelper@96.45": 14,
+      "UmadP2ForsakenLpduBuddiesAiHelper@101.16": 14
     },
     "exampleSeed": 1,
-    "residual": 2
+    "residual": 23.3,
+    "pages": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25]
   },
   "draft": true
 }

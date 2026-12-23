@@ -193,5 +193,34 @@
       "skip": false
     }
   ],
-  "draft": true
+  "draft": true,
+  "toolbox": {
+    "planId": "guufe9q559evt7pj",
+    "roleMap": {
+      "CasterDps": "dps4",
+      "MainTank": "tank1",
+      "OffTank": "tank2",
+      "RegenHealer": "healer1",
+      "ShieldHealer": "healer2",
+      "MeleeDpsA": "dps1",
+      "MeleeDpsB": "dps2",
+      "PhysRangedDps": "dps3"
+    },
+    "steps": {
+      "UmadP4KefkaSaysAi@2": 3,
+      "UmadP4KefkaSaysAi@11.6": 4,
+      "UmadP4KefkaSaysAi@26.4": 5,
+      "UmadP4KefkaSaysAi@41.5": 6,
+      "UmadP4KefkaSaysAi@57.6": 10,
+      "UmadP4KefkaSaysAi@63": 12,
+      "UmadP4KefkaSaysAi@72": 13,
+      "UmadP4KefkaSaysAi@81": 14,
+      "UmadP4KefkaSaysAi@88": 15,
+      "UmadP4KefkaSaysAi@92.5": 17,
+      "UmadP4KefkaSaysAi@98": 18,
+      "UmadP4KefkaSaysAi@106": 19,
+      "UmadP4KefkaSaysAi@111": 21
+    },
+    "pages": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22]
+  }
 }

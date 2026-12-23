@@ -352,11 +352,29 @@
       "PhysRangedDps": "dps4"
     },
     "steps": {
+      "DsrP7DragonKingAi@34.5": 0,
+      "DsrP7DragonKingAi@41.53-199.25": 3,
       "DsrP7DragonKingAi@47.37-206.16": 4,
-      "DsrP7DragonKingAi@80.1-160.05": 13
+      "DsrP7DragonKingAi@49.14-207.93": 5,
+      "DsrP7DragonKingAi@52.87-211.66": 10,
+      "DsrP7DragonKingAi@55.65-214.5": 12,
+      "DsrP7DragonKingAi@56.71-215.5": 11,
+      "DsrP7DragonKingAi@61.61-220.42": 13,
+      "DsrP7DragonKingAi@73.79-234.73": 15,
+      "DsrP7DragonKingAi@80.1-160.05": 18,
+      "DsrP7DragonKingAi@80.15-241.2": 17,
+      "DsrP7DragonKingAi@88.36-168.31": 19,
+      "DsrP7DragonKingAi@95.07-175.06": 21,
+      "DsrP7DragonKingAi@99.08-179.02": 22,
+      "DsrP7DragonKingAi@103.14-183.08": 24,
+      "DsrP7DragonKingAi@113.34-193.28": 27,
+      "DsrP7DragonKingAi@113.39-193.33": 26,
+      "DsrP7DragonKingAi@241.15": 28,
+      "DsrP7DragonKingAi@247.41": 29
     },
     "exampleSeed": 1,
-    "residual": 0.9446413
+    "residual": 9.3,
+    "pages": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32]
   },
   "draft": true
 }

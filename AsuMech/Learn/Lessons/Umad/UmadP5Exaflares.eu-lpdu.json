@@ -64,5 +64,23 @@
       "skip": false
     }
   ],
-  "draft": true
+  "draft": true,
+  "toolbox": {
+    "planId": "oUzw_Lko7EgVVn4a",
+    "roleMap": {
+      "CasterDps": "dps4",
+      "MainTank": "tank1",
+      "OffTank": "tank2",
+      "RegenHealer": "healer1",
+      "ShieldHealer": "healer2",
+      "MeleeDpsA": "dps1",
+      "MeleeDpsB": "dps2",
+      "PhysRangedDps": "dps3"
+    },
+    "steps": {
+      "UmadP5ExaflaresAi@0.1": 28,
+      "UmadP5ExaflaresAi@2-17.67": 30
+    },
+    "pages": [28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38]
+  }
 }

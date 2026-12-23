@@ -34,6 +34,8 @@ internal sealed class ToolboxViewer : Window
     private const float OtherRoleAlpha = 0.3f;
     private const float MinMapPx = 120f;
     private const float MaxMapLabelFraction = 0.4f;
+    // The drawing keeps this much of the height; text that doesn't fit under it scrolls.
+    private const float MinMapHeightFraction = 0.6f;
     // The floor is a shade off the window; its edge needs a line the eye can find.
     private const float ArenaEdgePx = 1.5f;
 
@@ -137,10 +139,10 @@ internal sealed class ToolboxViewer : Window
             if (Pills.Toggle("Markers##waymarks", config.ToolboxShowWaymarks)) { config.ToolboxShowWaymarks = !config.ToolboxShowWaymarks; config.Save(); }
         ImGui.SameLine();
         ImGui.SetNextItemWidth(OpacitySliderPx * ImGuiHelpers.GlobalScale);
-        var opacity = config.ToolboxOpacity;
-        if (ImGui.SliderFloat("Marker opacity", ref opacity, MinOpacity, 1f, "%.0f%%") || ImGui.IsItemDeactivatedAfterEdit())
+        var opacity = config.ToolboxOpacity * 100f;
+        if (ImGui.SliderFloat("Marker opacity", ref opacity, MinOpacity * 100f, 100f, "%.0f%%") || ImGui.IsItemDeactivatedAfterEdit())
         {
-            config.ToolboxOpacity = Math.Clamp(opacity, MinOpacity, 1f);
+            config.ToolboxOpacity = Math.Clamp(opacity / 100f, MinOpacity, 1f);
             if (ImGui.IsItemDeactivatedAfterEdit()) config.Save();
         }
 
@@ -154,7 +156,7 @@ internal sealed class ToolboxViewer : Window
         var note = noteLines.Count > 0 ? string.Join('\n', noteLines) : null;
         var below = captions.Concat(note is null ? Array.Empty<string>() : [note])
             .Sum(t => ImGui.CalcTextSize(t, false, avail.X).Y + ImGui.GetStyle().ItemSpacing.Y);
-        var size = Math.Max(MinMapPx * ImGuiHelpers.GlobalScale, Math.Min(avail.X, avail.Y - below));
+        var size = Math.Max(MinMapPx * ImGuiHelpers.GlobalScale, MapSize(avail, below));
         var origin = ImGui.GetCursorScreenPos();
         var centre = origin + new Vector2(size * 0.5f);
         var draw = ImGui.GetWindowDrawList();
@@ -208,10 +210,16 @@ internal sealed class ToolboxViewer : Window
         draw.PopClipRect();
         ImGui.Dummy(new Vector2(size));
 
-        using (AsuTheme.PushTextColor(AsuTheme.Muted))
-            foreach (var text in note is null ? captions : [.. captions, note])
-                ImGui.TextWrapped(text);
+        if (below <= 0f) return;
+        if (ImGui.BeginChild("##toolboxtext", ImGui.GetContentRegionAvail()))
+            using (AsuTheme.PushTextColor(AsuTheme.Muted))
+                foreach (var text in note is null ? captions : [.. captions, note])
+                    ImGui.TextWrapped(text);
+        ImGui.EndChild();
     }
+
+    internal static float MapSize(Vector2 available, float textHeight)
+        => Math.Min(available.X, Math.Max(available.Y - textHeight, available.Y * MinMapHeightFraction));
 
     private static bool FitsOnMap(string label, float width)
         => !label.Contains('\n') && ImGui.CalcTextSize(label.Trim()).X <= width * MaxMapLabelFraction;

@@ -226,11 +226,24 @@
       "MeleeDpsB": "dps4"
     },
     "steps": {
-      "DsrP6DoubleDragonsAi@40.96": 11,
-      "DsrP6DoubleDragonsAi@46.38": 19
+      "DsrP6DoubleDragonsAi@0.3": 0,
+      "DsrP6DoubleDragonsAi@15.05": 2,
+      "DsrP6DoubleDragonsAi@22.33": 7,
+      "DsrP6DoubleDragonsAi@29.4": 8,
+      "DsrP6DoubleDragonsAi@40.96": 9,
+      "DsrP6DoubleDragonsAi@46.38": 9,
+      "DsrP6DoubleDragonsAi@49.83": 9,
+      "DsrP6DoubleDragonsAi@55.06": 10,
+      "DsrP6DoubleDragonsAi@63.37": 11,
+      "DsrP6DoubleDragonsAi@74.71": 12,
+      "DsrP6DoubleDragonsAi@79.41-84.18": 15,
+      "DsrP6DoubleDragonsAi@87.74": 21,
+      "DsrP6DoubleDragonsAi@93.31": 24,
+      "DsrP6DoubleDragonsAi@97.43": 24
     },
     "exampleSeed": 1,
-    "residual": 3.1427722
+    "residual": 16.0,
+    "pages": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24]
   },
   "draft": true
 }

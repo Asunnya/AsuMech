@@ -163,10 +163,21 @@
       "MeleeDpsA": "dps4"
     },
     "steps": {
-      "DsrP5DeathAi@27.85": 11
+      "DsrP5DeathAi@0.3": 0,
+      "DsrP5DeathAi@12": 0,
+      "DsrP5DeathAi@14.9": 1,
+      "DsrP5DeathAi@16.5": 2,
+      "DsrP5DeathAi@24.25": 5,
+      "DsrP5DeathAi@26": 7,
+      "DsrP5DeathAi@27.85": 7,
+      "DsrP5DeathAi@30": 9,
+      "DsrP5DeathAi@32.25": 11,
+      "DsrP5DeathAi@38.13": 14,
+      "DsrP5DeathAi@41.5": 15
     },
     "exampleSeed": 11,
-    "residual": 3.7140043
+    "residual": 12.2,
+    "pages": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
   },
   "draft": true
 }

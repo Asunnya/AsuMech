@@ -408,10 +408,28 @@
       "CasterDps": "dps4"
     },
     "steps": {
-      "DsrP2ThordanAi@16.2": 0
+      "DsrP2ThordanAi@0.3": 0,
+      "DsrP2ThordanAi@37.4": 3,
+      "DsrP2ThordanAi@45.6": 5,
+      "DsrP2ThordanAi@47.33": 7,
+      "DsrP2ThordanAi@50.25": 8,
+      "DsrP2ThordanAi@53": 10,
+      "DsrP2ThordanAi@56.95": 10,
+      "DsrP2ThordanAi@57.3": 11,
+      "DsrP2ThordanAi@62": 12,
+      "DsrP2ThordanAi@106.47": 15,
+      "DsrP2ThordanAi@117.39-118.64": 17,
+      "DsrP2ThordanAi@120.77": 19,
+      "DsrP2ThordanAi@132.57": 23,
+      "DsrP2ThordanAi@136.67": 27,
+      "DsrP2ThordanAi@137.02-144.15": 28,
+      "DsrP2ThordanAi@138.87": 29,
+      "DsrP2ThordanAi@145.58": 28,
+      "DsrP2ThordanAi@147.03": 29
     },
     "exampleSeed": 1,
-    "residual": 1.8985175
+    "residual": 19.6,
+    "pages": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29]
   },
   "draft": true
 }

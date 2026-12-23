@@ -33,13 +33,15 @@ public sealed record ToolboxPlan(string Id, string Label, string Author, string 
         .GroupBy(t => t).Where(g => g.Count() * 2 > Steps.Count).Select(g => g.Key).ToHashSet();
     private HashSet<string>? footer;
 
-    // The step's first one-line text that isn't the footer, else its imported label.
+    // The step's first one-line text that isn't the footer or a debuff timer ("35", "5s"), else its
+    // imported label.
     public string Title(ToolboxStep step)
         => step.Objects.Where(o => o.Kind == "text" && !Footer.Contains(o.Label.Trim()))
-               .Select(o => o.Label.Trim().Split('\n')[0].Trim()).FirstOrDefault(l => l.Length is > 0 and <= MaxTitleChars)
+               .Select(o => o.Label.Trim().Split('\n')[0].Trim()).FirstOrDefault(l => l.Length <= MaxTitleChars && l.Count(char.IsLetter) >= MinTitleLetters)
            ?? step.Label;
 
     private const int MaxTitleChars = 48;
+    private const int MinTitleLetters = 4;
 
     public string ToJson() => JsonSerializer.Serialize(this, Json);
     public static ToolboxPlan Parse(string json) => JsonSerializer.Deserialize<ToolboxPlan>(json, Json)!;

@@ -202,10 +202,13 @@
       "PhysRangedDps": "dps3"
     },
     "steps": {
-      "FruIceVeilAi@0.5": 5
+      "FruIceVeilAi@31.8": 0,
+      "FruIceVeilAi@45.17-55.21": 1,
+      "FruIceVeilAi@57.86": 5
     },
     "exampleSeed": 1,
-    "residual": 3.401046
+    "residual": 5.1,
+    "pages": [0, 1, 2, 3, 4, 5]
   },
   "draft": true
 }

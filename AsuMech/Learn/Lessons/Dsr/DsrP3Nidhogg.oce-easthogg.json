@@ -406,12 +406,32 @@
       "MeleeDpsA": "dps3"
     },
     "steps": {
+      "DsrP3NidhoggAi@0.3": 0,
+      "DsrP3NidhoggAi@23.5": 2,
+      "DsrP3NidhoggAi@30.5": 4,
+      "DsrP3NidhoggAi@37.5": 5,
+      "DsrP3NidhoggAi@41.4": 7,
+      "DsrP3NidhoggAi@44.2": 9,
       "DsrP3NidhoggAi@47.45": 11,
-      "DsrP3NidhoggAi@56.6": 14,
-      "DsrP3NidhoggAi@74.3": 24
+      "DsrP3NidhoggAi@47.5": 11,
+      "DsrP3NidhoggAi@53.95": 12,
+      "DsrP3NidhoggAi@56.6": 13,
+      "DsrP3NidhoggAi@59.1": 13,
+      "DsrP3NidhoggAi@62.5": 14,
+      "DsrP3NidhoggAi@65.6": 16,
+      "DsrP3NidhoggAi@67.6": 18,
+      "DsrP3NidhoggAi@72.5": 18,
+      "DsrP3NidhoggAi@74.3": 19,
+      "DsrP3NidhoggAi@77.8": 20,
+      "DsrP3NidhoggAi@84.2": 23,
+      "DsrP3NidhoggAi@86.8": 24,
+      "DsrP3NidhoggAi@87.6-89.6": 26,
+      "DsrP3NidhoggAi@91.3": 27,
+      "DsrP3NidhoggAi@110.5": 29
     },
     "exampleSeed": 5,
-    "residual": 1.6681103
+    "residual": 10.1,
+    "pages": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29]
   },
   "draft": true
 }

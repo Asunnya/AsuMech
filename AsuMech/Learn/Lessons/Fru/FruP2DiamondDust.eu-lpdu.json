@@ -119,10 +119,20 @@
       "PhysRangedDps": "dps4"
     },
     "steps": {
-      "FruP2DiamondDustAi@23.35": 1
+      "FruP2DiamondDustAi@15.3": 1,
+      "FruP2DiamondDustAi@15.3|Axe=true": 3,
+      "FruP2DiamondDustAi@20.7": 2,
+      "FruP2DiamondDustAi@20.7|Axe=true": 4,
+      "FruP2DiamondDustAi@23.35": 5,
+      "FruP2DiamondDustAi@29.05": 6,
+      "FruP2DiamondDustAi@30.1": 7,
+      "FruP2DiamondDustAi@31.7-36.4": 8,
+      "FruP2DiamondDustAi@37.97": 12,
+      "FruP2DiamondDustAi@52.75": 14
     },
     "exampleSeed": 1,
-    "residual": 2.4557312
+    "residual": 13.1,
+    "pages": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]
   },
   "draft": true
 }

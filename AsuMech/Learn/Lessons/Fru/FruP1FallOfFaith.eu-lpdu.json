@@ -140,10 +140,16 @@
     },
     "steps": {
       "FruP1FallOfFaithAi@0.5": 11,
-      "FruP1FallOfFaithAi@24.5": 14
+      "FruP1FallOfFaithAi@3.6-11.67": 12,
+      "FruP1FallOfFaithAi@11.67": 13,
+      "FruP1FallOfFaithAi@16.45": 14,
+      "FruP1FallOfFaithAi@19.45": 15,
+      "FruP1FallOfFaithAi@45.4": 18,
+      "FruP1FallOfFaithAi@51.6": 17
     },
     "exampleSeed": 1,
-    "residual": 3.7396379
+    "residual": 8.7,
+    "pages": [11, 12, 13, 14, 15, 16, 17, 18, 19]
   },
   "draft": true
 }

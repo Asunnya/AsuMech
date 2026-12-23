@@ -94,9 +94,15 @@
       "MeleeDpsB": "dps4",
       "PhysRangedDps": "dps3"
     },
-    "steps": {},
+    "steps": {
+      "DsrP4EyesAi@0.3": 0,
+      "DsrP4EyesAi@18": 1,
+      "DsrP4EyesAi@26": 3,
+      "DsrP4EyesAi@35.5-74.93": 5
+    },
     "exampleSeed": 1,
-    "residual": 0
+    "residual": 10.0,
+    "pages": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17]
   },
   "draft": true
 }

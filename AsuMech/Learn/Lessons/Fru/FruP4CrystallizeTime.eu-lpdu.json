@@ -1,7 +1,12 @@
 {
   "scenario": "FruP4CrystallizeTimeScenario",
   "strat": "EU · LPDU",
-  "sources": [],
+  "sources": [
+    {
+      "label": "LPDU Crystallize Time raidplan (fast dragon)",
+      "url": "https://raidplan.io/plan/PPZ2sl43DYxq2vZ8"
+    }
+  ],
   "steps": [
     {
       "key": {
@@ -219,5 +224,38 @@
       "skip": false
     }
   ],
-  "draft": true
+  "draft": true,
+  "toolbox": {
+    "planId": "PPZ2sl43DYxq2vZ8",
+    "roleMap": {
+      "CasterDps": "dps4",
+      "MainTank": "tank1",
+      "OffTank": "tank2",
+      "RegenHealer": "healer1",
+      "ShieldHealer": "healer2",
+      "MeleeDpsA": "dps1",
+      "MeleeDpsB": "dps2",
+      "PhysRangedDps": "dps3"
+    },
+    "steps": {
+      "FruP4CrystallizeTimeAi@1.5": 0,
+      "FruP4CrystallizeTimeAi@12.3": 1,
+      "FruP4CrystallizeTimeAi@15.5": 2,
+      "FruP4CrystallizeTimeAi@23.3": 4,
+      "FruP4CrystallizeTimeAi@26": 5,
+      "FruP4CrystallizeTimeAi@26.7": 6,
+      "FruP4CrystallizeTimeAi@28.5": 6,
+      "FruP4CrystallizeTimeAi@29.8": 7,
+      "FruP4CrystallizeTimeAi@30.57": 8,
+      "FruP4CrystallizeTimeAi@33.6": 9,
+      "FruP4CrystallizeTimeAi@34.6": 9,
+      "FruP4CrystallizeTimeAi@36.5": 9,
+      "FruP4CrystallizeTimeAi@37.82-39.1": 10,
+      "FruP4CrystallizeTimeAi@38.9": 10,
+      "FruP4CrystallizeTimeAi@41.1": 11,
+      "FruP4CrystallizeTimeAi@61.7": 15,
+      "FruP4CrystallizeTimeAi@72.4": 15
+    },
+    "pages": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+  }
 }

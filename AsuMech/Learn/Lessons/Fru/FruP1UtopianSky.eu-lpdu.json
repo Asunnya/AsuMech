@@ -123,10 +123,18 @@
       "CasterDps": "dps4"
     },
     "steps": {
-      "FruCyclonicBreakDance@10.1": 0
+      "FruCyclonicBreakDance@0.05": 0,
+      "FruCyclonicBreakDance@10.1": 1,
+      "FruCyclonicBreakDance@12.24": 2,
+      "FruCyclonicBreakDance@14.17": 2,
+      "FruP1UtopianSkyAi@27": 4,
+      "FruP1UtopianSkyAi@37.1": 5,
+      "FruP1UtopianSkyAi@37.9": 5,
+      "FruP1UtopianSkyAi@39.8": 5
     },
     "exampleSeed": 1,
-    "residual": 3.1050313
+    "residual": 6.9,
+    "pages": [0, 1, 2, 3, 4, 5]
   },
   "draft": true
 }

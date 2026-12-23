@@ -391,12 +391,35 @@
       "PhysRangedDps": "dps3"
     },
     "steps": {
-      "DsrP2ThordanAi@16.2": 1,
-      "DsrP2ThordanAi@177.42": 29,
-      "DsrP2ThordanAi@185.82": 31
+      "DsrP2ThordanAi@0.3": 1,
+      "DsrP2ThordanAi@14": 2,
+      "DsrP2ThordanAi@16.2": 3,
+      "DsrP2ThordanAi@37.4": 5,
+      "DsrP2ThordanAi@45.6-49.19": 6,
+      "DsrP2ThordanAi@50.18": 9,
+      "DsrP2ThordanAi@52.05": 9,
+      "DsrP2ThordanAi@53": 10,
+      "DsrP2ThordanAi@56.95": 11,
+      "DsrP2ThordanAi@57.7": 11,
+      "DsrP2ThordanAi@62": 13,
+      "DsrP2ThordanAi@68.05": 15,
+      "DsrP2ThordanAi@106.47": 18,
+      "DsrP2ThordanAi@117.39-118.64": 21,
+      "DsrP2ThordanAi@120.77": 23,
+      "DsrP2ThordanAi@132.57": 26,
+      "DsrP2ThordanAi@136.67": 26,
+      "DsrP2ThordanAi@137.02-144.15": 28,
+      "DsrP2ThordanAi@138.87": 27,
+      "DsrP2ThordanAi@145.58": 28,
+      "DsrP2ThordanAi@150.67": 29,
+      "DsrP2ThordanAi@177.42": 31,
+      "DsrP2ThordanAi@181.12": 32,
+      "DsrP2ThordanAi@185.82": 33,
+      "DsrP2ThordanAi@189.52": 33
     },
     "exampleSeed": 7,
-    "residual": 1.974274
+    "residual": 15.6,
+    "pages": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33]
   },
   "draft": true
 }

@@ -35,4 +35,17 @@ public class LessonToolboxLinksTests
         }
         Assert.That(problems, Is.Empty, string.Join("\n", problems));
     }
+
+    // A lesson that lists its mechanic's pages has had its links read over: the viewer must follow
+    // the run through it, not sit on one page.
+    [Test]
+    public void ALessonThatListsItsPagesLinksAtLeastAThirdOfItsSteps()
+    {
+        var thin = LessonLoader.All
+            .Where(l => l.Toolbox is { Pages.Count: > 0 })
+            .Select(l => (Lesson: l, Taught: l.Steps.Where(s => !s.Skip).Select(s => MasteryStore.StepId(s.Key)).Distinct().ToList()))
+            .Where(l => l.Taught.Count(id => l.Lesson.Toolbox!.Steps.Keys.Any(k => k.Split('|')[0] == id)) * 3 < l.Taught.Count)
+            .Select(l => $"{l.Lesson.Scenario}/{l.Lesson.Strat}");
+        Assert.That(thin, Is.Empty);
+    }
 }

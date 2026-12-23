@@ -157,9 +157,16 @@
       "PhysRangedDps": "dps3",
       "CasterDps": "dps4"
     },
-    "steps": {},
+    "steps": {
+      "FruP2MirrorMirrorAi@3": 14,
+      "FruP2MirrorMirrorAi@19": 17,
+      "FruP2MirrorMirrorAi@32.3": 18,
+      "FruP2MirrorMirrorAi@42.3": 19,
+      "FruP2MirrorMirrorAi@42.3|Pairs=true": 20
+    },
     "exampleSeed": 1,
-    "residual": 0
+    "residual": 15.2,
+    "pages": [14, 15, 16, 17, 18, 19, 20]
   },
   "draft": true
 }
