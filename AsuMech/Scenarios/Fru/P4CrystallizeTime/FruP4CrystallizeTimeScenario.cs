@@ -97,11 +97,13 @@ public sealed class FruP4CrystallizeTimeScenario : IMultiplayerReplayable
         world.Events.Add(1f, () => usurper?.Cast(Actions.CrystallizeTimeUsurper));
         world.Events.Add(1f, () => oracle?.Cast(Actions.CrystallizeTimeOracle));
         world.Events.Add(6f, () => OracleBattleTalk(0xF));
+        // Retail brings them 0.2s after the debuffs; overlays that sort the party on its next buff once they
+        // stand would wait forever here, where bots cast none.
+        world.Events.Add(11.7f, SpawnHourglasses);
         world.Events.Add(DebuffsAt, AssignDebuffs);
         world.Events.Add(11.8f, () => usurper?.AddStatus(StatusId.UsurperReturnWaiting, 28.8f - 11.8f, sourceObject: WaveReturnSource(second: false)));
         world.Events.Add(11.8f, () => usurper?.AddStatus(StatusId.UsurperReturnWaiting, 34.8f - 11.8f, sourceObject: WaveReturnSource(second: true)));
         world.Events.Add(11.8f, () => SetHourglassScenery(MapEffect.RelativityHourglassShow, 0, 1, 2, 3, 4, 5));
-        world.Events.Add(12f, SpawnHourglasses);
         world.Events.Add(12f, EdgeOfOblivion);
         world.Events.Add(14.1f, () => usurper?.SetTargetable(false));
         world.Events.Add(14.1f, () => usurper?.PlayActionTimeline(TimelineId.UsurperHide));

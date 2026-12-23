@@ -164,4 +164,19 @@ public class FruP4CrystallizeTimeScenarioTests
         => Crystallize(MeleeDpsA)
             .TeleportAt(78.8f, to: new(10, 10))
             .ShouldKill(ActionId.MornAfah, AllBut(MeleeDpsA));
+
+    [Test]
+    public void TheHourglassesStandWhenTheDebuffsLand()
+    {
+        var hourglasses = -1;
+        ScenarioRun.Execute(typeof(FruP4CrystallizeTimeScenario), 0, 1, new ScenarioRunOptions
+        {
+            Probe = p =>
+            {
+                if (hourglasses < 0 && p.Member(PartyRole.MainTank)!.HasStatus(StatusId.CrystallizeReturnWaiting))
+                    hourglasses = p.World.Children.OfType<AsuMech.Core.SimObjects.SimEnemy>().Count(e => e.IsActive && e.BNpcBaseId == BNpcBaseId.SorrowsHourglassP4);
+            },
+        });
+        Assert.That(hourglasses, Is.EqualTo(6));
+    }
 }

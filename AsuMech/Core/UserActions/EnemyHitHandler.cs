@@ -8,6 +8,9 @@ namespace AsuMech.Core.UserActions;
 // AutoAttackHandler.
 internal sealed class EnemyHitHandler : IUserActionHandler
 {
+    // What a hit does to the fight (a doll turning on who hit it) isn't the player's rotation.
+    public bool RunsWhenDisabled => true;
+
     public void OnAction(ActionType actionType, uint actionId, ulong targetId)
     {
         if (actionType != ActionType.Action || Plugin.Game is not { Player: { } player } game) return;
