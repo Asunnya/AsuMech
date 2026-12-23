@@ -18,19 +18,9 @@
         "time": 7.6,
         "line": 35
       },
-      "title": "Celestriad towers",
-      "rule": "Soak with your partner: start one tower clockwise from your own element and keep going clockwise each set. The pair without a debuff takes the doubled element's tower that is furthest clockwise.",
-      "roles": {
-        "OffTank": {
-          "rule": "First set: with an element, take the tower one sector clockwise of your element's sector; with no element, the second tower of the doubled element. Share it with your partner, one on each side."
-        },
-        "PhysRangedDps": {
-          "rule": "First set: with an element, take the tower one sector clockwise of your element's sector; with no element, the second tower of the doubled element. Share it with your partner, one on each side."
-        },
-        "CasterDps": {
-          "rule": "First set: with an element, take the tower one sector clockwise of your element's sector; with no element, the second tower of the doubled element. Share it with your partner, one on each side."
-        }
-      },
+      "title": "First towers: one element clockwise",
+      "cue": "Fire, Ice or Lightning Resistance Down on you; four towers light up",
+      "rule": "With a debuff, take the lit tower of the next element clockwise from yours. Share it with the player who has the same debuff, one on each side. No debuff: two towers of one element light up, take the clockwise one of those two (the right one as you look out from Kefka).",
       "tolerance": 2.5,
       "skip": false
     },
@@ -40,17 +30,9 @@
         "time": 12.18,
         "line": 36
       },
-      "title": "Catastrophic Choice",
-      "cue": "Catastrophic Choice cast starts",
-      "rule": "Stay in your tower and take its safe half: green wind means step in toward Kefka, brown earth means step out.",
-      "roles": {
-        "OffTank": {
-          "rule": "Stay in your first-set tower beside your partner: green (Aero) safe half, step 2m toward the boss; brown (Earth), step 2m away from it."
-        },
-        "CasterDps": {
-          "rule": "Stay in your first-set tower beside your partner: green (Aero) safe half, step 2m toward the boss; brown (Earth), step 2m away from it."
-        }
-      },
+      "title": "Catastrophic Choice: read Kefka's staff",
+      "cue": "Kefka's staff turns green or brown",
+      "rule": "Stay in your tower beside your partner and look at Kefka's staff. Green (wind) hits the outside: stand in the half of the tower closest to Kefka. Brown (earth) hits around Kefka: stand in the half furthest from him.",
       "tolerance": 2.5,
       "skip": false
     },
@@ -60,22 +42,9 @@
         "time": 15.9,
         "line": 37
       },
-      "title": "Celestriad towers",
-      "rule": "Soak with your partner: start one tower clockwise from your own element and keep going clockwise each set. The pair without a debuff takes the doubled element's tower that is furthest clockwise.",
-      "roles": {
-        "MainTank": {
-          "rule": "Second set: with an element, take the tower two sectors clockwise of your element's sector; with no element, the second tower of the doubled element. Share it with your partner, one on each side."
-        },
-        "RegenHealer": {
-          "rule": "Second set: with an element, take the tower two sectors clockwise of your element's sector; with no element, the second tower of the doubled element. Share it with your partner, one on each side."
-        },
-        "MeleeDpsB": {
-          "rule": "Second set: with an element, take the tower two sectors clockwise of your element's sector; with no element, the second tower of the doubled element. Share it with your partner, one on each side."
-        },
-        "CasterDps": {
-          "rule": "Second set: with an element, take the tower two sectors clockwise of your element's sector; with no element, the second tower of the doubled element. Share it with your partner, one on each side."
-        }
-      },
+      "title": "Second towers: one more element clockwise",
+      "cue": "The first towers and Catastrophic Choice go off",
+      "rule": "With a debuff, go on clockwise to the next element's lit tower. No debuff: two towers of one element light up, take the clockwise one of those two (the right one as you look out from Kefka); it may be on either side of your last one. No Catastrophic Choice this time.",
       "tolerance": 2.5,
       "skip": false
     },
@@ -85,22 +54,9 @@
         "time": 22.1,
         "line": 38
       },
-      "title": "Celestriad towers",
-      "rule": "Soak with your partner: start one tower clockwise from your own element and keep going clockwise each set. The pair without a debuff takes the doubled element's tower that is furthest clockwise.",
-      "roles": {
-        "MainTank": {
-          "rule": "Third set: with an element, take your own element's tower; with no element, the second tower of the doubled element. Share it with your partner, one on each side."
-        },
-        "OffTank": {
-          "rule": "Third set: with an element, take your own element's tower; with no element, the second tower of the doubled element. Share it with your partner, one on each side."
-        },
-        "RegenHealer": {
-          "rule": "Third set: with an element, take your own element's tower; with no element, the second tower of the doubled element. Share it with your partner, one on each side."
-        },
-        "MeleeDpsA": {
-          "rule": "Third set: with an element, take your own element's tower; with no element, the second tower of the doubled element. Share it with your partner, one on each side."
-        }
-      },
+      "title": "Third towers: your own element",
+      "cue": "The second towers go off",
+      "rule": "With a debuff, one more step clockwise brings you to the tower of your own element. No debuff: two towers of one element light up, take the clockwise one of those two (the right one as you look out from Kefka).",
       "tolerance": 2.5,
       "skip": false
     },
@@ -110,20 +66,9 @@
         "time": 24.34,
         "line": 39
       },
-      "title": "Catastrophic Choice",
-      "cue": "Catastrophic Choice cast starts",
-      "rule": "Stay in your tower and take its safe half: green wind means step in toward Kefka, brown earth means step out.",
-      "roles": {
-        "MainTank": {
-          "rule": "Stay in your third-set tower (your own element's, or with no element the doubled element's second one) beside your partner, then step 2m toward the boss on green (Aero) or 2m away on brown (Earth)."
-        },
-        "RegenHealer": {
-          "rule": "Stay in your third-set tower (your own element's, or with no element the doubled element's second one) beside your partner, then step 2m toward the boss on green (Aero) or 2m away on brown (Earth)."
-        },
-        "MeleeDpsA": {
-          "rule": "Stay in your third-set tower (your own element's, or with no element the doubled element's second one) beside your partner, then step 2m toward the boss on green (Aero) or 2m away on brown (Earth)."
-        }
-      },
+      "title": "Second Catastrophic Choice: read the staff again",
+      "cue": "Kefka's staff turns green or brown",
+      "rule": "Stay in your tower beside your partner and look at Kefka's staff. Green (wind) hits the outside: stand in the half of the tower closest to Kefka. Brown (earth) hits around Kefka: stand in the half furthest from him.",
       "tolerance": 2.5,
       "skip": false
     }

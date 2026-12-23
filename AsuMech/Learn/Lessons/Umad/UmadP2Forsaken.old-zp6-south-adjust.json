@@ -9,6 +9,10 @@
     {
       "label": "NAUR Kefkabin - Forsaken mini guide",
       "url": "https://www.youtube.com/watch?v=iBMu1q1dZcA"
+    },
+    {
+      "label": "Raidplan: South adjust, stacks anchor (zP6)",
+      "url": "https://raidplan.io/plan/rtc1FcuZFMuyBzP6"
     }
   ],
   "steps": [
@@ -18,29 +22,9 @@
         "time": 1,
         "line": 45
       },
-      "title": "Initial lineup",
+      "title": "Line up next to your buddy",
       "cue": "Kefka appears",
-      "rule": "Stand near waymark 4, 6m south-west of the centre.",
-      "roles": {
-        "MainTank": {
-          "rule": "Go to 6m west of the centre."
-        },
-        "RegenHealer": {
-          "rule": "Stand near waymark 1, 6m north-west of the centre."
-        },
-        "MeleeDpsA": {
-          "rule": "Go to 6m east of the centre."
-        },
-        "MeleeDpsB": {
-          "rule": "Stand near waymark 3, 6m south-east of the centre."
-        },
-        "PhysRangedDps": {
-          "rule": "Stand near waymark 2, 6m north-east of the centre."
-        },
-        "CasterDps": {
-          "rule": "Stand near waymark 3, 6m south-east of the centre."
-        }
-      },
+      "rule": "Supports west, DPS east, each beside their buddy so you can see both markers: MT+H1 north-west, OT+H2 south-west, M1+R1 north-east, M2+R2 south-east. Different markers in your pair: you take the first towers (1-3 and 8). The same marker: you help first and take towers 4-7.",
       "tolerance": 2,
       "skip": false
     },
@@ -184,7 +168,7 @@
       },
       "title": "Gather between the last towers",
       "cue": "The last towers resolve",
-      "rule": "Everyone gathers at max melee between the last two towers for the final Past's or Future's End.",
+      "rule": "Everyone gathers at max melee between the last two towers for the final Past's or Future's End. The raidplan uses marker A for this bait instead; agree on one spot with your group.",
       "tolerance": 2.5,
       "skip": false
     },
@@ -202,20 +186,36 @@
     }
   ],
   "toolbox": {
-    "planId": "stgy-de632053",
+    "planId": "rtc1FcuZFMuyBzP6",
     "roleMap": {
-      "PhysRangedDps": "dps1",
-      "CasterDps": "dps2",
-      "MeleeDpsA": "dps3",
-      "MeleeDpsB": "dps4",
       "MainTank": "tank1",
-      "RegenHealer": "healer1",
       "OffTank": "tank2",
-      "ShieldHealer": "healer2"
+      "RegenHealer": "healer1",
+      "ShieldHealer": "healer2",
+      "MeleeDpsA": "dps1",
+      "MeleeDpsB": "dps2",
+      "PhysRangedDps": "dps3",
+      "CasterDps": "dps4"
     },
-    "steps": {},
-    "exampleSeed": 1,
-    "residual": 0
+    "steps": {
+      "UmadP2ForsakenZP6SouthAdjustAiHelper@1": 5,
+      "UmadP2ForsakenZP6SouthAdjustAiHelper@10.16": 8,
+      "UmadP2ForsakenZP6SouthAdjustAiHelper@25.17": 12,
+      "UmadP2ForsakenZP6SouthAdjustAiHelper@33.3": 16,
+      "UmadP2ForsakenZP6SouthAdjustAiHelper@39.21": 18,
+      "UmadP2ForsakenZP6SouthAdjustAiHelper@47.22": 20,
+      "UmadP2ForsakenZP6SouthAdjustAiHelper@54.35": 16,
+      "UmadP2ForsakenZP6SouthAdjustAiHelper@59.26": 22,
+      "UmadP2ForsakenZP6SouthAdjustAiHelper@66.4": 24,
+      "UmadP2ForsakenZP6SouthAdjustAiHelper@75.4": 16,
+      "UmadP2ForsakenZP6SouthAdjustAiHelper@81.31": 24,
+      "UmadP2ForsakenZP6SouthAdjustAiHelper@90.32": 26,
+      "UmadP2ForsakenZP6SouthAdjustAiHelper@96.45": 27,
+      "UmadP2ForsakenZP6SouthAdjustAiHelper@101.16": 27
+    },
+    "exampleSeed": 19,
+    "residual": 7.3,
+    "pages": [1, 2, 3, 4, 6, 7, 9, 10, 11, 14, 15, 17, 19, 21, 23, 25]
   },
   "draft": true
 }
