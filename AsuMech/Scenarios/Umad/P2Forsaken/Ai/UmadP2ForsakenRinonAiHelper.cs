@@ -135,19 +135,33 @@ public sealed class UmadP2ForsakenRinonAiHelper
         return array[order];
     }
 
-    private IAiMove InitialLineup()
-    {
-        return AiMove.Create(
-            new(-2.5f, -2.5f),
-            new(-2.5f, 2.5f),
-            new(-7.5f, -2.5f),
-            new(-7.5f, 2.5f),
-            new(2.5f, -2.5f),
-            new(2.5f, 2.5f),
-            new(7.5f, -2.5f),
-            new(7.5f, 2.5f)
-        );
-    }
+    public Vector2?[] Lineup { get; init; } = FirstPairsNorth;
+
+    private IAiMove InitialLineup() => AiMove.Create(Lineup);
+
+    public static Vector2?[] FirstPairsNorth =>
+    [
+        new(-2.5f, -2.5f),
+        new(-2.5f, 2.5f),
+        new(-7.5f, -2.5f),
+        new(-7.5f, 2.5f),
+        new(2.5f, -2.5f),
+        new(2.5f, 2.5f),
+        new(7.5f, -2.5f),
+        new(7.5f, 2.5f)
+    ];
+
+    public static Vector2?[] SecondDpsPairNorth =>
+    [
+        new(-2.5f, -2.5f),
+        new(-2.5f, 2.5f),
+        new(-7.5f, -2.5f),
+        new(-7.5f, 2.5f),
+        new(2.5f, 2.5f),
+        new(2.5f, -2.5f),
+        new(7.5f, 2.5f),
+        new(7.5f, -2.5f)
+    ];
 
     private Func<IAiMove> TowerPositions(int i)
     {
