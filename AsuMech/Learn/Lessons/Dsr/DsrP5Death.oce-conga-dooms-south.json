@@ -18,12 +18,12 @@
         "time": 0.3,
         "line": 59
       },
-      "title": "After King Thordan appears",
+      "title": "Thordan south, party north",
       "cue": "King Thordan appears",
-      "rule": "Go to 4m north of the centre.",
+      "rule": "Stack 4m north of the centre while the main tank holds Thordan south.",
       "roles": {
         "MainTank": {
-          "rule": "Go to 4m south of the centre."
+          "rule": "Hold Thordan 4m south of the centre."
         }
       },
       "tolerance": 2,
@@ -143,9 +143,9 @@
         "time": 41.5,
         "line": 70
       },
-      "title": "After Heavensflame hits you",
-      "cue": "Heavensflame hits you",
-      "rule": "Stand at the centre.",
+      "title": "Regroup in the middle",
+      "cue": "Heavensflame hits",
+      "rule": "Come back to the centre once the chains are broken and the dooms are cleansed.",
       "tolerance": 1.5,
       "skip": false
     }
@@ -153,14 +153,14 @@
   "toolbox": {
     "planId": "268588669900861",
     "roleMap": {
-      "MainTank": "tank1",
-      "OffTank": "tank2",
+      "MainTank": "tank2",
+      "OffTank": "tank1",
       "RegenHealer": "healer1",
       "ShieldHealer": "healer2",
       "MeleeDpsB": "dps1",
       "PhysRangedDps": "dps2",
-      "CasterDps": "dps4",
-      "MeleeDpsA": "dps3"
+      "CasterDps": "dps3",
+      "MeleeDpsA": "dps4"
     },
     "steps": {
       "DsrP5DeathAi@0.3": 0,
@@ -176,7 +176,7 @@
       "DsrP5DeathAi@41.5": 12
     },
     "exampleSeed": 1,
-    "residual": 11.3,
+    "residual": 6.7,
     "pages": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
   },
   "draft": true

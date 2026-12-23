@@ -18,11 +18,11 @@
         "time": 4,
         "line": 66
       },
-      "title": "West stack",
-      "rule": "Everyone stacks west of centre.",
+      "title": "Stack on Ultima's south-west side",
+      "cue": "Ultimate Annihilation cast",
+      "rule": "Everyone stacks tight on the south-west side of Ultima's hitbox at the north.",
       "tolerance": 1.5,
-      "skip": false,
-      "cue": "Ultimate Annihilation cast"
+      "skip": false
     },
     {
       "key": {
@@ -30,11 +30,11 @@
         "time": 15,
         "line": 67
       },
-      "title": "East of the stack",
-      "rule": "Step east, out of the Weight puddles, as one group.",
+      "title": "First Weight: step east",
+      "cue": "Weight of the Land",
+      "rule": "The group steps to the right as you face Ultima, out of the puddles.",
       "tolerance": 1.5,
-      "skip": false,
-      "cue": "Weight of the Land"
+      "skip": false
     },
     {
       "key": {
@@ -42,11 +42,11 @@
         "time": 17.6,
         "line": 68
       },
-      "title": "Back west, inside the Eye",
-      "rule": "Back to the west stack, inside the Eye of the Storm's safe ring.",
+      "title": "Second Weight: step back west",
+      "cue": "Second Weight puddles, a tether and a stack marker",
+      "rule": "The group steps back to the left, still close to Ultima so Eye of the Storm on the outside misses, and shares the Flaming Crush.",
       "tolerance": 1.5,
-      "skip": false,
-      "cue": "Eye of the Storm and Mesohigh tethers"
+      "skip": false
     },
     {
       "key": {
@@ -54,28 +54,28 @@
         "time": 20.6,
         "line": 69
       },
-      "title": "Clear of the first Mesohigh",
-      "rule": "Spread by group: tanks at the orb, healers west, melee and caster south-west, physical ranged south, so the tether has room.",
-      "tolerance": 2.0,
-      "skip": false,
-      "cue": "Flaming Crush resolves, orb spawns",
+      "title": "Leave the orb and split up",
+      "cue": "The Flaming Crush hits and an orb appears where you stood",
+      "rule": "Melee and caster go north-west of Ultima, clear of the orb.",
       "roles": {
         "MainTank": {
-          "rule": "Take the orb with the off tank."
+          "rule": "Soak the first orb with the off tank."
         },
         "OffTank": {
-          "rule": "Take the orb with the main tank."
+          "rule": "Soak the first orb with the main tank."
         },
         "RegenHealer": {
-          "rule": "Healers go west."
+          "rule": "Go west with the other healer: one of you gets Searing Wind."
         },
         "ShieldHealer": {
-          "rule": "Healers go west."
+          "rule": "Go west with the other healer: one of you gets Searing Wind."
         },
         "PhysRangedDps": {
-          "rule": "Physical ranged goes south."
+          "rule": "Take the Mesohigh tether and hold it south, away from everyone."
         }
-      }
+      },
+      "tolerance": 2.0,
+      "skip": false
     },
     {
       "key": {
@@ -83,11 +83,11 @@
         "time": 23,
         "line": 71
       },
-      "title": "First Mesohigh taker east",
-      "rule": "The first tether taker runs east to stretch the Mesohigh.",
+      "title": "Tether player comes back round the east",
+      "cue": "The Mesohigh hits",
+      "rule": "The physical ranged runs around the east side, away from the orb.",
       "tolerance": 2.5,
-      "skip": false,
-      "cue": "Inferno Howl"
+      "skip": false
     },
     {
       "key": {
@@ -95,11 +95,11 @@
         "time": 24.5,
         "line": 74
       },
-      "title": "Searing Wind holder north",
-      "rule": "With Searing Wind, go to the north edge, slightly west, away from everyone.",
+      "title": "Searing Wind: go far south",
+      "cue": "Searing Wind on you",
+      "rule": "With Searing Wind, go to the south edge and stay away from everyone.",
       "tolerance": 2.5,
-      "skip": false,
-      "cue": "Searing Wind lands"
+      "skip": false
     },
     {
       "key": {
@@ -107,11 +107,11 @@
         "time": 24.5,
         "line": 75
       },
-      "title": "Other healer to the north edge",
-      "rule": "The healer without Searing Wind goes to the north edge.",
+      "title": "No Searing Wind: go north",
+      "cue": "Searing Wind goes to the other healer",
+      "rule": "The healer without Searing Wind joins the party at the north edge.",
       "tolerance": 2.5,
-      "skip": false,
-      "cue": "Searing Wind lands"
+      "skip": false
     },
     {
       "key": {
@@ -119,22 +119,22 @@
         "time": 25.65,
         "line": 76
       },
-      "title": "Ahead of Feather Rain",
-      "rule": "Move ahead of the feathers: party to the north edge, tanks east of centre, ranged to the north-east corner.",
-      "tolerance": 2.0,
-      "skip": false,
-      "cue": "Garuda warps in",
+      "title": "Party to the north edge",
+      "cue": "Garuda jumps away",
+      "rule": "The party stacks at the north edge behind Ultima, clear of the Feather Rain.",
       "roles": {
         "MainTank": {
-          "rule": "East of centre with the off tank."
+          "rule": "Wait beside the orb spot, east of the centre."
         },
         "OffTank": {
-          "rule": "East of centre with the main tank."
+          "rule": "Wait beside the orb spot, east of the centre."
         },
         "PhysRangedDps": {
-          "rule": "North-east corner."
+          "rule": "Wait at the north-east edge."
         }
-      }
+      },
+      "tolerance": 2.0,
+      "skip": false
     },
     {
       "key": {
@@ -142,11 +142,11 @@
         "time": 26,
         "line": 78
       },
-      "title": "Tanks out of the puddles",
-      "rule": "Tanks step out of the feather puddles.",
+      "title": "Tanks dodge Feather Rain",
+      "cue": "Puddles under you",
+      "rule": "Tanks step out of the puddles, staying near the orb spot.",
       "tolerance": 2.5,
-      "skip": false,
-      "cue": "Feather Rain lands"
+      "skip": false
     },
     {
       "key": {
@@ -154,22 +154,22 @@
         "time": 27.3,
         "line": 79
       },
-      "title": "Group north, tanks on the orb",
-      "rule": "Party at the north edge; tanks on the orb; Searing Wind holder stays apart.",
-      "tolerance": 2.0,
-      "skip": false,
-      "cue": "Orb spawns",
+      "title": "Tanks soak the second orb",
+      "cue": "The second orb appears",
+      "rule": "The party stays stacked at the north edge. The Searing Wind healer stays at the south edge.",
       "roles": {
         "MainTank": {
-          "rule": "On the orb, east of centre."
+          "rule": "Soak the orb with the off tank."
         },
         "OffTank": {
-          "rule": "On the orb, east of centre."
+          "rule": "Soak the orb with the main tank."
         },
         "PhysRangedDps": {
-          "rule": "North-east corner."
+          "rule": "Wait at the north-east edge."
         }
-      }
+      },
+      "tolerance": 2.0,
+      "skip": false
     },
     {
       "key": {
@@ -177,11 +177,11 @@
         "time": 28.8,
         "line": 80
       },
-      "title": "Tanks to the north edge",
-      "rule": "Tanks join the north edge, main tank west of the off tank.",
+      "title": "Tanks join the north edge",
+      "cue": "The second orb is soaked",
+      "rule": "Both tanks run to the party at the north edge.",
       "tolerance": 2.0,
-      "skip": false,
-      "cue": "Ifrit appears in the corner"
+      "skip": false
     },
     {
       "key": {
@@ -189,11 +189,11 @@
         "time": 29.2,
         "line": 81
       },
-      "title": "First taker to the north edge",
-      "rule": "The first Mesohigh taker rejoins the north edge.",
+      "title": "Physical ranged joins the north edge",
+      "cue": "The second orb is soaked",
+      "rule": "The physical ranged joins the party at the north edge.",
       "tolerance": 2.0,
-      "skip": false,
-      "cue": "Crimson Cyclone cast"
+      "skip": false
     },
     {
       "key": {
@@ -201,19 +201,19 @@
         "time": 31.8,
         "line": 82
       },
-      "title": "Out of the lines",
-      "rule": "Party north-west, between the Landslide and the dash line; tanks on each side.",
-      "tolerance": 2.0,
-      "skip": false,
-      "cue": "Landslide and Crimson Cyclone",
+      "title": "Move into the first Landslide's lane",
+      "cue": "The first Landslide hits",
+      "rule": "The party runs along the edge to the north-west, out of Ifrit's Crimson Cyclone and Titan's second Landslide.",
       "roles": {
         "MainTank": {
-          "rule": "West side, out of both lines."
+          "rule": "Go north-west with the party."
         },
         "OffTank": {
-          "rule": "East side, out of both lines."
+          "rule": "Go to the north-east instead, near the orb spot."
         }
-      }
+      },
+      "tolerance": 2.0,
+      "skip": false
     },
     {
       "key": {
@@ -221,11 +221,11 @@
         "time": 32.2,
         "line": 83
       },
-      "title": "Searing Wind holder south-east",
-      "rule": "With Searing Wind, go south-east, away from the party.",
+      "title": "Searing Wind: between Titan's lines",
+      "cue": "The first Landslide hits",
+      "rule": "With Searing Wind, move along the south edge toward Ifrit's corner, between Titan's lines.",
       "tolerance": 2.5,
-      "skip": false,
-      "cue": "Dash resolves"
+      "skip": false
     },
     {
       "key": {
@@ -233,16 +233,16 @@
         "time": 35.3,
         "line": 84
       },
-      "title": "North-west stack",
-      "rule": "Stack north-west; the off tank takes the orb; the Searing Wind holder stays apart.",
-      "tolerance": 2.0,
-      "skip": false,
-      "cue": "Eye of the Storm and second Mesohigh",
+      "title": "Stack west of Ultima",
+      "cue": "The dashes hit and Garuda casts Eye of the Storm",
+      "rule": "The party moves in to Ultima's west side, out of the ring on the edge. The Searing Wind healer stays south and takes the second Mesohigh there.",
       "roles": {
         "OffTank": {
-          "rule": "Take the orb east of centre."
+          "rule": "Soak the last two orbs alone."
         }
-      }
+      },
+      "tolerance": 2.0,
+      "skip": false
     },
     {
       "key": {
@@ -250,11 +250,11 @@
         "time": 40.3,
         "line": 85
       },
-      "title": "Main tank steps in",
-      "rule": "Main tank moves to the north-west, just off the stack.",
+      "title": "Main tank steps off the stack",
+      "cue": "Tank Purge cast",
+      "rule": "The main tank steps out of the stack toward the centre.",
       "tolerance": 2.5,
-      "skip": false,
-      "cue": "Tank Purge cast"
+      "skip": false
     },
     {
       "key": {
@@ -262,19 +262,19 @@
         "time": 43.02,
         "line": 86
       },
-      "title": "Ahead of the second Feather Rain",
-      "rule": "Move ahead of the feathers: party west of centre, main tank north, off tank east.",
-      "tolerance": 2.0,
-      "skip": false,
-      "cue": "Garuda warps in",
+      "title": "Move for the second Feather Rain",
+      "cue": "Garuda jumps away",
+      "rule": "The party steps in, south-west of Ultima.",
       "roles": {
         "MainTank": {
-          "rule": "North, out of the stack."
+          "rule": "Go to the north side."
         },
         "OffTank": {
-          "rule": "East, out of the stack."
+          "rule": "Go to the east side."
         }
-      }
+      },
+      "tolerance": 2.0,
+      "skip": false
     },
     {
       "key": {
@@ -282,11 +282,11 @@
         "time": 43.4,
         "line": 88
       },
-      "title": "Out of the puddles",
-      "rule": "Step out of the feather puddles, staying grouped.",
+      "title": "Dodge the puddles",
+      "cue": "Puddles under you",
+      "rule": "Step out of the puddles with your group.",
       "tolerance": 2.0,
-      "skip": false,
-      "cue": "Feather Rain lands"
+      "skip": false
     },
     {
       "key": {
@@ -294,19 +294,19 @@
         "time": 46,
         "line": 89
       },
-      "title": "North-west stack again",
-      "rule": "Stack north-west; main tank north of centre, off tank east.",
-      "tolerance": 2.0,
-      "skip": false,
-      "cue": "Tank Purge resolves",
+      "title": "Stack north-west for Eye of the Storm",
+      "cue": "Ultima returns to the centre",
+      "rule": "The party stacks north-west, close to Ultima. The Searing Wind healer stays south until it runs out.",
       "roles": {
         "MainTank": {
-          "rule": "North of centre."
+          "rule": "Hold Ultima from the north."
         },
         "OffTank": {
-          "rule": "East of centre."
+          "rule": "Stay east for Homing Lasers."
         }
-      }
+      },
+      "tolerance": 2.0,
+      "skip": false
     },
     {
       "key": {
@@ -314,11 +314,11 @@
         "time": 54.6,
         "line": 90
       },
-      "title": "Searing Wind holder rejoins",
-      "rule": "Rejoin the north-west stack once Searing Wind is gone.",
+      "title": "Searing Wind healer rejoins",
+      "cue": "Your last Searing Wind goes off",
+      "rule": "Join the party stack north-west of the centre.",
       "tolerance": 2.0,
-      "skip": false,
-      "cue": "Searing Wind expires"
+      "skip": false
     },
     {
       "key": {
@@ -326,19 +326,19 @@
         "time": 66.4,
         "line": 92
       },
-      "title": "Out of the Radiant Plumes",
-      "rule": "Party to the north-west corner; main tank north; off tank north-east.",
-      "tolerance": 2.0,
-      "skip": false,
-      "cue": "Radiant Plumes cast",
+      "title": "Move out after Eye of the Storm",
+      "cue": "Radiant Plumes in the centre",
+      "rule": "As soon as the Eye resolves, run out of the plumes: the party to the north-west.",
       "roles": {
         "MainTank": {
-          "rule": "North edge."
+          "rule": "Go to the north edge."
         },
         "OffTank": {
-          "rule": "North-east corner."
+          "rule": "Go to the north-east."
         }
-      }
+      },
+      "tolerance": 2.0,
+      "skip": false
     },
     {
       "key": {
@@ -346,20 +346,59 @@
         "time": 69.4,
         "line": 93
       },
-      "title": "West of the Diffractive Laser",
-      "rule": "Party west of the laser line; main tank north of centre; off tank east.",
-      "tolerance": 2.0,
-      "skip": false,
-      "cue": "Radiant Plumes resolve",
+      "title": "Party west of the Diffractive Laser",
+      "cue": "The Radiant Plumes go off",
+      "rule": "Move back in on the west side. The laser cleaves in front of the main tank.",
       "roles": {
         "MainTank": {
-          "rule": "North of centre."
+          "rule": "Hold Ultima from the north, facing away from everyone."
         },
         "OffTank": {
-          "rule": "East of centre."
+          "rule": "Stay east."
         }
-      }
+      },
+      "tolerance": 2.0,
+      "skip": false
     }
   ],
+  "toolbox": {
+    "planId": "930637786646261",
+    "roleMap": {
+      "MainTank": "tank1",
+      "OffTank": "tank2",
+      "RegenHealer": "healer1",
+      "ShieldHealer": "healer2",
+      "MeleeDpsA": "dps1",
+      "MeleeDpsB": "dps2",
+      "PhysRangedDps": "dps3",
+      "CasterDps": "dps4"
+    },
+    "steps": {
+      "UltimateAnnihilationAi@4": 0,
+      "UltimateAnnihilationAi@15": 2,
+      "UltimateAnnihilationAi@17.6": 3,
+      "UltimateAnnihilationAi@20.6": 5,
+      "UltimateAnnihilationAi@23": 6,
+      "UltimateAnnihilationAi@24.5": 6,
+      "UltimateAnnihilationAi@25.65": 6,
+      "UltimateAnnihilationAi@26": 6,
+      "UltimateAnnihilationAi@27.3": 7,
+      "UltimateAnnihilationAi@28.8": 8,
+      "UltimateAnnihilationAi@29.2": 8,
+      "UltimateAnnihilationAi@31.8": 10,
+      "UltimateAnnihilationAi@32.2": 10,
+      "UltimateAnnihilationAi@35.3": 12,
+      "UltimateAnnihilationAi@40.3": 13,
+      "UltimateAnnihilationAi@43.02": 14,
+      "UltimateAnnihilationAi@43.4": 14,
+      "UltimateAnnihilationAi@46": 15,
+      "UltimateAnnihilationAi@54.6": 16,
+      "UltimateAnnihilationAi@66.4": 19,
+      "UltimateAnnihilationAi@69.4": 20
+    },
+    "exampleSeed": 7,
+    "residual": 6.3,
+    "pages": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29]
+  },
   "draft": true
 }

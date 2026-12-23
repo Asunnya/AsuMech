@@ -82,10 +82,10 @@
         "line": 61
       },
       "title": "Run opposite the jump",
-      "rule": "Everyone runs to the edge straight across from where Titan is facing.",
+      "cue": "Titan turns to face his jump",
+      "rule": "Titan turns to face the side he is about to jump to. Everyone runs to the edge straight across from it: Geocrush hurts less the farther you are.",
       "tolerance": 2.5,
-      "skip": false,
-      "cue": "Titan turns to face his jump"
+      "skip": false
     },
     {
       "key": {
@@ -93,11 +93,11 @@
         "time": 36,
         "line": 62
       },
-      "title": "Hug the far edge for Geocrush",
-      "rule": "Tight stack on the edge across from the landing.",
+      "title": "Run in front of Titan",
+      "cue": "Geocrush lands and the floor shrinks",
+      "rule": "Everyone runs in and stacks tight against the front of Titan's hitbox, ready for the knockback.",
       "tolerance": 1.5,
-      "skip": false,
-      "cue": "Geocrush jump"
+      "skip": false
     },
     {
       "key": {
@@ -105,11 +105,11 @@
         "time": 40.1,
         "line": 63
       },
-      "title": "Hold the edge for Upheaval",
-      "rule": "Stay stacked on the edge and face the centre, so the knockback slides you along the wall.",
+      "title": "Upheaval: line up with the gap in the bombs",
+      "cue": "Upheaval cast and five bombs on the far side",
+      "rule": "Stay stacked against Titan and shift a little so the knockback throws you across the arena into the corner without a bomb.",
       "tolerance": 1.5,
-      "skip": false,
-      "cue": "Upheaval cast"
+      "skip": false
     },
     {
       "key": {
@@ -118,10 +118,10 @@
         "line": 69
       },
       "title": "Bait the Landslide through the middle",
-      "rule": "Without a marker, stand across the arena so the Landslide line runs between the gaol spots.",
+      "cue": "The bombs explode and three players get gaol markers",
+      "rule": "No marker: run out of the corner to the middle line on the far side of the arena from Titan, so the Landslide goes straight between the dodge spots. A sixth bomb lands in the corner you leave.",
       "tolerance": 2.0,
-      "skip": false,
-      "cue": "Gaol markers"
+      "skip": false
     },
     {
       "key": {
@@ -129,11 +129,11 @@
         "time": 46.8,
         "line": 68
       },
-      "title": "Jailed: beside your gaol spot",
-      "rule": "With a gaol marker, stand beside your gaol spot, out of the Landslide line.",
+      "title": "Gaol markers: wait beside your gaol spot",
+      "cue": "A gaol marker on you",
+      "rule": "With a marker, stand on the side where the corner was safe, just off the middle line: first marker nearest to Titan, second level with the centre, third farthest from him. The Landslide then misses you.",
       "tolerance": 2.0,
-      "skip": false,
-      "cue": "Gaol markers"
+      "skip": false
     },
     {
       "key": {
@@ -141,11 +141,11 @@
         "time": 48.6,
         "line": 71
       },
-      "title": "Main tank west, safe side",
-      "rule": "Main tank holds the west edge on the side the Landslide won't cross.",
+      "title": "Main tank to the far edge",
+      "cue": "Landslide cast starts",
+      "rule": "The main tank goes to the edge farthest from Titan, on the side away from the gaols.",
       "tolerance": 2.5,
-      "skip": false,
-      "cue": "Landslide cast"
+      "skip": false
     },
     {
       "key": {
@@ -153,11 +153,11 @@
         "time": 48.6,
         "line": 70
       },
-      "title": "Party north of centre",
-      "rule": "Party stacks north of centre, out of the Landslide.",
+      "title": "No marker: dodge left",
+      "cue": "Landslide cast starts",
+      "rule": "Players without a marker dodge to the left as you face Titan, level with the centre. The gaols form on the other players' line.",
       "tolerance": 2.0,
-      "skip": false,
-      "cue": "Landslide cast"
+      "skip": false
     },
     {
       "key": {
@@ -165,11 +165,11 @@
         "time": 50.7,
         "line": 72
       },
-      "title": "Jailed: sprint into the chain",
-      "rule": "With a gaol marker, sprint onto your spot in the chain line.",
+      "title": "Gaol markers: step into the line",
+      "cue": "The first Landslide resolves",
+      "rule": "Sprint back onto the middle line before you are jailed, first marker nearest to Titan and third farthest. The three gaols must be in a line and close enough for each explosion to reach the next.",
       "tolerance": 1.5,
-      "skip": false,
-      "cue": "Landslide resolves"
+      "skip": false
     },
     {
       "key": {
@@ -177,11 +177,11 @@
         "time": 50.75,
         "line": 73
       },
-      "title": "Party to the north-east",
-      "rule": "Party moves north-east, between the gaols and the bombs.",
+      "title": "No marker: move up on Titan's left",
+      "cue": "The first Landslide resolves",
+      "rule": "Run up the left side to the wall beside Titan, away from the gaols and out of the second Landslide.",
       "tolerance": 2.0,
-      "skip": false,
-      "cue": "Landslide resolves"
+      "skip": false
     },
     {
       "key": {
@@ -189,11 +189,11 @@
         "time": 50.8,
         "line": 74
       },
-      "title": "Main tank holds west",
-      "rule": "Main tank stays on the west edge.",
+      "title": "Main tank stays at the far edge",
+      "cue": "The first Landslide resolves",
+      "rule": "The main tank slides along the edge to the point straight across from Titan.",
       "tolerance": 2.5,
-      "skip": false,
-      "cue": "Landslide resolves"
+      "skip": false
     },
     {
       "key": {
@@ -201,11 +201,11 @@
         "time": 53.05,
         "line": 75
       },
-      "title": "Main tank to the safe diagonal",
-      "rule": "Main tank steps to the west diagonal on the safe side.",
+      "title": "Main tank dodges the second Landslide",
+      "cue": "Second Landslide cast starts",
+      "rule": "The main tank steps diagonally off the middle line, away from the last bomb, so the second Landslide misses.",
       "tolerance": 2.5,
-      "skip": false,
-      "cue": "Granite Impact"
+      "skip": false
     },
     {
       "key": {
@@ -213,11 +213,11 @@
         "time": 57,
         "line": 76
       },
-      "title": "Main tank crosses to the east",
-      "rule": "Main tank runs to the east edge, Titan's far side.",
+      "title": "Main tank runs to Titan",
+      "cue": "The gaols explode",
+      "rule": "The main tank runs across the arena to stand right in front of Titan at his wall.",
       "tolerance": 2.5,
-      "skip": false,
-      "cue": "Gaols are up"
+      "skip": false
     },
     {
       "key": {
@@ -225,11 +225,11 @@
         "time": 57.8,
         "line": 78
       },
-      "title": "Party on Titan's left for Tumult",
-      "rule": "Party stacks on Titan's left side for the Tumults.",
+      "title": "Everyone on Titan's left for the Tumults",
+      "cue": "The gaols are gone and the Tumults start",
+      "rule": "Stack at Titan's left side, as seen from the centre. Freed players join the stack; keep healing through the raidwides.",
       "tolerance": 2.0,
-      "skip": false,
-      "cue": "Tumult"
+      "skip": false
     },
     {
       "key": {
@@ -237,11 +237,11 @@
         "time": 66.6,
         "line": 77
       },
-      "title": "Main tank steps in",
-      "rule": "Main tank moves in closer to Titan.",
+      "title": "Main tank leads Titan off the wall",
+      "cue": "The last Tumult lands",
+      "rule": "The main tank steps toward the centre so Titan will follow off the wall.",
       "tolerance": 2.5,
-      "skip": false,
-      "cue": "Tumults running"
+      "skip": false
     },
     {
       "key": {
@@ -250,10 +250,10 @@
         "line": 81
       },
       "title": "Main tank to the centre",
-      "rule": "Main tank moves to the centre for the Weights.",
+      "cue": "Weight of the Land puddles",
+      "rule": "The main tank moves to the centre, away from the party's puddles.",
       "tolerance": 2.5,
-      "skip": false,
-      "cue": "Weight of the Land"
+      "skip": false
     },
     {
       "key": {
@@ -261,11 +261,11 @@
         "time": 70.3,
         "line": 80
       },
-      "title": "Party swaps to Titan's right",
-      "rule": "Party crosses to Titan's right side.",
+      "title": "Cross to Titan's right",
+      "cue": "Weight of the Land puddles under the party",
+      "rule": "The party crosses past Titan to his right side, out of the first puddles.",
       "tolerance": 2.0,
-      "skip": false,
-      "cue": "Weight of the Land"
+      "skip": false
     },
     {
       "key": {
@@ -273,11 +273,11 @@
         "time": 73.3,
         "line": 83
       },
-      "title": "Main tank back out west",
-      "rule": "Main tank steps back out to the west.",
+      "title": "Main tank steps back toward Titan",
+      "cue": "The first Weight resolves",
+      "rule": "The main tank steps back out of the centre, toward Titan's wall.",
       "tolerance": 2.5,
-      "skip": false,
-      "cue": "Second Weight resolves"
+      "skip": false
     },
     {
       "key": {
@@ -285,11 +285,11 @@
         "time": 73.3,
         "line": 82
       },
-      "title": "Party sidesteps the puddles",
-      "rule": "Party steps aside, out of the Weight puddles.",
+      "title": "Leave the second puddles",
+      "cue": "The first Weight resolves and new puddles appear",
+      "rule": "The party moves away from Titan along his right side, out of the second puddles, and stays there for the awakened Landslide.",
       "tolerance": 2.0,
-      "skip": false,
-      "cue": "Second Weight resolves"
+      "skip": false
     },
     {
       "key": {
@@ -298,11 +298,11 @@
         "to": 147.60007,
         "line": 136
       },
-      "title": "Follow the group through the awakened Landslides",
-      "rule": "Keep moving with the party: out of each Landslide line, then back together.",
+      "title": "Awakened Landslide: dodge twice",
+      "cue": "Awakened Landslide lines, then a second set with no marker",
+      "rule": "The Landslide hits twice and the second set shows nothing. Stay well out of melee range, dodge the first lines, then step into the space the first hit just left. Keep moving with the party, out of any bombs and puddles on the way.",
       "tolerance": 2.5,
-      "skip": false,
-      "cue": "Awakened Landslides and bombs"
+      "skip": false
     },
     {
       "key": {
@@ -310,11 +310,11 @@
         "time": 84.9,
         "line": 86
       },
-      "title": "Stack west for the second jump",
-      "rule": "Stack on the west side, across from the landing.",
+      "title": "Second jump: run across from it",
+      "cue": "Titan turns to face his second jump",
+      "rule": "Stack at the far side of the arena, straight across from where he lands.",
       "tolerance": 2.0,
-      "skip": false,
-      "cue": "Titan faces his second jump"
+      "skip": false
     },
     {
       "key": {
@@ -322,11 +322,11 @@
         "time": 90.1,
         "line": 87
       },
-      "title": "Stay west as the floor shrinks",
-      "rule": "Stay stacked west, inside the smaller arena.",
+      "title": "Stay inside the smaller floor",
+      "cue": "Geocrush lands and the floor shrinks again",
+      "rule": "Take a step in so nobody falls off, still across from Titan.",
       "tolerance": 2.0,
-      "skip": false,
-      "cue": "Geocrush lands"
+      "skip": false
     },
     {
       "key": {
@@ -334,11 +334,19 @@
         "time": 92.5,
         "line": 88
       },
-      "title": "Party in front, jailed healer behind",
-      "rule": "Party in front of Titan; the marked healer behind him; main tank on the far side.",
+      "title": "Healer gaol: party in the middle",
+      "cue": "A gaol marker on one healer",
+      "rule": "The party stacks in the middle, on the side away from Titan's wall, close enough to break the gaol. The marked healer stays where they are and everyone breaks them out quickly.",
+      "roles": {
+        "MainTank": {
+          "rule": "Hold Titan from his wall's side, facing him away from the party."
+        },
+        "CasterDps": {
+          "rule": "Stay well back, on the side away from Titan's wall."
+        }
+      },
       "tolerance": 2.0,
-      "skip": false,
-      "cue": "Gaol marker on a healer"
+      "skip": false
     },
     {
       "key": {
@@ -346,11 +354,19 @@
         "time": 109.5,
         "line": 90
       },
-      "title": "Hold: party in front, healer behind",
-      "rule": "Keep the same shape: party in front of Titan, marked healer behind.",
+      "title": "Back to the same spots for the Tumults",
+      "cue": "The awakened Landslide's second hit resolves",
+      "rule": "Return to the middle, on the side away from Titan's wall, and heal through six Tumults.",
+      "roles": {
+        "MainTank": {
+          "rule": "Hold Titan from his wall's side, facing him away from the party."
+        },
+        "CasterDps": {
+          "rule": "Stay well back, on the side away from Titan's wall."
+        }
+      },
       "tolerance": 2.0,
-      "skip": false,
-      "cue": "Awakened Landslide resolves"
+      "skip": false
     },
     {
       "key": {
@@ -358,19 +374,19 @@
         "time": 116,
         "line": 91
       },
-      "title": "Off tank takes the Mountain Buster",
-      "rule": "Off tank behind Titan for the buster; main tank in front.",
-      "tolerance": 2.0,
-      "skip": false,
-      "cue": "Tumults end",
+      "title": "Off tank takes the tankbusters",
+      "cue": "The Tumults end",
+      "rule": "The off tank swaps places with the main tank and takes Rock Buster and Mountain Buster with Titan facing the wall. The party holds.",
       "roles": {
         "OffTank": {
-          "rule": "Step behind Titan to take the Mountain Buster."
+          "rule": "Step to the wall side of Titan and take both busters."
         },
         "MainTank": {
-          "rule": "Stay in front of Titan."
+          "rule": "Move to the party's side of Titan."
         }
-      }
+      },
+      "tolerance": 2.0,
+      "skip": false
     },
     {
       "key": {
@@ -378,11 +394,19 @@
         "time": 126,
         "line": 92
       },
-      "title": "Party behind Titan, ranged in front",
-      "rule": "Party stacks behind Titan (east); the regen healer and the caster stay in front.",
+      "title": "Stack at the wall behind the off tank",
+      "cue": "Mountain Buster resolves",
+      "rule": "Stack between Titan and his wall to drop the Weight of the Land puddles there.",
+      "roles": {
+        "RegenHealer": {
+          "rule": "Wait on the opposite side of the arena with the caster."
+        },
+        "CasterDps": {
+          "rule": "Wait on the opposite side of the arena with the regen healer."
+        }
+      },
       "tolerance": 2.0,
-      "skip": false,
-      "cue": "Mountain Buster resolves"
+      "skip": false
     },
     {
       "key": {
@@ -390,11 +414,11 @@
         "time": 141,
         "line": 95
       },
-      "title": "Main tank to Titan's side",
-      "rule": "Main tank steps to Titan's side for the Rock Buster.",
+      "title": "Main tank faces Titan away for the Rock Buster",
+      "cue": "The last bombs explode",
+      "rule": "The main tank stands on the side of Titan opposite the party and takes the Rock Buster alone.",
       "tolerance": 2.5,
-      "skip": false,
-      "cue": "Bombs burst"
+      "skip": false
     },
     {
       "key": {
@@ -402,12 +426,57 @@
         "time": 148.1,
         "line": 96
       },
-      "title": "Stack centre for the transition",
-      "rule": "Tight stack in the centre.",
+      "title": "Stack in the centre for the transition",
+      "cue": "Titan leaves",
+      "rule": "Stack tight in the centre and wait for the next phase.",
       "tolerance": 1.5,
-      "skip": false,
-      "cue": "Rock Buster resolves, Titan leaves"
+      "skip": false
     }
   ],
+  "toolbox": {
+    "planId": "463534803605261",
+    "roleMap": {
+      "MainTank": "tank2",
+      "OffTank": "tank1",
+      "RegenHealer": "healer1",
+      "ShieldHealer": "healer2",
+      "MeleeDpsA": "dps1",
+      "MeleeDpsB": "dps2",
+      "PhysRangedDps": "dps3",
+      "CasterDps": "dps4"
+    },
+    "steps": {
+      "UwuP3TitanAi@0.5": 0,
+      "UwuP3TitanAi@6": 1,
+      "UwuP3TitanAi@24.5": 4,
+      "UwuP3TitanAi@27.5": 5,
+      "UwuP3TitanAi@30.8": 6,
+      "UwuP3TitanAi@36": 7,
+      "UwuP3TitanAi@40.1": 7,
+      "UwuP3TitanAi@46.8": 9,
+      "UwuP3TitanAi@48.6": 10,
+      "UwuP3TitanAi@50.7": 11,
+      "UwuP3TitanAi@50.75": 12,
+      "UwuP3TitanAi@50.8": 12,
+      "UwuP3TitanAi@53.05": 12,
+      "UwuP3TitanAi@57": 14,
+      "UwuP3TitanAi@57.8": 14,
+      "UwuP3TitanAi@66.6": 16,
+      "UwuP3TitanAi@70.3": 17,
+      "UwuP3TitanAi@73.3": 18,
+      "UwuP3TitanAi@76.1-147.6": 19,
+      "UwuP3TitanAi@84.9": 22,
+      "UwuP3TitanAi@90.1": 22,
+      "UwuP3TitanAi@92.5": 24,
+      "UwuP3TitanAi@109.5": 28,
+      "UwuP3TitanAi@116": 29,
+      "UwuP3TitanAi@126": 30,
+      "UwuP3TitanAi@141": 36,
+      "UwuP3TitanAi@148.1": 38
+    },
+    "exampleSeed": 1,
+    "residual": 7.5,
+    "pages": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38]
+  },
   "draft": true
 }

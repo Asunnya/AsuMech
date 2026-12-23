@@ -26,19 +26,11 @@
         "time": 5,
         "line": 24
       },
-      "title": "Suppression start",
-      "rule": "Tanks stay together south-west of centre; everyone else spreads along the west and south edges, each on their own spot, clear of the whirlwinds.",
+      "title": "Tanks by Titan, party spread by Garuda",
+      "cue": "Ultimate Suppression cast",
+      "rule": "The tanks stand together south-west of the centre, in front of Titan. Everyone else spreads along the edge from west to north, one spot each, so you can see who gets an Eruption.",
       "tolerance": 2.5,
-      "skip": false,
-      "cue": "Ultimate Suppression cast, Great Whirlwinds",
-      "roles": {
-        "MainTank": {
-          "rule": "South-west of centre with the off tank."
-        },
-        "OffTank": {
-          "rule": "South-west of centre with the main tank."
-        }
-      }
+      "skip": false
     },
     {
       "key": {
@@ -46,11 +38,11 @@
         "time": 15,
         "line": 25
       },
-      "title": "Eruptions: stack centre",
-      "rule": "Everyone but the tanks stacks in the centre to bait the first Eruption together.",
+      "title": "Party stacks in the centre",
+      "cue": "The first Eruptions go off",
+      "rule": "Everyone but the tanks runs in and stacks in the centre, leaving the first Eruptions at the edge. Remember what you got: an Eruption, a Mistral Song tether, or nothing (that is the Light Pillar).",
       "tolerance": 1.5,
-      "skip": false,
-      "cue": "Ifrit casts Eruption"
+      "skip": false
     },
     {
       "key": {
@@ -58,11 +50,11 @@
         "time": 18.3,
         "line": 26
       },
-      "title": "Eruptions: step north-east",
-      "rule": "Step a little north-east as one group.",
+      "title": "Step south-east together",
+      "cue": "The next Eruptions appear under the group",
+      "rule": "The whole group takes a small step south-east, out of the puddles.",
       "tolerance": 1.5,
-      "skip": false,
-      "cue": "Eruption markers"
+      "skip": false
     },
     {
       "key": {
@@ -70,11 +62,11 @@
         "time": 18.8,
         "line": 27
       },
-      "title": "Eruptions: split by gaol",
-      "rule": "Split: gaol group to the north-east, the rest north-west, so the Eruptions land apart.",
+      "title": "Split: Eruptions south-east, tethers south-west",
+      "cue": "A gaol marker on one of the Eruption players",
+      "rule": "The three Eruption players go south-east to drop the gaol there. The two Mistral Song players and the Light Pillar player go south-west, behind the tanks, who take the songs.",
       "tolerance": 2.0,
-      "skip": false,
-      "cue": "Rock Throw gaol"
+      "skip": false
     },
     {
       "key": {
@@ -82,11 +74,11 @@
         "time": 21,
         "line": 28
       },
-      "title": "Eruptions: east",
-      "rule": "Shield healer and melee step east to bait the last Eruption.",
+      "title": "Eruption players leave the gaol",
+      "cue": "The gaol is about to form",
+      "rule": "The two free Eruption players run north-east to the east side, so the last Eruption does not cover the gaol.",
       "tolerance": 2.0,
-      "skip": false,
-      "cue": "Light Pillar"
+      "skip": false
     },
     {
       "key": {
@@ -94,11 +86,11 @@
         "time": 23.25,
         "line": 29
       },
-      "title": "Feather Rain spread",
-      "rule": "Off tank, regen healer and physical ranged north-east; the rest south-east, each on their own spot.",
+      "title": "Off the songs, wait for Feather Rain",
+      "cue": "The Mistral Songs hit the tanks",
+      "rule": "The tethered players and the off tank run to the gaol. The Eruption players wait just north-east of the centre. The Light Pillar player goes round the west side, inside the circling feathers.",
       "tolerance": 2.0,
-      "skip": false,
-      "cue": "Garuda warps"
+      "skip": false
     },
     {
       "key": {
@@ -106,11 +98,11 @@
         "time": 23.6,
         "line": 30
       },
-      "title": "Main tank follows the gaol",
-      "rule": "Main tank goes to the gaol's north-east side.",
+      "title": "Main tank joins at the gaol",
+      "cue": "The gaol is up",
+      "rule": "The main tank runs to the gaol too.",
       "tolerance": 2.0,
-      "skip": false,
-      "cue": "Granite Gaol appears"
+      "skip": false
     },
     {
       "key": {
@@ -118,11 +110,11 @@
         "time": 25.25,
         "line": 31
       },
-      "title": "Feather Rain regroup",
-      "rule": "Everyone regroups east of centre.",
+      "title": "Dodge Feather Rain and break the gaol",
+      "cue": "Feather Rain puddles appear",
+      "rule": "Everyone moves together next to the gaol, a step toward the centre from it, and breaks it as fast as possible. The Light Pillar player keeps going clockwise, north-west of the centre.",
       "tolerance": 1.5,
-      "skip": false,
-      "cue": "Feathers land"
+      "skip": false
     },
     {
       "key": {
@@ -130,11 +122,11 @@
         "time": 27.05,
         "line": 32
       },
-      "title": "Light Pillar bait 1",
-      "rule": "With the Light Pillar marker, bait it south-east, away from the group.",
+      "title": "Light Pillar: run past the north",
+      "cue": "Light Pillars drop behind you",
+      "rule": "With the Light Pillar, run past the north to the north-east side, so the pillars drop behind you and away from the party.",
       "tolerance": 2.0,
-      "skip": false,
-      "cue": "Light Pillar marker"
+      "skip": false
     },
     {
       "key": {
@@ -142,11 +134,11 @@
         "time": 29.3,
         "line": 33
       },
-      "title": "Light Pillar bait 2",
-      "rule": "Bait the next pillar further east.",
+      "title": "Light Pillar: back to the party",
+      "cue": "The last pillar drops",
+      "rule": "With the Light Pillar, move south to the east side, where the party gathers.",
       "tolerance": 2.0,
-      "skip": false,
-      "cue": "Light Pillar marker"
+      "skip": false
     },
     {
       "key": {
@@ -155,10 +147,10 @@
         "line": 34
       },
       "title": "Stack east",
-      "rule": "Everyone stacks east of centre.",
+      "cue": "Garuda, Titan and Ifrit return",
+      "rule": "Everyone stacks east of the centre, before the tether and the Flaming Crush marker go out.",
       "tolerance": 1.5,
-      "skip": false,
-      "cue": "Garuda and Titan return"
+      "skip": false
     },
     {
       "key": {
@@ -166,11 +158,11 @@
         "time": 33,
         "line": 35
       },
-      "title": "Main tank takes the tether",
-      "rule": "Main tank runs south-west to stretch the Mesohigh tether.",
+      "title": "Main tank takes the Mesohigh tether",
+      "cue": "Garuda's Mesohigh tether",
+      "rule": "The main tank takes the tether and runs with it to the north-west, toward Garuda, away from the party.",
       "tolerance": 2.5,
-      "skip": false,
-      "cue": "Mesohigh tether"
+      "skip": false
     },
     {
       "key": {
@@ -178,11 +170,11 @@
         "time": 33.25,
         "line": 36
       },
-      "title": "Dodge Landslide 1",
-      "rule": "Party steps north-east, out of the Landslide line.",
+      "title": "Sidestep the Landslide south-east",
+      "cue": "Landslide lines through the group",
+      "rule": "The party steps south together, toward Ifrit, out of the first Landslide line. Stay stacked for the Flaming Crush.",
       "tolerance": 1.5,
-      "skip": false,
-      "cue": "Landslide cast"
+      "skip": false
     },
     {
       "key": {
@@ -190,11 +182,11 @@
         "time": 35.75,
         "line": 37
       },
-      "title": "Dodge Landslide 2",
-      "rule": "Party steps back east, out of the second line.",
+      "title": "Step back for the second Landslide",
+      "cue": "The first Landslide hits",
+      "rule": "The party steps back north, into the lane the first Landslide just used, and takes the Flaming Crush stacked.",
       "tolerance": 1.5,
-      "skip": false,
-      "cue": "Second Landslide"
+      "skip": false
     },
     {
       "key": {
@@ -202,12 +194,45 @@
         "time": 42,
         "line": 38
       },
-      "title": "Regroup north-east",
-      "rule": "Everyone regroups north-east for the Flaming Crush and Super Cyclone.",
+      "title": "Dodge the last Feather Rain",
+      "cue": "Garuda jumps away",
+      "rule": "Everyone steps out of the puddles together, south-east of the centre.",
       "tolerance": 1.5,
-      "skip": false,
-      "cue": "Primals warp away"
+      "skip": false
     }
   ],
+  "toolbox": {
+    "planId": "830635036646261",
+    "roleMap": {
+      "MainTank": "tank1",
+      "OffTank": "tank2",
+      "RegenHealer": "healer1",
+      "ShieldHealer": "healer2",
+      "MeleeDpsA": "dps1",
+      "MeleeDpsB": "dps2",
+      "PhysRangedDps": "dps3",
+      "CasterDps": "dps4"
+    },
+    "steps": {
+      "UltimateSuppressionAi@5": 1,
+      "UltimateSuppressionAi@15": 3,
+      "UltimateSuppressionAi@18.3": 4,
+      "UltimateSuppressionAi@18.8": 5,
+      "UltimateSuppressionAi@21": 6,
+      "UltimateSuppressionAi@23.25": 6,
+      "UltimateSuppressionAi@23.6": 7,
+      "UltimateSuppressionAi@25.25": 7,
+      "UltimateSuppressionAi@27.05": 8,
+      "UltimateSuppressionAi@29.3": 9,
+      "UltimateSuppressionAi@31": 10,
+      "UltimateSuppressionAi@33": 11,
+      "UltimateSuppressionAi@33.25": 11,
+      "UltimateSuppressionAi@35.75": 12,
+      "UltimateSuppressionAi@42": 13
+    },
+    "exampleSeed": 3,
+    "residual": 4.6,
+    "pages": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]
+  },
   "draft": true
 }

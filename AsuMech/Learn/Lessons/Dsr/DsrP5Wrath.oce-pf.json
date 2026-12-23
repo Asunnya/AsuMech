@@ -18,12 +18,12 @@
         "time": 0.3,
         "line": 56
       },
-      "title": "After King Thordan appears",
+      "title": "Thordan south, party north",
       "cue": "King Thordan appears",
-      "rule": "Go to 4m north of the centre.",
+      "rule": "Stack 4m north of the centre while the main tank holds Thordan south.",
       "roles": {
         "MainTank": {
-          "rule": "Go to 4m south of the centre."
+          "rule": "Hold Thordan 4m south of the centre."
         }
       },
       "tolerance": 2,
@@ -35,9 +35,9 @@
         "time": 29.4,
         "line": 57
       },
-      "title": "After Wrath of the Heavens cast starts",
+      "title": "Stack for the tethers",
       "cue": "Wrath of the Heavens cast starts",
-      "rule": "Go to 3m north of the centre.",
+      "rule": "Stack just north of the centre and wait for the tethers and markers.",
       "tolerance": 1.5,
       "skip": false
     },
@@ -98,8 +98,8 @@
         "line": 60
       },
       "title": "Gather in the middle after the proteans",
-      "cue": "Liquid Heaven resolves",
-      "rule": "Stand at the centre.",
+      "cue": "The proteans resolve",
+      "rule": "If you have no fire bait, come back to the centre.",
       "tolerance": 1.5,
       "skip": false
     },
@@ -110,8 +110,8 @@
         "line": 61
       },
       "title": "Divebomb target back to the middle",
-      "cue": "A marker lands on you",
-      "rule": "Stand at the centre.",
+      "cue": "Cauterize cast starts",
+      "rule": "The divebomb is locked in: the target joins the others at the centre.",
       "tolerance": 1.5,
       "skip": false
     },
@@ -159,10 +159,10 @@
       "OffTank": "tank2",
       "RegenHealer": "healer1",
       "ShieldHealer": "healer2",
-      "PhysRangedDps": "dps1",
-      "CasterDps": "dps2",
-      "MeleeDpsA": "dps3",
-      "MeleeDpsB": "dps4"
+      "PhysRangedDps": "dps3",
+      "CasterDps": "dps4",
+      "MeleeDpsA": "dps2",
+      "MeleeDpsB": "dps1"
     },
     "steps": {
       "DsrP5WrathAi@0.3": 0,
@@ -176,8 +176,8 @@
       "DsrP5WrathAi@56.1": 10,
       "DsrP5WrathAi@58.84": 11
     },
-    "exampleSeed": 1,
-    "residual": 12.9,
+    "exampleSeed": 5,
+    "residual": 9.9,
     "pages": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
   },
   "draft": true

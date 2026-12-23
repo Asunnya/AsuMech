@@ -40,14 +40,11 @@
         "line": 74
       },
       "title": "Split east and west out of the cones",
-      "cue": "King Thordan appears",
-      "rule": "Healers and M2 go 6m west of the centre, M1 and ranged 6m to the south-east.",
+      "cue": "Ascalon's Mercy Concealed cast",
+      "rule": "Step a few metres out of the stack as the cast ends, so the cones aim where you stood: healers and M2 to the west, the off tank, M1 and both ranged to the south-east.",
       "roles": {
         "MainTank": {
-          "rule": "Step to 7m north-east of the centre."
-        },
-        "OffTank": {
-          "rule": "Go to 4m south-east of the centre."
+          "rule": "Step out 7m to the north-east."
         }
       },
       "tolerance": 2,
@@ -61,7 +58,12 @@
       },
       "title": "Main tank back north",
       "cue": "Ascalon's Mercy Concealed resolves",
-      "rule": "The main tank goes back to 6m north of the centre.",
+      "rule": "Hold your spot while the main tank takes Thordan back to the north for Ascalon's Might.",
+      "roles": {
+        "MainTank": {
+          "rule": "Hold Thordan 6m north of the centre."
+        }
+      },
       "tolerance": 2,
       "skip": false
     },
@@ -72,6 +74,7 @@
         "line": 77
       },
       "title": "Spread on the safe line",
+      "cue": "The knights line up at the edge",
       "rule": "Spread on the safe line, the one no knight dashes along: light party 1 at the numbered end, light party 2 at the lettered end. Healers on the line at the wall, tanks in front of them, melee a little to the healer's left and ranged to the right (facing in).",
       "roles": {
         "MainTank": {
@@ -113,8 +116,8 @@
         "time": 50.18,
         "line": 121
       },
-      "title": "After Lightning Resistance Down II on you",
-      "cue": "Lightning Resistance Down II on you",
+      "title": "Rotate out of the Mercy cones",
+      "cue": "Ascalon's Mercy Concealed locks onto you",
       "rule": "Ascalon's Mercy Concealed: step sideways out of the cone you baited, clockwise round the centre, staying inside the quake rings that already went off. If you're still out on the last ring, slide along it instead: melee clockwise, ranged counter-clockwise.",
       "tolerance": 2.5,
       "skip": false
@@ -126,6 +129,7 @@
         "line": 122
       },
       "title": "Leave the outer ring",
+      "cue": "The last quake ring passes you",
       "rule": "If you're still out past the last quake ring, walk straight in to about 14m from the centre once it has gone off.",
       "tolerance": 2.5,
       "skip": false
@@ -136,8 +140,8 @@
         "time": 53,
         "line": 81
       },
-      "title": "After a marker lands on you",
-      "cue": "A marker lands on you",
+      "title": "Defamations out, everyone else under Thordan",
+      "cue": "Defamation markers appear and Thordan leaps to the wall",
       "rule": "Thordan lands where the two knights looked: treat him as north. Defamations go to the wall west, south and east of him (in party order healers, melee, ranged: first west, second south, third east); everyone else without a defamation stacks under Thordan at the wall.",
       "roles": {
         "MainTank": {
@@ -194,22 +198,13 @@
       },
       "title": "Tanks south and west, party north",
       "cue": "Holy Bladedance hits you",
-      "rule": "The party gathers about 6m north of the centre.",
+      "rule": "Once the tethers are done, the party gathers 5-8m north of the centre and heals through Ancient Quaga.",
       "roles": {
         "MainTank": {
-          "rule": "Go to 6m south of the centre."
+          "rule": "Hold Thordan from 6m south of the centre."
         },
         "OffTank": {
-          "rule": "Go to 6m west of the centre."
-        },
-        "RegenHealer": {
-          "rule": "Go to 8m north of the centre."
-        },
-        "MeleeDpsA": {
-          "rule": "Go to 6m north-west of the centre."
-        },
-        "PhysRangedDps": {
-          "rule": "Go to 6m north-east of the centre."
+          "rule": "Stand 6m west of the centre."
         }
       },
       "tolerance": 2,
@@ -222,7 +217,7 @@
         "line": 87
       },
       "title": "Plunge groups on the wall",
-      "cue": "A marker lands on another player",
+      "cue": "Sword markers appear",
       "rule": "Sword markers pick the groups: the light party with the one-sword marker goes to the wall across from the Dark Knight, the other light party to the wall behind him. If the two-sword marker is in the one-sword party, that player swaps with their partner. Stand a little round the wall in the direction the knights face.",
       "tolerance": 2.5,
       "skip": false
@@ -247,7 +242,7 @@
         "line": 91
       },
       "title": "Meteor pairs on the cardinals",
-      "cue": "Sacred Sever hits you",
+      "cue": "The last Sacred Sever hits and two players get meteor markers",
       "rule": "Pairs on the cardinals, 10m out: MT and phys ranged north, OT and caster south, H1 and M1 west, H2 and M2 east. The two meteors must end north or south: from east or west move clockwise to the next of those (keep going if the other meteor has it), and the same-role player there takes your old spot.",
       "tolerance": 2,
       "skip": false
@@ -259,7 +254,7 @@
         "line": 92
       },
       "title": "Soak the first towers",
-      "cue": "Ice Resistance Down II on you",
+      "cue": "The ice stacks hit",
       "rule": "First towers: the meteor role in each pair takes the wall tower in its quadrant (the one on the cardinal first). The other takes the second wall tower if there is one, or else goes in to the nearest free middle tower clockwise. North and south meteor roles take towers straight across from each other when they can.",
       "tolerance": 2.5,
       "skip": false
@@ -271,7 +266,7 @@
         "line": 93
       },
       "title": "Wait for the second towers",
-      "cue": "Ice Resistance Down II on you",
+      "cue": "The first towers resolve",
       "rule": "Get ready for the second towers on the wall. The meteor role (not the meteors) waits at the wall on its cardinal; the other role waits at the wall on its cardinal if it soaked a wall tower, or just off the centre towards the intercardinal clockwise of its cardinal if it soaked a middle one.",
       "tolerance": 2.5,
       "skip": false
@@ -284,7 +279,7 @@
         "line": 98
       },
       "title": "Meteors sweep clockwise",
-      "cue": "Ice Resistance Down II on you",
+      "cue": "The first towers resolve and your meteors start dropping",
       "rule": "Meteors: drop your puddles walking clockwise along the wall from your tower, about a third of the way round, keeping them spaced out.",
       "tolerance": 2.5,
       "skip": false
@@ -296,7 +291,7 @@
         "line": 94
       },
       "title": "Line up for the knockback",
-      "cue": "Ice Resistance Down II on you",
+      "cue": "Your ice debuff fades",
       "rule": "Once the ice fades, the non-meteor role lines up for the intercardinal tower clockwise of its cardinal: at the wall if you're out there (knockback immunity on Conviction), or just off the centre to ride the knockback out into it.",
       "tolerance": 2,
       "skip": false
@@ -308,7 +303,7 @@
         "line": 101
       },
       "title": "Meteors to the opposite cardinal",
-      "cue": "holy comet appears",
+      "cue": "Your last meteor drops",
       "rule": "Meteors: finish at the wall on the cardinal opposite where you started, and take that tower.",
       "tolerance": 2.5,
       "skip": false
@@ -329,12 +324,12 @@
         "time": 150.67,
         "line": 104
       },
-      "title": "After Conviction resolves",
-      "cue": "Conviction resolves",
-      "rule": "Go to 4m north of the centre.",
+      "title": "Stack for Ultimate End",
+      "cue": "The second towers resolve",
+      "rule": "Thordan drops at the north wall: stack in a short line 4m north of the centre, well in front of him.",
       "roles": {
         "MainTank": {
-          "rule": "Go to 13m north of the centre."
+          "rule": "Pick Thordan up 13m north of the centre."
         }
       },
       "tolerance": 2,
@@ -394,20 +389,41 @@
     "roleMap": {
       "RegenHealer": "healer1",
       "ShieldHealer": "healer2",
-      "MeleeDpsB": "dps1",
-      "PhysRangedDps": "dps2",
-      "CasterDps": "dps3",
-      "MeleeDpsA": "dps4"
+      "MeleeDpsA": "dps1",
+      "MeleeDpsB": "dps2",
+      "PhysRangedDps": "dps3",
+      "CasterDps": "dps4"
     },
     "steps": {
       "DsrP2ThordanAi@0.3": 0,
+      "DsrP2ThordanAi@14": 1,
+      "DsrP2ThordanAi@16.2": 2,
+      "DsrP2ThordanAi@37.4": 5,
+      "DsrP2ThordanAi@45.6-49.19": 7,
+      "DsrP2ThordanAi@50.18": 9,
+      "DsrP2ThordanAi@52.05": 9,
+      "DsrP2ThordanAi@53": 10,
+      "DsrP2ThordanAi@56.95": 10,
+      "DsrP2ThordanAi@57.7": 11,
+      "DsrP2ThordanAi@62": 12,
       "DsrP2ThordanAi@68.05": 13,
-      "DsrP2ThordanAi@150.67": 15,
+      "DsrP2ThordanAi@106.47": 17,
+      "DsrP2ThordanAi@117.39-118.64": 20,
+      "DsrP2ThordanAi@120.77": 25,
+      "DsrP2ThordanAi@132.57": 29,
+      "DsrP2ThordanAi@136.67": 33,
+      "DsrP2ThordanAi@137.02-144.15": 30,
+      "DsrP2ThordanAi@138.87": 34,
+      "DsrP2ThordanAi@145.58": 35,
+      "DsrP2ThordanAi@150.67": 37,
       "DsrP2ThordanAi@177.42": 38,
-      "DsrP2ThordanAi@185.82": 39
+      "DsrP2ThordanAi@181.12": 39,
+      "DsrP2ThordanAi@185.82": 38,
+      "DsrP2ThordanAi@189.52": 39
     },
-    "exampleSeed": 1,
-    "residual": 2.8527966
+    "exampleSeed": 4,
+    "residual": 7.3,
+    "pages": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39]
   },
   "draft": true
 }
