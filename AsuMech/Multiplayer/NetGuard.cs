@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Numerics;
 
 namespace AsuMech.Multiplayer;
@@ -35,6 +36,14 @@ internal static class NetGuard
         foreach (var c in span)
             if (!char.IsControl(c)) buffer[length++] = c;
         return new string(buffer[..length]);
+    }
+
+    // Text shown over several lines, never logged.
+    public static string CleanLines(string? value)
+    {
+        if (string.IsNullOrEmpty(value)) return "";
+        var capped = value.Length > MaxStringLength ? value[..MaxStringLength] : value;
+        return string.Join('\n', capped.Split('\n').Select(Clean));
     }
 
     public static bool IsFinite(float value) => !float.IsNaN(value) && !float.IsInfinity(value);

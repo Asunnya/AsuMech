@@ -375,7 +375,7 @@ internal sealed class PacketReplay(PeerNatives natives, SimWorld world, PartyRol
                 Follow(p.Actor, position, NetGuard.Rotation(p.Rotation));
                 break;
             case YellPacket p:
-                Character(p.Actor)?.Yell(NetGuard.Clean(p.Text), NetGuard.Clamp(p.Seconds, 0f, MaxYellSeconds));
+                Character(p.Actor)?.Yell(NetGuard.CleanLines(p.Text), NetGuard.Clamp(p.Seconds, 0f, MaxYellSeconds));
                 break;
             case CastPacket p: Cast(p); break;
             case EffectPacket p: Effect(p); break;
