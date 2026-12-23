@@ -118,6 +118,7 @@ internal sealed class PacketReplay(PeerNatives natives, SimWorld world, PartyRol
                 natives.RealDirector.Commence();
                 return;
             case WeatherPacket p: Weather(p); return;
+            case WaymarksPacket p: Waymarks(p); return;
         }
 
         var actor = ActorOf(packet);
@@ -590,6 +591,15 @@ internal sealed class PacketReplay(PeerNatives natives, SimWorld world, PartyRol
             if (EntityOf(hater.Actor) is var entityId and not NoTarget)
                 haters.Add(new Hater(entityId, Math.Min(hater.Enmity, (byte)100)));
         natives.RealHaters.Receive(haters);
+    }
+
+    private static void Waymarks(WaymarksPacket p)
+    {
+        var markers = new List<(WaymarkSlot, Vector3)>();
+        foreach (var marker in NetGuard.Cap(p.Markers, Enum.GetValues<WaymarkSlot>().Length))
+            if (Enum.IsDefined(marker.Slot) && NetGuard.TryPosition(marker.X, marker.Y, marker.Z, out var position))
+                markers.Add((marker.Slot, position));
+        if (!Natives.Waymarks.Place(markers)) DiagnosticLog.Warn("[Multiplayer] Peer: the zone refused the host's waymarks.");
     }
 
     private void Weather(WeatherPacket p)

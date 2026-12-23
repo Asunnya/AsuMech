@@ -62,7 +62,11 @@ public class PeerParityTests
         foreach (var peer in run.Peers)
         {
             Assert.That(peer.Fake.BattleCharas.Live, Is.EqualTo(run.Host.Fake.BattleCharas.Live), $"characters {peer.Name}'s client still has against the host's");
+            Assert.That(LastWaymarks(peer), Is.EqualTo(LastWaymarks(run.Host)), $"the layout {peer.Name}'s field ended on against the host's");
             Assert.That(peer.Fake.EventObjects.Live, Is.EqualTo(run.Host.Fake.EventObjects.Live), $"event objects {peer.Name}'s client still has against the host's");
         }
     }
+
+    private static string? LastWaymarks(TestClient client)
+        => client.Fake.Timeline.Rows.LastOrDefault(r => r["kind"] == "waymarks")?["detail"];
 }

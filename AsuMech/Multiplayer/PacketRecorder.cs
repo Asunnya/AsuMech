@@ -26,6 +26,7 @@ internal sealed class PacketRecorder
     private readonly IInstanceContentDirector realDirector;
     private readonly IHaterList realHaters;
     private readonly IZoneControl realZone;
+    private readonly IWaymarks realWaymarks;
 
     private readonly List<GamePacket> pending = [];
     // Host entity ids of the actors spawned while recording: the only ones peers have.
@@ -49,6 +50,7 @@ internal sealed class PacketRecorder
         realDirector = Natives.Director;
         realHaters = Natives.HaterList;
         realZone = Natives.Zone;
+        realWaymarks = Natives.Waymarks;
         localPlayer = new RecordingBattleChara(realCharas.LocalPlayer, this, 0);
     }
 
@@ -61,6 +63,7 @@ internal sealed class PacketRecorder
         Natives.Director = new RecordingDirector(recorder);
         Natives.HaterList = new RecordingHaterList(recorder);
         Natives.Zone = new RecordingZone(recorder);
+        Natives.Waymarks = new RecordingWaymarks(recorder);
         return recorder;
     }
 
@@ -72,6 +75,7 @@ internal sealed class PacketRecorder
         Natives.Director = realDirector;
         Natives.HaterList = realHaters;
         Natives.Zone = realZone;
+        Natives.Waymarks = realWaymarks;
     }
 
     public List<GamePacket> Drain()
@@ -578,6 +582,19 @@ internal sealed class PacketRecorder
             recorder.realHaters.Receive(haters);
             recorder.RecordHaters(haters);
         }
+    }
+
+    private sealed class RecordingWaymarks(PacketRecorder recorder) : IWaymarks
+    {
+        public bool Place(IReadOnlyList<(WaymarkSlot Slot, Vector3 Position)> markers)
+        {
+            if (!recorder.realWaymarks.Place(markers)) return false;
+            recorder.RecordWorld(new WaymarksPacket(markers.Select(m => new WaymarkPacket(m.Slot, m.Position.X, m.Position.Y, m.Position.Z)).ToList()));
+            return true;
+        }
+
+        // Each client clears its own field as its run ends.
+        public void ClearAll() => recorder.realWaymarks.ClearAll();
     }
 
     private sealed class RecordingZone(PacketRecorder recorder) : IZoneControl

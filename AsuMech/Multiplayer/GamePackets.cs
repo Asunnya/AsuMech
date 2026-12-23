@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Text.Json.Serialization;
+using AsuMech.Core.Game;
 using AsuMech.Core.Game.Party;
 using AsuMech.Core.Native.Interfaces;
 using AsuMech.Core.SimObjects;
@@ -54,6 +55,7 @@ internal static class PacketActor
 [JsonDerivedType(typeof(BattleTalkPacket), "battleTalk")]
 [JsonDerivedType(typeof(HatersPacket), "haters")]
 [JsonDerivedType(typeof(WeatherPacket), "weather")]
+[JsonDerivedType(typeof(WaymarksPacket), "waymarks")]
 [JsonDerivedType(typeof(AfflictionsPacket), "afflictions")]
 public abstract record GamePacket
 {
@@ -132,6 +134,11 @@ public sealed record HaterPacket(uint Actor, byte Enmity);
 
 // AfterLoad: IZoneControl.ApplyWeather, which waits for a fresh load to settle.
 public sealed record WeatherPacket(byte WeatherId, float Transition, bool AfterLoad) : GamePacket;
+
+// The whole set: a slot not listed is cleared.
+public sealed record WaymarksPacket(List<WaymarkPacket> Markers) : GamePacket;
+
+public sealed record WaymarkPacket(WaymarkSlot Slot, float X, float Y, float Z);
 
 // The server's PlayerStateFlags for a seat's own client: the host computes it from the statuses
 // it holds on that seat, as SimPlayer does for the local player.

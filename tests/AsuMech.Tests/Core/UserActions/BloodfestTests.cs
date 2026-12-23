@@ -1,5 +1,6 @@
 using System.Runtime.InteropServices;
 using AsuMech.Core.Native.Implementations.Pointers;
+using AsuMech.Core.Native.Interfaces;
 using AsuMech.Core.SimObjects;
 using AsuMech.Core.UserActions;
 using AsuMech.Scenarios.Tea.P3AlexanderPrime;
@@ -119,6 +120,7 @@ public unsafe class BloodfestTests
             {
                 if (!p.Crossed(1f)) return;
                 ran = true;
+                ((FakePlayerActionState)Natives.PlayerActionState).HasJobGauge = true;
                 check(p.World.Party.Player!);
             },
         });
