@@ -13,7 +13,7 @@ public sealed class MapController
     private int layerDumpFrame;
     private static readonly int[] LayerDumpFrames = [60, 180, 360, 600, 1200];
 
-    private const int RetryMaxFrames = 300; // ~5s at 60fps
+    private const int RetryMaxFrames = 1800; // ~30s at 60fps
 
     private bool InSim(string what)
     {
@@ -24,6 +24,7 @@ public sealed class MapController
 
     private Vector3? pendingSpawnWallDrop;
     private int spawnWallDropFramesLeft;
+    private bool spawnWallFound;
     private const float SpawnWallRadius = 10f;
 
     // ── Zone ─────────────────────────────────────────────────────────────────
@@ -55,18 +56,17 @@ public sealed class MapController
     {
         pendingSpawnWallDrop = spawn;
         spawnWallDropFramesLeft = RetryMaxFrames;
+        spawnWallFound = false;
     }
 
     private void TickSpawnWallDrop()
     {
         if (pendingSpawnWallDrop is not { } spawn) return;
-        if (Natives.Layout.DisableSpawnAreaColliders(spawn, SpawnWallRadius) > 0)
-        {
-            pendingSpawnWallDrop = null;
-            return;
-        }
-        if (--spawnWallDropFramesLeft > 0) return;
-        DiagnosticLog.Warn($"[MapController] Gave up dropping the spawn wall after {RetryMaxFrames} frames -- no SharedGroup near ({spawn.X:F1},{spawn.Z:F1}).");
+        // The wall can stream in after its neighbours, so the first group found isn't the end of it.
+        var loaded = Natives.Layout.IsLoaded;
+        spawnWallFound |= Natives.Layout.DisableSpawnAreaColliders(spawn, SpawnWallRadius) > 0;
+        if (--spawnWallDropFramesLeft > 0 && !(loaded && spawnWallFound)) return;
+        if (!spawnWallFound) DiagnosticLog.Warn($"[MapController] Gave up dropping the spawn wall after {RetryMaxFrames} frames -- no SharedGroup near ({spawn.X:F1},{spawn.Z:F1}).");
         pendingSpawnWallDrop = null;
     }
 

@@ -25,6 +25,20 @@ public class MapControllerTests
     }
 
     [Test]
+    public void AWallThatStreamsInAfterItsNeighboursIsDroppedToo()
+    {
+        FakeGame.Install();
+        var layout = new FakeLayoutFunctions { ColliderCallsBeforeStreamed = 3, CallsBeforeLoaded = 8 };
+        Natives.Layout = layout;
+        var map = new MapController();
+
+        map.DropSpawnWall(Spawn);
+        for (var frame = 0; frame < 20; frame++) map.Tick();
+
+        Assert.That(layout.ColliderDropCenters, Has.Count.EqualTo(9), "dropped each frame up to the one that finds the layout loaded");
+    }
+
+    [Test]
     public void LeavingTheZoneStopsTheSpawnWallRetry()
     {
         FakeGame.Install();

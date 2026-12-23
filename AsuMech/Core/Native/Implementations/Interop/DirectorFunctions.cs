@@ -20,15 +20,15 @@ internal static unsafe class DirectorFunctions
     //   PrefabFlags2 & 0x8 is a marker bit ("colliders active"), and vfunc 37
     //   SetColliderActive(false) is the actual physics-world off-switch.
     //
-    // Returns the count of SharedGroups deactivated. Zero is the normal early
-    // return during async zone-load streaming; the caller retries each frame.
+    // Returns the count of SharedGroups found. Zero is the normal early
+    // return during async zone-load streaming; the caller repeats it each frame until the zone is in.
     internal static int DisableSpawnAreaColliders(Vector3 center, float radius)
     {
         var lw = LayoutWorld.Instance();
         if (lw == null || lw->ActiveLayout == null) return 0;
 
         var r2 = radius * radius;
-        int disabled = 0;
+        int found = 0, disabled = 0;
         foreach (var layerKv in lw->ActiveLayout->Layers)
         {
             var layer = layerKv.Item2.Value;
@@ -45,14 +45,15 @@ internal static unsafe class DirectorFunctions
                 var dz = pos.Z - center.Z;
                 if (dx * dx + dz * dz > r2) continue;
 
+                found++;
+                if ((sg->PrefabFlags2 & 0x8u) != 0) disabled++;
                 sg->PrefabFlags2 &= ~0x8u;
                 inst->SetColliderActive(false);
-                disabled++;
             }
         }
 
         if (disabled > 0)
             Plugin.Log.Information($"[BarrierDrop] disabled {disabled} SharedGroups within r{radius} of ({center.X:F2},{center.Y:F2},{center.Z:F2})");
-        return disabled;
+        return found;
     }
 }

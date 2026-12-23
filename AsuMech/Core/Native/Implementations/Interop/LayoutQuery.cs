@@ -82,6 +82,15 @@ internal static unsafe class LayoutQuery
         return $"{parts.Count} distinct -- " + string.Join(" | ", parts);
     }
 
+    // The InitState every zone settles in.
+    private const int Loaded = 7;
+
+    public static bool IsLoaded()
+    {
+        var lw = LayoutWorld.Instance();
+        return lw != null && lw->ActiveLayout != null && lw->ActiveLayout->InitState == Loaded;
+    }
+
     // Which layers the engine actually brought up has no other signal.
     public static string DescribeActiveLayers()
     {
