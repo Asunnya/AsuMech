@@ -22,11 +22,11 @@
         "time": 15,
         "line": 48
       },
-      "title": "Safe cardinal",
-      "rule": "Everyone runs to the safe cardinal edge: the one with no primal in front of it.",
+      "title": "Run to a safe cardinal",
+      "cue": "Ultima, Garuda, Ifrit and Titan take their places",
+      "rule": "Everyone runs to the wall at a cardinal that is far from Garuda and has no Titan on it. If two are safe, either works.",
       "tolerance": 2.5,
-      "skip": false,
-      "cue": "Ultima and the primals take their places"
+      "skip": false
     },
     {
       "key": {
@@ -35,10 +35,10 @@
         "line": 49
       },
       "title": "First dodge",
-      "rule": "Slide a few steps along the edge to the first safe spot, out of the Wheel and the dash line.",
+      "cue": "Wicked Wheel, Crimson Cyclone and Landslide",
+      "rule": "Slide a few steps along the wall to the spot that Ifrit's dash and Titan's Landslide lines both miss.",
       "tolerance": 2.0,
-      "skip": false,
-      "cue": "Wicked Wheel, Crimson Cyclone and Landslide"
+      "skip": false
     },
     {
       "key": {
@@ -47,10 +47,10 @@
         "line": 50
       },
       "title": "Second dodge",
-      "rule": "Slide further along the edge to the second safe spot.",
+      "cue": "The first set hits",
+      "rule": "Slide along the wall to the second safe spot, away from Ultima: her circle, Ifrit's cross and the second Landslide all hit at once.",
       "tolerance": 2.0,
-      "skip": false,
-      "cue": "First set resolves"
+      "skip": false
     },
     {
       "key": {
@@ -58,22 +58,22 @@
         "time": 26,
         "line": 51
       },
-      "title": "Post dodges",
-      "rule": "Party groups north of centre; ranged and caster south; main tank a little further north.",
-      "tolerance": 2.0,
-      "skip": false,
-      "cue": "Primals warp away",
+      "title": "Party north, baiters south",
+      "cue": "Ultima comes back to the centre",
+      "rule": "The party groups just north of the centre. The two ranged go south to be the farthest from Ifrit for the Eruptions.",
       "roles": {
         "MainTank": {
-          "rule": "Stand north of the party, slightly west."
+          "rule": "Hold Ultima from the north, a step ahead of the party."
         },
         "PhysRangedDps": {
-          "rule": "Stand south of centre, apart from the melee."
+          "rule": "Go south of the centre with the caster."
         },
         "CasterDps": {
-          "rule": "Stand south of centre, apart from the melee."
+          "rule": "Go south of the centre with the physical ranged."
         }
-      }
+      },
+      "tolerance": 2.0,
+      "skip": false
     },
     {
       "key": {
@@ -81,11 +81,11 @@
         "time": 37.5,
         "line": 52
       },
-      "title": "Eruption bait 1",
-      "rule": "Physical ranged and caster bait the Eruptions from the south edge, each on their own side.",
+      "title": "Baiters to the south edge",
+      "cue": "Ifrit lands at the north",
+      "rule": "The ranged stand near the south edge, physical ranged on the west side and caster on the east.",
       "tolerance": 2.0,
-      "skip": false,
-      "cue": "Ifrit reappears"
+      "skip": false
     },
     {
       "key": {
@@ -93,11 +93,11 @@
         "time": 39.25,
         "line": 53
       },
-      "title": "Eruption bait 2",
-      "rule": "Baiters step outward along the south edge.",
+      "title": "First Eruption: move out and up",
+      "cue": "Eruption cast starts",
+      "rule": "Each baiter runs along their own side, physical ranged west and caster east, leaving the puddle behind.",
       "tolerance": 2.0,
-      "skip": false,
-      "cue": "Eruption markers"
+      "skip": false
     },
     {
       "key": {
@@ -105,8 +105,9 @@
         "time": 41.45,
         "line": 54
       },
-      "title": "Eruption bait 3",
-      "rule": "Baiters keep stepping around the edge toward east and west.",
+      "title": "Keep moving along the edge",
+      "cue": "The next puddle appears under you",
+      "rule": "Physical ranged to the west edge, caster to the east edge.",
       "tolerance": 2.0,
       "skip": false
     },
@@ -116,8 +117,9 @@
         "time": 43.25,
         "line": 55
       },
-      "title": "Eruption bait 4",
-      "rule": "Baiters finish the arc toward the north.",
+      "title": "Last Eruption: north-west and north-east",
+      "cue": "The next puddle appears under you",
+      "rule": "Baiters keep following the edge northward, on their own side.",
       "tolerance": 2.0,
       "skip": false
     },
@@ -127,11 +129,11 @@
         "time": 45.35,
         "line": 56
       },
-      "title": "Stack north of centre",
-      "rule": "Everyone stacks north of centre for the raidwide.",
+      "title": "Baiters rejoin the party north",
+      "cue": "The last Eruption drops",
+      "rule": "Everyone stacks north of the centre, between the boulders in the middle and the Radiant Plumes on the edge.",
       "tolerance": 1.5,
-      "skip": false,
-      "cue": "Last Eruption resolves"
+      "skip": false
     },
     {
       "key": {
@@ -139,11 +141,11 @@
         "time": 54,
         "line": 57
       },
-      "title": "North edge for the Radiant Plumes",
-      "rule": "Stack at the north edge, where no plume lands.",
+      "title": "Move out to the north edge",
+      "cue": "The Radiant Plumes on the edge go off",
+      "rule": "As soon as the plumes resolve, the stack moves out to the north edge, away from the boulders. This baits Titan's Landslide.",
       "tolerance": 2.0,
-      "skip": false,
-      "cue": "Radiant Plumes cast"
+      "skip": false
     },
     {
       "key": {
@@ -151,11 +153,11 @@
         "time": 55.75,
         "line": 58
       },
-      "title": "Dodge Titan's Landslide",
-      "rule": "Sidestep east along the north edge, out of the Landslide line.",
+      "title": "Sidestep Titan's Landslide",
+      "cue": "Landslide lines from Titan in the south",
+      "rule": "Step east along the north edge, out of the line through the group.",
       "tolerance": 2.0,
-      "skip": false,
-      "cue": "Landslide cast from the south"
+      "skip": false
     },
     {
       "key": {
@@ -163,11 +165,11 @@
         "time": 58,
         "line": 59
       },
-      "title": "Back to the north edge",
-      "rule": "Return to the north edge stack.",
+      "title": "Step back for the second Landslide",
+      "cue": "The first Landslide hits",
+      "rule": "Step back to the middle of the north edge, into the lane that was just hit.",
       "tolerance": 2.0,
-      "skip": false,
-      "cue": "Landslide resolves"
+      "skip": false
     },
     {
       "key": {
@@ -175,16 +177,16 @@
         "time": 60,
         "line": 60
       },
-      "title": "Party split",
-      "rule": "Party stacks north-west; the main tank stands apart to the north-east.",
-      "tolerance": 2.0,
-      "skip": false,
-      "cue": "Ultima targets the main tank",
+      "title": "Split left and right of Ultima",
+      "cue": "Titan starts his Tumults",
+      "rule": "The party stacks north-west. Heal through the Tumults and Garuda's Mistral Shriek there.",
       "roles": {
         "MainTank": {
-          "rule": "Stand apart from the party, north-east, for the tank hits."
+          "rule": "Stand apart, north-east of Ultima, so Viscous Aetheroplasm and Homing Lasers stay off the party."
         }
-      }
+      },
+      "tolerance": 2.0,
+      "skip": false
     },
     {
       "key": {
@@ -192,11 +194,11 @@
         "time": 73.5,
         "line": 61
       },
-      "title": "Split for Feather Rain",
-      "rule": "Both groups step in toward the centre, keeping the split, so the feathers land behind you.",
+      "title": "Dodge Feather Rain inward",
+      "cue": "Garuda's sisters jump away",
+      "rule": "Both groups step in toward the centre, out of the puddles, and keep the split for Homing Lasers.",
       "tolerance": 2.0,
-      "skip": false,
-      "cue": "Feather Rain"
+      "skip": false
     },
     {
       "key": {
@@ -204,17 +206,50 @@
         "time": 77,
         "line": 62
       },
-      "title": "Back to the split",
-      "rule": "Back to the north-west stack and the main tank's north-east spot.",
-      "tolerance": 2.0,
-      "skip": false,
-      "cue": "Homing Lasers on the main tank",
+      "title": "Dodge Feather Rain outward",
+      "cue": "Garuda jumps away",
+      "rule": "Both groups step back out to their earlier spots, out of the puddles.",
       "roles": {
         "MainTank": {
-          "rule": "Back to your north-east spot."
+          "rule": "Step back to your north-east spot."
         }
-      }
+      },
+      "tolerance": 2.0,
+      "skip": false
     }
   ],
+  "toolbox": {
+    "planId": "222999692467471",
+    "roleMap": {
+      "MainTank": "tank1",
+      "OffTank": "tank2",
+      "RegenHealer": "healer1",
+      "ShieldHealer": "healer2",
+      "MeleeDpsA": "dps1",
+      "MeleeDpsB": "dps2",
+      "PhysRangedDps": "dps3",
+      "CasterDps": "dps4"
+    },
+    "steps": {
+      "UltimatePredationAi@15": 5,
+      "UltimatePredationAi@19": 6,
+      "UltimatePredationAi@21": 8,
+      "UltimatePredationAi@26": 10,
+      "UltimatePredationAi@37.5": 10,
+      "UltimatePredationAi@39.25": 11,
+      "UltimatePredationAi@41.45": 11,
+      "UltimatePredationAi@43.25": 11,
+      "UltimatePredationAi@45.35": 12,
+      "UltimatePredationAi@54": 13,
+      "UltimatePredationAi@55.75": 14,
+      "UltimatePredationAi@58": 15,
+      "UltimatePredationAi@60": 17,
+      "UltimatePredationAi@73.5": 21,
+      "UltimatePredationAi@77": 22
+    },
+    "exampleSeed": 6,
+    "residual": 8.3,
+    "pages": [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23]
+  },
   "draft": true
 }
