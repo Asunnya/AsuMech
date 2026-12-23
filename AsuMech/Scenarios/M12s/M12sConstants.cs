@@ -82,6 +82,11 @@ public static class M12sConstants
     public static class EObjId
     {
         public const uint BloodVessel = 0x1EBF29;
+        public const uint WindMeteor = 0x1EBF25;
+        public const uint DoomMeteor = 0x1EBF26;
+        public const uint EarthMeteor = 0x1EBF27;
+        public const uint FireMeteor = 0x1EBF28;
+        public const uint DirectorEventId = 0x800375D1;
     }
 
     public static class BNpcNameId

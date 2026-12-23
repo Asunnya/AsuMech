@@ -55,6 +55,9 @@ public sealed class M12sIdyllicDreamScenario : IMultiplayerReplayable
     public static readonly float[] SplitAt = [86.2f, 134.34f, 185.7f];
     public static readonly float[] RestoreAt = [103.77f, 170.36f, 193.19f];
     public const float TowersShowAt = 89.59f;
+    public const float MeteorsLandAt = 95.57f;
+    public const float MeteorsBurstAt = 135.36f;
+    public const float MeteorsGoneAt = 138.33f;
     public const float ArcanumCastAt = 91.51f;
     public const float ArcanumSpreadAt = 95.79f;
     public static readonly float[] SlotAt = [109.03f, 114.03f, 119.03f, 124.03f];
@@ -95,6 +98,7 @@ public sealed class M12sIdyllicDreamScenario : IMultiplayerReplayable
     private SimEnemy? eastWestClone;
     private SimEnemy? northSouthClone;
     private SimEnemy? tear;
+    private readonly List<SimEventObject> meteors = [];
     private readonly List<SimTether> cloneTethers = [];
     private readonly SimTether?[] bossTethers = new SimTether?[State.Directions];
     // Who held each boss clone's tether when it locked: the Reenactment replays it from their clone.
@@ -107,6 +111,7 @@ public sealed class M12sIdyllicDreamScenario : IMultiplayerReplayable
         state = new State(world.Rng, settingsWindow.Overrides, world.Party.PlayerRole);
         arena = new DreamArena(() => world.Events.Elapsed);
         cloneTethers.Clear();
+        meteors.Clear();
         Array.Clear(bossTethers);
         Array.Clear(lockedHolders);
         hotBlooded.Clear();
@@ -154,14 +159,18 @@ public sealed class M12sIdyllicDreamScenario : IMultiplayerReplayable
             FireCones(state.NorthSouthConesClone, false);
         });
         world.Events.Add(DownfallCastAt, () => lindwurm?.Cast(ActionId.Downfall, animationLock: 2.1f));
+        world.Events.Add(DownfallCastAt, SpawnMeteors);
         world.Events.Add(SplitAt[0], () => SplitFloor(MapEffect.FloorSplits));
         world.Events.Add(TowersShowAt, ShowTowers);
+        world.Events.Add(TowersShowAt, () => AnimateMeteors(0x1, 0x2));
         world.Events.Add(ArcanumCastAt, () => lindwurm?.Cast(ActionId.ArcadianArcanum, animationLock: 2.1f));
+        world.Events.Add(MeteorsLandAt, () => AnimateMeteors(0x4, 0x10));
         world.Events.Add(ArcanumSpreadAt, LightSpreads);
         world.Events.Add(98.46f, () => world.Map.AddEffect(MapEffect.VisionEnds, MapEffect.DreamSlot));
         world.Events.Add(TwistedVisionCastAt[3], TwistedVision);
         world.Events.Add(RestoreAt[0], RestoreFloor);
         world.Events.Add(RestoreAt[0], HideTowers);
+        world.Events.Add(RestoreAt[0], () => AnimateMeteors(0x4, 0x100));
         for (var s = 0; s < SlotAt.Length; s++)
         {
             var slot = s;
@@ -175,8 +184,11 @@ public sealed class M12sIdyllicDreamScenario : IMultiplayerReplayable
         world.Events.Add(SplitAt[1], () => SplitFloor(MapEffect.FloorSplitsAgain));
         world.Events.Add(SplitAt[1], ShowTowers);
         world.Events.Add(SplitAt[1], LightDownAgain);
+        world.Events.Add(SplitAt[1], () => AnimateMeteors(0x40, 0x20));
+        world.Events.Add(MeteorsBurstAt, () => AnimateMeteors(0x4, 0x80));
         world.Events.Add(TowersResolveAt, SoakTowers);
         world.Events.Add(TowersResolveAt, HideTowers);
+        world.Events.Add(MeteorsGoneAt, ClearMeteors);
         world.Events.Add(TemporalCurtainCastAt, () => lindwurm?.Cast(ActionId.TemporalCurtain, animationLock: 2.1f));
         world.Events.Add(IntoTheTearAt, CloneIntoTheTear);
         world.Events.Add(CloneJumpAt, ClonesJumpToPlatforms);
@@ -370,7 +382,51 @@ public sealed class M12sIdyllicDreamScenario : IMultiplayerReplayable
         arena.Restore();
     }
 
-    // UNVERIFIED: which floor slot is which tower, and how retail shows a tower's kind; the kinds go to chat.
+    // Over each tower hangs a meteor of its kind, each on its own layout placement.
+    private void SpawnMeteors()
+    {
+        foreach (var tower in state.Towers)
+        {
+            var (layoutId, index) = MeteorPlacement(tower);
+            if (world.SpawnEventObject(new EventObjectSpawnConfig
+                {
+                    EObjId = tower.Kind switch
+                    {
+                        TowerKind.Wind => EObjId.WindMeteor,
+                        TowerKind.Doom => EObjId.DoomMeteor,
+                        TowerKind.Earth => EObjId.EarthMeteor,
+                        _ => EObjId.FireMeteor,
+                    },
+                    Placement = new Placement(tower.Centre, 0f),
+                    LayoutId = layoutId, EventId = EObjId.DirectorEventId, TargetableStatus = 5, TimelineState = 4, Arg2 = index << 16 | 3,
+                }) is { } meteor) meteors.Add(meteor);
+        }
+    }
+
+    private static (uint LayoutId, uint Index) MeteorPlacement(DreamTower tower) => (tower.Side, tower.Inner, tower.ZSign) switch
+    {
+        (-1, false, 1) => (0xB8B15B, 0x4C),
+        (-1, false, _) => (0xB8B15A, 0x4B),
+        (-1, true, 1) => (0xB8B159, 0x4A),
+        (-1, true, _) => (0xB8B158, 0x49),
+        (_, true, 1) => (0xB8B157, 0x48),
+        (_, true, _) => (0xB8B156, 0x47),
+        (_, false, 1) => (0xB8B155, 0x46),
+        _ => (0xB8B152, 0x45),
+    };
+
+    private void AnimateMeteors(ushort oldState, ushort newState)
+    {
+        foreach (var meteor in meteors) meteor.UpdateSharedTimelineState(oldState, newState);
+    }
+
+    private void ClearMeteors()
+    {
+        foreach (var meteor in meteors) meteor.Despawn();
+        meteors.Clear();
+    }
+
+    // UNVERIFIED: which floor slot is which tower. The kinds go to chat as well.
     private void ShowTowers()
     {
         for (byte i = 0; i < 8; i++)

@@ -9,6 +9,17 @@ namespace AsuMech.Tests;
 public class M12sIdyllicDreamStateTests
 {
     [Test]
+    public void TheTowersComeInOneOfTwoLayoutsAlikeOnBothPlatforms()
+    {
+        var layouts = Enumerable.Range(1, 60).Select(seed => string.Join(",", new State(new Rng(seed)).TowerKinds)).Distinct();
+        Assert.That(layouts, Is.EquivalentTo(new[]
+        {
+            "Wind,Fire,Earth,Doom,Earth,Doom,Wind,Fire",
+            "Earth,Doom,Wind,Fire,Wind,Fire,Earth,Doom",
+        }));
+    }
+
+    [Test]
     public void EachPlatformHasOneTowerOfEachKindAndEachPairOneTriple()
     {
         for (var seed = 0; seed < 300; seed++)

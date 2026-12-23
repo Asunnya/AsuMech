@@ -73,7 +73,8 @@ public sealed class M12sIdyllicDreamState
         var tearEastWest = rng.NextBool();
         var kickPlatform = rng.NextBool() ? -1 : 1;
         var spreadSupports = rng.NextBool();
-        Towers = [.. RollTowers(rng, -1), .. RollTowers(rng, 1)];
+        var doomInWestColumn = rng.NextBool();
+        Towers = [.. TowersOn(-1, doomInWestColumn), .. TowersOn(1, doomInWestColumn)];
         CardinalClonesFirst = overrides.CardinalClonesFirst ?? cardinalFirst;
         CardinalBossClonesDefa = overrides.CardinalBossClonesDefa ?? cardinalDefa;
         TearTakesEastWestClone = overrides.TearTakesEastWestClone ?? tearEastWest;
@@ -117,20 +118,16 @@ public sealed class M12sIdyllicDreamState
         return new(clones, cardinalClonesFirst, cardinalBossClonesDefa, eastWestConesNorth, tearTakesEastWestClone, kickPlatform, spreadOnSupports, towers);
     }
 
-    // Each platform has one tower of each kind; the inner pair and the outer pair each hold one triple.
-    private static IEnumerable<DreamTower> RollTowers(Rng rng, int side)
+    // Retail deals two layouts: on both platforms the same column holds Doom south with Earth north,
+    // the other Fire south with Wind north.
+    private static IEnumerable<DreamTower> TowersOn(int side, bool doomInWestColumn)
     {
-        var windInner = rng.NextBool();
-        var earthInner = rng.NextBool();
-        var innerTripleNorth = rng.NextBool();
-        var outerTripleNorth = rng.NextBool();
         foreach (var inner in new[] { true, false })
         {
-            var tripleZ = (inner ? innerTripleNorth : outerTripleNorth) ? -1 : 1;
-            var triple = inner == windInner ? TowerKind.Wind : TowerKind.Doom;
-            var simple = inner == earthInner ? TowerKind.Earth : TowerKind.Fire;
-            yield return new DreamTower(side, inner, tripleZ, triple);
-            yield return new DreamTower(side, inner, -tripleZ, simple);
+            var westColumn = inner == side > 0;
+            var doom = westColumn == doomInWestColumn;
+            yield return new DreamTower(side, inner, 1, doom ? TowerKind.Doom : TowerKind.Fire);
+            yield return new DreamTower(side, inner, -1, doom ? TowerKind.Earth : TowerKind.Wind);
         }
     }
 
