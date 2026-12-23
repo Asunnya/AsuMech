@@ -6,16 +6,14 @@ using static AsuMech.Core.Game.Party.PartyRole;
 
 namespace AsuMech.Tests;
 
-// LPDU lines everyone up south of the middle in priority order before the debuffs, sends the reds
-// off the moment they are out, spreads for Spirit Taker from the rewind corner and takes Akh Morn 4-4.
+// LPDU splits the reds by role and priority, spreads for Spirit Taker from the rewind corner and
+// takes Akh Morn 4-4.
 public class FruP4CrystallizeTimeLpduAiTests
 {
-    private const float InTheConga = 11.7f;
-    private const float RedsOut = 15.4f;
+    private const float SettledInTheirSpots = 22.6f;
     private const float SpreadHeld = 48.4f;
     private const float AkhMornHeld = 68.8f;
 
-    private static readonly PartyRole[] WestToEast = [ShieldHealer, RegenHealer, OffTank, MainTank, MeleeDpsA, MeleeDpsB, PhysRangedDps, CasterDps];
     private static readonly PartyRole[] GroupOne = [MainTank, RegenHealer, MeleeDpsA, PhysRangedDps];
 
     private static readonly int Lpdu = new FruP4CrystallizeTimeScenario().AiStrats
@@ -23,31 +21,27 @@ public class FruP4CrystallizeTimeLpduAiTests
         .Single(s => s.ai.Name == FruP4CrystallizeTimeAi.Lpdu.Name)
         .index;
 
-    [Test]
-    public void ThePartyLinesUpInPriorityOrderAndOnlyTheRedsLeaveBeforeTheTethers()
+    [TestCase(MeleeDpsA, PhysRangedDps)]
+    [TestCase(ShieldHealer, OffTank)]
+    [TestCase(CasterDps, MeleeDpsB)]
+    public void OfTwoWithTheSameRedInOneRoleTheFirstInPriorityCrossesOver(PartyRole one, PartyRole other)
     {
-        var (at, debuffs) = Run(CrystallizeCorner.SW);
-        var conga = at[InTheConga];
-        var after = at[RedsOut];
+        PartyRole[] adjusts = [MainTank, OffTank, RegenHealer, ShieldHealer, MeleeDpsA, MeleeDpsB, PhysRangedDps, CasterDps];
+        var crosses = Array.IndexOf(adjusts, one) < Array.IndexOf(adjusts, other) ? one : other;
+        var anchors = crosses == one ? other : one;
+        var at = Run(CrystallizeCorner.SW, redIce: (one, other))[SettledInTheirSpots];
+        var homeSide = one.IsDps() ? 1f : -1f;
         Assert.Multiple(() =>
         {
-            Assert.That(PerRole.All.OrderBy(r => conga[r].X), Is.EqualTo(WestToEast));
-            foreach (var role in PerRole.All) Assert.That(conga[role].Z, Is.EqualTo(6.6f).Within(0.3f), $"{role}");
-            foreach (var role in PerRole.All.Where(r => !FruP4CrystallizeTimeState.IsRed(debuffs[r])))
-                Assert.That(Vector3.Distance(after[role], conga[role]), Is.LessThan(0.5f), $"{role} waits in the line");
-            foreach (var pair in PerRole.All.Where(r => FruP4CrystallizeTimeState.IsRed(debuffs[r])).GroupBy(r => debuffs[r]))
-            {
-                var byPriority = pair.OrderBy(r => Array.IndexOf(WestToEast, r)).ToList();
-                Assert.That(after[byPriority[0]].X, Is.LessThan(-11f), $"{byPriority[0]} takes west");
-                Assert.That(after[byPriority[1]].X, Is.GreaterThan(11f), $"{byPriority[1]} takes east");
-            }
+            Assert.That(at[anchors].X * homeSide, Is.GreaterThan(11f), $"{anchors} keeps the role's side");
+            Assert.That(at[crosses].X * homeSide, Is.LessThan(-11f), $"{crosses} crosses over");
         });
     }
 
     [Test]
     public void TanksTakeTheWallAndDpsRunInwardForSpiritTaker([Values] CrystallizeCorner corner)
     {
-        var spread = Run(corner).At[SpreadHeld];
+        var spread = Run(corner)[SpreadHeld];
         Assert.Multiple(() =>
         {
             foreach (var tank in new[] { MainTank, OffTank }) Assert.That(spread[tank].Length(), Is.GreaterThan(16f), $"{tank}");
@@ -61,7 +55,7 @@ public class FruP4CrystallizeTimeLpduAiTests
     [Test]
     public void AkhMornIsSharedByLightParty()
     {
-        var akhMorn = Run(CrystallizeCorner.NE).At[AkhMornHeld];
+        var akhMorn = Run(CrystallizeCorner.NE)[AkhMornHeld];
         Assert.Multiple(() =>
         {
             foreach (var role in PerRole.All)
@@ -69,15 +63,14 @@ public class FruP4CrystallizeTimeLpduAiTests
         });
     }
 
-    private static (Dictionary<float, Dictionary<PartyRole, Vector3>> At, Dictionary<PartyRole, CrystallizeDebuff> Debuffs) Run(CrystallizeCorner corner)
+    private static Dictionary<float, Dictionary<PartyRole, Vector3>> Run(CrystallizeCorner corner, (PartyRole, PartyRole)? redIce = null)
     {
         var at = new Dictionary<float, Dictionary<PartyRole, Vector3>>();
-        CrystallizeDebuff[] dealt =
-        [
-            CrystallizeDebuff.RedAero, CrystallizeDebuff.BlueIce, CrystallizeDebuff.RedAero, CrystallizeDebuff.BlueWater,
-            CrystallizeDebuff.RedIce, CrystallizeDebuff.BlueEruption, CrystallizeDebuff.RedIce, CrystallizeDebuff.BlueDarkness,
-        ];
-        var debuffs = PerRole.All.ToDictionary(r => r, r => dealt[(int)r]);
+        var (one, other) = redIce ?? (OffTank, MeleeDpsB);
+        var rest = PerRole.All.Where(r => r != one && r != other)
+            .Zip([CrystallizeDebuff.RedAero, CrystallizeDebuff.BlueIce, CrystallizeDebuff.BlueWater, CrystallizeDebuff.RedAero, CrystallizeDebuff.BlueEruption, CrystallizeDebuff.BlueDarkness]);
+        var debuffs = rest.ToDictionary(p => p.First, p => p.Second);
+        debuffs[one] = debuffs[other] = CrystallizeDebuff.RedIce;
         var options = new ScenarioRunOptions
         {
             PlayerRole = MainTank,
@@ -89,13 +82,13 @@ public class FruP4CrystallizeTimeLpduAiTests
             },
             Probe = p =>
             {
-                foreach (var time in new[] { InTheConga, RedsOut, SpreadHeld, AkhMornHeld })
+                foreach (var time in new[] { SettledInTheirSpots, SpreadHeld, AkhMornHeld })
                     if (p.Crossed(time))
                         at[time] = PerRole.All.ToDictionary(r => r, r => p.Member(r)!.Position);
             },
         };
         var run = ScenarioRun.Execute(typeof(FruP4CrystallizeTimeScenario), Lpdu, seed: 1, options);
         Assert.That(run.Passed, Is.True, run.ToString);
-        return (at, debuffs);
+        return at;
     }
 }

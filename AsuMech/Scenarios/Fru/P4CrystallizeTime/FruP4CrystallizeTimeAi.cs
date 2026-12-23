@@ -33,9 +33,6 @@ public sealed class FruP4CrystallizeTimeAi(string name = "NA priority / 7-1 Akh 
         [PartyRole.ShieldHealer, PartyRole.RegenHealer, PartyRole.OffTank, PartyRole.MainTank,
          PartyRole.MeleeDpsA, PartyRole.MeleeDpsB, PartyRole.PhysRangedDps, PartyRole.CasterDps];
 
-    private const float CongaSpacing = 2.7f;
-    private const float CongaSouthOfTheMiddle = 6.6f;
-
     private static readonly Vector3[] SpreadCandidates = CreateSpreadCandidates();
 
     private FruP4CrystallizeTimeState state = null!;
@@ -62,11 +59,6 @@ public sealed class FruP4CrystallizeTimeAi(string name = "NA priority / 7-1 Akh 
         moveOrders.Clear();
         AssignSidesByPriority();
 
-        if (lpdu)
-        {
-            world.Events.Add(1.5f, () => MoveEveryBot(CongaSpot, at: 1.5f));
-            world.Events.Add(12.3f, () => FollowRoute(REDS_LEAVE_THE_CONGA, at: 12.3f));
-        }
         world.Events.Add(15.5f, () => FollowRoute(state.SlowNorthwest ? PRE_HG_1_NW : PRE_HG_1_NE, at: 15.5f, arriveBy: 22.7f));
         world.Events.Add(23.3f, () => FollowRoute(state.SlowNorthwest ? POST_HG_1_NW : POST_HG_1_NE, at: 23.3f, arriveBy: 25.9f));
         world.Events.Add(25.9f, RememberWhoAeroKnocksBack);
@@ -155,7 +147,7 @@ public sealed class FruP4CrystallizeTimeAi(string name = "NA priority / 7-1 Akh 
         }
     }
 
-    private void MoveEveryBot(Func<PartyRole, Vector3> spot, float at, float? arriveBy = null, [CallerLineNumber] int line = 0)
+    private void MoveEveryBot(Func<PartyRole, Vector3> spot, float at, float arriveBy, [CallerLineNumber] int line = 0)
     {
         puddleTargets.Clear();
         foreach (var member in world.Party.ActiveMembers().Where(m => m.IsAlive()).ToList())
@@ -231,9 +223,6 @@ public sealed class FruP4CrystallizeTimeAi(string name = "NA priority / 7-1 Akh 
                 && state.DragonPuddles.TryGetValue(RoleOf(source), out var puddle))
                 bot.MoveTo(puddle, RunSpeed);
     }
-
-    private static Vector3 CongaSpot(PartyRole role)
-        => new((Array.IndexOf(Priority, role) - 3.5f) * CongaSpacing, 0, CongaSouthOfTheMiddle);
 
     private Vector3 RewindSpot(PartyRole role)
     {

@@ -15,14 +15,6 @@ internal static class FruP4CrystallizeTimeRoutes
     private static CrystallizeTimeDestination At(float north, float east) => new(new(east * ReferenceScale, 0, -north * ReferenceScale));
     private static CrystallizeTimeDestination Puddle(CrystallizeTimeAssignment source) => new(default, source);
 
-    public static readonly IReadOnlyDictionary<CrystallizeTimeAssignment, CrystallizeTimeDestination> REDS_LEAVE_THE_CONGA = new Dictionary<CrystallizeTimeAssignment, CrystallizeTimeDestination>
-    {
-        [CrystallizeTimeAssignment.AeroWest] = At(-36.3f, -28.4f),
-        [CrystallizeTimeAssignment.AeroEast] = At(-36.3f, 28.4f),
-        [CrystallizeTimeAssignment.IceWest] = At(0f, -30f),
-        [CrystallizeTimeAssignment.IceEast] = At(0f, 30f),
-    };
-
     public static readonly IReadOnlyDictionary<CrystallizeTimeAssignment, CrystallizeTimeDestination> PRE_HG_1_NW = new Dictionary<CrystallizeTimeAssignment, CrystallizeTimeDestination>
     {
         [CrystallizeTimeAssignment.AeroWest] = At(-36.3f, -28.4f),
