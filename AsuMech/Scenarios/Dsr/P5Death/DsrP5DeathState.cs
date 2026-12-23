@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Numerics;
 using AsuMech.Core.Game.Party;
+using AsuMech.Multiplayer;
 using AsuMech.Scenarios.Dsr.P1Knights;
 using static AsuMech.Scenarios.Dsr.DsrConstants;
 
@@ -27,7 +28,9 @@ public sealed class DsrP5DeathState
     public float ThordanBearing { get; }
     public float EyeBearing { get; }
     public bool FirstDoomSquare { get; }
-    public int? PlayerCongaSlot { get; }
+    // Each player's own place in the line, two never at the same one. Named apart from its override
+    // so the roll history doesn't count the choice as a roll.
+    public IReadOnlyDictionary<PartyRole, int> ChosenCongaSlots { get; }
     // Order the non-dooms without a circle take the crosses and the leftover square and triangle.
     public IReadOnlyList<int> NonDoomOrder { get; }
 
@@ -35,8 +38,9 @@ public sealed class DsrP5DeathState
     public Dictionary<PartyRole, ChainSymbol> Symbols { get; } = [];
     // Where the non-dooms dropped their cleansing puddles.
     public List<Vector3> Puddles { get; } = [];
+    public LivePlan LivePlan { get; private init; } = LivePlan.Own();
 
-    public DsrP5DeathState(Rng rng, DsrP5DeathStateOverrides? overrides = null)
+    public DsrP5DeathState(Rng rng, DsrP5DeathStateOverrides? overrides = null, PartyRole player = PartyRole.MainTank)
     {
         overrides ??= new DsrP5DeathStateOverrides();
         WarriorBearing = overrides.WarriorBearing ?? 90f * rng.Next(4);
@@ -51,7 +55,29 @@ public sealed class DsrP5DeathState
         var firstSquare = rng.NextBool();
         FirstDoomSquare = overrides.FirstDoomSquare ?? firstSquare;
         NonDoomOrder = rng.Shuffle(new[] { 0, 1, 2, 3 }).ToList();
-        PlayerCongaSlot = overrides.PlayerCongaSlot;
+        ChosenCongaSlots = overrides.PlayerCongaSlot.Resolve(player).Where(s => s.Value is >= 0 and <= 7)
+            .GroupBy(s => s.Value).ToDictionary(g => g.First().Role, g => g.Key);
+    }
+
+    // A peer's shadow of the host's roll (see IMultiplayerReplayable): only what the Ai reads.
+    private DsrP5DeathState(float warriorBearing, PartyRole[] dooms, float thordanBearing, float eyeBearing, IReadOnlyDictionary<PartyRole, int> congaSlots)
+    {
+        WarriorBearing = warriorBearing;
+        Dooms = dooms;
+        ThordanBearing = thordanBearing;
+        EyeBearing = eyeBearing;
+        NonDoomOrder = [];
+        ChosenCongaSlots = congaSlots;
+        LivePlan = LivePlan.FromHost();
+    }
+
+    // congaSlots: indexed by PartyRole, -1 for the strat's own spot.
+    public static DsrP5DeathState? FromNetworkReplay(float warriorBearing, PartyRole[]? dooms, float thordanBearing, float eyeBearing, int[]? congaSlots)
+    {
+        if (!DsrReplayData.AreBearings(warriorBearing, thordanBearing, eyeBearing) || !DsrReplayData.AreRoles(dooms, 4)) return null;
+        if (congaSlots is not { Length: 8 } || congaSlots.Any(s => s is < -1 or > 7)) return null;
+        var chosen = Enum.GetValues<PartyRole>().Where(r => congaSlots[(int)r] >= 0).ToDictionary(r => r, r => congaSlots[(int)r]);
+        return chosen.Values.Distinct().Count() == chosen.Count ? new(warriorBearing, dooms, thordanBearing, eyeBearing, chosen) : null;
     }
 
     // UNVERIFIED: the four dooms never all land in one light party.

@@ -93,6 +93,7 @@ namespace AsuMech.Multiplayer;
 [JsonDerivedType(typeof(DsrP3NidhoggAiReplayStateMessage), "dsrP3NidhoggAiReplayState")]
 [JsonDerivedType(typeof(DsrP4EyesAiReplayStateMessage), "dsrP4EyesAiReplayState")]
 [JsonDerivedType(typeof(DsrP5WrathAiReplayStateMessage), "dsrP5WrathAiReplayState")]
+[JsonDerivedType(typeof(DsrP5DeathAiReplayStateMessage), "dsrP5DeathAiReplayState")]
 [JsonDerivedType(typeof(TopP5DeltaBeyondDefenseUpdateMessage), "topP5DeltaBeyondDefenseUpdate")]
 [JsonDerivedType(typeof(TopP5OmegaHelloWorld2UpdateMessage), "topP5OmegaHelloWorld2Update")]
 [JsonDerivedType(typeof(FruP4CrystallizeTimeDragonPuddlesUpdateMessage), "fruP4CrystallizeTimeDragonPuddlesUpdate")]
@@ -398,6 +399,10 @@ public sealed record DsrP4EyesAiReplayStateMessage : MpMessage, IScenarioReplayS
 public sealed record DsrP5WrathAiReplayStateMessage(
     float DragonBearing, bool MageOnDragonSide, PartyRole[] Tethered, PartyRole Defamation, PartyRole Divebomb,
     PartyRole[] Lightning, PartyRole LiquidHeaven, PartyRole Eruptions) : MpMessage, IScenarioReplayStateMessage;
+
+// The subset DsrP5DeathAi reads; CongaSlots is indexed by PartyRole, -1 for the strat's own spot.
+public sealed record DsrP5DeathAiReplayStateMessage(
+    float WarriorBearing, PartyRole[] Dooms, float ThordanBearing, float EyeBearing, int[] CongaSlots) : MpMessage, IScenarioReplayStateMessage;
 
 // InFirst is TopP6WaveCannon2Ai's entire read set.
 public sealed record TopP6WaveCannon2AiReplayStateMessage(bool InFirst) : MpMessage, IScenarioReplayStateMessage;

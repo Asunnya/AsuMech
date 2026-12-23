@@ -1,3 +1,4 @@
+using AsuMech.Core.Game.Party;
 using Dalamud.Bindings.ImGui;
 
 namespace AsuMech.Scenarios.Dsr.P5Death;
@@ -9,20 +10,44 @@ public sealed class DsrP5DeathSettingsWindow
 
     public DsrP5DeathStateOverrides Overrides { get; } = new();
 
+    // Which seat the per-player rows are showing. UI state only; never broadcast.
+    private PartyRole editingSeat = PartyRole.MainTank;
+
+    // Solo, the player's own spot sits in this panel; a host assigns seats from the Multiplayer
+    // window.
     public void Draw()
     {
-        if (ImGui.Button("Auto")) Overrides.PlayerCongaSlot = null;
+        if (PerRole.SeatsActive) return;
+        if (ImGui.Button("Auto")) Overrides.PlayerCongaSlot.Mine = null;
 
         if (SettingsGrid.Begin("##dsrp5death"))
         {
-            SettingsGrid.Row("Conga spot:");
-            var idx = Overrides.PlayerCongaSlot is { } slot ? slot + 1 : 0;
-            SettingsGrid.ItemWidth(260);
-            if (ImGui.Combo("##dsrconga", ref idx, SlotLabels, SlotLabels.Length))
-                Overrides.PlayerCongaSlot = idx == 0 ? null : idx - 1;
-            if (ImGui.IsItemHovered())
-                ImGui.SetTooltip("Your place in the line facing the warrior; the bots shift to fill the rest.");
+            DrawCongaSpot("Conga spot:");
             SettingsGrid.End();
         }
+    }
+
+    public void DrawPerPlayer()
+    {
+        if (ImGui.Button("Auto")) Overrides.PlayerCongaSlot.Clear();
+        if (SettingsGrid.Begin("##dsrp5deathplayers"))
+        {
+            editingSeat = SettingsGrid.SeatRow("##dsrp5seat", editingSeat);
+            DrawCongaSpot("conga spot:");
+            SettingsGrid.ForcedRecapRow("Spots set (0 is the left end):", Overrides.PlayerCongaSlot);
+            SettingsGrid.End();
+        }
+        SettingsGrid.ConflictRows(Overrides.Validate());
+    }
+
+    private void DrawCongaSpot(string label)
+    {
+        SettingsGrid.Row(label);
+        var idx = Overrides.PlayerCongaSlot.Effective(editingSeat) is { } slot ? slot + 1 : 0;
+        SettingsGrid.ItemWidth(260);
+        if (ImGui.Combo("##dsrconga", ref idx, SlotLabels, SlotLabels.Length))
+            Overrides.PlayerCongaSlot.Set(editingSeat, idx == 0 ? null : idx - 1);
+        if (ImGui.IsItemHovered())
+            ImGui.SetTooltip("The place in the line facing the warrior; the bots shift to fill the rest.");
     }
 }
