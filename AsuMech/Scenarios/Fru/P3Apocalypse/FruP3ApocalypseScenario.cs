@@ -23,7 +23,10 @@ public sealed class FruP3ApocalypseScenario : IMultiplayerReplayable
     public IReadOnlyList<IScenarioAi> AiStrats => [new FruP3ApocalypseAi(), new FruP3ApocalypseJpAi(), FruP3ApocalypseJpAi.Lpdu];
 
     public void DrawSettings() => settingsWindow.Draw();
+    public bool HasPerPlayerSettings => true;
+    public void DrawPerPlayerSettings() => settingsWindow.DrawPerPlayer();
     public object SettingsOverrides => settingsWindow.Overrides;
+    public IReadOnlyList<string> SettingsConflicts => settingsWindow.Overrides.Validate().Problems;
     private readonly FruP3ApocalypseSettingsWindow settingsWindow = new();
 
     // Darkest Dance lands this far out towards its target, however far the target stands; UNVERIFIED
@@ -33,6 +36,8 @@ public sealed class FruP3ApocalypseScenario : IMultiplayerReplayable
 
     private SimWorld world = null!;
     private FruP3ApocalypseState state = null!;
+    // Polled by the multiplayer host; null until Run has rolled it.
+    public FruP3ApocalypseState? LastState { get; private set; }
     private SimEnemy? oracle;
 
     private readonly List<SimEventObject?> centerLights = [];
@@ -52,7 +57,8 @@ public sealed class FruP3ApocalypseScenario : IMultiplayerReplayable
     public void Run(SimWorld worldParam, int? selectedAi)
     {
         world = worldParam;
-        state = new FruP3ApocalypseState(world.Rng, settingsWindow.Overrides);
+        state = new FruP3ApocalypseState(world.Rng, world.Party.PlayerRole, settingsWindow.Overrides);
+        LastState = state;
 
         world.Events.Add(1f, () => oracle?.SetTarget(world.Party.Get(PartyRole.MainTank), follow: false));
         world.Events.Add(2.1f, () => oracle?.VoiceLine(VoiceLineId.SpellInWaitingRefrain));
@@ -232,7 +238,7 @@ public sealed class FruP3ApocalypseScenario : IMultiplayerReplayable
     }
 
     public MpMessage? BuildReplayStateMessage()
-        => state is { } s ? new FruP3ApocalypseAiReplayStateMessage(s.WaterDurations.ToArray(), s.Rotation, s.Clockwise) : null;
+        => LastState is { } s ? new FruP3ApocalypseAiReplayStateMessage(s.WaterDurations.ToArray(), s.Rotation, s.Clockwise) : null;
 
     public object? StartReplay(MpMessage message, int aiIndex, PartyRole myRole, SimWorld replayWorld)
     {

@@ -6,7 +6,7 @@ namespace AsuMech.Tests.Learn.Mitigation;
 
 public class MitCatalogTests
 {
-    private static readonly DataminingGameData Data = new(new FakeRsvFunctions());
+    private static readonly DataminingGameData Data = new(new FakeRsvFunctions(new SimTimeline()));
 
     [Test]
     public void EveryIdNamesTheActionTheSheetNames()

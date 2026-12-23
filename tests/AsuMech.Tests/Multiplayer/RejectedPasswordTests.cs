@@ -28,7 +28,7 @@ public class RejectedPasswordTests
     public void HostingReportsItAndStops()
     {
         relay.RejectsPassword = true;
-        client.Do(() => client.Multiplayer.HostSession(TestRelay.Address));
+        client.Do(() => client.Multiplayer.HostSession(relay.Address));
         Run(Later);
 
         Assert.That(client.Multiplayer.InSession, Is.False);
@@ -41,7 +41,7 @@ public class RejectedPasswordTests
     public void JoiningReportsItAndStops()
     {
         relay.RejectsPassword = true;
-        client.Do(() => client.Multiplayer.JoinSession(TestRelay.Address, "TESTRM"));
+        client.Do(() => client.Multiplayer.JoinSession(relay.Address, "TESTRM"));
         Run(Later);
 
         Assert.That(client.Multiplayer.InSession, Is.False);
@@ -65,7 +65,7 @@ public class RejectedPasswordTests
     [Test]
     public void APasswordRefusedOnReconnectingEndsTheSession()
     {
-        client.Do(() => client.Multiplayer.HostSession(TestRelay.Address));
+        client.Do(() => client.Multiplayer.HostSession(relay.Address));
         Run(1);
         Assert.That(client.Multiplayer.IsConnected);
 

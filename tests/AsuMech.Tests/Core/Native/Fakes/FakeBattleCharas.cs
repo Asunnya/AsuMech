@@ -68,6 +68,8 @@ internal sealed class FakeBattleCharas : IBattleCharas
     // The most slots held at once, the local player's excluded.
     internal int Peak { get; private set; }
 
+    internal IEnumerable<uint> LiveEntityIds => slots.OfType<FakeCharacter>().Select(s => s.EntityId);
+
     internal void Free(int slot)
     {
         slots[slot] = null;
@@ -121,7 +123,8 @@ internal sealed class FakeBattleCharas : IBattleCharas
                     + (config.ModelState != 0 ? $" model_state=0x{config.ModelState:X}" : "")
                     + (config.AnimationState != 0 ? $" animation_state=0x{config.AnimationState:X}" : "")
                     + (config.ModelScale != 0 ? $" model_scale={config.ModelScale}" : "")
-                    + (AppearanceText(config.Appearance) is { Length: > 0 } appearance ? $" appearance={appearance}" : ""));
+                    + (AppearanceText(config.Appearance) is { Length: > 0 } appearance ? $" appearance={appearance}" : ""),
+            data: new SpawnData(config, placement));
         foreach (var status in config.Statuses ?? [])
         {
             actor.Statuses[(status.StatusId, FakeCharacter.StatusSource(0xE0000000))] = new StatusSlot(status.StatusId, status.Param, 0f, 0xE0000000);

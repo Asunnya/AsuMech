@@ -7,7 +7,7 @@ namespace AsuMech.Tests.Learn.Mitigation;
 
 public class MitStatusesTests
 {
-    private static readonly DataminingGameData Data = new(new FakeRsvFunctions());
+    private static readonly DataminingGameData Data = new(new FakeRsvFunctions(new SimTimeline()));
 
     [Test]
     public void EveryStatusIdNamesTheStatusTheTableSays()

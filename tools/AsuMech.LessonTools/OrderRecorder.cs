@@ -1,6 +1,7 @@
 using AsuMech.Core.Game;
 using AsuMech.Core.Game.Ai;
 using AsuMech.Core.Game.Party;
+using AsuMech.Core.Game.Trace;
 using AsuMech.Learn.Tools;
 using AsuMech.Learn.Toolbox;
 using AsuMech.Tests;
@@ -26,7 +27,7 @@ internal static class OrderRecorder
                    ?? throw new ArgumentException($"no scenario type named {scenarioTypeName}");
         // The harness expects NUnit's one-time setup to have stood in Dalamud's services.
         new DalamudServices().InstallNullServices();
-        var data = new DataminingGameData(new FakeRsvFunctions());
+        var data = new DataminingGameData(new FakeRsvFunctions(new SimTimeline()));
         var orders = new List<DumpedOrder>();
         var runs = new List<DumpedRun>();
         string? stratName = null;

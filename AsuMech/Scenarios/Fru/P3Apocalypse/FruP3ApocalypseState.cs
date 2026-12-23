@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Numerics;
+using AsuMech.Core;
 using AsuMech.Core.Game;
 using AsuMech.Core.Game.Party;
 
@@ -28,11 +29,19 @@ public sealed class FruP3ApocalypseState
     public IReadOnlyList<int> WaterDurations { get; }
     public PartyRole SpiritTakerTarget { get; }
 
-    public FruP3ApocalypseState(Rng rng, FruP3ApocalypseStateOverrides overrides)
+    public FruP3ApocalypseState(Rng rng, PartyRole playerRole, FruP3ApocalypseStateOverrides overrides)
     {
         Rotation = overrides.Rotation ?? rng.Next(4);
         Clockwise = overrides.Clockwise ?? rng.NextBool();
-        WaterDurations = overrides.WaterDurations ?? rng.Shuffle(0, 0, 1, 1, 2, 2, 3, 3).ToList();
+        if (overrides.WaterDurations is { } pinned) WaterDurations = pinned;
+        else
+        {
+            var waters = rng.Shuffle(WaterDeal).ToArray();
+            foreach (var (role, water) in ForcedDeal.Swap(rng, waters, overrides.DarkWater.Resolve(playerRole), (wanted, duration) => duration == (int)wanted))
+                DiagnosticLog.Warn($"[FruP3Apocalypse] {role} asked for {FruP3ApocalypseStateOverrides.Label(water)}, already held by "
+                    + $"{FruP3ApocalypseStateOverrides.SeatsPerWater} seats -- leaving {role} to the roll.");
+            WaterDurations = waters;
+        }
         SpiritTakerTarget = overrides.SpiritTakerTarget ?? rng.NextRole();
     }
 
