@@ -94,7 +94,7 @@
       "skip": false,
       "title": "Sidestep the Hiemal Storms",
       "cue": "Hiemal Storm cast starts",
-      "rule": "Each Hiemal Storm drops on the player nearest your Crystal of Light, which is you: as it starts, cross 8m along the wall to the other side of your crystal, first counter-clockwise, then back. You also take your crystal's Hiemal Ray tether: the first ray lands where the fourth storm sends you from, the second where it sends you to.",
+      "rule": "Each Hiemal Storm drops on the player nearest your Crystal of Light, which is you: as it starts, cross 8m along the wall to the other side of your crystal, first counter-clockwise, then back. Your crystal's Hiemal Ray tether hits you too; its puddle only hurts a moment later, so keep swapping sides.",
       "roles": {
         "MainTank": {
           "rule": "Alternate west and east of the north crystal."

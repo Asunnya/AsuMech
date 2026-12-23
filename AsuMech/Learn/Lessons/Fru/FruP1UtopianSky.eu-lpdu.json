@@ -67,7 +67,7 @@
       "rule": "Go out to the wall in your direction and see whether that image raises its gunblade: MT north, R1 north-west, H1 west, M1 south-west, H2 south, M2 south-east, R2 east.",
       "roles": {
         "OffTank": {
-          "rule": "Check the north-east image from 14m in, so you are the closest player to the MT and take the second Powder Mark hit."
+          "rule": "Check the north-east image from a step toward north, so you are the closest player to the MT and take the second Powder Mark hit."
         }
       },
       "tolerance": 2.5,
@@ -103,9 +103,9 @@
         "time": 39.8,
         "line": 37
       },
-      "title": "Line up on the safe axis",
+      "title": "Line up on the safe line",
       "cue": "Six players stepped in, one line stayed out",
-      "rule": "The safe axis is the line whose two players never stepped in. Light party 1 (MT, H1, M1, R1) takes its west end (north if the axis is north-south), light party 2 (OT, H2, M2, R2) the other end. Sinbound Fire: stack with your light party. Sinbound Thunder: spread along the end, tank deepest, healer closest to the centre, melee clockwise and ranged counter-clockwise of the tank.",
+      "rule": "The safe line is the one whose two players never stepped in. Light party 1 (MT, H1, M1, R1) takes its west end (north if it runs north-south), light party 2 (OT, H2, M2, R2) the other end. Sinbound Fire: stack with your light party. Sinbound Thunder: spread along the end, tank deepest, healer closest to the centre, melee clockwise and ranged counter-clockwise of the tank.",
       "tolerance": 2.0,
       "skip": false
     }

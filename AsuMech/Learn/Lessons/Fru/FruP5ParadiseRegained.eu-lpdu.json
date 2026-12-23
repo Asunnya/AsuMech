@@ -15,7 +15,7 @@
         "line": 22
       },
       "title": "Stack in the first tower",
-      "cue": "the first tower appears",
+      "cue": "The first tower appears",
       "rule": "Three towers appear one at a time on the south, north-west and north-east spots. Treat the first one as south: the whole party stacks inside it.",
       "tolerance": 2,
       "skip": false
@@ -47,7 +47,7 @@
         "line": 24
       },
       "title": "Tanks swap, DPS take their towers",
-      "cue": "the first wing hits",
+      "cue": "The first wing hits",
       "rule": "M1 and R1 move into the next tower clockwise, M2 and R2 into the next one counter-clockwise, standing on the tower's edge toward the new north (opposite the first tower); they go off in the order they lit up. H1 and H2 wait on the far side of Pandora, opposite the first tower.",
       "roles": {
         "MainTank": {
@@ -67,8 +67,8 @@
         "line": 25
       },
       "title": "Set up for Polarizing Strikes",
-      "cue": "the last tower goes off",
-      "rule": "West group (MT, H1, M1, R1) goes 6m out south-west of Pandora, east group (OT, H2, M2, R2) 6m out south-east.",
+      "cue": "The last tower goes off",
+      "rule": "West group (MT, H1, M1, R1) goes 8m out south-west of Pandora, east group (OT, H2, M2, R2) 8m out south-east.",
       "roles": {
         "MainTank": {
           "rule": "Stand just north of Pandora so she faces north before Polarizing Strikes locks her facing."
@@ -87,7 +87,7 @@
         "line": 26
       },
       "title": "Tanks bait the first lines",
-      "rule": "Each round a light line hits the closest player on Pandora's left (west) and a dark line the closest on her right (east), and each is a stack. Tanks bait first: MT 4m out south-west, OT 4m out south-east, each group 6m out right behind its tank.",
+      "rule": "Each round a light line hits the closest player on Pandora's left (west) and a dark line the closest on her right (east), and each is a stack. Tanks bait first: MT about 6m out south-west, OT about 6m out south-east, each group a couple of metres behind its tank.",
       "tolerance": 2,
       "skip": false,
       "cue": "Pandora faces north"
@@ -100,7 +100,7 @@
         "line": 31
       },
       "title": "Dodge the echo",
-      "cue": "the lines hit",
+      "cue": "The lines hit",
       "rule": "Each line explodes again where it went 2s later. Right after the hit everyone slips into the gap straight south, between the two lines; the pair that just baited moves to the other group's half of the gap and the next pair moves to the front.",
       "tolerance": 1.5,
       "skip": false
@@ -113,8 +113,8 @@
         "line": 30
       },
       "title": "Next pair baits",
-      "cue": "the echo goes off",
-      "rule": "Back out to the diagonals: the next pair in the order tanks, melee, ranged, healers steps to 4m with the rest 6m behind. Anyone who has already taken a line now stands on the other diagonal, so their next hit is the other colour.",
+      "cue": "The echo goes off",
+      "rule": "Back out to the diagonals: the next pair in the order tanks, melee, ranged, healers steps up to about 6m, with the rest a couple of metres behind. Anyone who has already taken a line now stands on the other diagonal, so their next hit is the other colour.",
       "tolerance": 2,
       "skip": false
     }

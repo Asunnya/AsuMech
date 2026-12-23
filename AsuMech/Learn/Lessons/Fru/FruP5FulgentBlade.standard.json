@@ -23,7 +23,7 @@
         "line": 24
       },
       "title": "Stack in the diamond",
-      "cue": "the first Path of Light and Path of Darkness casts start",
+      "cue": "The first Path of Light and Path of Darkness casts start",
       "rule": "The six seams leave one small diamond open, about 7m from the centre on a cardinal, boxed in by the three spots where a cardinal seam crosses a diagonal one. The whole party stacks inside it.",
       "tolerance": 2,
       "skip": false
@@ -35,7 +35,7 @@
         "line": 25
       },
       "title": "Step away from the first seams",
-      "cue": "the second Path of Light and Path of Darkness casts start",
+      "cue": "The second Path of Light and Path of Darkness casts start",
       "rule": "Shuffle a step across the diamond, away from the first pair of seams, before they explode and start rolling outwards.",
       "tolerance": 1.5,
       "skip": false
@@ -48,7 +48,7 @@
         "line": 29
       },
       "title": "Weave behind each wave",
-      "cue": "a wave of strips explodes",
+      "cue": "A wave of strips explodes",
       "rule": "Every 2s each strip rolls 5m further. Right after each explosion, step into the ground it just left, staying inside the diamond, until the last wave has passed.",
       "tolerance": 1.5,
       "skip": false

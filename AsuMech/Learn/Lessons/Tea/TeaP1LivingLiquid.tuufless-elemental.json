@@ -245,7 +245,7 @@
       },
       "title": "Bait next to the puddles",
       "cue": "Living Liquid's telegraphed waves go out",
-      "rule": "Close to Living Liquid: MT north-west, ST west, D2 east, D1 just behind. H1 next to the west puddle, H2 next to the east puddle, D3 east of the north puddle, D4 between the north and east puddles.",
+      "rule": "Close to Living Liquid: MT north-west, ST west, D2 east, D1 next to the ST a little further back. H1 next to the west puddle, H2 next to the east puddle, D3 east of the north puddle, D4 between the north and east puddles.",
       "tolerance": 2.5,
       "skip": false
     },
