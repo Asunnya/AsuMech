@@ -7,18 +7,20 @@ using AsuMech.Core.Game;
 using AsuMech.Core.Game.Ai;
 using AsuMech.Core.Game.Party;
 using AsuMech.Core.SimObjects;
+using AsuMech.Multiplayer;
 using static AsuMech.Scenarios.Umad.UmadConstants;
 
 namespace AsuMech.Scenarios.Umad.P3DecisiveBattle;
 
 // Dancing Mad P3 up to Limit Cut: the Decisive Battle, Bowels of Agony's elements and crystals, Exdeath's Thunder III and Implosion.
 // t=0 = pull +6:58.0 (Definition of Insanity starts at 2.50).
-public sealed class UmadP3DecisiveBattleScenario : IScenario
+public sealed class UmadP3DecisiveBattleScenario : IMultiplayerReplayable
 {
     public string Name => "Bowels of Agony";
     public IPhase Phase => UmadZone.P3;
     public float BgmSecondsAtStart => 28.0f;
     public bool SupportsSolo => true;
+    public bool SupportsMultiplayer => true;
     public IReadOnlyList<IScenarioAi> AiStrats => [new UmadP3DecisiveBattleAi(), UmadP3DecisiveBattleAi.Lpdu];
     public void DrawSettings() => settingsWindow.Draw();
     public object SettingsOverrides => settingsWindow.Overrides;
@@ -236,5 +238,18 @@ public sealed class UmadP3DecisiveBattleScenario : IScenario
     {
         if (exdeath is null) return;
         exdeath.CastFromHelper(UmadActions.ThunderIII, party.Find.Closest(exdeath.Position), at: exdeath.Placement());
+    }
+
+    public MpMessage? BuildReplayStateMessage()
+        => LastState is { } s
+            ? new UmadP3DecisiveBattleAiReplayStateMessage(s.WindSpot, s.FireSpot == (s.WindSpot + 1) % 4, s.FireShort, s.Latitudinal, s.Entropy.Support, s.Entropy.Dps)
+            : null;
+
+    public object? StartReplay(MpMessage message, int aiIndex, PartyRole myRole, SimWorld replayWorld)
+    {
+        if (message is not UmadP3DecisiveBattleAiReplayStateMessage msg || aiIndex < 0 || aiIndex >= AiStrats.Count) return null;
+        if (UmadP3DecisiveBattleState.FromNetworkReplay(msg.WindSpot, msg.FireClockwiseOfWind, msg.FireShort, msg.Latitudinal, msg.EntropySupport, msg.EntropyDps) is not { } shadowState) return null;
+        ((IScenarioAi<UmadP3DecisiveBattleState>)AiStrats[aiIndex]).Run(shadowState, replayWorld);
+        return shadowState;
     }
 }

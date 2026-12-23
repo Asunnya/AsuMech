@@ -7,6 +7,7 @@ using AsuMech.Core.Game;
 using AsuMech.Core.Game.Ai;
 using AsuMech.Core.Game.Party;
 using AsuMech.Core.SimObjects;
+using AsuMech.Multiplayer;
 using AsuMech.Scenarios.Umad.P1TeleTrouncing;
 using static AsuMech.Scenarios.Umad.UmadConstants;
 
@@ -14,11 +15,12 @@ namespace AsuMech.Scenarios.Umad.P1Opening;
 
 // Dancing Mad P1 from the pull to Tele-trouncing: both Graven Images, Light of Judgment and Hyperdrive.
 // t=0 = pull +0:08 (Revolting Ruin III starts at 2.14).
-public sealed class UmadP1OpeningScenario : IScenario
+public sealed class UmadP1OpeningScenario : IMultiplayerReplayable
 {
     public string Name => "Opening";
     public IPhase Phase => UmadZone.P1;
     public bool SupportsSolo => true;
+    public bool SupportsMultiplayer => true;
     public IReadOnlyList<IScenarioAi> AiStrats => [new UmadP1OpeningAi(), UmadP1OpeningAi.Lpdu];
     public void DrawSettings() => settingsWindow.Draw();
     public object SettingsOverrides => settingsWindow.Overrides;
@@ -483,4 +485,20 @@ public sealed class UmadP1OpeningScenario : IScenario
     }
 
     private static float Distance(Vector3 a, Vector3 b) => Vector2.Distance(new Vector2(a.X, a.Z), new Vector2(b.X, b.Z));
+
+    public MpMessage? BuildReplayStateMessage()
+        => LastState is { } s
+            ? new UmadP1OpeningAiReplayStateMessage(s.TetheredAreDps, s.FireIsStack, [s.FirstIce.RealNwSe, s.SecondIce.RealNwSe, s.ThirdIce.RealNwSe],
+                s.ThunderRealOffset, s.ThunderOrientationFlipped, s.LaserTargets.ToArray(),
+                s.Confetti.Take(2).SelectMany(c => new[] { c.Support, c.Dps }).ToArray(), s.GravitasOnDps.ToArray(), s.WillEast.ToArray())
+            : null;
+
+    public object? StartReplay(MpMessage message, int aiIndex, PartyRole myRole, SimWorld replayWorld)
+    {
+        if (message is not UmadP1OpeningAiReplayStateMessage msg || aiIndex < 0 || aiIndex >= AiStrats.Count) return null;
+        if (UmadP1OpeningState.FromNetworkReplay(msg.TetheredAreDps, msg.FireIsStack, msg.RealIce, msg.ThunderRealOffset, msg.ThunderOrientationFlipped,
+                msg.LaserTargets, msg.Confetti, msg.GravitasOnDps, msg.WillEast) is not { } shadowState) return null;
+        ((IScenarioAi<UmadP1OpeningState>)AiStrats[aiIndex]).Run(shadowState, replayWorld);
+        return shadowState;
+    }
 }

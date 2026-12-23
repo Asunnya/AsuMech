@@ -51,6 +51,24 @@ public sealed class UmadP3DecisiveBattleState
         Headwinds = headwinds;
     }
 
+    private UmadP3DecisiveBattleState(int windSpot, bool fireClockwise, bool fireShort, bool latitudinal, PartyRole entropySupport, PartyRole entropyDps)
+    {
+        WindSpot = windSpot;
+        FireSpot = (windSpot + (fireClockwise ? 1 : 3)) % 4;
+        WaterSpot = (windSpot + (fireClockwise ? 3 : 1)) % 4;
+        FireShort = fireShort;
+        Latitudinal = latitudinal;
+        Entropy = (entropySupport, entropyDps);
+        Headwinds = new HashSet<PartyRole>();
+    }
+
+    // Dynamic Fluid and the winds are the host's alone: no Ai reads them.
+    public static UmadP3DecisiveBattleState? FromNetworkReplay(
+        int windSpot, bool fireClockwise, bool fireShort, bool latitudinal, PartyRole entropySupport, PartyRole entropyDps)
+        => windSpot is >= 0 and <= 3 && Supports.Contains(entropySupport) && Dps.Contains(entropyDps)
+            ? new(windSpot, fireClockwise, fireShort, latitudinal, entropySupport, entropyDps)
+            : null;
+
     // The other element's forced role is kept off this one.
     private static PartyRole Forced(List<PartyRole> group, PartyRole? forced, PartyRole? keepFree)
     {

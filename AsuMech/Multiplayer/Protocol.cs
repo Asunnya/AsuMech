@@ -65,6 +65,9 @@ namespace AsuMech.Multiplayer;
 [JsonDerivedType(typeof(UltimatePredationAiReplayStateMessage), "ultimatePredationAiReplayState")]
 [JsonDerivedType(typeof(TopP5DeltaAiReplayStateMessage), "topP5DeltaAiReplayState")]
 [JsonDerivedType(typeof(UmadP3LimitCutAiReplayStateMessage), "umadP3LimitCutAiReplayState")]
+[JsonDerivedType(typeof(UmadP1OpeningAiReplayStateMessage), "umadP1OpeningAiReplayState")]
+[JsonDerivedType(typeof(UmadP2TrinesAiReplayStateMessage), "umadP2TrinesAiReplayState")]
+[JsonDerivedType(typeof(UmadP3DecisiveBattleAiReplayStateMessage), "umadP3DecisiveBattleAiReplayState")]
 [JsonDerivedType(typeof(UmadP1TeleTrouncingAiReplayStateMessage), "umadP1TeleTrouncingAiReplayState")]
 [JsonDerivedType(typeof(UmadP5FloodAiReplayStateMessage), "umadP5FloodAiReplayState")]
 [JsonDerivedType(typeof(UcobP5ExaflaresAiReplayStateMessage), "ucobP5ExaflaresAiReplayState")]
@@ -301,6 +304,19 @@ public sealed record UmadP1TeleTrouncingAiReplayStateMessage(
     PartyRole ConfettiStackSupport, PartyRole ConfettiStackDps,
     bool GazeInverted, bool FireIsStack, bool FireIsLie, PartyRole FireStackSupport, PartyRole FireStackDps,
     int ThunderRealOffset, bool ThunderOrientationFlipped, bool ThunderIsLie) : MpMessage, IScenarioReplayStateMessage;
+
+// The subset UmadP1OpeningAi reads. RealIce: whether each Blizzard set really hits NW and SE;
+// Confetti: support and DPS of the first two pairs, flattened.
+public sealed record UmadP1OpeningAiReplayStateMessage(
+    bool TetheredAreDps, bool FireIsStack, bool[] RealIce, int ThunderRealOffset, bool ThunderOrientationFlipped,
+    PartyRole[] LaserTargets, PartyRole[] Confetti, bool[] GravitasOnDps, bool[] WillEast) : MpMessage, IScenarioReplayStateMessage;
+
+// The whole UmadP2TrinesState roll; Outer is the six outer trines in the order they land.
+public sealed record UmadP2TrinesAiReplayStateMessage(bool CleaveWest, bool MiddleLoneEast, int[] Outer) : MpMessage, IScenarioReplayStateMessage;
+
+// The subset UmadP3DecisiveBattleAi reads.
+public sealed record UmadP3DecisiveBattleAiReplayStateMessage(
+    int WindSpot, bool FireClockwiseOfWind, bool FireShort, bool Latitudinal, PartyRole EntropySupport, PartyRole EntropyDps) : MpMessage, IScenarioReplayStateMessage;
 
 // The whole UmadP5FloodState roll; the stack target is rolled per tick on the host and never
 // read by the Ai.

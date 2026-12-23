@@ -74,6 +74,34 @@ public sealed class UmadP1OpeningState
         WillEast = [Roll(rng, overrides.FirstWillEast), Roll(rng, overrides.SecondWillEast)];
     }
 
+    private UmadP1OpeningState(bool tetheredAreDps, bool fireIsStack, bool[] realIce, int thunderRealOffset, bool thunderOrientationFlipped,
+        PartyRole[] laserTargets, PartyRole[] confetti, bool[] gravitasOnDps, bool[] willEast)
+    {
+        TetheredAreDps = tetheredAreDps;
+        FireIsStack = fireIsStack;
+        FirstIce = new IceSet(realIce[0], false);
+        SecondIce = new IceSet(realIce[1], false);
+        ThirdIce = new IceSet(realIce[2], false);
+        ThunderRealOffset = thunderRealOffset;
+        ThunderOrientationFlipped = thunderOrientationFlipped;
+        LaserTargets = laserTargets;
+        Confetti = [(confetti[0], confetti[1]), (confetti[2], confetti[3])];
+        GravitasOnDps = gravitasOnDps;
+        WillEast = willEast;
+    }
+
+    // What the orbs show, the fire stack's holders and the last Confetti are the host's alone: no Ai reads them.
+    public static UmadP1OpeningState? FromNetworkReplay(bool tetheredAreDps, bool fireIsStack, bool[]? realIce, int thunderRealOffset,
+        bool thunderOrientationFlipped, PartyRole[]? laserTargets, PartyRole[]? confetti, bool[]? gravitasOnDps, bool[]? willEast)
+    {
+        if (realIce is not { Length: 3 } || gravitasOnDps is not { Length: GravenRounds } || willEast is not { Length: GravenRounds }) return null;
+        if (thunderRealOffset is < 0 or > 1) return null;
+        if (laserTargets is not { Length: 4 } || laserTargets.Distinct().Count() != 4
+            || laserTargets.Count(Supports.Contains) != 2 || laserTargets.Count(Dps.Contains) != 2) return null;
+        if (confetti is not { Length: 4 } || confetti.Where((r, i) => !(i % 2 == 0 ? Supports : Dps).Contains(r)).Any()) return null;
+        return new(tetheredAreDps, fireIsStack, realIce, thunderRealOffset, thunderOrientationFlipped, laserTargets, confetti, gravitasOnDps, willEast);
+    }
+
     // Rolled whether or not it is pinned, so pinning one roll leaves the others as the seed had them.
     private static bool Roll(Rng rng, bool? pinned)
     {
