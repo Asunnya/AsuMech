@@ -46,23 +46,9 @@
         "time": 17.5,
         "line": 43
       },
-      "title": "After Tele-trouncing hits you",
-      "cue": "Tele-trouncing hits you",
-      "rule": "Stand near waymark 1, 6m north-west of the centre.",
-      "roles": {
-        "MeleeDpsA": {
-          "rule": "Stand near waymark 3, 6m south-east of the centre."
-        },
-        "MeleeDpsB": {
-          "rule": "Stand near waymark 3, 6m south-east of the centre."
-        },
-        "PhysRangedDps": {
-          "rule": "Stand near waymark 3, 6m south-east of the centre."
-        },
-        "CasterDps": {
-          "rule": "Stand on waymark 3."
-        }
-      },
+      "title": "Trap stacks: supports north-west, DPS south-east",
+      "cue": "Your second arrow goes off",
+      "rule": "Supports stack about 6m north-west of the middle, DPS about 6m south-east. Each group's Double-trouble Trap player stands a step behind it, halfway to marker 1 for supports and halfway to marker 3 for DPS, so the knockback throws the group through Kefka to the other side.",
       "tolerance": 2,
       "skip": false
     },
@@ -72,33 +58,33 @@
         "time": 24.3,
         "line": 46
       },
-      "title": "After a tether lands on you",
-      "cue": "A tether lands on you",
-      "rule": "Each role has its own spot.",
+      "title": "Take your fixed tether spot",
+      "cue": "The Trap's knockback lands",
+      "rule": "Everyone has one fixed spot for the statue's tether, whichever tether they hold: tanks and melee just off Kefka's ring, healers and ranged 15m out behind them.",
       "roles": {
         "MainTank": {
-          "rule": "Stand near waymark A, 7.5m north of the centre."
+          "rule": "North, just off Kefka's ring."
         },
         "OffTank": {
-          "rule": "Stand near waymark D, 7.5m west of the centre."
+          "rule": "West, just off Kefka's ring."
         },
         "RegenHealer": {
-          "rule": "Stand near waymark C, the south wall."
+          "rule": "South, 15m out."
         },
         "ShieldHealer": {
-          "rule": "Stand near waymark B, the east wall."
+          "rule": "East, 15m out."
         },
         "MeleeDpsA": {
-          "rule": "Stand near waymark C, 7.5m south of the centre."
+          "rule": "South, just off Kefka's ring."
         },
         "MeleeDpsB": {
-          "rule": "Stand near waymark B, 7.5m east of the centre."
+          "rule": "East, just off Kefka's ring."
         },
         "PhysRangedDps": {
-          "rule": "Stand near waymark A, the north wall."
+          "rule": "North, 15m out."
         },
         "CasterDps": {
-          "rule": "Stand near waymark D, the west wall."
+          "rule": "West, 15m out."
         }
       },
       "tolerance": 2,
