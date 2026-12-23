@@ -27,7 +27,7 @@ public sealed class FruP2LightRampantAi(FruP2LightRampantAi.Layout layout) : ISc
         state = stateParam;
         world = worldParam;
         var ai = new AiManager(world);
-        ai.Move(3f, () => ByRole(role => layout.Preposition(role)), arrivalTime: 8.75f);
+        ai.Move(3f, () => ByRole(role => state.PreFormation ? layout.EarlyFormation(role) : layout.Preposition(role)), arrivalTime: state.PreFormation ? null : 8.75f);
         if (layout.BoxesUpBeforeTowers) BoxUpThenStandInTheOuterHalfOfTowers(ai);
         else LineUpThenTakeTowers(ai);
         for (var wave = 0; wave < HammerWaves - 1; wave++)
@@ -144,6 +144,7 @@ public sealed class FruP2LightRampantAi(FruP2LightRampantAi.Layout layout) : ISc
         string Name,
         string Group,
         Func<PartyRole, Vector3> Preposition,
+        Func<PartyRole, Vector3> EarlyFormation,
         bool BoxesUpBeforeTowers,
         Func<FruP2LightRampantState, PartyRole, int, Vector3> HammerSpot,
         Func<FruP2LightRampantState, PartyRole, bool> HammerBaiterJoinsTheNorthParty)
@@ -154,17 +155,8 @@ public sealed class FruP2LightRampantAi(FruP2LightRampantAi.Layout layout) : ISc
         private static readonly float[] PuddleRadii = [8f, 9f, 11f, 13f, 15f];
 
         public static Layout Conga { get; } = new("NA · Conga", "NA",
-            role => OnTheCongaRing(role switch
-            {
-                PartyRole.RegenHealer => 0,
-                PartyRole.ShieldHealer => 1,
-                PartyRole.MainTank => 2,
-                PartyRole.OffTank => 3,
-                PartyRole.MeleeDpsB => 4,
-                PartyRole.MeleeDpsA => 5,
-                PartyRole.CasterDps => 6,
-                _ => 7,
-            }),
+            CongaRing,
+            CongaRing,
             BoxesUpBeforeTowers: false,
             WestThenNorthMirroredForTheSecondBaiter,
             (state, role) => state.NorthGroup(role));
@@ -181,6 +173,7 @@ public sealed class FruP2LightRampantAi(FruP2LightRampantAi.Layout layout) : ISc
                 PartyRole.CasterDps => new Vector3(-2.2f, 0, 5.4f),
                 _ => new Vector3(-6f, 0, 2.8f),
             },
+            SupportsNorthAndDpsSouthOnAWideArc,
             BoxesUpBeforeTowers: true,
             (state, role, dropped) => Bearing((LpduBaitsStartingNorth(state, role) ? 0 : 180) + DegreesBetweenPuddles * dropped, PuddleRadii[dropped]),
             (state, role) => !LpduBaitsStartingNorth(state, role));
@@ -204,6 +197,30 @@ public sealed class FruP2LightRampantAi(FruP2LightRampantAi.Layout layout) : ISc
             var a = degreesClockwiseFromNorth * MathF.PI / 180f;
             return new Vector3(MathF.Sin(a), 0, -MathF.Cos(a)) * radius;
         }
+
+        private static Vector3 SupportsNorthAndDpsSouthOnAWideArc(PartyRole role) => role switch
+        {
+            PartyRole.RegenHealer => new Vector3(-6.4f, 0, -6.4f),
+            PartyRole.ShieldHealer => new Vector3(-2.5f, 0, -8.6f),
+            PartyRole.MainTank => new Vector3(2.5f, 0, -8.6f),
+            PartyRole.OffTank => new Vector3(6.4f, 0, -6.4f),
+            PartyRole.MeleeDpsB => new Vector3(6.4f, 0, 6.4f),
+            PartyRole.MeleeDpsA => new Vector3(2.5f, 0, 8.6f),
+            PartyRole.CasterDps => new Vector3(-2.5f, 0, 8.6f),
+            _ => new Vector3(-6.4f, 0, 6.4f),
+        };
+
+        private static Vector3 CongaRing(PartyRole role) => OnTheCongaRing(role switch
+        {
+            PartyRole.RegenHealer => 0,
+            PartyRole.ShieldHealer => 1,
+            PartyRole.MainTank => 2,
+            PartyRole.OffTank => 3,
+            PartyRole.MeleeDpsB => 4,
+            PartyRole.MeleeDpsA => 5,
+            PartyRole.CasterDps => 6,
+            _ => 7,
+        });
 
         private static Vector3 OnTheCongaRing(int clockwiseFromWestNorthwest)
         {

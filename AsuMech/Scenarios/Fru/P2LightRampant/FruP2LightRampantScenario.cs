@@ -336,13 +336,13 @@ public sealed class FruP2LightRampantScenario : IMultiplayerReplayable
 
     public MpMessage? BuildReplayStateMessage()
         => LastState is { } s
-            ? new FruP2LightRampantAiReplayStateMessage(Enumerable.Range(0, 8).Select(s.Slot).ToArray(), s.NorthOrbsFirst, s.Pairs)
+            ? new FruP2LightRampantAiReplayStateMessage(Enumerable.Range(0, 8).Select(s.Slot).ToArray(), s.NorthOrbsFirst, s.Pairs, s.PreFormation)
             : null;
 
     public object? StartReplay(MpMessage message, int aiIndex, PartyRole myRole, SimWorld replayWorld)
     {
         if (message is not FruP2LightRampantAiReplayStateMessage msg || aiIndex < 0 || aiIndex >= AiStrats.Count) return null;
-        var shadowState = FruP2LightRampantState.FromNetworkReplay(msg.Slots, msg.NorthOrbsFirst, msg.Pairs);
+        var shadowState = FruP2LightRampantState.FromNetworkReplay(msg.Slots, msg.NorthOrbsFirst, msg.Pairs, msg.PreFormation);
         if (shadowState == null) return null;
         ((IScenarioAi<FruP2LightRampantState>)AiStrats[aiIndex]).Run(shadowState, replayWorld);
         return shadowState;

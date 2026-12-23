@@ -28,6 +28,24 @@ public class FruP4DarklitDragonsongLayoutTests
         }));
 
     [Test]
+    public void LpduSharesAkhMornByLightPartyWhileNaLeavesTheMainTankAlone()
+    {
+        PartyRole[] groupOne = [MainTank, RegenHealer, MeleeDpsA, PhysRangedDps];
+        var lpdu = FruP4DarklitDragonsongAi.Layout.Lpdu.AkhMorn;
+        var na = FruP4DarklitDragonsongAi.Layout.Na.AkhMorn;
+        Assert.Multiple(() =>
+        {
+            foreach (var role in PerRole.All)
+            {
+                Assert.That(lpdu(role), Is.EqualTo(lpdu(groupOne.Contains(role) ? MainTank : OffTank)), $"{role}");
+                if (role != MainTank) Assert.That(na(role), Is.EqualTo(Vector3.Zero), $"{role}");
+            }
+            Assert.That(Vector3.Distance(lpdu(MainTank), lpdu(OffTank)), Is.GreaterThan(8f));
+            Assert.That(na(MainTank).X, Is.LessThan(-8f));
+        });
+    }
+
+    [Test]
     public void LpduSpreadsFreeSupportsWestAndFreeDpsEastForSpiritTaker()
     {
         var layout = FruP4DarklitDragonsongAi.Layout.Lpdu;

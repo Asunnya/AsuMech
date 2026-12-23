@@ -34,6 +34,7 @@ public sealed class FruP2LightRampantState
     public bool NorthOrbsFirst { get; }
     public bool Pairs { get; }
     public bool SupportPairs { get; }
+    public bool PreFormation { get; }
 
     public FruP2LightRampantState(Rng rng, PartyRole playerRole, FruP2LightRampantStateOverrides overrides,
         IReadOnlyList<PartyRole>? chainRing = null)
@@ -55,6 +56,7 @@ public sealed class FruP2LightRampantState
         NorthOrbsFirst = overrides.NorthOrbsFirst ?? rng.NextBool();
         Pairs = overrides.Pairs ?? rng.NextBool();
         SupportPairs = overrides.SupportPairs ?? rng.NextBool();
+        PreFormation = overrides.PreFormation;
 
         var north = new[] { PartyRole.OffTank, PartyRole.MainTank, PartyRole.ShieldHealer, PartyRole.RegenHealer }.Except(puddles).ToList();
         var south = new[] { PartyRole.PhysRangedDps, PartyRole.CasterDps, PartyRole.MeleeDpsA, PartyRole.MeleeDpsB }.Except(puddles).ToList();
@@ -65,17 +67,18 @@ public sealed class FruP2LightRampantState
     }
 
     // A peer's shadow of the host's roll (see IMultiplayerReplayable): only what the Ai reads.
-    private FruP2LightRampantState(PartyRole[] slots, bool northOrbsFirst, bool pairs)
+    private FruP2LightRampantState(PartyRole[] slots, bool northOrbsFirst, bool pairs, bool preFormation)
     {
         this.slots = slots;
         InitiallySteeped = [];
         NorthOrbsFirst = northOrbsFirst;
         Pairs = pairs;
+        PreFormation = preFormation;
     }
 
-    public static FruP2LightRampantState? FromNetworkReplay(IReadOnlyList<PartyRole>? slots, bool northOrbsFirst, bool pairs)
+    public static FruP2LightRampantState? FromNetworkReplay(IReadOnlyList<PartyRole>? slots, bool northOrbsFirst, bool pairs, bool preFormation = false)
         => slots is { Count: 8 } && slots.All(Enum.IsDefined) && slots.Distinct().Count() == 8
-            ? new(slots.ToArray(), northOrbsFirst, pairs)
+            ? new(slots.ToArray(), northOrbsFirst, pairs, preFormation)
             : null;
 
     public PartyRole Slot(int index) => slots[index];

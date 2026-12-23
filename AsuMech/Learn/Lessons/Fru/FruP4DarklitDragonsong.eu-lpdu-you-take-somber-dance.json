@@ -134,14 +134,9 @@
         "time": 50.15,
         "line": 45
       },
-      "title": "Akh Morn: MT solo, party stacks",
+      "title": "Akh Morn in light parties",
       "cue": "Somber Dance resolves",
-      "rule": "7-1 Akh Morn: everyone stacks in the middle while the MT takes his share alone about 9 m west.",
-      "roles": {
-        "MainTank": {
-          "rule": "Take Akh Morn alone about 9 m west of the middle, away from the party stack."
-        }
-      },
+      "rule": "4-4 Akh Morn: group 1 (MT, H1, M1, R1) stacks west under Shiva, group 2 east under Gaia. Keep the two stacks apart.",
       "tolerance": 2,
       "skip": false
     },

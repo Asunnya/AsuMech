@@ -15,6 +15,8 @@ public sealed class FruP2LightRampantStateOverrides
     public bool? NorthOrbsFirst { get; set; }
     public bool? Pairs { get; set; }
     public bool? SupportPairs { get; set; }
+    // The bots form up as the cast starts instead of just in time for the chains.
+    public bool PreFormation { get; set; }
     // The four who start with a Lightsteeped stack.
     public IReadOnlyList<PartyRole>? InitiallySteeped { get; set; }
     // Slot 0-5 of the first Powerful Light target; the second is the loop neighbour the strat's ring puts after it.

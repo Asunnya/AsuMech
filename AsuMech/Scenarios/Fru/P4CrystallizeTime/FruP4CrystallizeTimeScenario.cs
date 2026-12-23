@@ -26,7 +26,7 @@ public sealed class FruP4CrystallizeTimeScenario : IMultiplayerReplayable
     public bool MirrorsHostStatuses => true;
 
     public IReadOnlyList<IScenarioAi> AiStrats => strats;
-    private readonly IReadOnlyList<IScenarioAi> strats = [new FruP4CrystallizeTimeAi(), new FruP4CrystallizeTimeJpAi(), new FruP4CrystallizeTimeAi(name: "EU · LPDU", group: "EU")];
+    private readonly IReadOnlyList<IScenarioAi> strats = [new FruP4CrystallizeTimeAi(), new FruP4CrystallizeTimeJpAi(), FruP4CrystallizeTimeAi.Lpdu];
 
     public void DrawSettings() => settingsWindow.Draw();
     public bool HasPerPlayerSettings => true;

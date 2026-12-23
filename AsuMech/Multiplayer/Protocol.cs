@@ -587,7 +587,7 @@ public sealed record FruP2DiamondDustAiReplayStateMessage(
 
 // The subset FruP2LightRampantAi reads: the conga's eight slots, which orbs go first and Banish's
 // kind. Lightsteeped stacks it reads off the party as this client shows them.
-public sealed record FruP2LightRampantAiReplayStateMessage(PartyRole[] Slots, bool NorthOrbsFirst, bool Pairs) : MpMessage, IScenarioReplayStateMessage;
+public sealed record FruP2LightRampantAiReplayStateMessage(PartyRole[] Slots, bool NorthOrbsFirst, bool Pairs, bool PreFormation = false) : MpMessage, IScenarioReplayStateMessage;
 
 // The subset FruP3ApocalypseAi reads; WaterDurations is indexed by PartyRole.
 public sealed record FruP3ApocalypseAiReplayStateMessage(int[] WaterDurations, int Rotation, bool Clockwise) : MpMessage, IScenarioReplayStateMessage;

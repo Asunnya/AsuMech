@@ -6,8 +6,32 @@
     {
       "key": {
         "cls": "FruP4CrystallizeTimeAi",
+        "time": 1.5,
+        "line": 67
+      },
+      "title": "Line up in priority order",
+      "cue": "Shiva and Gaia cast Crystallize Time",
+      "rule": "Form one line south of the middle, west to east: H2, H1, OT, MT, M1, M2, R1, R2. Your place in it decides your side if someone shares your red debuff.",
+      "tolerance": 2.0,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "FruP4CrystallizeTimeAi",
+        "time": 12.3,
+        "line": 68
+      },
+      "title": "Reds leave the line",
+      "cue": "The debuffs appear",
+      "rule": "Red Ice goes 12 m out west or east, red Aero to the south-west or south-east wall. Of two players with the same red, the one further west in the line takes west. Blues wait in the line for the tethers.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "FruP4CrystallizeTimeAi",
         "time": 15.5,
-        "line": 60
+        "line": 70
       },
       "title": "Go to your Crystallize Time spot",
       "cue": "Gaia casts Speed: yellow tethers north-south, purple on one diagonal",
@@ -19,7 +43,7 @@
       "key": {
         "cls": "FruP4CrystallizeTimeAi",
         "time": 23.3,
-        "line": 61
+        "line": 71
       },
       "title": "Line up for the Aero knockback",
       "cue": "The first hourglasses explode",
@@ -31,7 +55,7 @@
       "key": {
         "cls": "FruP4CrystallizeTimeAi",
         "time": 26,
-        "line": 63
+        "line": 73
       },
       "title": "Red Ice: dodge out to the wall",
       "cue": "Your dragon head pops on you",
@@ -43,7 +67,7 @@
       "key": {
         "cls": "FruP4CrystallizeTimeAi",
         "time": 26.7,
-        "line": 64
+        "line": 74
       },
       "title": "Land in the north purple corner",
       "cue": "Dark Aero III knocks the group north",
@@ -55,7 +79,7 @@
       "key": {
         "cls": "FruP4CrystallizeTimeAi",
         "time": 28.5,
-        "line": 65
+        "line": 75
       },
       "title": "Aeros into the south circle",
       "cue": "The second hourglasses explode",
@@ -67,7 +91,7 @@
       "key": {
         "cls": "FruP4CrystallizeTimeAi",
         "time": 29.8,
-        "line": 66
+        "line": 76
       },
       "title": "Gather north for the exalines",
       "cue": "Tidal Light cast starts: Shiva moves east or west",
@@ -79,7 +103,7 @@
       "key": {
         "cls": "FruP4CrystallizeTimeAi",
         "time": 30.566372,
-        "line": 197
+        "line": 207
       },
       "title": "Aero: back to the south circle",
       "cue": "Your dragon head pops on you",
@@ -91,7 +115,7 @@
       "key": {
         "cls": "FruP4CrystallizeTimeAi",
         "time": 31.5,
-        "line": 67
+        "line": 77
       },
       "title": "Aeros hold south",
       "tolerance": 1.5,
@@ -101,7 +125,7 @@
       "key": {
         "cls": "FruP4CrystallizeTimeAi",
         "time": 33.6,
-        "line": 68
+        "line": 78
       },
       "title": "First cleanse on the far side",
       "cue": "The last hourglasses explode",
@@ -113,7 +137,7 @@
       "key": {
         "cls": "FruP4CrystallizeTimeAi",
         "time": 34.6,
-        "line": 69
+        "line": 79
       },
       "title": "Reds behind the first wave, near cleanses",
       "cue": "The first exaline passes",
@@ -125,7 +149,7 @@
       "key": {
         "cls": "FruP4CrystallizeTimeAi",
         "time": 36.5,
-        "line": 70
+        "line": 80
       },
       "title": "Toward the exaline corner",
       "cue": "The second Tidal Light cast starts",
@@ -138,7 +162,7 @@
         "cls": "FruP4CrystallizeTimeAi",
         "from": 37.81626,
         "to": 39.099575,
-        "line": 206
+        "line": 216
       },
       "title": "Cleansed: wait for the waves",
       "cue": "Your Wyrmfang is cleansed",
@@ -150,7 +174,7 @@
       "key": {
         "cls": "FruP4CrystallizeTimeAi",
         "time": 38.9,
-        "line": 77
+        "line": 87
       },
       "title": "Gather in the exaline corner",
       "cue": "The second exalines start moving",
@@ -162,7 +186,7 @@
       "key": {
         "cls": "FruP4CrystallizeTimeAi",
         "time": 41.1,
-        "line": 84
+        "line": 94
       },
       "title": "Place Return at the corner waymark",
       "cue": "The last exaline passes",
@@ -174,16 +198,11 @@
       "key": {
         "cls": "FruP4CrystallizeTimeAi",
         "time": 61.7,
-        "line": 86
+        "line": 96
       },
-      "title": "Akh Morn: MT solo, party stacks",
+      "title": "Akh Morn in light parties",
       "cue": "Hallowed Wings resolves",
-      "rule": "7-1 Akh Morn: everyone stacks in the middle while the MT takes his share alone about 9 m west.",
-      "roles": {
-        "MainTank": {
-          "rule": "Take Akh Morn alone about 9 m west of the middle, away from the party stack."
-        }
-      },
+      "rule": "4-4 Akh Morn: group 1 (MT, H1, M1, R1) stacks west under Shiva, group 2 east under Gaia. Keep the two stacks apart.",
       "tolerance": 2,
       "skip": false
     },
@@ -191,7 +210,7 @@
       "key": {
         "cls": "FruP4CrystallizeTimeAi",
         "time": 72.4,
-        "line": 87
+        "line": 97
       },
       "title": "Stack for Morn Afah",
       "cue": "Morn Afah cast starts",

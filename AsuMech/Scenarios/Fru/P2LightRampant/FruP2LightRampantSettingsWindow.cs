@@ -22,6 +22,7 @@ public sealed class FruP2LightRampantSettingsWindow
             DrawBaiters();
             DrawOrbs();
             DrawBanish();
+            DrawPreFormation();
             SettingsGrid.End();
         }
     }
@@ -46,6 +47,7 @@ public sealed class FruP2LightRampantSettingsWindow
         Overrides.Pairs = null;
         Overrides.Baiters = null;
         Overrides.Duty.Mine = null;
+        Overrides.PreFormation = false;
     }
 
     private void DrawDuty()
@@ -81,6 +83,14 @@ public sealed class FruP2LightRampantSettingsWindow
         if (ImGui.RadioButton("North##lrorbs", v == true)) Overrides.NorthOrbsFirst = true;
         ImGui.SameLine();
         if (ImGui.RadioButton("South##lrorbs", v == false)) Overrides.NorthOrbsFirst = false;
+    }
+
+    private void DrawPreFormation()
+    {
+        SettingsGrid.Row("Bots form up:");
+        if (ImGui.RadioButton("Just in time##lrform", !Overrides.PreFormation)) Overrides.PreFormation = false;
+        ImGui.SameLine();
+        if (ImGui.RadioButton("As the cast starts##lrform", Overrides.PreFormation)) Overrides.PreFormation = true;
     }
 
     private void DrawBanish()

@@ -14,8 +14,10 @@ namespace AsuMech.Scenarios.Fru.P4CrystallizeTime;
 
 internal enum CrystallizeTimeAssignment { AeroWest, IceWest, Eruption, Ice, Darkness, Water, AeroEast, IceEast }
 
-public sealed class FruP4CrystallizeTimeAi(string name = "NA priority / 7-1 Akh Morn (MT solo)", string group = "NA") : IScenarioAi<FruP4CrystallizeTimeState>
+public sealed class FruP4CrystallizeTimeAi(string name = "NA priority / 7-1 Akh Morn (MT solo)", string group = "NA", bool lpdu = false) : IScenarioAi<FruP4CrystallizeTimeState>
 {
+    public static FruP4CrystallizeTimeAi Lpdu => new("EU · LPDU", "EU", lpdu: true);
+
     public string Name => name;
     public string Group => group;
 
@@ -30,6 +32,9 @@ public sealed class FruP4CrystallizeTimeAi(string name = "NA priority / 7-1 Akh 
     private static readonly PartyRole[] Priority =
         [PartyRole.ShieldHealer, PartyRole.RegenHealer, PartyRole.OffTank, PartyRole.MainTank,
          PartyRole.MeleeDpsA, PartyRole.MeleeDpsB, PartyRole.PhysRangedDps, PartyRole.CasterDps];
+
+    private const float CongaSpacing = 2.7f;
+    private const float CongaSouthOfTheMiddle = 6.6f;
 
     private static readonly Vector3[] SpreadCandidates = CreateSpreadCandidates();
 
@@ -57,6 +62,11 @@ public sealed class FruP4CrystallizeTimeAi(string name = "NA priority / 7-1 Akh 
         moveOrders.Clear();
         AssignSidesByPriority();
 
+        if (lpdu)
+        {
+            world.Events.Add(1.5f, () => MoveEveryBot(CongaSpot, at: 1.5f));
+            world.Events.Add(12.3f, () => FollowRoute(REDS_LEAVE_THE_CONGA, at: 12.3f));
+        }
         world.Events.Add(15.5f, () => FollowRoute(state.SlowNorthwest ? PRE_HG_1_NW : PRE_HG_1_NE, at: 15.5f, arriveBy: 22.7f));
         world.Events.Add(23.3f, () => FollowRoute(state.SlowNorthwest ? POST_HG_1_NW : POST_HG_1_NE, at: 23.3f, arriveBy: 25.9f));
         world.Events.Add(25.9f, RememberWhoAeroKnocksBack);
@@ -83,7 +93,7 @@ public sealed class FruP4CrystallizeTimeAi(string name = "NA priority / 7-1 Akh 
         }, at: 38.9f, arriveBy: 40.5f));
         world.Events.Add(41.1f, () => MoveEveryBot(RewindSpot, at: 41.1f, arriveBy: 42.5f));
         world.Events.Add(45.9f, spreadSpots.Clear);
-        world.Events.Add(61.7f, () => MoveEveryBot(AkhMornSpot, at: 61.7f, arriveBy: 68.9f));
+        world.Events.Add(61.7f, () => MoveEveryBot(lpdu ? LightPartyAkhMornSpot : AkhMornSpot, at: 61.7f, arriveBy: 68.9f));
         world.Events.Add(72.4f, () => MoveEveryBot(MornAfahSpot, at: 72.4f, arriveBy: 78.5f));
     }
 
@@ -145,7 +155,7 @@ public sealed class FruP4CrystallizeTimeAi(string name = "NA priority / 7-1 Akh 
         }
     }
 
-    private void MoveEveryBot(Func<PartyRole, Vector3> spot, float at, float arriveBy, [CallerLineNumber] int line = 0)
+    private void MoveEveryBot(Func<PartyRole, Vector3> spot, float at, float? arriveBy = null, [CallerLineNumber] int line = 0)
     {
         puddleTargets.Clear();
         foreach (var member in world.Party.ActiveMembers().Where(m => m.IsAlive()).ToList())
@@ -222,9 +232,12 @@ public sealed class FruP4CrystallizeTimeAi(string name = "NA priority / 7-1 Akh 
                 bot.MoveTo(puddle, RunSpeed);
     }
 
+    private static Vector3 CongaSpot(PartyRole role)
+        => new((Array.IndexOf(Priority, role) - 3.5f) * CongaSpacing, 0, CongaSouthOfTheMiddle);
+
     private Vector3 RewindSpot(PartyRole role)
     {
-        var groupOne = role is PartyRole.MainTank or PartyRole.RegenHealer or PartyRole.MeleeDpsA or PartyRole.PhysRangedDps;
+        var groupOne = InGroupOne(role);
         var tank = role.IsTank();
         var leadEast = state.Corner is CrystallizeCorner.NW or CrystallizeCorner.SE ? groupOne : !groupOne;
         var front = tank ? 22.7f : 20.5f;
@@ -233,6 +246,34 @@ public sealed class FruP4CrystallizeTimeAi(string name = "NA priority / 7-1 Akh 
         var east = (state.East ? 1 : -1) * (leadEast ? front : back);
         return new Vector3(east * ReferenceScale, 0, -north * ReferenceScale);
     }
+
+    private static bool InGroupOne(PartyRole role)
+        => role is PartyRole.MainTank or PartyRole.RegenHealer or PartyRole.MeleeDpsA or PartyRole.PhysRangedDps;
+
+    private Vector3 TanksToTheWallHealersStayDpsInward(PartyRole role)
+    {
+        var crystalBesideGroupOne = state.Corner == CrystallizeCorner.NE;
+        var southwest = role switch
+        {
+            PartyRole.MainTank => new Vector3(-9.8f, 0, 16.2f),
+            PartyRole.OffTank => new Vector3(-16.2f, 0, 9.7f),
+            PartyRole.RegenHealer => crystalBesideGroupOne ? new Vector3(-7f, 0, 9.9f) : new Vector3(-5f, 0, 11.5f),
+            PartyRole.ShieldHealer => crystalBesideGroupOne ? new Vector3(-11.5f, 0, 5f) : new Vector3(-9.9f, 0, 7f),
+            PartyRole.MeleeDpsA => new Vector3(3.5f, 0, 2.2f),
+            PartyRole.PhysRangedDps => new Vector3(-1.6f, 0, 5.4f),
+            PartyRole.MeleeDpsB => new Vector3(-6.9f, 0, -0.5f),
+            _ => new Vector3(-1.2f, 0, -3.5f),
+        };
+        return state.Corner switch
+        {
+            CrystallizeCorner.SW => southwest,
+            CrystallizeCorner.NW => new Vector3(-southwest.Z, 0, southwest.X),
+            CrystallizeCorner.NE => -southwest,
+            _ => new Vector3(southwest.Z, 0, -southwest.X),
+        };
+    }
+
+    private static Vector3 LightPartyAkhMornSpot(PartyRole role) => new(InGroupOne(role) ? -5f : 5f, 0, 2.6f);
 
     private static Vector3 MornAfahSpot(PartyRole role) => Vector3.Zero;
 
@@ -260,6 +301,12 @@ public sealed class FruP4CrystallizeTimeAi(string name = "NA priority / 7-1 Akh 
                 players.All(p => Vector3.Distance(spot, p.Position) >= SpreadClearance)
                 && spreadSpots.All(s => s.Key == role || Vector3.Distance(spot, s.Value) >= SpreadClearance);
             if (spreadSpots.TryGetValue(role, out var current) && Clear(current)) continue;
+            if (lpdu && TanksToTheWallHealersStayDpsInward(role) is var own && Clear(own) && Vector3.Distance(own, FragmentPosition) >= FragmentClearance)
+            {
+                spreadSpots[role] = own;
+                bot.MoveTo(own, RunSpeed);
+                continue;
+            }
             var spot = SpreadCandidates.Where(Clear).OrderBy(c => Vector3.DistanceSquared(bot.Position, c)).Cast<Vector3?>().FirstOrDefault();
             if (spot is not { } chosen) continue;
             spreadSpots[role] = chosen;
