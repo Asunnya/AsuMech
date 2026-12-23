@@ -6,6 +6,7 @@ using AsuMech.Core.Game;
 using AsuMech.Core.Game.Ai;
 using AsuMech.Core.Game.Party;
 using AsuMech.Core.SimObjects;
+using AsuMech.Multiplayer;
 using AsuMech.Scenarios.Legacy;
 using FFXIVClientStructs.FFXIV.Client.Game;
 using FFXIVClientStructs.FFXIV.Client.Game.Object;
@@ -15,10 +16,11 @@ namespace AsuMech.Scenarios.Dsr.P4Eyes;
 
 // The eyes of Nidhogg, from their arrival to Steep in Rage. The eyes' HP is not simulated: the blue
 // (west) eye goes down on a fixed time, so Steep in Rage only ever comes from the red one.
-public sealed class DsrP4EyesScenario : IScenario
+public sealed class DsrP4EyesScenario : IMultiplayerReplayable
 {
     public string Name => "The Eyes";
     public IPhase Phase => DsrZone.Eyes;
+    public bool SupportsMultiplayer => true;
 
     public IReadOnlyList<IScenarioAi> AiStrats => [new DsrP4EyesAi(), new DsrP4EyesAi(DsrStrat.Oce), new DsrP4EyesAi(DsrStrat.Lpdu)];
 
@@ -480,6 +482,25 @@ public sealed class DsrP4EyesScenario : IScenario
     private static float RotationTowards(Vector3 from, Vector3 to) => MathF.Atan2(to.X - from.X, to.Z - from.Z);
 
     public static float FlatDistance(Vector3 a, Vector3 b) => Vector2.Distance(new Vector2(a.X, a.Z), new Vector2(b.X, b.Z));
+
+    public MpMessage? BuildReplayStateMessage() => state is null ? null : new DsrP4EyesAiReplayStateMessage();
+
+    public byte[]? BuildSpawnTemplate(uint baseId, uint nameId, uint maxHp) => DsrNpcSpawn.Build(baseId, nameId, maxHp);
+
+    public object? StartReplay(MpMessage message, int aiIndex, PartyRole myRole, SimWorld replayWorld)
+    {
+        if (message is not DsrP4EyesAiReplayStateMessage || aiIndex < 0 || aiIndex >= AiStrats.Count) return null;
+        var shadowState = DsrP4EyesState.FromNetworkReplay();
+        ((IScenarioAi<DsrP4EyesState>)AiStrats[aiIndex]).Run(shadowState, replayWorld);
+        return shadowState;
+    }
+
+    public MpMessage? BuildMidRunUpdateMessage() => state?.LivePlan.TakeUpdate();
+
+    public void ApplyMidRunUpdate(object shadowState, MpMessage message)
+    {
+        if (shadowState is DsrP4EyesState shadow && message is LivePlanUpdateMessage update) shadow.LivePlan.Apply(update, Plugin.Game.World, jitter: 0f);
+    }
 }
 
 // The orbs swell in steps; each step's hitbox radius by seconds since they appeared.

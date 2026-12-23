@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using AsuMech.Core.Game.Party;
+using AsuMech.Multiplayer;
 
 namespace AsuMech.Scenarios.Dsr.P4Eyes;
 
@@ -18,6 +19,7 @@ public sealed class DsrP4EyesState
     public HashSet<PartyRole> Red { get; } = [];
     // Who each Mirage Dive hit; filled as the dives land.
     public List<PartyRole>[] DiveTargets { get; } = [[], [], [], []];
+    public LivePlan LivePlan { get; private init; } = LivePlan.Own();
 
     public DsrP4EyesState(Rng rng, DsrP4EyesStateOverrides? overrides = null)
     {
@@ -34,6 +36,16 @@ public sealed class DsrP4EyesState
         }
         DivePicks = overrides.DivePicks ?? picks;
     }
+
+    // A peer's shadow (see IMultiplayerReplayable): only the LivePlan's steps read the fight.
+    private DsrP4EyesState()
+    {
+        FirstRed = [];
+        DivePicks = [];
+        LivePlan = LivePlan.FromHost();
+    }
+
+    public static DsrP4EyesState FromNetworkReplay() => new();
 
     public bool HoldsRed(PartyRole role) => Red.Contains(role);
 }

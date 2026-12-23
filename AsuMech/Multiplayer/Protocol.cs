@@ -91,6 +91,7 @@ namespace AsuMech.Multiplayer;
 [JsonDerivedType(typeof(DsrP1KnightsAiReplayStateMessage), "dsrP1KnightsAiReplayState")]
 [JsonDerivedType(typeof(DsrP2ThordanAiReplayStateMessage), "dsrP2ThordanAiReplayState")]
 [JsonDerivedType(typeof(DsrP3NidhoggAiReplayStateMessage), "dsrP3NidhoggAiReplayState")]
+[JsonDerivedType(typeof(DsrP4EyesAiReplayStateMessage), "dsrP4EyesAiReplayState")]
 [JsonDerivedType(typeof(TopP5DeltaBeyondDefenseUpdateMessage), "topP5DeltaBeyondDefenseUpdate")]
 [JsonDerivedType(typeof(TopP5OmegaHelloWorld2UpdateMessage), "topP5OmegaHelloWorld2Update")]
 [JsonDerivedType(typeof(FruP4CrystallizeTimeDragonPuddlesUpdateMessage), "fruP4CrystallizeTimeDragonPuddlesUpdate")]
@@ -388,6 +389,9 @@ public sealed record DsrP2ThordanAiReplayStateMessage(
 // where the dives' towers land follow in LivePlanUpdateMessage.
 public sealed record DsrP3NidhoggAiReplayStateMessage(
     int[] Lines, DiveArrow[] Arrows, bool[] LashFirst, int[] TowerSoakers) : MpMessage, IScenarioReplayStateMessage;
+
+// DsrP4EyesAi reads no roll: who holds which tether and who was dived, it reads off the fight.
+public sealed record DsrP4EyesAiReplayStateMessage : MpMessage, IScenarioReplayStateMessage;
 
 // InFirst is TopP6WaveCannon2Ai's entire read set.
 public sealed record TopP6WaveCannon2AiReplayStateMessage(bool InFirst) : MpMessage, IScenarioReplayStateMessage;
