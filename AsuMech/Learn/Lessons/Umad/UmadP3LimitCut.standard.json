@@ -20,22 +20,10 @@
       },
       "title": "Stack at bosses",
       "cue": "Tailwind on another player",
-      "rule": "Depends on BossSpot: 3 → at 2; 1 → at 3; 7 → at 4; 5 → at 1.",
+      "rule": "Stack with the party about 6m from the centre, toward the wind crystal. The main tank holds Chaos there, a step further out.",
       "roles": {
         "OffTank": {
-          "rule": "Depends on BossSpot: 3 → near 2 (NE 9m); 1 → near 3 (SE 9m); 7 → near 4 (SW 9m); 5 → near 1 (NW 9m)."
-        },
-        "RegenHealer": {
-          "rule": "Depends on BossSpot: 3 → near 2 (NE 6m); 1 → near 3 (SE 6m); 7 → near 4 (SW 6m); 5 → near 1 (NW 6m)."
-        },
-        "ShieldHealer": {
-          "rule": "Depends on BossSpot: 3 → near 2 (NE 6m); 1 → near 3 (SE 6m); 7 → near 4 (SW 6m); 5 → near 1 (NW 6m)."
-        },
-        "MeleeDpsA": {
-          "rule": "Depends on BossSpot: 3 → near 2 (NE 7m); 1 → near 3 (SE 7m); 7 → near 4 (SW 7m); 5 → near 1 (NW 7m)."
-        },
-        "CasterDps": {
-          "rule": "Depends on BossSpot: 3 → near 2 (NE 7m); 1 → near 3 (SE 7m); 7 → near 4 (SW 7m); 5 → near 1 (NW 7m)."
+          "rule": "Hold Exdeath about 9m from the centre, toward the wind crystal, a step to the left of the main tank as you look out from the centre."
         }
       },
       "tolerance": 2,
@@ -49,7 +37,7 @@
       },
       "title": "Bait out",
       "cue": "Headwind on you",
-      "rule": "Depends on BossSpot: 3 → SW wall; 1 → NW wall; 7 → NE wall; 5 → SE wall.",
+      "rule": "The player baiting Umbra Smash (the physical ranged, unless you chose someone else) runs to the wall opposite the wind crystal, to be the farthest from Chaos.",
       "tolerance": 2,
       "skip": false
     },
@@ -61,7 +49,7 @@
       },
       "title": "Tanks into stack",
       "cue": "Vacuum Wave cast starts",
-      "rule": "Depends on BossSpot: 3 → near 2 (NE 6m); 1 → near 3 (SE 6m); 7 → near 4 (SW 6m); 5 → near 1 (NW 6m).",
+      "rule": "Tanks step in from the bosses to the party's stack, about 6m from the centre toward the wind crystal.",
       "tolerance": 2,
       "skip": false
     },
@@ -73,7 +61,7 @@
       },
       "title": "Bait back",
       "cue": "Vacuum Wave cast starts",
-      "rule": "Depends on BossSpot: 3 → at 2; 1 → at 3; 7 → at 4; 5 → at 1.",
+      "rule": "Umbra Smash is locked to where you stood when its cast started, so run straight back to the party's stack, toward the wind crystal.",
       "tolerance": 2,
       "skip": false
     },
@@ -85,24 +73,7 @@
       },
       "title": "Stack for cyclones",
       "cue": "Ultima Blaster resolves",
-      "rule": "Depends on BossSpot: 3 → near 4 (SW 5m); 1 → near 1 (NW 5m); 7 → near 2 (NE 5m); 5 → near 3 (SE 5m).",
-      "roles": {
-        "MainTank": {
-          "rule": "Depends on BossSpot: 3 → SW 4m; 1 → NW 4m; 7 → NE 4m; 5 → SE 4m."
-        },
-        "OffTank": {
-          "rule": "Depends on BossSpot: 3 → SW 4m; 1 → NW 4m; 7 → NE 4m; 5 → E 4m."
-        },
-        "RegenHealer": {
-          "rule": "Depends on BossSpot: 3 → SW 4m; 1 → NW 4m; 7 → N 4m; 5 → E 4m."
-        },
-        "PhysRangedDps": {
-          "rule": "Depends on BossSpot: 3 → near 4 (SW 6m); 1 → near 1 (NW 6m); 7 → near 2 (NE 6m); 5 → near 3 (SE 6m)."
-        },
-        "CasterDps": {
-          "rule": "Depends on BossSpot: 3 → near 4 (SW 6m); 1 → near 1 (NW 6m); 7 → near 2 (NE 6m); 5 → near 3 (SE 6m)."
-        }
-      },
+      "rule": "Everyone stacks about 5m past the centre, on the side opposite Exdeath and the wind crystal.",
       "tolerance": 2,
       "skip": false
     },
@@ -129,7 +100,7 @@
           "rule": "Find the clone that charges on your number and stand at the wall straight across from it, half a spot further along the way the charges walk."
         },
         "PhysRangedDps": {
-          "rule": "Depends on Clockwise and Winds has (PhysRangedDps,Headwind): true & yes → N wall; false & no → NE wall; false & yes → N wall; true & no → E wall."
+          "rule": "Find the clone that charges on your number and stand at the wall straight across from it, half a spot further along the way the charges walk."
         },
         "CasterDps": {
           "rule": "Find the clone that charges on your number and stand at the wall straight across from it, half a spot further along the way the charges walk."
@@ -146,19 +117,10 @@
       },
       "title": "Clear for thunder",
       "cue": "Ultima Blaster resolves",
-      "rule": "Depends on BossSpot: 3 → near 4 (SW 6m); 1 → near 1 (NW 6m); 7 → near 2 (NE 6m); 5 → near 3 (SE 6m).",
+      "rule": "The tank taking Thunder III stays on Exdeath. The party stacks about 6m past the centre, opposite the corner where the wind crystal was, and keeps at least 10m from Exdeath so the hit goes to the tank.",
       "roles": {
         "OffTank": {
-          "rule": "Depends on BossSpot: 3 → near 2 (NE 11m); 1 → near 3 (SE 11m); 7 → near 4 (SW 11m); 5 → near 1 (NW 11m)."
-        },
-        "RegenHealer": {
-          "rule": "Depends on BossSpot: 3 → SW 4m; 1 → NW 4m; 7 → NE 4m; 5 → SE 4m."
-        },
-        "PhysRangedDps": {
-          "rule": "Depends on BossSpot: 3 → near 4 (SW 7m); 1 → near 1 (NW 7m); 7 → near 2 (NE 7m); 5 → near 3 (SE 7m)."
-        },
-        "CasterDps": {
-          "rule": "Depends on BossSpot: 3 → at 4; 1 → at 1; 7 → at 2; 5 → at 3."
+          "rule": "When the main tank takes Thunder III, wait about 11m from the centre toward the corner where the wind crystal was, at least 10m from Exdeath. If you take the first hit, stay on Exdeath instead."
         }
       },
       "tolerance": 2,
@@ -172,22 +134,10 @@
       },
       "title": "Stack at bosses",
       "cue": "Epic Hero on you",
-      "rule": "Depends on BossSpot: 3 → at 2; 1 → at 3; 7 → at 4; 5 → at 1.",
+      "rule": "Stack with the party about 6m from the centre, toward the corner where the wind crystal was. The main tank holds Chaos there, a step further out.",
       "roles": {
         "OffTank": {
-          "rule": "Depends on BossSpot: 3 → near 2 (NE 9m); 1 → near 3 (SE 9m); 7 → near 4 (SW 9m); 5 → near 1 (NW 9m)."
-        },
-        "RegenHealer": {
-          "rule": "Depends on BossSpot: 3 → near 2 (NE 6m); 1 → near 3 (SE 6m); 7 → near 4 (SW 6m); 5 → near 1 (NW 6m)."
-        },
-        "ShieldHealer": {
-          "rule": "Depends on BossSpot: 3 → near 2 (NE 6m); 1 → near 3 (SE 6m); 7 → near 4 (SW 6m); 5 → near 1 (NW 6m)."
-        },
-        "MeleeDpsA": {
-          "rule": "Depends on BossSpot: 3 → near 2 (NE 7m); 1 → near 3 (SE 7m); 7 → near 4 (SW 7m); 5 → near 1 (NW 7m)."
-        },
-        "CasterDps": {
-          "rule": "Depends on BossSpot: 3 → near 2 (NE 7m); 1 → near 3 (SE 7m); 7 → near 4 (SW 7m); 5 → near 1 (NW 7m)."
+          "rule": "Hold Exdeath about 9m from the centre, toward the corner where the wind crystal was, a step to the left of the main tank as you look out from the centre."
         }
       },
       "tolerance": 2,

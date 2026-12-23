@@ -52,25 +52,25 @@
       },
       "title": "After Cosmo Arrow resolves",
       "cue": "Cosmo Arrow resolves",
-      "rule": "Depends on InFirst: false → at 1; true → NE 6m.",
+      "rule": "Middle cross first: once it hits, step in to about 6m from the centre on waymark 1's diagonal. Outer lines first: once they hit, step just outside waymark 1. Either way you stand on ground that was just hit.",
       "roles": {
         "OffTank": {
-          "rule": "Depends on InFirst: false → at 3; true → SW 6m."
+          "rule": "Middle cross first: once it hits, step in to about 6m from the centre on waymark 3's diagonal. Outer lines first: once they hit, step just outside waymark 3. Either way you stand on ground that was just hit."
         },
         "RegenHealer": {
-          "rule": "Depends on InFirst: false → at 4; true → NW 6m."
+          "rule": "Middle cross first: once it hits, step in to about 6m from the centre on waymark 4's diagonal. Outer lines first: once they hit, step just outside waymark 4. Either way you stand on ground that was just hit."
         },
         "ShieldHealer": {
-          "rule": "Depends on InFirst: false → at 2; true → SE 6m."
+          "rule": "Middle cross first: once it hits, step in to about 6m from the centre on waymark 2's diagonal. Outer lines first: once they hit, step just outside waymark 2. Either way you stand on ground that was just hit."
         },
         "MeleeDpsA": {
-          "rule": "Depends on InFirst: false → at 3; true → SW 6m."
+          "rule": "Middle cross first: once it hits, step in to about 6m from the centre on waymark 3's diagonal. Outer lines first: once they hit, step just outside waymark 3. Either way you stand on ground that was just hit."
         },
         "MeleeDpsB": {
-          "rule": "Depends on InFirst: false → at 2; true → SE 6m."
+          "rule": "Middle cross first: once it hits, step in to about 6m from the centre on waymark 2's diagonal. Outer lines first: once they hit, step just outside waymark 2. Either way you stand on ground that was just hit."
         },
         "CasterDps": {
-          "rule": "Depends on InFirst: false → at 4; true → NW 6m."
+          "rule": "Middle cross first: once it hits, step in to about 6m from the centre on waymark 4's diagonal. Outer lines first: once they hit, step just outside waymark 4. Either way you stand on ground that was just hit."
         }
       },
       "tolerance": 2,

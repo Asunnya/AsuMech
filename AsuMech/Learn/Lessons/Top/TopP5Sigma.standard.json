@@ -75,7 +75,7 @@
       "rule": "Come in to 4m from the centre on your Wave Cannon clock spot.",
       "roles": {
         "MeleeDpsA": {
-          "rule": "Depends on TowerNorthFlipped and SpinnerRotation: false \u0026 CounterClockwise \u2192 E 4m; true \u0026 CounterClockwise \u2192 S 4m; true \u0026 Clockwise \u2192 NW 4m; false \u0026 Clockwise \u2192 NW 4m."
+          "rule": "Come in to 4m from the centre on your Wave Cannon clock spot."
         },
         "MeleeDpsB": {
           "rule": "Come in to 4m from the centre on your Wave Cannon clock spot."
@@ -110,7 +110,7 @@
       "rule": "The knockback throws you out to your tower: two players on each pair tower, one on each solo tower, set by your clock spot.",
       "roles": {
         "OffTank": {
-          "rule": "Depends on TowerNorthFlipped and SpinnerRotation: false \u0026 CounterClockwise \u2192 SE wall; true \u0026 CounterClockwise \u2192 NE wall; true \u0026 Clockwise \u2192 NE wall; false \u0026 Clockwise \u2192 W wall."
+          "rule": "The knockback throws you out to your tower: two players on each pair tower, one on each solo tower, set by your clock spot."
         },
         "MeleeDpsA": {
           "rule": "The knockback throws you out to your tower: two players on each pair tower, one on each solo tower, set by your clock spot."
