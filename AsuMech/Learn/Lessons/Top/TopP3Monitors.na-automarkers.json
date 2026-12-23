@@ -18,26 +18,9 @@
         "time": 1.3,
         "line": 49
       },
-      "title": "Conga west of Omega",
+      "title": "Line up west of Omega",
       "cue": "Debuggers land",
-      "rule": "Line up north to south on the west side, 13m out: H1, caster, D1, MT, OT, D2, ranged, H2. Your place in the line decides your spot once the monitors are known.",
-      "roles": {
-        "RegenHealer": {
-          "rule": "Stand near waymark 4, the north-west wall."
-        },
-        "ShieldHealer": {
-          "rule": "Stand near waymark 3, the south-west wall."
-        },
-        "MeleeDpsB": {
-          "rule": "Go to 13m west of the centre."
-        },
-        "PhysRangedDps": {
-          "rule": "Go to 15m south-west of the centre."
-        },
-        "CasterDps": {
-          "rule": "Go to 15m north-west of the centre."
-        }
-      },
+      "rule": "Line up north to south west of Omega: H1, R2, M1, MT, OT, M2, R1, H2. Your place in the line decides your spot once the monitors are known.",
       "tolerance": 1.5,
       "skip": false
     },
@@ -48,9 +31,9 @@
         "to": 12.991281,
         "line": 73
       },
-      "title": "Head for your layout spot",
-      "cue": "Omega starts Oversampled Wave Cannon",
-      "rule": "Monitor players go to the side Omega's cannon covers (east for the right-hand cast, west for the left): first in line to the north corner, second to the south corner, third south on the far side. Everyone else spreads on the other side in line order: north, north corner, two along the wall, south.",
+      "title": "Go to the spot of your marker",
+      "cue": "Oversampled Wave Cannon: markers appear, Omega shows its side",
+      "rule": "Omega's cannon side is east or west, the side its lit screen shows. Bind 1 takes the north corner of the cannon side, Bind 2 the south corner, Bind 3 the south corner of the other side. Attack 1 to 5 spread on that other side, north to south: north wall, north corner, two along the wall, south wall.",
       "tolerance": 2.5,
       "skip": false
     },
@@ -61,9 +44,9 @@
         "to": 16.698147,
         "line": 74
       },
-      "title": "Settle on your spot",
+      "title": "Monitors: turn your lit side",
       "cue": "Oversampled Wave Cannon is about to go off",
-      "rule": "Finish the last steps onto your spot. Monitors face so their beam points away from the party.",
+      "rule": "Bind 1, 2 and 3 turn on the spot so the side their screen lights up covers two players: the first hits north, the second south, the third the wall away from Omega's cannon. Everyone else stands still.",
       "tolerance": 2.0,
       "skip": false
     },
@@ -73,14 +56,14 @@
         "time": 21.099998,
         "line": 57
       },
-      "title": "Main tank returns to Omega",
+      "title": "Main tank picks Omega up",
       "cue": "Oversampled Wave Cannon resolves",
-      "rule": "Everyone else holds.",
+      "rule": "Hold your spot while the main tank picks Omega up.",
       "tolerance": 2.0,
       "skip": false,
       "roles": {
         "MainTank": {
-          "rule": "Run back next to Omega, just north-west of the middle, to pick it up."
+          "rule": "Run back to Omega, 11m north of the middle, and pick it up."
         }
       }
     },
@@ -92,12 +75,12 @@
       },
       "title": "Main tank pulls Omega north",
       "cue": "Omega is picked up",
-      "rule": "Everyone else holds.",
+      "rule": "Hold your spot while the main tank picks Omega up.",
       "tolerance": 2.0,
       "skip": false,
       "roles": {
         "MainTank": {
-          "rule": "Drag Omega north onto A."
+          "rule": "Drag Omega north, to the wall behind waymark A."
         }
       }
     }
@@ -105,20 +88,29 @@
   "toolbox": {
     "planId": "243183080764761+stgy-5b80c73a",
     "roleMap": {
-      "OffTank": "tank1",
-      "MainTank": "tank2",
+      "MainTank": "tank1",
+      "OffTank": "tank2",
+      "RegenHealer": "dps3",
       "ShieldHealer": "healer1",
-      "PhysRangedDps": "healer2",
-      "RegenHealer": "dps1",
-      "CasterDps": "dps2",
-      "MeleeDpsB": "dps3",
-      "MeleeDpsA": "dps4"
+      "MeleeDpsA": "dps4",
+      "MeleeDpsB": "dps2",
+      "PhysRangedDps": "dps1",
+      "CasterDps": "healer2"
     },
     "steps": {
-      "TopP3MonitorsAi@12.02-12.99": 16
+      "TopP3MonitorsAi@1.3": 28,
+      "TopP3MonitorsAi@12.02-12.99": 36,
+      "TopP3MonitorsAi@12.02-12.99|BossSide=Left": 33,
+      "TopP3MonitorsAi@15.81-16.7": 34,
+      "TopP3MonitorsAi@15.81-16.7|BossSide=Left": 33
     },
     "exampleSeed": 1,
-    "residual": 2.221884
+    "example": {
+      "BossSide": "Right",
+      "Monitor": "[(MainTank,true),(MeleeDpsB,true),(CasterDps,true)]"
+    },
+    "residual": 3.5,
+    "pages": [28, 30, 31, 32, 33, 34, 36]
   },
   "draft": true
 }

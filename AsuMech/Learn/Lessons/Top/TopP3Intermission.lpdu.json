@@ -14,9 +14,9 @@
         "time": 0.8,
         "line": 135
       },
-      "title": "Conga line south",
-      "cue": "Omega-F appears",
-      "rule": "Line up 11m south of the middle, west to east: R1, M1, MT, H1, H2, OT, M2, R2. Your place in the line decides your home spot once the debuffs come.",
+      "title": "Line up south",
+      "cue": "Omega-F and Omega-M fall",
+      "rule": "Line up shoulder to shoulder south of the middle, west to east: R1, M1, MT, H1, H2, OT, M2, R2. Your place in the line decides your spot on the wall once the debuffs come.",
       "tolerance": 1.5,
       "skip": false
     },
@@ -26,9 +26,9 @@
         "time": 10.900001,
         "line": 143
       },
-      "title": "Sort out of the line",
+      "title": "Step out of the line by debuff",
       "cue": "Sniper Cannon debuffs land",
-      "rule": "Spreads step 2.5m south out of the line, stacks step 2.5m north, unmarked stay put; this keeps the two groups from crossing.",
+      "rule": "Spreads (Sniper Cannon) step back south out of the line, stacks (High-powered Sniper Cannon) step forward north, no debuff stays put and follows their stack. That way the two groups never cross.",
       "tolerance": 1.5,
       "skip": false
     },
@@ -39,9 +39,9 @@
         "to": 13.292136,
         "line": 70
       },
-      "title": "Go to your home on the wall",
+      "title": "Go to your spot on the wall",
       "cue": "Wave Repeater starts",
-      "rule": "Leave the line for your home on the wall. Spreads, in line order from the west: west, south-south-west, south-south-east, east. Stack and unmarked pair up in line order: the first pair north-north-west, the second north-north-east, passing beside the middle on their own side.",
+      "rule": "Go to your spot on the wall. Spreads, counted from the west: 1 west, 2 south-south-west, 3 south-south-east, 4 east. Stacks and players without a debuff go north in pairs: the first of each north-north-west, the second of each north-north-east, each passing the middle on their own side.",
       "tolerance": 2.5,
       "skip": false
     },
@@ -52,9 +52,9 @@
         "to": 18.048538,
         "line": 71
       },
-      "title": "Hug the edge of the first hand",
+      "title": "Slide clear of the first hand",
       "cue": "The first Wave Repeater ring goes off",
-      "rule": "Slide along the wall away from the nearest hand until you are clear of its cleave, about 38 degrees off the hand.",
+      "rule": "Slide along the wall away from the hand nearest you, until you stand just outside the circle it is about to hit.",
       "tolerance": 2.5,
       "skip": false
     },
@@ -64,9 +64,9 @@
         "time": 19.8,
         "line": 72
       },
-      "title": "Duck under the outer ring",
+      "title": "Step in, the outer ring comes",
       "cue": "The next Wave Repeater ring is coming",
-      "rule": "Step in to about 15m so the outer repeater ring passes over you, staying on the same bearing.",
+      "rule": "Step in to about 15m on the same line, so you stand on the ground the last ring just hit while the outer one goes off.",
       "tolerance": 2.0,
       "skip": false
     },
@@ -78,7 +78,7 @@
       },
       "title": "Back to the wall",
       "cue": "The repeater ring has passed",
-      "rule": "Step straight back out to the wall on the same bearing to dodge the inner rings.",
+      "rule": "Step straight back out to the wall on the same line and wait for the first hands to slam.",
       "tolerance": 2.0,
       "skip": false
     },
@@ -88,9 +88,9 @@
         "time": 27.599998,
         "line": 74
       },
-      "title": "Tuck into the hand that already hit",
-      "cue": "Colossal Blow from the first hands resolves",
-      "rule": "Move toward the hand that just went off and tuck in about 14 degrees inside it, 16m out; that side is safe from the second set of hands.",
+      "title": "Dodge into the first hand",
+      "cue": "Colossal Blow from the first hands goes off",
+      "rule": "Move into the circle the first hand just hit, near its edge and about 16m out. The second set of hands can't reach you there, and the snipes stay apart from each other.",
       "tolerance": 2.0,
       "skip": false
     },
@@ -120,9 +120,17 @@
       "PhysRangedDps": "dps3",
       "CasterDps": "dps4"
     },
-    "steps": {},
+    "steps": {
+      "TopP3IntermissionAi@0.8": 0,
+      "TopP3IntermissionAi@10.9": 1,
+      "TopP3IntermissionAi@11.42-13.29": 2
+    },
     "exampleSeed": 1,
-    "residual": 0
+    "example": {
+      "Debuff": "[(MainTank,Stack),(OffTank,None),(RegenHealer,Spread),(ShieldHealer,Stack),(MeleeDpsA,Spread),(MeleeDpsB,Spread),(PhysRangedDps,None),(CasterDps,Spread)]"
+    },
+    "residual": 9.1,
+    "pages": [0, 1, 2]
   },
   "draft": true
 }
