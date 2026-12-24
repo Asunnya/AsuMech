@@ -32,7 +32,7 @@
       },
       "title": "10s fires spread out",
       "cue": "Gaia casts Speed: yellow and purple tethers on the hourglasses",
-      "rule": "North is relative: the plain hourglass between the two yellow-tethered ones, with the purple ones east and west. With a 10s Dark Fire, run out past your hourglass (support north, DPS south-west and south-east, R2 > R1 > M1 > M2 taking south-west); everyone else, Dark Blizzard included, stays stacked in the middle for Unholy Darkness.",
+      "rule": "North is relative: the plain hourglass between the two yellow-tethered ones, with the purple ones east and west. With a 10s Dark Fire, run out past your hourglass (support north, DPS south-west and south-east, R2 > R1 > M1 > M2 taking south-west); everyone else, Dark Blizzard included, stays stacked in the middle for Unholy Darkness. The drawing uses another priority for west and east.",
       "tolerance": 2.5,
       "skip": false
     },
