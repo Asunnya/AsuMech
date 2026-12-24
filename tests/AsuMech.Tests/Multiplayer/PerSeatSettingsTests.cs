@@ -62,12 +62,18 @@ public class PerSeatSettingsTests
     public void APeerShowsWhatTheHostGaveItsSeat(Type scenarioType, double at, Action<object, bool> set, (ushort Status, float? Left)[] expected)
     {
         Dictionary<ushort, float>? shown = null;
+        var fightTime = 0f;
         var run = MultiplayerRun.Play(scenarioType, 0, 1, new PlayerSeat(Host), [new PlayerSeat(Peer)],
             configure: client =>
             {
                 if (client.IsHost) set(client.Game.Catalog.Scenarios.Single(s => s.GetType() == scenarioType).SettingsOverrides!, false);
             },
-            inputs: [(at, 1, peer => shown = Shown(peer.Fake.BattleCharas.Player))]);
+            // A tab opens partway into its phase, so the moment is one of the fight's clock, which the host keeps.
+            beforeFrame: client =>
+            {
+                if (client.IsHost) fightTime = client.Game.ActiveScenario is null ? 0f : client.Game.Events.Elapsed;
+                else if (shown is null && fightTime >= at) shown = Shown(client.Fake.BattleCharas.Player);
+            });
         Assert.That(run.Failure, Is.Null);
         AssertShows(shown, expected);
     }
