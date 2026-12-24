@@ -16,7 +16,8 @@ namespace AsuMech.Tests;
 //   31.37 House of Light from the blue mirror, 31.45 from the Usurper, each at its four nearest.
 //   41.42 the reds' House of Light: the healers and ranged at N, tanks and melee at E, each lined up
 //         left to right facing out (H1 R1 R2 H2 at N, R1 at (-1.41,-18.31); T1 M1 M2 T2 at E).
-//   46.84 Banish pairs: MT+R (-5.1,-5.1), OT+C (5.1,-5.1), RH+M1 (-5.1,5.1), SH+M2 (5.1,5.1).
+//   46.84 Banish pairs, between the reds: MT+M1 (13.1,-5.3), OT+M2 (13.1,3.9), SH+C (5.3,-13.1),
+//         RH+R (-3.9,-13.1).
 public class FruP2MirrorMirrorScenarioTests
 {
     private static NegativeRun<FruP2MirrorMirrorScenario> MirrorMirror(PartyRole player, Action<FruP2MirrorMirrorStateOverrides>? tweak = null)
@@ -70,12 +71,12 @@ public class FruP2MirrorMirrorScenarioTests
     [Test]
     public void BanishPairLeftAloneDies()
         => MirrorMirror(MainTank)
-            .TeleportAt(46.5f, to: new(10, 10))
+            .TeleportAt(46.5f, to: new(0, 10))
             .ShouldKill(ActionId.BanishPairs, MainTank);
 
     [Test]
     public void BanishSpreadsOverlappingDie()
         => MirrorMirror(MainTank, o => o.Pairs = false)
-            .TeleportAt(46.5f, to: new(7.63f, -0.1f))
+            .TeleportAt(46.5f, to: new(17.8f, 3.4f))
             .ShouldKill(ActionId.BanishSpread, MainTank, OffTank);
 }

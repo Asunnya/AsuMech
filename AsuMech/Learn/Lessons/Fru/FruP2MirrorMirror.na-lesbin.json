@@ -7,7 +7,7 @@
       "url": "https://tinyurl.com/lesbin-p2"
     },
     {
-      "label": "Materia Raiding Mirror, Mirror raidplan (red mirror page matches; its kick sides and Banish layout differ)",
+      "label": "Materia Raiding Mirror, Mirror raidplan (red mirror and Banish pages match; its Hallowed Ray stack and first kick spots differ)",
       "url": "https://raidplan.io/plan/gFwpXMjpVgxgcnpi"
     }
   ],
@@ -116,33 +116,33 @@
         "time": 42.3,
         "line": 31
       },
-      "title": "Banish spreads or pairs",
+      "title": "Banish between the red mirrors",
       "cue": "Banish III cast starts",
-      "rule": "Spread (Banish III): take your clock spot about 7.5m out: MT north, OT east, H1 west, H2 south, M1 south-west, M2 south-east, R1 north-west, R2 north-east. Pairs: DPS keep their intercard spot and each support joins one.",
+      "rule": "Stay in the half between the two red mirrors: tanks and melee toward theirs, healers and ranged toward theirs, in the same left to right order as at the mirror. Four orbs: spread, tanks and ranged out by the wall, melee and healers nearer the centre. One orb: pairs, MT with M1, OT with M2, H1 with R1, H2 with R2.",
       "roles": {
         "MainTank": {
-          "rule": "Spread: north, by waymark A. Pairs: join R1 north-west, by waymark 1."
+          "rule": "Four orbs: out by the wall on the melee side, left of OT as you face out. One orb: with M1."
         },
         "OffTank": {
-          "rule": "Spread: east, by waymark B. Pairs: join R2 north-east, by waymark 2."
+          "rule": "Four orbs: out by the wall on the melee side, right of MT as you face out. One orb: with M2."
         },
         "RegenHealer": {
-          "rule": "Spread: west, by waymark D. Pairs: join M1 south-west, by waymark 4."
+          "rule": "Four orbs: nearer the centre on the ranged side, left of H2 as you face out. One orb: with R1."
         },
         "ShieldHealer": {
-          "rule": "Spread: south, by waymark C. Pairs: join M2 south-east, by waymark 3."
+          "rule": "Four orbs: nearer the centre on the ranged side, right of H1 as you face out. One orb: with R2."
         },
         "MeleeDpsA": {
-          "rule": "South-west, by waymark 4."
+          "rule": "Four orbs: nearer the centre on the melee side, left of M2 as you face out. One orb: with MT."
         },
         "MeleeDpsB": {
-          "rule": "South-east, by waymark 3."
+          "rule": "Four orbs: nearer the centre on the melee side, right of M1 as you face out. One orb: with OT."
         },
         "PhysRangedDps": {
-          "rule": "North-west, by waymark 1."
+          "rule": "Four orbs: out by the wall on the ranged side, left of R2 as you face out. One orb: with H1."
         },
         "CasterDps": {
-          "rule": "North-east, by waymark 2."
+          "rule": "Four orbs: out by the wall on the ranged side, right of R1 as you face out. One orb: with H2."
         }
       },
       "tolerance": 2,
@@ -162,7 +162,9 @@
       "CasterDps": "dps4"
     },
     "steps": {
-      "FruP2MirrorMirrorAi@32.3": 4
+      "FruP2MirrorMirrorAi@32.3": 4,
+      "FruP2MirrorMirrorAi@42.3": 6,
+      "FruP2MirrorMirrorAi@42.3|Pairs=true": 7
     },
     "exampleSeed": 1,
     "example": {
