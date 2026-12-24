@@ -67,7 +67,7 @@
       },
       "title": "Rotate after each pair",
       "cue": "Mortal Slayer hits",
-      "rule": "After each pair lands, whoever just baited (Poison Resistance Down II) moves back south and out, toward the wall on their side, and the owners of the next pair step up to the bait spots in front of the boss. Everyone else keeps waiting off the centre on their side.",
+      "rule": "After each pair lands, whoever just baited (Poison Resistance Down II) goes to the north corner on their side, behind the bait spots, and the owners of the next pair step up to the bait spots in front of the boss. Everyone else keeps waiting off the centre on their side.",
       "tolerance": 2.5,
       "skip": false
     },
