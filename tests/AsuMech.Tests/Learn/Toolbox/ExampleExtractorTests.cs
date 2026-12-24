@@ -35,7 +35,7 @@ public class ExampleExtractorTests
         // The hand-written example in the embedded lesson is what the extractor finds.
         foreach (var (key, value) in lesson.Toolbox.Example!)
             Assert.That(extraction.Example.GetValueOrDefault(key), Is.EqualTo(value), key);
-        Assert.That(extraction.Example["MesohighTargets"], Is.EqualTo("[OffTank,MeleeDpsA]"));
+        Assert.That(extraction.Example["MesohighTargets"], Is.EqualTo("[OffTank,CasterDps]"));
         Assert.That(extraction.Pins.Single(p => p.Property == "MesohighTargets").How, Does.StartWith("the buff icon changed on"));
         // Friction One draws the tank's buff again beside the two targets: three players, not two, so it stays out.
         Assert.That(extraction.Skipped, Has.Some.StartsWith("FrictionTargets"));
