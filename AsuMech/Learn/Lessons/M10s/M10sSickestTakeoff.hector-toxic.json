@@ -87,31 +87,31 @@
       },
       "title": "Alley-oop: protean clock",
       "cue": "The orbs have hit",
-      "rule": "Fixed clock spots 4m from the centre: tanks north and south, healers west and east, ranged on the north corners, melee on the south corners.",
+      "rule": "Clock spots 4m from Deep Blue, counted from where it faces (north here): main tank in front, off tank behind, healers on its flanks, ranged on the front corners, melee on the back corners.",
       "roles": {
         "MainTank": {
-          "rule": "Everyone takes a fixed clock spot 4m from the centre for the cones. Yours is north."
+          "rule": "Clock spots count from where Deep Blue faces, north here. Yours is north."
         },
         "OffTank": {
-          "rule": "Everyone takes a fixed clock spot 4m from the centre for the cones. Yours is south."
+          "rule": "Clock spots count from where Deep Blue faces, north here. Yours is south."
         },
         "RegenHealer": {
-          "rule": "Everyone takes a fixed clock spot 4m from the centre for the cones. Yours is west."
+          "rule": "Clock spots count from where Deep Blue faces, north here. Yours is west."
         },
         "ShieldHealer": {
-          "rule": "Everyone takes a fixed clock spot 4m from the centre for the cones. Yours is east."
+          "rule": "Clock spots count from where Deep Blue faces, north here. Yours is east."
         },
         "MeleeDpsA": {
-          "rule": "Everyone takes a fixed clock spot 4m from the centre for the cones. Yours is south-west."
+          "rule": "Clock spots count from where Deep Blue faces, north here. Yours is south-west."
         },
         "MeleeDpsB": {
-          "rule": "Everyone takes a fixed clock spot 4m from the centre for the cones. Yours is south-east."
+          "rule": "Clock spots count from where Deep Blue faces, north here. Yours is south-east."
         },
         "PhysRangedDps": {
-          "rule": "Everyone takes a fixed clock spot 4m from the centre for the cones. Yours is north-west."
+          "rule": "Clock spots count from where Deep Blue faces, north here. Yours is north-west."
         },
         "CasterDps": {
-          "rule": "Everyone takes a fixed clock spot 4m from the centre for the cones. Yours is north-east."
+          "rule": "Clock spots count from where Deep Blue faces, north here. Yours is north-east."
         }
       },
       "tolerance": 2,
