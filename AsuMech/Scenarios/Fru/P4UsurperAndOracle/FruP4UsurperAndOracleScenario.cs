@@ -267,8 +267,6 @@ public sealed class FruP4UsurperAndOracleScenario : ISectionedScenario, IMultipl
         At(FruP4Practice.CrystallizeTime, 90.07f, () => usurper?.Cast(Actions.CrystallizeTimeUsurper));
         At(FruP4Practice.CrystallizeTime, 90.07f, () => oracle?.Cast(Actions.CrystallizeTimeOracle));
         At(FruP4Practice.CrystallizeTime, 95.07f, () => OracleBattleTalk(0xF));
-        // Retail adds the hourglasses 0.03 to 0.2s before the debuffs; a script that reads the debuffs
-        // as they land (Splatoon) looks for the hourglasses then.
         At(FruP4Practice.CrystallizeTime, DebuffsAt - 0.1f, SpawnHourglasses);
         At(FruP4Practice.CrystallizeTime, DebuffsAt, AssignDebuffs);
         At(FruP4Practice.CrystallizeTime, 100.87f, () => usurper?.AddStatus(StatusId.UsurperReturnWaiting, 28.8f - 11.8f, sourceObject: WaveReturnSource(second: false)));

@@ -71,6 +71,27 @@ public sealed class FruP5PandoraAi : IScenarioAi<FruP5PandoraState>
         if (tank is ISimPartyMember member && actionOfJob(member.ClassJob) is var action and not 0) member.UseAction(action, target);
     }
 
+    private const float TanksSetUpBeforeTheFirstWing = 1.5f;
+    private const float TanksSetUpBeforeTheSecondWing = 0.5f;
+
+    private static readonly Vector3 UnderPandoraOnTheFirstTowersSide = new(0f, 0f, 1f);
+
+    private static bool IsTank(PartyRole role) => role is PartyRole.MainTank or PartyRole.OffTank;
+
+    private static Vector3 WaitByTheFirstTower(PartyRole role) => role switch
+    {
+        PartyRole.RegenHealer or PartyRole.ShieldHealer => new(((int)role - 3.5f) * 0.35f, 0f, 7f),
+        _ => BesideTheFirstTower(role),
+    };
+
+    private static Vector3 BesideTheFirstTower(PartyRole role) => role switch
+    {
+        PartyRole.MeleeDpsA => new(-3.5f, 0f, 9.5f),
+        PartyRole.PhysRangedDps => new(-3.8f, 0f, 9.7f),
+        PartyRole.MeleeDpsB => new(3.5f, 0f, 9.5f),
+        _ => new(3.8f, 0f, 9.7f),
+    };
+
     private static uint InvulnOf(byte job) => (JobId)job switch
     {
         JobId.Paladin => 30,
@@ -143,15 +164,16 @@ public sealed class FruP5PandoraAi : IScenarioAi<FruP5PandoraState>
         {
             state = stateParam;
             var ai = new AiManager(world);
-            ai.Move(state.CastAt + 0.7f, () => ByRole(StackUnderFirstTower), jitter: 0f, arrivalTime: state.CastAt + 7f);
-            ai.Move(state.CastAt + 8.7f, () => ByRole(role => state.Rotate(FirstWingSpot(role))), jitter: 0f, arrivalTime: state.TowerHitAt(0));
-            ai.Move(state.CastAt + 15.45f, () => ByRole(role => state.Rotate(SecondWingSpot(role))), jitter: 0f, arrivalTime: state.TowerHitAt(1));
+            ai.Move(state.CastAt + 0.7f, () => ByRole(role => IsTank(role) ? null : state.Rotate(WaitByTheFirstTower(role))), jitter: 0f, arrivalTime: state.CastAt + 7f);
+            ai.Move(state.CastAt + 0.7f, () => ByRole(role => IsTank(role) ? state.Rotate(UnderPandoraOnTheFirstTowersSide) : null), arrivalTime: state.CastAt + 7f);
+            ai.Move(state.CastAt + 8.7f, () => ByRole(role => IsTank(role) ? null : state.Rotate(FirstWingSpot(role))), jitter: 0f, arrivalTime: state.TowerHitAt(0));
+            ai.Move(state.CastAt + 8.7f, () => ByRole(role => IsTank(role) ? state.Rotate(FirstWingSpot(role)) : null), jitter: 0f, arrivalTime: state.TowerHitAt(0) - TanksSetUpBeforeTheFirstWing);
+            ai.Move(state.CastAt + 15.45f, () => ByRole(role => IsTank(role) ? null : state.Rotate(SecondWingSpot(role))), jitter: 0f, arrivalTime: state.TowerHitAt(1));
+            ai.Move(state.CastAt + 15.45f, () => ByRole(role => IsTank(role) ? state.Rotate(SecondWingSpot(role)) : null), jitter: 0f, arrivalTime: state.TowerHitAt(1) - TanksSetUpBeforeTheSecondWing);
             TanksSwapForTheSecondWing(state, world);
             TanksTakeTurnsOnTheInvuln(state, world);
             PolarizingStrikes.Run(state, ai);
         }
-
-        private Vector3? StackUnderFirstTower(PartyRole role) => state.Rotate(new Vector3(((int)role - 3.5f) * 0.35f, 0f, 7f));
 
         private Vector3 FirstWingSpot(PartyRole role) => role switch
         {
@@ -159,10 +181,7 @@ public sealed class FruP5PandoraAi : IScenarioAi<FruP5PandoraState>
             PartyRole.OffTank => state.DarkFirst ? new(0f, 0f, 1f) : new(10f, 0f, 10f),
             PartyRole.RegenHealer => new(-0.65f, 0f, layout.FirstTowerHealerDepth(state.DarkFirst)),
             PartyRole.ShieldHealer => new(0.65f, 0f, layout.FirstTowerHealerDepth(state.DarkFirst)),
-            PartyRole.MeleeDpsA => new(-3.5f, 0f, 9.5f),
-            PartyRole.PhysRangedDps => new(-3.8f, 0f, 9.7f),
-            PartyRole.MeleeDpsB => new(3.5f, 0f, 9.5f),
-            _ => new(3.8f, 0f, 9.7f),
+            _ => BesideTheFirstTower(role),
         };
 
         private Vector3 SecondWingSpot(PartyRole role) => role switch
@@ -211,15 +230,16 @@ public sealed class FruP5PandoraAi : IScenarioAi<FruP5PandoraState>
         {
             state = stateParam;
             var ai = new AiManager(world);
-            ai.Move(state.CastAt + 0.7f, () => ByRole(StackUnderFirstTower), jitter: 0f, arrivalTime: state.CastAt + 7f);
-            ai.Move(state.CastAt + 8.7f, () => ByRole(role => state.Rotate(FirstWingSpot(role))), jitter: 0f, arrivalTime: state.TowerHitAt(0));
-            ai.Move(state.CastAt + 15.45f, () => ByRole(role => state.Rotate(SecondWingSpot(role))), jitter: 0f, arrivalTime: state.TowerHitAt(1));
+            ai.Move(state.CastAt + 0.7f, () => ByRole(role => IsTank(role) ? null : state.Rotate(WaitByTheFirstTower(role))), jitter: 0f, arrivalTime: state.CastAt + 7f);
+            ai.Move(state.CastAt + 0.7f, () => ByRole(role => IsTank(role) ? state.Rotate(UnderPandoraOnTheFirstTowersSide) : null), arrivalTime: state.CastAt + 7f);
+            ai.Move(state.CastAt + 8.7f, () => ByRole(role => IsTank(role) ? null : state.Rotate(FirstWingSpot(role))), jitter: 0f, arrivalTime: state.TowerHitAt(0));
+            ai.Move(state.CastAt + 8.7f, () => ByRole(role => IsTank(role) ? state.Rotate(FirstWingSpot(role)) : null), jitter: 0f, arrivalTime: state.TowerHitAt(0) - TanksSetUpBeforeTheFirstWing);
+            ai.Move(state.CastAt + 15.45f, () => ByRole(role => IsTank(role) ? null : state.Rotate(SecondWingSpot(role))), jitter: 0f, arrivalTime: state.TowerHitAt(1));
+            ai.Move(state.CastAt + 15.45f, () => ByRole(role => IsTank(role) ? state.Rotate(SecondWingSpot(role)) : null), jitter: 0f, arrivalTime: state.TowerHitAt(1) - TanksSetUpBeforeTheSecondWing);
             TanksSwapForTheSecondWing(state, world);
             TanksTakeTurnsOnTheInvuln(state, world);
             PolarizingStrikes.Run(state, ai);
         }
-
-        private Vector3? StackUnderFirstTower(PartyRole role) => state.Rotate(new Vector3(((int)role - 3.5f) * 0.35f, 0f, 7f));
 
         private float FirstCleavedSide => state.DarkFirst ? 1f : -1f;
 
@@ -299,11 +319,14 @@ public sealed class FruP5PandoraAi : IScenarioAi<FruP5PandoraState>
 
     internal sealed class PandorasBox
     {
+        private const float CastBarSeconds = 12f;
+        private const float LimitBreakAtShareOfTheCastBar = 0.3f;
+
         public void Run(PartyRole limitBreakTank, SimWorld world)
         {
             var ai = new AiManager(world);
-            ai.Move(PandorasBoxAt - 1f, () => ByRole(StackBehindTheMainTank), jitter: 0f, arrivalTime: PandorasBoxAt + 4.5f);
-            world.Events.Add(PandorasBoxAt + 6.26f, () => TankLimitBreak(limitBreakTank, world));
+            ai.Move(PandorasBoxAt - 1f, () => ByRole(StackBehindTheMainTank), jitter: 0f, arrivalTime: PandorasBoxAt + 3f);
+            world.Events.Add(PandorasBoxAt + LimitBreakAtShareOfTheCastBar * CastBarSeconds, () => TankLimitBreak(limitBreakTank, world));
         }
 
         private static Vector3? StackBehindTheMainTank(PartyRole role) => role switch

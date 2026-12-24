@@ -44,6 +44,18 @@ public class FruP3WholePhaseTests
     }
 
     [Test]
+    public void TheHourglassesAreHiddenOnceUltimateRelativityIsOver()
+    {
+        const string hide = "flags=0x80004";
+        var hidden = Phase.Rows.Where(r => r.Kind == "map_effect" && r.Id >= MapEffect.RelativityFirstHourglass && r.Id < MapEffect.RelativityFirstHourglass + 8 && (r.Raw.GetValueOrDefault("detail") ?? "").EndsWith(hide, StringComparison.OrdinalIgnoreCase)).ToList();
+        Assert.Multiple(() =>
+        {
+            Assert.That(hidden, Has.Count.EqualTo(8), Phase.Describe(r => r.Kind == "map_effect"));
+            Assert.That(hidden.Select(r => r.At - Phase.PartStarts[0]), Is.All.EqualTo(96.15f).Within(0.15f));
+        });
+    }
+
+    [Test]
     public void ThePhaseEndsAsTheOracleLeaves()
         => Assert.That(Phase.Rows.Where(r => r.Kind is "cast" or "ability").Max(r => r.At) - Phase.PartStarts[0], Is.LessThanOrEqualTo(FruP3OracleOfDarknessPractice.PhaseEnd));
 

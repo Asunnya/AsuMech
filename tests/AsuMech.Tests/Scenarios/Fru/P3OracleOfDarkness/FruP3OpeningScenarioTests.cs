@@ -60,6 +60,8 @@ public class FruP3OpeningScenarioTests
     private static string SpawnedWith(uint bNpcBaseId)
         => rows.FirstOrDefault(r => r["kind"] == "spawn" && r["id"] == bNpcBaseId.ToString())?["detail"] ?? "";
 
+    private static List<float> ModelStatesSet() => rows.Where(r => r["kind"] == "ac" && r["id"] == "0x3F" && r["p"] == "" && Time(r) < 20f).Select(Time).ToList();
+
     private static List<float> TimelinePlayed(string timeline)
         => rows.Where(r => r["kind"] == "ac" && r["id"] == PlayActionTimeline && r["p"].Split(',')[0] == timeline).Select(Time).ToList();
 
@@ -88,10 +90,12 @@ public class FruP3OpeningScenarioTests
         Play();
         Assert.Multiple(() =>
         {
-            Assert.That(SpawnedWith(BNpcBaseId.UsurperP2), Does.Contain($"model_state=0x{UsurperBoundModelState:X}"));
+            Assert.That(usurper![5f].ModelState, Is.EqualTo(UsurperBoundModelState));
+            Assert.That(SpawnedWith(BNpcBaseId.UsurperP2), Does.Not.Contain("model_state"), "a pose in the spawn does not show");
             Assert.That(gaia![5f].There, Is.True);
-            Assert.That(SpawnedWith(BNpcBaseId.GaiaIntermission), Does.Contain($"model_state=0x{GaiaModelState:X}"));
-            Assert.That(TimelinePlayed(UsurperBoundTimeline), Has.Some.EqualTo(0f).Within(0.1f));
+            Assert.That(gaia[5f].ModelState, Is.EqualTo(GaiaModelState));
+            Assert.That(SpawnedWith(BNpcBaseId.GaiaIntermission), Does.Not.Contain("model_state"));
+            Assert.That(TimelinePlayed(UsurperBoundTimeline), Is.EqualTo(new[] { 0.59f }).Within(0.1f), "once she is drawn");
         });
     }
 
@@ -101,9 +105,17 @@ public class FruP3OpeningScenarioTests
         Play();
         Assert.Multiple(() =>
         {
-            Assert.That(usurper![12.38f].ModelState, Is.EqualTo(0));
+            Assert.That(ModelStatesSet(), Is.EqualTo(new[] { 12.32f }).Within(0.1f));
             Assert.That(rows.Where(r => r["kind"] is "cast" or "ability" && r["id"] == ActionId.Junction.ToString()).Select(Time), Has.Some.EqualTo(12.42f).Within(0.1f));
         });
+    }
+
+    [Test]
+    public void JunctionsBurstLandsOnTheWholeParty()
+    {
+        Play();
+        var junction = rows.Where(r => r["kind"] == "ability" && r["id"] == ActionId.Junction.ToString()).ToList();
+        Assert.That(junction.Select(r => r["detail"]), Is.EqualTo(new[] { "hits=8" }).Using<string, string>((seen, wanted) => seen.StartsWith(wanted)), string.Join(" | ", junction.Select(r => $"{r["t"]} {r["actor_name"]} {r["detail"]}")));
     }
 
     [Test]

@@ -12,7 +12,7 @@ using static AsuMech.Tests.NegativeRun;
 
 namespace AsuMech.Tests;
 
-// Counting from PandorasBoxClock: Pandora's Box goes off at 13.38s; a tank LB3 pressed at 7.76s lands its status on its tank 1.4s on,
+// Counting from PandorasBoxClock: Pandora's Box goes off at 13.38s; a tank LB3 pressed at 5.1s lands its status on its tank 1.4s on,
 // then on each other member 0.124s after the one before, and lasts 8s.
 public class FruP5PandorasBoxScenarioTests
 {

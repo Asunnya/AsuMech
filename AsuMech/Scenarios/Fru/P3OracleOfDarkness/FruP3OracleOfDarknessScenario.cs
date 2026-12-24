@@ -59,6 +59,7 @@ public sealed class FruP3OracleOfDarknessScenario : ISectionedScenario, IMultipl
     private const ushort LeavingTimeline = 0xC8D;
     private const byte UsurperBoundModelState = 0x1F;
     private const ushort UsurperBoundTimeline = 0xCA7;
+    private const float DrawnAfter = 0.5f;
     private const ushort UsurperLeavingTimeline = 0x11E5;
     private const byte GaiaModelState = 0x21;
     // A run carried on from P2 starts this long after P2 ended, which is this phase's time 0.
@@ -124,8 +125,12 @@ public sealed class FruP3OracleOfDarknessScenario : ISectionedScenario, IMultipl
 
         // The Oracle of Darkness takes the stage.
         At(0f, SpawnUsurperAndGaia);
-        At(0f, () => usurper?.PlayActionTimeline(UsurperBoundTimeline));
         At(0f, () => world.Map.AddEffect(MapEffect.StageShow, MapEffect.IceVeilBreaking));
+        // Retail poses the two P2 leaves standing. Here they have only just spawned: a pose given in
+        // the spawn itself does not show, and one sent before the model is drawn is lost.
+        At(DrawnAfter, () => gaia?.SetModelState(GaiaModelState));
+        At(DrawnAfter, () => usurper?.SetModelState(UsurperBoundModelState));
+        At(DrawnAfter + 0.09f, () => usurper?.PlayActionTimeline(UsurperBoundTimeline));
         At(2.25f, () => BattleTalk(0x17, GaiaBattleTalk, gaia));
         At(5.14f, () => world.Map.AddEffect(MapEffect.StageHide, MapEffect.IceVeilBreaking));
         At(8.29f, () => BattleTalk(0x18, UsurperBattleTalk, usurper));
@@ -176,6 +181,7 @@ public sealed class FruP3OracleOfDarknessScenario : ISectionedScenario, IMultipl
         At(89.84f, () => oracle?.Cast(ActionId.ShellCrusherCast, animationLock: 0.2f));
         At(ShellCrusherAt, ShellCrusher);
         At(96.19f, () => oracle?.VoiceLine(VoiceLineId.ShockwavePulsar));
+        At(96.15f, () => SetHourglasses(MapEffect.HourglassHide, _ => true));
         At(96.21f, RemoveHourglasses);
         At(96.21f, TimeFlowsAgain);
         At(96.29f, () => oracle?.Cast(Actions.ShockwavePulsar));
@@ -328,8 +334,7 @@ public sealed class FruP3OracleOfDarknessScenario : ISectionedScenario, IMultipl
             ModelCharaId: ModelCharaId.UsurperLight,
             InitialModeAttributeFlags: 0xFC,
             LayoutId: LayoutId.UsurperP2,
-            Statuses: [new SpawnStatus(TransfigurationStatus, UsurperLightTransformation)],
-            ModelState: UsurperBoundModelState));
+            Statuses: [new SpawnStatus(TransfigurationStatus, UsurperLightTransformation)]));
         usurper.SetTargetable(false);
         // UNVERIFIED that the Vision's gear is the intermission Gaia's.
         gaia = world.SpawnEnemy(new EnemySpawnConfig(
@@ -339,8 +344,7 @@ public sealed class FruP3OracleOfDarknessScenario : ISectionedScenario, IMultipl
             EnemyList: EnemyListMode.Never,
             Placement: new Placement(OracleEntrance, MathF.PI),
             IsHostile: false,
-            Appearance: Appearance.VisionOfGaia,
-            ModelState: GaiaModelState));
+            Appearance: Appearance.VisionOfGaia));
     }
 
     private void SpawnOracleUnseen() => Spawned(world.SpawnEnemy(new EnemySpawnConfig(
