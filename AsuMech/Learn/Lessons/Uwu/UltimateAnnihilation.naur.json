@@ -83,9 +83,9 @@
         "time": 23,
         "line": 71
       },
-      "title": "Tether player comes back round the east",
+      "title": "Tether player comes back round the west",
       "cue": "The Mesohigh hits",
-      "rule": "The physical ranged runs around the east side, away from the orb.",
+      "rule": "The physical ranged runs around the west side, away from the orb.",
       "tolerance": 2.5,
       "skip": false
     },
@@ -130,7 +130,7 @@
           "rule": "Wait beside the orb spot, east of the centre."
         },
         "PhysRangedDps": {
-          "rule": "Wait at the north-east edge."
+          "rule": "Wait north-west of Ultima, short of the edge."
         }
       },
       "tolerance": 2.0,
@@ -165,7 +165,7 @@
           "rule": "Soak the orb with the main tank."
         },
         "PhysRangedDps": {
-          "rule": "Wait at the north-east edge."
+          "rule": "Wait north-west of Ultima, short of the edge."
         }
       },
       "tolerance": 2.0,
