@@ -216,7 +216,7 @@
       "rule": "Everyone but the main tank groups north-west of the centre.",
       "roles": {
         "MainTank": {
-          "rule": "Hold Nidhogg 6m north of the centre."
+          "rule": "Take him to the north-east intercardinal, so his line autos miss the party."
         }
       },
       "tolerance": 2,
@@ -228,12 +228,15 @@
         "time": 72.5,
         "line": 93
       },
-      "title": "Party south, Nidhogg north",
+      "title": "Wait beside your tower",
       "cue": "Fire Resistance Down II on you",
-      "rule": "Stack just south of the centre while the main tank holds Nidhogg north.",
+      "rule": "Pairs wait 8m out at the intercardinal of their tower: H2 and M2 south-east, R2 and the off tank south-west, H1 and M1 north-west. Drachenlance goes north-east, toward the main tank.",
       "roles": {
         "MainTank": {
-          "rule": "Hold Nidhogg 6m north of the centre."
+          "rule": "Hold him north-east until the second auto."
+        },
+        "PhysRangedDps": {
+          "rule": "Your tower is under the lance: wait just north of Nidhogg."
         }
       },
       "tolerance": 2,
@@ -247,7 +250,7 @@
       },
       "title": "Main tank steps out of Drachenlance",
       "cue": "Drachenlance cast starts",
-      "rule": "The main tank steps out of the cone, 6m south of the centre and a little east.",
+      "rule": "The main tank steps out of the cone to the east side. Everyone else holds.",
       "tolerance": 2,
       "skip": false
     },

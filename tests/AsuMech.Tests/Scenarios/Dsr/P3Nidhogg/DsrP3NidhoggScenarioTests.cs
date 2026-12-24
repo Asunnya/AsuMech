@@ -178,4 +178,32 @@ public class DsrP3NidhoggScenarioTests
         Assert.That(run.Failure, Is.Null);
         Assert.That(missed, Is.Empty);
     }
+
+    // NAUR: he is held north-east for both autos, and the pairs wait beside their towers out of the lance.
+    [TestCaseSource(nameof(FourTowerSeeds))]
+    public void NaurHoldsNidhoggNorthEastAndPairsWaitBesideTheirTowers(int seed)
+    {
+        var beside = new Dictionary<PartyRole, float>
+        {
+            [ShieldHealer] = 135f, [MeleeDpsB] = 135f, [CasterDps] = 225f, [OffTank] = 225f, [RegenHealer] = 315f, [MeleeDpsA] = 315f,
+        };
+        var wrong = new List<string>();
+        var run = ScenarioRun.Execute(typeof(DsrP3NidhoggScenario), 0, seed, new ScenarioRunOptions
+        {
+            WriteArtifactsOnFailure = false,
+            Probe = p =>
+            {
+                if (p.Crossed(69.6f) || p.Crossed(72.7f))
+                {
+                    var tank = p.Member(MainTank)!.Position;
+                    if (tank.X < 1.5f || tank.Z > -1.5f) wrong.Add($"MainTank at {tank}");
+                }
+                if (!p.Crossed(77.5f)) return;
+                foreach (var (role, bearing) in beside)
+                    if (Vector3.Distance(p.Member(role)!.Position, AtBearing(bearing, 8f)) > 1.5f) wrong.Add($"{role} not beside its tower");
+            },
+        });
+        Assert.That(run.Failure, Is.Null);
+        Assert.That(wrong, Is.Empty);
+    }
 }
