@@ -143,6 +143,9 @@ public sealed partial class MultiplayerManager : IDisposable
     // null as "run ended".
     private bool hostScenarioStarted;
 
+    // This run starts where the party already stands, so its entry is still the stay they walk.
+    private bool hostEntryInStay;
+
     // Peer-only: the host's replay-state message, buffered until the zone is entered (arrival
     // order isn't guaranteed), and the opaque shadow state the owning scenario built from it.
     private MpMessage? pendingGenericReplayState;
@@ -1065,6 +1068,7 @@ public sealed partial class MultiplayerManager : IDisposable
         recorder ??= PacketRecorder.Install();
         _ = Send(new EnterMessage());
         var zone = scenario.Phase.Zone;
+        hostEntryInStay = HostInStay && Plugin.Game.Zone == zone;
         if (Plugin.Game.Zone == zone && Plugin.Game.Mode == SessionMode.Host)
             Plugin.Game.PrepareRun(p, OnHostStageSet);
         else
