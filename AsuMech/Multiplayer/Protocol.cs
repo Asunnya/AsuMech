@@ -314,7 +314,7 @@ public sealed record AiReplayStateMessage(
 
 // The whole P2 state surface: every field is a plain value and 7 Ai variants read different subsets.
 public sealed record P2AiReplayStateMessage(
-    EndAttack[] EndAttacks, float NewNorthRadians, int Rotation, Dictionary<PartyRole, uint> Lockons) : MpMessage, IScenarioReplayStateMessage;
+    EndAttack[] EndAttacks, float NewNorthRadians, int Rotation, Dictionary<PartyRole, uint> Lockons, bool FinalBaitBetweenTowers = false) : MpMessage, IScenarioReplayStateMessage;
 
 // Lockons are reassigned mid-run by ReapplyLockons (host-only); a stale replay lookup would
 // miss and throw inside EventScheduler.Tick, killing every later scheduled move.

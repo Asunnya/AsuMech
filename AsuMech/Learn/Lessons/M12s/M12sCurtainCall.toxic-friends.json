@@ -14,9 +14,9 @@
         "time": 0.5,
         "line": 33
       },
-      "title": "Stack to start the puddles",
+      "title": "Stack north-west to start the puddles",
       "cue": "Lindwurm appears",
-      "rule": "Stack a few metres south of the centre, leaning toward the side the dragon head will cleave (west when the head rises east, east when it rises west).",
+      "rule": "Stack at the north edge, to the west of Lindwurm. The first puddle lands there.",
       "tolerance": 1.5,
       "skip": false
     },
@@ -27,9 +27,9 @@
         "to": 13.650001,
         "line": 37
       },
-      "title": "Walk the puddles in a loop",
+      "title": "Walk the puddles along the north edge",
       "cue": "Phagocyte Spotlight drops a puddle under you",
-      "rule": "Each puddle lands where you stood, so move on as a group after each one: out to the cleave side, up that side to the north, across the north, then back in toward the middle on the head's side.",
+      "rule": "Each puddle lands where you stood, so move on as a group after each one: east along the north edge, then south, then west to just north of the middle. This is the path for cardinal platforms; with intercardinal ones the raidplan walks around the north-west platform instead.",
       "tolerance": 2.5,
       "skip": false
     },

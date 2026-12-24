@@ -12,7 +12,7 @@ public sealed class M12sCurtainCallAi : IScenarioAi<M12sCurtainCallState>
 {
     public string Name => "Toxic Friends";
 
-    private static readonly Vector2[] PuddleTrail = [new(-2f, 5f), new(-9f, 1f), new(-9f, -7f), new(-2f, -11f), new(2f, -3f)];
+    private static readonly Vector2[] PuddleTrail = [new(-9f, -13.5f), new(-1.3f, -13.5f), new(6.2f, -13.5f), new(8.8f, -6.8f), new(0.4f, -5.7f)];
     private static readonly Vector2[] InTheCleave = [new(-4f, -5f), new(-12f, -3f), new(-3f, 6.5f), new(-13f, 8f)];
     private static readonly Vector2[] BesideTheHead = [new(6f, -13f), new(17f, -7f), new(17f, 7f), new(6f, 13f)];
     private static readonly float[] ChainRows = [-14f, -5f, 5f, 14f];
@@ -45,7 +45,7 @@ public sealed class M12sCurtainCallAi : IScenarioAi<M12sCurtainCallState>
 
     private Vector2 Mirror(Vector2 p) => new(p.X * state.DragonSide, p.Y);
 
-    private Vector2? OnTheTrail(int wave, PartyRole role) => Mirror(PuddleTrail[wave]) + Huddle[(int)role];
+    private Vector2? OnTheTrail(int wave, PartyRole role) => PuddleTrail[wave] + Huddle[(int)role];
 
     private static int IndexInRole(PartyRole role)
         => Array.IndexOf(role.IsDps() ? M12sCurtainCallState.Dps : M12sCurtainCallState.Supports, role);

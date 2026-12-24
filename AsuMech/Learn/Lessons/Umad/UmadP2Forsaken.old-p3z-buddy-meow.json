@@ -166,9 +166,9 @@
         "time": 96.45,
         "line": 61
       },
-      "title": "Gather between the last towers",
+      "title": "Gather at A",
       "cue": "The last towers resolve",
-      "rule": "Everyone gathers at max melee between the last two towers for the final Past's or Future's End. The raidplan uses marker A for this bait instead; agree on one spot with your group.",
+      "rule": "Everyone runs to A, at max melee, for the final Past's or Future's End, wherever the last towers were. Many groups bait between the last two towers instead: pick that in the scenario settings if yours does.",
       "tolerance": 2.5,
       "skip": false
     },
@@ -179,7 +179,7 @@
         "line": 62
       },
       "title": "Last Past's or Future's End",
-      "rule": "Past's End: stay between the last towers. Future's End: move straight through to the opposite side of Kefka, max melee.",
+      "rule": "Past's End: stay where you baited. Future's End: move straight through to the opposite side of Kefka, max melee.",
       "tolerance": 2.5,
       "skip": false,
       "cue": "Kefka turns to face the party"
@@ -214,7 +214,7 @@
       "UmadP2ForsakenP3ZBuddyMeowAiHelper@101.16": 22
     },
     "exampleSeed": 5,
-    "residual": 11.3,
+    "residual": 12.8,
     "pages": [2, 3, 5, 6, 7, 9, 10, 11, 13, 15, 17, 19, 21, 23, 24]
   },
   "draft": true
