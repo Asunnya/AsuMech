@@ -80,7 +80,7 @@
       },
       "title": "Spread for Spirit Taker",
       "cue": "The Path of Light resolves",
-      "rule": "Chained players move out to their intercardinal. Free players spread on an east-west line through the middle: the west support at the wall, the west DPS halfway, the east DPS under the boss, the east support halfway. Keep clear of the crystal north.",
+      "rule": "Chained players move out to their intercardinal. Free players spread on an east-west line through the middle: the west support at the wall, the west DPS halfway, the east DPS under the boss, the east support halfway. Keep clear of the crystal north. The drawing sends the free DPS to the wall as well; keep to the line.",
       "tolerance": 2.5,
       "skip": false
     },
