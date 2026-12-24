@@ -83,7 +83,7 @@
       },
       "title": "Baiters to the south edge",
       "cue": "Ifrit lands at the north",
-      "rule": "The ranged stand near the south edge, physical ranged on the west side and caster on the east.",
+      "rule": "The ranged stand near the south edge, physical ranged on the west side and caster on the east. The plan draws the two the other way round.",
       "tolerance": 2.0,
       "skip": false
     },

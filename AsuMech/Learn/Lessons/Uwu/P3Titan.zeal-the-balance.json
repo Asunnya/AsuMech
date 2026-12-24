@@ -48,7 +48,7 @@
         "line": 58
       },
       "title": "Swap sides for the Weights",
-      "rule": "Party swings to Titan's east side; the main tank goes west.",
+      "rule": "Party swings to Titan's east side; the main tank goes west. Splitting the party over both sides, as the plan draws it, works too.",
       "tolerance": 2.0,
       "skip": false,
       "cue": "Mountain Buster resolves",

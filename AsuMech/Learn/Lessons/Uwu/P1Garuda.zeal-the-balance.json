@@ -280,7 +280,7 @@
       },
       "title": "Take the Mesohigh tethers",
       "cue": "Tethers from the sisters at west and east",
-      "rule": "Stay stacked south. The off tank and the caster run between a sister and the tethered player to take the tethers, then hold them away from the party.",
+      "rule": "Stay stacked south. The off tank and the caster run between a sister and the tethered player to take the tethers, then hold them away from the party. The plan's note swaps the two sides; its drawing and most groups do it this way.",
       "roles": {
         "OffTank": {
           "rule": "Take the west sister's tether and hold it west."
