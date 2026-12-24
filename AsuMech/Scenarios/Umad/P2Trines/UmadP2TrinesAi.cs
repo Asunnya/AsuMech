@@ -9,9 +9,9 @@ using static AsuMech.Scenarios.Umad.P2Trines.UmadP2TrinesScenario;
 
 namespace AsuMech.Scenarios.Umad.P2Trines;
 
-public sealed class UmadP2TrinesAi(string name = "Party first CW, tanks near and far", string group = "NA") : IScenarioAi<UmadP2TrinesState>
+public sealed class UmadP2TrinesAi(string name = "Party first CW, tanks near and far", string group = "NA", bool waitsInTheMiddle = true) : IScenarioAi<UmadP2TrinesState>
 {
-    public static UmadP2TrinesAi Lpdu => new("EU · LPDU", "EU");
+    public static UmadP2TrinesAi Lpdu => new("EU · LPDU", "EU", waitsInTheMiddle: false);
 
     public string Name => name;
     public string Group => group;
@@ -33,7 +33,7 @@ public sealed class UmadP2TrinesAi(string name = "Party first CW, tanks near and
 
         ai.Move(0.3f, () => ByRole(role => Cluster(new Vector2(0f, 1.5f), role)), jitter: 0f);
         ai.Move(CleaveCastAt + 0.2f, () => ByRole(role => Cluster(new Vector2(state.CleaveWest ? 3.5f : -3.5f, 1f), role)), jitter: 0f);
-        ai.Move(CleaveAt + 0.2f, () => ByRole(role => WaitOutsideTheFirstSet(BaitSpot(role), role)), jitter: 0f, arrivalTime: TrineExplodeAt[0] - 0.4f);
+        ai.Move(CleaveAt + 0.2f, () => ByRole(role => waitsInTheMiddle ? Cluster(new Vector2(0f, 1.5f), role) : WaitOutsideTheFirstSet(BaitSpot(role), role)), jitter: 0f, arrivalTime: TrineExplodeAt[0] - 0.4f);
         ai.Move(TrineExplodeAt[0] + 0.1f, () => ByRole(BaitSpot), jitter: 0f, sprint: true);
         ai.Move(NearFarAt + 0.15f, () => ByRole(ShareTheEmbraceOnTheNearTank), jitter: 0f, arrivalTime: EmbraceAt - 0.6f);
         ai.Move(EmbraceAt + 0.3f, () => ByRole(role => Cluster(Vector2.Zero, role)), jitter: 0f, arrivalTime: AeroCastAt + 2f);
