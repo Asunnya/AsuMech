@@ -79,4 +79,43 @@ public class UcobP1TwintaniaAiTests
                 Assert.That(stacked, Has.Count.EqualTo(5).And.Not.Contains(outside));
             })
             .ShouldKillNoOneElse();
+
+    [TestCase(MeleeDpsA, ShieldHealer)]
+    [TestCase(RegenHealer, ShieldHealer)]
+    [TestCase(ShieldHealer, RegenHealer)]
+    public void OneHealerStaysOutOfTheFirstFireball(PartyRole target, PartyRole outside)
+        => Negative<Scenario>(MainTank)
+            .Overrides<UcobP1TwintaniaStateOverrides>(o => o.FireballTargets[0] = target)
+            .At(Scenario.FireballHits[0] - 0.05f, p =>
+            {
+                var at = At(p, target);
+                var stacked = PerRole.All.Where(r => Vector2.Distance(At(p, r), at) <= UcobP1TwintaniaState.FireballRadius).ToList();
+                Assert.That(stacked, Has.Count.EqualTo(5).And.Not.Contains(outside));
+            })
+            .ShouldKillNoOneElse();
+
+    // Set one goes from the south-east wall north, set two from the north-east on round the north.
+    [Test]
+    public void TheWestCampBaitsRunCounterclockwiseFromTheSouthEast([Range(0, 9)] int seed)
+    {
+        var bearings = new List<float>();
+        var run = ScenarioRun.Execute(typeof(Scenario), 0, seed, new ScenarioRunOptions
+        {
+            PlayerRole = MainTank, WriteArtifactsOnFailure = false,
+            Probe = p =>
+            {
+                foreach (var drop in Scenario.LiquidHellDrops.Take(2).SelectMany(s => s))
+                {
+                    if (!p.Crossed(drop - 0.02f)) continue;
+                    var at = At(p, FurthestFrom(p, Scenario.FirstWestCamp));
+                    var bearing = MathF.Atan2(at.X, -at.Y) * 180f / MathF.PI;
+                    bearings.Add(bearing);
+                }
+            },
+        });
+        Assert.That(run.Deaths, Is.Empty);
+        Assert.That(bearings, Has.Count.EqualTo(10).And.Ordered.Descending);
+        Assert.That(bearings[0], Is.EqualTo(132f).Within(5f));
+        Assert.That(bearings[5], Is.EqualTo(42f).Within(5f));
+    }
 }

@@ -22,7 +22,7 @@ public class UcobP1TwintaniaScenarioTests
         => Negative<UcobP1TwintaniaScenario>(CasterDps)
             .Overrides<UcobP1TwintaniaStateOverrides>(FirstTwisterOnTheCaster)
             .TeleportAt(13.7f, to: new Vector2(6.6f, -4f))
-            .ShouldKill(ActionId.TwisterBlast, AllBut(MainTank, OffTank));
+            .ShouldKill(ActionId.TwisterBlast, AllBut(MainTank, OffTank, ShieldHealer));
 
     [Test]
     public void TakingAFireballAloneKills()
