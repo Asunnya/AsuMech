@@ -21,6 +21,8 @@ public sealed class TopP5OmegaStateOverrides
     public bool? FirstWaveCannonFront { get; set; }
     public MonitorSide? MonitorSide { get; set; }
     public Direction? BettleSpawnDirection { get; set; }
+    // Hello World 1: the bots' Distant World holder stands north instead of south.
+    public bool DistantWorldNorth { get; set; }
 
     // --- Per player: everyone has their own ---------------------------------------------
     public PerRoleSetting<HelloWorldOrderOption> HelloWorldOrder { get; set; } = new();

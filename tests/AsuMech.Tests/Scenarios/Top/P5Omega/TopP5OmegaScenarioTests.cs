@@ -19,7 +19,7 @@ namespace AsuMech.Tests;
 //   24.58 Diffuse Wave Cannon north and south.
 //   28.16 Superliminal Steel from F at (6.9,6.9), Beyond Strength from M at (-6.9,-6.9); party at (0,-2.5).
 //   28.58 Diffuse Wave Cannon east and west.
-//   41.25 Near on OT (10,0) -> RH (19,-4) and R (19,4) in either order; Far on SH (0,-10) -> C (0,19) -> MT (0,-19).
+//   41.25 Near on OT (10,0) -> RH (19,-4) and R (19,4) in either order; Far on SH (0,10) -> MT (0,-19) -> C (0,19).
 //   41.74 monitors on the west half: M1 (-10,-10), M2 (-10,10).
 //   57.58 Blaster on OT (-9.5,-16.5) and SH (9.5,-16.5).
 //   59.27 Near on M1 (0,10) -> RH (-4,19) and R (4,19) in either order; Far on M2 (10,0) -> MT (-19,0) -> C (19,0).
@@ -64,6 +64,37 @@ public class TopP5OmegaScenarioTests
     {
         var p = direction.Apply(new Vector3(x, 0, y));
         return new(p.X, p.Z);
+    }
+
+    [TestCase(false, 10f)]
+    [TestCase(true, -10f)]
+    public void TheFirstDistantWorldStandsOnTheAskedSide(bool north, float z)
+    {
+        foreach (var monitor in new[] { MonitorSide.Left, MonitorSide.Right })
+            for (var seed = 1; seed <= 6; seed++)
+            {
+                var looked = false;
+                var run = ScenarioRun.Execute(typeof(TopP5OmegaScenario), 0, seed, new ScenarioRunOptions
+                {
+                    Overrides = o =>
+                    {
+                        var omega = (TopP5OmegaStateOverrides)o;
+                        omega.MonitorSide = monitor;
+                        omega.DistantWorldNorth = north;
+                        HelloWorld(omega, ShieldHealer, HelloWorldOrderOption.First, HelloWorldTypeOption.Far);
+                    },
+                    Probe = p =>
+                    {
+                        if (!p.Crossed(41.2f)) return;
+                        looked = true;
+                        var at = p.Member(ShieldHealer)!.Position;
+                        Assert.That(at.X, Is.EqualTo(0f).Within(1f));
+                        Assert.That(at.Z, Is.EqualTo(z).Within(1f));
+                    },
+                });
+                Assert.That(run.Passed, Is.True, run.ToString);
+                Assert.That(looked, Is.True);
+            }
     }
 
     [Test]
@@ -153,7 +184,7 @@ public class TopP5OmegaScenarioTests
     [Test]
     public void BystanderInFirstDistantWorldWipes()
         => Omega(MainTank)
-            .TeleportAt(40.5f, to: new(0, -7))
+            .TeleportAt(40.5f, to: new(0, 7))
             .ShouldKill(ActionId.HelloDistantWorld, ShieldHealer, MainTank)
             .ShouldKill(ActionId.HelloWorldFail, AllBut(ShieldHealer, MainTank));
 
@@ -174,12 +205,12 @@ public class TopP5OmegaScenarioTests
             .ShouldKill(ActionId.HelloNearWorldJump, MeleeDpsA)
             .ShouldKill(ActionId.HelloWorldFail, AllBut(MeleeDpsA));
 
-    // Fresh off its monitor and farther from SH than C, who steps in.
+    // Fresh off its monitor and farther from SH than MT, who steps in.
     [Test]
     public void DistantWorldJumpOntoMonitorTargetWipes()
         => Omega(MeleeDpsB)
-            .TeleportAt(41.9f, to: new(-8, 17))
-            .MoveBotAt(41.9f, CasterDps, to: new(-3, -3))
+            .TeleportAt(41.9f, to: new(-8, -17))
+            .MoveBotAt(41.9f, MainTank, to: new(-3, 3))
             .ShouldKill(ActionId.HelloDistantWorldJump, MeleeDpsB)
             .ShouldKill(ActionId.HelloWorldFail, AllBut(MeleeDpsB));
 

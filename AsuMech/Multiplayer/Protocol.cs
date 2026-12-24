@@ -553,7 +553,7 @@ public sealed record TopP5OmegaAiReplayStateMessage(
     PartyRole[] HelloWorldTargets, PartyRole[] DoubleDynamicTargets, PartyRole[] MonitorTargets,
     PartyRole[] HelloWorld1JumpOrder, float[] AttackDirectionsRadians,
     OmegaAttack[] OmegaAttacks, float BettleSpawnDirectionRadians, bool FirstWaveCannonFront,
-    bool MonitorIsLeft) : MpMessage, IScenarioReplayStateMessage;
+    bool MonitorIsLeft, bool DistantWorldNorth = false) : MpMessage, IScenarioReplayStateMessage;
 
 // Resolved live at t=46s (a status-stack read + shuffle), so it follows the replay state.
 public sealed record TopP5OmegaHelloWorld2UpdateMessage(PartyRole[] Roles) : MpMessage, IScenarioMidRunUpdateMessage;
