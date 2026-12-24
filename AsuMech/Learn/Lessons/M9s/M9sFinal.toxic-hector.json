@@ -92,11 +92,11 @@
       "key": {
         "cls": "M9sBatStompDodge",
         "time": 11.72,
-        "line": 62
+        "line": 63
       },
       "title": "Bats 1: dodge the two inner bats",
       "cue": "Bats circle the arena, a ring grows from the centre",
-      "rule": "The two bats closest to the centre explode first, 8m around where they stop. Stay near your marker and step away from them. When the growing ring reaches you, your curse explodes for 8m: have nobody next to you.",
+      "rule": "The two bats closest to the centre explode first, 8m around where they stop. Tanks and melee stay near their marker, healers and ranged go behind theirs towards the wall; step away from the two bats. When the growing ring reaches you, your curse explodes for 8m: have nobody next to you.",
       "tolerance": 2.0,
       "skip": false
     },
@@ -104,11 +104,11 @@
       "key": {
         "cls": "M9sBatStompDodge",
         "time": 16.02,
-        "line": 62
+        "line": 63
       },
       "title": "Bats 2: dodge the three middle bats",
       "cue": "The two inner bats explode",
-      "rule": "The next blasts come from the three bats about 13m out, so your marker itself may be hit. Slide along the ring or in towards the centre until you are more than 8m from each, and stay apart from anyone whose curse has yet to explode.",
+      "rule": "The next blasts come from the three bats about 13m out, so your marker itself may be hit. Tanks and melee run in to the middle, meeting the ring on the way. Healers and ranged stay out by the wall, more than 8m from each bat, so their curses explode away from everyone.",
       "tolerance": 2.0,
       "skip": false
     },
@@ -116,11 +116,11 @@
       "key": {
         "cls": "M9sBatStompDodge",
         "time": 19.52,
-        "line": 62
+        "line": 63
       },
       "title": "Bats 3: dodge the five outer bats",
       "cue": "The three middle bats explode",
-      "rule": "The last five bats explode at the edge of the arena. Come in from the edge or stand in the gap between two of them.",
+      "rule": "The last five bats explode at the edge of the arena. Tanks and melee stay in the middle; healers and ranged come in from the edge or stand in the gap between two bats.",
       "tolerance": 2.0,
       "skip": false
     },
