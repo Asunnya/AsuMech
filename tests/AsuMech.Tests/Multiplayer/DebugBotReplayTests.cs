@@ -3,8 +3,8 @@ using System.Numerics;
 using System.Text.RegularExpressions;
 using AsuMech.Core.Game.Party;
 using AsuMech.Scenarios;
-using AsuMech.Scenarios.Fru.P3Apocalypse;
-using AsuMech.Scenarios.Fru.P4DarklitDragonsong;
+using AsuMech.Scenarios.Fru.P3OracleOfDarkness;
+using AsuMech.Scenarios.Fru.P4UsurperAndOracle;
 using AsuMech.Scenarios.Tea.P2BjCc;
 
 namespace AsuMech.Tests;
@@ -46,7 +46,7 @@ public partial class DebugBotReplayTests
     // Strats whose next run a peer still plays on what it is shown late.
     private static readonly Dictionary<Type, string> PlaysOnWhatTheNextRunShowsLate = new()
     {
-        [typeof(FruP3ApocalypseScenario)] = "the knockback stack reads where the Oracle stands at 45.15 s, before a peer is shown her Darkest Dance landing",
+        [typeof(FruP3OracleOfDarknessScenario)] = "the knockback stack reads where the Oracle stands at 159.81 s, before a peer is shown her Darkest Dance landing",
     };
 
     private static IEnumerable<TestCaseData> FirstStratsAfterAReset() =>
@@ -60,8 +60,8 @@ public partial class DebugBotReplayTests
     // Strats that still read what a peer is shown a round trip late.
     private static readonly Dictionary<Type, string> PlaysOnWhatALongLineShowsLate = new()
     {
-        [typeof(FruP3ApocalypseScenario)] = "the knockback stack reads where the Oracle stands at 45.15 s, before a peer is shown her Darkest Dance landing",
-        [typeof(FruP4DarklitDragonsongScenario)] = "the Somber Dance tank goes just past the Oracle as its client shows her at 45 s, before her jump lands there",
+        [typeof(FruP3OracleOfDarknessScenario)] = "the knockback stack reads where the Oracle stands at 159.81 s, before a peer is shown her Darkest Dance landing",
+        [typeof(FruP4UsurperAndOracleScenario)] = "the Somber Dance tank goes just past the Oracle as its client shows her at 62.5 s, before her jump lands there",
         [typeof(TeaP2BjCcScenario)] = "the non-water healer crosses the water holder's lane to the first stacks, each healer's bot steering round the other where its client showed it a round trip ago",
     };
 
@@ -73,11 +73,27 @@ public partial class DebugBotReplayTests
     [TestCaseSource(nameof(FirstStratsOverALongLine))]
     public void EveryBotPeerWalksWhereTheHostsAiSendsItsSeatOverALongLine(Type scenarioType) => Verify(scenarioType, 0, runs: 1, LongLine);
 
-    private static void Verify(Type scenarioType, int strat, int runs, ConnectionProfile? peerLink = null)
+    // Each tab of a FRU phase on its own: a peer rebuilds only that mechanic's rolls and starts its bot
+    // on the tab's clock. Section 0 is the whole phase, which the cases above play.
+    private static IEnumerable<TestCaseData> FruTabs() =>
+        from scenario in ScenarioCatalog.Create().Scenarios.OfType<ISectionedScenario>()
+        where scenario.SupportsMultiplayer && scenario.GetType().Namespace!.Contains(".Fru.")
+        from section in Enumerable.Range(1, scenario.Sections.Count - 1)
+        select new TestCaseData(scenario.GetType(), section).SetArgDisplayNames(scenario.FullName(), scenario.Sections[section].Label);
+
+    [TestCaseSource(nameof(FruTabs))]
+    public void EveryBotPeerWalksWhereTheHostsAiSendsItsSeatInEachFruTab(Type scenarioType, int section) => Verify(scenarioType, 0, runs: 1, section: section);
+
+    private static void Verify(Type scenarioType, int strat, int runs, ConnectionProfile? peerLink = null, int? section = null)
     {
         var peers = Enum.GetValues<PartyRole>().Where(r => r != HostSeat).Select(r => new PlayerSeat(r)).ToList();
         var run = MultiplayerRun.Play(scenarioType, strat, 1, new PlayerSeat(HostSeat), peers, peerLink: peerLink, runs: runs,
-            configure: client => client.Fake.UserActions.Enabled = true);
+            configure: client =>
+            {
+                client.Fake.UserActions.Enabled = true;
+                if (section is { } picked)
+                    ((ISectionedScenario)client.Game.Catalog.Scenarios.Single(s => s.GetType() == scenarioType)).SelectedSection = picked;
+            });
         Assert.That(run.Failure, Is.Null);
 
         var wrong = new List<string>();

@@ -1,0 +1,454 @@
+{
+  "scenario": "FruP5PandoraScenario",
+  "strat": "EU · LPDU",
+  "sources": [
+    {
+      "label": "LPDU Paradise Regained wings and towers",
+      "url": "https://x.com/Lial_Varia/status/1862933327734288672"
+    },
+    {
+      "label": "NAUR LesBin - UltiProject: full FRU Phase 5 guide",
+      "url": "https://slides.com/ultiproject/frup5/scroll"
+    }
+  ],
+  "steps": [
+    {
+      "key": {
+        "cls": "FulgentBlade",
+        "time": 3.76,
+        "line": 102
+      },
+      "title": "Main tank north of Pandora",
+      "cue": "Fulgent Blade is about to be cast",
+      "rule": "The main tank stands just north of Pandora so she faces north as the cast starts. Everyone else stays where they are.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "FulgentBlade",
+        "time": 16.96,
+        "line": 103
+      },
+      "title": "Stack in the diamond",
+      "cue": "the first Path of Light and Path of Darkness casts start",
+      "rule": "The six seams leave one small diamond open, about 7m from the centre on a cardinal, boxed in by the three spots where a cardinal seam crosses a diagonal one. The whole party stacks inside it.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "FulgentBlade",
+        "time": 20.96,
+        "line": 104
+      },
+      "title": "Step away from the first seams",
+      "cue": "the second Path of Light and Path of Darkness casts start",
+      "rule": "Shuffle a step across the diamond, away from the first pair of seams, before they explode and start rolling outwards.",
+      "tolerance": 1.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "FulgentBlade",
+        "from": 25.41,
+        "to": 33.61,
+        "line": 108
+      },
+      "title": "Weave behind each wave",
+      "cue": "a wave of strips explodes",
+      "rule": "Every 2s each strip rolls 5m further. Right after each explosion, step into the ground it just left, staying inside the diamond, until the last wave has passed.",
+      "tolerance": 1.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "FulgentBlade",
+        "time": 35.66,
+        "line": 110
+      },
+      "title": "Light parties for Akh Morn",
+      "cue": "Akh Morn cast starts",
+      "rule": "Split into the two light parties an eighth of a turn either side of the diamond, 7m from the centre: MT, H1, M1 and R1 on the clockwise side, OT, H2, M2 and R2 on the counter-clockwise side. Each side takes one stack.",
+      "tolerance": 1.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "ParadiseRegained",
+        "time": 43.15,
+        "line": 146
+      },
+      "title": "Stack in the first tower",
+      "cue": "the first tower appears",
+      "rule": "Three towers appear one at a time on the south, north-west and north-east spots. Treat the first one as south: the whole party stacks inside it.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "ParadiseRegained",
+        "time": 51.15,
+        "line": 147
+      },
+      "title": "Healers soak, tanks take the first wing",
+      "cue": "Wings Dark and Light cast starts",
+      "rule": "H1 and H2 stay in the first tower: on its inner edge, nearer Pandora, when light goes first (party in), on its outer edge when dark goes first (party out). M1 and R1 wait just outside it on its clockwise side, M2 and R2 on its counter-clockwise side, each pair next to the tower it takes next.",
+      "roles": {
+        "MainTank": {
+          "rule": "Take the first cleave on an empty tower spot so it sweeps the far third, away from the party: the M1/R1 tower when her right wing glows dark first, the M2/R2 tower when her left wing glows light first."
+        },
+        "OffTank": {
+          "rule": "Bait the first tether. Dark hits the nearest player: hug Pandora on the first tower's side. Light hits the farthest: run out past the first tower on the M2/R2 side."
+        }
+      },
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "ParadiseRegained",
+        "time": 57.9,
+        "line": 148
+      },
+      "title": "Tanks swap, DPS take their towers",
+      "cue": "the first wing hits",
+      "rule": "M1 and R1 move into the next tower clockwise, M2 and R2 into the next one counter-clockwise, standing on the tower's edge toward the new north (opposite the first tower); they go off in the order they lit up. H1 and H2 wait on the far side of Pandora, opposite the first tower.",
+      "roles": {
+        "MainTank": {
+          "rule": "Bait the second tether, the other colour: for dark hug Pandora on the side away from the first tower, for light run far out opposite the first tower."
+        },
+        "OffTank": {
+          "rule": "Provoke and take the second cleave next to the old first tower spot, so it sweeps the empty first third: on the M1/R1 side when dark went first, on the M2/R2 side when light went first."
+        }
+      },
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "PolarizingStrikes",
+        "time": 66.65,
+        "line": 258
+      },
+      "title": "Set up for Polarizing Strikes",
+      "cue": "the last tower goes off",
+      "rule": "West group (MT, H1, M1, R1) goes 6m out south-west of Pandora, east group (OT, H2, M2, R2) 6m out south-east.",
+      "roles": {
+        "MainTank": {
+          "rule": "Stand just north of Pandora so she faces north before Polarizing Strikes locks her facing."
+        },
+        "OffTank": {
+          "rule": "Wait with the MT just north of Pandora, then bait your group's first line."
+        }
+      },
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "PolarizingStrikes",
+        "time": 71.15,
+        "line": 260
+      },
+      "title": "Tanks bait the first lines",
+      "rule": "Each round a light line hits the closest player on Pandora's left (west) and a dark line the closest on her right (east), and each is a stack. Tanks bait first: MT 4m out south-west, OT 4m out south-east, each group 6m out right behind its tank.",
+      "tolerance": 2,
+      "skip": false,
+      "cue": "Pandora faces north"
+    },
+    {
+      "key": {
+        "cls": "PolarizingStrikes",
+        "from": 79.23,
+        "to": 93.12,
+        "line": 265
+      },
+      "title": "Dodge the echo",
+      "cue": "the lines hit",
+      "rule": "Each line explodes again where it went 2s later. Right after the hit everyone slips into the gap straight south, between the two lines; the pair that just baited moves to the other group's half of the gap and the next pair moves to the front.",
+      "tolerance": 1.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "PolarizingStrikes",
+        "from": 81.26,
+        "to": 90.52,
+        "line": 264
+      },
+      "title": "Next pair baits",
+      "cue": "the echo goes off",
+      "rule": "Back out to the diagonals: the next pair in the order tanks, melee, ranged, healers steps to 4m with the rest 6m behind. Anyone who has already taken a line now stands on the other diagonal, so their next hit is the other colour.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "PandorasBox",
+        "time": 99.3,
+        "line": 305
+      },
+      "title": "Stack behind the tank for the LB3",
+      "cue": "Pandora's Box cast starts",
+      "rule": "A tank LB3 check: the hit kills anyone the LB3 doesn't cover. Everyone stacks just south of Pandora right behind the MT, and the tank on LB3 presses it about halfway through the cast so it's still up when the cast ends.",
+      "roles": {
+        "MainTank": {
+          "rule": "Hold Pandora at the centre from 4m south, with the party stacked right behind you."
+        }
+      },
+      "tolerance": 2.0,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "FulgentBlade",
+        "time": 117,
+        "line": 102
+      },
+      "title": "Main tank north of Pandora (pass 2)",
+      "cue": "Fulgent Blade is about to be cast",
+      "rule": "The main tank stands just north of Pandora so she faces north as the cast starts. Everyone else stays where they are.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "FulgentBlade",
+        "time": 130.2,
+        "line": 103
+      },
+      "title": "Stack in the diamond (pass 2)",
+      "cue": "the first Path of Light and Path of Darkness casts start",
+      "rule": "The six seams leave one small diamond open, about 7m from the centre on a cardinal, boxed in by the three spots where a cardinal seam crosses a diagonal one. The whole party stacks inside it.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "FulgentBlade",
+        "time": 134.2,
+        "line": 104
+      },
+      "title": "Step away from the first seams (pass 2)",
+      "cue": "the second Path of Light and Path of Darkness casts start",
+      "rule": "Shuffle a step across the diamond, away from the first pair of seams, before they explode and start rolling outwards.",
+      "tolerance": 1.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "FulgentBlade",
+        "from": 138.65,
+        "to": 146.85,
+        "line": 108
+      },
+      "title": "Weave behind each wave (pass 2)",
+      "cue": "a wave of strips explodes",
+      "rule": "Every 2s each strip rolls 5m further. Right after each explosion, step into the ground it just left, staying inside the diamond, until the last wave has passed.",
+      "tolerance": 1.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "FulgentBlade",
+        "time": 148.9,
+        "line": 110
+      },
+      "title": "Light parties for Akh Morn (pass 2)",
+      "cue": "Akh Morn cast starts",
+      "rule": "Split into the two light parties an eighth of a turn either side of the diamond, 7m from the centre: MT, H1, M1 and R1 on the clockwise side, OT, H2, M2 and R2 on the counter-clockwise side. Each side takes one stack.",
+      "tolerance": 1.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "ParadiseRegained",
+        "time": 160.48,
+        "line": 146
+      },
+      "title": "Stack in the first tower (pass 2)",
+      "cue": "the first tower appears",
+      "rule": "Three towers appear one at a time on the south, north-west and north-east spots. Treat the first one as south: the whole party stacks inside it.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "ParadiseRegained",
+        "time": 168.48,
+        "line": 147
+      },
+      "title": "Healers soak, tanks take the first wing (pass 2)",
+      "cue": "Wings Dark and Light cast starts",
+      "rule": "H1 and H2 stay in the first tower: on its inner edge, nearer Pandora, when light goes first (party in), on its outer edge when dark goes first (party out). M1 and R1 wait just outside it on its clockwise side, M2 and R2 on its counter-clockwise side, each pair next to the tower it takes next.",
+      "tolerance": 2,
+      "skip": false,
+      "roles": {
+        "MainTank": {
+          "rule": "Take the first cleave on an empty tower spot so it sweeps the far third, away from the party: the M1/R1 tower when her right wing glows dark first, the M2/R2 tower when her left wing glows light first."
+        },
+        "OffTank": {
+          "rule": "Bait the first tether. Dark hits the nearest player: hug Pandora on the first tower's side. Light hits the farthest: run out past the first tower on the M2/R2 side."
+        }
+      }
+    },
+    {
+      "key": {
+        "cls": "ParadiseRegained",
+        "time": 175.23,
+        "line": 148
+      },
+      "title": "Tanks swap, DPS take their towers (pass 2)",
+      "cue": "the first wing hits",
+      "rule": "M1 and R1 move into the next tower clockwise, M2 and R2 into the next one counter-clockwise, standing on the tower's edge toward the new north (opposite the first tower); they go off in the order they lit up. H1 and H2 wait on the far side of Pandora, opposite the first tower.",
+      "tolerance": 2,
+      "skip": false,
+      "roles": {
+        "MainTank": {
+          "rule": "Bait the second tether, the other colour: for dark hug Pandora on the side away from the first tower, for light run far out opposite the first tower."
+        },
+        "OffTank": {
+          "rule": "Provoke and take the second cleave next to the old first tower spot, so it sweeps the empty first third: on the M1/R1 side when dark went first, on the M2/R2 side when light went first."
+        }
+      }
+    },
+    {
+      "key": {
+        "cls": "PolarizingStrikes",
+        "time": 181.52,
+        "line": 258
+      },
+      "title": "Set up for Polarizing Strikes (pass 2)",
+      "cue": "the last tower goes off",
+      "rule": "West group (MT, H1, M1, R1) goes 6m out south-west of Pandora, east group (OT, H2, M2, R2) 6m out south-east.",
+      "roles": {
+        "MainTank": {
+          "rule": "Stand just north of Pandora so she faces north before Polarizing Strikes locks her facing."
+        },
+        "OffTank": {
+          "rule": "Wait with the MT just north of Pandora, then bait your group's first line."
+        }
+      },
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "PolarizingStrikes",
+        "time": 186.02,
+        "line": 260
+      },
+      "title": "Tanks bait the first lines (pass 2)",
+      "cue": "Polarizing Strikes cast starts",
+      "rule": "Each round a light line hits the closest player on Pandora's left (west) and a dark line the closest on her right (east), and each is a stack. Tanks bait first: MT 4m out south-west, OT 4m out south-east, each group 6m out right behind its tank.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "PolarizingStrikes",
+        "from": 191.22,
+        "to": 205.11,
+        "line": 265
+      },
+      "title": "Dodge the echo (pass 2)",
+      "cue": "the lines hit",
+      "rule": "Each line explodes again where it went 2s later. Right after the hit everyone slips into the gap straight south, between the two lines; the pair that just baited moves to the other group's half of the gap and the next pair moves to the front.",
+      "tolerance": 1.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "PolarizingStrikes",
+        "from": 193.25,
+        "to": 202.51,
+        "line": 264
+      },
+      "title": "Next pair baits (pass 2)",
+      "cue": "the echo goes off",
+      "rule": "Back out to the diagonals: the next pair in the order tanks, melee, ranged, healers steps to 4m with the rest 6m behind. Anyone who has already taken a line now stands on the other diagonal, so their next hit is the other colour.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "FulgentBlade",
+        "time": 207.62,
+        "line": 102
+      },
+      "title": "Main tank north of Pandora (pass 3)",
+      "cue": "Fulgent Blade is about to be cast",
+      "rule": "The main tank stands just north of Pandora so she faces north as the cast starts. Everyone else stays where they are.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "FulgentBlade",
+        "time": 220.82,
+        "line": 103
+      },
+      "title": "Stack in the diamond (pass 3)",
+      "cue": "the first Path of Light and Path of Darkness casts start",
+      "rule": "The six seams leave one small diamond open, about 7m from the centre on a cardinal, boxed in by the three spots where a cardinal seam crosses a diagonal one. The whole party stacks inside it.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "FulgentBlade",
+        "time": 224.82,
+        "line": 104
+      },
+      "title": "Step away from the first seams (pass 3)",
+      "cue": "the second Path of Light and Path of Darkness casts start",
+      "rule": "Shuffle a step across the diamond, away from the first pair of seams, before they explode and start rolling outwards.",
+      "tolerance": 1.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "FulgentBlade",
+        "from": 229.27,
+        "to": 237.47,
+        "line": 108
+      },
+      "title": "Weave behind each wave (pass 3)",
+      "cue": "a wave of strips explodes",
+      "rule": "Every 2s each strip rolls 5m further. Right after each explosion, step into the ground it just left, staying inside the diamond, until the last wave has passed.",
+      "tolerance": 1.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "FulgentBlade",
+        "time": 239.52,
+        "line": 110
+      },
+      "title": "Light parties for Akh Morn (pass 3)",
+      "cue": "Akh Morn cast starts",
+      "rule": "Split into the two light parties an eighth of a turn either side of the diamond, 7m from the centre: MT, H1, M1 and R1 on the clockwise side, OT, H2, M2 and R2 on the counter-clockwise side. Each side takes one stack.",
+      "tolerance": 1.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "ParadiseLost",
+        "time": 249.52,
+        "line": 328
+      },
+      "title": "Burn Pandora before Paradise Lost",
+      "cue": "Paradise Lost cast starts",
+      "rule": "The enrage: nothing to dodge, she has to die before the cast ends. Everyone stays in melee range around her south side and pushes damage.",
+      "roles": {
+        "MainTank": {
+          "rule": "Hold Pandora at the centre from 4m north."
+        }
+      },
+      "tolerance": 2.0,
+      "skip": false
+    }
+  ],
+  "draft": true
+}

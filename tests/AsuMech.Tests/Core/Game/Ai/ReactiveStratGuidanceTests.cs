@@ -1,6 +1,5 @@
 using AsuMech.Core.Game.Ai;
 using AsuMech.Core.Game.Party;
-using AsuMech.Scenarios.Fru.P4CrystallizeTime;
 using AsuMech.Scenarios.Ucob.P5Exaflares;
 using AsuMech.Scenarios.Umad.P3BlackHole;
 using AsuMech.Scenarios.Umad.P5Celestriad;
@@ -20,7 +19,6 @@ public class ReactiveStratGuidanceTests
     // keyed like a timeline order, so a lesson can guide it.
     [TestCase(typeof(UmadP5CelestriadScenario), "UmadP5CelestriadAi")]
     [TestCase(typeof(UmadP5ExaflaresScenario), "UmadP5ExaflaresAi")]
-    [TestCase(typeof(FruP4CrystallizeTimeScenario), "FruP4CrystallizeTimeAi")]
     [TestCase(typeof(UcobP5ExaflaresScenario), "UcobP5ExaflaresAi")]
     public void ThePlayerSeatIsGuided(Type scenario, string stratClass)
     {

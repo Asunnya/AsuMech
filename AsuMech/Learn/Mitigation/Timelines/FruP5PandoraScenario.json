@@ -1,0 +1,1462 @@
+{
+  "scenario": "FruP5PandoraScenario",
+  "casts": [
+    {
+      "actionId": 40114,
+      "name": "attack",
+      "start": 3.133,
+      "resolve": 3.133,
+      "occurrence": 1
+    },
+    {
+      "actionId": 40115,
+      "name": "",
+      "start": 3.85,
+      "resolve": 3.85,
+      "occurrence": 1
+    },
+    {
+      "actionId": 40306,
+      "name": "Fulgent Blade",
+      "start": 5.267,
+      "resolve": 10.967,
+      "occurrence": 1
+    },
+    {
+      "actionId": 40114,
+      "name": "attack",
+      "start": 14.417,
+      "resolve": 14.417,
+      "occurrence": 2
+    },
+    {
+      "actionId": 40115,
+      "name": "",
+      "start": 15.133,
+      "resolve": 15.133,
+      "occurrence": 2
+    },
+    {
+      "actionId": 40118,
+      "name": "the Path of Darkness",
+      "start": 15.333,
+      "resolve": 22.033,
+      "occurrence": 1
+    },
+    {
+      "actionId": 40307,
+      "name": "the Path of Light",
+      "start": 15.333,
+      "resolve": 22.033,
+      "occurrence": 1
+    },
+    {
+      "actionId": 40114,
+      "name": "attack",
+      "start": 17.533,
+      "resolve": 17.533,
+      "occurrence": 3
+    },
+    {
+      "actionId": 40115,
+      "name": "",
+      "start": 18.25,
+      "resolve": 18.25,
+      "occurrence": 3
+    },
+    {
+      "actionId": 40118,
+      "name": "the Path of Darkness",
+      "start": 19.333,
+      "resolve": 26.033,
+      "occurrence": 2
+    },
+    {
+      "actionId": 40307,
+      "name": "the Path of Light",
+      "start": 19.333,
+      "resolve": 26.033,
+      "occurrence": 2
+    },
+    {
+      "actionId": 40114,
+      "name": "attack",
+      "start": 20.717,
+      "resolve": 20.717,
+      "occurrence": 4
+    },
+    {
+      "actionId": 40115,
+      "name": "",
+      "start": 21.433,
+      "resolve": 21.433,
+      "occurrence": 4
+    },
+    {
+      "actionId": 40118,
+      "name": "the Path of Darkness",
+      "start": 23.35,
+      "resolve": 30.05,
+      "occurrence": 3
+    },
+    {
+      "actionId": 40307,
+      "name": "the Path of Light",
+      "start": 23.35,
+      "resolve": 30.05,
+      "occurrence": 3
+    },
+    {
+      "actionId": 40114,
+      "name": "attack",
+      "start": 23.833,
+      "resolve": 23.833,
+      "occurrence": 5
+    },
+    {
+      "actionId": 40309,
+      "name": "the Path of Darkness",
+      "start": 24.416,
+      "resolve": 24.416,
+      "occurrence": 4
+    },
+    {
+      "actionId": 40308,
+      "name": "the Path of Light",
+      "start": 24.416,
+      "resolve": 24.416,
+      "occurrence": 4
+    },
+    {
+      "actionId": 40115,
+      "name": "",
+      "start": 24.55,
+      "resolve": 24.55,
+      "occurrence": 5
+    },
+    {
+      "actionId": 40308,
+      "name": "the Path of Light",
+      "start": 26.466,
+      "resolve": 26.466,
+      "occurrence": 5
+    },
+    {
+      "actionId": 40309,
+      "name": "the Path of Darkness",
+      "start": 26.466,
+      "resolve": 26.466,
+      "occurrence": 5
+    },
+    {
+      "actionId": 40114,
+      "name": "attack",
+      "start": 27,
+      "resolve": 27,
+      "occurrence": 6
+    },
+    {
+      "actionId": 40115,
+      "name": "",
+      "start": 27.716,
+      "resolve": 27.716,
+      "occurrence": 6
+    },
+    {
+      "actionId": 40309,
+      "name": "the Path of Darkness",
+      "start": 28.416,
+      "resolve": 28.416,
+      "occurrence": 6
+    },
+    {
+      "actionId": 40308,
+      "name": "the Path of Light",
+      "start": 28.416,
+      "resolve": 28.416,
+      "occurrence": 6
+    },
+    {
+      "actionId": 40310,
+      "name": "Akh Morn",
+      "start": 30.166,
+      "resolve": 37.866,
+      "occurrence": 1
+    },
+    {
+      "actionId": 40309,
+      "name": "the Path of Darkness",
+      "start": 30.466,
+      "resolve": 30.466,
+      "occurrence": 7
+    },
+    {
+      "actionId": 40308,
+      "name": "the Path of Light",
+      "start": 30.466,
+      "resolve": 30.466,
+      "occurrence": 7
+    },
+    {
+      "actionId": 40309,
+      "name": "the Path of Darkness",
+      "start": 32.416,
+      "resolve": 32.416,
+      "occurrence": 8
+    },
+    {
+      "actionId": 40308,
+      "name": "the Path of Light",
+      "start": 32.416,
+      "resolve": 32.416,
+      "occurrence": 8
+    },
+    {
+      "actionId": 40309,
+      "name": "the Path of Darkness",
+      "start": 34.466,
+      "resolve": 34.466,
+      "occurrence": 9
+    },
+    {
+      "actionId": 40308,
+      "name": "the Path of Light",
+      "start": 34.466,
+      "resolve": 34.466,
+      "occurrence": 9
+    },
+    {
+      "actionId": 40309,
+      "name": "the Path of Darkness",
+      "start": 36.516,
+      "resolve": 36.516,
+      "occurrence": 10
+    },
+    {
+      "actionId": 40308,
+      "name": "the Path of Light",
+      "start": 36.516,
+      "resolve": 36.516,
+      "occurrence": 10
+    },
+    {
+      "actionId": 40311,
+      "name": "Akh Morn",
+      "start": 38.233,
+      "resolve": 38.233,
+      "occurrence": 2
+    },
+    {
+      "actionId": 40312,
+      "name": "Akh Morn",
+      "start": 38.233,
+      "resolve": 38.233,
+      "occurrence": 3
+    },
+    {
+      "actionId": 40309,
+      "name": "the Path of Darkness",
+      "start": 38.566,
+      "resolve": 38.566,
+      "occurrence": 11
+    },
+    {
+      "actionId": 40308,
+      "name": "the Path of Light",
+      "start": 38.566,
+      "resolve": 38.566,
+      "occurrence": 11
+    },
+    {
+      "actionId": 40309,
+      "name": "the Path of Darkness",
+      "start": 40.616,
+      "resolve": 40.616,
+      "occurrence": 12
+    },
+    {
+      "actionId": 40308,
+      "name": "the Path of Light",
+      "start": 40.616,
+      "resolve": 40.616,
+      "occurrence": 12
+    },
+    {
+      "actionId": 40114,
+      "name": "attack",
+      "start": 41.3,
+      "resolve": 41.3,
+      "occurrence": 7
+    },
+    {
+      "actionId": 40115,
+      "name": "",
+      "start": 42.016,
+      "resolve": 42.016,
+      "occurrence": 7
+    },
+    {
+      "actionId": 40319,
+      "name": "Paradise Regained",
+      "start": 42.466,
+      "resolve": 46.166,
+      "occurrence": 1
+    },
+    {
+      "actionId": 40313,
+      "name": "Wings Dark and Light",
+      "start": 49.583,
+      "resolve": 56.183,
+      "occurrence": 1
+    },
+    {
+      "actionId": 43,
+      "name": "Holmgang",
+      "start": 55.366,
+      "resolve": 55.366,
+      "occurrence": 1
+    },
+    {
+      "actionId": 16464,
+      "name": "Nascent Flash",
+      "start": 56.366,
+      "resolve": 56.366,
+      "occurrence": 1
+    },
+    {
+      "actionId": 40320,
+      "name": "Explosion",
+      "start": 56.849,
+      "resolve": 56.849,
+      "occurrence": 1
+    },
+    {
+      "actionId": 40314,
+      "name": "Wings Dark and Light",
+      "start": 56.866,
+      "resolve": 56.866,
+      "occurrence": 2
+    },
+    {
+      "actionId": 39879,
+      "name": "Wings Dark and Light",
+      "start": 57.666,
+      "resolve": 57.666,
+      "occurrence": 3
+    },
+    {
+      "actionId": 40320,
+      "name": "Explosion",
+      "start": 60.366,
+      "resolve": 60.366,
+      "occurrence": 2
+    },
+    {
+      "actionId": 40315,
+      "name": "Wings Dark and Light",
+      "start": 60.566,
+      "resolve": 60.566,
+      "occurrence": 4
+    },
+    {
+      "actionId": 39880,
+      "name": "Wings Dark and Light",
+      "start": 61.366,
+      "resolve": 61.366,
+      "occurrence": 5
+    },
+    {
+      "actionId": 40320,
+      "name": "Explosion",
+      "start": 63.866,
+      "resolve": 63.866,
+      "occurrence": 3
+    },
+    {
+      "actionId": 40114,
+      "name": "attack",
+      "start": 66.183,
+      "resolve": 66.183,
+      "occurrence": 8
+    },
+    {
+      "actionId": 40115,
+      "name": "",
+      "start": 66.9,
+      "resolve": 66.9,
+      "occurrence": 8
+    },
+    {
+      "actionId": 40114,
+      "name": "attack",
+      "start": 69.35,
+      "resolve": 69.35,
+      "occurrence": 9
+    },
+    {
+      "actionId": 40115,
+      "name": "",
+      "start": 70.067,
+      "resolve": 70.067,
+      "occurrence": 9
+    },
+    {
+      "actionId": 40316,
+      "name": "Polarizing Strikes",
+      "start": 71.484,
+      "resolve": 77.684,
+      "occurrence": 1
+    },
+    {
+      "actionId": 40317,
+      "name": "Cruel Path of Light",
+      "start": 78.036,
+      "resolve": 78.236,
+      "occurrence": 1
+    },
+    {
+      "actionId": 40318,
+      "name": "Cruel Path of Darkness",
+      "start": 78.036,
+      "resolve": 78.236,
+      "occurrence": 1
+    },
+    {
+      "actionId": 40234,
+      "name": "Polarizing Paths",
+      "start": 80.086,
+      "resolve": 82.285995,
+      "occurrence": 1
+    },
+    {
+      "actionId": 40119,
+      "name": "Cruel Path of Light",
+      "start": 80.619,
+      "resolve": 80.619,
+      "occurrence": 2
+    },
+    {
+      "actionId": 40120,
+      "name": "Cruel Path of Darkness",
+      "start": 80.619,
+      "resolve": 80.619,
+      "occurrence": 2
+    },
+    {
+      "actionId": 40317,
+      "name": "Cruel Path of Light",
+      "start": 82.67,
+      "resolve": 82.869995,
+      "occurrence": 3
+    },
+    {
+      "actionId": 40318,
+      "name": "Cruel Path of Darkness",
+      "start": 82.67,
+      "resolve": 82.869995,
+      "occurrence": 3
+    },
+    {
+      "actionId": 40234,
+      "name": "Polarizing Paths",
+      "start": 84.72,
+      "resolve": 86.92,
+      "occurrence": 2
+    },
+    {
+      "actionId": 40119,
+      "name": "Cruel Path of Light",
+      "start": 85.254,
+      "resolve": 85.254,
+      "occurrence": 4
+    },
+    {
+      "actionId": 40120,
+      "name": "Cruel Path of Darkness",
+      "start": 85.254,
+      "resolve": 85.254,
+      "occurrence": 4
+    },
+    {
+      "actionId": 40317,
+      "name": "Cruel Path of Light",
+      "start": 87.304,
+      "resolve": 87.504,
+      "occurrence": 5
+    },
+    {
+      "actionId": 40318,
+      "name": "Cruel Path of Darkness",
+      "start": 87.304,
+      "resolve": 87.504,
+      "occurrence": 5
+    },
+    {
+      "actionId": 40234,
+      "name": "Polarizing Paths",
+      "start": 89.355,
+      "resolve": 91.555,
+      "occurrence": 3
+    },
+    {
+      "actionId": 40119,
+      "name": "Cruel Path of Light",
+      "start": 89.871,
+      "resolve": 89.871,
+      "occurrence": 6
+    },
+    {
+      "actionId": 40120,
+      "name": "Cruel Path of Darkness",
+      "start": 89.871,
+      "resolve": 89.871,
+      "occurrence": 6
+    },
+    {
+      "actionId": 40317,
+      "name": "Cruel Path of Light",
+      "start": 91.922,
+      "resolve": 92.121994,
+      "occurrence": 7
+    },
+    {
+      "actionId": 40318,
+      "name": "Cruel Path of Darkness",
+      "start": 91.922,
+      "resolve": 92.121994,
+      "occurrence": 7
+    },
+    {
+      "actionId": 40114,
+      "name": "attack",
+      "start": 93.972,
+      "resolve": 93.972,
+      "occurrence": 10
+    },
+    {
+      "actionId": 40119,
+      "name": "Cruel Path of Light",
+      "start": 94.506,
+      "resolve": 94.506,
+      "occurrence": 8
+    },
+    {
+      "actionId": 40120,
+      "name": "Cruel Path of Darkness",
+      "start": 94.506,
+      "resolve": 94.506,
+      "occurrence": 8
+    },
+    {
+      "actionId": 40115,
+      "name": "",
+      "start": 94.689,
+      "resolve": 94.689,
+      "occurrence": 10
+    },
+    {
+      "actionId": 40114,
+      "name": "attack",
+      "start": 97.14,
+      "resolve": 97.14,
+      "occurrence": 11
+    },
+    {
+      "actionId": 40115,
+      "name": "",
+      "start": 97.856,
+      "resolve": 97.856,
+      "occurrence": 11
+    },
+    {
+      "actionId": 40326,
+      "name": "Pandora\u0027s Box",
+      "start": 100.307,
+      "resolve": 112.006996,
+      "occurrence": 1
+    },
+    {
+      "actionId": 199,
+      "name": "Last Bastion",
+      "start": 106.575,
+      "resolve": 106.575,
+      "occurrence": 1
+    },
+    {
+      "actionId": 40306,
+      "name": "Fulgent Blade",
+      "start": 118.511,
+      "resolve": 124.211,
+      "occurrence": 2
+    },
+    {
+      "actionId": 40114,
+      "name": "attack",
+      "start": 127.663,
+      "resolve": 127.663,
+      "occurrence": 12
+    },
+    {
+      "actionId": 40115,
+      "name": "",
+      "start": 128.379,
+      "resolve": 128.379,
+      "occurrence": 12
+    },
+    {
+      "actionId": 40118,
+      "name": "the Path of Darkness",
+      "start": 128.563,
+      "resolve": 135.263,
+      "occurrence": 13
+    },
+    {
+      "actionId": 40307,
+      "name": "the Path of Light",
+      "start": 128.563,
+      "resolve": 135.263,
+      "occurrence": 13
+    },
+    {
+      "actionId": 40114,
+      "name": "attack",
+      "start": 130.829,
+      "resolve": 130.829,
+      "occurrence": 13
+    },
+    {
+      "actionId": 40115,
+      "name": "",
+      "start": 131.545,
+      "resolve": 131.545,
+      "occurrence": 13
+    },
+    {
+      "actionId": 40118,
+      "name": "the Path of Darkness",
+      "start": 132.578,
+      "resolve": 139.278,
+      "occurrence": 14
+    },
+    {
+      "actionId": 40307,
+      "name": "the Path of Light",
+      "start": 132.578,
+      "resolve": 139.278,
+      "occurrence": 14
+    },
+    {
+      "actionId": 40114,
+      "name": "attack",
+      "start": 133.945,
+      "resolve": 133.945,
+      "occurrence": 14
+    },
+    {
+      "actionId": 40115,
+      "name": "",
+      "start": 134.661,
+      "resolve": 134.661,
+      "occurrence": 14
+    },
+    {
+      "actionId": 40118,
+      "name": "the Path of Darkness",
+      "start": 136.594,
+      "resolve": 143.29399,
+      "occurrence": 15
+    },
+    {
+      "actionId": 40307,
+      "name": "the Path of Light",
+      "start": 136.594,
+      "resolve": 143.29399,
+      "occurrence": 15
+    },
+    {
+      "actionId": 40114,
+      "name": "attack",
+      "start": 137.077,
+      "resolve": 137.077,
+      "occurrence": 15
+    },
+    {
+      "actionId": 40309,
+      "name": "the Path of Darkness",
+      "start": 137.661,
+      "resolve": 137.661,
+      "occurrence": 16
+    },
+    {
+      "actionId": 40308,
+      "name": "the Path of Light",
+      "start": 137.661,
+      "resolve": 137.661,
+      "occurrence": 16
+    },
+    {
+      "actionId": 40115,
+      "name": "",
+      "start": 137.794,
+      "resolve": 137.794,
+      "occurrence": 15
+    },
+    {
+      "actionId": 40309,
+      "name": "the Path of Darkness",
+      "start": 139.71,
+      "resolve": 139.71,
+      "occurrence": 17
+    },
+    {
+      "actionId": 40308,
+      "name": "the Path of Light",
+      "start": 139.71,
+      "resolve": 139.71,
+      "occurrence": 17
+    },
+    {
+      "actionId": 40114,
+      "name": "attack",
+      "start": 140.21,
+      "resolve": 140.21,
+      "occurrence": 16
+    },
+    {
+      "actionId": 40115,
+      "name": "",
+      "start": 140.926,
+      "resolve": 140.926,
+      "occurrence": 16
+    },
+    {
+      "actionId": 40309,
+      "name": "the Path of Darkness",
+      "start": 141.66,
+      "resolve": 141.66,
+      "occurrence": 18
+    },
+    {
+      "actionId": 40308,
+      "name": "the Path of Light",
+      "start": 141.66,
+      "resolve": 141.66,
+      "occurrence": 18
+    },
+    {
+      "actionId": 40310,
+      "name": "Akh Morn",
+      "start": 143.409,
+      "resolve": 151.109,
+      "occurrence": 4
+    },
+    {
+      "actionId": 40309,
+      "name": "the Path of Darkness",
+      "start": 143.709,
+      "resolve": 143.709,
+      "occurrence": 19
+    },
+    {
+      "actionId": 40308,
+      "name": "the Path of Light",
+      "start": 143.709,
+      "resolve": 143.709,
+      "occurrence": 19
+    },
+    {
+      "actionId": 40309,
+      "name": "the Path of Darkness",
+      "start": 145.659,
+      "resolve": 145.659,
+      "occurrence": 20
+    },
+    {
+      "actionId": 40308,
+      "name": "the Path of Light",
+      "start": 145.659,
+      "resolve": 145.659,
+      "occurrence": 20
+    },
+    {
+      "actionId": 40308,
+      "name": "the Path of Light",
+      "start": 147.708,
+      "resolve": 147.708,
+      "occurrence": 21
+    },
+    {
+      "actionId": 40309,
+      "name": "the Path of Darkness",
+      "start": 147.708,
+      "resolve": 147.708,
+      "occurrence": 21
+    },
+    {
+      "actionId": 40308,
+      "name": "the Path of Light",
+      "start": 149.758,
+      "resolve": 149.758,
+      "occurrence": 22
+    },
+    {
+      "actionId": 40309,
+      "name": "the Path of Darkness",
+      "start": 149.758,
+      "resolve": 149.758,
+      "occurrence": 22
+    },
+    {
+      "actionId": 40311,
+      "name": "Akh Morn",
+      "start": 151.474,
+      "resolve": 151.474,
+      "occurrence": 5
+    },
+    {
+      "actionId": 40312,
+      "name": "Akh Morn",
+      "start": 151.474,
+      "resolve": 151.474,
+      "occurrence": 6
+    },
+    {
+      "actionId": 40308,
+      "name": "the Path of Light",
+      "start": 151.807,
+      "resolve": 151.807,
+      "occurrence": 23
+    },
+    {
+      "actionId": 40309,
+      "name": "the Path of Darkness",
+      "start": 151.807,
+      "resolve": 151.807,
+      "occurrence": 23
+    },
+    {
+      "actionId": 40308,
+      "name": "the Path of Light",
+      "start": 153.857,
+      "resolve": 153.857,
+      "occurrence": 24
+    },
+    {
+      "actionId": 40309,
+      "name": "the Path of Darkness",
+      "start": 153.857,
+      "resolve": 153.857,
+      "occurrence": 24
+    },
+    {
+      "actionId": 40114,
+      "name": "attack",
+      "start": 154.473,
+      "resolve": 154.473,
+      "occurrence": 17
+    },
+    {
+      "actionId": 40115,
+      "name": "",
+      "start": 155.19,
+      "resolve": 155.19,
+      "occurrence": 17
+    },
+    {
+      "actionId": 40308,
+      "name": "the Path of Light",
+      "start": 155.906,
+      "resolve": 155.906,
+      "occurrence": 25
+    },
+    {
+      "actionId": 40309,
+      "name": "the Path of Darkness",
+      "start": 155.906,
+      "resolve": 155.906,
+      "occurrence": 25
+    },
+    {
+      "actionId": 40114,
+      "name": "attack",
+      "start": 157.656,
+      "resolve": 157.656,
+      "occurrence": 18
+    },
+    {
+      "actionId": 40308,
+      "name": "the Path of Light",
+      "start": 157.956,
+      "resolve": 157.956,
+      "occurrence": 26
+    },
+    {
+      "actionId": 40309,
+      "name": "the Path of Darkness",
+      "start": 157.956,
+      "resolve": 157.956,
+      "occurrence": 26
+    },
+    {
+      "actionId": 40115,
+      "name": "",
+      "start": 158.372,
+      "resolve": 158.372,
+      "occurrence": 18
+    },
+    {
+      "actionId": 40319,
+      "name": "Paradise Regained",
+      "start": 159.788,
+      "resolve": 163.48799,
+      "occurrence": 2
+    },
+    {
+      "actionId": 40313,
+      "name": "Wings Dark and Light",
+      "start": 166.903,
+      "resolve": 173.503,
+      "occurrence": 6
+    },
+    {
+      "actionId": 30,
+      "name": "Hallowed Ground",
+      "start": 172.702,
+      "resolve": 172.702,
+      "occurrence": 1
+    },
+    {
+      "actionId": 7382,
+      "name": "Intervention",
+      "start": 173.702,
+      "resolve": 173.702,
+      "occurrence": 1
+    },
+    {
+      "actionId": 40320,
+      "name": "Explosion",
+      "start": 174.185,
+      "resolve": 174.185,
+      "occurrence": 4
+    },
+    {
+      "actionId": 40314,
+      "name": "Wings Dark and Light",
+      "start": 174.202,
+      "resolve": 174.202,
+      "occurrence": 7
+    },
+    {
+      "actionId": 39879,
+      "name": "Wings Dark and Light",
+      "start": 175.001,
+      "resolve": 175.001,
+      "occurrence": 8
+    },
+    {
+      "actionId": 40320,
+      "name": "Explosion",
+      "start": 177.684,
+      "resolve": 177.684,
+      "occurrence": 5
+    },
+    {
+      "actionId": 40315,
+      "name": "Wings Dark and Light",
+      "start": 177.901,
+      "resolve": 177.901,
+      "occurrence": 9
+    },
+    {
+      "actionId": 39880,
+      "name": "Wings Dark and Light",
+      "start": 178.7,
+      "resolve": 178.7,
+      "occurrence": 10
+    },
+    {
+      "actionId": 40320,
+      "name": "Explosion",
+      "start": 181.2,
+      "resolve": 181.2,
+      "occurrence": 6
+    },
+    {
+      "actionId": 40316,
+      "name": "Polarizing Strikes",
+      "start": 183.483,
+      "resolve": 189.683,
+      "occurrence": 2
+    },
+    {
+      "actionId": 40317,
+      "name": "Cruel Path of Light",
+      "start": 190.031,
+      "resolve": 190.231,
+      "occurrence": 9
+    },
+    {
+      "actionId": 40318,
+      "name": "Cruel Path of Darkness",
+      "start": 190.031,
+      "resolve": 190.231,
+      "occurrence": 9
+    },
+    {
+      "actionId": 40234,
+      "name": "Polarizing Paths",
+      "start": 192.081,
+      "resolve": 194.28099,
+      "occurrence": 4
+    },
+    {
+      "actionId": 40119,
+      "name": "Cruel Path of Light",
+      "start": 192.614,
+      "resolve": 192.614,
+      "occurrence": 10
+    },
+    {
+      "actionId": 40120,
+      "name": "Cruel Path of Darkness",
+      "start": 192.614,
+      "resolve": 192.614,
+      "occurrence": 10
+    },
+    {
+      "actionId": 40317,
+      "name": "Cruel Path of Light",
+      "start": 194.663,
+      "resolve": 194.86299,
+      "occurrence": 11
+    },
+    {
+      "actionId": 40318,
+      "name": "Cruel Path of Darkness",
+      "start": 194.663,
+      "resolve": 194.86299,
+      "occurrence": 11
+    },
+    {
+      "actionId": 40234,
+      "name": "Polarizing Paths",
+      "start": 196.713,
+      "resolve": 198.913,
+      "occurrence": 5
+    },
+    {
+      "actionId": 40119,
+      "name": "Cruel Path of Light",
+      "start": 197.246,
+      "resolve": 197.246,
+      "occurrence": 12
+    },
+    {
+      "actionId": 40120,
+      "name": "Cruel Path of Darkness",
+      "start": 197.246,
+      "resolve": 197.246,
+      "occurrence": 12
+    },
+    {
+      "actionId": 40317,
+      "name": "Cruel Path of Light",
+      "start": 199.295,
+      "resolve": 199.495,
+      "occurrence": 13
+    },
+    {
+      "actionId": 40318,
+      "name": "Cruel Path of Darkness",
+      "start": 199.295,
+      "resolve": 199.495,
+      "occurrence": 13
+    },
+    {
+      "actionId": 40234,
+      "name": "Polarizing Paths",
+      "start": 201.345,
+      "resolve": 203.545,
+      "occurrence": 6
+    },
+    {
+      "actionId": 40119,
+      "name": "Cruel Path of Light",
+      "start": 201.861,
+      "resolve": 201.861,
+      "occurrence": 14
+    },
+    {
+      "actionId": 40120,
+      "name": "Cruel Path of Darkness",
+      "start": 201.861,
+      "resolve": 201.861,
+      "occurrence": 14
+    },
+    {
+      "actionId": 40317,
+      "name": "Cruel Path of Light",
+      "start": 203.911,
+      "resolve": 204.111,
+      "occurrence": 15
+    },
+    {
+      "actionId": 40318,
+      "name": "Cruel Path of Darkness",
+      "start": 203.911,
+      "resolve": 204.111,
+      "occurrence": 15
+    },
+    {
+      "actionId": 40114,
+      "name": "attack",
+      "start": 205.96,
+      "resolve": 205.96,
+      "occurrence": 19
+    },
+    {
+      "actionId": 40119,
+      "name": "Cruel Path of Light",
+      "start": 206.494,
+      "resolve": 206.494,
+      "occurrence": 16
+    },
+    {
+      "actionId": 40120,
+      "name": "Cruel Path of Darkness",
+      "start": 206.494,
+      "resolve": 206.494,
+      "occurrence": 16
+    },
+    {
+      "actionId": 40115,
+      "name": "",
+      "start": 206.677,
+      "resolve": 206.677,
+      "occurrence": 19
+    },
+    {
+      "actionId": 40306,
+      "name": "Fulgent Blade",
+      "start": 209.126,
+      "resolve": 214.826,
+      "occurrence": 3
+    },
+    {
+      "actionId": 40114,
+      "name": "attack",
+      "start": 218.257,
+      "resolve": 218.257,
+      "occurrence": 20
+    },
+    {
+      "actionId": 40115,
+      "name": "",
+      "start": 218.974,
+      "resolve": 218.974,
+      "occurrence": 20
+    },
+    {
+      "actionId": 40118,
+      "name": "the Path of Darkness",
+      "start": 219.191,
+      "resolve": 225.89099,
+      "occurrence": 27
+    },
+    {
+      "actionId": 40307,
+      "name": "the Path of Light",
+      "start": 219.191,
+      "resolve": 225.89099,
+      "occurrence": 27
+    },
+    {
+      "actionId": 40114,
+      "name": "attack",
+      "start": 221.423,
+      "resolve": 221.423,
+      "occurrence": 21
+    },
+    {
+      "actionId": 40115,
+      "name": "",
+      "start": 222.14,
+      "resolve": 222.14,
+      "occurrence": 21
+    },
+    {
+      "actionId": 40118,
+      "name": "the Path of Darkness",
+      "start": 223.206,
+      "resolve": 229.90599,
+      "occurrence": 28
+    },
+    {
+      "actionId": 40307,
+      "name": "the Path of Light",
+      "start": 223.206,
+      "resolve": 229.90599,
+      "occurrence": 28
+    },
+    {
+      "actionId": 40114,
+      "name": "attack",
+      "start": 224.589,
+      "resolve": 224.589,
+      "occurrence": 22
+    },
+    {
+      "actionId": 40115,
+      "name": "",
+      "start": 225.306,
+      "resolve": 225.306,
+      "occurrence": 22
+    },
+    {
+      "actionId": 40118,
+      "name": "the Path of Darkness",
+      "start": 227.205,
+      "resolve": 233.905,
+      "occurrence": 29
+    },
+    {
+      "actionId": 40307,
+      "name": "the Path of Light",
+      "start": 227.205,
+      "resolve": 233.905,
+      "occurrence": 29
+    },
+    {
+      "actionId": 40114,
+      "name": "attack",
+      "start": 227.755,
+      "resolve": 227.755,
+      "occurrence": 23
+    },
+    {
+      "actionId": 40309,
+      "name": "the Path of Darkness",
+      "start": 228.272,
+      "resolve": 228.272,
+      "occurrence": 30
+    },
+    {
+      "actionId": 40308,
+      "name": "the Path of Light",
+      "start": 228.272,
+      "resolve": 228.272,
+      "occurrence": 30
+    },
+    {
+      "actionId": 40115,
+      "name": "",
+      "start": 228.472,
+      "resolve": 228.472,
+      "occurrence": 23
+    },
+    {
+      "actionId": 40308,
+      "name": "the Path of Light",
+      "start": 230.321,
+      "resolve": 230.321,
+      "occurrence": 31
+    },
+    {
+      "actionId": 40309,
+      "name": "the Path of Darkness",
+      "start": 230.321,
+      "resolve": 230.321,
+      "occurrence": 31
+    },
+    {
+      "actionId": 40114,
+      "name": "attack",
+      "start": 230.871,
+      "resolve": 230.871,
+      "occurrence": 24
+    },
+    {
+      "actionId": 40115,
+      "name": "",
+      "start": 231.588,
+      "resolve": 231.588,
+      "occurrence": 24
+    },
+    {
+      "actionId": 40309,
+      "name": "the Path of Darkness",
+      "start": 232.271,
+      "resolve": 232.271,
+      "occurrence": 32
+    },
+    {
+      "actionId": 40308,
+      "name": "the Path of Light",
+      "start": 232.271,
+      "resolve": 232.271,
+      "occurrence": 32
+    },
+    {
+      "actionId": 40310,
+      "name": "Akh Morn",
+      "start": 234.02,
+      "resolve": 241.72,
+      "occurrence": 7
+    },
+    {
+      "actionId": 40309,
+      "name": "the Path of Darkness",
+      "start": 234.32,
+      "resolve": 234.32,
+      "occurrence": 33
+    },
+    {
+      "actionId": 40308,
+      "name": "the Path of Light",
+      "start": 234.32,
+      "resolve": 234.32,
+      "occurrence": 33
+    },
+    {
+      "actionId": 40309,
+      "name": "the Path of Darkness",
+      "start": 236.286,
+      "resolve": 236.286,
+      "occurrence": 34
+    },
+    {
+      "actionId": 40308,
+      "name": "the Path of Light",
+      "start": 236.286,
+      "resolve": 236.286,
+      "occurrence": 34
+    },
+    {
+      "actionId": 40309,
+      "name": "the Path of Darkness",
+      "start": 238.336,
+      "resolve": 238.336,
+      "occurrence": 35
+    },
+    {
+      "actionId": 40308,
+      "name": "the Path of Light",
+      "start": 238.336,
+      "resolve": 238.336,
+      "occurrence": 35
+    },
+    {
+      "actionId": 40309,
+      "name": "the Path of Darkness",
+      "start": 240.385,
+      "resolve": 240.385,
+      "occurrence": 36
+    },
+    {
+      "actionId": 40308,
+      "name": "the Path of Light",
+      "start": 240.385,
+      "resolve": 240.385,
+      "occurrence": 36
+    },
+    {
+      "actionId": 40311,
+      "name": "Akh Morn",
+      "start": 242.102,
+      "resolve": 242.102,
+      "occurrence": 8
+    },
+    {
+      "actionId": 40312,
+      "name": "Akh Morn",
+      "start": 242.102,
+      "resolve": 242.102,
+      "occurrence": 9
+    },
+    {
+      "actionId": 40309,
+      "name": "the Path of Darkness",
+      "start": 242.435,
+      "resolve": 242.435,
+      "occurrence": 37
+    },
+    {
+      "actionId": 40308,
+      "name": "the Path of Light",
+      "start": 242.435,
+      "resolve": 242.435,
+      "occurrence": 37
+    },
+    {
+      "actionId": 40309,
+      "name": "the Path of Darkness",
+      "start": 244.484,
+      "resolve": 244.484,
+      "occurrence": 38
+    },
+    {
+      "actionId": 40308,
+      "name": "the Path of Light",
+      "start": 244.484,
+      "resolve": 244.484,
+      "occurrence": 38
+    },
+    {
+      "actionId": 40114,
+      "name": "attack",
+      "start": 245.184,
+      "resolve": 245.184,
+      "occurrence": 25
+    },
+    {
+      "actionId": 40115,
+      "name": "",
+      "start": 245.901,
+      "resolve": 245.901,
+      "occurrence": 25
+    },
+    {
+      "actionId": 40114,
+      "name": "attack",
+      "start": 248.35,
+      "resolve": 248.35,
+      "occurrence": 26
+    },
+    {
+      "actionId": 40115,
+      "name": "",
+      "start": 249.067,
+      "resolve": 249.067,
+      "occurrence": 26
+    },
+    {
+      "actionId": 40327,
+      "name": "Paradise Lost",
+      "start": 250.533,
+      "resolve": 262.233,
+      "occurrence": 1
+    }
+  ],
+  "names": [
+    "attack",
+    "",
+    "Fulgent Blade",
+    "the Path of Darkness",
+    "the Path of Light",
+    "Akh Morn",
+    "Paradise Regained",
+    "Wings Dark and Light",
+    "Holmgang",
+    "Nascent Flash",
+    "Explosion",
+    "Polarizing Strikes",
+    "Cruel Path of Light",
+    "Cruel Path of Darkness",
+    "Polarizing Paths",
+    "Pandora\u0027s Box",
+    "Last Bastion",
+    "Hallowed Ground",
+    "Intervention",
+    "Paradise Lost"
+  ]
+}

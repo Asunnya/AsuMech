@@ -1,10 +1,8 @@
 using AsuMech.Core.Game.Party;
 using AsuMech.Core.Native.Interfaces;
 using AsuMech.Scenarios;
-using AsuMech.Scenarios.Fru.P3Apocalypse;
-using AsuMech.Scenarios.Fru.P3UltimateRelativity;
-using AsuMech.Scenarios.Fru.P4CrystallizeTime;
-using AsuMech.Scenarios.Fru.P4DarklitDragonsong;
+using AsuMech.Scenarios.Fru.P3OracleOfDarkness;
+using AsuMech.Scenarios.Fru.P4UsurperAndOracle;
 using StatusId = AsuMech.Scenarios.Fru.FruConstants.StatusId;
 
 namespace AsuMech.Tests;
@@ -20,20 +18,29 @@ public class PerSeatSettingsTests
 
     private static IEnumerable<TestCaseData> Cases()
     {
-        yield return Case<FruP3UltimateRelativityScenario, FruP3UltimateRelativityStateOverrides>("Ultimate Relativity", "long fire", 13, (o, solo) =>
+        yield return Case<FruP3OracleOfDarknessScenario, FruP3OracleOfDarknessStateOverrides>("Oracle of Darkness", "long fire", FruP3Tab.RelativityClock + 13, (o, solo) =>
             {
+                FruP3Tab.TabUltimateRelativity(o);
                 o.DpsIce = false;
                 Pick(o.Fire, RelativityFire.Long, solo);
             },
-            (StatusId.DarkFireWaiting, FruP3UltimateRelativityState.FireAt(2) - 13), (StatusId.ShadoweyeWaiting, null));
-        yield return Case<FruP3ApocalypseScenario, FruP3ApocalypseStateOverrides>("Apocalypse", "long Dark Water", 13.5,
-            (o, solo) => Pick(o.DarkWater, ApocalypseWater.Long, solo), (StatusId.DarkWaterWaiting, FruP3ApocalypseState.WaterAt(3) - 13.5f));
-        yield return Case<FruP4CrystallizeTimeScenario, FruP4CrystallizeTimeStateOverrides>("Crystallize Time", "Blue + Darkness", 13,
-            (o, solo) => Pick(o.PlayerDebuffs, CrystallizeDebuffChoice.BlueDarkness, solo), (StatusId.Wyrmfang, null), (StatusId.UnholyDarknessWaiting, null));
-        yield return Case<FruP4CrystallizeTimeScenario, FruP4CrystallizeTimeStateOverrides>("Crystallize Time", "Red + Ice", 13,
-            (o, solo) => Pick(o.PlayerDebuffs, CrystallizeDebuffChoice.RedIce, solo), (StatusId.Wyrmclaw, null), (StatusId.DarkBlizzardWaiting, null));
-        yield return Case<FruP4DarklitDragonsongScenario, FruP4DarklitDragonsongStateOverrides>("Darklit Dragonsong", "chained with Dark Water", 22.5, (o, solo) =>
+            (StatusId.DarkFireWaiting, FruP3OracleOfDarknessState.UltimateRelativityRolls.FireAt(2) - FruP3Tab.RelativityClock - 13), (StatusId.ShadoweyeWaiting, null));
+        yield return Case<FruP3OracleOfDarknessScenario, FruP3OracleOfDarknessStateOverrides>("Oracle of Darkness", "long Dark Water", FruP3Tab.ApocalypseClock + 13.5,
+            (o, solo) => Pick(FruP3Tab.TabApocalypse(o).DarkWater, ApocalypseWater.Long, solo),
+            (StatusId.DarkWaterWaiting, FruP3OracleOfDarknessState.ApocalypseRolls.WaterAt(3) - FruP3Tab.ApocalypseClock - 13.5f));
+        yield return Case<FruP4UsurperAndOracleScenario, FruP4UsurperAndOracleStateOverrides>("Crystallize Time", "Blue + Darkness", 102.07, (o, solo) =>
             {
+                o.Practice = FruP4Practice.CrystallizeTime;
+                Pick(o.PlayerDebuffs, CrystallizeDebuffChoice.BlueDarkness, solo);
+            }, (StatusId.Wyrmfang, null), (StatusId.UnholyDarknessWaiting, null));
+        yield return Case<FruP4UsurperAndOracleScenario, FruP4UsurperAndOracleStateOverrides>("Crystallize Time", "Red + Ice", 102.07, (o, solo) =>
+            {
+                o.Practice = FruP4Practice.CrystallizeTime;
+                Pick(o.PlayerDebuffs, CrystallizeDebuffChoice.RedIce, solo);
+            }, (StatusId.Wyrmclaw, null), (StatusId.DarkBlizzardWaiting, null));
+        yield return Case<FruP4UsurperAndOracleScenario, FruP4UsurperAndOracleStateOverrides>("Darklit Dragonsong", "chained with Dark Water", 39.96, (o, solo) =>
+            {
+                o.Practice = FruP4Practice.DarklitDragonsong;
                 Pick(o.Chained, true, solo);
                 Pick(o.DarkWater, true, solo);
             },

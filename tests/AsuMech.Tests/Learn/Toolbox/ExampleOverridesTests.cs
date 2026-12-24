@@ -8,8 +8,8 @@ using AsuMech.Scenarios;
 using AsuMech.Scenarios.Top;
 using AsuMech.Scenarios.Dsr.P2Thordan;
 using AsuMech.Scenarios.Dsr.P6DoubleDragons;
-using AsuMech.Scenarios.Fru.P3UltimateRelativity;
-using AsuMech.Scenarios.Fru.P5FulgentBlade;
+using AsuMech.Scenarios.Fru.P3OracleOfDarkness;
+using AsuMech.Scenarios.Fru.P5Pandora;
 using AsuMech.Scenarios.M11s.Meteorain;
 using AsuMech.Scenarios.Top.P2PartySynergy;
 using AsuMech.Scenarios.Ucob.P2Nael;
@@ -94,7 +94,7 @@ public class ExampleOverridesTests
     [Test]
     public void DictionariesByRole()
     {
-        var overrides = new FruP3UltimateRelativityStateOverrides();
+        var overrides = new FruP3OracleOfDarknessStateOverrides();
         var applied = ExampleOverrides.Apply(overrides, new Dictionary<string, string> { ["Debuffs"] = "[(MainTank,ShortSupport),(MeleeDpsA,LongDps)]" });
         Assert.That(applied, Is.EqualTo(new[] { "Debuffs" }));
         Assert.That(overrides.Debuffs![PartyRole.MainTank], Is.EqualTo(RelativityDebuff.ShortSupport));
@@ -133,7 +133,7 @@ public class ExampleOverridesTests
         Assert.That(blackHole.StackTargets, Is.EqualTo(new[] { PartyRole.CasterDps, PartyRole.PhysRangedDps }));
         Assert.That(blackHole.ImplosionAttack, Is.EqualTo(12345u));
 
-        var fulgent = new FruP5FulgentBladeStateOverrides();
+        var fulgent = new FruP5PandoraStateOverrides();
         Assert.That(ExampleOverrides.Apply(fulgent, new Dictionary<string, string> { ["CardinalDarkInward"] = "[true,false,false,true]" }), Is.EqualTo(new[] { "CardinalDarkInward" }));
         Assert.That(fulgent.CardinalDarkInward, Is.EqualTo(new[] { true, false, false, true }));
 

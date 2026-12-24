@@ -1,0 +1,614 @@
+{
+  "scenario": "FruP2UsurperOfFrostScenario",
+  "strat": "NA",
+  "sources": [
+    {
+      "label": "NAUR FRU guide (P2 intro: Quadruple Slap)",
+      "url": "https://naurffxiv.com/ultimate/fru/guide"
+    },
+    {
+      "label": "NAUR LesBin P2",
+      "url": "https://tinyurl.com/lesbin-p2"
+    },
+    {
+      "label": "NAUR LesBin - Diamond Dust / Light Rampant - Partner Swap DD4/4 + EW Light Rampant",
+      "url": "https://docs.google.com/presentation/d/1VqIifgNf8RzXIWb8EGGVdKvOtKk0HmhPcHIMpizYuig/edit#slide=id.g31ad41a9148_0_9"
+    },
+    {
+      "label": "Materia Raiding Mirror, Mirror raidplan (red mirror page matches; its kick sides and Banish layout differ)",
+      "url": "https://raidplan.io/plan/gFwpXMjpVgxgcnpi"
+    },
+    {
+      "label": "NAUR LesBin Intermission",
+      "url": "https://tinyurl.com/lesbin-intermission"
+    }
+  ],
+  "steps": [
+    {
+      "key": {
+        "cls": "QuadrupleSlap",
+        "time": 0.5,
+        "line": 130
+      },
+      "title": "Pick up the Usurper, party around her",
+      "cue": "Usurper of Frost appears in the centre",
+      "rule": "Quadruple Slap is a two-hit buster on the main tank that leaves a vulnerability. Melee take her flanks; healers and ranged stand behind her, about 8m south of the centre.",
+      "roles": {
+        "MainTank": {
+          "rule": "Tank her 4m north of the centre, facing her away from the party. Invuln as the first slap's cast finishes so it covers both hits."
+        },
+        "OffTank": {
+          "rule": "Stand next to the main tank. Provoke right after the second slap lands, so the next auto doesn't hit the main tank through the vulnerability."
+        },
+        "MeleeDpsA": {
+          "rule": "West flank, 3m from her."
+        },
+        "MeleeDpsB": {
+          "rule": "East flank, 3m from her."
+        }
+      },
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "DiamondDust",
+        "time": 39.28,
+        "line": 187
+      },
+      "title": "Partner swap: take your bait spot",
+      "cue": "Axe or Scythe Kick cast, Frigid Stone markers on four players",
+      "rule": "Your spot: MT north, OT east, H2 south, H1 west, R2 north-east, M2 south-east, M1 south-west, R1 north-west. Marked players go on the other kind of spot than the first ice circles (circles on cardinals: marked on intercards), unmarked on the same kind. If your spot is the wrong kind, swap with your partner: supports one spot counter-clockwise, DPS one spot clockwise. Axe Kick: get out past it, marked at the wall, unmarked just inside it. Scythe Kick: stay in, unmarked hugging the centre to bait the cones, marked 3m out.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "DiamondDust",
+        "time": 44.68,
+        "line": 188
+      },
+      "title": "Drop the Frigid Stones",
+      "cue": "The second ice circles appear",
+      "rule": "Stay on your spot. Marked: drop your stone where the strat puts it, at the wall after Axe Kick or 8m out after Scythe Kick, then come back in. Unmarked: after Axe Kick walk in to 4m as soon as the kick ends; after Scythe Kick stay at the centre.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "DiamondDust",
+        "time": 47.33,
+        "line": 189
+      },
+      "title": "Line up for the knockback",
+      "cue": "The Frigid Stones go off",
+      "rule": "Heavenly Strike throws everyone out from the centre to where the first ice circles fell. Light party 1 (MT, H1, M1, R1) takes the west end of that axis (north if it runs north-south), light party 2 the other end: stand 3m from the centre on your end, nudged clear of the needle lines. If the light clone sits on one of those ends, both groups aim a bit clockwise.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "DiamondDust",
+        "time": 53.03,
+        "line": 190
+      },
+      "title": "Land clear of the needles",
+      "cue": "Heavenly Strike knocks you back",
+      "rule": "Ride the knockback to the wall at your end, then slide along it just enough to be clear of the Frigid Needle circles and lines.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "DiamondDust",
+        "time": 54.08,
+        "line": 191
+      },
+      "title": "Stack on your healer",
+      "cue": "Frigid Needles go off",
+      "rule": "Settle on your group's spot at the wall, a little clockwise if the clone sits on your end, and stack on your healer for the first Sinbound Holy.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "DiamondDust",
+        "from": 55.68,
+        "to": 60.38,
+        "line": 196
+      },
+      "title": "Rotate away from the light clone",
+      "cue": "Sinbound Holy hits your group",
+      "rule": "After each Sinbound Holy, move with your group half a spoke along the wall, away from the light clone inside the arena, so the next stack lands out of the puddle the last one left. If the clone sat on your landing end, both groups go clockwise.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "DiamondDust",
+        "time": 61.946667,
+        "line": 198
+      },
+      "title": "Stop, then look away",
+      "cue": "Fourth Sinbound Holy hits",
+      "rule": "After the last stack you are a quarter turn from where you landed (a bit more in the cursed pattern). Stop 17m out and turn your back to the Usurper outside the arena before her gaze. Then the floor freezes: on Twin Stillness slide behind the ice clone at once and back in front when the first hit goes off; on Twin Silence stay in front, then slide behind her.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "MirrorMirror",
+        "from": 76.73,
+        "to": 79.17,
+        "line": 608
+      },
+      "title": "Stack for Hallowed Ray",
+      "cue": "Hallowed Ray cast starts, marker on a player",
+      "rule": "Stack 4m north of the centre for the Hallowed Ray line stack. If the marker is on you, hold still: the party comes to you.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "MirrorMirror",
+        "time": 81.77,
+        "line": 609
+      },
+      "title": "Hold the Hallowed Ray stack",
+      "tolerance": 2,
+      "skip": true
+    },
+    {
+      "key": {
+        "cls": "MirrorMirror",
+        "time": 95.17,
+        "line": 610
+      },
+      "title": "Scythe Kick baits",
+      "cue": "Mirror, Mirror: the blue and red mirrors appear",
+      "rule": "The Usurper walks to 7.5m opposite the blue mirror. Tanks and melee hug her, healers and ranged hug the blue mirror: Scythe Kick is a donut from both, so stay inside it, and your angle spreads the House of Light cones that follow.",
+      "roles": {
+        "MainTank": {
+          "rule": "Behind the boss on the wall side, a little left as seen from the centre."
+        },
+        "OffTank": {
+          "rule": "Behind the boss on the wall side, a little right as seen from the centre."
+        },
+        "MeleeDpsA": {
+          "rule": "Beside the boss, to her left as seen from the centre, slightly on the centre side."
+        },
+        "MeleeDpsB": {
+          "rule": "Beside the boss, to her right as seen from the centre, slightly on the centre side."
+        },
+        "RegenHealer": {
+          "rule": "Just inside the blue mirror, well off to its right as you face the centre."
+        },
+        "ShieldHealer": {
+          "rule": "Just inside the blue mirror, well off to its left as you face the centre."
+        },
+        "PhysRangedDps": {
+          "rule": "Just inside the blue mirror, a little to its right as you face the centre, between H1 and the line to the centre."
+        },
+        "CasterDps": {
+          "rule": "Just inside the blue mirror, a little to its left as you face the centre, between H2 and the line to the centre."
+        }
+      },
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "MirrorMirror",
+        "time": 108.47,
+        "line": 611
+      },
+      "title": "Red mirror baits",
+      "cue": "The House of Light from the boss and blue mirror resolves",
+      "rule": "Split to the two red mirrors and hug the one you take for its Scythe Kick and House of Light. Healers and ranged take the red mirror nearer the blue one (if both are equally near, the one clockwise of blue); tanks and melee take the other.",
+      "roles": {
+        "MainTank": {
+          "rule": "At the melee group\u0027s red mirror, leftmost as you face out (T1 M1 M2 T2 left to right), turned well left."
+        },
+        "OffTank": {
+          "rule": "At the melee group\u0027s red mirror, rightmost as you face out, turned well right."
+        },
+        "MeleeDpsA": {
+          "rule": "At the melee group\u0027s red mirror, between MT and M2: straight in to the centre when the other red mirror is on your left facing out, else angled a little left."
+        },
+        "MeleeDpsB": {
+          "rule": "At the melee group\u0027s red mirror, between M1 and OT: straight in to the centre when the other red mirror is on your right facing out, else angled a little right."
+        },
+        "RegenHealer": {
+          "rule": "At the ranged group\u0027s red mirror, leftmost as you face out (H1 R1 R2 H2 left to right), turned well left."
+        },
+        "ShieldHealer": {
+          "rule": "At the ranged group\u0027s red mirror, rightmost as you face out, turned well right."
+        },
+        "PhysRangedDps": {
+          "rule": "At the ranged group\u0027s red mirror, between H1 and R2: straight in to the centre when the other red mirror is on your left facing out, else angled a little left."
+        },
+        "CasterDps": {
+          "rule": "At the ranged group\u0027s red mirror, between R1 and H2: straight in to the centre when the other red mirror is on your right facing out, else angled a little right."
+        }
+      },
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "MirrorMirror",
+        "time": 118.47,
+        "line": 612
+      },
+      "title": "Banish spreads or pairs",
+      "cue": "Banish III cast starts",
+      "rule": "Spread (Banish III): take your clock spot about 7.5m out: MT north, OT east, H1 west, H2 south, M1 south-west, M2 south-east, R1 north-west, R2 north-east. Pairs: DPS keep their intercard spot and each support joins one.",
+      "roles": {
+        "MainTank": {
+          "rule": "Spread: north, by waymark A. Pairs: join R1 north-west, by waymark 1."
+        },
+        "OffTank": {
+          "rule": "Spread: east, by waymark B. Pairs: join R2 north-east, by waymark 2."
+        },
+        "RegenHealer": {
+          "rule": "Spread: west, by waymark D. Pairs: join M1 south-west, by waymark 4."
+        },
+        "ShieldHealer": {
+          "rule": "Spread: south, by waymark C. Pairs: join M2 south-east, by waymark 3."
+        },
+        "MeleeDpsA": {
+          "rule": "South-west, by waymark 4."
+        },
+        "MeleeDpsB": {
+          "rule": "South-east, by waymark 3."
+        },
+        "PhysRangedDps": {
+          "rule": "North-west, by waymark 1."
+        },
+        "CasterDps": {
+          "rule": "North-east, by waymark 2."
+        }
+      },
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "LightRampant",
+        "time": 126.84,
+        "line": 796
+      },
+      "title": "Arc up: supports north, DPS south",
+      "cue": "Light Rampant cast starts",
+      "rule": "Line up in an arc just inside the inner circle. Supports north, west to east H1, H2, MT, OT; DPS south, west to east R1, R2, M1, M2.",
+      "tolerance": 2.0,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "LightRampant",
+        "time": 134.59,
+        "line": 818
+      },
+      "title": "Puddle players to the east and west walls",
+      "cue": "Purple AoE marker on you",
+      "rule": "If you have the purple puddle marker, go to the wall. Of the two puddle players, the one earlier in R1, H1, R2, H2, M1, MT, M2, OT takes the west wall, the other the east wall.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "LightRampant",
+        "time": 135.59,
+        "line": 819
+      },
+      "title": "Tethers: make the hexagon",
+      "cue": "Chain tethers appear on the other six",
+      "rule": "The six tethered players stand 7m out in a hexagon: three north (north-west, north, north-east) and three south (south-west, south, south-east), keeping the arc order and closing the gaps the puddle players left. If one side still has four, the extra one moves clockwise to the other side: OT drops to the south-east spot, or R1 climbs to the north-west spot.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "LightRampant",
+        "time": 137.14,
+        "line": 820
+      },
+      "title": "Cross into the towers",
+      "cue": "Hexagon formed, towers appear at the wall",
+      "rule": "Make the star: north and south swap, north-east and north-west swap, south-east and south-west keep their side. Run out and stand in the tower on your new spoke.",
+      "tolerance": 1.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "LightRampant",
+        "from": 140.39,
+        "to": 145.129999,
+        "line": 802
+      },
+      "title": "Drop the puddles in an L",
+      "cue": "Luminous Hammer puddles start dropping on you",
+      "rule": "Drop your five puddles while walking an L: in from your wall toward the centre, then turn to the cardinal clockwise of you (the west player turns north, the east player south).",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "LightRampant",
+        "time": 144.1,
+        "line": 831
+      },
+      "title": "Towers done: meet your group",
+      "cue": "Towers go off",
+      "rule": "Split four and four: the three who took north towers go to the north wall, the three in south towers to the south wall. The west puddle player joins north, the east one south.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "LightRampant",
+        "time": 146.709999,
+        "line": 805
+      },
+      "title": "Puddles done: join your group",
+      "cue": "Your last puddle drops",
+      "rule": "Walk to your group at the wall, a little clockwise of its cardinal: just east of north, or just west of south.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "LightRampant",
+        "time": 148.14,
+        "line": 832
+      },
+      "title": "Step clockwise for the orbs",
+      "cue": "Lightsteeped stacks tick up",
+      "rule": "Stay with your group and slide a step clockwise along the wall, just east of north or just west of south.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "LightRampant",
+        "time": 149.78,
+        "line": 809
+      },
+      "title": "Dodge the first orbs",
+      "cue": "The first set of orbs explodes",
+      "rule": "If the orb on your cardinal is in the first set, your group moves fast, about three wall notches clockwise of the cardinal. If it isn't, your group holds about two notches clockwise.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "LightRampant",
+        "time": 152.04,
+        "line": 810
+      },
+      "title": "Dodge the second orbs",
+      "cue": "The first orbs go off",
+      "rule": "Swap paces: the group whose orb went first steps back into where it exploded (about two notches clockwise), the other group moves on to three notches clockwise before its own orb goes off.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "LightRampant",
+        "time": 154.99,
+        "line": 811
+      },
+      "title": "Two stacks: soak the centre tower",
+      "cue": "The second orbs go off",
+      "rule": "Check your Lightsteeped. With two stacks, go into the centre tower. Everyone else waits about 6m out: the group whose orb went first on its cardinal, the other group a little clockwise of its own.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "LightRampant",
+        "time": 158.69,
+        "line": 812
+      },
+      "title": "Banish spreads or pairs",
+      "cue": "Banish III cast starts",
+      "rule": "Four orbs: spread to your clock spot about 8m out, MT north, OT east, H2 south, H1 west, R1 north-west, R2 north-east, M2 south-east, M1 south-west. One orb: DPS keep their intercard and each support joins one: MT with R1, OT with R2, H1 with M1, H2 with M2.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "LightRampant",
+        "time": 161.99,
+        "line": 813
+      },
+      "title": "Clock spots for the proteans",
+      "cue": "Banish III goes off",
+      "rule": "Everyone back to their own clock spot, about 8m out, for the eight protean cones.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "IceVeil",
+        "time": 177.76,
+        "line": 75
+      },
+      "title": "Pre-position for Swelling Frost",
+      "cue": "Usurper of Frost appears",
+      "rule": "Stand 2m out from the centre on your own direction: Swelling Frost knocks you 10m straight out and freezes you, so this is where you land.",
+      "tolerance": 2.5,
+      "skip": false,
+      "roles": {
+        "MainTank": {
+          "rule": "North of the centre."
+        },
+        "OffTank": {
+          "rule": "East of the centre."
+        },
+        "MeleeDpsB": {
+          "rule": "South of the centre."
+        },
+        "MeleeDpsA": {
+          "rule": "West of the centre."
+        },
+        "CasterDps": {
+          "rule": "North-east of the centre."
+        },
+        "ShieldHealer": {
+          "rule": "South-east of the centre."
+        },
+        "RegenHealer": {
+          "rule": "South-west of the centre."
+        },
+        "PhysRangedDps": {
+          "rule": "North-west of the centre."
+        }
+      }
+    },
+    {
+      "key": {
+        "cls": "IceVeil",
+        "time": 209.06,
+        "line": 76
+      },
+      "title": "Crystal positions",
+      "rule": "Tanks and melee: stand at the wall behind your Crystal of Light, 4m clockwise of it, so its Hiemal Storm puddles drop at the edge. Healers and ranged: stand just behind your Crystal of Darkness, so its Sinbound Blizzard cone points out at the wall and never reaches a Crystal of Light.",
+      "roles": {
+        "MainTank": {
+          "rule": "North wall, a step clockwise (east) of the north crystal."
+        },
+        "OffTank": {
+          "rule": "East wall, a step clockwise (south) of the east crystal."
+        },
+        "MeleeDpsB": {
+          "rule": "South wall, a step clockwise (west) of the south crystal."
+        },
+        "MeleeDpsA": {
+          "rule": "West wall, a step clockwise (north) of the west crystal."
+        },
+        "CasterDps": {
+          "rule": "Behind the north-east dark crystal, by waymark 2."
+        },
+        "ShieldHealer": {
+          "rule": "Behind the south-east dark crystal, by waymark 3."
+        },
+        "RegenHealer": {
+          "rule": "Behind the south-west dark crystal, by waymark 4."
+        },
+        "PhysRangedDps": {
+          "rule": "Behind the north-west dark crystal, by waymark 1."
+        }
+      },
+      "tolerance": 2.0,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "IceVeil",
+        "from": 222.43,
+        "to": 232.47,
+        "line": 81
+      },
+      "title": "Sidestep the Hiemal Storms",
+      "cue": "Hiemal Storm cast starts",
+      "rule": "Each Hiemal Storm drops on the player nearest your Crystal of Light, which is you: as it starts, cross 8m along the wall to the other side of your crystal, first counter-clockwise, then back. You also take your crystal's Hiemal Ray tether: the first ray lands where the fourth storm sends you from, the second where it sends you to.",
+      "roles": {
+        "MainTank": {
+          "rule": "Alternate west and east of the north crystal."
+        },
+        "OffTank": {
+          "rule": "Alternate north and south of the east crystal."
+        },
+        "MeleeDpsB": {
+          "rule": "Alternate east and west of the south crystal."
+        },
+        "MeleeDpsA": {
+          "rule": "Alternate south and north of the west crystal."
+        }
+      },
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "IceVeil",
+        "time": 235.12,
+        "line": 84
+      },
+      "title": "Walk in from the ray puddles",
+      "cue": "Second Hiemal Ray lands",
+      "rule": "Every Hiemal Ray leaves an ice puddle under you that hurts a moment later. Right after the second ray, leave the wall and walk in to 7m on your cardinal, toward the Ice Veil: the third ray and the next storm drop on your way in, behind you.",
+      "roles": {
+        "MainTank": {
+          "rule": "Just inside waymark A, north."
+        },
+        "OffTank": {
+          "rule": "Just inside waymark B, east."
+        },
+        "MeleeDpsB": {
+          "rule": "Just inside waymark C, south."
+        },
+        "MeleeDpsA": {
+          "rule": "Just inside waymark D, west."
+        }
+      },
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "IceVeil",
+        "time": 239.07,
+        "line": 85
+      },
+      "title": "Last storm: step through the centre",
+      "cue": "Hiemal Storm cast starts while your Crystal of Light still stands",
+      "rule": "If your Crystal of Light is still up for the last Hiemal Storm, it drops on you at 7m: step across to 1m past the centre until it goes off.",
+      "roles": {
+        "MainTank": {
+          "rule": "1m past the centre, south of it."
+        },
+        "OffTank": {
+          "rule": "1m past the centre, west of it."
+        },
+        "MeleeDpsB": {
+          "rule": "1m past the centre, north of it."
+        },
+        "MeleeDpsA": {
+          "rule": "1m past the centre, east of it."
+        }
+      },
+      "tolerance": 2.0,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "IceVeil",
+        "time": 242.32,
+        "line": 86
+      },
+      "title": "Back to the Ice Veil",
+      "cue": "Last Hiemal Storm goes off",
+      "rule": "Stand at 7m on your cardinal, toward the Ice Veil, until it falls.",
+      "roles": {
+        "MainTank": {
+          "rule": "Just inside waymark A, north."
+        },
+        "OffTank": {
+          "rule": "Just inside waymark B, east."
+        },
+        "MeleeDpsB": {
+          "rule": "Just inside waymark C, south."
+        },
+        "MeleeDpsA": {
+          "rule": "Just inside waymark D, west."
+        }
+      },
+      "tolerance": 2.5,
+      "skip": false
+    }
+  ],
+  "draft": true
+}

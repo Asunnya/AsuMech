@@ -15,7 +15,7 @@ public class PhasePartsTests
         var groups = Catalog.PhaseGroupsOf(fru);
         Assert.That(groups.Select(g => g[0].Phase.Name), Is.EqualTo(new[] { "P1", "P2", "P3", "P4", "P5" }));
         Assert.That(groups[0].Select(s => s.Name), Is.EqualTo(new[] { "Utopian Sky", "Turn of the Heavens", "Fall of Faith" }));
-        Assert.That(groups[4], Has.Count.EqualTo(7));
+        Assert.That(groups[4], Has.Count.EqualTo(1));
     }
 
     [Test]

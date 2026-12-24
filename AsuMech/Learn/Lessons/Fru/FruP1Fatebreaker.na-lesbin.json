@@ -1,0 +1,331 @@
+{
+  "scenario": "FruP1FatebreakerScenario",
+  "strat": "NA · LesBin",
+  "sources": [
+    {
+      "label": "NAUR LesBin P1 (Role + Fixed Tether Utopia, Conga Fall of Faith)",
+      "url": "https://tinyurl.com/lesbin-p1"
+    },
+    {
+      "label": "NAUR FRU guide",
+      "url": "https://naurffxiv.com/ultimate/fru/guide"
+    }
+  ],
+  "steps": [
+    {
+      "key": {
+        "cls": "FruCyclonicBreakDance",
+        "time": 0.1,
+        "line": 19
+      },
+      "title": "Cyclonic Break clock spots",
+      "cue": "Cyclonic Break cast, boss wreathed in fire or lightning",
+      "rule": "Take your clock spot around the boss: MT close in front (north), OT east, H1 west, H2 south, M1 south-west, M2 south-east, R1 north-west, R2 north-east. Every cone aims at its player, so keep apart.",
+      "tolerance": 2.0,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "FruCyclonicBreakDance",
+        "time": 10.15,
+        "line": 20
+      },
+      "title": "Dodge the repeat (spread or pairs)",
+      "cue": "First Cyclonic Break cones go off",
+      "rule": "The cones fire again where they first hit. Lightning: slide one cone-width aside and spread, supports counter-clockwise and DPS clockwise, so each support shares a line with a DPS, one in and one out. Fire: meet your partner 8m out between your spots for Sinsmoke pairs: MT with R1, OT with R2, H2 with M2, H1 with M1.",
+      "tolerance": 1.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "FruCyclonicBreakDance",
+        "time": 12.29,
+        "line": 21
+      },
+      "title": "Back to your clock spot",
+      "cue": "Sinsmite or Sinsmoke goes off",
+      "rule": "Return to your original spot: the next set of cones turns one cone-width clockwise, so your spot is safe again.",
+      "tolerance": 1.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "FruCyclonicBreakDance",
+        "time": 14.22,
+        "line": 22
+      },
+      "title": "Everyone slides clockwise",
+      "cue": "Turned Cyclonic Break cones go off",
+      "rule": "Once the turned cones go off, everyone slides one cone-width clockwise; the last set turns one more width past you.",
+      "tolerance": 1.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UtopianSky",
+        "time": 26.94,
+        "line": 81
+      },
+      "title": "Check your image",
+      "cue": "Utopian Sky cast, Powder Mark Trail on the main tank",
+      "rule": "Go out to the wall in your direction and see whether that image raises its gunblade: MT north, R1 north-west, H1 west, M1 south-west, H2 south, M2 south-east, R2 east.",
+      "roles": {
+        "OffTank": {
+          "rule": "Check the north-east image from 14m in, so you are the closest player to the MT and take the second Powder Mark hit."
+        }
+      },
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UtopianSky",
+        "time": 37.15,
+        "line": 82
+      },
+      "title": "Raised gunblade: step in",
+      "cue": "Your image raises its gunblade",
+      "rule": "If the image you are watching points its gunblade up, walk straight in towards the middle so the others can see your line is cut. If it keeps the blade down, stay at the wall for now.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UtopianSky",
+        "time": 37.95,
+        "line": 83
+      },
+      "title": "Partner stepped in: follow",
+      "cue": "The player at the far end of your line steps in",
+      "rule": "Your image kept its blade down, but your partner across the arena walked in: your line is cut too, so step in with them. Only the two players on the safe line stay at the wall.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UtopianSky",
+        "time": 39.74,
+        "line": 84
+      },
+      "title": "Line up on the safe axis",
+      "cue": "Six players stepped in, one line stayed out",
+      "rule": "The safe axis is the line whose two players never stepped in. Light party 1 (MT, H1, M1, R1) takes its west end (north if the axis is north-south), light party 2 (OT, H2, M2, R2) the other end. Sinbound Fire: stack with your light party. Sinbound Thunder: spread along the end, healer deepest, tank closest to the centre, melee clockwise and ranged counter-clockwise of the healer.",
+      "tolerance": 2.0,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TurnOfTheHeavens",
+        "time": 45.85,
+        "line": 140
+      },
+      "title": "Cyclonic Break clock spots",
+      "cue": "Cyclonic Break cast, boss wreathed in fire or lightning",
+      "rule": "Take your clock spot around the boss: MT close in front (north), OT east, H1 west, H2 south, M1 south-west, M2 south-east, R1 north-west, R2 north-east. Every cone aims at its player, so keep apart.",
+      "tolerance": 2.0,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TurnOfTheHeavens",
+        "time": 52.14,
+        "line": 141
+      },
+      "title": "Dodge the repeat (spread or pairs)",
+      "cue": "First Cyclonic Break cones go off",
+      "rule": "The cones fire again where they first hit. Lightning: slide one cone-width aside and spread, supports counter-clockwise and DPS clockwise, so each support shares a line with a DPS, one in and one out. Fire: meet your partner 8m out between your spots for Sinsmoke pairs: MT with R1, OT with R2, H2 with M2, H1 with M1.",
+      "tolerance": 1.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TurnOfTheHeavens",
+        "time": 54.28,
+        "line": 142
+      },
+      "title": "Back to your clock spot",
+      "cue": "Sinsmite or Sinsmoke goes off",
+      "rule": "Return to your original spot: the next set of cones turns one cone-width clockwise, so your spot is safe again.",
+      "tolerance": 1.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TurnOfTheHeavens",
+        "time": 56.21,
+        "line": 143
+      },
+      "title": "Everyone slides clockwise",
+      "cue": "Turned Cyclonic Break cones go off",
+      "rule": "Once the turned cones go off, everyone slides one cone-width clockwise; the last set turns one more width past you.",
+      "tolerance": 1.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TurnOfTheHeavens",
+        "time": 58.31,
+        "line": 131
+      },
+      "title": "Out of both Burnt Strikes",
+      "cue": "Turn of the Heavens and the west Burnt Strike cast",
+      "rule": "Run to the half where the halos don't match Turn of the Heavens' element (fire cast: the levin side), and stay north or south of the west Burnt Strike line on the half your clock spot was: MT, H1, R1, R2 north; OT, H2, M1, M2 south.",
+      "tolerance": 2.0,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TurnOfTheHeavens",
+        "time": 62.36,
+        "line": 132
+      },
+      "title": "Sinsmoke groups",
+      "cue": "Bound of Faith tethers and Prey on two players",
+      "rule": "Split into the two stack groups on the safe half: supports north, DPS south, so each group holds one Bound of Faith target. Both tethers on supports: the later of the two (MT, OT, H1, H2 order) swaps with M1. Both on DPS: the later of the two (M1, M2, R1, R2 order) swaps with MT.",
+      "tolerance": 2.0,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TurnOfTheHeavens",
+        "time": 66.31,
+        "line": 133
+      },
+      "title": "Hug the north line",
+      "cue": "North Burnt Strike goes off",
+      "rule": "Right after the north Burnt Strike line goes off, step in next to where it hit on the safe side, so Blastburn only pushes you a few metres into the safe half.",
+      "tolerance": 1.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TurnOfTheHeavens",
+        "time": 70.71,
+        "line": 134
+      },
+      "title": "Stack for Sinsmoke",
+      "cue": "Brightfire halos explode",
+      "rule": "Gather with your group near the middle of your quarter on the safe half and stack on the tethered player as the image charges.",
+      "tolerance": 1.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "FallOfFaith",
+        "time": 86.14,
+        "line": 207
+      },
+      "title": "Line up in the conga",
+      "cue": "Fall of Faith cast starts",
+      "rule": "Line up west to east under the boss: R1, H1, M1, MT, OT, M2, H2, R2.",
+      "tolerance": 1.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "FallOfFaith",
+        "from": 89.24,
+        "to": 97.38,
+        "line": 212
+      },
+      "title": "Tethered: go to your side",
+      "cue": "Fall of Faith tether and Prey on you",
+      "rule": "The 1st and 3rd tethers go west, the 2nd and 4th east, each as soon as it lands. The first tether on each side stands 5.5m out; the second waits behind it.",
+      "tolerance": 1.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "FallOfFaith",
+        "time": 97.38,
+        "line": 214
+      },
+      "title": "Fill your side",
+      "cue": "Fourth tether lands",
+      "rule": "The untethered players fill in conga order: the first two west, the last two east, so only melee and tanks ever switch sides. Red (Sinblaze) tether: both fillers stack tight just behind the tethered player. Blue (Sinsmite) tether: the waiting tethered player takes the middle bait behind, the filler nearer the outer end of the line baits north, the other south.",
+      "tolerance": 1.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "FallOfFaith",
+        "time": 102.14,
+        "line": 215
+      },
+      "title": "West side: second tether",
+      "cue": "First Fall of Faith hit on the west",
+      "rule": "After the first west hit, the west group reforms the same way on the waiting tethered player, using its colour.",
+      "tolerance": 1.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "FallOfFaith",
+        "time": 105.23,
+        "line": 216
+      },
+      "title": "East side: second tether",
+      "cue": "First Fall of Faith hit on the east",
+      "rule": "After the first east hit, the east group reforms on the waiting tethered player, using its colour.",
+      "tolerance": 1.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "FallOfFaith",
+        "time": 110.26,
+        "line": 217
+      },
+      "title": "Back under the boss",
+      "cue": "Last Fall of Faith hit",
+      "rule": "Regroup close around Fatebreaker in your clock spot for Burnished Glory.",
+      "tolerance": 2.0,
+      "skip": true
+    },
+    {
+      "key": {
+        "cls": "FallOfFaith",
+        "time": 131.17,
+        "line": 218
+      },
+      "title": "Towers and Powder Mark",
+      "cue": "Burnt Strike cast and towers appear",
+      "rule": "Towers appear on one edge. H1 takes the north tower, R2 the middle, H2 the south; M1, then M2, then R1 fill the towers still missing players, north first. Lightning Burnt Strike: stand in your tower, clear of the wide line. Fire Burnt Strike: wait 7m in from your tower to get knocked into it.",
+      "roles": {
+        "MainTank": {
+          "rule": "Go to the side away from the towers, north, apart from everyone: the Powder Mark on the OT also hits the nearest player."
+        },
+        "OffTank": {
+          "rule": "You hold Powder Mark Trail: go to the side away from the towers, south, with only the MT near you."
+        }
+      },
+      "tolerance": 2.0,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "FallOfFaith",
+        "time": 137.37,
+        "line": 219
+      },
+      "title": "Hug the line for the knockback",
+      "cue": "Burnt Strike line goes off",
+      "rule": "Fire only: step right up to the centre line on your side, level with your tower, so Blastburn throws you into it. Tanks do the same on the far side.",
+      "tolerance": 1.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "FallOfFaith",
+        "time": 142.99,
+        "line": 220
+      },
+      "title": "Back under the boss",
+      "cue": "Towers and Burn Mark go off",
+      "rule": "Regroup around Fatebreaker and burn before the Burnished Glory enrage.",
+      "tolerance": 2.0,
+      "skip": true
+    }
+  ],
+  "draft": true
+}

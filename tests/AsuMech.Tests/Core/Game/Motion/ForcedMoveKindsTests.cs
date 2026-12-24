@@ -4,7 +4,7 @@ using AsuMech.Core.Game;
 using AsuMech.Core.Game.Motion;
 using AsuMech.Core.Game.Party;
 using AsuMech.Core.SimObjects;
-using AsuMech.Scenarios.Fru.P2DiamondDust;
+using AsuMech.Scenarios.Fru.P2UsurperOfFrost;
 using static AsuMech.Scenarios.Fru.FruConstants;
 
 namespace AsuMech.Tests;
@@ -15,8 +15,8 @@ public class ForcedMoveKindsTests
 {
     private const PartyRole Player = PartyRole.MainTank;
     private const PartyRole Bot = PartyRole.OffTank;
-    private const float At = 3f;
-    private const float Settled = 6f;
+    private const float At = 26.98f;
+    private const float Settled = 29.98f;
     private const float Distance = 10f;
     private const float Tolerance = 1f;
     // Direction 6: the one kind of row the server sends as a push.
@@ -57,8 +57,9 @@ public class ForcedMoveKindsTests
     {
         var order = ((Kind)kind).Order;
         Vector3 start = default, to = default, end = default;
-        ScenarioRun.Execute(typeof(FruP2DiamondDustScenario), 0, 1, new ScenarioRunOptions
+        ScenarioRun.Execute(typeof(FruP2UsurperOfFrostScenario), 0, 1, new ScenarioRunOptions
         {
+            Overrides = o => ((FruP2UsurperOfFrostStateOverrides)o).Practice = P2Practice.DiamondDust,
             PlayerRole = Player,
             StopAt = Settled + 0.5f,
             WriteArtifactsOnFailure = false,

@@ -4,7 +4,7 @@ using AsuMech.Core.Native.Interfaces;
 using AsuMech.Core.UserActions;
 using AsuMech.Multiplayer;
 using AsuMech.Scenarios;
-using AsuMech.Scenarios.Fru.P5PandorasBox;
+using AsuMech.Scenarios.Fru.P5Pandora;
 using AsuMech.Scenarios.Tea.P3AlexanderPrime;
 using AsuMech.Scenarios.Top;
 using AsuMech.Scenarios.Top.P6AlphaOmega;
@@ -66,7 +66,8 @@ public class PeerTankLimitBreakTests
     public void PandorasBoxIsSurvivedOnlyBehindAPeersLimitBreak(PartyRole? presses)
     {
         PlayerSeat[] tanks = [new(PartyRole.MainTank, BotControlled: false), new(PartyRole.OffTank, BotControlled: false)];
-        var run = MultiplayerRun.Play(typeof(FruP5PandorasBoxScenario), 0, 1, Host, tanks,
+        var run = MultiplayerRun.Play(typeof(FruP5PandoraScenario), 0, 1, Host, tanks,
+            configure: client => ((FruP5PandoraStateOverrides)client.Game.Catalog.Scenarios.OfType<FruP5PandoraScenario>().Single().SettingsOverrides!).Practice = FruP5Practice.PandorasBox,
             inputs: presses is { } role ? [(7.76, 1 + Array.FindIndex(tanks, t => t.Role == role), client => Press(client))] : null);
         Assert.That(run.Failure, Is.Null);
         Assert.That(run.Deaths, presses is null ? Is.Not.Empty : Is.Empty);

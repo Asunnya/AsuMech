@@ -9,8 +9,8 @@ using AsuMech.Scenarios.Dsr.P2Thordan;
 using AsuMech.Scenarios.Dsr.P3Nidhogg;
 using AsuMech.Scenarios.Dsr.P6DoubleDragons;
 using AsuMech.Scenarios.Dsr.P7DragonKing;
-using AsuMech.Scenarios.Fru.P3UltimateRelativity;
-using AsuMech.Scenarios.Fru.P4CrystallizeTime;
+using AsuMech.Scenarios.Fru.P3OracleOfDarkness;
+using AsuMech.Scenarios.Fru.P4UsurperAndOracle;
 using AsuMech.Scenarios.M12s.IdyllicDream;
 using AsuMech.Scenarios.Tea.P3AlexanderPrime;
 using AsuMech.Scenarios.Tea.P4PerfectAlexander;
@@ -99,21 +99,12 @@ namespace AsuMech.Multiplayer;
 [JsonDerivedType(typeof(UwuP3TitanAiReplayStateMessage), "uwuP3TitanAiReplayState")]
 [JsonDerivedType(typeof(UltimateAnnihilationAiReplayStateMessage), "ultimateAnnihilationAiReplayState")]
 [JsonDerivedType(typeof(PrimalRouletteAiReplayStateMessage), "primalRouletteAiReplayState")]
-[JsonDerivedType(typeof(FruP2DiamondDustAiReplayStateMessage), "fruP2DiamondDustAiReplayState")]
-[JsonDerivedType(typeof(FruP2LightRampantAiReplayStateMessage), "fruP2LightRampantAiReplayState")]
-[JsonDerivedType(typeof(FruP3ApocalypseAiReplayStateMessage), "fruP3ApocalypseAiReplayState")]
-[JsonDerivedType(typeof(FruP3UltimateRelativityAiReplayStateMessage), "fruP3UltimateRelativityAiReplayState")]
-[JsonDerivedType(typeof(FruP4CrystallizeTimeAiReplayStateMessage), "fruP4CrystallizeTimeAiReplayState")]
-[JsonDerivedType(typeof(FruP4DarklitDragonsongAiReplayStateMessage), "fruP4DarklitDragonsongAiReplayState")]
-[JsonDerivedType(typeof(FruP5FulgentBladeAiReplayStateMessage), "fruP5FulgentBladeAiReplayState")]
-[JsonDerivedType(typeof(FruP5ParadiseRegainedAiReplayStateMessage), "fruP5ParadiseRegainedAiReplayState")]
+[JsonDerivedType(typeof(FruP2UsurperOfFrostAiReplayStateMessage), "fruP2UsurperOfFrostAiReplayState")]
+[JsonDerivedType(typeof(FruP3OracleOfDarknessAiReplayStateMessage), "fruP3OracleOfDarknessAiReplayState")]
+[JsonDerivedType(typeof(FruP4UsurperAndOracleAiReplayStateMessage), "fruP4UsurperAndOracleAiReplayState")]
+[JsonDerivedType(typeof(FruP5PandoraAiReplayStateMessage), "fruP5PandoraAiReplayState")]
 [JsonDerivedType(typeof(FruNoRollsAiReplayStateMessage), "fruNoRollsAiReplayState")]
-[JsonDerivedType(typeof(FruP5PandorasBoxAiReplayStateMessage), "fruP5PandorasBoxAiReplayState")]
-[JsonDerivedType(typeof(FruP1UtopianSkyAiReplayStateMessage), "fruP1UtopianSkyAiReplayState")]
-[JsonDerivedType(typeof(FruP1TurnOfTheHeavensAiReplayStateMessage), "fruP1TurnOfTheHeavensAiReplayState")]
-[JsonDerivedType(typeof(FruP1FallOfFaithAiReplayStateMessage), "fruP1FallOfFaithAiReplayState")]
-[JsonDerivedType(typeof(FruP2MirrorMirrorAiReplayStateMessage), "fruP2MirrorMirrorAiReplayState")]
-[JsonDerivedType(typeof(FruIceVeilAiReplayStateMessage), "fruIceVeilAiReplayState")]
+[JsonDerivedType(typeof(FruP1FatebreakerAiReplayStateMessage), "fruP1FatebreakerAiReplayState")]
 [JsonDerivedType(typeof(TeaP1LivingLiquidAiReplayStateMessage), "teaP1LivingLiquidAiReplayState")]
 [JsonDerivedType(typeof(TeaI1LimitCutAiReplayStateMessage), "teaI1LimitCutAiReplayState")]
 [JsonDerivedType(typeof(TeaP2BjCcAiReplayStateMessage), "teaP2BjCcAiReplayState")]
@@ -581,65 +572,71 @@ public sealed record UltimatePredationAiReplayStateMessage(
 // The FRU messages below are new with FRU's multiplayer: a client from before it can't read them
 // and drops them as malformed. It never takes part in such a run, its build being another.
 
-// The whole FruP2DiamondDustState roll the Ai reads.
-public sealed record FruP2DiamondDustAiReplayStateMessage(
-    int FirstIcicle, bool SupportsMarked, bool Axe, int MirrorOctant, bool Stillness, int GazeOctant) : MpMessage, IScenarioReplayStateMessage;
+// What FruP2UsurperOfFrostAi reads, each mechanic's rolls null when the practice leaves it out.
+// Practice is the P2Practice the host plays. Lightsteeped stacks the strat reads off the party as
+// this client shows them.
+public sealed record FruP2UsurperOfFrostAiReplayStateMessage(
+    int Practice, FruP2DiamondDustRolls? DiamondDust, FruP2MirrorMirrorRolls? MirrorMirror, FruP2LightRampantRolls? LightRampant, int[]? IceVeilFallOrder = null) : MpMessage, IScenarioReplayStateMessage;
 
-// The subset FruP2LightRampantAi reads: the conga's eight slots, which orbs go first and Banish's
-// kind. Lightsteeped stacks it reads off the party as this client shows them.
-public sealed record FruP2LightRampantAiReplayStateMessage(PartyRole[] Slots, bool NorthOrbsFirst, bool Pairs, bool PreFormation = false) : MpMessage, IScenarioReplayStateMessage;
+public sealed record FruP2DiamondDustRolls(int FirstIcicle, bool SupportsMarked, bool Axe, int MirrorOctant, bool Stillness, int GazeOctant);
 
-// The subset FruP3ApocalypseAi reads; WaterDurations is indexed by PartyRole.
-public sealed record FruP3ApocalypseAiReplayStateMessage(int[] WaterDurations, int Rotation, bool Clockwise) : MpMessage, IScenarioReplayStateMessage;
+public sealed record FruP2MirrorMirrorRolls(int BlueOctant, int FirstRedOctant, PartyRole RayTarget, bool Pairs);
 
-// The subset FruP3UltimateRelativityAi reads; Debuffs is indexed by PartyRole.
-public sealed record FruP3UltimateRelativityAiReplayStateMessage(
-    RelativityDebuff[] Debuffs, bool DpsIce, int North, int ClockwiseMask) : MpMessage, IScenarioReplayStateMessage;
+// The conga's eight slots, which orbs go first and Banish's kind.
+public sealed record FruP2LightRampantRolls(PartyRole[] Slots, bool NorthOrbsFirst, bool Pairs, bool PreFormation = false);
 
-// The subset FruP4CrystallizeTimeAi reads; Debuffs is indexed by PartyRole. The heads' puddles
-// follow as they drop (FruP4CrystallizeTimeDragonPuddlesUpdateMessage).
-public sealed record FruP4CrystallizeTimeAiReplayStateMessage(
-    CrystallizeDebuff[] Debuffs, bool SlowNorthwest, CrystallizeCorner Corner) : MpMessage, IScenarioReplayStateMessage;
+// What FruP3OracleOfDarknessAi reads, each mechanic's rolls null when the practice leaves it out.
+// Practice is the FruP3Practice the host plays.
+public sealed record FruP3OracleOfDarknessAiReplayStateMessage(
+    int Practice, FruP3UltimateRelativityRolls? UltimateRelativity, FruP3ApocalypseRolls? Apocalypse) : MpMessage, IScenarioReplayStateMessage;
+
+// Debuffs is indexed by PartyRole.
+public sealed record FruP3UltimateRelativityRolls(RelativityDebuff[] Debuffs, bool DpsIce, int North, int ClockwiseMask);
+
+// WaterDurations is indexed by PartyRole.
+public sealed record FruP3ApocalypseRolls(int[] WaterDurations, int Rotation, bool Clockwise);
+
+// What FruP4UsurperAndOracleAi reads, each mechanic's rolls null when the practice leaves it out.
+// Practice is the FruP4Practice the host plays.
+public sealed record FruP4UsurperAndOracleAiReplayStateMessage(
+    int Practice, FruP4DarklitDragonsongRolls? DarklitDragonsong, FruP4CrystallizeTimeRolls? CrystallizeTime) : MpMessage, IScenarioReplayStateMessage;
+
+// With the Somber Dance bait the host's strat picked.
+public sealed record FruP4DarklitDragonsongRolls(PartyRole[] LineupOrder, int TetherWaterIndex, int FreeWaterIndex, bool EastWing, PartyRole SomberTank);
+
+// Debuffs is indexed by PartyRole. The heads' puddles follow as they drop
+// (FruP4CrystallizeTimeDragonPuddlesUpdateMessage).
+public sealed record FruP4CrystallizeTimeRolls(CrystallizeDebuff[] Debuffs, bool SlowNorthwest, CrystallizeCorner Corner);
 
 public sealed record DragonPuddleState(PartyRole Catcher, float X, float Y, float Z);
 
 // Every puddle still down, by the player whose catch dropped it.
 public sealed record FruP4CrystallizeTimeDragonPuddlesUpdateMessage(List<DragonPuddleState> Puddles) : MpMessage, IScenarioMidRunUpdateMessage;
 
-// The subset FruP4DarklitDragonsongAi reads, with the Somber Dance bait the host's strat picked.
-public sealed record FruP4DarklitDragonsongAiReplayStateMessage(
-    PartyRole[] LineupOrder, int TetherWaterIndex, int FreeWaterIndex, bool EastWing, PartyRole SomberTank) : MpMessage, IScenarioReplayStateMessage;
+// What FruP5PandoraAi reads of the run: the practice, and each pass and mechanic it plays (null when left out).
+public sealed record FruP5PandoraAiReplayStateMessage(
+    int Practice, FruP5FulgentBladeRolls?[] FulgentBlades, FruP5ParadiseRegainedRolls?[] ParadiseRegained, PartyRole? LimitBreakTank) : MpMessage, IScenarioReplayStateMessage;
 
-// The subset FruP5FulgentBladeAi reads: where the pocket is.
-public sealed record FruP5FulgentBladeAiReplayStateMessage(int PositionIndex, int RotationIndex, bool Mirrored) : MpMessage, IScenarioReplayStateMessage;
+// Where the pocket is.
+public sealed record FruP5FulgentBladeRolls(int PositionIndex, int RotationIndex, bool Mirrored);
 
-// The subset FruP5ParadiseRegainedAi reads.
-public sealed record FruP5ParadiseRegainedAiReplayStateMessage(int Rotation, bool DarkFirst) : MpMessage, IScenarioReplayStateMessage;
+public sealed record FruP5ParadiseRegainedRolls(int Rotation, bool DarkFirst);
 
 // For FRU's parts whose strats read no roll: only starts the peer's bot.
 public sealed record FruNoRollsAiReplayStateMessage : MpMessage, IScenarioReplayStateMessage;
 
-// The whole FruP5PandorasBoxState roll.
-public sealed record FruP5PandorasBoxAiReplayStateMessage(PartyRole LimitBreakTank) : MpMessage, IScenarioReplayStateMessage;
+// What FruP1FatebreakerAi reads, each mechanic's rolls null when the practice leaves it out.
+public sealed record FruP1FatebreakerAiReplayStateMessage(
+    int Practice, FruP1UtopianSkyRolls? UtopianSky, FruP1TurnOfTheHeavensRolls? TurnOfTheHeavens, FruP1FallOfFaithRolls? FallOfFaith) : MpMessage, IScenarioReplayStateMessage;
 
-// The subset FruP1UtopianSkyAi reads; ActiveImages are octants, one per unsafe axis.
-public sealed record FruP1UtopianSkyAiReplayStateMessage(
-    bool CyclonicFire, bool UtopianFire, int SafeAxis, int[] ActiveImages) : MpMessage, IScenarioReplayStateMessage;
+// ActiveImages are octants, one per unsafe axis.
+public sealed record FruP1UtopianSkyRolls(bool CyclonicFire, bool UtopianFire, int SafeAxis, int[] ActiveImages);
 
-// The whole FruP1TurnOfTheHeavensState roll.
-public sealed record FruP1TurnOfTheHeavensAiReplayStateMessage(
-    bool CyclonicFire, bool HeavensFire, bool FlameWest, PartyRole[] Tethered) : MpMessage, IScenarioReplayStateMessage;
+public sealed record FruP1TurnOfTheHeavensRolls(bool CyclonicFire, bool HeavensFire, bool FlameWest, PartyRole[] Tethered);
 
-// The whole FruP1FallOfFaithState roll: per tether its holder and element, the towers north to south.
-public sealed record FruP1FallOfFaithAiReplayStateMessage(
-    PartyRole[] Tethered, bool[] FaithFire, bool TowersWest, bool TowersFire, int[] TowerSoakers) : MpMessage, IScenarioReplayStateMessage;
+// Per tether its holder and element, the towers north to south.
+public sealed record FruP1FallOfFaithRolls(PartyRole[] Tethered, bool[] FaithFire, bool TowersWest, bool TowersFire, int[] TowerSoakers);
 
-// The subset FruP2MirrorMirrorAi reads.
-public sealed record FruP2MirrorMirrorAiReplayStateMessage(
-    int BlueOctant, int FirstRedOctant, PartyRole RayTarget, bool Pairs) : MpMessage, IScenarioReplayStateMessage;
-
-// The whole FruIceVeilState roll: the lights in the order they fall.
-public sealed record FruIceVeilAiReplayStateMessage(int[] FallOrder) : MpMessage, IScenarioReplayStateMessage;
 // The subset M12sIdyllicDreamAi reads. CloneDirections is indexed by PartyRole; TowerKinds go west
 // before east, inner before outer, north before south.
 public sealed record M12sIdyllicDreamAiReplayStateMessage(
