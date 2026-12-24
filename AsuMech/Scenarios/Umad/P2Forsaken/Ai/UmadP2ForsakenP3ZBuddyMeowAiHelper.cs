@@ -55,11 +55,11 @@ public sealed class UmadP2ForsakenP3ZBuddyMeowAiHelper
         ai.Move(81.31f, TowerPositions(6), jitter: .0f, arrivalTime: 85.8f);
         ai.Move(90.32f, TowerPositions(7), jitter: .0f, arrivalTime: 94.32f);
         // Occurrence 3 has no upcoming tower to bisect against and nothing moves the party after
-        // it, so it gets the real two-step: gather between the last towers, then relocate once the
+        // it, so it gets the real two-step: gather first (at A by default), then relocate once the
         // castbar starts. The boss's facing locks at its Face() call, so moving during the cast is
         // what makes Future's End safe; Past's End's second move is a same-spot no-op.
-        ai.Move(96.45f, BetweenLastTowers(), arrivalTime: 98f);
-        ai.Move(101.16f, AllThingsEndsBait(3, 7), arrivalTime: 105f);
+        ai.Move(96.45f, GatherForTheFinalBait(), arrivalTime: 98f);
+        ai.Move(101.16f, StayForPastCrossForFuture(), arrivalTime: 105f);
     }
 
     // Future's End sits opposite the upcoming towers, Past's End between them, both on the
@@ -77,12 +77,14 @@ public sealed class UmadP2ForsakenP3ZBuddyMeowAiHelper
                            .ApplyPositions(state.NewNorthAt(northIndex).Apply);
     }
 
-    // Occurrence 3's first leg: both variants start between the towers.
-    private Func<IAiMove> BetweenLastTowers()
-    {
-        return () => AiMove.All(new(0, -PastMeleeFromCenter))
-                           .ApplyPositions(state.NewNorthAt(7).Apply);
-    }
+    private Direction FinalBaitDirection => state.FinalBaitBetweenTowers ? state.NewNorthAt(7) : Direction.N;
+
+    private Func<IAiMove> GatherForTheFinalBait()
+        => () => AiMove.All(new(0, -PastMeleeFromCenter)).ApplyPositions(FinalBaitDirection.Apply);
+
+    private Func<IAiMove> StayForPastCrossForFuture()
+        => () => AiMove.All(new(0, state.EndAttacks[3] == EndAttack.PastsEnd ? -PastMeleeFromCenter : FutureMeleeFromCenter))
+                       .ApplyPositions(FinalBaitDirection.Apply);
 
     private void Init()
     {
