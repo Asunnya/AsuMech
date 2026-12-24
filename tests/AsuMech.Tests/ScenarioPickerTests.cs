@@ -84,10 +84,10 @@ public class ScenarioPickerTests
         picker.Select(MultiStrat);
         picker.ChooseRole(PartyRole.MainTank);
         picker.SelectStrat(1);
-        picker.Reconcile(inSession: true, guest: true);
+        picker.Reconcile(inSession: true, hostStrat: 0);
         Assert.That(picker.RoleOverride, Is.Null);
         Assert.That(picker.Strat, Is.EqualTo(0));
-        picker.Reconcile(inSession: false, guest: false);
+        picker.Reconcile(inSession: false);
         Assert.That(picker.RoleOverride, Is.EqualTo(PartyRole.MainTank));
         Assert.That(picker.Strat, Is.EqualTo(1));
     }

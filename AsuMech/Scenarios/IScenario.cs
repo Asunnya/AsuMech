@@ -56,6 +56,9 @@ public interface IScenario : IWorldEventListener
     // (ScenarioSettingsSummary); null when there is nothing to configure.
     object? SettingsOverrides => null;
 
+    // The lobby's lines, for a scenario whose settings need their own wording.
+    IReadOnlyList<string> SettingsSummary => ScenarioSettingsSummary.Describe(SettingsOverrides);
+
     // Per-player settings the fight can't produce together (see SettingsConflicts). A start is
     // refused while this is non-empty, rather than running something the host didn't ask for.
     IReadOnlyList<string> SettingsConflicts => [];
