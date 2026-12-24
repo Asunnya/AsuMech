@@ -80,11 +80,11 @@
         "time": 21.2,
         "line": 37
       },
-      "title": "Deep Impact: main tank runs far",
+      "title": "Deep Impact: off tank runs far",
       "cue": "The steam has burst",
       "rule": "The buster goes to the furthest player from Deep Blue. The party stays for Pyrotation.",
       "roles": {
-        "MainTank": {
+        "OffTank": {
           "rule": "Run to the far side, at least 18m from Deep Blue. Pick a spot with no puddle behind you, the hit knocks you back."
         }
       },
@@ -102,7 +102,7 @@
       "cue": "A Pyrotation hit lands",
       "rule": "Three shared hits, each leaves a puddle. After each one step off it together: first just west of Red Hot, then north of there.",
       "roles": {
-        "MainTank": {
+        "OffTank": {
           "rule": "You are out for Deep Impact, the party moves without you."
         }
       },
@@ -153,7 +153,7 @@
       "M10sAlleyOopTwoAi@29.36": 24
     },
     "exampleSeed": 11,
-    "residual": 6.3,
+    "residual": 7.5,
     "pages": [23, 24]
   },
   "draft": true
