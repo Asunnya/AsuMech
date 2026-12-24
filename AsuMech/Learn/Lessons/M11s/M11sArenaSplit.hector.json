@@ -143,7 +143,7 @@
       },
       "title": "Last towers: get behind the boss",
       "cue": "The boss turns to one platform, towers appear",
-      "rule": "Two players per tower: tanks and ranged north, healers and melee south, on the platform you are on. If the boss faces your platform, stand on the inner edge to be thrown across. If not, stand on the edge towards the middle to stay.",
+      "rule": "Two players per tower: take the tower at the end of the platform where you resolved your second tether or number marker. If the boss faces your platform, stand on the inner edge to be thrown across. If not, stand on the edge towards the middle to stay.",
       "tolerance": 2.5,
       "skip": false
     },
