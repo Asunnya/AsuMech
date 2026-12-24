@@ -171,7 +171,7 @@ public sealed partial class MultiplayerManager
         if (IsHost && disconnectedSinceMs is { } since && running && Plugin.Game.World.Map.IsInInstance
             && NowMs - since > PeerStaleTimeoutMs)
         {
-            DiagnosticLog.Warn($"[Multiplayer] Disconnected from the relay for over {PeerStaleTimeoutMs / 1000}s while running -- leaving the zone myself (every peer has likely already given up waiting and left on their own).");
+            DiagnosticLog.Warn($"[Multiplayer] Disconnected from the relay for over {PeerStaleTimeoutMs / 1000}s while running -- leaving the zone myself (the run can't go on without the host; peers replace their connection, then give up on a host still gone).");
             Plugin.Game.Leave();
             EndHostRunLocally();
             disconnectedSinceMs = null;
@@ -223,15 +223,20 @@ public sealed partial class MultiplayerManager
             LobbyChanged?.Invoke();
             return false;
         }
+        else if (IsHostStale && hostHeardOnLink)
+        {
+            ReplaceQuietLink();
+            return true;
+        }
         else if (IsHostStale)
         {
-            // Only a host that vanished without a SessionEnded (crash, hard drop). IsInInstance
-            // rather than running: the deferred zone entry may not have happened yet, and
-            // Leave() assumes it has.
+            // A fresh connection the host never answered: it vanished without a SessionEnded
+            // (crash, hard drop). IsInInstance rather than running: the deferred zone entry may
+            // not have happened yet, and Leave() assumes it has.
             DiagnosticLog.Warn($"[Multiplayer] Lost contact with the host (no message in {SecondsSinceHostMessage:F1}s, threshold {PeerStaleTimeoutMs / 1000}s) -- leaving.");
             if (running && Plugin.Game.World.Map.IsInInstance) LeavePeerStay();
             LeaveSession();
-            SessionEndReason = "Lost contact with the host.";
+            SessionEndReason = LostHostReason;
             LobbyChanged?.Invoke();
             return false;
         }

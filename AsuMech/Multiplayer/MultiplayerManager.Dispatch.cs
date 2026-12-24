@@ -62,6 +62,7 @@ public sealed partial class MultiplayerManager
         => Plugin.Framework.Run(() =>
         {
             if (!ReferenceEquals(relay, source)) return;
+            var state = LinkDiagnostics(source);
             source.Dispose();
             relay = null;
             Interlocked.Exchange(ref helloSentMs, 0);
@@ -89,12 +90,12 @@ public sealed partial class MultiplayerManager
             disconnectedSinceMs ??= NowMs;
             if (failure != null)
             {
-                DiagnosticLog.Warn($"[Multiplayer] Disconnected: {failure.Message}");
+                DiagnosticLog.Warn($"[Multiplayer] Disconnected: {failure.Message} ({state})");
                 ConnectionError = failure.Message;
             }
             else
             {
-                DiagnosticLog.Info("[Multiplayer] Disconnected (no failure reported -- socket just closed).");
+                DiagnosticLog.Info($"[Multiplayer] Disconnected (no failure reported -- socket just closed) ({state}).");
             }
             LobbyChanged?.Invoke();
             BeginReconnect();
@@ -177,6 +178,7 @@ public sealed partial class MultiplayerManager
         {
             lastHostMessageMs = NowMs;
             everHeardFromHost = true;
+            hostHeardOnLink = true;
         }
 
         switch (message)

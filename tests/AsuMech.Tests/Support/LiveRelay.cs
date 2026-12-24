@@ -19,7 +19,8 @@ namespace AsuMech.Tests;
 // Each client's connections run through a TCP hop here that fails as a player's link does
 // (LinkFault, played as TestRelay plays it): a drop resets the client's end while the relay's end
 // hears nothing more, and dialing fails until the outage is over; a dying direction carries
-// nothing until the drop that follows it.
+// nothing until the drop that follows it; a hang holds what comes down that one connection, then
+// carries it on.
 internal sealed class LiveRelay : ISessionNetwork, IDisposable
 {
     private readonly RelayServer server = new(new RelayOptions { BindAddress = IPAddress.Loopback, Port = 0 }, new QuietLog());
@@ -145,16 +146,18 @@ internal sealed class LiveRelay : ISessionNetwork, IDisposable
         }
         if (hops.LastOrDefault(h => h.Identity == identity && !h.Dropped && !h.Ended) is not { } live) return;
         link.DownUntil = Now + fault.Outage;
-        live.Drop();
+        if (fault is DownloadsHang hang) live.HeldUntil = Now + hang.Hang;
+        else live.Drop();
         Outages.Add((identities.IndexOf(identity), Now, double.NaN));
     }
 
-    private bool Dying(Guid identity, bool up)
+    // A hang holds only the connection it hit.
+    private bool Holding(Hop hop, bool up)
     {
         lock (gate)
         {
-            var link = LinkOf(identity);
-            return Now < (up ? link.UploadsDeadUntil : link.DownloadsDeadUntil);
+            var link = LinkOf(hop.Identity);
+            return Now < (up ? link.UploadsDeadUntil : Math.Max(link.DownloadsDeadUntil, hop.HeldUntil));
         }
     }
 
@@ -280,6 +283,8 @@ internal sealed class LiveRelay : ISessionNetwork, IDisposable
         private readonly Socket relayEnd = new(AddressFamily.InterNetwork, SocketType.Stream, ProtocolType.Tcp) { NoDelay = true };
 
         public Guid Identity => identity;
+        // Under the relay's gate.
+        public double HeldUntil = double.NegativeInfinity;
         public volatile bool Dropped;
         // Nothing left to carry either way.
         public volatile bool Ended;
@@ -322,7 +327,7 @@ internal sealed class LiveRelay : ISessionNetwork, IDisposable
                 while (true)
                 {
                     var read = await from.ReceiveAsync(buffer, SocketFlags.None, relay.stopping.Token);
-                    while (!Dropped && relay.Dying(identity, up)) await Task.Delay(5, relay.stopping.Token);
+                    while (!Dropped && relay.Holding(this, up)) await Task.Delay(5, relay.stopping.Token);
                     if (Dropped) return;
                     if (read == 0)
                     {
@@ -374,6 +379,7 @@ internal sealed class LiveRelay : ISessionNetwork, IDisposable
         public bool FellBackToUnencrypted => client.FellBackToUnencrypted;
         public bool SupportsCompression => client.SupportsCompression;
         public bool SupportsSenderIdentity => client.SupportsSenderIdentity;
+        public string Health => client.Health;
 
         public event Action<MpMessage, bool, uint, Guid>? MessageReceived;
         public event Action<IReadOnlyList<Guid>>? PeersRemoved;

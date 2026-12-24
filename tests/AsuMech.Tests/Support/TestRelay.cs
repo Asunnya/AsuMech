@@ -12,12 +12,15 @@ namespace AsuMech.Tests;
 // What a client's link can suffer: it drops, with all it carries, and reconnecting fails for
 // Outage seconds; or its uploads (downloads) vanish for Dead seconds first, as a link does before
 // anyone notices it's gone; or its uploads hold for Stall seconds and then go on in order, as
-// behind a lost packet.
+// behind a lost packet. Or what comes down its connection holds for Hang seconds and then goes on
+// in order, the connection never dropping, while new ones fail to connect for Outage seconds: TCP
+// backing off on a lossy path, which a new connection gets through at once.
 internal abstract record LinkFault(double Outage);
 internal sealed record LinkDrops(double Outage) : LinkFault(Outage);
 internal sealed record UploadsDie(double Dead, double Outage) : LinkFault(Outage);
 internal sealed record DownloadsDie(double Dead, double Outage) : LinkFault(Outage);
 internal sealed record UploadsStall(double Stall) : LinkFault(0);
+internal sealed record DownloadsHang(double Hang, double Outage = 0) : LinkFault(Outage);
 
 // A message a client handed its link, From being the n-th client to connect. Resent: a numbered
 // message that was on the wire before.
@@ -63,6 +66,8 @@ internal sealed class TestRelay : ISessionNetwork
     private readonly List<(double At, int Client, LinkFault Fault)> scheduled = [];
     private readonly List<(int Client, Func<Carried, bool> Match, LinkFault Fault)> afterSending = [];
     private readonly List<(int Client, Func<Carried, bool> Match, LinkFault Fault)> beforeReceiving = [];
+    private readonly List<(int Client, Func<Carried, bool> Match, LinkFault Fault)> afterReceiving = [];
+    private readonly Dictionary<int, int> dials = new();
     private readonly Dictionary<Guid, long> lastSeq = new();
     private object? relayRead;
     private long tick;
@@ -100,7 +105,10 @@ internal sealed class TestRelay : ISessionNetwork
     // Answers every connect as a relay with another password does.
     public bool RejectsPassword { get; set; }
     public int ConnectionCount => connectionsMade;
-    public int TriggersPending => afterSending.Count + beforeReceiving.Count;
+    public int TriggersPending => afterSending.Count + beforeReceiving.Count + afterReceiving.Count;
+
+    // How many connections the client opened, its first included.
+    public int ConnectionsOpened(int client) => dials.GetValueOrDefault(client);
 
     // MultiplayerManager.RelayFactory: the n-th client to connect gets linkFor(n), its
     // reconnections included.
@@ -109,6 +117,7 @@ internal sealed class TestRelay : ISessionNetwork
         var identity = RelayWire.PeerId(secret);
         if (!identities.Contains(identity)) identities.Add(identity);
         var client = identities.IndexOf(identity);
+        dials[client] = dials.GetValueOrDefault(client) + 1;
         var connection = new Connection(this, secret, identity, client, linkFor(client), seed + 1000 * connectionsMade++);
         connections.Add(connection);
         return connection;
@@ -138,6 +147,9 @@ internal sealed class TestRelay : ISessionNetwork
     // The client's uploads stall right after it sends the first message `match` takes, which
     // waits with them.
     public void StallAfterSending(int client, Func<Carried, bool> match, double seconds) => afterSending.Add((client, match, new UploadsStall(seconds)));
+
+    // The client's link suffers `fault` right after the first message `match` takes reaches it.
+    public void AfterReceiving(int client, Func<Carried, bool> match, LinkFault fault) => afterReceiving.Add((client, match, fault));
 
     public void RaiseLinkEvents(Guid identity)
     {
@@ -190,7 +202,8 @@ internal sealed class TestRelay : ISessionNetwork
         var live = connections.FirstOrDefault(c => c.Identity == identity && c.Live);
         if (live == null) return;
         link.DownUntil = Now + fault.Outage;
-        live.Drop();
+        if (fault is DownloadsHang hang) live.HoldDownloads(Now + hang.Hang);
+        else live.Drop();
         Outages.Add((identities.IndexOf(identity), Now, double.NaN));
     }
 
@@ -229,6 +242,14 @@ internal sealed class TestRelay : ISessionNetwork
         beforeReceiving.Remove(trigger);
         Apply(recipient.Identity, trigger.Fault);
         return true;
+    }
+
+    private void Received(Connection recipient, Carried carried)
+    {
+        var trigger = afterReceiving.FirstOrDefault(t => t.Client == recipient.Client && t.Match(carried));
+        if (trigger.Match == null) return;
+        afterReceiving.Remove(trigger);
+        Apply(recipient.Identity, trigger.Fault);
     }
 
     private Wire NewWire(ConnectionProfile link, int wireSeed, Guid identity) => new(link, wireSeed, () => Now,
@@ -397,13 +418,15 @@ internal sealed class TestRelay : ISessionNetwork
 
         private void Received(MpMessage message, bool isFromHost, uint senderId, Guid sender)
         {
-            if (wire.ClientEnd.Tag is Outgoing { Carried: { } carried } original)
+            var original = wire.ClientEnd.Tag as Outgoing;
+            if (original?.Carried is { } carried)
             {
                 if (relay.Receiving(this, carried)) return;
                 relay.Delivered.Add((Client, carried));
                 if (isFromHost) relay.MaxHostDelay = Math.Max(relay.MaxHostDelay, relay.Now - original.SentAt);
             }
             MessageReceived?.Invoke(message, isFromHost, senderId, sender);
+            if (original?.Carried is { } taken) relay.Received(this, taken);
         }
 
         private void Rejected(Guid sender, bool isFromHost, string reason)
@@ -480,6 +503,8 @@ internal sealed class TestRelay : ISessionNetwork
             queued.Clear();
             if (!sending) writing = null;
         }
+
+        public void HoldDownloads(double until) => wire.DownloadsHeldUntil = until;
 
         // Everything on the link goes with it; a send still waiting for the socket fails, as
         // RelayClient's do once it's disposed. Told as RelayClient's receive loop ends with it.

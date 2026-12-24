@@ -64,6 +64,18 @@ public sealed class RelayClient(string peerSecret) : IRelayConnection
     private readonly Channel<(byte[] Bytes, WebSocketMessageType Type, TaskCompletionSource Completion)> sendQueue =
         Channel.CreateUnbounded<(byte[], WebSocketMessageType, TaskCompletionSource)>();
     private bool disposed;
+    // Environment.TickCount64 of the last message read off the socket, and of the last send done.
+    private long lastReadMs = Environment.TickCount64, lastSentMs = Environment.TickCount64;
+
+    public string Health
+    {
+        get
+        {
+            var now = Environment.TickCount64;
+            return $"socket last read {(now - Volatile.Read(ref lastReadMs)) / 1000f:F1}s ago, "
+                   + $"last send done {(now - Volatile.Read(ref lastSentMs)) / 1000f:F1}s ago, {sendQueue.Reader.Count} queued";
+        }
+    }
 
     // The relay is untrusted; 2 MB is ~100x the largest real message.
     private const int MaxIncomingMessageBytes = 2 * 1024 * 1024;
@@ -427,6 +439,7 @@ public sealed class RelayClient(string peerSecret) : IRelayConnection
                 return;
             }
             await sendTask.ConfigureAwait(false);
+            Volatile.Write(ref lastSentMs, Environment.TickCount64);
             RelayStats.RecordSent(bytes.Length);
             completion.SetResult();
         }
@@ -445,7 +458,11 @@ public sealed class RelayClient(string peerSecret) : IRelayConnection
         try
         {
             failure = await ReceiveAsync(socket, cts.Token,
-                (message, isFromHost, senderConnectionId, sender) => MessageReceived?.Invoke(message, isFromHost, senderConnectionId, sender),
+                (message, isFromHost, senderConnectionId, sender) =>
+                {
+                    Volatile.Write(ref lastReadMs, Environment.TickCount64);
+                    MessageReceived?.Invoke(message, isFromHost, senderConnectionId, sender);
+                },
                 removed => PeersRemoved?.Invoke(removed),
                 (sender, isFromHost, reason) => MessageRejected?.Invoke(sender, isFromHost, reason)).ConfigureAwait(false);
         }
