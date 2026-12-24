@@ -14,22 +14,24 @@ namespace AsuMech.Scenarios.Ucob.P1Twintania;
 
 public sealed class UcobP1TwintaniaAi : IScenarioAi<UcobP1TwintaniaState>, IUcobStrat
 {
-    public static UcobP1TwintaniaAi NeurolinksAt123 => new("Neurolinks at 1, 2 and 3, ranged baits Liquid Hell", UcobMarkers.Aether, [PhysRangedDps, CasterDps, MeleeDpsB], [], dragsStraightToTheSecondMarker: false);
-    public static UcobP1TwintaniaAi Tuufless => new("Tuufless (Elemental)", UcobMarkers.Elemental, [PhysRangedDps, ShieldHealer], [PhysRangedDps, CasterDps], dragsStraightToTheSecondMarker: true);
+    public static UcobP1TwintaniaAi NeurolinksAt123 => new("Neurolinks at 1, 2 and 3, ranged baits Liquid Hell", UcobMarkers.Aether, [PhysRangedDps, CasterDps, MeleeDpsB], [ShieldHealer, RegenHealer], NeurolinksBaitPaths, dragsStraightToTheSecondMarker: false);
+    public static UcobP1TwintaniaAi Tuufless => new("Tuufless (Elemental)", UcobMarkers.Elemental, [PhysRangedDps, ShieldHealer], [PhysRangedDps, CasterDps], TuuflessBaitPaths, dragsStraightToTheSecondMarker: true);
 
     public string Name { get; }
     public UcobMarkers Markers { get; }
     public bool DragsStraightToTheSecondMarker { get; }
     private readonly PartyRole[] baitOrder;
     private readonly PartyRole[] firstFireballSitOutOrder;
+    private readonly Vector2[][] baitPaths;
 
-    private UcobP1TwintaniaAi(string name, UcobMarkers markers, PartyRole[] baitOrder, PartyRole[] firstFireballSitOutOrder, bool dragsStraightToTheSecondMarker)
+    private UcobP1TwintaniaAi(string name, UcobMarkers markers, PartyRole[] baitOrder, PartyRole[] firstFireballSitOutOrder, Vector2[][] baitPaths, bool dragsStraightToTheSecondMarker)
     {
         Name = name;
         Markers = markers;
         DragsStraightToTheSecondMarker = dragsStraightToTheSecondMarker;
         this.baitOrder = baitOrder;
         this.firstFireballSitOutOrder = firstFireballSitOutOrder;
+        this.baitPaths = baitPaths;
     }
 
     private static readonly PartyRole[] NonTanks = [RegenHealer, ShieldHealer, MeleeDpsA, MeleeDpsB, PhysRangedDps, CasterDps];
@@ -42,7 +44,7 @@ public sealed class UcobP1TwintaniaAi : IScenarioAi<UcobP1TwintaniaState>, IUcob
     private static readonly Camp East = new(Scenario.EastCamp, new(13.3f, 5.7f), new(12.5f, 10.5f), new(5.3f, 5.7f), new(13.3f, 2.7f), new(14.3f, 12.9f));
     private static readonly Camp EastClearOfTheLoop = East with { Side = new(11.2f, 9.2f) };
 
-    private static readonly Vector2[][] BaitPaths =
+    private static readonly Vector2[][] TuuflessBaitPaths =
     [
         [new(16.5f, -9.5f), new(18.7f, -3.3f), new(18.7f, 3.3f), new(16.5f, 9.5f), new(12.2f, 14.6f), new(6.5f, 17.9f)],
         [new(1.7f, 19.9f), new(-5.2f, 19.3f), new(-11.5f, 16.4f), new(-16.4f, 11.5f), new(-19.3f, 5.2f), new(-13f, -3f)],
@@ -87,7 +89,7 @@ public sealed class UcobP1TwintaniaAi : IScenarioAi<UcobP1TwintaniaState>, IUcob
         ai.Move(Scenario.ToFirstWestCamp, () => OnMarkers(CampSpotsWithBaiter(FirstPushCamp, Scenario.ToFirstWestCamp, 0)).NaturalOrder(), jitter: 0f, sprint: true);
         FollowBaitPath(ai, 0);
         GoIntoNeurolinks(ai, 0, Scenario.GenerateCasts[0]);
-        ai.Move(BaitStarts[1], () => OnMarkers(Only(Baiter(1), BaitPaths[1][0])).NaturalOrder(), jitter: 0f, sprint: true);
+        ai.Move(BaitStarts[1], () => OnMarkers(Only(Baiter(1), baitPaths[1][0])).NaturalOrder(), jitter: 0f, sprint: true);
         FollowBaitPath(ai, 1);
         ai.Move(HatchResolvesBy(0) + LeaveNeurolinkAfterHatch, () => OnMarkers(Cluster(FirstPushCamp.Stack, state.HatchTargets[0].Where(r => r != Baiter(1)))).NaturalOrder(), jitter: 0f);
 
@@ -117,6 +119,13 @@ public sealed class UcobP1TwintaniaAi : IScenarioAi<UcobP1TwintaniaState>, IUcob
         ai.Move(Scenario.GenerateCasts[4], () => OnMarkers(Cluster(EastStackOffTheOviformPaths, NonTanks.Except(state.HatchTargets[4]))).NaturalOrder(), jitter: 0f);
     }
 
+    private static readonly Vector2[][] NeurolinksBaitPaths =
+    [
+        [new(14.1f, 12.7f), new(17.1f, 8.3f), new(18.7f, 3.3f), new(18.9f, -2f), new(17.6f, -7.1f), new(12.7f, -14.1f)],
+        [new(12.7f, -14.1f), new(7.7f, -17.4f), new(2f, -18.9f), new(-4f, -18.6f), new(-9.5f, -16.5f), new(-1f, -10.5f)],
+        .. TuuflessBaitPaths[2..],
+    ];
+
     private SimCharacter? Twintania()
         => world.Children.OfType<SimEnemy>().FirstOrDefault(e => e.IsActive && e.BNpcBaseId == UcobConstants.BNpcBaseId.Twintania);
 
@@ -143,7 +152,7 @@ public sealed class UcobP1TwintaniaAi : IScenarioAi<UcobP1TwintaniaState>, IUcob
 
     private void FollowBaitPath(AiManager ai, int set)
     {
-        var path = BaitPaths[set];
+        var path = baitPaths[set];
         var drops = Scenario.LiquidHellDrops[set];
         for (var i = 0; i < drops.Length; i++)
         {
@@ -195,7 +204,7 @@ public sealed class UcobP1TwintaniaAi : IScenarioAi<UcobP1TwintaniaState>, IUcob
     private Vector2?[] CampSpotsWithBaiter(Camp camp, float at, int set)
     {
         var spots = CampSpots(camp, at);
-        spots[(int)Baiter(set)] = BaitPaths[set][0];
+        spots[(int)Baiter(set)] = baitPaths[set][0];
         return spots;
     }
 
@@ -234,7 +243,7 @@ public sealed class UcobP1TwintaniaAi : IScenarioAi<UcobP1TwintaniaState>, IUcob
         var spots = Cluster(stack, NonTanks.Except(state.HatchTargets[set]).Where(r => set != 3 || r != Baiter(4)));
         Place(spots, TanksSidestep(camp, at));
         Place(spots, Neurolinks(set));
-        if (set == 3) spots[(int)Baiter(4)] = BaitPaths[4][0];
+        if (set == 3) spots[(int)Baiter(4)] = baitPaths[4][0];
         return spots;
     }
 

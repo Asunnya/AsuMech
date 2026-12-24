@@ -122,10 +122,10 @@
           "rule": "Go to 10m south of the centre."
         },
         "PhysRangedDps": {
-          "rule": "Go to the north-east wall."
+          "rule": "Go to the south-west wall."
         },
         "CasterDps": {
-          "rule": "Go to the south-west wall."
+          "rule": "Go to the north-east wall."
         }
       },
       "tolerance": 2.5,
@@ -216,9 +216,9 @@
       "ShieldHealer": "healer2",
       "RegenHealer": "healer1",
       "MeleeDpsB": "dps3",
-      "CasterDps": "dps1",
+      "CasterDps": "dps4",
       "MeleeDpsA": "dps2",
-      "PhysRangedDps": "dps4"
+      "PhysRangedDps": "dps1"
     },
     "steps": {
       "DsrP6DoubleDragonsAi@99.3": 23,

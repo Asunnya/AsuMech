@@ -134,10 +134,10 @@ public sealed class DsrP6DoubleDragonsAi(DsrP6DoubleDragonsAi.Layout layout = Ds
     {
         var spots = new Vector2?[8];
         spots[(int)RegenHealer] = new Vector2(0f, -19.5f);
-        spots[(int)PhysRangedDps] = new Vector2(7.6f, -17.8f);
+        spots[(int)CasterDps] = new Vector2(7.6f, -17.8f);
         spots[(int)MeleeDpsA] = new Vector2(2.1f, -9.3f);
         spots[(int)ShieldHealer] = new Vector2(0.1f, 19f);
-        spots[(int)CasterDps] = new Vector2(-7.5f, 18f);
+        spots[(int)PhysRangedDps] = new Vector2(-7.5f, 18f);
         spots[(int)MeleeDpsB] = new Vector2(-2.75f, 9.7f);
         var sharedBuster = state.SecondGlow == BreathGlow.Both;
         spots[(int)MainTank] = sharedBuster ? new Vector2(-0.3f, 0f) : SecondWyrmsbreathMainTankSpot;
@@ -170,7 +170,6 @@ public sealed class DsrP6DoubleDragonsAi(DsrP6DoubleDragonsAi.Layout layout = Ds
     {
         var spots = StaticSecondWyrmsbreathSpots();
         (spots[(int)RegenHealer], spots[(int)ShieldHealer]) = (spots[(int)ShieldHealer], spots[(int)RegenHealer]);
-        (spots[(int)PhysRangedDps], spots[(int)CasterDps]) = (spots[(int)CasterDps], spots[(int)PhysRangedDps]);
         (spots[(int)MeleeDpsA], spots[(int)MeleeDpsB]) = (spots[(int)MeleeDpsB], spots[(int)MeleeDpsA]);
         return spots;
     }

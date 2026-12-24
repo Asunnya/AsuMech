@@ -16,7 +16,7 @@
       "key": {
         "cls": "UcobP1TwintaniaAi",
         "time": 0.5,
-        "line": 82
+        "line": 84
       },
       "title": "Stack behind Twintania",
       "cue": "Twintania is pulled",
@@ -36,7 +36,7 @@
       "key": {
         "cls": "UcobP1TwintaniaAi",
         "time": 9,
-        "line": 83
+        "line": 85
       },
       "title": "Spread for the Twisters",
       "cue": "Plummet, then the Twister cast",
@@ -68,11 +68,11 @@
       "key": {
         "cls": "UcobP1TwintaniaAi",
         "time": 12.72,
-        "line": 84
+        "line": 86
       },
       "title": "Step off the Twister and stack for Fireball",
       "cue": "The Twisters drop and a stack marker appears",
-      "rule": "Move the moment the Twisters drop, then stack behind Twintania to share the Fireball.",
+      "rule": "Move the moment the Twisters drop, then five players stack behind Twintania to share the Fireball: both melee, both ranged and one healer. The shield healer stays out; if the marker is on them, the regen healer stays out instead.",
       "roles": {
         "MainTank": {
           "rule": "Sidestep your Twister and stay north with Twintania."
@@ -88,7 +88,7 @@
       "key": {
         "cls": "UcobP1TwintaniaAi",
         "time": 24.53,
-        "line": 85
+        "line": 87
       },
       "title": "Tank swap after Death Sentence",
       "cue": "Death Sentence hits the main tank",
@@ -108,7 +108,7 @@
       "key": {
         "cls": "UcobP1TwintaniaAi",
         "time": 30.6,
-        "line": 87
+        "line": 89
       },
       "title": "Twintania moves toward marker 2, baiter to the wall",
       "cue": "The first Neurolink drops on marker 1",
@@ -121,7 +121,7 @@
           "rule": "Drag her toward marker 2, facing west."
         },
         "PhysRangedDps": {
-          "rule": "Go to the north-east wall to bait Liquid Hell."
+          "rule": "Go to the south-east wall, near marker B, to bait Liquid Hell."
         }
       },
       "tolerance": 2,
@@ -132,11 +132,11 @@
         "cls": "UcobP1TwintaniaAi",
         "from": 35.4,
         "to": 134.37001,
-        "line": 151
+        "line": 160
       },
       "title": "Liquid Hell baiter: along the wall",
       "cue": "A Liquid Hell drops on you",
-      "rule": "Liquid Hell drops on the farthest player. The baiter hugs the wall and runs one step along it after each of the five drops, never back toward the party. The physical ranged baits; if they have a Hatch, the caster does, then the second melee.",
+      "rule": "Liquid Hell drops on the farthest player. The baiter hugs the wall, counterclockwise from marker B toward A in the first set, and runs one step along it after each of the five drops, never back toward the party. The physical ranged baits; if they have a Hatch, the caster does, then the second melee.",
       "tolerance": 2,
       "skip": false
     },
@@ -145,7 +145,7 @@
         "cls": "UcobP1TwintaniaAi",
         "from": 41.24,
         "to": 135.56,
-        "line": 156
+        "line": 165
       },
       "title": "Hatch: stand in a Neurolink",
       "cue": "A Hatch marker on you",
@@ -157,11 +157,11 @@
       "key": {
         "cls": "UcobP1TwintaniaAi",
         "time": 44,
-        "line": 90
+        "line": 92
       },
-      "title": "Second bait starts at the south wall",
+      "title": "Second bait starts near marker A",
       "cue": "The first Generate resolves",
-      "rule": "The baiter goes to the south wall and runs clockwise along it, toward the west, one step per drop.",
+      "rule": "The baiter starts at the north-east wall, near marker A, and keeps running the same way: along the north wall, away from the first puddles, one step per drop.",
       "tolerance": 2,
       "skip": false
     },
@@ -169,7 +169,7 @@
       "key": {
         "cls": "UcobP1TwintaniaAi",
         "time": 48.6,
-        "line": 92
+        "line": 94
       },
       "title": "Hatch player returns to the stack",
       "cue": "The Hatch hits the Neurolink",
@@ -181,7 +181,7 @@
       "key": {
         "cls": "UcobP1TwintaniaAi",
         "time": 54.03,
-        "line": 94
+        "line": 96
       },
       "title": "Twintania to marker 2",
       "cue": "The second set of Liquid Hells ends",
@@ -201,7 +201,7 @@
       "key": {
         "cls": "UcobP1TwintaniaAi",
         "time": 60.54,
-        "line": 95
+        "line": 97
       },
       "title": "Tank swap after Death Sentence",
       "cue": "Death Sentence hits the off tank",
@@ -221,7 +221,7 @@
       "key": {
         "cls": "UcobP1TwintaniaAi",
         "time": 63.86,
-        "line": 96
+        "line": 98
       },
       "title": "Hatch: wait behind marker 1",
       "cue": "A Hatch marker on you",
@@ -233,7 +233,7 @@
       "key": {
         "cls": "UcobP1TwintaniaAi",
         "time": 66,
-        "line": 97
+        "line": 99
       },
       "title": "Spread for the second Twisters",
       "cue": "Twister cast starts",
@@ -245,7 +245,7 @@
       "key": {
         "cls": "UcobP1TwintaniaAi",
         "time": 70.060005,
-        "line": 98
+        "line": 100
       },
       "title": "Second Twisters: Hatch into the Neurolink",
       "cue": "The Twisters drop",
@@ -257,7 +257,7 @@
       "key": {
         "cls": "UcobP1TwintaniaAi",
         "time": 75.64,
-        "line": 99
+        "line": 101
       },
       "title": "Hatch player returns to the stack",
       "cue": "The Twisters are gone",
@@ -269,11 +269,11 @@
       "key": {
         "cls": "UcobP1TwintaniaAi",
         "time": 76.61,
-        "line": 101
+        "line": 103
       },
       "title": "Twintania to marker 3, baiter to the north-west",
       "cue": "The second Neurolink drops on marker 2",
-      "rule": "The main tank drags Twintania to marker 3. The party stacks on her west side.",
+      "rule": "The main tank drags Twintania straight to marker 3; some groups stop her in the middle first, as the plan does. The party stacks on her west side.",
       "roles": {
         "MainTank": {
           "rule": "Hold her on marker 3, facing east."
@@ -292,7 +292,7 @@
       "key": {
         "cls": "UcobP1TwintaniaAi",
         "time": 85.229996,
-        "line": 103
+        "line": 105
       },
       "title": "Baiter returns to the stack",
       "cue": "The fifth Liquid Hell drops",
@@ -304,7 +304,7 @@
       "key": {
         "cls": "UcobP1TwintaniaAi",
         "time": 86.42,
-        "line": 104
+        "line": 106
       },
       "title": "Generate: two Hatches and the Liquid Hell chase",
       "cue": "A marker lands on you",
@@ -317,7 +317,7 @@
         "cls": "UcobP1TwintaniaAi",
         "from": 92.78,
         "to": 97.43,
-        "line": 280
+        "line": 289
       },
       "title": "Chased by Liquid Hell: keep running",
       "cue": "A Liquid Hell drops on you",
@@ -329,7 +329,7 @@
       "key": {
         "cls": "UcobP1TwintaniaAi",
         "time": 95.600006,
-        "line": 106
+        "line": 108
       },
       "title": "Stack for the second Fireball",
       "cue": "The Hatches resolve and a stack marker appears",
@@ -341,7 +341,7 @@
       "key": {
         "cls": "UcobP1TwintaniaAi",
         "time": 106,
-        "line": 107
+        "line": 109
       },
       "title": "Set up again on marker 3",
       "cue": "Death Sentence cast starts",
@@ -361,7 +361,7 @@
       "key": {
         "cls": "UcobP1TwintaniaAi",
         "time": 110.47,
-        "line": 108
+        "line": 110
       },
       "title": "Tank swap after Death Sentence",
       "cue": "Death Sentence hits the main tank",
@@ -381,7 +381,7 @@
       "key": {
         "cls": "UcobP1TwintaniaAi",
         "time": 116.16,
-        "line": 110
+        "line": 112
       },
       "title": "Last Generate: Hatches wait beside their Neurolinks",
       "cue": "A marker lands on you",
@@ -393,7 +393,7 @@
       "key": {
         "cls": "UcobP1TwintaniaAi",
         "time": 118.5,
-        "line": 111
+        "line": 113
       },
       "title": "Spread for the last Twisters",
       "cue": "Twister cast starts",
@@ -405,7 +405,7 @@
       "key": {
         "cls": "UcobP1TwintaniaAi",
         "time": 122.35,
-        "line": 112
+        "line": 114
       },
       "title": "Last Twisters: Hatches in, baiter out",
       "cue": "The Twisters drop",
@@ -417,7 +417,7 @@
       "key": {
         "cls": "UcobP1TwintaniaAi",
         "time": 127.92999,
-        "line": 113
+        "line": 115
       },
       "title": "Hatch players return to the stack",
       "cue": "The Twisters are gone",
@@ -429,7 +429,7 @@
       "key": {
         "cls": "UcobP1TwintaniaAi",
         "time": 134.37001,
-        "line": 115
+        "line": 117
       },
       "title": "Baiter returns to the stack",
       "cue": "The fifth Liquid Hell drops",

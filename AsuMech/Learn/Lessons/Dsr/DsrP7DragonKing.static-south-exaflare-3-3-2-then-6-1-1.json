@@ -34,7 +34,7 @@
       },
       "title": "Exaflare's Edge: wait at the rear-left exaflare",
       "cue": "Exaflare's Edge cast starts",
-      "rule": "Stack at the start of his rear-left exaflare (south-west of him): just inside it for Ice of Ascalon, a little farther out for Flames of Ascalon.",
+      "rule": "Stack at the start of his rear-left exaflare (south-west of him): just inside it for Ice of Ascalon, a little farther out for Flames of Ascalon. The rear-right side, which the plan draws, is just as safe.",
       "tolerance": 1.5,
       "skip": false
     },
