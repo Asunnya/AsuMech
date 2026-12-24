@@ -10,17 +10,22 @@ namespace AsuMech.Core.Native.Implementations;
 internal static unsafe class ChambersFurniture
 {
     private static readonly HashSet<nint> Hidden = [];
+    // A piece hidden before its collision has streamed in turns solid when it does: an invisible block in the arena.
+    private const int ColliderRecheckFrames = 30;
+    private static int frame;
 
     public static void Hide()
     {
         var before = Hidden.Count;
         var array = ObjectArray();
         if (array == null) return;
+        var recheck = ++frame % ColliderRecheckFrames == 0;
         foreach (var ptr in array->Objects)
         {
             var obj = ptr.Value;
-            if (obj == null || !Hidden.Add((nint)obj)) continue;
-            SetShown(obj, false);
+            if (obj == null) continue;
+            if (Hidden.Add((nint)obj)) SetShown(obj, false);
+            else if (recheck && obj->SharedGroupLayoutInstance is var layout && layout != null) layout->SetColliderActive(false);
         }
         if (Hidden.Count != before) DiagnosticLog.Info($"[ChambersFurniture] Hid {Hidden.Count - before} housing objects ({Hidden.Count} in all).");
     }
