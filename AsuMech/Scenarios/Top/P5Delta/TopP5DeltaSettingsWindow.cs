@@ -20,6 +20,7 @@ public sealed class TopP5DeltaSettingsWindow
         {
             DrawMarker("Near World mark:", "##nearmark", Overrides.NearWorldMarker, v => Overrides.NearWorldMarker = v);
             DrawMarker("Distant World mark:", "##distantmark", Overrides.DistantWorldMarker, v => Overrides.DistantWorldMarker = v);
+            DrawBeyondDefenseExit();
             SettingsGrid.End();
         }
 #if !DEBUG
@@ -106,6 +107,16 @@ public sealed class TopP5DeltaSettingsWindow
         if (ImGui.Combo(id, ref idx, MarkLabels, MarkLabels.Length) && idx >= 0) set(Marks[idx]);
         if (ImGui.IsItemHovered())
             ImGui.SetTooltip("Marked on whoever gets the debuff, until the puddles drop. PF marks Near World with Triangle and Distant World with Cross. None leaves it unmarked.");
+    }
+
+    private void DrawBeyondDefenseExit()
+    {
+        SettingsGrid.Row("Beyond Defense leaves to:");
+        if (ImGui.RadioButton("Beetle##bdexit", !Overrides.BeyondDefenseTowardFinalOmega)) Overrides.BeyondDefenseTowardFinalOmega = false;
+        ImGui.SameLine();
+        if (ImGui.RadioButton("Final Omega##bdexit", Overrides.BeyondDefenseTowardFinalOmega)) Overrides.BeyondDefenseTowardFinalOmega = true;
+        if (ImGui.IsItemHovered())
+            ImGui.SetTooltip("Where whoever took Beyond Defense goes while the others share Pile Pitch. The raidplans go toward Beetle; many groups go toward Final Omega.");
     }
 
     private void ResetFight()

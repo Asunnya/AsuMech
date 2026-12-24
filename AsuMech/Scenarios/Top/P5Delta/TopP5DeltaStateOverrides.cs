@@ -20,6 +20,9 @@ public sealed class TopP5DeltaStateOverrides
     public Sign? NearWorldMarker { get; set; } = Sign.Triangle;
     public Sign? DistantWorldMarker { get; set; } = Sign.Cross;
 
+    // Whoever took Beyond Defense leaves the Pile Pitch stack toward Final Omega instead of Beetle.
+    public bool BeyondDefenseTowardFinalOmega { get; set; }
+
     // --- Per player: everyone has their own ---------------------------------------------
     public PerRoleSetting<PlayerTetherAssignment> Tether { get; set; } = new();
     // Monitor, Near and Far are one seat each; the earlier seat wins a contested one.

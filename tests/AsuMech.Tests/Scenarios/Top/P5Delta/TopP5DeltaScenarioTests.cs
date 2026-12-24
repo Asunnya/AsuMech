@@ -16,7 +16,7 @@ namespace AsuMech.Tests;
 //   28.1  RH-SH's blue tether is already stretched and breaks; MT-OT's breaks on the way out at 31.2.
 //   30.1  fists land on MT+RH (-10,-3), OT+SH (-10,3), M1+R (8.5/9.5,-10), M2+C (8.5/9.5,10).
 //   31.2  MT (0,-6), OT (0,6); RH SH M1 M2 R C bait the arms NW SW N S NE SE.
-//   35.3  Beyond Defense on MT, who leaves for (13,-1); OT RH stack at (0,-1), SH (the monitor) at (1.2,-3).
+//   35.3  Beyond Defense on MT, who leaves for (-11,-1); OT RH stack at (0,-1), SH (the monitor) at (1.2,-3).
 //   40.5  Omega's monitor takes M2 (-10,12) and C (10,12); SH, facing east, takes M1 (-10,-12) and R (10,-12).
 //   41.0  Pile Pitch on OT RH SH.
 //   50    M1 rescued from the cone to (-9.5,3.5), breaking M1-M2's green tether.
@@ -55,6 +55,44 @@ public class TopP5DeltaScenarioTests
                 o.BeyondDefence[MainTank] = true;
                 tweak?.Invoke(o);
             });
+
+    // Beetle is west with the eye north: the raidplan side, or Final Omega's when asked for.
+    [TestCase(0, false, true, -11f)]
+    [TestCase(0, false, false, -11f)]
+    [TestCase(1, false, true, -11f)]
+    [TestCase(1, false, false, -11f)]
+    [TestCase(LpduStrat, false, false, -11f)]
+    [TestCase(0, true, true, 13f)]
+    [TestCase(0, true, false, 13f)]
+    [TestCase(1, true, false, 13f)]
+    [TestCase(LpduStrat, true, false, 13f)]
+    public void WhoeverTookBeyondDefenseLeavesTheStackAsAsked(int strat, bool towardFinalOmega, bool holdsTheMonitor, float x)
+    {
+        foreach (var eye in new[] { NorthSouth.North, NorthSouth.South })
+            for (var seed = 1; seed <= 6; seed++)
+            {
+                var looked = false;
+                var run = ScenarioRun.Execute(typeof(TopP5DeltaScenario), strat, seed, new ScenarioRunOptions
+                {
+                    Overrides = o =>
+                    {
+                        var delta = (TopP5DeltaStateOverrides)o;
+                        delta.EyeSpawn = eye;
+                        delta.BeyondDefenseTowardFinalOmega = towardFinalOmega;
+                        delta.BeyondDefence[MainTank] = true;
+                        delta.Monitor[MainTank] = holdsTheMonitor;
+                    },
+                    Probe = p =>
+                    {
+                        if (!p.Crossed(40.4f)) return;
+                        looked = true;
+                        Assert.That(p.Member(MainTank)!.Position.X * eye.Mul, Is.EqualTo(x).Within(2f));
+                    },
+                });
+                Assert.That(run.Passed, Is.True, run.ToString);
+                Assert.That(looked, Is.True);
+            }
+    }
 
     [Test]
     public void DiesWalkingIntoWall()
@@ -164,10 +202,10 @@ public class TopP5DeltaScenarioTests
             .ShouldKill(ActionId.HyperPulseDeltaCharging, RegenHealer);
 
     // The NW arm turns counter-clockwise; baited from its clockwise side it sweeps into the arena
-    // and catches M2 on the way to its monitor spot.
+    // and catches M2 on the way to its monitor spot; MT, toward Final Omega, is out of its way.
     [Test]
     public void ArmBaitedTheWrongWaySweepsTheParty()
-        => Delta(RegenHealer)
+        => Delta(RegenHealer, o => o.BeyondDefenseTowardFinalOmega = true)
             .TeleportAt(33.6f, to: new(-18.15f, -7.1f))
             .TeleportAt(36.2f, to: new(14, -1))
             .ShouldKill(ActionId.HyperPulseDeltaShoot, MeleeDpsB);
@@ -204,11 +242,11 @@ public class TopP5DeltaScenarioTests
             .ShouldKill(ActionId.OversampledWaveCannonAoe, MainTank)
             .ShouldKill(ActionId.HelloWorldFail, AllBut(MainTank));
 
-    // Faces north at x = -7, so only M1 and M2 are on its monitor's side; M2 is also Omega's. M2's
+    // MT is out toward Final Omega. Faces north at x = -7, so only M1 and M2 are on its monitor's side; M2 is also Omega's. M2's
     // tether wipes just before Pile Pitch lands on the stack SH left.
     [Test]
     public void PlayerMonitorOnOmegaMonitorTargetKillsThem()
-        => Delta(ShieldHealer)
+        => Delta(ShieldHealer, o => o.BeyondDefenseTowardFinalOmega = true)
             .TeleportAt(40.45f, to: new(-7, -1), facing: FacingNorth)
             .ShouldKill(ActionId.OversampledWaveCannonAoe, MeleeDpsB)
             .ShouldKill(ActionId.HwTetherFail, AllBut(MeleeDpsB));

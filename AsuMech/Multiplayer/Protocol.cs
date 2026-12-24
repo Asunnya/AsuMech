@@ -563,7 +563,8 @@ public sealed record TopP5OmegaHelloWorld2UpdateMessage(PartyRole[] Roles) : MpM
 public sealed record TopP5DeltaAiReplayStateMessage(
     PartyRole[] TetherOrder, uint[] FistColors, int PlayerMonitorIndex, bool PlayerMonitorSideIsLeft,
     bool OmegaMonitorSideIsLeft, bool EyeSpawnIsNorth, bool SwivelCannonSideIsLeft, bool[] ArmRotatesClockwise,
-    PartyRole FarWorldRole, PartyRole NearWorldRole, int FarWorldTetherIndex) : MpMessage, IScenarioReplayStateMessage;
+    PartyRole FarWorldRole, PartyRole NearWorldRole, int FarWorldTetherIndex,
+    bool BeyondDefenseTowardFinalOmega = false) : MpMessage, IScenarioReplayStateMessage;
 
 public sealed record TopP5DeltaBeyondDefenseUpdateMessage(PartyRole BeyondDefenseTarget) : MpMessage, IScenarioMidRunUpdateMessage;
 
