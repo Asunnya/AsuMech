@@ -86,7 +86,7 @@ public class TopP5OmegaAi : IScenarioAi<TopP5OmegaState>
     {
         return AiMove.Create(
             new(10f, 0),
-            new(.2f,-10),
+            new(.2f, state.DistantWorldNorth ? -10 : 10),
             new(-10, -10),
             new(-10, 10),
             new(0.2f, -19),

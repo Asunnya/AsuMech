@@ -447,7 +447,7 @@ public sealed class TopP5DeltaScenario : IMultiplayerReplayable
             s.PlayerMonitorSide == Side.Left, s.OmegaMonitorSide == Side.Left,
             s.EyeSpawn == NorthSouth.North, s.SwivelCannonSide == Side.Left,
             s.ArmRotations.Select(rotation => rotation == ArmRotation.Clockwise).ToArray(),
-            s.FarWorldRole, s.NearWorldRole, s.FarWorldTetherIndex)
+            s.FarWorldRole, s.NearWorldRole, s.FarWorldTetherIndex, s.BeyondDefenseTowardFinalOmega)
         : null;
 
     public object? StartReplay(MpMessage message, int aiIndex, PartyRole myRole, SimWorld replayWorld)
@@ -459,7 +459,7 @@ public sealed class TopP5DeltaScenario : IMultiplayerReplayable
             msg.TetherOrder, msg.FistColors, msg.PlayerMonitorIndex,
             msg.PlayerMonitorSideIsLeft, msg.OmegaMonitorSideIsLeft, msg.EyeSpawnIsNorth,
             msg.SwivelCannonSideIsLeft, msg.ArmRotatesClockwise, msg.FarWorldRole,
-            msg.NearWorldRole, msg.FarWorldTetherIndex);
+            msg.NearWorldRole, msg.FarWorldTetherIndex, msg.BeyondDefenseTowardFinalOmega);
         ((IScenarioAi<TopP5DeltaState>)AiStrats[aiIndex]).Run(shadowState, replayWorld);
         return shadowState;
     }

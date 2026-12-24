@@ -34,6 +34,7 @@ public sealed class TopP5OmegaSettingsWindow
             DrawWaveCannon();
             DrawMonitorSide();
             DrawBeetleSpawn();
+            DrawDistantWorldSide();
             if (solo)
             {
                 DrawExtraDynamis();
@@ -71,6 +72,7 @@ public sealed class TopP5OmegaSettingsWindow
         Overrides.FirstWaveCannonFront = null;
         Overrides.MonitorSide = null;
         Overrides.BettleSpawnDirection = null;
+        Overrides.DistantWorldNorth = false;
     }
 
     private void ResetPerPlayer()
@@ -133,6 +135,14 @@ public sealed class TopP5OmegaSettingsWindow
             ImGui.SameLine();
             if (ImGui.RadioButton($"{d.Name()}##beetle", Overrides.BettleSpawnDirection == d)) Overrides.BettleSpawnDirection = d;
         }
+    }
+
+    private void DrawDistantWorldSide()
+    {
+        SettingsGrid.Row("Distant World 1 stands:");
+        if (ImGui.RadioButton("South##distant1", !Overrides.DistantWorldNorth)) Overrides.DistantWorldNorth = false;
+        ImGui.SameLine();
+        if (ImGui.RadioButton("North##distant1", Overrides.DistantWorldNorth)) Overrides.DistantWorldNorth = true;
     }
 
     private void DrawExtraDynamis()

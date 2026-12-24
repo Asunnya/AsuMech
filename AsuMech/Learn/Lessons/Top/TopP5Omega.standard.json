@@ -44,7 +44,7 @@
       },
       "title": "Hello World 1: monitors and jumps",
       "cue": "Oversampled Wave Cannon cast: Omega shows its side, markers land",
-      "rule": "Bind 1 and Bind 2 stand 14m out on the two diagonals of the side the monitor hits. On the other side, Near World (Triangle) stands 10m out with Attack 2 and 3 behind at the wall. Distant World (Cross) stands 10m north, with Attack 1 at the north wall and Attack 4 at the south wall.",
+      "rule": "Bind 1 and Bind 2 stand 14m out on the two diagonals of the side the monitor hits. On the other side, Near World (Triangle) stands 10m out with Attack 2 and 3 behind at the wall. Distant World (Cross) stands 10m south, with Attack 1 at the north wall and Attack 4 behind at the south wall. Some groups stand Distant World north: pick it in the settings if yours does.",
       "tolerance": 2.5,
       "skip": false
     },
@@ -126,7 +126,7 @@
       "HelloWorldOrder": "[(MeleeDpsA,First),(OffTank,First),(MainTank,Second),(PhysRangedDps,Second)]",
       "HelloWorldType": "[(MeleeDpsA,Near),(OffTank,Far),(MainTank,Near),(PhysRangedDps,Far)]"
     },
-    "residual": 4.6,
+    "residual": 4.2,
     "pages": [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 44, 45]
   },
   "draft": true

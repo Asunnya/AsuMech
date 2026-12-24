@@ -245,6 +245,18 @@
     {
       "key": {
         "cls": "TopP3HelloWorldAi",
+        "time": 97.64,
+        "line": 134
+      },
+      "title": "Last round: stacks take their rot out",
+      "cue": "The vulnerability from the stacks wears off",
+      "rule": "The two stack players keep their rot this round. Walk from the tower out to about 14.5m, a little further round on your own side, and stay there until it goes off. The drawing swaps it, rots in and blue tethers out; most groups take the rots out.",
+      "tolerance": 2.0,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TopP3HelloWorldAi",
         "time": 106.3,
         "line": 110
       },
@@ -277,14 +289,15 @@
       "TopP3HelloWorldAi@32.47-75.56": 13,
       "TopP3HelloWorldAi@33.42-75.56": 14,
       "TopP3HelloWorldAi@93.04": 24,
-      "TopP3HelloWorldAi@96.84": 26
+      "TopP3HelloWorldAi@96.84": 26,
+      "TopP3HelloWorldAi@97.64": 27
     },
     "exampleSeed": 574,
     "example": {
       "DefamationColor": "Blue",
       "Role": "[(MainTank,Stack),(OffTank,Local),(RegenHealer,Stack),(ShieldHealer,Defamation),(MeleeDpsA,Local),(MeleeDpsB,Remote),(PhysRangedDps,Remote),(CasterDps,Defamation)]"
     },
-    "residual": 5.7,
+    "residual": 5.9,
     "pages": [9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27]
   },
   "draft": true

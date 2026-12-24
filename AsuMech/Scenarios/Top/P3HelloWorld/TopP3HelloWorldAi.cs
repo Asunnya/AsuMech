@@ -16,7 +16,7 @@ public sealed class TopP3HelloWorldAi(TopP3HelloWorldAi.Layout layout) : IScenar
 
     public sealed record Layout(string Name, LastSpread Remotes, LastSpread? Locals, LastSpread? Stacks);
 
-    public static readonly Layout Na = new("NA", new(8f, 70f, 1.2f, 0f), new(3f, 20f, 1.2f, 0.2f), null);
+    public static readonly Layout Na = new("NA", new(8f, 70f, 1.2f, 0f), new(3f, 20f, 1.2f, 0.2f), new(14.5f, 45f, 2f, 0.2f));
 
     public static readonly Layout Lpdu = new("LPDU", new(13.5f, 30f, 2.4f, 0f), null, new(14.5f, 60f, 1.2f, 0.2f));
 

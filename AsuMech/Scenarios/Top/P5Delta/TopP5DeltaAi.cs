@@ -25,7 +25,7 @@ public class TopP5DeltaAi(TopP5DeltaAi.Layout layout) : IScenarioAi<TopP5DeltaSt
         [new(-6f, -3f), new(-6f, 3f), new(-10f, -7f), new(-10f, 7f), new(4f, -6f), new(4f, 6f), new(9.5f, -10f), new(9.5f, 10f)],
         [new(-10f, -3f), new(-10f, 3f), null, null, new(8.5f, -10f), new(8.5f, 10f), null, null],
         [null, null, new(-10f, -3f), new(-10f, 3f), null, null, null, null],
-        13f, 13f);
+        -11f, -11f);
 
     public static readonly Layout Lpdu = new("LPDU",
         [new(-7.5f, -3.7f), new(-7.5f, 3.7f), new(-12.2f, -2.2f), new(-12.2f, 2.2f), new(6.7f, -3.7f), new(6.7f, 3.7f), new(11.5f, -9f), new(11.5f, 9f)],
@@ -89,7 +89,7 @@ public class TopP5DeltaAi(TopP5DeltaAi.Layout layout) : IScenarioAi<TopP5DeltaSt
     private void BeyondDefence(IAiPositions move)
     {
         if (state.BeyondDefenseTarget is not { } beyondDefenseTarget) return;
-        move.AddX(beyondDefenseTarget, beyondDefenseTarget == state.PlayerMonitorRole ? layout.MonitorBeyondDefenceStep : layout.BeyondDefenceStep);
+        move.AddX(beyondDefenseTarget, state.BeyondDefenseTowardFinalOmega ? TowardFinalOmega : beyondDefenseTarget == state.PlayerMonitorRole ? layout.MonitorBeyondDefenceStep : layout.BeyondDefenceStep);
     }
 
     private void PlayerMonitorOffset(IAiPositions move)
@@ -303,4 +303,6 @@ public class TopP5DeltaAi(TopP5DeltaAi.Layout layout) : IScenarioAi<TopP5DeltaSt
         .ApplySwaps(SwivelSwaps)
         .ApplyPositions(SwivelSafeSide, AdjustEyePosition);
     }
+
+    private const float TowardFinalOmega = 13f;
 }

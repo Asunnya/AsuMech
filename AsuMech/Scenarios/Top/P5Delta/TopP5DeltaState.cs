@@ -67,6 +67,7 @@ public sealed class TopP5DeltaState
     public PartyRole FarWorldRole { get; set; }
     public Sign? NearWorldMarker { get; }
     public Sign? DistantWorldMarker { get; }
+    public bool BeyondDefenseTowardFinalOmega { get; }
 
     public int BeyondDefenseIndex()
     {
@@ -129,6 +130,7 @@ public sealed class TopP5DeltaState
         FarWorldRole  = TetherOrder[far];
         NearWorldMarker = overrides.NearWorldMarker;
         DistantWorldMarker = overrides.DistantWorldMarker;
+        BeyondDefenseTowardFinalOmega = overrides.BeyondDefenseTowardFinalOmega;
 
         // Only one player eats it, so the earliest seat that asked for it wins.
         ForcedBeyondDefenceRole = beyond.Where(r => r.Value).OrderBy(r => (int)r.Key).Select(r => (PartyRole?)r.Key).FirstOrDefault();
@@ -217,7 +219,7 @@ public sealed class TopP5DeltaState
         PartyRole[] tetherOrder, uint[] fistColors, int playerMonitorIndex,
         bool playerMonitorSideIsLeft, bool omegaMonitorSideIsLeft, bool eyeSpawnIsNorth,
         bool swivelCannonSideIsLeft, bool[] armRotatesClockwise, PartyRole farWorldRole,
-        PartyRole nearWorldRole, int farWorldTetherIndex)
+        PartyRole nearWorldRole, int farWorldTetherIndex, bool beyondDefenseTowardFinalOmega)
     {
         TetherOrder = tetherOrder;
         EyeSpawn = eyeSpawnIsNorth ? NorthSouth.North : NorthSouth.South;
@@ -234,16 +236,17 @@ public sealed class TopP5DeltaState
         BeyondDefenceExcluded = [];
         NearWorldRole = nearWorldRole;
         FarWorldRole = farWorldRole;
+        BeyondDefenseTowardFinalOmega = beyondDefenseTowardFinalOmega;
     }
 
     public static TopP5DeltaState FromNetworkReplay(
         PartyRole[] tetherOrder, uint[] fistColors, int playerMonitorIndex,
         bool playerMonitorSideIsLeft, bool omegaMonitorSideIsLeft, bool eyeSpawnIsNorth,
         bool swivelCannonSideIsLeft, bool[] armRotatesClockwise, PartyRole farWorldRole,
-        PartyRole nearWorldRole, int farWorldTetherIndex)
+        PartyRole nearWorldRole, int farWorldTetherIndex, bool beyondDefenseTowardFinalOmega)
         => new(tetherOrder, fistColors, playerMonitorIndex, playerMonitorSideIsLeft, omegaMonitorSideIsLeft,
                eyeSpawnIsNorth, swivelCannonSideIsLeft, armRotatesClockwise, farWorldRole, nearWorldRole,
-               farWorldTetherIndex);
+               farWorldTetherIndex, beyondDefenseTowardFinalOmega);
 
     private static Side RandomSide(Rng rng) => rng.Next(2) == 0 ? Side.Left : Side.Right;
 
