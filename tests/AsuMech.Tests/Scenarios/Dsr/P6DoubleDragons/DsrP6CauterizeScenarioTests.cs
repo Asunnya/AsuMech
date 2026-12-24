@@ -174,4 +174,15 @@ public class DsrP6CauterizeScenarioTests
         Assert.That(run.Passed, run.ToString());
         Assert.That(checkedSpots && checkedInvuln, Is.True);
     }
+
+    [Test]
+    public void NaSecondWyrmsbreathHasTheCasterNorthEastAndTheRangedSouthWest()
+        => Negative<DsrP6CauterizeScenario>(MeleeDpsB)
+            .Overrides<DsrP6DoubleDragonsStateOverrides>(Pinned)
+            .At(DsrP6DoubleDragonsScenario.SecondBreathsLand - 0.05f, p =>
+            {
+                Assert.That(Vector3.Distance(p.Member(CasterDps)!.Position, new Vector3(7.6f, 0f, -17.8f)), Is.LessThan(0.6f));
+                Assert.That(Vector3.Distance(p.Member(PhysRangedDps)!.Position, new Vector3(-7.5f, 0f, 18f)), Is.LessThan(0.6f));
+            })
+            .ShouldKillNoOneElse();
 }
