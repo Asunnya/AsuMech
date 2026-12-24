@@ -373,6 +373,20 @@ public class UcobP2NaelScenarioTests
             .ShouldKill(ActionId.Hypernova, MeleeDpsA);
 
     [Test]
+    public void AHypernovaPuddleBurnsOnlyThreeSecondsAfterItLands()
+    {
+        bool? aliveBefore = null, aliveAfter = null;
+        Negative<UcobP2NaelScenario>(MeleeDpsA)
+            .Overrides<UcobP2NaelStateOverrides>(NorthLayout)
+            .FreezeAt(142.9f)
+            .At(UcobP2NaelScenario.Hypernovas[0] + 3f, p => aliveBefore = p.World.Party.Get(MeleeDpsA)?.IsAlive())
+            .At(UcobP2NaelScenario.Hypernovas[0] + 3.4f, p => aliveAfter = p.World.Party.Get(MeleeDpsA)?.IsAlive())
+            .ShouldKill(ActionId.Hypernova, MeleeDpsA);
+        Assert.That(aliveBefore, Is.True);
+        Assert.That(aliveAfter, Is.False);
+    }
+
+    [Test]
     public void EachHypernovaLandsOnTheFirstTwoDivebombTargetsInTurn()
     {
         var marked = new Vector2?[UcobP2NaelScenario.Hypernovas.Length];
