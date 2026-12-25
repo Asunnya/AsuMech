@@ -69,6 +69,7 @@ public class LessonQualityTests
     {
         var sources = Directory.EnumerateFiles(Path.Combine(RepoRoot, "AsuMech", "Scenarios"), "*.cs", SearchOption.AllDirectories)
             .ToDictionary(Path.GetFileNameWithoutExtension, f => f);
+        foreach (var (name, file) in LessonHistory.NestedStratClasses(sources.Values.ToList())) sources.TryAdd(name, file);
         var stale = new List<string>();
         foreach (var lesson in LessonLoader.All)
         foreach (var step in lesson.Steps)

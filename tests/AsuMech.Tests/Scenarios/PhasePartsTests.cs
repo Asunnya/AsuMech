@@ -1,5 +1,6 @@
 using System.Linq;
 using AsuMech.Scenarios;
+using AsuMech.Scenarios.Fru.P1Fatebreaker;
 using NUnit.Framework;
 
 namespace AsuMech.Tests.Scenarios;
@@ -11,11 +12,20 @@ public class PhasePartsTests
     [Test]
     public void AnUltimatesSplitPhaseIsOneEntryHoldingItsParts()
     {
-        var fru = Catalog.Zones.First(z => z.Category == "Ultimate" && Catalog.FightOf(z).Any(s => s.Name == "Utopian Sky"));
+        var split = Catalog.Zones.Where(z => z.Category == "Ultimate").SelectMany(Catalog.PhaseGroupsOf).Where(g => g.Count > 1).ToList();
+        Assert.That(split, Is.Not.Empty);
+        foreach (var parts in split)
+            foreach (var part in parts)
+                Assert.That(Catalog.PartsOf(part), Is.EqualTo(parts), part.Name);
+    }
+
+    [Test]
+    public void AFightOfWholePhaseScenariosHasOneEntryPerPhase()
+    {
+        var fru = Catalog.Scenarios.OfType<FruP1FatebreakerScenario>().Single().Phase.Zone;
         var groups = Catalog.PhaseGroupsOf(fru);
         Assert.That(groups.Select(g => g[0].Phase.Name), Is.EqualTo(new[] { "P1", "P2", "P3", "P4", "P5" }));
-        Assert.That(groups[0].Select(s => s.Name), Is.EqualTo(new[] { "Utopian Sky", "Turn of the Heavens", "Fall of Faith" }));
-        Assert.That(groups[4], Has.Count.EqualTo(7));
+        Assert.That(groups.Select(g => g.Count), Is.All.EqualTo(1));
     }
 
     [Test]

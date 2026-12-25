@@ -43,9 +43,7 @@
           "kind": "shortlink",
           "section": "P1: Fatebreaker",
           "scenarios": [
-            "FruP1UtopianSkyScenario",
-            "FruP1TurnOfTheHeavensScenario",
-            "FruP1FallOfFaithScenario"
+            "FruP1FatebreakerScenario"
           ]
         },
         {
@@ -54,9 +52,7 @@
           "kind": "slides",
           "section": "P1: Fatebreaker",
           "scenarios": [
-            "FruP1UtopianSkyScenario",
-            "FruP1TurnOfTheHeavensScenario",
-            "FruP1FallOfFaithScenario"
+            "FruP1FatebreakerScenario"
           ]
         }
       ],
@@ -71,8 +67,7 @@
           "kind": "shortlink",
           "section": "P2: Usurper of Frost (Shiva)",
           "scenarios": [
-            "FruP2DiamondDustScenario",
-            "FruP2LightRampantScenario"
+            "FruP2UsurperOfFrostScenario"
           ]
         },
         {
@@ -81,8 +76,7 @@
           "kind": "slides",
           "section": "P2: Usurper of Frost (Shiva)",
           "scenarios": [
-            "FruP2DiamondDustScenario",
-            "FruP2LightRampantScenario"
+            "FruP2UsurperOfFrostScenario"
           ]
         }
       ],
@@ -117,7 +111,7 @@
           "kind": "shortlink",
           "section": "P3: Oracle of Darkness (Gaia)",
           "scenarios": [
-            "FruP3UltimateRelativityScenario"
+            "FruP3OracleOfDarknessScenario"
           ]
         },
         {
@@ -126,7 +120,7 @@
           "kind": "slides",
           "section": "P3: Oracle of Darkness (Gaia)",
           "scenarios": [
-            "FruP3UltimateRelativityScenario"
+            "FruP3OracleOfDarknessScenario"
           ]
         },
         {
@@ -135,7 +129,7 @@
           "kind": "raidplan.io",
           "section": "P3: Oracle of Darkness (Gaia)",
           "scenarios": [
-            "FruP3ApocalypseScenario"
+            "FruP3OracleOfDarknessScenario"
           ]
         }
       ],
@@ -150,7 +144,7 @@
           "kind": "shortlink",
           "section": "P4: Roommates (Oracle + Usurper)",
           "scenarios": [
-            "FruP4DarklitDragonsongScenario"
+            "FruP4UsurperAndOracleScenario"
           ]
         },
         {
@@ -159,7 +153,7 @@
           "kind": "slides",
           "section": "P4: Roommates (Oracle + Usurper)",
           "scenarios": [
-            "FruP4DarklitDragonsongScenario"
+            "FruP4UsurperAndOracleScenario"
           ]
         },
         {
@@ -168,7 +162,7 @@
           "kind": "shortlink",
           "section": "P4: Roommates (Oracle + Usurper)",
           "scenarios": [
-            "FruP4CrystallizeTimeScenario"
+            "FruP4UsurperAndOracleScenario"
           ]
         },
         {
@@ -177,7 +171,7 @@
           "kind": "slides",
           "section": "P4: Roommates (Oracle + Usurper)",
           "scenarios": [
-            "FruP4CrystallizeTimeScenario"
+            "FruP4UsurperAndOracleScenario"
           ]
         }
       ],
@@ -192,11 +186,7 @@
           "kind": "slides",
           "section": "P5: Pandora",
           "scenarios": [
-            "FruP5FulgentBladeScenario",
-            "FruP5ParadiseRegainedScenario",
-            "FruP5FulgentBlade2Scenario",
-            "FruP5ParadiseRegained2Scenario",
-            "FruP5FulgentBlade3Scenario"
+            "FruP5PandoraScenario"
           ]
         },
         {
@@ -205,11 +195,7 @@
           "kind": "doc",
           "section": "P5: Pandora",
           "scenarios": [
-            "FruP5FulgentBladeScenario",
-            "FruP5ParadiseRegainedScenario",
-            "FruP5FulgentBlade2Scenario",
-            "FruP5ParadiseRegained2Scenario",
-            "FruP5FulgentBlade3Scenario"
+            "FruP5PandoraScenario"
           ]
         },
         {
@@ -218,11 +204,7 @@
           "kind": "slides",
           "section": "P5: Pandora",
           "scenarios": [
-            "FruP5FulgentBladeScenario",
-            "FruP5ParadiseRegainedScenario",
-            "FruP5FulgentBlade2Scenario",
-            "FruP5ParadiseRegained2Scenario",
-            "FruP5FulgentBlade3Scenario"
+            "FruP5PandoraScenario"
           ]
         },
         {
@@ -231,11 +213,7 @@
           "kind": "video",
           "section": "P5: Pandora",
           "scenarios": [
-            "FruP5FulgentBladeScenario",
-            "FruP5ParadiseRegainedScenario",
-            "FruP5FulgentBlade2Scenario",
-            "FruP5ParadiseRegained2Scenario",
-            "FruP5FulgentBlade3Scenario"
+            "FruP5PandoraScenario"
           ]
         }
       ],
@@ -323,7 +301,7 @@
   ],
   "waymarks": [],
   "scenarios": {
-    "FruP1UtopianSkyScenario": {
+    "FruP1FatebreakerScenario": {
       "plans": [],
       "sources": [
         {
@@ -333,27 +311,7 @@
       ],
       "rules": []
     },
-    "FruP1TurnOfTheHeavensScenario": {
-      "plans": [],
-      "sources": [
-        {
-          "label": "NAUR LesBin - Entire phase - Role + Fixed Tether OR Role ONLY Utopia, Conga FoF",
-          "url": "https://docs.google.com/presentation/d/1Pm3BkfrJqjcm7688RrNDdh4oYuYS_VmHr6ALqjbZInE/edit#slide=id.g319371557f7_0_162"
-        }
-      ],
-      "rules": []
-    },
-    "FruP1FallOfFaithScenario": {
-      "plans": [],
-      "sources": [
-        {
-          "label": "NAUR LesBin - Entire phase - Role + Fixed Tether OR Role ONLY Utopia, Conga FoF",
-          "url": "https://docs.google.com/presentation/d/1Pm3BkfrJqjcm7688RrNDdh4oYuYS_VmHr6ALqjbZInE/edit#slide=id.g319371557f7_0_162"
-        }
-      ],
-      "rules": []
-    },
-    "FruP2DiamondDustScenario": {
+    "FruP2UsurperOfFrostScenario": {
       "plans": [],
       "sources": [
         {
@@ -363,27 +321,7 @@
       ],
       "rules": []
     },
-    "FruP2LightRampantScenario": {
-      "plans": [],
-      "sources": [
-        {
-          "label": "NAUR LesBin - Diamond Dust / Light Rampant - Partner Swap DD4/4 + EW Light Rampant",
-          "url": "https://docs.google.com/presentation/d/1VqIifgNf8RzXIWb8EGGVdKvOtKk0HmhPcHIMpizYuig/edit#slide=id.g31ad41a9148_0_9"
-        }
-      ],
-      "rules": []
-    },
-    "FruP3UltimateRelativityScenario": {
-      "plans": [],
-      "sources": [
-        {
-          "label": "NAUR LesBin - Ultimate Relativity - G1 Adjust Role Quadrant, Buddy Swaps",
-          "url": "https://docs.google.com/presentation/d/1ncHCSP8NUA_XlrdiRYVmHUgtuMiT_g0q_TpISp6KbyI/edit?usp=sharing"
-        }
-      ],
-      "rules": []
-    },
-    "FruP3ApocalypseScenario": {
+    "FruP3OracleOfDarknessScenario": {
       "plans": [
         {
           "url": "https://raidplan.io/plan/gU44027CtpmKs-sC",
@@ -392,25 +330,23 @@
       ],
       "sources": [
         {
+          "label": "NAUR LesBin - Ultimate Relativity - G1 Adjust Role Quadrant, Buddy Swaps",
+          "url": "https://docs.google.com/presentation/d/1ncHCSP8NUA_XlrdiRYVmHUgtuMiT_g0q_TpISp6KbyI/edit?usp=sharing"
+        },
+        {
           "label": "NAUR LesBin - Sextuple Apocalypse - G1 Adjust Static Spreads, Multi-Swap | Safespot Color Apoc version",
           "url": "https://raidplan.io/plan/gU44027CtpmKs-sC"
         }
       ],
       "rules": []
     },
-    "FruP4DarklitDragonsongScenario": {
+    "FruP4UsurperAndOracleScenario": {
       "plans": [],
       "sources": [
         {
           "label": "NAUR LesBin - Darklit Dragonsong - Role Quadrant, Healer Plant NW",
           "url": "https://docs.google.com/presentation/d/1kFM5ggrIj86Mc2EcYS5RfFgF_pawSRk7-vryQmQb2Is/edit?usp=sharing"
-        }
-      ],
-      "rules": []
-    },
-    "FruP4CrystallizeTimeScenario": {
-      "plans": [],
-      "sources": [
+        },
         {
           "label": "NAUR LesBin - Crystallize Time - Early Pop",
           "url": "https://docs.google.com/presentation/d/1dz7IPrYxMPT1Qc81aLi-s8pVQQ3AzD_P6nheLcdhH0o/edit?usp=sharing"
@@ -418,79 +354,7 @@
       ],
       "rules": []
     },
-    "FruP5FulgentBladeScenario": {
-      "plans": [],
-      "sources": [
-        {
-          "label": "NAUR LesBin - UltiProject: full FRU Phase 5 guide",
-          "url": "https://slides.com/ultiproject/frup5/scroll"
-        },
-        {
-          "label": "NAUR LesBin - Advanced Exalines theory",
-          "url": "https://docs.google.com/document/d/1tJ0ANAgAwSqM1Ytc1eyRaal-ewbkGcdHmrup6sO0078/edit?tab=t.0#heading=h.kyvt2kb6brld"
-        },
-        {
-          "label": "NAUR LesBin - P5 Exawaves center-dodge guides",
-          "url": "https://docs.google.com/presentation/d/1ClPP-09eMGydyCoaxyN2x0hu_6O5CevudtTdoOh4q1g/edit#slide=id.p1"
-        }
-      ],
-      "rules": []
-    },
-    "FruP5ParadiseRegainedScenario": {
-      "plans": [],
-      "sources": [
-        {
-          "label": "NAUR LesBin - UltiProject: full FRU Phase 5 guide",
-          "url": "https://slides.com/ultiproject/frup5/scroll"
-        },
-        {
-          "label": "NAUR LesBin - Advanced Exalines theory",
-          "url": "https://docs.google.com/document/d/1tJ0ANAgAwSqM1Ytc1eyRaal-ewbkGcdHmrup6sO0078/edit?tab=t.0#heading=h.kyvt2kb6brld"
-        },
-        {
-          "label": "NAUR LesBin - P5 Exawaves center-dodge guides",
-          "url": "https://docs.google.com/presentation/d/1ClPP-09eMGydyCoaxyN2x0hu_6O5CevudtTdoOh4q1g/edit#slide=id.p1"
-        }
-      ],
-      "rules": []
-    },
-    "FruP5FulgentBlade2Scenario": {
-      "plans": [],
-      "sources": [
-        {
-          "label": "NAUR LesBin - UltiProject: full FRU Phase 5 guide",
-          "url": "https://slides.com/ultiproject/frup5/scroll"
-        },
-        {
-          "label": "NAUR LesBin - Advanced Exalines theory",
-          "url": "https://docs.google.com/document/d/1tJ0ANAgAwSqM1Ytc1eyRaal-ewbkGcdHmrup6sO0078/edit?tab=t.0#heading=h.kyvt2kb6brld"
-        },
-        {
-          "label": "NAUR LesBin - P5 Exawaves center-dodge guides",
-          "url": "https://docs.google.com/presentation/d/1ClPP-09eMGydyCoaxyN2x0hu_6O5CevudtTdoOh4q1g/edit#slide=id.p1"
-        }
-      ],
-      "rules": []
-    },
-    "FruP5ParadiseRegained2Scenario": {
-      "plans": [],
-      "sources": [
-        {
-          "label": "NAUR LesBin - UltiProject: full FRU Phase 5 guide",
-          "url": "https://slides.com/ultiproject/frup5/scroll"
-        },
-        {
-          "label": "NAUR LesBin - Advanced Exalines theory",
-          "url": "https://docs.google.com/document/d/1tJ0ANAgAwSqM1Ytc1eyRaal-ewbkGcdHmrup6sO0078/edit?tab=t.0#heading=h.kyvt2kb6brld"
-        },
-        {
-          "label": "NAUR LesBin - P5 Exawaves center-dodge guides",
-          "url": "https://docs.google.com/presentation/d/1ClPP-09eMGydyCoaxyN2x0hu_6O5CevudtTdoOh4q1g/edit#slide=id.p1"
-        }
-      ],
-      "rules": []
-    },
-    "FruP5FulgentBlade3Scenario": {
+    "FruP5PandoraScenario": {
       "plans": [],
       "sources": [
         {

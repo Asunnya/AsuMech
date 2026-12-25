@@ -1,0 +1,505 @@
+{
+  "scenario": "FruP1FatebreakerScenario",
+  "casts": [
+    {
+      "actionId": 40116,
+      "name": "",
+      "start": 1.933,
+      "resolve": 1.933,
+      "occurrence": 1
+    },
+    {
+      "actionId": 40144,
+      "name": "Cyclonic Break",
+      "start": 3.017,
+      "resolve": 9.217,
+      "occurrence": 1
+    },
+    {
+      "actionId": 40145,
+      "name": "Cyclonic Break",
+      "start": 10.1,
+      "resolve": 10.1,
+      "occurrence": 2
+    },
+    {
+      "actionId": 40146,
+      "name": "Cyclonic Break",
+      "start": 12.117,
+      "resolve": 12.117,
+      "occurrence": 3
+    },
+    {
+      "actionId": 40147,
+      "name": "Sinsmoke",
+      "start": 12.25,
+      "resolve": 12.25,
+      "occurrence": 1
+    },
+    {
+      "actionId": 40146,
+      "name": "Cyclonic Break",
+      "start": 14.183,
+      "resolve": 14.183,
+      "occurrence": 4
+    },
+    {
+      "actionId": 40168,
+      "name": "Powder Mark Trail",
+      "start": 14.983,
+      "resolve": 19.682999,
+      "occurrence": 1
+    },
+    {
+      "actionId": 40146,
+      "name": "Cyclonic Break",
+      "start": 16.25,
+      "resolve": 16.25,
+      "occurrence": 5
+    },
+    {
+      "actionId": 40116,
+      "name": "",
+      "start": 22.383,
+      "resolve": 22.383,
+      "occurrence": 2
+    },
+    {
+      "actionId": 40173,
+      "name": "",
+      "start": 24.066,
+      "resolve": 24.066,
+      "occurrence": 3
+    },
+    {
+      "actionId": 40116,
+      "name": "",
+      "start": 25.433,
+      "resolve": 25.433,
+      "occurrence": 4
+    },
+    {
+      "actionId": 40154,
+      "name": "Utopian Sky",
+      "start": 26.716,
+      "resolve": 30.416,
+      "occurrence": 1
+    },
+    {
+      "actionId": 40169,
+      "name": "Burn Mark",
+      "start": 35.966,
+      "resolve": 35.966,
+      "occurrence": 1
+    },
+    {
+      "actionId": 40329,
+      "name": "Cyclonic Break",
+      "start": 44.483,
+      "resolve": 51.183002,
+      "occurrence": 6
+    },
+    {
+      "actionId": 40157,
+      "name": "Blasting Zone",
+      "start": 45.066,
+      "resolve": 45.066,
+      "occurrence": 1
+    },
+    {
+      "actionId": 40159,
+      "name": "Sinbound Fire III",
+      "start": 45.733,
+      "resolve": 45.733,
+      "occurrence": 1
+    },
+    {
+      "actionId": 40145,
+      "name": "Cyclonic Break",
+      "start": 52.099,
+      "resolve": 52.099,
+      "occurrence": 7
+    },
+    {
+      "actionId": 40151,
+      "name": "Turn of the Heavens",
+      "start": 52.516,
+      "resolve": 59.216,
+      "occurrence": 1
+    },
+    {
+      "actionId": 40163,
+      "name": "Burnt Strike",
+      "start": 52.516,
+      "resolve": 60.216,
+      "occurrence": 1
+    },
+    {
+      "actionId": 40164,
+      "name": "Burnout",
+      "start": 52.516,
+      "resolve": 61.916,
+      "occurrence": 1
+    },
+    {
+      "actionId": 40146,
+      "name": "Cyclonic Break",
+      "start": 54.116,
+      "resolve": 54.116,
+      "occurrence": 8
+    },
+    {
+      "actionId": 40147,
+      "name": "Sinsmoke",
+      "start": 54.249,
+      "resolve": 54.249,
+      "occurrence": 2
+    },
+    {
+      "actionId": 40146,
+      "name": "Cyclonic Break",
+      "start": 56.183,
+      "resolve": 56.183,
+      "occurrence": 9
+    },
+    {
+      "actionId": 40146,
+      "name": "Cyclonic Break",
+      "start": 58.249,
+      "resolve": 58.249,
+      "occurrence": 10
+    },
+    {
+      "actionId": 40161,
+      "name": "Burnt Strike",
+      "start": 58.533,
+      "resolve": 66.233,
+      "occurrence": 2
+    },
+    {
+      "actionId": 40162,
+      "name": "Blastburn",
+      "start": 58.533,
+      "resolve": 68.233,
+      "occurrence": 1
+    },
+    {
+      "actionId": 40165,
+      "name": "Bound of Faith",
+      "start": 60.549,
+      "resolve": 70.249,
+      "occurrence": 1
+    },
+    {
+      "actionId": 40152,
+      "name": "Brightfire",
+      "start": 62.616,
+      "resolve": 70.316,
+      "occurrence": 1
+    },
+    {
+      "actionId": 40153,
+      "name": "Brightfire",
+      "start": 62.616,
+      "resolve": 70.316,
+      "occurrence": 2
+    },
+    {
+      "actionId": 40171,
+      "name": "Floating Fetters",
+      "start": 71.151,
+      "resolve": 71.151,
+      "occurrence": 1
+    },
+    {
+      "actionId": 40166,
+      "name": "Solemn Charge",
+      "start": 73.201,
+      "resolve": 73.201,
+      "occurrence": 1
+    },
+    {
+      "actionId": 40167,
+      "name": "Sinsmoke",
+      "start": 74.535,
+      "resolve": 74.535,
+      "occurrence": 3
+    },
+    {
+      "actionId": 40116,
+      "name": "",
+      "start": 77.052,
+      "resolve": 77.052,
+      "occurrence": 5
+    },
+    {
+      "actionId": 40170,
+      "name": "Burnished Glory",
+      "start": 77.102,
+      "resolve": 81.801994,
+      "occurrence": 1
+    },
+    {
+      "actionId": 40116,
+      "name": "",
+      "start": 85.07,
+      "resolve": 85.07,
+      "occurrence": 6
+    },
+    {
+      "actionId": 40116,
+      "name": "",
+      "start": 88.104,
+      "resolve": 88.104,
+      "occurrence": 7
+    },
+    {
+      "actionId": 40137,
+      "name": "Fall of Faith",
+      "start": 88.654,
+      "resolve": 97.354,
+      "occurrence": 1
+    },
+    {
+      "actionId": 40140,
+      "name": "Fall of Faith",
+      "start": 91.772,
+      "resolve": 100.472,
+      "occurrence": 2
+    },
+    {
+      "actionId": 40137,
+      "name": "Fall of Faith",
+      "start": 94.272,
+      "resolve": 102.972,
+      "occurrence": 3
+    },
+    {
+      "actionId": 40140,
+      "name": "Fall of Faith",
+      "start": 96.79,
+      "resolve": 105.49,
+      "occurrence": 4
+    },
+    {
+      "actionId": 40171,
+      "name": "Floating Fetters",
+      "start": 98.29,
+      "resolve": 98.29,
+      "occurrence": 2
+    },
+    {
+      "actionId": 40141,
+      "name": "Solemn Charge",
+      "start": 100.34,
+      "resolve": 100.34,
+      "occurrence": 2
+    },
+    {
+      "actionId": 40171,
+      "name": "Floating Fetters",
+      "start": 101.407,
+      "resolve": 101.407,
+      "occurrence": 3
+    },
+    {
+      "actionId": 40156,
+      "name": "Sinblaze",
+      "start": 101.691,
+      "resolve": 101.691,
+      "occurrence": 1
+    },
+    {
+      "actionId": 40138,
+      "name": "Solemn Charge",
+      "start": 103.458,
+      "resolve": 103.458,
+      "occurrence": 3
+    },
+    {
+      "actionId": 40171,
+      "name": "Floating Fetters",
+      "start": 103.924,
+      "resolve": 103.924,
+      "occurrence": 4
+    },
+    {
+      "actionId": 40142,
+      "name": "Sinsmite",
+      "start": 104.825,
+      "resolve": 104.825,
+      "occurrence": 1
+    },
+    {
+      "actionId": 40143,
+      "name": "Bow Shock",
+      "start": 105.125,
+      "resolve": 105.125,
+      "occurrence": 1
+    },
+    {
+      "actionId": 40138,
+      "name": "Solemn Charge",
+      "start": 105.975,
+      "resolve": 105.975,
+      "occurrence": 4
+    },
+    {
+      "actionId": 40171,
+      "name": "Floating Fetters",
+      "start": 106.425,
+      "resolve": 106.425,
+      "occurrence": 5
+    },
+    {
+      "actionId": 40156,
+      "name": "Sinblaze",
+      "start": 107.325,
+      "resolve": 107.325,
+      "occurrence": 2
+    },
+    {
+      "actionId": 40138,
+      "name": "Solemn Charge",
+      "start": 108.475,
+      "resolve": 108.475,
+      "occurrence": 5
+    },
+    {
+      "actionId": 40142,
+      "name": "Sinsmite",
+      "start": 109.842,
+      "resolve": 109.842,
+      "occurrence": 2
+    },
+    {
+      "actionId": 40143,
+      "name": "Bow Shock",
+      "start": 110.142,
+      "resolve": 110.142,
+      "occurrence": 2
+    },
+    {
+      "actionId": 40116,
+      "name": "",
+      "start": 111.393,
+      "resolve": 111.393,
+      "occurrence": 8
+    },
+    {
+      "actionId": 40170,
+      "name": "Burnished Glory",
+      "start": 112.51,
+      "resolve": 117.21,
+      "occurrence": 2
+    },
+    {
+      "actionId": 40116,
+      "name": "",
+      "start": 119.461,
+      "resolve": 119.461,
+      "occurrence": 9
+    },
+    {
+      "actionId": 40168,
+      "name": "Powder Mark Trail",
+      "start": 121.011,
+      "resolve": 125.711,
+      "occurrence": 2
+    },
+    {
+      "actionId": 40116,
+      "name": "",
+      "start": 128.413,
+      "resolve": 128.413,
+      "occurrence": 10
+    },
+    {
+      "actionId": 40133,
+      "name": "Burnt Strike",
+      "start": 131.112,
+      "resolve": 137.312,
+      "occurrence": 3
+    },
+    {
+      "actionId": 40134,
+      "name": "Burnout",
+      "start": 131.112,
+      "resolve": 139.012,
+      "occurrence": 2
+    },
+    {
+      "actionId": 40126,
+      "name": "Explosion",
+      "start": 131.112,
+      "resolve": 141.312,
+      "occurrence": 1
+    },
+    {
+      "actionId": 40135,
+      "name": "Explosion",
+      "start": 131.112,
+      "resolve": 141.312,
+      "occurrence": 2
+    },
+    {
+      "actionId": 40125,
+      "name": "Explosion",
+      "start": 131.112,
+      "resolve": 141.312,
+      "occurrence": 3
+    },
+    {
+      "actionId": 40116,
+      "name": "",
+      "start": 141.66,
+      "resolve": 141.66,
+      "occurrence": 11
+    },
+    {
+      "actionId": 40169,
+      "name": "Burn Mark",
+      "start": 141.976,
+      "resolve": 141.976,
+      "occurrence": 2
+    },
+    {
+      "actionId": 40116,
+      "name": "",
+      "start": 144.725,
+      "resolve": 144.725,
+      "occurrence": 12
+    },
+    {
+      "actionId": 40128,
+      "name": "Burnished Glory",
+      "start": 146.775,
+      "resolve": 156.47499,
+      "occurrence": 3
+    }
+  ],
+  "names": [
+    "",
+    "Cyclonic Break",
+    "Sinsmoke",
+    "Powder Mark Trail",
+    "Utopian Sky",
+    "Burn Mark",
+    "Blasting Zone",
+    "Sinbound Fire III",
+    "Turn of the Heavens",
+    "Burnt Strike",
+    "Burnout",
+    "Blastburn",
+    "Bound of Faith",
+    "Brightfire",
+    "Floating Fetters",
+    "Solemn Charge",
+    "Burnished Glory",
+    "Fall of Faith",
+    "Sinblaze",
+    "Sinsmite",
+    "Bow Shock",
+    "Explosion"
+  ]
+}

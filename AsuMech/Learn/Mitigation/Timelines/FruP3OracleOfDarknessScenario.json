@@ -1,0 +1,631 @@
+{
+  "scenario": "FruP3OracleOfDarknessScenario",
+  "casts": [
+    {
+      "actionId": 40226,
+      "name": "Junction",
+      "start": 12.433,
+      "resolve": 12.433,
+      "occurrence": 1
+    },
+    {
+      "actionId": 40265,
+      "name": "Hell\u0027s Judgment",
+      "start": 26.783,
+      "resolve": 30.483002,
+      "occurrence": 1
+    },
+    {
+      "actionId": 40117,
+      "name": "",
+      "start": 33.916,
+      "resolve": 33.916,
+      "occurrence": 1
+    },
+    {
+      "actionId": 40266,
+      "name": "Ultimate Relativity",
+      "start": 35.033,
+      "resolve": 44.733,
+      "occurrence": 1
+    },
+    {
+      "actionId": 40293,
+      "name": "Speed",
+      "start": 49.116,
+      "resolve": 54.316,
+      "occurrence": 1
+    },
+    {
+      "actionId": 40294,
+      "name": "Quicken",
+      "start": 54.733,
+      "resolve": 54.733,
+      "occurrence": 1
+    },
+    {
+      "actionId": 40295,
+      "name": "Slow",
+      "start": 54.733,
+      "resolve": 54.733,
+      "occurrence": 1
+    },
+    {
+      "actionId": 40276,
+      "name": "Dark Fire III",
+      "start": 56.933,
+      "resolve": 56.933,
+      "occurrence": 1
+    },
+    {
+      "actionId": 40277,
+      "name": "Unholy Darkness",
+      "start": 56.933,
+      "resolve": 56.933,
+      "occurrence": 1
+    },
+    {
+      "actionId": 40291,
+      "name": "Sinbound Meltdown",
+      "start": 57.999,
+      "resolve": 61.699,
+      "occurrence": 1
+    },
+    {
+      "actionId": 40235,
+      "name": "Sinbound Meltdown",
+      "start": 62.066,
+      "resolve": 62.066,
+      "occurrence": 2
+    },
+    {
+      "actionId": 40292,
+      "name": "Sinbound Meltdown",
+      "start": 64.116,
+      "resolve": 64.116,
+      "occurrence": 3
+    },
+    {
+      "actionId": 40292,
+      "name": "Sinbound Meltdown",
+      "start": 65.183,
+      "resolve": 65.183,
+      "occurrence": 4
+    },
+    {
+      "actionId": 40292,
+      "name": "Sinbound Meltdown",
+      "start": 66.266,
+      "resolve": 66.266,
+      "occurrence": 5
+    },
+    {
+      "actionId": 40276,
+      "name": "Dark Fire III",
+      "start": 66.9,
+      "resolve": 66.9,
+      "occurrence": 2
+    },
+    {
+      "actionId": 40279,
+      "name": "Dark Blizzard III",
+      "start": 66.9,
+      "resolve": 66.9,
+      "occurrence": 1
+    },
+    {
+      "actionId": 40277,
+      "name": "Unholy Darkness",
+      "start": 66.9,
+      "resolve": 66.9,
+      "occurrence": 2
+    },
+    {
+      "actionId": 40292,
+      "name": "Sinbound Meltdown",
+      "start": 67.333,
+      "resolve": 67.333,
+      "occurrence": 6
+    },
+    {
+      "actionId": 40291,
+      "name": "Sinbound Meltdown",
+      "start": 68,
+      "resolve": 71.7,
+      "occurrence": 7
+    },
+    {
+      "actionId": 40292,
+      "name": "Sinbound Meltdown",
+      "start": 68.4,
+      "resolve": 68.4,
+      "occurrence": 8
+    },
+    {
+      "actionId": 40292,
+      "name": "Sinbound Meltdown",
+      "start": 69.467,
+      "resolve": 69.467,
+      "occurrence": 9
+    },
+    {
+      "actionId": 40292,
+      "name": "Sinbound Meltdown",
+      "start": 70.534,
+      "resolve": 70.534,
+      "occurrence": 10
+    },
+    {
+      "actionId": 40292,
+      "name": "Sinbound Meltdown",
+      "start": 71.601,
+      "resolve": 71.601,
+      "occurrence": 11
+    },
+    {
+      "actionId": 40235,
+      "name": "Sinbound Meltdown",
+      "start": 72.084,
+      "resolve": 72.084,
+      "occurrence": 12
+    },
+    {
+      "actionId": 40292,
+      "name": "Sinbound Meltdown",
+      "start": 72.684,
+      "resolve": 72.684,
+      "occurrence": 13
+    },
+    {
+      "actionId": 40292,
+      "name": "Sinbound Meltdown",
+      "start": 74.135,
+      "resolve": 74.135,
+      "occurrence": 14
+    },
+    {
+      "actionId": 40292,
+      "name": "Sinbound Meltdown",
+      "start": 75.202,
+      "resolve": 75.202,
+      "occurrence": 15
+    },
+    {
+      "actionId": 40292,
+      "name": "Sinbound Meltdown",
+      "start": 76.268,
+      "resolve": 76.268,
+      "occurrence": 16
+    },
+    {
+      "actionId": 40276,
+      "name": "Dark Fire III",
+      "start": 76.902,
+      "resolve": 76.902,
+      "occurrence": 3
+    },
+    {
+      "actionId": 40277,
+      "name": "Unholy Darkness",
+      "start": 76.902,
+      "resolve": 76.902,
+      "occurrence": 3
+    },
+    {
+      "actionId": 40292,
+      "name": "Sinbound Meltdown",
+      "start": 77.335,
+      "resolve": 77.335,
+      "occurrence": 17
+    },
+    {
+      "actionId": 40292,
+      "name": "Sinbound Meltdown",
+      "start": 78.402,
+      "resolve": 78.402,
+      "occurrence": 18
+    },
+    {
+      "actionId": 40291,
+      "name": "Sinbound Meltdown",
+      "start": 79.002,
+      "resolve": 82.701996,
+      "occurrence": 19
+    },
+    {
+      "actionId": 40292,
+      "name": "Sinbound Meltdown",
+      "start": 79.486,
+      "resolve": 79.486,
+      "occurrence": 20
+    },
+    {
+      "actionId": 40292,
+      "name": "Sinbound Meltdown",
+      "start": 80.553,
+      "resolve": 80.553,
+      "occurrence": 21
+    },
+    {
+      "actionId": 40292,
+      "name": "Sinbound Meltdown",
+      "start": 81.62,
+      "resolve": 81.62,
+      "occurrence": 22
+    },
+    {
+      "actionId": 40292,
+      "name": "Sinbound Meltdown",
+      "start": 82.687,
+      "resolve": 82.687,
+      "occurrence": 23
+    },
+    {
+      "actionId": 40235,
+      "name": "Sinbound Meltdown",
+      "start": 83.087,
+      "resolve": 83.087,
+      "occurrence": 24
+    },
+    {
+      "actionId": 40292,
+      "name": "Sinbound Meltdown",
+      "start": 85.12,
+      "resolve": 85.12,
+      "occurrence": 25
+    },
+    {
+      "actionId": 40292,
+      "name": "Sinbound Meltdown",
+      "start": 86.204,
+      "resolve": 86.204,
+      "occurrence": 26
+    },
+    {
+      "actionId": 40292,
+      "name": "Sinbound Meltdown",
+      "start": 87.271,
+      "resolve": 87.271,
+      "occurrence": 27
+    },
+    {
+      "actionId": 40292,
+      "name": "Sinbound Meltdown",
+      "start": 88.338,
+      "resolve": 88.338,
+      "occurrence": 28
+    },
+    {
+      "actionId": 40274,
+      "name": "Dark Eruption",
+      "start": 88.921,
+      "resolve": 88.921,
+      "occurrence": 1
+    },
+    {
+      "actionId": 40278,
+      "name": "Shadoweye",
+      "start": 88.921,
+      "resolve": 88.921,
+      "occurrence": 1
+    },
+    {
+      "actionId": 40271,
+      "name": "Dark Water III",
+      "start": 88.921,
+      "resolve": 88.921,
+      "occurrence": 1
+    },
+    {
+      "actionId": 40292,
+      "name": "Sinbound Meltdown",
+      "start": 89.405,
+      "resolve": 89.405,
+      "occurrence": 29
+    },
+    {
+      "actionId": 40286,
+      "name": "Shell Crusher",
+      "start": 89.855,
+      "resolve": 92.555,
+      "occurrence": 1
+    },
+    {
+      "actionId": 40292,
+      "name": "Sinbound Meltdown",
+      "start": 90.472,
+      "resolve": 90.472,
+      "occurrence": 30
+    },
+    {
+      "actionId": 40292,
+      "name": "Sinbound Meltdown",
+      "start": 91.555,
+      "resolve": 91.555,
+      "occurrence": 31
+    },
+    {
+      "actionId": 40292,
+      "name": "Sinbound Meltdown",
+      "start": 92.622,
+      "resolve": 92.622,
+      "occurrence": 32
+    },
+    {
+      "actionId": 40287,
+      "name": "Shell Crusher",
+      "start": 93.172,
+      "resolve": 93.172,
+      "occurrence": 2
+    },
+    {
+      "actionId": 40292,
+      "name": "Sinbound Meltdown",
+      "start": 93.689,
+      "resolve": 93.689,
+      "occurrence": 33
+    },
+    {
+      "actionId": 40264,
+      "name": "",
+      "start": 96.223,
+      "resolve": 96.223,
+      "occurrence": 2
+    },
+    {
+      "actionId": 40282,
+      "name": "Shockwave Pulsar",
+      "start": 96.306,
+      "resolve": 101.006,
+      "occurrence": 1
+    },
+    {
+      "actionId": 40264,
+      "name": "",
+      "start": 104.241,
+      "resolve": 104.241,
+      "occurrence": 3
+    },
+    {
+      "actionId": 40290,
+      "name": "Black Halo",
+      "start": 104.424,
+      "resolve": 109.124,
+      "occurrence": 1
+    },
+    {
+      "actionId": 40264,
+      "name": "",
+      "start": 112.293,
+      "resolve": 112.293,
+      "occurrence": 4
+    },
+    {
+      "actionId": 40264,
+      "name": "",
+      "start": 115.327,
+      "resolve": 115.327,
+      "occurrence": 5
+    },
+    {
+      "actionId": 40269,
+      "name": "Spell-in-Waiting Refrain",
+      "start": 116.794,
+      "resolve": 118.493996,
+      "occurrence": 1
+    },
+    {
+      "actionId": 40264,
+      "name": "",
+      "start": 120.378,
+      "resolve": 120.378,
+      "occurrence": 6
+    },
+    {
+      "actionId": 40270,
+      "name": "Dark Water III",
+      "start": 121.945,
+      "resolve": 126.645,
+      "occurrence": 2
+    },
+    {
+      "actionId": 40272,
+      "name": "Dark Water III",
+      "start": 126.996,
+      "resolve": 126.996,
+      "occurrence": 3
+    },
+    {
+      "actionId": 40264,
+      "name": "",
+      "start": 128.413,
+      "resolve": 128.413,
+      "occurrence": 7
+    },
+    {
+      "actionId": 40296,
+      "name": "Apocalypse",
+      "start": 130.079,
+      "resolve": 133.77899,
+      "occurrence": 1
+    },
+    {
+      "actionId": 40264,
+      "name": "",
+      "start": 135.494,
+      "resolve": 135.494,
+      "occurrence": 8
+    },
+    {
+      "actionId": 40288,
+      "name": "Spirit Taker",
+      "start": 136.194,
+      "resolve": 138.894,
+      "occurrence": 1
+    },
+    {
+      "actionId": 40271,
+      "name": "Dark Water III",
+      "start": 137.544,
+      "resolve": 137.544,
+      "occurrence": 4
+    },
+    {
+      "actionId": 40289,
+      "name": "Spirit Taker",
+      "start": 139.593,
+      "resolve": 139.593,
+      "occurrence": 2
+    },
+    {
+      "actionId": 40117,
+      "name": "",
+      "start": 142.409,
+      "resolve": 142.409,
+      "occurrence": 9
+    },
+    {
+      "actionId": 40273,
+      "name": "Dark Eruption",
+      "start": 145.759,
+      "resolve": 149.459,
+      "occurrence": 2
+    },
+    {
+      "actionId": 40297,
+      "name": "Apocalypse",
+      "start": 147.991,
+      "resolve": 147.991,
+      "occurrence": 2
+    },
+    {
+      "actionId": 40297,
+      "name": "Apocalypse",
+      "start": 149.991,
+      "resolve": 149.991,
+      "occurrence": 3
+    },
+    {
+      "actionId": 40274,
+      "name": "Dark Eruption",
+      "start": 150.757,
+      "resolve": 150.757,
+      "occurrence": 3
+    },
+    {
+      "actionId": 40297,
+      "name": "Apocalypse",
+      "start": 152.007,
+      "resolve": 152.007,
+      "occurrence": 4
+    },
+    {
+      "actionId": 40181,
+      "name": "Darkest Dance",
+      "start": 153.44,
+      "resolve": 158.14,
+      "occurrence": 1
+    },
+    {
+      "actionId": 40297,
+      "name": "Apocalypse",
+      "start": 154.023,
+      "resolve": 154.023,
+      "occurrence": 5
+    },
+    {
+      "actionId": 40297,
+      "name": "Apocalypse",
+      "start": 156.023,
+      "resolve": 156.023,
+      "occurrence": 6
+    },
+    {
+      "actionId": 40271,
+      "name": "Dark Water III",
+      "start": 156.573,
+      "resolve": 156.573,
+      "occurrence": 5
+    },
+    {
+      "actionId": 40297,
+      "name": "Apocalypse",
+      "start": 158.039,
+      "resolve": 158.039,
+      "occurrence": 7
+    },
+    {
+      "actionId": 40182,
+      "name": "Darkest Dance",
+      "start": 158.672,
+      "resolve": 158.672,
+      "occurrence": 2
+    },
+    {
+      "actionId": 40183,
+      "name": "Darkest Dance",
+      "start": 161.471,
+      "resolve": 161.471,
+      "occurrence": 3
+    },
+    {
+      "actionId": 40271,
+      "name": "Dark Water III",
+      "start": 165.554,
+      "resolve": 165.554,
+      "occurrence": 6
+    },
+    {
+      "actionId": 40282,
+      "name": "Shockwave Pulsar",
+      "start": 165.82,
+      "resolve": 170.52,
+      "occurrence": 2
+    },
+    {
+      "actionId": 40264,
+      "name": "",
+      "start": 172.752,
+      "resolve": 172.752,
+      "occurrence": 10
+    },
+    {
+      "actionId": 40300,
+      "name": "Memory\u0027s End",
+      "start": 174.485,
+      "resolve": 184.185,
+      "occurrence": 1
+    },
+    {
+      "actionId": 40335,
+      "name": "Memory\u0027s End",
+      "start": 184.466,
+      "resolve": 184.466,
+      "occurrence": 2
+    }
+  ],
+  "names": [
+    "Junction",
+    "Hell\u0027s Judgment",
+    "",
+    "Ultimate Relativity",
+    "Speed",
+    "Quicken",
+    "Slow",
+    "Dark Fire III",
+    "Unholy Darkness",
+    "Sinbound Meltdown",
+    "Dark Blizzard III",
+    "Dark Eruption",
+    "Shadoweye",
+    "Dark Water III",
+    "Shell Crusher",
+    "Shockwave Pulsar",
+    "Black Halo",
+    "Spell-in-Waiting Refrain",
+    "Apocalypse",
+    "Spirit Taker",
+    "Darkest Dance",
+    "Memory\u0027s End"
+  ]
+}

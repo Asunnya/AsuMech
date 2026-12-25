@@ -9,7 +9,9 @@ public class SectionedScenarioTests
     [Test]
     public void TheMultiPartPhasesAreSectioned()
         => Assert.That(Sectioned().Select(s => s.GetType().Name), Is.EquivalentTo(new[]
-            { "TeaP3AlexanderPrimeScenario", "TeaP4PerfectAlexanderScenario", "TopP6AlphaOmegaScenario", "UcobP2NaelScenario", "DsrP2ThordanScenario" }));
+            { "TeaP3AlexanderPrimeScenario", "TeaP4PerfectAlexanderScenario", "TopP6AlphaOmegaScenario", "UcobP2NaelScenario", "DsrP2ThordanScenario",
+              "FruP1FatebreakerScenario", "FruP2UsurperOfFrostScenario", "FruP3OracleOfDarknessScenario",
+              "FruP4UsurperAndOracleScenario", "FruP5PandoraScenario" }));
 
     [TestCaseSource(nameof(Sectioned))]
     public void APickedSectionIsThePracticeTheRunReads(ISectionedScenario scenario)

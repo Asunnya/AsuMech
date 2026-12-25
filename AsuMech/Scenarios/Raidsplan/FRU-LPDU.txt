@@ -42,7 +42,7 @@ Light parties
 ------------------------------------------------------------------------
 P1: Fatebreaker
 ------------------------------------------------------------------------
-@scenarios: FruP1TurnOfTheHeavensScenario, FruP1FallOfFaithScenario, FruP1UtopianSkyScenario
+@scenarios: FruP1FatebreakerScenario
 @strat: EU · LPDU
 Full Phase 1 raidplan
   https://raidplan.io/plan/VDACL8AfJQ485AxD
@@ -67,15 +67,15 @@ Burn Blast towers
 ------------------------------------------------------------------------
 P2: Usurper of Frost
 ------------------------------------------------------------------------
-@scenarios: FruP2DiamondDustScenario, FruP2MirrorMirrorScenario
+@scenarios: FruP2UsurperOfFrostScenario
 @strat: EU · LPDU
 Diamond Dust & Mirrors
   https://raidplan.io/plan/mi0w4jnkggWnOTDT
-@scenarios: FruP2LightRampantScenario
+@scenarios: FruP2UsurperOfFrostScenario
 @strat: EU · LPDU
 Light Rampant
   https://raidplan.io/plan/VI5eMECB1_yN4u8G
-@scenarios: FruIceVeilScenario
+@scenarios: FruP2UsurperOfFrostScenario
 @strat: EU · LPDU
 Intermission
   https://raidplan.io/plan/5HlBHfcjcqn2TjpY
@@ -115,7 +115,7 @@ Intermission
 ------------------------------------------------------------------------
 P3: Oracle of Darkness
 ------------------------------------------------------------------------
-@scenarios: FruP3UltimateRelativityScenario
+@scenarios: FruP3OracleOfDarknessScenario
 @strat: EU · LPDU
 @plans: -
 P3 UR macroless "Runytivity" doc
@@ -123,7 +123,7 @@ P3 UR macroless "Runytivity" doc
 @scenarios: -
 @strat: -
 Cheatsheet for UR, balls north (URL not captured; images thprio.png, dpsprio.png not captured)
-@scenarios: FruP3ApocalypseScenario
+@scenarios: FruP3OracleOfDarknessScenario
 @strat: EU · LPDU
 @plans: +
 Apocalypse raidplan
@@ -146,7 +146,7 @@ Apocalypse
 ------------------------------------------------------------------------
 P4: Enter the Dragon
 ------------------------------------------------------------------------
-@scenarios: FruP4DarklitDragonsongScenario
+@scenarios: FruP4UsurperAndOracleScenario
 @strat: EU · LPDU
 Mami Darklit
   https://raidplan.io/plan/scWeh81_SDmJyOsn
@@ -202,7 +202,7 @@ P5: Pandora
 Echo exaline dodges (URL not captured)
 Easy exa dodges (URL not captured)
 Paradise Regained wings + towers doc (URL not captured)
-@scenarios: FruP5ParadiseRegainedScenario, FruP5ParadiseRegained2Scenario
+@scenarios: FruP5PandoraScenario
 @strat: EU · LPDU
 @plans: -
 Paradise Regained wings + towers

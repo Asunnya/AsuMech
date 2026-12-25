@@ -1,0 +1,138 @@
+using System.Numerics;
+using AsuMech.Core.Game.Party;
+using AsuMech.Scenarios;
+using AsuMech.Scenarios.Fru.P4UsurperAndOracle;
+using static AsuMech.Tests.FruP4Tab;
+using static AsuMech.Core.Game.Party.PartyRole;
+
+namespace AsuMech.Tests;
+
+public class FruP4DarklitDragonsongLayoutTests
+{
+    private const float Seated = DarklitDragonsongStarts + 27.5f;
+    private const float Flexed = DarklitDragonsongStarts + 32.1f;
+
+    // The rolled lineup: H1 chained with MT across from it and the two ranged tethered to it.
+    private static readonly PartyRole[] Rolled =
+        [RegenHealer, MainTank, CasterDps, PhysRangedDps, ShieldHealer, OffTank, MeleeDpsB, MeleeDpsA];
+
+    [Test]
+    public void NaSeatsTheRolledLineupAsIs()
+        => Assert.That(FruP4UsurperAndOracleAi.DarklitDragonsong.Layout.Na.Seats(Rolled), Is.EqualTo(Rolled));
+
+    [Test]
+    public void LpduSeatsTheHealersPartnersSouthAndFreeSupportsWestDpsEast()
+        => Assert.That(FruP4UsurperAndOracleAi.DarklitDragonsong.Layout.Lpdu.Seats(Rolled), Is.EqualTo(new[]
+        {
+            RegenHealer, MainTank, CasterDps, PhysRangedDps,
+            ShieldHealer, MeleeDpsB, MeleeDpsA, OffTank,
+        }));
+
+    [Test]
+    public void BothLayoutsLeaveTheMainTankAloneForAkhMorn()
+    {
+        var lpdu = FruP4UsurperAndOracleAi.DarklitDragonsong.Layout.Lpdu.AkhMorn;
+        var na = FruP4UsurperAndOracleAi.DarklitDragonsong.Layout.Na.AkhMorn;
+        Assert.Multiple(() =>
+        {
+            foreach (var role in PerRole.All)
+            {
+                if (role == MainTank) continue;
+                Assert.That(lpdu(role), Is.EqualTo(Vector3.Zero), $"{role}");
+                Assert.That(na(role), Is.EqualTo(Vector3.Zero), $"{role}");
+            }
+            Assert.That(lpdu(MainTank).X, Is.LessThan(-8f));
+            Assert.That(na(MainTank).X, Is.LessThan(-8f));
+        });
+    }
+
+    [Test]
+    public void LpduSpreadsFreeSupportsWestAndFreeDpsEastForSpiritTaker()
+    {
+        var layout = FruP4UsurperAndOracleAi.DarklitDragonsong.Layout.Lpdu;
+        var seats = layout.Seats(Rolled);
+        Assert.Multiple(() =>
+        {
+            Assert.That(layout.FreeSpiritTakerEast(ShieldHealer, seats), Is.EqualTo(-38));
+            Assert.That(layout.FreeSpiritTakerEast(OffTank, seats), Is.EqualTo(-19));
+            Assert.That(layout.FreeSpiritTakerEast(MeleeDpsA, seats), Is.EqualTo(0));
+            Assert.That(layout.FreeSpiritTakerEast(MeleeDpsB, seats), Is.EqualTo(19));
+        });
+    }
+
+    [Test]
+    public void LpduLinesUpHealersNorthTanksWestDpsSouthEast()
+    {
+        var lineup = FruP4UsurperAndOracleAi.DarklitDragonsong.Layout.Lpdu.Lineup;
+        Assert.Multiple(() =>
+        {
+            foreach (var healer in new[] { RegenHealer, ShieldHealer })
+                Assert.That(lineup(healer).Z, Is.LessThan(0), $"{healer}");
+            foreach (var tank in new[] { MainTank, OffTank })
+                Assert.That(lineup(tank).X, Is.LessThan(-8), $"{tank}");
+            foreach (var dps in new[] { MeleeDpsA, MeleeDpsB, PhysRangedDps, CasterDps })
+                Assert.That(lineup(dps).Z, Is.GreaterThan(0), $"{dps}");
+            Assert.That(lineup(CasterDps).X, Is.GreaterThan(lineup(MeleeDpsA).X));
+        });
+    }
+
+    [Test]
+    public void EveryRegionKeepsItsMenuNames()
+        => Assert.That(new FruP4UsurperAndOracleScenario().AiStrats.Select(ai => (ai.Name, ai.Group)), Is.EqualTo(new[]
+        {
+            ("NA", "NA"),
+            ("NA · you take Somber Dance", "NA"),
+            ("JP · Mana", "JP"),
+            ("EU · LPDU", "EU"),
+            ("EU · LPDU · you take Somber Dance", "EU"),
+        }));
+
+    // Both Dark Waters north: on the chained healer at the north-west tower and on the free healer.
+    [Test]
+    public void LpduFreeWaterSwapsWithItsSidePartnerToSitOppositeTheTowerWater()
+    {
+        var lpdu = new FruP4UsurperAndOracleScenario().AiStrats.Select((ai, index) => (ai, index)).Single(s => s.ai.Name == "EU · LPDU").index;
+        var seated = new Dictionary<PartyRole, Vector3>();
+        var flexed = new Dictionary<PartyRole, Vector3>();
+        var run = ScenarioRun.Execute(typeof(FruP4UsurperAndOracleScenario), lpdu, seed: 1, new ScenarioRunOptions
+        {
+            PlayerRole = MeleeDpsA,
+            Overrides = o =>
+            {
+                var overrides = TabDarklitDragonsong(o);
+                overrides.ChainedTank = MainTank;
+                overrides.ChainedHealer = RegenHealer;
+                overrides.TetherWaterIndex = 0;
+                overrides.FreeWaterIndex = 0;
+            },
+            Probe = p =>
+            {
+                if (p.Crossed(Seated)) Capture(p, seated);
+                if (p.Crossed(Flexed)) Capture(p, flexed);
+            },
+        });
+        Assert.That(run.Passed, Is.True, run.ToString);
+
+        Assert.Multiple(() =>
+        {
+            ExpectWestHalf(seated, ShieldHealer, north: true);
+            ExpectWestHalf(seated, OffTank, north: false);
+            ExpectWestHalf(flexed, ShieldHealer, north: false);
+            ExpectWestHalf(flexed, OffTank, north: true);
+        });
+    }
+
+    private static void Capture(ScenarioProbe probe, Dictionary<PartyRole, Vector3> into)
+    {
+        foreach (var role in Enum.GetValues<PartyRole>())
+            if (probe.Member(role) is { } member)
+                into[role] = member.Position;
+    }
+
+    private static void ExpectWestHalf(Dictionary<PartyRole, Vector3> positions, PartyRole role, bool north)
+    {
+        var p = positions[role];
+        Assert.That(p.X, Is.LessThan(0), $"{role} at ({p.X:F1}, {p.Z:F1}) should be west");
+        Assert.That(p.Z < 0, Is.EqualTo(north), $"{role} at ({p.X:F1}, {p.Z:F1}) should be {(north ? "north" : "south")}");
+    }
+}

@@ -230,10 +230,31 @@ public static class FruActions
     public static readonly EnemyAction UnmitigatedExplosionFire = UnmitigatedExplosion(ActionId.UnmitigatedExplosionFire);
     public static readonly EnemyAction UnmitigatedExplosionLightning = UnmitigatedExplosion(ActionId.UnmitigatedExplosionLightning);
 
+    public static readonly EnemyAction FatebreakerAttack = new(ActionId.FatebreakerAttack)
+    {
+        Cast = new() { AnimationLock = 0.1f },
+        Effects = [Damage()],
+        Timing = new() { DamageDelay = 0.8f },
+    };
+
     // -- P2 Quadruple Slap --
 
     // Each hit lands for about 2.3x a tank's HP after stance, twice that on the slap's own vuln.
     private static readonly Severity QuadrupleSlapHit = TankBuster.MinMit(1f - 1f / 2.3f);
+
+    public static readonly EnemyAction UsurperAttack = new(ActionId.UsurperAttack)
+    {
+        Cast = new() { AnimationLock = 0.1f },
+        Effects = [Damage()],
+        Timing = new() { DamageDelay = 0.8f },
+    };
+
+    public static readonly EnemyAction UsurperDragonAttack = new(ActionId.UsurperDragonAttack)
+    {
+        Cast = new() { AnimationLock = 0.1f },
+        Effects = [Damage()],
+        Timing = new() { DamageDelay = 0.8f },
+    };
 
     public static readonly EnemyAction QuadrupleSlap = new(ActionId.QuadrupleSlap)
     {
@@ -440,7 +461,7 @@ public static class FruActions
     // UNVERIFIED how few it takes to kill: retail's whole party shares it.
     public static readonly EnemyAction HallowedRay = new(ActionId.HallowedRay)
     {
-        Cast = new() { AnimationLock = 1.1f, FaceTarget = false },
+        Cast = new() { AnimationLock = 1.1f },
         Effects = [Damage(split: Stack(5))],
         Timing = new() { DamageDelay = 0.6f },
     };
@@ -498,7 +519,34 @@ public static class FruActions
         DeathExplanation = "the Ice Veil was not broken in time",
     };
 
+    public static readonly EnemyAction Junction = new(ActionId.Junction)
+    {
+        Cast = new() { AnimationLock = 2.1f },
+        Effects = [Damage(Harmless)],
+    };
+
+    // Leaves everyone on 1 HP, which the scenario sets as it lands.
+    public static readonly EnemyAction HellsJudgment = new(ActionId.HellsJudgment)
+    {
+        Cast = new() { AnimationLock = 0.6f },
+        Effects = [Damage(Harmless)],
+    };
+
     // -- P3 --
+
+    public static readonly EnemyAction OracleAttack = new(ActionId.OracleAttack)
+    {
+        Cast = new() { AnimationLock = 0.1f },
+        Effects = [Damage()],
+        Timing = new() { DamageDelay = 0.8f },
+    };
+
+    // The party lives through it once the Oracle is low enough; the sim keeps no boss HP, so it always does.
+    public static readonly EnemyAction MemorysEnd = new(ActionId.MemorysEndHit)
+    {
+        Cast = new() { AnimationLock = 0.6f },
+        Effects = [Damage()],
+    };
 
     public static readonly EnemyAction UltimateRelativity = new(ActionId.UltimateRelativity)
     {
@@ -937,7 +985,6 @@ public static class FruActions
         DeathExplanation = "Pandora's Box without a tank LB3",
     };
 
-    // UNVERIFIED: no pull let it finish; it is the enrage.
     public static readonly EnemyAction ParadiseLostEnrage = new(ActionId.ParadiseLostEnrage)
     {
         Cast = new() { AnimationLock = 2.1f },
