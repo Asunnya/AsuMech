@@ -140,6 +140,7 @@ public sealed class TeaP2BjCcAi(bool lightningThreeToOffTank, bool lpdu = false)
     private const float LastSecondPass = 78.5f;
     private const float ChaseLead = 0.8f;
     private const float ThirdPassGivesUp = 106.5f;
+    private const float HealersApartForThePass = 3.5f;
     private const float ThirdPassSupportsLeave = 106f;
     private const float LineupGivesUp = 132.8f;
 
@@ -1093,6 +1094,7 @@ public sealed class TeaP2BjCcAi(bool lightningThreeToOffTank, bool lpdu = false)
         var delays = Departures("pass-3", Dps.Select(d => (d, 0.4f, 1.0f, 2.6f)).ToArray());
         foreach (var dps in Dps)
             Watch(dps, () => shieldDownAt is not null, () => When(shieldDownAt!.Value + delays[dps], () => PassThree(dps)), ShieldGivesOut, () => PassThree(dps));
+        Watch(RegenHealer, () => shieldDownAt is not null, StepAwayFromTheOtherHealer, ShieldGivesOut, StepAwayFromTheOtherHealer);
         foreach (var support in Supports)
             When(SecondStacks + 4f, () => WaitForTheThirdPass(support));
         foreach (var (role, delay) in Departures("third-stacks", (PhysRangedDps, 0.05f, 0.45f, 2.25f), (MeleeDpsA, 0.15f, 0.85f, 3.25f),
@@ -1177,6 +1179,16 @@ public sealed class TeaP2BjCcAi(bool lightningThreeToOffTank, bool lpdu = false)
             () => DragCruiseChaserBehindGaol(PropellerWind)));
     }
 
+    private void StepAwayFromTheOtherHealer()
+    {
+        var from = At(ShieldHealer);
+        var offset = At(RegenHealer) - from;
+        if (offset.Length() >= HealersApartForThePass) return;
+        var way = offset.Length() > 0.15f ? Vector2.Normalize(offset) : Vector2.UnitY;
+        var spots = new[] { 0f, 35f, -35f, 70f, -70f, 105f, -105f }.Select(turn => Inside(from + Rotate(way, turn) * HealersApartForThePass)).ToList();
+        Walk(RegenHealer, Stroll with { Settle = 0f }, spots.Where(spot => SafeToStand(RegenHealer, spot, Clearance)).DefaultIfEmpty(spots[0]).First());
+    }
+
     private bool ThirdPassLanded(PartyRole support)
         => JudgmentOf(support) is { } need && NisiOf(support) == need
            || NisiOf(support) is { } held && Dps.Any(d => JudgmentOf(d) == held && NisiOf(d) == held);
@@ -1203,7 +1215,9 @@ public sealed class TeaP2BjCcAi(bool lightningThreeToOffTank, bool lpdu = false)
         if (Holds(role, StatusId.CompressedLightning))
         {
             if (lightningThreeToOffTank) Accompany(role, OffTank, BesideTheWaitingOffTank, ThirdStacks + 0.3f);
-            else if (Vulnerable() is { } vulnerable) Accompany(role, vulnerable, BesideTheSecondWater, ThirdStacks + 0.3f);
+            else if (Vulnerable() is { } vulnerable)
+                Walk(role, due with { Settle = 0f }, () => Accompany(role, vulnerable, BesideTheSecondWater, ThirdStacks + 0.3f),
+                    SecondWaterAlone + BesideTheSecondWater);
             return;
         }
         if (Vulnerable() == role)
@@ -1302,6 +1316,7 @@ public sealed class TeaP2BjCcAi(bool lightningThreeToOffTank, bool lpdu = false)
                      (CasterDps, 1.05f, 1.85f, 3.45f)))
             When(ThirdStacks + delay, () => LineUp(role));
         When(SettlingTornadoes[2].Until - 2.4f, () => KeepClearOfTornado(2));
+        When(SettlingTornadoes[2].Until - 1.5f, () => KeepClearOfTornado(2));
         Watch(OffTank, () => Casting(state.Objects.CruiseChaser, ActionId.PropellerWind) || Now >= PropellerWind + 0.4f,
             () => When(Now + React(OffTank, "propeller", 0.3f, 0.8f, 1.8f), () => LineUp(OffTank)));
     }
