@@ -106,6 +106,10 @@ internal sealed class PacketReplay(PeerNatives natives, SimWorld world, PartyRol
         if (packet.ShownBy == myRole) return;
         switch (packet)
         {
+            // An id is handed out again once its actor is gone: the despawn of the last one to have
+            // it can still be waiting here, and has to play first.
+            case SpawnNpcPacket p when waiting.ContainsKey(p.Actor): Wait(p.Actor, p); return;
+            case SpawnObjPacket p when waiting.ContainsKey(p.Actor): Wait(p.Actor, p); return;
             case SpawnNpcPacket p: SpawnNpc(p); return;
             case SpawnObjPacket p: SpawnObject(p); return;
             case MapEffectPacket or MapEffectSnapshotPacket or DirectorUpdatePacket or BattleTalkPacket:
@@ -157,6 +161,8 @@ internal sealed class PacketReplay(PeerNatives natives, SimWorld world, PartyRol
         try
         {
             if (packet is HatersPacket haters) Haters(haters);
+            else if (packet is SpawnNpcPacket npc) SpawnNpc(npc);
+            else if (packet is SpawnObjPacket obj) SpawnObject(obj);
             else if (Readiness(ActorOf(packet)) == true) ApplyTo(packet);
         }
         catch (Exception e)
@@ -230,9 +236,11 @@ internal sealed class PacketReplay(PeerNatives natives, SimWorld world, PartyRol
             if (role == myRole) return true;
             return world.Party.Get(role) is { } member ? member.Proxy is { Exists: true } : null;
         }
-        if (!spawned.TryGetValue(actor, out var copy)) return null;
+        if (!spawned.TryGetValue(actor, out var copy)) return SpawnWaiting(actor) ? false : null;
         return copy.Object != null || copy.Character is { Exists: true };
     }
+
+    private bool SpawnWaiting(uint actor) => waiting.TryGetValue(actor, out var queue) && queue.Packets.Any(p => p is SpawnNpcPacket or SpawnObjPacket);
 
     private bool IsOurSeat(uint actor) => actor == PacketActor.Self || (PacketActor.IsSeat(actor, out var role) && role == myRole);
 
