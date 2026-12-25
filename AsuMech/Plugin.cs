@@ -409,7 +409,7 @@ public sealed class Plugin : IAsyncDalamudPlugin
             // selected whether or not its window is open.
             if (Multiplayer.SessionCode != null)
             {
-                Multiplayer.PublishSelectedScenario(Picker.Scenario);
+                Multiplayer.PublishSelection(Picker.Selection);
                 Multiplayer.PublishScenarioSettings(Picker.Scenario);
             }
             Multiplayer.Tick(fw->FrameDeltaTime);

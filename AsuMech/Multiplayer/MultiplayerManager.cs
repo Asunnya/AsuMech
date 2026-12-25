@@ -717,8 +717,9 @@ public sealed partial class MultiplayerManager : IDisposable
     public void PublishScenarioSettings(IScenario? scenario)
     {
         if (!IsHost) return;
-        var overrides = scenario is { SupportsMultiplayer: true } ? scenario.SettingsOverrides : null;
-        var lines = ScenarioSettingsSummary.Describe(overrides);
+        var shared = scenario is { SupportsMultiplayer: true } ? scenario : null;
+        var overrides = shared?.SettingsOverrides;
+        var lines = shared?.SettingsSummary.ToList() ?? [];
         var json = ScenarioSettingsSync.Serialize(overrides);
         if (lines.SequenceEqual(Session.ScenarioSettings) && json == Session.ScenarioSettingsJson) return;
         Session.ScenarioSettings = lines;
@@ -757,12 +758,15 @@ public sealed partial class MultiplayerManager : IDisposable
     }
 
     // Mirrors the main-window selection pre-start so the lobby can name it.
-    public void PublishSelectedScenario(IScenario? scenario)
+    public void PublishSelection(ScenarioSelection? selection)
     {
-        if (!IsHost || Session.Started || scenario == null) return;
-        var index = Plugin.Game.Catalog.Scenarios.ToList().IndexOf(scenario);
-        if (index < 0 || index == Session.ScenarioIndex) return;
+        // A start being checked runs what was asked for, whatever is picked meanwhile.
+        if (!IsHost || Session.Started || IsStartCheckPending || selection == null) return;
+        var index = Plugin.Game.Catalog.Scenarios.ToList().IndexOf(selection.Scenario);
+        var strat = selection.SessionStrat ?? -1;
+        if (index < 0 || (index == Session.ScenarioIndex && strat == Session.SelectedAi)) return;
         Session.ScenarioIndex = index;
+        Session.SelectedAi = strat;
         BroadcastLobbyState();
     }
 

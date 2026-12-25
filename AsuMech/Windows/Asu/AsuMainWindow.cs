@@ -122,7 +122,7 @@ public sealed partial class AsuMainWindow : Window, IDisposable, IPanelHost
 
         var game = Plugin.Game;
         var inSession = RunState.InSession;
-        Picker.Reconcile(inSession, RunState.IsGuest);
+        Picker.Reconcile(inSession, RunState.IsGuest ? Plugin.Multiplayer.Session.SelectedAi : null);
         if (inSession) game.EventTimeScale = 1f;
         if (!RunState.Active) expandedDuringRun = false;
 

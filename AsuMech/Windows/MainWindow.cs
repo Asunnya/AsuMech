@@ -453,7 +453,7 @@ public unsafe class MainWindow : Window, IDisposable, IPanelHost
 
         var game = Plugin.Game;
         var mpGuest = IsGuest;
-        Picker.Reconcile(inSession, mpGuest);
+        Picker.Reconcile(inSession, mpGuest ? Plugin.Multiplayer.Session.SelectedAi : null);
         if (inSession) game.EventTimeScale = 1f;
 
         DrawScenarioHeader(game);
