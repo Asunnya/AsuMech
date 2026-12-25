@@ -130,7 +130,13 @@ public sealed partial class MultiplayerManager
 
     // Host-driven state is applied only once this run's zone entry is done; outside one it would
     // act on the real inn.
-    private bool PeerInRun => !IsHost && running && peerEnteredInstance && Plugin.Game.World.Map.IsInInstance;
+    private bool PeerInRun => running && PeerInStay;
+
+    // From this run's zone entry until the stay ends: the party stands in the zone between runs too.
+    private bool PeerInStay => !IsHost && peerEnteredInstance && InFirewalledStay();
+
+    private bool HostInStay => IsHost && InSession && Plugin.Game.Mode == SessionMode.Host
+                               && Plugin.Game.World.Map.IsInInstance && Plugin.Game.World.Party.Player != null;
 
     private void DispatchCore(MpMessage message, bool isFromHost, uint senderId, Guid senderPeerId)
     {

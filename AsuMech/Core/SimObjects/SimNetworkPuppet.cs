@@ -35,6 +35,9 @@ public sealed class SimNetworkPuppet : SimNpc, ISimPartyMember
 
     public void ApplyNetworkPose(Vector3 position, float rotation, Vector3 velocity, bool jumping) => motion.ApplyPose(position, rotation, velocity, jumping);
 
+    // Its walk alone, while the rest of the run stands frozen.
+    internal void FollowPose(float deltaSeconds) => motion.Tick(deltaSeconds, new MotionGates(this.IsAlive(), MovementLocked, AnimationLock));
+
     public Vector3 PoseVelocity => motion.PoseVelocity;
     public bool PoseJumping => motion.PoseJumping;
     public override bool FlyingLate => PoseVelocity.Length() > RemoteMotion.FastestRun;
