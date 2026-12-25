@@ -20,7 +20,7 @@
       "key": {
         "cls": "FulgentBlade",
         "time": 3.76,
-        "line": 102
+        "line": 123
       },
       "title": "Main tank north of Pandora",
       "cue": "Fulgent Blade is about to be cast",
@@ -32,7 +32,7 @@
       "key": {
         "cls": "FulgentBlade",
         "time": 16.96,
-        "line": 103
+        "line": 124
       },
       "title": "Stack in the diamond",
       "cue": "the first Path of Light and Path of Darkness casts start",
@@ -44,7 +44,7 @@
       "key": {
         "cls": "FulgentBlade",
         "time": 20.96,
-        "line": 104
+        "line": 125
       },
       "title": "Step away from the first seams",
       "cue": "the second Path of Light and Path of Darkness casts start",
@@ -57,7 +57,7 @@
         "cls": "FulgentBlade",
         "from": 25.41,
         "to": 33.61,
-        "line": 108
+        "line": 129
       },
       "title": "Weave behind each wave",
       "cue": "a wave of strips explodes",
@@ -69,7 +69,7 @@
       "key": {
         "cls": "FulgentBlade",
         "time": 35.66,
-        "line": 110
+        "line": 131
       },
       "title": "Light parties for Akh Morn",
       "cue": "Akh Morn cast starts",
@@ -81,7 +81,7 @@
       "key": {
         "cls": "ParadiseRegained",
         "time": 43.15,
-        "line": 146
+        "line": 167
       },
       "title": "Stack in the first tower",
       "cue": "the first tower appears",
@@ -93,7 +93,7 @@
       "key": {
         "cls": "ParadiseRegained",
         "time": 51.15,
-        "line": 147
+        "line": 169
       },
       "title": "Healers soak, tanks take the first wing",
       "cue": "Wings Dark and Light cast starts",
@@ -113,7 +113,7 @@
       "key": {
         "cls": "ParadiseRegained",
         "time": 57.9,
-        "line": 148
+        "line": 171
       },
       "title": "Tanks swap, DPS take their towers",
       "cue": "the first wing hits",
@@ -133,7 +133,7 @@
       "key": {
         "cls": "PolarizingStrikes",
         "time": 66.65,
-        "line": 258
+        "line": 278
       },
       "title": "Set up for Polarizing Strikes",
       "cue": "the last tower goes off",
@@ -153,7 +153,7 @@
       "key": {
         "cls": "PolarizingStrikes",
         "time": 71.15,
-        "line": 260
+        "line": 280
       },
       "title": "Tanks bait the first lines",
       "cue": "Pandora faces north",
@@ -166,7 +166,7 @@
         "cls": "PolarizingStrikes",
         "from": 79.23,
         "to": 93.12,
-        "line": 265
+        "line": 285
       },
       "title": "Dodge the echo",
       "cue": "the lines hit",
@@ -179,7 +179,7 @@
         "cls": "PolarizingStrikes",
         "from": 81.26,
         "to": 90.52,
-        "line": 264
+        "line": 284
       },
       "title": "Next pair baits",
       "cue": "the echo goes off",
@@ -191,7 +191,7 @@
       "key": {
         "cls": "PandorasBox",
         "time": 99.3,
-        "line": 305
+        "line": 328
       },
       "title": "Stack behind the tank for the LB3",
       "cue": "Pandora's Box cast starts",
@@ -208,7 +208,7 @@
       "key": {
         "cls": "FulgentBlade",
         "time": 117,
-        "line": 102
+        "line": 123
       },
       "title": "Main tank north of Pandora (pass 2)",
       "cue": "Fulgent Blade is about to be cast",
@@ -220,7 +220,7 @@
       "key": {
         "cls": "FulgentBlade",
         "time": 130.2,
-        "line": 103
+        "line": 124
       },
       "title": "Stack in the diamond (pass 2)",
       "cue": "the first Path of Light and Path of Darkness casts start",
@@ -232,7 +232,7 @@
       "key": {
         "cls": "FulgentBlade",
         "time": 134.2,
-        "line": 104
+        "line": 125
       },
       "title": "Step away from the first seams (pass 2)",
       "cue": "the second Path of Light and Path of Darkness casts start",
@@ -245,7 +245,7 @@
         "cls": "FulgentBlade",
         "from": 138.65,
         "to": 146.85,
-        "line": 108
+        "line": 129
       },
       "title": "Weave behind each wave (pass 2)",
       "cue": "a wave of strips explodes",
@@ -257,7 +257,7 @@
       "key": {
         "cls": "FulgentBlade",
         "time": 148.9,
-        "line": 110
+        "line": 131
       },
       "title": "Light parties for Akh Morn (pass 2)",
       "cue": "Akh Morn cast starts",
@@ -269,7 +269,7 @@
       "key": {
         "cls": "ParadiseRegained",
         "time": 160.48,
-        "line": 146
+        "line": 167
       },
       "title": "Stack in the first tower (pass 2)",
       "cue": "the first tower appears",
@@ -281,7 +281,7 @@
       "key": {
         "cls": "ParadiseRegained",
         "time": 168.48,
-        "line": 147
+        "line": 169
       },
       "title": "Healers soak, tanks take the first wing (pass 2)",
       "cue": "Wings Dark and Light cast starts",
@@ -301,7 +301,7 @@
       "key": {
         "cls": "ParadiseRegained",
         "time": 175.23,
-        "line": 148
+        "line": 171
       },
       "title": "Tanks swap, DPS take their towers (pass 2)",
       "cue": "the first wing hits",
@@ -321,7 +321,7 @@
       "key": {
         "cls": "PolarizingStrikes",
         "time": 181.52,
-        "line": 258
+        "line": 278
       },
       "title": "Set up for Polarizing Strikes (pass 2)",
       "cue": "the last tower goes off",
@@ -341,7 +341,7 @@
       "key": {
         "cls": "PolarizingStrikes",
         "time": 186.02,
-        "line": 260
+        "line": 280
       },
       "title": "Tanks bait the first lines (pass 2)",
       "cue": "Polarizing Strikes cast starts",
@@ -354,7 +354,7 @@
         "cls": "PolarizingStrikes",
         "from": 191.22,
         "to": 205.11,
-        "line": 265
+        "line": 285
       },
       "title": "Dodge the echo (pass 2)",
       "cue": "the lines hit",
@@ -367,7 +367,7 @@
         "cls": "PolarizingStrikes",
         "from": 193.25,
         "to": 202.51,
-        "line": 264
+        "line": 284
       },
       "title": "Next pair baits (pass 2)",
       "cue": "the echo goes off",
@@ -379,7 +379,7 @@
       "key": {
         "cls": "FulgentBlade",
         "time": 207.62,
-        "line": 102
+        "line": 123
       },
       "title": "Main tank north of Pandora (pass 3)",
       "cue": "Fulgent Blade is about to be cast",
@@ -391,7 +391,7 @@
       "key": {
         "cls": "FulgentBlade",
         "time": 220.82,
-        "line": 103
+        "line": 124
       },
       "title": "Stack in the diamond (pass 3)",
       "cue": "the first Path of Light and Path of Darkness casts start",
@@ -403,7 +403,7 @@
       "key": {
         "cls": "FulgentBlade",
         "time": 224.82,
-        "line": 104
+        "line": 125
       },
       "title": "Step away from the first seams (pass 3)",
       "cue": "the second Path of Light and Path of Darkness casts start",
@@ -416,7 +416,7 @@
         "cls": "FulgentBlade",
         "from": 229.27,
         "to": 237.47,
-        "line": 108
+        "line": 129
       },
       "title": "Weave behind each wave (pass 3)",
       "cue": "a wave of strips explodes",
@@ -428,7 +428,7 @@
       "key": {
         "cls": "FulgentBlade",
         "time": 239.52,
-        "line": 110
+        "line": 131
       },
       "title": "Light parties for Akh Morn (pass 3)",
       "cue": "Akh Morn cast starts",
@@ -440,7 +440,7 @@
       "key": {
         "cls": "ParadiseLost",
         "time": 249.52,
-        "line": 328
+        "line": 351
       },
       "title": "Burn Pandora before Paradise Lost",
       "cue": "Paradise Lost cast starts",
