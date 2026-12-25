@@ -39,8 +39,8 @@
     {
       "actionId": 45942,
       "name": "Blast Beat",
-      "start": 18.217,
-      "resolve": 18.217,
+      "start": 17.467,
+      "resolve": 17.467,
       "occurrence": 3
     },
     {
@@ -53,23 +53,16 @@
     {
       "actionId": 45942,
       "name": "Blast Beat",
-      "start": 19.517,
-      "resolve": 19.517,
+      "start": 20.117,
+      "resolve": 20.117,
       "occurrence": 5
-    },
-    {
-      "actionId": 45942,
-      "name": "Blast Beat",
-      "start": 20.367,
-      "resolve": 20.367,
-      "occurrence": 6
     },
     {
       "actionId": 45941,
       "name": "Blast Beat",
       "start": 21.917,
       "resolve": 22.617,
-      "occurrence": 7
+      "occurrence": 6
     },
     {
       "actionId": 45903,
