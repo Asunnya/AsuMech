@@ -9,4 +9,6 @@ public sealed class M10sSickestTakeoffStateOverrides
     public int? Lane { get; set; }
     public bool? EightOrbs { get; set; }
     public bool? DoubleDip { get; set; }
+    // Where Deep Blue faces after the wave: 0 north, 1 east, 2 south, 3 west.
+    public int? Facing { get; set; }
 }

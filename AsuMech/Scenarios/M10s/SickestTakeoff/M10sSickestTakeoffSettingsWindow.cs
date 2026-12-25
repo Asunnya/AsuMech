@@ -5,6 +5,7 @@ namespace AsuMech.Scenarios.M10s.SickestTakeoff;
 public sealed class M10sSickestTakeoffSettingsWindow
 {
     private static readonly string[] WaveLabels = ["Random", "North", "East", "South", "West"];
+    private static readonly string[] FacingLabels = ["Random", "North", "East", "South", "West"];
     private static readonly string[] LaneLabels = ["Random", "Right", "Middle", "Left"];
 
     public M10sSickestTakeoffStateOverrides Overrides { get; } = new();
@@ -17,6 +18,7 @@ public sealed class M10sSickestTakeoffSettingsWindow
             Overrides.Lane = null;
             Overrides.EightOrbs = null;
             Overrides.DoubleDip = null;
+            Overrides.Facing = null;
         }
 
         if (SettingsGrid.Begin("##m10ssickest"))
@@ -46,6 +48,12 @@ public sealed class M10sSickestTakeoffSettingsWindow
             if (ImGui.RadioButton("Reverse##m10salley", Overrides.DoubleDip == false)) Overrides.DoubleDip = false;
             ImGui.SameLine();
             if (ImGui.RadioButton("Double-dip##m10salley", Overrides.DoubleDip == true)) Overrides.DoubleDip = true;
+
+            SettingsGrid.Row("Deep Blue faces after the wave:");
+            var facing = Overrides.Facing is { } f ? f + 1 : 0;
+            SettingsGrid.ItemWidth(140);
+            if (ImGui.Combo("##m10sfacing", ref facing, FacingLabels, FacingLabels.Length))
+                Overrides.Facing = facing == 0 ? null : facing - 1;
             SettingsGrid.End();
         }
     }

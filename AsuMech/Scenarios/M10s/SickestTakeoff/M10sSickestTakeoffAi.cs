@@ -19,8 +19,8 @@ public sealed class M10sSickestTakeoffAi : IScenarioAi<M10sSickestTakeoffState>
     private const float SpreadAcross = 3f;
     private const float CloverRadius = 4f;
     private const float DodgeTurn = MathF.PI / 8f;
-    private static readonly Vector2 DeepImpactBait = new(0f, -12f);
-    private static readonly Vector2 AwayFromTheBait = new(0f, 2f);
+    private const float DeepImpactBait = 12f;
+    private const float AwayFromTheBait = -2f;
 
     private M10sSickestTakeoffState state = null!;
 
@@ -73,13 +73,17 @@ public sealed class M10sSickestTakeoffAi : IScenarioAi<M10sSickestTakeoffState>
 
     private static Vector2 OnTheClover(float radians) => new(CloverRadius * MathF.Sin(radians), CloverRadius * MathF.Cos(radians));
 
-    private static Vector2? CloverSpot(PartyRole role) => OnTheClover(CloverBearing(role) * MathF.PI / 180f);
+    private float FromWhereDeepBlueFaces(PartyRole role) => state.FacingHeading - MathF.PI + CloverBearing(role) * MathF.PI / 180f;
+
+    private Vector2 InFrontOfDeepBlue(float distance) => new(distance * MathF.Sin(state.FacingHeading), distance * MathF.Cos(state.FacingHeading));
+
+    private Vector2? CloverSpot(PartyRole role) => OnTheClover(FromWhereDeepBlueFaces(role));
 
     private Vector2? DodgeIntoTheEmptySlice(PartyRole role) =>
-        state.DoubleDip ? OnTheClover(CloverBearing(role) * MathF.PI / 180f + DodgeTurn) : null;
+        state.DoubleDip ? OnTheClover(FromWhereDeepBlueFaces(role) + DodgeTurn) : null;
 
-    private static Vector2? BaitDeepImpact(PartyRole role) =>
-        role == PartyRole.MainTank ? DeepImpactBait : AwayFromTheBait + StackOffset(role);
+    private Vector2? BaitDeepImpact(PartyRole role) =>
+        role == PartyRole.MainTank ? InFrontOfDeepBlue(DeepImpactBait) : InFrontOfDeepBlue(AwayFromTheBait) + StackOffset(role);
 
     private static Vector2 StackOffset(PartyRole role) => new(0.3f * ((int)role % 3 - 1), 0.3f * ((int)role / 3 - 1));
 

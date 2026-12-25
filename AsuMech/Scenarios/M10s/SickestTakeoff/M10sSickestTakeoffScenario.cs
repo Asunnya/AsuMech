@@ -82,7 +82,7 @@ public sealed class M10sSickestTakeoffScenario : IScenario
         world.Events.Add(25.24f, () => deepBlue?.SetVisible(true));
         world.Events.Add(WaveHitsAt + 0.05f, CarryWithTheWave);
         world.Events.Add(31.39f, () => deepBlue?.SetVisible(false));
-        world.Events.Add(32.01f, () => deepBlue?.SetPosition(new Placement(Vector3.Zero, MathF.PI)));
+        world.Events.Add(32.01f, () => deepBlue?.SetPosition(new Placement(Vector3.Zero, state.FacingHeading)));
         world.Events.Add(32.71f, () => { deepBlue?.SetVisible(true); deepBlue?.PlayActionTimeline(TimelineId.Arrive); });
         world.Events.Add(OrbsResolveAt, ResolveOrbs);
         world.Events.Add(34.4f, () => { wave?.SetVisible(false); deepBlue?.RemoveStatus(StatusId.Orbs); });

@@ -1,4 +1,5 @@
 using System.Numerics;
+using AsuMech.Core.Game.Party;
 using AsuMech.Scenarios.M10s.SickestTakeoff;
 using static AsuMech.Core.Game.Party.PartyRole;
 using static AsuMech.Scenarios.M10s.M10sConstants;
@@ -18,6 +19,7 @@ public class M10sSickestTakeoffScenarioTests
         o.Lane = -1;
         o.EightOrbs = false;
         o.DoubleDip = false;
+        o.Facing = 0;
     }
 
     [Test]
@@ -62,4 +64,39 @@ public class M10sSickestTakeoffScenarioTests
             .At(45.17f, p => Assert.That(p.Member(MeleeDpsB)!.HasStatus(StatusId.DamageDown), Is.False))
             .TeleportAt(45.97f, to: new Vector2(0f, 15f))
             .ShouldKill(ActionId.DeepImpactHit, CasterDps);
+
+    // North, east, south, west: the clock turns with Deep Blue, and the tank baits Deep Impact in front of it.
+    [TestCase(0, 0f, -1f)]
+    [TestCase(1, 1f, 0f)]
+    [TestCase(2, 0f, 1f)]
+    [TestCase(3, -1f, 0f)]
+    public void TheClockTurnsWithDeepBlue(int facing, float x, float z)
+    {
+        var front = new Vector2(x, z);
+        var right = new Vector2(-z, x);
+        var run = ScenarioRun.Execute(typeof(Scenario), 0, seed: 1, new ScenarioRunOptions
+        {
+            PlayerRole = CasterDps,
+            Overrides = o => ((M10sSickestTakeoffStateOverrides)o).Facing = facing,
+            Probe = p =>
+            {
+                if (p.Crossed(Scenario.FirstConesAt - 0.1f))
+                    Assert.Multiple(() =>
+                    {
+                        ExpectNear(p, MainTank, front * 4f);
+                        ExpectNear(p, OffTank, front * -4f);
+                        ExpectNear(p, RegenHealer, right * -4f);
+                        ExpectNear(p, ShieldHealer, right * 4f);
+                    });
+                if (p.Crossed(Scenario.DeepImpactHitAt - 0.1f)) ExpectNear(p, MainTank, front * 12f);
+            },
+        });
+        Assert.That(run.Passed, Is.True, run.ToString);
+    }
+
+    private static void ExpectNear(ScenarioProbe p, PartyRole role, Vector2 spot)
+    {
+        var at = p.Member(role)!.Position;
+        Assert.That(Vector2.Distance(new Vector2(at.X, at.Z), spot), Is.LessThan(0.6f), $"{role}");
+    }
 }
