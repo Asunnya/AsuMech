@@ -2,8 +2,10 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Numerics;
+using AsuMech.Core.Game.Party;
 using AsuMech.Core.Native.Interfaces;
 using AsuMech.Core.SimObjects;
+using AsuMech.Core.UserActions;
 
 namespace AsuMech.Core.EnemyActions;
 
@@ -31,6 +33,9 @@ public static class EnemyActionEffects
         => VulnSpec.None.VulnerableTo(statusId, requiredMitigation, minStacks);
 
     public static VulnSpec ProtectedBy(ushort statusId) => VulnSpec.None.ProtectedBy(statusId);
+
+    // Lethal short of an invuln, whatever `vulns` say; a death names the tank's own.
+    public static IEnemyActionEffect LethalShortOfInvuln(VulnSpec? vulns = null) => new LethalShortOfInvulnEffect(vulns ?? VulnSpec.None);
 
     // Survivors only. delayToEffectResult as EnemyActionContext.AddStatus: retail does this for some
     // statuses (Damage Down, Sleep, Confused, HP Penalty, long resistance downs) and not others
@@ -118,6 +123,10 @@ public static class EnemyActionEffects
     // front of a wild charge).
     public static IEnemyActionEffect OnFront(int count, params IEnemyActionEffect[] effect)
         => new FilteredEffect(effect, (_, hits) => hits.Take(count));
+
+    // `effect` applied to everyone hit when they are fewer than `count`: a shared hit left short.
+    public static IEnemyActionEffect OnFewerThan(int count, params IEnemyActionEffect[] effect)
+        => new FilteredEffect(effect, (_, hits) => hits.Count < count ? hits : []);
 
     // `effect` applied to everyone hit behind the front `count`.
     public static IEnemyActionEffect OnBehindFront(int count, params IEnemyActionEffect[] effect)
@@ -252,4 +261,27 @@ internal sealed class KnockbackEffect(Func<EnemyActionContext, SimCharacter, (fl
                 ctx.Knockback(target, p.Distance, p.Speed, knockbackDelay, knockbackRow, ignoresKbi);
         }
     }
+}
+
+internal sealed class LethalShortOfInvulnEffect(VulnSpec spec) : IEnemyActionEffect
+{
+    private static readonly ushort[] Invulns = [.. Mitigation.ByStatusId.Where(m => m.Value.Damage >= 1f).Select(m => m.Key)];
+
+    public void Apply(EnemyActionContext ctx, IReadOnlyList<SimCharacter> hits)
+    {
+        foreach (var tank in hits)
+        {
+            var own = tank is ISimPartyMember member ? OwnInvuln((JobId)member.ClassJob) : null;
+            EnemyActionEffects.Damage(Invulns.OrderBy(id => id != own).Aggregate(spec, (s, id) => s.ProtectedBy(id)), Severity.Lethal).Apply(ctx, [tank]);
+        }
+    }
+
+    private static ushort? OwnInvuln(JobId job) => job switch
+    {
+        JobId.Paladin => 82,
+        JobId.Warrior => 409,
+        JobId.DarkKnight => 810,
+        JobId.Gunbreaker => 1836,
+        _ => null,
+    };
 }

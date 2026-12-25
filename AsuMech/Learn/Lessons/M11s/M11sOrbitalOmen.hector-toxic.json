@@ -22,15 +22,15 @@
         "time": 0.3,
         "line": 31
       },
-      "title": "Great Wall of Fire: tanks split",
+      "title": "Great Wall of Fire: tanks share the line",
       "cue": "Great Wall of Fire",
-      "rule": "A line tankbuster hits twice, once per tank. The party stays 6m south, behind the boss.",
+      "rule": "A line tankbuster hits twice and both tanks share each hit; one tank alone dies to it without an invuln. Only the tank in front gets Fire Resistance Down II. The party stays 6m south, behind the boss.",
       "roles": {
         "MainTank": {
-          "rule": "Stand 5m north, you take the first line."
+          "rule": "Stand 5m north, in front of the off tank."
         },
         "OffTank": {
-          "rule": "Wait north-east, out of the first line. You take the second one."
+          "rule": "Stand 7m north, right behind the main tank."
         }
       },
       "tolerance": 2,
@@ -42,12 +42,15 @@
         "time": 12.12,
         "line": 32
       },
-      "title": "Main tank leaves the wall",
+      "title": "Turn 45 degrees and swap",
       "cue": "The first line hits",
-      "rule": "The wall of fire on the first line explodes soon. The off tank holds still and takes the second line at north-east.",
+      "rule": "The wall of fire on the first line explodes soon. Both tanks turn 45 degrees clockwise to the north-east and swap places, because the front tank cannot take a second line in front.",
       "roles": {
         "MainTank": {
-          "rule": "Step aside to north-west: the line you stood in explodes soon, and the off tank takes the next one."
+          "rule": "Go north-east, behind the off tank: you carry Fire Resistance Down II, so you cannot be in front."
+        },
+        "OffTank": {
+          "rule": "Go north-east, 5m from the boss, in front of the main tank."
         }
       },
       "tolerance": 2,

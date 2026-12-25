@@ -62,6 +62,61 @@ public class M11sOrbitalOmenScenarioTests
 
     private static IEnumerable<int> Seeds() => Enumerable.Range(0, 40);
 
+    private static readonly Vector2 OutOfBothLines = new(-6f, 6f);
+
+    // The debuff goes to the front of each line alone, though both tanks share it.
+    [Test]
+    public void OnlyTheTankInFrontOfEachLineTakesTheDebuff()
+    {
+        var debuffed = new Dictionary<int, List<AsuMech.Core.Game.Party.PartyRole>>();
+        var run = ScenarioRun.Execute(typeof(Scenario), 0, 1, new ScenarioRunOptions
+        {
+            WriteArtifactsOnFailure = false,
+            Probe = p =>
+            {
+                for (var line = 0; line < Scenario.LineAt.Length; line++)
+                    if (p.Crossed(Scenario.LineAt[line] + 1f))
+                        debuffed[line] = new[] { MainTank, OffTank }.Where(r => p.Member(r)!.HasStatus(StatusId.FireResistanceDownII)).ToList();
+            },
+        });
+        Assert.That(run.Passed, run.ToString);
+        Assert.That(debuffed[0], Is.EqualTo(new[] { MainTank }));
+        Assert.That(debuffed[1], Is.EquivalentTo(new[] { MainTank, OffTank }));
+    }
+
+    [Test]
+    public void ALineTakenAloneKillsTheTank()
+        => Negative<Scenario>(OffTank)
+            .TeleportAt(Scenario.LineAt[0] - 0.5f, to: OutOfBothLines)
+            .ShouldKill(ActionId.GreatWallOfFireLine, MainTank);
+
+    [Test]
+    public void StayingInFrontForTheSecondLineKills()
+        => Negative<Scenario>(MainTank)
+            .TeleportAt(Scenario.LineAt[1] - 0.5f, to: new Vector2(2.5f, -2.5f))
+            .ShouldKill(ActionId.GreatWallOfFireLine, MainTank);
+
+    [Test]
+    public void AnInvulnTakesALineAlone()
+    {
+        var alive = false;
+        ScenarioRun.Execute(typeof(Scenario), 0, 1, new ScenarioRunOptions
+        {
+            WriteArtifactsOnFailure = false,
+            PlayerRole = OffTank,
+            Takeovers = [new Takeover(Scenario.LineAt[0] - 0.5f, OutOfBothLines)],
+            StopAt = Scenario.LineAt[0] + 2f,
+            Probe = p =>
+            {
+                if (p.Crossed(Scenario.LineAt[0] - 1f)) p.Member(MainTank)!.AddStatus(Superbolide, 10f);
+                if (p.Crossed(Scenario.LineAt[0] + 1.5f)) alive = p.Member(MainTank)!.IsAlive();
+            },
+        });
+        Assert.That(alive, Is.True);
+    }
+
+    private const ushort Superbolide = 1836;
+
     [Test]
     public void APlayerInTheFirstLineDies()
         => Negative<Scenario>(RegenHealer)
