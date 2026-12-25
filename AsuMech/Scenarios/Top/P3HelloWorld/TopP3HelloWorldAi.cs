@@ -107,7 +107,7 @@ public sealed class TopP3HelloWorldAi(TopP3HelloWorldAi.Layout layout) : IScenar
         foreach (var role in PerRole.All)
         {
             var spot = TopCompass.Point(3f, 180f + 45f * slot++);
-            ai.Move(106f + PromptMoveDelay, () => AiMove.Single(role, spot), jitter: 0.5f);
+            ai.Move(PartyRegroups + PromptMoveDelay, () => AiMove.Single(role, spot), jitter: 0.5f);
         }
     }
 
@@ -512,7 +512,7 @@ public sealed class TopP3HelloWorldAi(TopP3HelloWorldAi.Layout layout) : IScenar
     {
         foreach (var (role, walk) in walks.ToList())
         {
-            if (routes.GetValueOrDefault(role) != walk.Route || !Drives(role) || !IsAlive(role))
+            if (world.Events.Elapsed >= PartyRegroups || routes.GetValueOrDefault(role) != walk.Route || !Drives(role) || !IsAlive(role))
             {
                 walks.Remove(role);
                 continue;
@@ -712,6 +712,7 @@ public sealed class TopP3HelloWorldAi(TopP3HelloWorldAi.Layout layout) : IScenar
         return [TopCompass.Point(ring, start), .. Enumerable.Range(1, steps).Select(i => TopCompass.Point(ring, start + turn * i / steps)), TopCompass.Point(spot, bearing)];
     }
 
+    private const float PartyRegroups = 106f;
     private const float FirstRotsGoneOff = 38.2f;
     private const float TooFarToBreak = 5.5f;
 
