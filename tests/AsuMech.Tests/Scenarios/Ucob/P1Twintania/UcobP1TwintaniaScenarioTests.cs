@@ -11,8 +11,11 @@ namespace AsuMech.Tests;
 // Times are the scenario's absolute timeline; the player follows the strat until taken over.
 public class UcobP1TwintaniaScenarioTests
 {
-    private static void FirstTwisterOnTheCaster(UcobP1TwintaniaStateOverrides o)
-        => o.TwisterTargets = [[CasterDps, MainTank, RegenHealer, MeleeDpsA], [OffTank, ShieldHealer, MeleeDpsB, PhysRangedDps], [MainTank, OffTank, RegenHealer, CasterDps]];
+    private static void FirstTwisterOnTheCasterFireballOnMeleeA(UcobP1TwintaniaStateOverrides o)
+    {
+        o.TwisterTargets = [[CasterDps, MainTank, RegenHealer, MeleeDpsA], [OffTank, ShieldHealer, MeleeDpsB, PhysRangedDps], [MainTank, OffTank, RegenHealer, CasterDps]];
+        o.FireballTargets[0] = MeleeDpsA;
+    }
 
     private static void FirstHatchOnMeleeA(UcobP1TwintaniaStateOverrides o)
         => o.HatchTargets = [[MeleeDpsA], [MeleeDpsB], [MeleeDpsA, PhysRangedDps], [MeleeDpsB, CasterDps], [MeleeDpsA, PhysRangedDps]];
@@ -20,7 +23,7 @@ public class UcobP1TwintaniaScenarioTests
     [Test]
     public void SteppingBackOntoATwisterKillsEveryoneNearby()
         => Negative<UcobP1TwintaniaScenario>(CasterDps)
-            .Overrides<UcobP1TwintaniaStateOverrides>(FirstTwisterOnTheCaster)
+            .Overrides<UcobP1TwintaniaStateOverrides>(FirstTwisterOnTheCasterFireballOnMeleeA)
             .TeleportAt(13.7f, to: new Vector2(6.6f, -4f))
             .ShouldKill(ActionId.TwisterBlast, AllBut(MainTank, OffTank, ShieldHealer));
 
