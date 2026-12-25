@@ -37,4 +37,13 @@ internal static class BadConnections
         PeerHitchEvery: 5, PeerHitchMin: 0.1, PeerHitchMax: 0.25, UploadSwing: 0.3);
 
     public static readonly ConnectionProfile[] All = [HighFrameRateHost, SlowUpload, CongestedUpload, BadWifiPeer];
+
+    // A peer in Europe on a relay in the US east: a 150 ms round trip, and losses each holding up
+    // what follows them for a retransmit or two.
+    public static readonly ConnectionProfile TransatlanticPeer = new("peer across the Atlantic, 150 ms ping",
+        UploadRate: 1_250_000, SendBufferBytes: 64 * 1024, UploadLatency: 0.075,
+        UploadStallEvery: 6, UploadStallMin: 0.15, UploadStallMax: 0.5,
+        DownloadRate: 6_250_000, DownloadLatency: 0.075, DownloadJitter: 0.03,
+        DownloadStallEvery: 4, DownloadStallMin: 0.15, DownloadStallMax: 0.6,
+        PeerHitchEvery: 8, PeerHitchMin: 0.08, PeerHitchMax: 0.25);
 }
