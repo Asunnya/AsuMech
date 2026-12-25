@@ -33,8 +33,8 @@ public sealed class FruP4DarklitDragonsongJpAi : IScenarioAi<FruP4DarklitDragons
         seats = SeatFreePlayersBetweenTheTowers();
         afterWaterSwap = SwapFreeWaterWithItsPartnerWhenWatersShareASide();
         var ai = new AiManager(world);
-        ai.Move(2f, () => ByRole(Middle), arrivalTime: 6.6f);
-        ai.Move(6.65f, () => ByRole(OpeningSpread), arrivalTime: 8.8f);
+        ai.Move(2f, () => ByRole(StackBesideTheUsurper), arrivalTime: 6.6f);
+        ai.Move(6.65f, () => ByRole(Middle), arrivalTime: 8.8f);
         ai.Move(14.5f, () => ByRole(TankHealerNorthDpsSouthLineup), arrivalTime: 24.2f);
         ai.Move(24.2f, () => ByRole(role => Formation(role, seats)), arrivalTime: 28.2f);
         ai.Move(28.2f, () => ByRole(role => Formation(role, afterWaterSwap)), arrivalTime: TowersAt);
@@ -94,17 +94,9 @@ public sealed class FruP4DarklitDragonsongJpAi : IScenarioAi<FruP4DarklitDragons
 
     private static Vector3? Middle(PartyRole role) => FromSim((int)role % 2 * 0.3f, (int)role * 0.08f);
 
-    private static Vector3? OpeningSpread(PartyRole role) => role switch
-    {
-        PartyRole.MainTank => FromSim(16.4f, 10.1f),
-        PartyRole.OffTank => FromSim(10.1f, 16.4f),
-        PartyRole.RegenHealer => FromSim(10.1f, -16.4f),
-        PartyRole.ShieldHealer => FromSim(16.4f, -10.1f),
-        PartyRole.MeleeDpsA => FromSim(-16.4f, 10.1f),
-        PartyRole.MeleeDpsB => FromSim(-10.1f, 16.4f),
-        PartyRole.PhysRangedDps => FromSim(-10.1f, -16.4f),
-        _ => FromSim(-16.4f, -10.1f),
-    };
+    private Vector3? StackBesideTheUsurper(PartyRole role) => SouthWestOrNorthEastOnHerSide() + Middle(role)!.Value;
+
+    private Vector3 SouthWestOrNorthEastOnHerSide() => state.UsurperNorth ? new(6.9f, 0, -6.9f) : new(-6.9f, 0, 6.9f);
 
     private static Vector3? TankHealerNorthDpsSouthLineup(PartyRole role) => role switch
     {

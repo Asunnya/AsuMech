@@ -14,9 +14,9 @@
         "time": 2,
         "line": 34
       },
-      "title": "Stack in the middle",
+      "title": "Stack beside the Usurper",
       "cue": "The Usurper turns into her dragon form",
-      "rule": "Gather in the middle so every Akh Rhai puddle lands on the same spot.",
+      "rule": "The Usurper starts north or south of the middle. Stack on the diagonal beside her, about 10m out: south-east if she is south, north-west if she is north. Every Akh Rhai puddle then lands on that one spot.",
       "tolerance": 2.0,
       "skip": false
     },
@@ -26,9 +26,9 @@
         "time": 6.65,
         "line": 35
       },
-      "title": "Dodge Akh Rhai into your role quadrant",
+      "title": "Dodge Akh Rhai into the middle",
       "cue": "Akh Rhai puddles appear under the party",
-      "rule": "Leave the middle as the puddles drop and wait about 8 m out in your role's quadrant: healers north-west, tanks north-east, melee south-east, ranged south-west.",
+      "rule": "Run to the middle as soon as the puddles drop. They keep hitting the spot you left.",
       "tolerance": 2,
       "skip": false
     },

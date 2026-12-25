@@ -609,7 +609,8 @@ public sealed record FruP4CrystallizeTimeDragonPuddlesUpdateMessage(List<DragonP
 
 // The subset FruP4DarklitDragonsongAi reads, with the Somber Dance bait the host's strat picked.
 public sealed record FruP4DarklitDragonsongAiReplayStateMessage(
-    PartyRole[] LineupOrder, int TetherWaterIndex, int FreeWaterIndex, bool EastWing, PartyRole SomberTank, bool LightPartyAkhMorn = false) : MpMessage, IScenarioReplayStateMessage;
+    PartyRole[] LineupOrder, int TetherWaterIndex, int FreeWaterIndex, bool EastWing, PartyRole SomberTank, bool LightPartyAkhMorn = false,
+    bool UsurperNorth = false) : MpMessage, IScenarioReplayStateMessage;
 
 // The subset FruP5FulgentBladeAi reads: where the pocket is.
 public sealed record FruP5FulgentBladeAiReplayStateMessage(int PositionIndex, int RotationIndex, bool Mirrored) : MpMessage, IScenarioReplayStateMessage;

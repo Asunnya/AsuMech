@@ -31,8 +31,8 @@ public sealed class FruP4DarklitDragonsongAi(FruP4DarklitDragonsongAi.Layout lay
         afterWaterFlex = FlexFreeWaterOppositeTheTowerWater();
         somberTank = state.SomberTank ??= ChooseSomberTank();
         var ai = new AiManager(world);
-        ai.Move(2f, () => ByRole(Middle), arrivalTime: 6.6f);
-        ai.Move(6.65f, () => ByRole(OpeningSpread), arrivalTime: 8.8f);
+        ai.Move(2f, () => ByRole(StackForAkhRhai), arrivalTime: 6.6f);
+        ai.Move(6.65f, () => ByRole(DodgeAkhRhai), arrivalTime: 8.8f);
         ai.Move(14.5f, () => ByRole(role => layout.Lineup(role)), arrivalTime: 24.2f);
         ai.Move(24.2f, () => ByRole(role => Formation(role, seats)), arrivalTime: 28.2f);
         ai.Move(28.2f, () => ByRole(role => Formation(role, afterWaterFlex)), arrivalTime: TowersAt);
@@ -90,6 +90,13 @@ public sealed class FruP4DarklitDragonsongAi(FruP4DarklitDragonsongAi.Layout lay
 
     private static Vector3? Middle(PartyRole role) => FromSim((int)role % 2 * 0.3f, (int)role * 0.08f);
 
+    private Vector3? StackForAkhRhai(PartyRole role)
+        => layout.StacksBesideTheUsurper ? SouthEastOrNorthWestOnHerSide() + Middle(role)!.Value : Middle(role);
+
+    private Vector3 SouthEastOrNorthWestOnHerSide() => state.UsurperNorth ? new(-6.9f, 0, -6.9f) : new(6.9f, 0, 6.9f);
+
+    private Vector3? DodgeAkhRhai(PartyRole role) => layout.StacksBesideTheUsurper ? Middle(role) : OpeningSpread(role);
+
     private static Vector3? OpeningSpread(PartyRole role) => role switch
     {
         PartyRole.MainTank => FromSim(16.4f, 10.1f),
@@ -134,7 +141,8 @@ public sealed class FruP4DarklitDragonsongAi(FruP4DarklitDragonsongAi.Layout lay
         Func<IReadOnlyList<PartyRole>, PartyRole[]> Seats,
         Func<PartyRole, PartyRole[], float> FreeSpiritTakerEast,
         Vector3 NorthWaterStack,
-        Vector3 SouthWaterStack)
+        Vector3 SouthWaterStack,
+        bool StacksBesideTheUsurper)
     {
         internal const float S = 1f / 2.358f;
 
@@ -147,7 +155,8 @@ public sealed class FruP4DarklitDragonsongAi(FruP4DarklitDragonsongAi.Layout lay
             lineupOrder => lineupOrder.ToArray(),
             FreeSupportsOutsideOnTheirOwnSide,
             FromSim(17.3f, 15.5f),
-            FromSim(-17.3f, 15.5f));
+            FromSim(-17.3f, 15.5f),
+            StacksBesideTheUsurper: false);
 
         public static readonly Layout Lpdu = new(
             "EU · LPDU", "EU",
@@ -155,7 +164,8 @@ public sealed class FruP4DarklitDragonsongAi(FruP4DarklitDragonsongAi.Layout lay
             SeatHealerTetheredSouthAndFreeSupportsWestDpsEast,
             FreeSupportsWestDpsEast,
             new Vector3(7f, 0, -6f),
-            new Vector3(3f, 0, 10.5f));
+            new Vector3(3f, 0, 10.5f),
+            StacksBesideTheUsurper: true);
 
         internal static Vector3 FromSim(float north, float east) => new(east * S, 0, -north * S);
 

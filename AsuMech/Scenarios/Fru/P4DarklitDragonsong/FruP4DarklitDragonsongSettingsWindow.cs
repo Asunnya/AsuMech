@@ -30,6 +30,14 @@ public sealed class FruP4DarklitDragonsongSettingsWindow
                 if (ImGui.RadioButton($"{Shapes[i]}##dlchains", Overrides.Shape == i)) Overrides.Shape = i;
             }
 
+            var north = Overrides.UsurperNorth;
+            SettingsGrid.Row("Usurper starts:");
+            if (ImGui.RadioButton("Auto##dlusurper", north == null)) Overrides.UsurperNorth = null;
+            ImGui.SameLine();
+            if (ImGui.RadioButton("North##dlusurper", north == true)) Overrides.UsurperNorth = true;
+            ImGui.SameLine();
+            if (ImGui.RadioButton("South##dlusurper", north == false)) Overrides.UsurperNorth = false;
+
             var v = Overrides.EastWing;
             SettingsGrid.Row("Hallowed Wings:");
             if (ImGui.RadioButton("Auto##dlwing", v == null)) Overrides.EastWing = null;
@@ -97,6 +105,7 @@ public sealed class FruP4DarklitDragonsongSettingsWindow
     {
         Overrides.Shape = null;
         Overrides.EastWing = null;
+        Overrides.UsurperNorth = null;
         Overrides.SpiritTakerTarget = null;
         Overrides.LightPartyAkhMorn = false;
         Overrides.Chained.Mine = null;

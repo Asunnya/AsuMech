@@ -82,7 +82,7 @@ public sealed class FruP4DarklitDragonsongScenario : IMultiplayerReplayable
         world.Events.Add(14.8f, () => usurper?.Cast(ActionId.Unnamed, animationLock: 1.1f));
         world.Events.Add(14.8f, () => oracle?.Face(OracleCenterSpot));
         world.Events.Add(14.8f, () => oracle?.Cast(ActionId.OracleReposition, animationLock: 1.1f));
-        world.Events.Add(15.4f, () => usurper?.SetPosition(Vector3.Zero));
+        world.Events.Add(15.4f, () => usurper?.SetPosition(new Placement(Vector3.Zero, MathF.PI)));
         world.Events.Add(15.4f, () => wyrm?.SetPosition(Vector3.Zero));
         world.Events.Add(15.4f, () => oracle?.SetPosition(OracleCenterSpot));
         world.Events.Add(16f, () => oracle?.SetRotation(0f));
@@ -139,7 +139,7 @@ public sealed class FruP4DarklitDragonsongScenario : IMultiplayerReplayable
     // TODO: the Fragment's HP bar empties when it's hit; a spawned enemy's HP can't be set.
     private void SpawnActors()
     {
-        usurper = world.SpawnEnemy(FruP4Actors.Usurper(shown: true));
+        usurper = world.SpawnEnemy(FruP4Actors.Usurper(shown: true, north: state.UsurperNorth));
         oracle = world.SpawnEnemy(new EnemySpawnConfig(
             BNpcBaseId: BNpcBaseId.OracleP4,
             NameId: BNpcNameId.Oracle,
@@ -160,7 +160,7 @@ public sealed class FruP4DarklitDragonsongScenario : IMultiplayerReplayable
         NameId: BNpcNameId.GreatWyrm,
         Level: Level,
         EnemyList: EnemyListMode.Never,
-        Placement: FruP4Actors.UsurperSpawn with { Rotation = 1.99f }));
+        Placement: FruP4Actors.UsurperSpawn(state.UsurperNorth) with { Rotation = state.UsurperNorth ? 1.16f : 1.99f }));
 
 
     private void BattleTalk(SimEnemy? speaker, uint line, uint nameId)
@@ -337,13 +337,13 @@ public sealed class FruP4DarklitDragonsongScenario : IMultiplayerReplayable
 
     public MpMessage? BuildReplayStateMessage()
         => LastState is { SomberTank: { } somberTank } s
-            ? new FruP4DarklitDragonsongAiReplayStateMessage(s.LineupOrder.ToArray(), s.TetherWaterIndex, s.FreeWaterIndex, s.EastWing, somberTank, s.LightPartyAkhMorn)
+            ? new FruP4DarklitDragonsongAiReplayStateMessage(s.LineupOrder.ToArray(), s.TetherWaterIndex, s.FreeWaterIndex, s.EastWing, somberTank, s.LightPartyAkhMorn, s.UsurperNorth)
             : null;
 
     public object? StartReplay(MpMessage message, int aiIndex, PartyRole myRole, SimWorld replayWorld)
     {
         if (message is not FruP4DarklitDragonsongAiReplayStateMessage msg || aiIndex < 0 || aiIndex >= AiStrats.Count) return null;
-        var shadowState = FruP4DarklitDragonsongState.FromNetworkReplay(msg.LineupOrder, msg.TetherWaterIndex, msg.FreeWaterIndex, msg.EastWing, msg.SomberTank, msg.LightPartyAkhMorn);
+        var shadowState = FruP4DarklitDragonsongState.FromNetworkReplay(msg.LineupOrder, msg.TetherWaterIndex, msg.FreeWaterIndex, msg.EastWing, msg.SomberTank, msg.LightPartyAkhMorn, msg.UsurperNorth);
         if (shadowState == null) return null;
         ((IScenarioAi<FruP4DarklitDragonsongState>)AiStrats[aiIndex]).Run(shadowState, replayWorld);
         return shadowState;

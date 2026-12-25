@@ -116,4 +116,32 @@ public class FruP4DarklitDragonsongLayoutTests
         Assert.That(p.X, Is.LessThan(0), $"{role} at ({p.X:F1}, {p.Z:F1}) should be west");
         Assert.That(p.Z < 0, Is.EqualTo(north), $"{role} at ({p.X:F1}, {p.Z:F1}) should be {(north ? "north" : "south")}");
     }
+
+    // LPDU stacks south-east or north-west of the centre and JP south-west or north-east, on the
+    // Usurper's side; NA stays in the middle.
+    [TestCase("NA", true, 0f, 0f)]
+    [TestCase("NA", false, 0f, 0f)]
+    [TestCase("JP · Mana", true, 6.9f, -6.9f)]
+    [TestCase("JP · Mana", false, -6.9f, 6.9f)]
+    [TestCase("EU · LPDU", true, -6.9f, -6.9f)]
+    [TestCase("EU · LPDU", false, 6.9f, 6.9f)]
+    public void AkhRhaiIsBaitedInOneStackOnTheUsurpersSide(string strat, bool usurperNorth, float x, float z)
+    {
+        var index = new FruP4DarklitDragonsongScenario().AiStrats.Select((ai, i) => (ai, i)).Single(s => s.ai.Name == strat).i;
+        var run = ScenarioRun.Execute(typeof(FruP4DarklitDragonsongScenario), index, seed: 1, new ScenarioRunOptions
+        {
+            PlayerRole = MainTank,
+            Overrides = o => ((FruP4DarklitDragonsongStateOverrides)o).UsurperNorth = usurperNorth,
+            Probe = p =>
+            {
+                if (!p.Crossed(6.55f)) return;
+                Assert.Multiple(() =>
+                {
+                    foreach (var role in PerRole.All)
+                        Assert.That(Vector3.Distance(p.Member(role)!.Position, new Vector3(x, 0, z)), Is.LessThan(1.2f), $"{role}");
+                });
+            },
+        });
+        Assert.That(run.Passed, Is.True, run.ToString);
+    }
 }

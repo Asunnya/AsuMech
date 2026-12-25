@@ -9,18 +9,18 @@ namespace AsuMech.Scenarios.Fru;
 // P4's actors as retail spawns them, for each scenario P4 runs through.
 public static class FruP4Actors
 {
-    // South of centre, facing north.
-    public static readonly Placement UsurperSpawn = new(new Vector3(0, 0, 10), MathF.PI);
+    // Facing the centre, on the side across from where P3 ended.
+    public static Placement UsurperSpawn(bool north) => north ? new(new Vector3(0, 0, -10), 0f) : new(new Vector3(0, 0, 10), MathF.PI);
     public static readonly Vector3 FragmentPosition = new(0, 0, -16);
 
-    public static EnemySpawnConfig Usurper(bool shown) => new(
+    public static EnemySpawnConfig Usurper(bool shown, bool north = false) => new(
         BNpcBaseId: BNpcBaseId.UsurperP4,
         NameId: BNpcNameId.Usurper,
         Level: Level,
         Targetable: shown,
         EnemyList: EnemyListMode.Always,
         Visibility: shown ? SpawnVisibility.Visible : SpawnVisibility.HiddenUntilShown,
-        Placement: UsurperSpawn,
+        Placement: UsurperSpawn(north),
         InitialModeAttributeFlags: 0xFC,
         LayoutId: LayoutId.UsurperP4);
 
