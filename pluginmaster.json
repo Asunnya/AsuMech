@@ -6,7 +6,7 @@
         "Description": "Asunnya's fork of AnoMech: spawns fake party members and bosses client-side so you can practice raid mechanics without a full party. Everything from AnoMech, plus Savage (M9S to M11S), DSR, UCOB and UWU, and a Learn mode that guides you through each strat. Questions, strats and bug reports: https://discord.gg/y6kTkdaXjz",
         "Changelog": "0.6.1.10: Learn: about 180 lessons revised, with texts that say what to do and toolbox drawings that follow the raidplans step by step, and at half speed the bot walks at the fight's pace; new options: FRU P4 Akh Morn 4-4 light parties for every strat (LPDU is back to 7-1), UMAD Forsaken's last bait, TOP P5 Delta and Omega, and which platforms Act 3 left in M12S Curtain Call; closer to the real fight: M12S Curtain Call starts with the holes Act 3 left in the floor, both tanks share each M11S Great Wall of Fire line and swap for the second, and UCoB Nael's Hypernova puddles burn from 3.2 s; bots follow the raidplans in DSR P3 and P6 (NA), UWU Annihilation, UCoB Twintania, TOP P3 Hello World and P5, FRU Mirror, Mirror (LesBin), UMAD Forsaken and Trines, M9S Vamp Stomp, M10S second Double Alley-oop, M11S Arena Split, and M12S Mortal Slayer and Curtain Call; fixes: TEA P1 dolls turn on whoever hits them with \"Resolve your own actions\" off too, overlays that sort the party in FRU Crystallize Time work again, TOP Hello World no longer runs forever in multiplayer, and FC room furniture no longer leaves an invisible block in the arena.",
         "InternalName": "AsuMech",
-        "AssemblyVersion": "0.6.1.9",
+        "AssemblyVersion": "0.6.1.10",
         "RepoUrl": "https://github.com/Asunnya/AsuMech",
         "ApplicableVersion": "any",
         "Tags": [
@@ -18,11 +18,11 @@
         ],
         "DalamudApiLevel": 15,
         "IconUrl": "https://raw.githubusercontent.com/Asunnya/AsuMech/asunnya-release/images/icon6464.png",
-        "DownloadLinkInstall": "https://github.com/Asunnya/AsuMech/releases/download/v0.6.1.9/latest.zip",
-        "DownloadLinkTesting": "https://github.com/Asunnya/AsuMech/releases/download/v0.6.1.9/latest.zip",
-        "DownloadLinkUpdate": "https://github.com/Asunnya/AsuMech/releases/download/v0.6.1.9/latest.zip",
+        "DownloadLinkInstall": "https://github.com/Asunnya/AsuMech/releases/download/v0.6.1.10/latest.zip",
+        "DownloadLinkTesting": "https://github.com/Asunnya/AsuMech/releases/download/v0.6.1.10/latest.zip",
+        "DownloadLinkUpdate": "https://github.com/Asunnya/AsuMech/releases/download/v0.6.1.10/latest.zip",
         "IsHide": false,
         "IsTestingExclusive": false,
-        "LastUpdate": "1798059027"
+        "LastUpdate": "1798214988"
     }
 ]
