@@ -115,47 +115,14 @@ public sealed class M12sAct3Ai : IScenarioAi<M12sAct3State>
         return role.IsDps() ? OuterCornerOfYourPlatform(role) : IntercardinalSupportSpreads[role];
     }
 
-    private static readonly Vector2[] Crossings =
-    [
-        new(-7.5f, -7.5f), new(7.5f, -7.5f), new(7.5f, 7.5f), new(-7.5f, 7.5f),
-        new(-7.5f, 0f), new(7.5f, 0f), new(0f, 0f), new(0f, -7.5f), new(0f, 7.5f),
-    ];
-
-    private List<Vector2> RouteAroundTheHoles(Vector2 from, Vector2 to)
-    {
-        var nodes = new List<Vector2> { from };
-        nodes.AddRange(Crossings);
-        nodes.Add(to);
-        var distance = nodes.Select(_ => float.MaxValue).ToArray();
-        var previous = nodes.Select(_ => -1).ToArray();
-        var done = new bool[nodes.Count];
-        distance[0] = 0f;
-        for (var round = 0; round < nodes.Count; round++)
-        {
-            var current = Enumerable.Range(0, nodes.Count).Where(i => !done[i]).OrderBy(i => distance[i]).First();
-            if (distance[current] == float.MaxValue) break;
-            done[current] = true;
-            for (var next = 0; next < nodes.Count; next++)
-            {
-                if (done[next] || !StaysOnTheFloor(nodes[current], nodes[next])) continue;
-                var through = distance[current] + Vector2.Distance(nodes[current], nodes[next]);
-                if (through >= distance[next]) continue;
-                distance[next] = through;
-                previous[next] = current;
-            }
-        }
-        var path = new List<Vector2>();
-        for (var at = nodes.Count - 1; at > 0 && previous[at] >= 0; at = previous[at]) path.Insert(0, nodes[at]);
-        return path.Count > 0 ? path : [to];
-    }
-
     private void WalkToTheHeadBaits(AiManager ai)
     {
+        var floor = new M12sBrokenFloor(state.CardinalPlatforms);
         foreach (var role in Enum.GetValues<PartyRole>())
         {
             var from = PlatformSpot(role, state.CardinalPlatforms);
             var at = LeaveThePlatformAt;
-            foreach (var stop in RouteAroundTheHoles(from, HeadBaitSpot(role)))
+            foreach (var stop in floor.RouteAroundTheHoles(from, HeadBaitSpot(role)))
             {
                 var leg = stop;
                 var who = role;
@@ -165,23 +132,6 @@ public sealed class M12sAct3Ai : IScenarioAi<M12sAct3State>
             }
         }
     }
-
-    private const float FloorMargin = 0.5f;
-
-    private bool StaysOnTheFloor(Vector2 from, Vector2 to)
-    {
-        var steps = (int)MathF.Ceiling(Vector2.Distance(from, to) / 0.25f) + 1;
-        for (var i = 0; i <= steps; i++)
-        {
-            var p = Vector2.Lerp(from, to, (float)i / steps);
-            if (!FarFromTheHoles(p)) return false;
-        }
-        return true;
-    }
-
-    private bool FarFromTheHoles(Vector2 p)
-        => state.Holes.All(c => MathF.Abs(p.X - c.X) > M12sAct3State.PlatformHalf + FloorMargin || MathF.Abs(p.Y - c.Y) > M12sAct3State.PlatformHalf + FloorMargin)
-           && Act3Floor.IsFloor(state, Act3Floor.Stage.Whole, p);
 
     private static IAiMove Only(PartyRole who, Vector2 spot)
         => Everyone(role => role == who ? spot : null);

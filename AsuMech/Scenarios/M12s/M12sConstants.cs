@@ -388,6 +388,8 @@ public static class M12sConstants
         public const uint CardinalHoles = 0x00200010;
         public const uint IntercardinalPlatforms = 0x02000100;
         public const uint IntercardinalHoles = 0x08000400;
+        public const uint CardinalHolesMend = 0x00080004;
+        public const uint IntercardinalHolesMend = 0x10000004;
         public const byte DreamSlot = 0x01;
         public const byte MiddleFloorSlot = 0x20;
         public const byte FloorSlot = 0x21;

@@ -8,4 +8,6 @@ public sealed class M12sCurtainCallStateOverrides
     public bool? DragonEast { get; set; }
     // True: the blood vessels spare the north-west and south-east corners; false: north-east and south-west.
     public bool? NorthWestSafe { get; set; }
+    // The platforms Act 3 left standing; the other four squares are holes.
+    public bool? CardinalPlatforms { get; set; }
 }

@@ -11,7 +11,6 @@ public enum Growth { North, East, South, West }
 // Each growth points one way for one support and one DPS.
 public sealed class M12sAct3State
 {
-    public const float PlatformHalf = 5f;
     public const float ProjectionAcross = 30f;
     public const float ProjectionAlong = 20f;
 
@@ -56,15 +55,4 @@ public sealed class M12sAct3State
         Growth.South => new Vector2(0f, ProjectionAlong),
         _ => new Vector2(-ProjectionAcross, 0f),
     };
-
-    public IReadOnlyList<Vector2> Platforms => CardinalPlatforms
-        ? [new(0f, -10f), new(15f, 0f), new(0f, 10f), new(-15f, 0f)]
-        : [new(15f, -10f), new(15f, 10f), new(-15f, 10f), new(-15f, -10f)];
-
-    public IReadOnlyList<Vector2> Holes => CardinalPlatforms
-        ? [new(15f, -10f), new(15f, 10f), new(-15f, 10f), new(-15f, -10f)]
-        : [new(0f, -10f), new(15f, 0f), new(0f, 10f), new(-15f, 0f)];
-
-    public static bool OnSquare(IReadOnlyList<Vector2> squares, Vector2 p)
-        => squares.Any(c => MathF.Abs(p.X - c.X) <= PlatformHalf && MathF.Abs(p.Y - c.Y) <= PlatformHalf);
 }

@@ -15,6 +15,8 @@ public sealed class M12sCurtainCallState
     // The dragon head rises on the east (cleaving west) or the west (cleaving east).
     public bool DragonEast { get; }
     public bool NorthWestSafe { get; }
+    // Act 3 broke the floor before this: these platforms held, the other four squares are holes.
+    public bool CardinalPlatforms { get; }
     public IReadOnlyDictionary<PartyRole, PartyRole> ChainPartner { get; }
 
     public M12sCurtainCallState(Rng rng, M12sCurtainCallStateOverrides? overrides = null, PartyRole? player = null)
@@ -24,11 +26,13 @@ public sealed class M12sCurtainCallState
         var dragonEast = rng.NextBool();
         var northWest = rng.NextBool();
         var partners = rng.Shuffle(Dps).ToList();
+        var cardinalPlatforms = rng.NextBool();
         if (player is { } me && overrides.PlayerRotting is { } rotting)
             rottingSupports = rotting == !me.IsDps();
         RottingOnSupports = rottingSupports;
         DragonEast = overrides.DragonEast ?? dragonEast;
         NorthWestSafe = overrides.NorthWestSafe ?? northWest;
+        CardinalPlatforms = overrides.CardinalPlatforms ?? cardinalPlatforms;
         var pairs = new Dictionary<PartyRole, PartyRole>();
         for (var i = 0; i < Supports.Length; i++)
         {

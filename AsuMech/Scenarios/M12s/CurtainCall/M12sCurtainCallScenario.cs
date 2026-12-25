@@ -15,7 +15,8 @@ namespace AsuMech.Scenarios.M12s.CurtainCall;
 // Grotesquerie: Curtain Call, t=0 = P1 3:56. Five waves of puddles chase everyone while one role
 // carries Rotting Flesh (cured by standing in the dragon head's cleave, then spreads) and the other
 // Bursting Grotesquerie (spreads, outside the cleave); then each support is chained to a DPS and
-// both break the chain apart, before the blood vessels burst and Splattershed's raidwide.
+// both break the chain apart, before the blood vessels burst and Splattershed's raidwide. The holes
+// Act 3 left in the floor stay until just after the spreads.
 public sealed class M12sCurtainCallScenario : IScenario
 {
     public string Name => "Curtain Call";
@@ -38,6 +39,7 @@ public sealed class M12sCurtainCallScenario : IScenario
     public const float ConeHitsAt = 21.48f;
     public const float ChainMarkersAt = 21.59f;
     public const float BurstingSpreadsAt = 21.86f;
+    public const float FloorMendsAt = 21.93f;
     public const float BlobsShowAt = 23.87f;
     public const float HeadSinksAt = 24.74f;
     public const float ChainsAt = 26.59f;
@@ -67,11 +69,12 @@ public sealed class M12sCurtainCallScenario : IScenario
     private const float BlobPrimesBefore = 0.09f;
     private const float BlobLingers = 1.05f;
 
-    // The party zones in at the entrance, south of the stage; the edge kills once they have walked on.
-    private const float BoundaryAt = 3.5f;
+    // The party zones in at the entrance, south of the stage; the edge and the holes kill once they have walked on.
+    public const float BoundaryAt = 3.5f;
 
     private SimWorld world = null!;
     private M12sCurtainCallState state = null!;
+    private M12sBrokenFloor floor = null!;
     private SimEnemy? lindwurm;
     private SimEnemy? snakeHead;
     private readonly List<SimEventObject> blobs = [];
@@ -80,13 +83,15 @@ public sealed class M12sCurtainCallScenario : IScenario
     {
         world = worldParam;
         state = new M12sCurtainCallState(world.Rng, settingsWindow.Overrides, world.Party.PlayerRole);
+        floor = new M12sBrokenFloor(state.CardinalPlatforms) { Now = M12sBrokenFloor.Stage.Holes };
         blobs.Clear();
         if (selectedAi is { } idx && idx < AiStrats.Count)
             ((IScenarioAi<M12sCurtainCallState>)AiStrats[idx]).Run(state, world);
 
         world.Events.Add(0f, () => world.PlaceWaymarks(ToxicWaymarks));
         world.Events.Add(0f, SpawnActors);
-        world.Events.Add(BoundaryAt, () => world.EnforceArenaBoundary(M12sZone.Instance.Arena, "Fell off the stage"));
+        world.Events.Add(0.1f, () => world.Map.AddEffect(state.CardinalPlatforms ? MapEffect.CardinalHoles : MapEffect.IntercardinalHoles, MapEffect.ArenaSlot));
+        world.Events.Add(BoundaryAt, () => world.EnforceArenaBoundary(floor, "Fell off the stage"));
         world.Events.Add(CurtainCallCastAt, () => lindwurm?.Cast(ActionId.GrotesquerieCurtainCall, animationLock: 0.2f));
         world.Events.Add(BondsAt, () => { foreach (var m in AliveMembers()) m.AddStatus(StatusId.BondsOfFleshAlpha, BondsSeconds); });
         world.Events.Add(DebuffsAt, HandOutGrotesquerie);
@@ -99,6 +104,7 @@ public sealed class M12sCurtainCallScenario : IScenario
         world.Events.Add(ChainMarkersAt, () => { foreach (var m in AliveMembers()) m.AttachLockonVfx(LockonId.CellChain); });
         world.Events.Add(21.77f, () => lindwurm?.SetModelState(ModelState.Idle));
         world.Events.Add(BurstingSpreadsAt, BurstingSpreads);
+        world.Events.Add(FloorMendsAt, MendTheFloor);
         world.Events.Add(BlobsShowAt, () => AnimateBlobs(BlobShows, BlobShown));
         world.Events.Add(HeadSinksAt, () => snakeHead?.SetVisible(false));
         world.Events.Add(ChainsAt, ChainThePairs);
@@ -170,6 +176,12 @@ public sealed class M12sCurtainCallScenario : IScenario
     {
         foreach (var member in AliveMembers())
             Fire(Actions.PhagocyteSpotlight, new Placement(member.Position, 0f), member.Position);
+    }
+
+    private void MendTheFloor()
+    {
+        world.Map.AddEffect(state.CardinalPlatforms ? MapEffect.CardinalHolesMend : MapEffect.IntercardinalHolesMend, MapEffect.ArenaSlot);
+        floor.Now = M12sBrokenFloor.Stage.Whole;
     }
 
     private void SpawnBlobs()
