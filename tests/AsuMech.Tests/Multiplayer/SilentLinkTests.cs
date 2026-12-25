@@ -27,6 +27,8 @@ public class SilentLinkTests
     // A peer gives up on its host within two stale timeouts: the quiet connection, then a fresh
     // one the host never answers.
     private const double GoneWithin = 20;
+    // One that can't get any connection back: the quiet, then the time it keeps trying.
+    private const double OfflineWithin = 30;
 
     [Test]
     public void APeerWhoseDownloadsHangMidFightPlaysOn()
@@ -96,6 +98,32 @@ public class SilentLinkTests
                 Assert.That(learned.GetValueOrDefault(peer.Name, double.PositiveInfinity), Is.LessThanOrEqualTo(GoneWithin), $"seconds until {peer.Name} left");
                 Assert.That(peer.Game.World.Map.IsInInstance, Is.False, $"{peer.Name}'s client still in the fight");
             }
+        });
+    }
+
+    // The peer's own internet gone for good: nothing it dials ever answers.
+    [Test]
+    public void APeerThatStaysOfflineLeavesTheFight()
+    {
+        ISessionNetwork network = null!;
+        double hungAt = double.NaN, leftAt = double.NaN;
+        var run = MultiplayerRun.Play(Fight, 0, 1, Host, Peers, immortal: true, network: n => network = n, flush: OfflineWithin,
+            inputs: [(HangAt, 0, _ =>
+            {
+                hungAt = network.Now;
+                network.Schedule(1, network.Now, new DownloadsHang(ForGood, Outage: ForGood));
+            })],
+            beforeFrame: client =>
+            {
+                if (double.IsNaN(leftAt) && !double.IsNaN(hungAt) && client.Seat == Peers[0].Role && client.Multiplayer.SessionCode == null)
+                    leftAt = network.Now;
+            });
+        var offline = run.Peers.Single(p => p.Seat == Peers[0].Role);
+        Assert.Multiple(() =>
+        {
+            Assert.That(leftAt - hungAt, Is.LessThanOrEqualTo(OfflineWithin), "seconds until it left");
+            Assert.That(offline.Multiplayer.SessionEndReason, Is.EqualTo("Lost contact with the host."));
+            Assert.That(offline.Game.World.Map.IsInInstance, Is.False, "still in the fight");
         });
     }
 

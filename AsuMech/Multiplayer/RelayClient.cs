@@ -214,6 +214,8 @@ public sealed class RelayClient(string peerSecret) : IRelayConnection
     // handshake timeout, and a port that silently drops packets holds it until the OS gives up.
     // Far above a normal connect, and leaves most of MultiplayerManager's 15 s join deadline.
     internal TimeSpan FallbackAfter { get; init; } = TimeSpan.FromSeconds(5);
+    // The last candidate's: without one, a path that drops packets holds up every later retry.
+    internal TimeSpan GiveUpAfter { get; init; } = TimeSpan.FromSeconds(10);
 
     private async Task<string?> ConnectCoreAsync(string relayUrl, string path, string? accessToken)
     {
@@ -248,10 +250,11 @@ public sealed class RelayClient(string peerSecret) : IRelayConnection
             var uri = candidates[i];
             IsEncrypted = uri.Scheme == "wss";
             var fallbackLeft = i < candidates.Count - 1;
+            var cap = fallbackLeft ? FallbackAfter : GiveUpAfter;
             try
             {
                 using var attempt = CancellationTokenSource.CreateLinkedTokenSource(cts.Token);
-                if (fallbackLeft) attempt.CancelAfter(FallbackAfter);
+                attempt.CancelAfter(cap);
                 await socket.ConnectAsync(uri, WebSocketHttp, attempt.Token).ConfigureAwait(false);
                 DiagnosticLog.Info($"[RelayClient] Connected to {uri}.");
                 if (i > 0)
@@ -270,9 +273,9 @@ public sealed class RelayClient(string peerSecret) : IRelayConnection
                     lastFailure = new RelayPasswordRejectedException(relayUrl);
                     break;
                 }
-                // Only the fallback cap cancels while this client is still alive.
+                // Only the cap cancels while this client is still alive.
                 lastFailure = e is OperationCanceledException && !cts.IsCancellationRequested
-                    ? new TimeoutException($"No answer within {FallbackAfter.TotalSeconds:0.#}s.")
+                    ? new TimeoutException($"No answer within {cap.TotalSeconds:0.#}s.")
                     : e;
                 DiagnosticLog.Info($"[RelayClient] {uri} failed: {lastFailure.Message}"
                     + (fallbackLeft ? " -- trying the next candidate." : ""));

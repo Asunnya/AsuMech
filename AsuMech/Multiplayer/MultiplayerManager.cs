@@ -84,6 +84,8 @@ public sealed partial class MultiplayerManager : IDisposable
     // ---- Connection-quality tracking (runs in the lobby too) ---------------
     private const float PingIntervalSeconds = 2f;
     private const long PeerStaleTimeoutMs = 8000;
+    // A peer whose quiet link can't be replaced for this long is offline, not on a bad path.
+    private const long QuietLinkGiveUpMs = 20_000;
     // Catches a mistyped/nonexistent code; the relay has no "session not found" at the
     // transport level. Counted from our first Hello: connecting can take longer, e.g. a bare
     // address dials wss:// before falling back to ws://.

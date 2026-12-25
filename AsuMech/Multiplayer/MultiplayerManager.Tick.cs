@@ -181,8 +181,25 @@ public sealed partial class MultiplayerManager
             LobbyChanged?.Invoke();
         }
 
+        if (replacingQuietLink && disconnectedSinceMs is { } quietSince && NowMs - quietSince > QuietLinkGiveUpMs)
+        {
+            LeaveLostHost();
+            return;
+        }
+
         if (relay is { IsConnected: true } && !TickLink(deltaSeconds)) return;
         TickRun(deltaSeconds);
+    }
+
+    // IsInInstance rather than running: the deferred zone entry may not have happened yet, and
+    // Leave() assumes it has.
+    private void LeaveLostHost()
+    {
+        DiagnosticLog.Warn($"[Multiplayer] Lost contact with the host (no message in {SecondsSinceHostMessage:F1}s) -- leaving.");
+        if (running && Plugin.Game.World.Map.IsInInstance) LeavePeerStay();
+        LeaveSession();
+        SessionEndReason = LostHostReason;
+        LobbyChanged?.Invoke();
     }
 
     // What needs the link up: the Hello until it's answered, the ping cycle and the liveness it
@@ -234,13 +251,8 @@ public sealed partial class MultiplayerManager
         else if (IsHostStale)
         {
             // A fresh connection the host never answered: it vanished without a SessionEnded
-            // (crash, hard drop). IsInInstance rather than running: the deferred zone entry may
-            // not have happened yet, and Leave() assumes it has.
-            DiagnosticLog.Warn($"[Multiplayer] Lost contact with the host (no message in {SecondsSinceHostMessage:F1}s, threshold {PeerStaleTimeoutMs / 1000}s) -- leaving.");
-            if (running && Plugin.Game.World.Map.IsInInstance) LeavePeerStay();
-            LeaveSession();
-            SessionEndReason = LostHostReason;
-            LobbyChanged?.Invoke();
+            // (crash, hard drop).
+            LeaveLostHost();
             return false;
         }
 
