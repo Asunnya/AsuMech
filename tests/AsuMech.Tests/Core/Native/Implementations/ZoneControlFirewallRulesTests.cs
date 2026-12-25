@@ -194,7 +194,7 @@ public class ZoneControlFirewallRulesTests
             CallersMustBeIn("AsuMech.Configuration::set_ZoneUpOpcode", true, updater, forgetter),
             CallersMustBeIn("AsuMech.Configuration::set_ZoneFirewallGameVersion", true, updater, keeper, forgetter),
             CallersMustBeIn("AsuMech.Configuration::set_ZoneFirewallOpcodesFrom", true, updater, keeper, forgetter),
-            CallersMustBeIn("AsuMech.Configuration::set_SafeMode", false, "AsuMech.Windows.ConfigWindow::DrawContent"),
+            CallersMustBeIn("AsuMech.Configuration::set_SafeMode", false, "AsuMech.Windows.ConfigWindow::DrawSafeMode"),
         }.SelectMany(x => x));
     }
 

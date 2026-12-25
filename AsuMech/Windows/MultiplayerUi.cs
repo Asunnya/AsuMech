@@ -167,7 +167,7 @@ internal sealed class MultiplayerUi
         }
         else ImGui.TextColored(WarnColor, "No address set");
         ImGui.SameLine();
-        if (ImGui.Button("Change...")) plugin.OpenSettings();
+        if (ImGui.Button("Change...")) plugin.OpenSettings(SettingsPage.Multiplayer);
         if (ImGui.IsItemHovered()) ImGui.SetTooltip("Choose the server in Settings.");
         ImGui.SetCursorPosX(detailX);
         if (group is not null) DrawHostTarget(group);

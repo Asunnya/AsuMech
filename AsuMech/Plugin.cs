@@ -504,8 +504,9 @@ public sealed class Plugin : IAsyncDalamudPlugin
         MainUi.IsOpen = wasOpen;
     }
 
-    public void OpenSettings()
+    public void OpenSettings(SettingsPage page)
     {
+        ConfigWindow.Page = page;
         ConfigWindow.IsOpen = true;
         ConfigWindow.BringToFront();
     }
