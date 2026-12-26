@@ -73,6 +73,7 @@ public sealed class FruP4UsurperAndOracleState
         public int FreeWaterIndex { get; }
         public PartyRole SpiritTakerTarget { get; }
         public bool EastWing { get; }
+        public bool LightPartyAkhMorn { get; }
 
         public DarklitDragonsongRolls(Rng rng, PartyRole playerRole, FruP4UsurperAndOracleStateOverrides overrides)
         {
@@ -84,6 +85,7 @@ public sealed class FruP4UsurperAndOracleState
             var freeWaterIndex = overrides.FreeWaterIndex ?? rng.Next(4);
             SpiritTakerTarget = overrides.SpiritTakerTarget ?? rng.NextRole();
             EastWing = overrides.EastWing ?? rng.NextBool();
+            LightPartyAkhMorn = overrides.LightPartyAkhMorn;
 
             var rolled = Loop(tank, healer, dps[0], dps[1], shape).Lineup;
             var deal = new Deal(tank, healer, dps[0], dps[1], rolled[tetherWaterIndex], rolled[4 + freeWaterIndex]);
@@ -153,7 +155,7 @@ public sealed class FruP4UsurperAndOracleState
         public PartyRole? SomberTank { get; set; }
 
         // A peer's shadow of the host's roll (see IMultiplayerReplayable): only what the Ai reads.
-        private DarklitDragonsongRolls(IReadOnlyList<PartyRole> lineupOrder, int tetherWaterIndex, int freeWaterIndex, bool eastWing, PartyRole somberTank)
+        private DarklitDragonsongRolls(IReadOnlyList<PartyRole> lineupOrder, int tetherWaterIndex, int freeWaterIndex, bool eastWing, PartyRole somberTank, bool lightPartyAkhMorn)
         {
             links = [];
             LineupOrder = lineupOrder;
@@ -161,13 +163,14 @@ public sealed class FruP4UsurperAndOracleState
             FreeWaterIndex = freeWaterIndex;
             EastWing = eastWing;
             SomberTank = somberTank;
+            LightPartyAkhMorn = lightPartyAkhMorn;
         }
 
         public static DarklitDragonsongRolls? FromNetworkReplay(IReadOnlyList<PartyRole>? lineupOrder, int tetherWaterIndex, int freeWaterIndex,
-            bool eastWing, PartyRole somberTank)
+            bool eastWing, PartyRole somberTank, bool lightPartyAkhMorn = false)
             => lineupOrder is { Count: 8 } && lineupOrder.All(Enum.IsDefined) && lineupOrder.Distinct().Count() == 8
                && tetherWaterIndex is >= 0 and < 4 && freeWaterIndex is >= 0 and < 4 && somberTank.IsTank()
-                ? new(lineupOrder.ToList(), tetherWaterIndex, freeWaterIndex, eastWing, somberTank)
+                ? new(lineupOrder.ToList(), tetherWaterIndex, freeWaterIndex, eastWing, somberTank, lightPartyAkhMorn)
                 : null;
 
         public PartyRole TetherWater => LineupOrder[TetherWaterIndex];
@@ -206,6 +209,7 @@ public sealed class FruP4UsurperAndOracleState
 
         public bool SlowNorthwest { get; }
         public CrystallizeCorner Corner { get; }
+        public bool LightPartyAkhMorn { get; }
         public IReadOnlyList<PartyRole> Quietus { get; }
         public PartyRole SpiritTakerTarget { get; }
 
@@ -223,20 +227,23 @@ public sealed class FruP4UsurperAndOracleState
             if (overrides.Corner is { } corner) Corner = corner;
             Quietus = overrides.Quietus ?? rng.Shuffle(Enum.GetValues<PartyRole>()).Take(3).ToList();
             SpiritTakerTarget = overrides.CrystallizeSpiritTakerTarget ?? rng.NextRole();
+            LightPartyAkhMorn = overrides.LightPartyAkhMorn;
         }
 
         // A peer's shadow of the host's roll (see IMultiplayerReplayable): only what the Ai reads. The
         // puddles follow as the host's heads drop them.
-        private CrystallizeTimeRolls(IReadOnlyList<CrystallizeDebuff> debuffs, bool slowNorthwest, CrystallizeCorner corner)
+        private CrystallizeTimeRolls(IReadOnlyList<CrystallizeDebuff> debuffs, bool slowNorthwest, CrystallizeCorner corner, bool lightPartyAkhMorn)
         {
             foreach (var role in Enum.GetValues<PartyRole>()) this.debuffs[role] = debuffs[(int)role];
             SlowNorthwest = slowNorthwest;
             Corner = corner;
+            LightPartyAkhMorn = lightPartyAkhMorn;
             Quietus = [];
         }
 
-        public static CrystallizeTimeRolls? FromNetworkReplay(IReadOnlyList<CrystallizeDebuff>? debuffs, bool slowNorthwest, CrystallizeCorner corner)
-            => debuffs != null && debuffs.Order().SequenceEqual(Dealt) && Enum.IsDefined(corner) ? new(debuffs, slowNorthwest, corner) : null;
+        public static CrystallizeTimeRolls? FromNetworkReplay(IReadOnlyList<CrystallizeDebuff>? debuffs, bool slowNorthwest, CrystallizeCorner corner,
+            bool lightPartyAkhMorn = false)
+            => debuffs != null && debuffs.Order().SequenceEqual(Dealt) && Enum.IsDefined(corner) ? new(debuffs, slowNorthwest, corner, lightPartyAkhMorn) : null;
 
         public CrystallizeDebuff Debuff(PartyRole role) => debuffs[role];
         public IEnumerable<PartyRole> Holders(CrystallizeDebuff debuff) => debuffs.Where(d => d.Value == debuff).Select(d => d.Key);

@@ -30,6 +30,7 @@ public class FruReplayStateTests
                  CrystallizeDebuff.RedAero, CrystallizeDebuff.BlueEruption, CrystallizeDebuff.RedIce, CrystallizeDebuff.BlueDarkness],
                 true, CrystallizeCorner.SE)?.Debuff(PartyRole.MainTank), Is.EqualTo(CrystallizeDebuff.BlueWater));
             Assert.That(FruP4UsurperAndOracleState.DarklitDragonsongRolls.FromNetworkReplay(Roles, 1, 2, true, PartyRole.OffTank)?.SomberTank, Is.EqualTo(PartyRole.OffTank));
+            Assert.That(FruP4UsurperAndOracleState.DarklitDragonsongRolls.FromNetworkReplay(Roles, 1, 2, true, PartyRole.OffTank, lightPartyAkhMorn: true)?.LightPartyAkhMorn, Is.True);
             Assert.That(FruP5PandoraState.FulgentBladeRolls.FromNetworkReplay(0, 3, 1, true), Is.Not.Null);
             Assert.That(FruP5PandoraState.ParadiseRegainedRolls.FromNetworkReplay(0, 2, true), Is.Not.Null);
             Assert.That(FruP1FatebreakerState.UtopianSkyRolls.FromNetworkReplay(true, false, 1, [4, 2, 7])?.ActiveImages, Is.EqualTo(new[] { 4, 2, 7 }));

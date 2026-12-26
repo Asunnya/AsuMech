@@ -24,8 +24,19 @@ public sealed class FruP4UsurperAndOracleSettingsWindow
     {
         if (Overrides.Practice == FruP4Practice.Materialization) return;
         if (ImGui.Button("Auto")) ResetAll();
+        DrawAkhMorn();
         if (Plays(FruP4Practice.DarklitDragonsong)) DrawDarklitDragonsong();
         if (Plays(FruP4Practice.CrystallizeTime)) DrawCrystallizeTime();
+    }
+
+    private void DrawAkhMorn()
+    {
+        if (!SettingsGrid.Begin("##frup4phase")) return;
+        SettingsGrid.Row("Akh Morn:");
+        if (ImGui.RadioButton("7-1, one tank alone##p4morn", !Overrides.LightPartyAkhMorn)) Overrides.LightPartyAkhMorn = false;
+        ImGui.SameLine();
+        if (ImGui.RadioButton("4-4, light parties##p4morn", Overrides.LightPartyAkhMorn)) Overrides.LightPartyAkhMorn = true;
+        SettingsGrid.End();
     }
 
     public void DrawPerPlayer()
@@ -154,6 +165,7 @@ public sealed class FruP4UsurperAndOracleSettingsWindow
     // Solo's own picks only: a host's seat assignments are kept apart.
     private void ResetAll()
     {
+        Overrides.LightPartyAkhMorn = false;
         Overrides.Shape = null;
         Overrides.EastWing = null;
         Overrides.SpiritTakerTarget = null;

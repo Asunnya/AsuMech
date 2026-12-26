@@ -14,6 +14,9 @@ public sealed class FruP4UsurperAndOracleStateOverrides
 {
     public FruP4Practice Practice { get; set; }
 
+    // Both Akh Morns 4-4 by light party instead of one tank alone.
+    public bool LightPartyAkhMorn { get; set; }
+
     // -- Darklit Dragonsong --
     public bool? EastWing { get; set; }
     public PartyRole? ChainedTank { get; set; }
