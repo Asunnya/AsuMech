@@ -174,7 +174,10 @@ public class UcobP2NaelAi : IScenarioAi<UcobP2NaelState>
         ai.Move(OffTankWalksBack, () => AiMove.Create(Cluster(Vector2.Zero, everyone)).NaturalOrder(), jitter: 0f, sprint: true);
     }
 
-    private float OffTankWalksBack => After + (Bait(2) == OffTank ? Scenario.DivebombQuoteSecondMove(state.DivebombQuote) : NaelAndTheLastDragonHaveDived);
+    private float OffTankWalksBack
+        => After + (Bait(2) == OffTank || state.DivebombQuote.Second != NaelMove.DalamudDive
+            ? Scenario.DivebombQuoteSecondMove(state.DivebombQuote)
+            : NaelAndTheLastDragonHaveDived);
 
     private float NaelAndTheLastDragonHaveDived
         => MathF.Max(Scenario.DivebombQuoteSecondMove(state.DivebombQuote), Scenario.DivebombLocks[^1] + Scenario.CauterizeCastSeconds);

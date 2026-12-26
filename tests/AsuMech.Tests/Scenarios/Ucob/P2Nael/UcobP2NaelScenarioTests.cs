@@ -521,6 +521,22 @@ public class UcobP2NaelScenarioTests
             .Seed(layout)
             .ShouldKillNoOneElse();
 
+    // The stack comes out to meet the last bait, so everyone has to leave its dragons' path after the beam.
+    [Test]
+    public void TheStackOnTheLastBaitClears([Range(0, 55)] int layout, [Values] DivebombBaits baits)
+        => Negative<UcobP2NaelScenario>(PhysRangedDps)
+            .Overrides<UcobP2NaelStateOverrides>(o =>
+            {
+                o.Push = NaelPush.DivebombsOnly;
+                o.DivebombBaits = baits;
+                o.DragonSlots = EveryDragonLayout[layout];
+                o.DivebombPicks[2] = ShieldHealer;
+                o.DivebombStackTarget = ShieldHealer;
+                o.DivebombQuote = 1;
+            })
+            .Seed(layout)
+            .ShouldKillNoOneElse();
+
     [Test]
     public void StandingNearTheOffTankForNaelsDiveKills()
         => Negative<UcobP2NaelScenario>(OffTank)
