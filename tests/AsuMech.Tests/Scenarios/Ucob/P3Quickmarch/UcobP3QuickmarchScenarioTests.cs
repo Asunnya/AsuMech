@@ -2,6 +2,7 @@ using System.Linq;
 using System.Numerics;
 using AsuMech.Core.SimObjects;
 using AsuMech.Core.Game.Party;
+using AsuMech.Core.Native.Interfaces;
 using AsuMech.Scenarios;
 using AsuMech.Scenarios.Ucob.P3Quickmarch;
 using static AsuMech.Core.Game.Party.PartyRole;
@@ -81,6 +82,20 @@ public class UcobP3QuickmarchScenarioTests
             .ShouldKillNoOneElse();
         Assert.That(failure, Is.Null);
     }
+
+    [Test]
+    public void BahamutHimselfCastsOneTempestWingOnBothTanks()
+    {
+        FromTheNorth(OffTank).ShouldKillNoOneElse();
+        var casts = ((FakeBattleCharas)Natives.BattleCharas).Timeline.Rows
+            .Where(r => r["kind"] == "ability" && r["id"] == ActionId.TempestWing.ToString()).ToList();
+        Assert.That(casts, Has.Count.EqualTo(1));
+        Assert.That(casts[0]["targets"].Split(' '), Has.Length.EqualTo(2));
+        Assert.That(BNpcBaseOf(casts[0]["actor"]), Is.EqualTo(BNpcBaseId.BahamutPrime.ToString()));
+    }
+
+    private static string BNpcBaseOf(string actor)
+        => ((FakeBattleCharas)Natives.BattleCharas).Timeline.Rows.Last(r => r["kind"] == "spawn" && r["actor"] == actor)["id"];
 
     [Test]
     public void AnOffTankWhoStaysAwayLeavesItsTetherOnSomeoneElse()

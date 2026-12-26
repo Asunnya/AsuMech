@@ -298,10 +298,10 @@ public sealed class UcobP3QuickmarchScenario : IMultiplayerReplayable
     private void CastTempestWing()
     {
         var holders = tempestWing.Release();
+        if (holders.Count > 0) bahamut?.Cast(Actions.TempestWing(holders));
         for (var i = 0; i < holders.Count && i < TempestWingBlasts.Length; i++)
         {
             var holder = holders[i];
-            bahamut?.CastFromHelper(Actions.TempestWing, holder);
             world.Events.Add(TempestWingBlasts[i] - TempestWing, () =>
             {
                 if (holder.IsAlive()) bahamut?.CastFromHelper(Actions.TempestWingBlast, holder, at: new Placement(holder.Position, 0f));

@@ -1,6 +1,8 @@
 using System;
+using System.Collections.Generic;
 using AsuMech.Core.EnemyActions;
 using AsuMech.Core.Native.Interfaces;
+using AsuMech.Core.SimObjects;
 using static AsuMech.Core.EnemyActions.Distribution;
 using static AsuMech.Core.EnemyActions.EnemyActionEffects;
 using static AsuMech.Core.EnemyActions.Severity;
@@ -219,9 +221,11 @@ public static class UcobActions
         DeathExplanation = "hit by two Earth Shakers (point yours away from everyone)",
     };
 
-    public static readonly EnemyAction TempestWing = new(ActionId.TempestWing)
+    // One cast from Bahamut's own body for every tether: an unseen helper can't play its animation.
+    public static EnemyAction TempestWing(IReadOnlyList<SimCharacter> holders) => new(ActionId.TempestWing)
     {
-        Area = new() { CastTypeOverride = CastType.SingleTarget },
+        Cast = new() { AnimationLock = 2.1f },
+        Area = new() { CastTypeOverride = CastType.Circle, AdjustTargets = (_, _) => holders },
         Effects = [Damage(TankBuster)],
         Timing = new() { DamageDelay = 0.4f },
     };
