@@ -7,6 +7,10 @@
       "url": "https://docs.google.com/presentation/d/1ncHCSP8NUA_XlrdiRYVmHUgtuMiT_g0q_TpISp6KbyI/edit?usp=sharing"
     },
     {
+      "label": "Materia Raiding Ultimate Relativity raidplan (the waves match; who goes west or east follows another priority)",
+      "url": "https://raidplan.io/plan/oYnDQe4ZbVaoxA5r"
+    },
+    {
       "label": "NAUR LesBin - Sextuple Apocalypse - G1 Adjust Static Spreads, Multi-Swap | Safespot Color Apoc version",
       "url": "https://raidplan.io/plan/gU44027CtpmKs-sC"
     }
@@ -32,7 +36,7 @@
       },
       "title": "10s fires spread out",
       "cue": "Gaia casts Speed: yellow and purple tethers on the hourglasses",
-      "rule": "North is relative: the plain hourglass between the two yellow-tethered ones, with the purple ones east and west. With a 10s Dark Fire, run out past your hourglass (support north, DPS south-west and south-east, R2 > R1 > M1 > M2 taking south-west); everyone else, Dark Blizzard included, stays stacked in the middle for Unholy Darkness.",
+      "rule": "North is relative: the plain hourglass between the two yellow-tethered ones, with the purple ones east and west. With a 10s Dark Fire, run out past your hourglass (support north, DPS south-west and south-east, R2 > R1 > M1 > M2 taking south-west); everyone else, Dark Blizzard included, stays stacked in the middle for Unholy Darkness. The drawing uses another priority for west and east.",
       "tolerance": 2.5,
       "skip": false
     },
@@ -174,7 +178,7 @@
       },
       "title": "Swap for matching Dark Water timers",
       "cue": "Dark Water timers appear",
-      "rule": "Compare timers inside your group (no water counts as a timer too). If two supports share one, the first of them in MT \u003E OT \u003E H1 \u003E H2 order trades spots with the first DPS (M1 \u003E M2 \u003E R1 \u003E R2) of the DPS pair that also match; with two pairs each, the shorter timers swap together.",
+      "rule": "Compare timers inside your group (no water counts as a timer too). If two supports share one, the first of them in MT > OT > H1 > H2 order trades spots with the first DPS (M1 > M2 > R1 > R2) of the DPS pair that also match; with two pairs each, the shorter timers swap together.",
       "tolerance": 2.5,
       "skip": false
     },
@@ -222,7 +226,7 @@
       },
       "title": "Static spreads for Dark Eruption",
       "cue": "The Apocalypse lights start turning",
-      "rule": "Read the first lit spoke and which way the lights turn, then spread on the line they reach fourth: supports on its west end (north end if it runs north-south), DPS on the other. Healers and ranged at the wall, tanks and melee halfway, the second of them one spoke back toward the first lights.",
+      "rule": "Find the first pair of lights and go one direction from them against the way they turn: that line is safe. Supports take its west end (north if it runs north-south), DPS the other. Healers and ranged stand at the wall a little either side of it, H1 and R1 clockwise. The two halfway out split between the safe line and the next direction, again against the turn: MT and M1 take the clockwise one of the two.",
       "tolerance": 2.5,
       "skip": false
     },
@@ -258,7 +262,7 @@
       },
       "title": "OT baits Darkest Dance",
       "cue": "Darkest Dance cast starts",
-      "rule": "OT: head out on the line one spoke back from the stack line, on your group\u0027s end, ready to be the farthest player.",
+      "rule": "OT: head out on your group's end, one direction further against the lights' turn than the safe line, ready to be the farthest player.",
       "tolerance": 2.5,
       "skip": false
     },
@@ -294,7 +298,7 @@
       },
       "title": "Stack against Gaia",
       "cue": "Darkest Dance hits the OT",
-      "rule": "Gaia lands next to the OT: everyone runs to her and stacks tight on her centre side, supports and DPS slightly apart.",
+      "rule": "Gaia lands next to the OT: everyone runs to her and stacks tight on her centre side, supports a step left and DPS a step right as you face her, so the knockback sends each group its own way.",
       "tolerance": 2.5,
       "skip": false
     },
@@ -304,9 +308,9 @@
         "time": 163.09,
         "line": 299
       },
-      "title": "Split for the last Dark Water",
-      "cue": "Darkest Dance knockback cast starts",
-      "rule": "Spread into your two groups either side of Gaia, about 4 m apart on her centre side, ready for the knockback and the last Dark Water stacks.",
+      "title": "Back in for the last Dark Water",
+      "cue": "Darkest Dance knocks everyone back",
+      "rule": "Run back to Gaia after the knockback and stack in your two groups on her centre side, 4 m either side of her: facing her, supports left and DPS right, counting any swap.",
       "tolerance": 2.5,
       "skip": false
     }
