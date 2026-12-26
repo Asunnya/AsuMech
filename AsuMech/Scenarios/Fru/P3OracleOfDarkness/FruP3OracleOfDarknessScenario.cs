@@ -161,6 +161,7 @@ public sealed class FruP3OracleOfDarknessScenario : ISectionedScenario, IMultipl
         At(34.9f, ThePartyIsHealedUp);
 
         // Ultimate Relativity.
+        if (state.Practice == FruP3Practice.UltimateRelativity) At(Practiced.Start, SpawnOracleOnTheCentre);
         At(34.94f, StopTime);
         At(34.94f, () => BattleTalk(0xC, BNpcNameId.Oracle, oracle));
         At(CastAt, () => oracle?.Cast(Actions.UltimateRelativity));
@@ -198,7 +199,10 @@ public sealed class FruP3OracleOfDarknessScenario : ISectionedScenario, IMultipl
         // Apocalypse.
         if (state.Practice == FruP3Practice.Apocalypse)
         {
-            At(Practiced.Start, PickUpAtApocalypse);
+            At(Practiced.Start, SpawnOracleOnTheCentre);
+            At(Practiced.Start, () => oracle?.SetTarget(Tank(), follow: false));
+            // Held until Black Halo is out: a tank who starts the tab at the edge would otherwise pull her
+            // across the party.
             At(109.12f, Release);
         }
         At(BlackHaloAt, BlackHalo);
@@ -579,22 +583,16 @@ public sealed class FruP3OracleOfDarknessScenario : ISectionedScenario, IMultipl
 
     // -- Apocalypse --
 
-    // She is already on the centre where a practice picks the phase up here, and holds it until
-    // Black Halo is out: a tank who starts the tab at the edge would otherwise pull her across the party.
-    private void PickUpAtApocalypse()
-    {
-        if (oracle is null)
-            Spawned(world.SpawnEnemy(new EnemySpawnConfig(
-                BNpcBaseId: BNpcBaseId.OracleP3,
-                NameId: BNpcNameId.Oracle,
-                Level: Level,
-                Targetable: true,
-                EnemyList: EnemyListMode.Always,
-                Placement: new Placement(Vector3.Zero, MathF.PI),
-                LayoutId: LayoutId.OracleP3,
-                Appearance: Appearance.Oracle)));
-        oracle?.SetTarget(Tank(), follow: false);
-    }
+    // She is already on the centre where either practice picks the phase up.
+    private void SpawnOracleOnTheCentre() => Spawned(world.SpawnEnemy(new EnemySpawnConfig(
+        BNpcBaseId: BNpcBaseId.OracleP3,
+        NameId: BNpcNameId.Oracle,
+        Level: Level,
+        Targetable: true,
+        EnemyList: EnemyListMode.Always,
+        Placement: new Placement(Vector3.Zero, MathF.PI),
+        LayoutId: LayoutId.OracleP3,
+        Appearance: Appearance.Oracle)));
 
     private void BlackHalo()
     {

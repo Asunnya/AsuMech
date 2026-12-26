@@ -18,7 +18,7 @@ public static class FruP3OracleOfDarknessPractice
     public static readonly FruP3PracticeEntry[] All =
     [
         new(FruP3Practice.WholePhase, "Whole phase", 0f, "The Ice Veil's fall to Memory's End, on one Oracle."),
-        new(FruP3Practice.UltimateRelativity, "Ultimate Relativity", 0f, "The Oracle takes the stage, Hell's Judgment, Ultimate Relativity, Shell Crusher and Shockwave Pulsar."),
+        new(FruP3Practice.UltimateRelativity, "Ultimate Relativity", 34f, "Ultimate Relativity, Shell Crusher and Shockwave Pulsar."),
         new(FruP3Practice.Apocalypse, "Apocalypse", 99.5f, "Black Halo, Dark Water III, Apocalypse, Spirit Taker, Dark Eruption, Darkest Dance and Memory's End."),
     ];
 
