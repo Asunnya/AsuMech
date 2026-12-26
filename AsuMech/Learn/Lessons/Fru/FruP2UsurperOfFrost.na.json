@@ -58,7 +58,7 @@
       },
       "title": "Partner swap: take your bait spot",
       "cue": "Axe or Scythe Kick cast, Frigid Stone markers on four players",
-      "rule": "Your spot: MT north, OT east, H2 south, H1 west, R2 north-east, M2 south-east, M1 south-west, R1 north-west. Marked players go on the other kind of spot than the first ice circles (circles on cardinals: marked on intercards), unmarked on the same kind. If your spot is the wrong kind, swap with your partner: supports one spot counter-clockwise, DPS one spot clockwise. Axe Kick: get out past it, marked at the wall, unmarked just inside it. Scythe Kick: stay in, unmarked hugging the centre to bait the cones, marked 3m out.",
+      "rule": "Your spot: MT north, OT east, H2 south, H1 west, R2 north-east, M2 south-east, M1 south-west, R1 north-west. Marked players go on the other kind of spot than the first ice circles (circles on cardinals: marked on intercards), unmarked on the same kind. If your spot is the wrong kind, swap with your partner: supports one spot counter-clockwise, DPS one spot clockwise. Axe Kick: get out past it, marked at the wall, unmarked just inside them. Scythe Kick: stay in, unmarked hugging the centre to bait the cones, marked 3m out.",
       "tolerance": 2.5,
       "skip": false
     },
@@ -70,7 +70,7 @@
       },
       "title": "Drop the Frigid Stones",
       "cue": "The second ice circles appear",
-      "rule": "Stay on your spot. Marked: drop your stone where the strat puts it, at the wall after Axe Kick or 8m out after Scythe Kick, then come back in. Unmarked: after Axe Kick walk in to 4m as soon as the kick ends; after Scythe Kick stay at the centre.",
+      "rule": "Marked: after Axe Kick stay at the wall, after Scythe Kick step out to 8m, and hold until your stone goes off. Unmarked: after Axe Kick walk in to 4m as soon as the kick ends; after Scythe Kick stay hugging the centre.",
       "tolerance": 2.5,
       "skip": false
     },
@@ -119,7 +119,7 @@
       },
       "title": "Rotate away from the light clone",
       "cue": "Sinbound Holy hits your group",
-      "rule": "After each Sinbound Holy, move with your group half a spoke along the wall, away from the light clone inside the arena, so the next stack lands out of the puddle the last one left. If the clone sat on your landing end, both groups go clockwise.",
+      "rule": "After each Sinbound Holy, take a short step with your group along the wall (half the way to the next cardinal or intercardinal), away from the light clone inside the arena, so the next stack lands out of the last puddle. If the clone sits on your end or right across from it, go clockwise.",
       "tolerance": 2.5,
       "skip": false
     },
@@ -278,9 +278,9 @@
         "time": 126.84,
         "line": 799
       },
-      "title": "Arc up: supports north, DPS south",
+      "title": "Line up: supports north, DPS south",
       "cue": "Light Rampant cast starts",
-      "rule": "Line up in an arc just inside the inner circle. Supports north, west to east H1, H2, MT, OT; DPS south, west to east R1, R2, M1, M2.",
+      "rule": "Stand in a ring 8m out. Supports take the north half, west to east H1, H2, MT, OT; DPS the south half, west to east R1, R2, M1, M2.",
       "tolerance": 2.0,
       "skip": false
     },
@@ -316,7 +316,7 @@
       },
       "title": "Cross into the towers",
       "cue": "Hexagon formed, towers appear at the wall",
-      "rule": "Make the star: north and south swap, north-east and north-west swap, south-east and south-west keep their side. Run out and stand in the tower on your new spoke.",
+      "rule": "Make the star: north and south swap, north-east and north-west swap, south-east and south-west keep their side. Run out and stand in the tower at your new spot.",
       "tolerance": 1.5,
       "skip": false
     },
@@ -411,9 +411,9 @@
         "time": 158.69,
         "line": 815
       },
-      "title": "Banish spreads or pairs",
+      "title": "Banish between the red mirrors",
       "cue": "Banish III cast starts",
-      "rule": "Four orbs: spread to your clock spot about 8m out, MT north, OT east, H2 south, H1 west, R1 north-west, R2 north-east, M2 south-east, M1 south-west. One orb: DPS keep their intercard and each support joins one: MT with R1, OT with R2, H1 with M1, H2 with M2.",
+      "rule": "Four orbs: spread to your clock spot about 8m out, MT north, OT east, H2 south, H1 west, R1 north-west, R2 north-east, M2 south-east, M1 south-west. One orb: pairs. DPS keep their intercardinal and a support joins each: MT with R1, OT with R2, H1 with M1, H2 with M2.",
       "tolerance": 2.5,
       "skip": false
     },
@@ -513,7 +513,7 @@
       },
       "title": "Sidestep the Hiemal Storms",
       "cue": "Hiemal Storm cast starts",
-      "rule": "Each Hiemal Storm drops on the player nearest your Crystal of Light, which is you: as it starts, cross 8m along the wall to the other side of your crystal, first counter-clockwise, then back. You also take your crystal's Hiemal Ray tether: the first ray lands where the fourth storm sends you from, the second where it sends you to.",
+      "rule": "Each Hiemal Storm drops on the player nearest your Crystal of Light, which is you: as it starts, cross 8m along the wall to the other side of your crystal, first counter-clockwise, then back. Your crystal's Hiemal Ray tether hits you too; its puddle only hurts a moment later, so keep swapping sides.",
       "roles": {
         "MainTank": {
           "rule": "Alternate west and east of the north crystal."

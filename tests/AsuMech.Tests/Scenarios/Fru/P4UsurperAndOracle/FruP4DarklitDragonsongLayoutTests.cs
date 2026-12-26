@@ -29,24 +29,6 @@ public class FruP4DarklitDragonsongLayoutTests
         }));
 
     [Test]
-    public void BothLayoutsLeaveTheMainTankAloneForAkhMorn()
-    {
-        var lpdu = FruP4UsurperAndOracleAi.DarklitDragonsong.Layout.Lpdu.AkhMorn;
-        var na = FruP4UsurperAndOracleAi.DarklitDragonsong.Layout.Na.AkhMorn;
-        Assert.Multiple(() =>
-        {
-            foreach (var role in PerRole.All)
-            {
-                if (role == MainTank) continue;
-                Assert.That(lpdu(role), Is.EqualTo(Vector3.Zero), $"{role}");
-                Assert.That(na(role), Is.EqualTo(Vector3.Zero), $"{role}");
-            }
-            Assert.That(lpdu(MainTank).X, Is.LessThan(-8f));
-            Assert.That(na(MainTank).X, Is.LessThan(-8f));
-        });
-    }
-
-    [Test]
     public void LpduSpreadsFreeSupportsWestAndFreeDpsEastForSpiritTaker()
     {
         var layout = FruP4UsurperAndOracleAi.DarklitDragonsong.Layout.Lpdu;

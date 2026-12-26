@@ -112,7 +112,7 @@ public sealed class FruP4UsurperAndOracleAi : IScenarioAi<FruP4UsurperAndOracleS
             ai.Move(58.06f, () => ByRole(role => role == somberTank ? FromSim(0, baitEast ? 43 : -43) : null), arrivalTime: 61.26f);
             ai.Move(59.86f, () => ByRole(role => role == somberTank ? null : DanceParty(role)), arrivalTime: 61.26f);
             ai.Move(62.46f, () => ByRole(role => role == somberTank ? JustPastOracleFromCenter() : null), jitter: 0f, arrivalTime: 64.46f);
-            ai.Move(67.61f, () => ByRole(role => layout.AkhMorn(role)), arrivalTime: 75.16f);
+            ai.Move(67.61f, () => ByRole(role => FruP4AkhMornAi.Spot(role, state.LightPartyAkhMorn)), arrivalTime: 75.16f);
             ai.Move(78.56f, () => ByRole(MornAfahStack), arrivalTime: 83.46f);
         }
 
@@ -204,8 +204,7 @@ public sealed class FruP4UsurperAndOracleAi : IScenarioAi<FruP4UsurperAndOracleS
             Func<IReadOnlyList<PartyRole>, PartyRole[]> Seats,
             Func<PartyRole, PartyRole[], float> FreeSpiritTakerEast,
             Vector3 NorthWaterStack,
-            Vector3 SouthWaterStack,
-            Func<PartyRole, Vector3> AkhMorn)
+            Vector3 SouthWaterStack)
         {
             internal const float S = 1f / 2.358f;
 
@@ -218,8 +217,7 @@ public sealed class FruP4UsurperAndOracleAi : IScenarioAi<FruP4UsurperAndOracleS
                 lineupOrder => lineupOrder.ToArray(),
                 FreeSupportsOutsideOnTheirOwnSide,
                 FromSim(17.3f, 15.5f),
-                FromSim(-17.3f, 15.5f),
-                MainTankSoloWestOfThePartyStack);
+                FromSim(-17.3f, 15.5f));
 
             public static readonly Layout Lpdu = new(
                 "EU · LPDU", "EU",
@@ -227,13 +225,9 @@ public sealed class FruP4UsurperAndOracleAi : IScenarioAi<FruP4UsurperAndOracleS
                 SeatHealerTetheredSouthAndFreeSupportsWestDpsEast,
                 FreeSupportsWestDpsEast,
                 new Vector3(7f, 0, -6f),
-                new Vector3(3f, 0, 10.5f),
-                MainTankSoloWestOfThePartyStack);
+                new Vector3(3f, 0, 10.5f));
 
             internal static Vector3 FromSim(float north, float east) => new(east * S, 0, -north * S);
-
-            private static Vector3 MainTankSoloWestOfThePartyStack(PartyRole role)
-                => role == PartyRole.MainTank ? new Vector3(-9.3f, 0, 0) : Vector3.Zero;
 
             private static Vector3 SupportsNorthDpsSouthLineup(PartyRole role) => role switch
             {
@@ -325,7 +319,7 @@ public sealed class FruP4UsurperAndOracleAi : IScenarioAi<FruP4UsurperAndOracleS
             ai.Move(58.06f, () => ByRole(role => role == PartyRole.MainTank ? FromSim(0, baitEast ? 43 : -43) : null), arrivalTime: 61.26f);
             ai.Move(59.86f, () => ByRole(role => role == PartyRole.MainTank ? null : AwayFromTheSecondHit(role)), arrivalTime: 61.26f);
             ai.Move(62.46f, () => ByRole(role => role == PartyRole.MainTank ? JustPastOracleFromCenter() : null), jitter: 0f, arrivalTime: 64.46f);
-            ai.Move(67.61f, () => ByRole(SevenToOneAkhMorn), arrivalTime: 75.16f);
+            ai.Move(67.61f, () => ByRole(role => FruP4AkhMornAi.Spot(role, state.LightPartyAkhMorn)), arrivalTime: 75.16f);
             ai.Move(78.56f, () => ByRole(MornAfahStack), arrivalTime: 83.46f);
         }
 
@@ -428,8 +422,6 @@ public sealed class FruP4UsurperAndOracleAi : IScenarioAi<FruP4UsurperAndOracleS
 
         private static Vector3? MornAfahStack(PartyRole role) => FromSim(0, 0) + Middle(role)!.Value * 0.3f;
 
-        private static Vector3? SevenToOneAkhMorn(PartyRole role) => role == PartyRole.MainTank ? new Vector3(-9.3f, 0, 0) : Vector3.Zero;
-
         private static IAiMove ByRole(Func<PartyRole, Vector3?> at)
             => AiMove.Create(Enum.GetValues<PartyRole>().Select(role => at(role) is { } p ? new Vector2(p.X, p.Z) : (Vector2?)null).ToArray()).NaturalOrder();
     }
@@ -505,7 +497,7 @@ public sealed class FruP4UsurperAndOracleAi : IScenarioAi<FruP4UsurperAndOracleS
             }, at: 127.97f, arriveBy: 129.57f));
             world.Events.Add(130.17f, () => MoveEveryBot(RewindSpot, at: 130.17f, arriveBy: 131.57f));
             world.Events.Add(134.97f, spreadSpots.Clear);
-            world.Events.Add(150.77f, () => MoveEveryBot(AkhMornSpot, at: 150.77f, arriveBy: 157.97f));
+            world.Events.Add(150.77f, () => MoveEveryBot(role => FruP4AkhMornAi.Spot(role, state.LightPartyAkhMorn), at: 150.77f, arriveBy: 157.97f));
             world.Events.Add(161.47f, () => MoveEveryBot(MornAfahSpot, at: 161.47f, arriveBy: 167.57f));
         }
 
@@ -684,8 +676,6 @@ public sealed class FruP4UsurperAndOracleAi : IScenarioAi<FruP4UsurperAndOracleS
 
         private static Vector3 MornAfahSpot(PartyRole role) => Vector3.Zero;
 
-        private static Vector3 AkhMornSpot(PartyRole role) => role == PartyRole.MainTank ? new Vector3(-9.3f, 0, 0) : Vector3.Zero;
-
         private static Vector3[] CreateSpreadCandidates()
         {
             var spots = new List<Vector3>();
@@ -788,7 +778,7 @@ public sealed class FruP4UsurperAndOracleAi : IScenarioAi<FruP4UsurperAndOracleS
             }, arriveBy: 129.57f));
             world.Events.Add(StopCleansingAt, () => MoveEveryBot(RewindSpot, arriveBy: 131.57f));
             world.Events.Add(SpiritTakerSpreadAt, () => MoveEveryBot(SpiritTakerMarkerSpread, arriveBy: SpiritTakerLandsAt));
-            world.Events.Add(150.77f, () => MoveEveryBot(SevenToOneAkhMornWithTheOffTankSolo, arriveBy: 157.97f));
+            world.Events.Add(150.77f, () => MoveEveryBot(role => FruP4AkhMornAi.Spot(role, state.LightPartyAkhMorn, soloTank: PartyRole.OffTank), arriveBy: 157.97f));
             world.Events.Add(161.47f, () => MoveEveryBot(MornAfahStack, arriveBy: 167.57f));
         }
 
@@ -934,8 +924,6 @@ public sealed class FruP4UsurperAndOracleAi : IScenarioAi<FruP4UsurperAndOracleS
             var east = (state.East ? 1 : -1) * (leadEast ? front : back);
             return new Vector3(east * ReferenceScale, 0, -north * ReferenceScale);
         }
-
-        private static Vector3 SevenToOneAkhMornWithTheOffTankSolo(PartyRole role) => role == PartyRole.OffTank ? new Vector3(9.3f, 0, 0) : Vector3.Zero;
 
         private Vector3 SpiritTakerMarkerSpread(PartyRole role)
         {

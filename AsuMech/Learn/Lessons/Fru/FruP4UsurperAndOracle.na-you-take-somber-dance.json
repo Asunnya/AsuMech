@@ -28,7 +28,7 @@
       },
       "title": "Gather on the Usurper in the south",
       "cue": "The Usurper of Frost reappears south of the middle",
-      "rule": "Run to the Usurper as she comes back: MT tanks her from the north side with OT beside him, melee on her east and west flanks, healers and ranged spread between her and the middle.",
+      "rule": "Run to the Usurper as she comes back: MT tanks her from the north side with OT beside them, melee on her east and west flanks, healers and ranged spread between her and the middle.",
       "roles": {
         "MainTank": {
           "rule": "Pick her up from the north side, about 4 m in front of her, so she faces the middle."
@@ -84,7 +84,7 @@
       },
       "title": "Chains make the bowtie",
       "cue": "Refulgent Chain links four players",
-      "rule": "Chained: healer north-west, tank north-east, the west DPS south-west and the east DPS south-east, about 8 m out; if the chains make a box the tank swaps with the east DPS, if an hourglass with the west DPS. Free: healer west and tank east just north of the middle, DPS south-west and south-east (ranged west, melee east; R2 or M1 takes west when the roles match).",
+      "rule": "Chained: the healer and the tank go to the north tower (healer west, tank east), the two DPS to the south one, keeping their west-east order. If the chains make a box the tank swaps with the east DPS, if an hourglass with the west DPS. Free: healer west and tank east just north of the middle, DPS south-west and south-east (ranged west, melee east; R2 or M1 takes west when the roles match).",
       "tolerance": 2.5,
       "skip": false
     },
@@ -96,7 +96,7 @@
       },
       "title": "One Dark Water north, one south",
       "cue": "The Path of Light cast starts",
-      "rule": "If both Dark Waters sit on the same half, the free player with water swaps straight across with the free player on the other half. Chained players then hold their corner to soak a tower; free players stay close to the boss for the cones.",
+      "rule": "If both Dark Waters sit on the same half, the free player with water swaps straight across with the free player on the other half. Chained players hold their tower; free players stay close to the boss for the cones.",
       "tolerance": 2.5,
       "skip": false
     },
@@ -108,7 +108,7 @@
       },
       "title": "Spread for Spirit Taker",
       "cue": "The Path of Light resolves",
-      "rule": "Chained players move out to their intercardinal; free supports go out on their side (the west one to the wall, the east one halfway); free DPS stay in, the east one under the boss. Keep clear of the crystal north.",
+      "rule": "Chained players move out to their intercardinal. Free players spread on an east-west line through the middle: the west support at the wall, the west DPS halfway, the east DPS under the boss, the east support halfway. Keep clear of the crystal north.",
       "tolerance": 2.5,
       "skip": false
     },
@@ -168,7 +168,7 @@
       },
       "title": "Akh Morn: MT solo, party stacks",
       "cue": "Somber Dance resolves",
-      "rule": "7-1 Akh Morn: everyone stacks in the middle while the MT takes his share alone about 9 m west.",
+      "rule": "7-1 Akh Morn: everyone stacks in the middle while the MT takes their share alone about 9 m west.",
       "roles": {
         "MainTank": {
           "rule": "Take Akh Morn alone about 9 m west of the middle, away from the party stack."
@@ -193,7 +193,7 @@
       "key": {
         "cls": "FruP4UsurperAndOracleAi",
         "time": 104.57,
-        "line": 482
+        "line": 474
       },
       "title": "Go to your Crystallize Time spot",
       "cue": "Gaia casts Speed: yellow tethers north-south, purple on one diagonal",
@@ -205,7 +205,7 @@
       "key": {
         "cls": "FruP4UsurperAndOracleAi",
         "time": 112.37,
-        "line": 483
+        "line": 475
       },
       "title": "Line up for the Aero knockback",
       "cue": "The first hourglasses explode",
@@ -217,7 +217,7 @@
       "key": {
         "cls": "FruP4UsurperAndOracleAi",
         "time": 115.07,
-        "line": 485
+        "line": 477
       },
       "title": "Red Ice: dodge out to the wall",
       "cue": "Your dragon head pops on you",
@@ -229,7 +229,7 @@
       "key": {
         "cls": "FruP4UsurperAndOracleAi",
         "time": 115.77,
-        "line": 486
+        "line": 478
       },
       "title": "Land in the north purple corner",
       "cue": "Dark Aero III knocks the group north",
@@ -241,11 +241,11 @@
       "key": {
         "cls": "FruP4UsurperAndOracleAi",
         "time": 117.57,
-        "line": 487
+        "line": 479
       },
-      "title": "Aeros into the south circle",
+      "title": "Aeros step in to the dragon heads",
       "cue": "The second hourglasses explode",
-      "rule": "Both Aeros step in to the south circle to meet their dragon heads; the red Ice on the south-purple side moves up to the north corner on its side.",
+      "rule": "Both Aeros step in from the south wall, one either side of C, to meet their dragon heads; the red Ice on the south-purple side moves up to the north corner on its side.",
       "tolerance": 2.5,
       "skip": false
     },
@@ -253,7 +253,7 @@
       "key": {
         "cls": "FruP4UsurperAndOracleAi",
         "time": 118.87,
-        "line": 488
+        "line": 480
       },
       "title": "Gather north for the exalines",
       "cue": "Tidal Light cast starts: Shiva moves east or west",
@@ -266,11 +266,11 @@
         "cls": "FruP4UsurperAndOracleAi",
         "from": 119.6,
         "to": 119.66,
-        "line": 619
+        "line": 611
       },
-      "title": "Aero: back to the south circle",
+      "title": "Aero: run due south",
       "cue": "Your dragon head pops on you",
-      "rule": "Aero: as soon as your dragon head pops on you, run back to the south circle.",
+      "rule": "Aero: as soon as your dragon head pops on you, run to the south edge behind C, clear of the last hourglasses.",
       "tolerance": 1.5,
       "skip": false
     },
@@ -278,7 +278,7 @@
       "key": {
         "cls": "FruP4UsurperAndOracleAi",
         "time": 120.57,
-        "line": 489
+        "line": 481
       },
       "title": "Aeros hold south",
       "tolerance": 1.5,
@@ -288,7 +288,7 @@
       "key": {
         "cls": "FruP4UsurperAndOracleAi",
         "time": 122.67,
-        "line": 490
+        "line": 482
       },
       "title": "First cleanse on the far side",
       "cue": "The last hourglasses explode",
@@ -300,7 +300,7 @@
       "key": {
         "cls": "FruP4UsurperAndOracleAi",
         "time": 123.67,
-        "line": 491
+        "line": 483
       },
       "title": "Reds behind the first wave, near cleanses",
       "cue": "The first exaline passes",
@@ -312,7 +312,7 @@
       "key": {
         "cls": "FruP4UsurperAndOracleAi",
         "time": 125.57,
-        "line": 492
+        "line": 484
       },
       "title": "Toward the exaline corner",
       "cue": "The second Tidal Light cast starts",
@@ -325,7 +325,7 @@
         "cls": "FruP4UsurperAndOracleAi",
         "from": 126.88,
         "to": 128.18,
-        "line": 628
+        "line": 620
       },
       "title": "Cleansed: wait for the waves",
       "cue": "Your Wyrmfang is cleansed",
@@ -337,7 +337,7 @@
       "key": {
         "cls": "FruP4UsurperAndOracleAi",
         "time": 127.97,
-        "line": 499
+        "line": 491
       },
       "title": "Gather in the exaline corner",
       "cue": "The second exalines start moving",
@@ -349,11 +349,11 @@
       "key": {
         "cls": "FruP4UsurperAndOracleAi",
         "time": 130.17,
-        "line": 506
+        "line": 498
       },
       "title": "Place Return at the corner waymark",
       "cue": "The last exaline passes",
-      "rule": "Split into light parties on the corner waymark: group 1 (MT, H1, M1, R1) on the left and group 2 on the right as you face the wall, tanks a few steps further out than their group. Hold still while Return saves your spot.",
+      "rule": "Split into light parties on the corner waymark: group 1 (MT, H1, M1, R1) on the left and group 2 on the right as you face the wall, tanks a step further out than their group. Hold still while Return saves your spot.",
       "tolerance": 2.0,
       "skip": false
     },
@@ -361,11 +361,11 @@
       "key": {
         "cls": "FruP4UsurperAndOracleAi",
         "time": 150.77,
-        "line": 508
+        "line": 500
       },
       "title": "Akh Morn: MT solo, party stacks",
       "cue": "Hallowed Wings resolves",
-      "rule": "7-1 Akh Morn: everyone stacks in the middle while the MT takes his share alone about 9 m west.",
+      "rule": "7-1 Akh Morn: everyone stacks in the middle while the MT takes their share alone about 9 m west.",
       "roles": {
         "MainTank": {
           "rule": "Take Akh Morn alone about 9 m west of the middle, away from the party stack."
@@ -378,7 +378,7 @@
       "key": {
         "cls": "FruP4UsurperAndOracleAi",
         "time": 161.47,
-        "line": 509
+        "line": 501
       },
       "title": "Stack for Morn Afah",
       "cue": "Morn Afah cast starts",

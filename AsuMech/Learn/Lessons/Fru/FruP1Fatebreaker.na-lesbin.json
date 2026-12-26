@@ -71,7 +71,7 @@
       "rule": "Go out to the wall in your direction and see whether that image raises its gunblade: MT north, R1 north-west, H1 west, M1 south-west, H2 south, M2 south-east, R2 east.",
       "roles": {
         "OffTank": {
-          "rule": "Check the north-east image from 14m in, so you are the closest player to the MT and take the second Powder Mark hit."
+          "rule": "Check the north-east image from a step toward north, so you are the closest player to the MT and take the second Powder Mark hit."
         }
       },
       "tolerance": 2.5,
@@ -107,9 +107,9 @@
         "time": 39.74,
         "line": 84
       },
-      "title": "Line up on the safe axis",
+      "title": "Line up on the safe line",
       "cue": "Six players stepped in, one line stayed out",
-      "rule": "The safe axis is the line whose two players never stepped in. Light party 1 (MT, H1, M1, R1) takes its west end (north if the axis is north-south), light party 2 (OT, H2, M2, R2) the other end. Sinbound Fire: stack with your light party. Sinbound Thunder: spread along the end, healer deepest, tank closest to the centre, melee clockwise and ranged counter-clockwise of the healer.",
+      "rule": "The safe line is the one whose two players never stepped in. Light party 1 (MT, H1, M1, R1) takes its west end (north if it runs north-south), light party 2 (OT, H2, M2, R2) the other end. Sinbound Fire: stack with your light party. Sinbound Thunder: spread along the end, healer deepest, tank closest to the centre, melee clockwise and ranged counter-clockwise of the healer.",
       "tolerance": 2.0,
       "skip": false
     },
@@ -169,7 +169,7 @@
       },
       "title": "Out of both Burnt Strikes",
       "cue": "Turn of the Heavens and the west Burnt Strike cast",
-      "rule": "Run to the half where the halos don't match Turn of the Heavens' element (fire cast: the levin side), and stay north or south of the west Burnt Strike line on the half your clock spot was: MT, H1, R1, R2 north; OT, H2, M1, M2 south.",
+      "rule": "Run to the half where the halos don't match Turn of the Heavens' element (fire cast: the lightning side; lightning cast: the fire side), and stay north or south of the west Burnt Strike line on the half your clock spot was: MT, H1, R1, R2 north; OT, H2, M1, M2 south.",
       "tolerance": 2.0,
       "skip": false
     },
@@ -191,9 +191,9 @@
         "time": 66.31,
         "line": 133
       },
-      "title": "Hug the north line",
+      "title": "Step in for Blastburn",
       "cue": "North Burnt Strike goes off",
-      "rule": "Right after the north Burnt Strike line goes off, step in next to where it hit on the safe side, so Blastburn only pushes you a few metres into the safe half.",
+      "rule": "As soon as the north-south Burnt Strike line goes off, step in right beside it on the safe side, so Blastburn only pushes you a few metres into the safe half.",
       "tolerance": 1.5,
       "skip": false
     },
@@ -290,7 +290,7 @@
       },
       "title": "Towers and Powder Mark",
       "cue": "Burnt Strike cast and towers appear",
-      "rule": "Towers appear on one edge. H1 takes the north tower, R2 the middle, H2 the south; M1, then M2, then R1 fill the towers still missing players, north first. Lightning Burnt Strike: stand in your tower, clear of the wide line. Fire Burnt Strike: wait 7m in from your tower to get knocked into it.",
+      "rule": "Towers appear on one edge. H1 takes the north tower, R2 the middle, H2 the south; M1, then M2, then R1 fill the towers still missing players, north first. Lightning Burnt Strike: stand in your tower, clear of the wide line. Fire Burnt Strike: wait about 7m from the centre, level with your tower; the knockback will carry you in.",
       "roles": {
         "MainTank": {
           "rule": "Go to the side away from the towers, north, apart from everyone: the Powder Mark on the OT also hits the nearest player."

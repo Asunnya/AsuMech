@@ -982,10 +982,10 @@ public sealed class FruP4UsurperAndOracleScenario : ISectionedScenario, IMultipl
         if (s.DarklitDragonsong is { } d)
         {
             if (d.SomberTank is not { } somberTank) return null;
-            darklitRolls = new(d.LineupOrder.ToArray(), d.TetherWaterIndex, d.FreeWaterIndex, d.EastWing, somberTank);
+            darklitRolls = new(d.LineupOrder.ToArray(), d.TetherWaterIndex, d.FreeWaterIndex, d.EastWing, somberTank, d.LightPartyAkhMorn);
         }
         return new FruP4UsurperAndOracleAiReplayStateMessage((int)s.Practice, darklitRolls,
-            s.CrystallizeTime is { } c ? new(Enum.GetValues<PartyRole>().Select(c.Debuff).ToArray(), c.SlowNorthwest, c.Corner) : null);
+            s.CrystallizeTime is { } c ? new(Enum.GetValues<PartyRole>().Select(c.Debuff).ToArray(), c.SlowNorthwest, c.Corner, c.LightPartyAkhMorn) : null);
     }
 
     public object? StartReplay(MpMessage message, int aiIndex, PartyRole myRole, SimWorld replayWorld)
@@ -993,8 +993,8 @@ public sealed class FruP4UsurperAndOracleScenario : ISectionedScenario, IMultipl
         if (message is not FruP4UsurperAndOracleAiReplayStateMessage msg || aiIndex < 0 || aiIndex >= AiStrats.Count) return null;
         if (!Enum.IsDefined((FruP4Practice)msg.Practice)) return null;
         var darklitRolls = msg.DarklitDragonsong is { } d
-            ? DarklitDragonsongRolls.FromNetworkReplay(d.LineupOrder, d.TetherWaterIndex, d.FreeWaterIndex, d.EastWing, d.SomberTank) : null;
-        var crystallizeRolls = msg.CrystallizeTime is { } c ? CrystallizeTimeRolls.FromNetworkReplay(c.Debuffs, c.SlowNorthwest, c.Corner) : null;
+            ? DarklitDragonsongRolls.FromNetworkReplay(d.LineupOrder, d.TetherWaterIndex, d.FreeWaterIndex, d.EastWing, d.SomberTank, d.LightPartyAkhMorn) : null;
+        var crystallizeRolls = msg.CrystallizeTime is { } c ? CrystallizeTimeRolls.FromNetworkReplay(c.Debuffs, c.SlowNorthwest, c.Corner, c.LightPartyAkhMorn) : null;
         var shadowState = new FruP4UsurperAndOracleState((FruP4Practice)msg.Practice, darklitRolls, crystallizeRolls);
         if (shadowState.Plays(FruP4Practice.DarklitDragonsong) != darklitRolls is not null
             || shadowState.Plays(FruP4Practice.CrystallizeTime) != crystallizeRolls is not null) return null;

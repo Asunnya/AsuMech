@@ -8,13 +8,14 @@ using static AsuMech.Core.Game.Party.PartyRole;
 namespace AsuMech.Tests;
 
 // LPDU splits the reds by role and priority, spreads for Spirit Taker from the rewind corner and
-// takes Akh Morn 7-1 with the main tank alone.
+// takes Akh Morn 7-1 unless asked for 4-4.
 public class FruP4CrystallizeTimeLpduAiTests
 {
     private const float SettledInTheirSpots = CrystallizeTimeStarts + 22.6f;
     private const float SpreadHeld = CrystallizeTimeStarts + 48.4f;
     private const float AkhMornHeld = CrystallizeTimeStarts + 68.8f;
 
+    private static readonly PartyRole[] GroupOne = [MainTank, RegenHealer, MeleeDpsA, PhysRangedDps];
 
     private static readonly int Lpdu = new FruP4UsurperAndOracleScenario().AiStrats
         .Select((ai, index) => (ai, index))
@@ -63,7 +64,18 @@ public class FruP4CrystallizeTimeLpduAiTests
         });
     }
 
-    private static Dictionary<float, Dictionary<PartyRole, Vector3>> Run(CrystallizeCorner corner, (PartyRole, PartyRole)? redIce = null)
+    [Test]
+    public void AskedForLightPartiesAkhMornIsSplitFourAndFour()
+    {
+        var akhMorn = Run(CrystallizeCorner.NE, lightPartyAkhMorn: true)[AkhMornHeld];
+        Assert.Multiple(() =>
+        {
+            foreach (var role in PerRole.All)
+                Assert.That(akhMorn[role].X, Is.EqualTo(GroupOne.Contains(role) ? -5f : 5f).Within(0.5f), $"{role}");
+        });
+    }
+
+    private static Dictionary<float, Dictionary<PartyRole, Vector3>> Run(CrystallizeCorner corner, (PartyRole, PartyRole)? redIce = null, bool lightPartyAkhMorn = false)
     {
         var at = new Dictionary<float, Dictionary<PartyRole, Vector3>>();
         var (one, other) = redIce ?? (OffTank, MeleeDpsB);
@@ -79,6 +91,7 @@ public class FruP4CrystallizeTimeLpduAiTests
                 var overrides = TabCrystallizeTime(o);
                 overrides.Corner = corner;
                 overrides.Debuffs = debuffs;
+                overrides.CrystallizeLightPartyAkhMorn = lightPartyAkhMorn;
             },
             Probe = p =>
             {

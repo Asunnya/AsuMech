@@ -26,6 +26,8 @@ public sealed class FruP4UsurperAndOracleStateOverrides
     public int? TetherWaterIndex { get; set; }
     public int? FreeWaterIndex { get; set; }
     public PartyRole? SpiritTakerTarget { get; set; }
+    // 4-4 by light party instead of one tank alone.
+    public bool LightPartyAkhMorn { get; set; }
 
     // True = one of the four chained: a tank, a healer and two DPS. Any of the deal's pins above
     // overrides this and DarkWater.
@@ -41,6 +43,7 @@ public sealed class FruP4UsurperAndOracleStateOverrides
     public IReadOnlyDictionary<PartyRole, CrystallizeDebuff>? Debuffs { get; set; }
     public IReadOnlyList<PartyRole>? Quietus { get; set; }
     public PartyRole? CrystallizeSpiritTakerTarget { get; set; }
+    public bool CrystallizeLightPartyAkhMorn { get; set; }
 
     public PerRoleSetting<CrystallizeDebuffChoice> PlayerDebuffs { get; set; } = new();
 

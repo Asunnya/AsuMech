@@ -86,6 +86,11 @@ public sealed class FruP4UsurperAndOracleSettingsWindow
             if (ImGui.RadioButton($"{SettingsGrid.RoleLabel(role)}##dlspirit", Overrides.SpiritTakerTarget == role))
                 Overrides.SpiritTakerTarget = role;
         }
+
+        SettingsGrid.Row("Akh Morn:");
+        if (ImGui.RadioButton("7-1, one tank alone##dlmorn", !Overrides.LightPartyAkhMorn)) Overrides.LightPartyAkhMorn = false;
+        ImGui.SameLine();
+        if (ImGui.RadioButton("4-4, light parties##dlmorn", Overrides.LightPartyAkhMorn)) Overrides.LightPartyAkhMorn = true;
         SettingsGrid.End();
     }
 
@@ -139,6 +144,11 @@ public sealed class FruP4UsurperAndOracleSettingsWindow
             if (ImGui.RadioButton($"{SettingsGrid.RoleLabel(role)}##ctspirit", Overrides.CrystallizeSpiritTakerTarget == role))
                 Overrides.CrystallizeSpiritTakerTarget = role;
         }
+
+        SettingsGrid.Row("Akh Morn:");
+        if (ImGui.RadioButton("7-1, one tank alone##ctmorn", !Overrides.CrystallizeLightPartyAkhMorn)) Overrides.CrystallizeLightPartyAkhMorn = false;
+        ImGui.SameLine();
+        if (ImGui.RadioButton("4-4, light parties##ctmorn", Overrides.CrystallizeLightPartyAkhMorn)) Overrides.CrystallizeLightPartyAkhMorn = true;
         SettingsGrid.End();
     }
 
@@ -157,11 +167,13 @@ public sealed class FruP4UsurperAndOracleSettingsWindow
         Overrides.Shape = null;
         Overrides.EastWing = null;
         Overrides.SpiritTakerTarget = null;
+        Overrides.LightPartyAkhMorn = false;
         Overrides.Chained.Mine = null;
         Overrides.DarkWater.Mine = null;
         Overrides.PlayerDebuffs.Mine = null;
         Overrides.SlowNorthwest = null;
         Overrides.Corner = null;
         Overrides.CrystallizeSpiritTakerTarget = null;
+        Overrides.CrystallizeLightPartyAkhMorn = false;
     }
 }

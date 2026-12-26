@@ -185,7 +185,7 @@
       "key": {
         "cls": "FruP4UsurperAndOracleAi",
         "time": 104.57,
-        "line": 482
+        "line": 474
       },
       "title": "Go to your Crystallize Time spot",
       "cue": "Gaia casts Speed: yellow tethers north-south, purple on one diagonal",
@@ -197,7 +197,7 @@
       "key": {
         "cls": "FruP4UsurperAndOracleAi",
         "time": 112.37,
-        "line": 483
+        "line": 475
       },
       "title": "Line up for the Aero knockback",
       "cue": "The first hourglasses explode",
@@ -209,7 +209,7 @@
       "key": {
         "cls": "FruP4UsurperAndOracleAi",
         "time": 115.07,
-        "line": 485
+        "line": 477
       },
       "title": "Red Ice: dodge out to the wall",
       "cue": "Your dragon head pops on you",
@@ -221,7 +221,7 @@
       "key": {
         "cls": "FruP4UsurperAndOracleAi",
         "time": 115.77,
-        "line": 486
+        "line": 478
       },
       "title": "Land in the north purple corner",
       "cue": "Dark Aero III knocks the group north",
@@ -233,7 +233,7 @@
       "key": {
         "cls": "FruP4UsurperAndOracleAi",
         "time": 117.57,
-        "line": 487
+        "line": 479
       },
       "title": "Aeros into the south circle",
       "cue": "The second hourglasses explode",
@@ -245,7 +245,7 @@
       "key": {
         "cls": "FruP4UsurperAndOracleAi",
         "time": 118.87,
-        "line": 488
+        "line": 480
       },
       "title": "Gather north for the exalines",
       "cue": "Tidal Light cast starts: Shiva moves east or west",
@@ -258,7 +258,7 @@
         "cls": "FruP4UsurperAndOracleAi",
         "from": 119.6,
         "to": 119.66,
-        "line": 619
+        "line": 611
       },
       "title": "Aero: back to the south circle",
       "cue": "Your dragon head pops on you",
@@ -270,7 +270,7 @@
       "key": {
         "cls": "FruP4UsurperAndOracleAi",
         "time": 120.57,
-        "line": 489
+        "line": 481
       },
       "title": "Aeros hold south",
       "tolerance": 1.5,
@@ -280,7 +280,7 @@
       "key": {
         "cls": "FruP4UsurperAndOracleAi",
         "time": 122.67,
-        "line": 490
+        "line": 482
       },
       "title": "First cleanse on the far side",
       "cue": "The last hourglasses explode",
@@ -292,7 +292,7 @@
       "key": {
         "cls": "FruP4UsurperAndOracleAi",
         "time": 123.67,
-        "line": 491
+        "line": 483
       },
       "title": "Reds behind the first wave, near cleanses",
       "cue": "The first exaline passes",
@@ -304,7 +304,7 @@
       "key": {
         "cls": "FruP4UsurperAndOracleAi",
         "time": 125.57,
-        "line": 492
+        "line": 484
       },
       "title": "Toward the exaline corner",
       "cue": "The second Tidal Light cast starts",
@@ -317,7 +317,7 @@
         "cls": "FruP4UsurperAndOracleAi",
         "from": 126.88,
         "to": 128.18,
-        "line": 628
+        "line": 620
       },
       "title": "Cleansed: wait for the waves",
       "cue": "Your Wyrmfang is cleansed",
@@ -329,7 +329,7 @@
       "key": {
         "cls": "FruP4UsurperAndOracleAi",
         "time": 127.97,
-        "line": 499
+        "line": 491
       },
       "title": "Gather in the exaline corner",
       "cue": "The second exalines start moving",
@@ -341,7 +341,7 @@
       "key": {
         "cls": "FruP4UsurperAndOracleAi",
         "time": 130.17,
-        "line": 506
+        "line": 498
       },
       "title": "Place Return at the corner waymark",
       "cue": "The last exaline passes",
@@ -353,7 +353,7 @@
       "key": {
         "cls": "FruP4UsurperAndOracleAi",
         "time": 150.77,
-        "line": 508
+        "line": 500
       },
       "title": "Akh Morn: MT solo, party stacks",
       "cue": "Hallowed Wings resolves",
@@ -370,7 +370,7 @@
       "key": {
         "cls": "FruP4UsurperAndOracleAi",
         "time": 161.47,
-        "line": 509
+        "line": 501
       },
       "title": "Stack for Morn Afah",
       "cue": "Morn Afah cast starts",

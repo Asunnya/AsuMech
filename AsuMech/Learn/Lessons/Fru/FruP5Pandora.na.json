@@ -35,7 +35,7 @@
         "line": 124
       },
       "title": "Stack in the diamond",
-      "cue": "the first Path of Light and Path of Darkness casts start",
+      "cue": "The first Path of Light and Path of Darkness casts start",
       "rule": "The six seams leave one small diamond open, about 7m from the centre on a cardinal, boxed in by the three spots where a cardinal seam crosses a diagonal one. The whole party stacks inside it.",
       "tolerance": 2,
       "skip": false
@@ -47,7 +47,7 @@
         "line": 125
       },
       "title": "Step away from the first seams",
-      "cue": "the second Path of Light and Path of Darkness casts start",
+      "cue": "The second Path of Light and Path of Darkness casts start",
       "rule": "Shuffle a step across the diamond, away from the first pair of seams, before they explode and start rolling outwards.",
       "tolerance": 1.5,
       "skip": false
@@ -60,7 +60,7 @@
         "line": 129
       },
       "title": "Weave behind each wave",
-      "cue": "a wave of strips explodes",
+      "cue": "A wave of strips explodes",
       "rule": "Every 2s each strip rolls 5m further. Right after each explosion, step into the ground it just left, staying inside the diamond, until the last wave has passed.",
       "tolerance": 1.5,
       "skip": false
@@ -84,7 +84,7 @@
         "line": 167
       },
       "title": "Stack in the first tower",
-      "cue": "the first tower appears",
+      "cue": "The first tower appears",
       "rule": "Three towers appear one at a time on the south, north-west and north-east spots. Treat the first one as south: the whole party stacks inside it.",
       "tolerance": 2,
       "skip": false
@@ -116,7 +116,7 @@
         "line": 171
       },
       "title": "Tanks swap, DPS take their towers",
-      "cue": "the first wing hits",
+      "cue": "The first wing hits",
       "rule": "M1 and R1 move into the next tower clockwise, M2 and R2 into the next one counter-clockwise; they go off in the order they lit up. H1 and H2 wait on the far side of Pandora, opposite the first tower.",
       "roles": {
         "MainTank": {
@@ -136,8 +136,8 @@
         "line": 278
       },
       "title": "Set up for Polarizing Strikes",
-      "cue": "the last tower goes off",
-      "rule": "West group (MT, H1, M1, R1) goes 6m out south-west of Pandora, east group (OT, H2, M2, R2) 6m out south-east.",
+      "cue": "The last tower goes off",
+      "rule": "West group (MT, H1, M1, R1) goes 8m out south-west of Pandora, east group (OT, H2, M2, R2) 8m out south-east.",
       "roles": {
         "MainTank": {
           "rule": "Stand just north of Pandora so she faces north before Polarizing Strikes locks her facing."
@@ -157,7 +157,7 @@
       },
       "title": "Tanks bait the first lines",
       "cue": "Pandora faces north",
-      "rule": "Each round a light line hits the closest player on Pandora\u0027s left (west) and a dark line the closest on her right (east), and each is a stack. Tanks bait first: MT 4m out south-west, OT 4m out south-east, each group 6m out right behind its tank.",
+      "rule": "Each round a light line hits the closest player on Pandora's left (west) and a dark line the closest on her right (east), and each is a stack. Tanks bait first: MT about 6m out south-west, OT about 6m out south-east, each group a couple of metres behind its tank.",
       "tolerance": 2,
       "skip": false
     },
@@ -169,7 +169,7 @@
         "line": 285
       },
       "title": "Dodge the echo",
-      "cue": "the lines hit",
+      "cue": "The lines hit",
       "rule": "Each line explodes again where it went 2s later. Right after the hit everyone slips into the gap straight south, between the two lines; the pair that just baited moves to the other group\u0027s half of the gap and the next pair moves to the front.",
       "tolerance": 1.5,
       "skip": false
@@ -182,8 +182,8 @@
         "line": 284
       },
       "title": "Next pair baits",
-      "cue": "the echo goes off",
-      "rule": "Back out to the diagonals: the next pair in the order tanks, melee, ranged, healers steps to 4m with the rest 6m behind. Anyone who has already taken a line now stands on the other diagonal, so their next hit is the other colour.",
+      "cue": "The echo goes off",
+      "rule": "Back out to the diagonals: the next pair in the order tanks, melee, ranged, healers steps up to about 6m, with the rest a couple of metres behind. Anyone who has already taken a line now stands on the other diagonal, so their next hit is the other colour.",
       "tolerance": 2,
       "skip": false
     },
@@ -223,7 +223,7 @@
         "line": 124
       },
       "title": "Stack in the diamond (pass 2)",
-      "cue": "the first Path of Light and Path of Darkness casts start",
+      "cue": "The first Path of Light and Path of Darkness casts start",
       "rule": "The six seams leave one small diamond open, about 7m from the centre on a cardinal, boxed in by the three spots where a cardinal seam crosses a diagonal one. The whole party stacks inside it.",
       "tolerance": 2,
       "skip": false
@@ -235,7 +235,7 @@
         "line": 125
       },
       "title": "Step away from the first seams (pass 2)",
-      "cue": "the second Path of Light and Path of Darkness casts start",
+      "cue": "The second Path of Light and Path of Darkness casts start",
       "rule": "Shuffle a step across the diamond, away from the first pair of seams, before they explode and start rolling outwards.",
       "tolerance": 1.5,
       "skip": false
@@ -248,7 +248,7 @@
         "line": 129
       },
       "title": "Weave behind each wave (pass 2)",
-      "cue": "a wave of strips explodes",
+      "cue": "A wave of strips explodes",
       "rule": "Every 2s each strip rolls 5m further. Right after each explosion, step into the ground it just left, staying inside the diamond, until the last wave has passed.",
       "tolerance": 1.5,
       "skip": false
@@ -272,7 +272,7 @@
         "line": 167
       },
       "title": "Stack in the first tower (pass 2)",
-      "cue": "the first tower appears",
+      "cue": "The first tower appears",
       "rule": "Three towers appear one at a time on the south, north-west and north-east spots. Treat the first one as south: the whole party stacks inside it.",
       "tolerance": 2,
       "skip": false
@@ -304,7 +304,7 @@
         "line": 171
       },
       "title": "Tanks swap, DPS take their towers (pass 2)",
-      "cue": "the first wing hits",
+      "cue": "The first wing hits",
       "rule": "M1 and R1 move into the next tower clockwise, M2 and R2 into the next one counter-clockwise; they go off in the order they lit up. H1 and H2 wait on the far side of Pandora, opposite the first tower.",
       "roles": {
         "MainTank": {
@@ -324,8 +324,8 @@
         "line": 278
       },
       "title": "Set up for Polarizing Strikes (pass 2)",
-      "cue": "the last tower goes off",
-      "rule": "West group (MT, H1, M1, R1) goes 6m out south-west of Pandora, east group (OT, H2, M2, R2) 6m out south-east.",
+      "cue": "The last tower goes off",
+      "rule": "West group (MT, H1, M1, R1) goes 8m out south-west of Pandora, east group (OT, H2, M2, R2) 8m out south-east.",
       "roles": {
         "MainTank": {
           "rule": "Stand just north of Pandora so she faces north before Polarizing Strikes locks her facing."
@@ -345,7 +345,7 @@
       },
       "title": "Tanks bait the first lines (pass 2)",
       "cue": "Polarizing Strikes cast starts",
-      "rule": "Each round a light line hits the closest player on Pandora\u0027s left (west) and a dark line the closest on her right (east), and each is a stack. Tanks bait first: MT 4m out south-west, OT 4m out south-east, each group 6m out right behind its tank.",
+      "rule": "Each round a light line hits the closest player on Pandora's left (west) and a dark line the closest on her right (east), and each is a stack. Tanks bait first: MT about 6m out south-west, OT about 6m out south-east, each group a couple of metres behind its tank.",
       "tolerance": 2,
       "skip": false
     },
@@ -357,7 +357,7 @@
         "line": 285
       },
       "title": "Dodge the echo (pass 2)",
-      "cue": "the lines hit",
+      "cue": "The lines hit",
       "rule": "Each line explodes again where it went 2s later. Right after the hit everyone slips into the gap straight south, between the two lines; the pair that just baited moves to the other group\u0027s half of the gap and the next pair moves to the front.",
       "tolerance": 1.5,
       "skip": false
@@ -370,8 +370,8 @@
         "line": 284
       },
       "title": "Next pair baits (pass 2)",
-      "cue": "the echo goes off",
-      "rule": "Back out to the diagonals: the next pair in the order tanks, melee, ranged, healers steps to 4m with the rest 6m behind. Anyone who has already taken a line now stands on the other diagonal, so their next hit is the other colour.",
+      "cue": "The echo goes off",
+      "rule": "Back out to the diagonals: the next pair in the order tanks, melee, ranged, healers steps up to about 6m, with the rest a couple of metres behind. Anyone who has already taken a line now stands on the other diagonal, so their next hit is the other colour.",
       "tolerance": 2,
       "skip": false
     },
@@ -394,7 +394,7 @@
         "line": 124
       },
       "title": "Stack in the diamond (pass 3)",
-      "cue": "the first Path of Light and Path of Darkness casts start",
+      "cue": "The first Path of Light and Path of Darkness casts start",
       "rule": "The six seams leave one small diamond open, about 7m from the centre on a cardinal, boxed in by the three spots where a cardinal seam crosses a diagonal one. The whole party stacks inside it.",
       "tolerance": 2,
       "skip": false
@@ -406,7 +406,7 @@
         "line": 125
       },
       "title": "Step away from the first seams (pass 3)",
-      "cue": "the second Path of Light and Path of Darkness casts start",
+      "cue": "The second Path of Light and Path of Darkness casts start",
       "rule": "Shuffle a step across the diamond, away from the first pair of seams, before they explode and start rolling outwards.",
       "tolerance": 1.5,
       "skip": false
@@ -419,7 +419,7 @@
         "line": 129
       },
       "title": "Weave behind each wave (pass 3)",
-      "cue": "a wave of strips explodes",
+      "cue": "A wave of strips explodes",
       "rule": "Every 2s each strip rolls 5m further. Right after each explosion, step into the ground it just left, staying inside the diamond, until the last wave has passed.",
       "tolerance": 1.5,
       "skip": false

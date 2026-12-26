@@ -603,11 +603,11 @@ public sealed record FruP4UsurperAndOracleAiReplayStateMessage(
     int Practice, FruP4DarklitDragonsongRolls? DarklitDragonsong, FruP4CrystallizeTimeRolls? CrystallizeTime) : MpMessage, IScenarioReplayStateMessage;
 
 // With the Somber Dance bait the host's strat picked.
-public sealed record FruP4DarklitDragonsongRolls(PartyRole[] LineupOrder, int TetherWaterIndex, int FreeWaterIndex, bool EastWing, PartyRole SomberTank);
+public sealed record FruP4DarklitDragonsongRolls(PartyRole[] LineupOrder, int TetherWaterIndex, int FreeWaterIndex, bool EastWing, PartyRole SomberTank, bool LightPartyAkhMorn = false);
 
 // Debuffs is indexed by PartyRole. The heads' puddles follow as they drop
 // (FruP4CrystallizeTimeDragonPuddlesUpdateMessage).
-public sealed record FruP4CrystallizeTimeRolls(CrystallizeDebuff[] Debuffs, bool SlowNorthwest, CrystallizeCorner Corner);
+public sealed record FruP4CrystallizeTimeRolls(CrystallizeDebuff[] Debuffs, bool SlowNorthwest, CrystallizeCorner Corner, bool LightPartyAkhMorn = false);
 
 public sealed record DragonPuddleState(PartyRole Catcher, float X, float Y, float Z);
 
