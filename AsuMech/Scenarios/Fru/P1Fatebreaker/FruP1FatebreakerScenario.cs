@@ -26,7 +26,7 @@ public sealed class FruP1FatebreakerScenario : ISectionedScenario, IMultiplayerR
 {
     public string Name => "Fatebreaker";
     public IPhase Phase => FruZone.P1;
-    public bool SupportsMultiplayer => false;
+    public bool SupportsMultiplayer => true;
 
     public IReadOnlyList<IScenarioAi> AiStrats { get; } = [FruP1FatebreakerAi.Na(), FruP1FatebreakerAi.EuLpdu()];
 
@@ -93,7 +93,6 @@ public sealed class FruP1FatebreakerScenario : ISectionedScenario, IMultiplayerR
     private PartyRole enmity;
     private bool free;
     private readonly List<SimEnemy> skyImages = [];
-    private bool skyImagesInFog;
     private SimEnemy? cyclonicImage, heavensImage, westImage, northImage;
     private readonly List<SimEnemy> boundImages = [];
     private readonly List<(SimEnemy Halo, bool Flame)> halos = [];
@@ -112,7 +111,6 @@ public sealed class FruP1FatebreakerScenario : ISectionedScenario, IMultiplayerR
         enmity = state.Plays(P1Practice.UtopianSky) ? PartyRole.MainTank : PartyRole.OffTank;
         free = false;
         skyImages.Clear();
-        skyImagesInFog = false;
         boundImages.Clear();
         halos.Clear();
         Array.Clear(faithCasters);
@@ -371,16 +369,9 @@ public sealed class FruP1FatebreakerScenario : ISectionedScenario, IMultiplayerR
         {
             if (SpawnImage(new Placement(ImagePosition(octant), 0f).Face(Vector3.Zero)) is not { } image) continue;
             image.AddStatus(StatusId.Concealed);
+            image.SetVisibleWithin(ConcealedSightRange);
             skyImages.Add(image);
         }
-        skyImagesInFog = true;
-    }
-
-    public void Tick(float delta, float elapsed)
-    {
-        if (!skyImagesInFog || world.Party.Player is not { } player) return;
-        foreach (var image in skyImages)
-            image.SetVisible(Vector3.Distance(image.Position, player.Position) <= ConcealedSightRange);
     }
 
     private SimEnemy? SkyImageAt(int octant)
@@ -397,10 +388,10 @@ public sealed class FruP1FatebreakerScenario : ISectionedScenario, IMultiplayerR
 
     private void RemoveIdleSkyImages()
     {
-        skyImagesInFog = false;
         var active = ActiveSkyImages();
         foreach (var image in skyImages.Except(active).ToList())
         {
+            image.HoldVisibility();
             image.FadeOut();
             skyImages.Remove(image);
         }
