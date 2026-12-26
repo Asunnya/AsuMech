@@ -2,6 +2,8 @@ using System.Collections.Generic;
 using System.Linq;
 using AsuMech.Learn;
 using AsuMech.Learn.Toolbox;
+using AsuMech.Learn.Tools;
+using AsuMech.Scenarios;
 using NUnit.Framework;
 
 namespace AsuMech.Tests.Learn.Toolbox;
@@ -14,9 +16,8 @@ public class LessonToolboxLinksTests
     public void EveryLinkedPageExistsAndEveryStepKeyNamesALessonStep()
     {
         var problems = new List<string>();
-        foreach (var lesson in LessonLoader.All)
+        foreach (var (lesson, link) in LessonLoader.All.SelectMany(l => l.Toolboxes.Select(t => (l, t))))
         {
-            if (lesson.Toolbox is not { } link) continue;
             var at = $"{lesson.Scenario}/{lesson.Strat}";
             var plan = ToolboxPlans.Load(link.PlanId);
             if (plan is null) { problems.Add($"{at}: plan {link.PlanId} is not embedded"); continue; }
@@ -42,10 +43,47 @@ public class LessonToolboxLinksTests
     public void ALessonThatListsItsPagesLinksAtLeastAThirdOfItsSteps()
     {
         var thin = LessonLoader.All
-            .Where(l => l.Toolbox is { Pages.Count: > 0 })
-            .Select(l => (Lesson: l, Taught: l.Steps.Where(s => !s.Skip).Select(s => MasteryStore.StepId(s.Key)).Distinct().ToList()))
-            .Where(l => l.Taught.Count(id => l.Lesson.Toolbox!.Steps.Keys.Any(k => k.Split('|')[0] == id)) * 3 < l.Taught.Count)
-            .Select(l => $"{l.Lesson.Scenario}/{l.Lesson.Strat}");
+            .SelectMany(l => l.Toolboxes.Where(t => t.Pages is { Count: > 0 }).Select(t => (Lesson: l, Link: t)))
+            .Select(x => (x.Lesson, x.Link, Drawn: DrawnSteps(x.Lesson, x.Link)))
+            .Where(x => x.Drawn.Count(x.Link.Links) * 3 < x.Drawn.Count)
+            .Select(x => $"{x.Lesson.Scenario}/{x.Lesson.Strat}: {x.Link.PlanId}");
         Assert.That(thin, Is.Empty);
+    }
+
+    // The taught steps of the mechanics a plan links: a phase's other mechanics have plans of their own, or none.
+    private static List<string> DrawnSteps(Lesson lesson, LessonToolbox link)
+    {
+        var mechanics = link.Steps.Keys.Select(k => k.Split('@')[0]).ToHashSet();
+        return lesson.Steps.Where(s => !s.Skip && mechanics.Contains(s.Key.Cls)).Select(s => MasteryStore.StepId(s.Key)).Distinct().ToList();
+    }
+
+    // Plans of different mechanics share one run: each step opens one plan, and no two pin a roll to different values.
+    [Test]
+    public void ThePlansOfOneLessonNeitherShareAStepNorPinARollTwice()
+    {
+        var problems = LessonLoader.All.Where(l => l.MoreToolboxes != null).SelectMany(l =>
+            l.Toolboxes.SelectMany(t => t.Steps.Keys.Select(k => k.Split('|')[0]).Distinct()).GroupBy(id => id).Where(g => g.Count() > 1).Select(g => $"{l.Scenario}/{l.Strat}: {g.Key} is in two plans")
+                .Concat(l.Toolboxes.SelectMany(t => t.Example ?? []).GroupBy(kv => kv.Key).Where(g => g.Select(kv => kv.Value).Distinct().Count() > 1).Select(g => $"{l.Scenario}/{l.Strat}: {g.Key} is pinned twice")));
+        Assert.That(problems, Is.Empty);
+    }
+
+    // A page that depends on a roll names one the run reports.
+    [Test]
+    public void EveryRollAFruPageDependsOnIsReported()
+    {
+        var problems = new List<string>();
+        foreach (var lesson in LessonLoader.All.Where(l => l.Scenario.StartsWith("Fru")))
+        {
+            var scenario = ScenarioCatalog.Create().Scenarios.Single(s => s.GetType().Name == lesson.Scenario);
+            var rolls = new Dictionary<string, string>();
+            ScenarioRun.Execute(scenario.GetType(), 0, 1, new ScenarioRunOptions
+            {
+                StopAt = 1f, WriteArtifactsOnFailure = false,
+                Probe = p => { if (p.Game.ActiveScenario is { } running) rolls = StateSnapshot.Of(running); },
+            });
+            problems.AddRange(lesson.Toolboxes.SelectMany(t => t.Steps.Keys).Where(k => k.Contains('|')).SelectMany(k => k.Split('|')[1].Split('&')).Select(c => c.Split('=')[0]).Distinct()
+                .Where(name => !rolls.ContainsKey(name)).Select(name => $"{lesson.Scenario}/{lesson.Strat}: {name}"));
+        }
+        Assert.That(problems, Is.Empty);
     }
 }

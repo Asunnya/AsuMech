@@ -1006,7 +1006,7 @@ internal static class Cli
         if (opts.TryGetValue("example", out var text) && text.Length > 0)
             return text.Split(';', StringSplitOptions.RemoveEmptyEntries).Select(p => p.Split('=', 2)).Where(p => p.Length == 2).ToDictionary(p => p[0].Trim(), p => p[1].Trim());
         if (opts.TryGetValue("lesson", out var path) && path.Length > 0 && File.Exists(path))
-            return LessonLoader.Parse(File.ReadAllText(path)).Toolbox?.Example;
+            return LessonLoader.Parse(File.ReadAllText(path)).Example;
         return null;
     }
 

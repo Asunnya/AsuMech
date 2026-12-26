@@ -83,7 +83,7 @@ public static class LessonFile
                 case JsonTokenType.PropertyName:
                     name = reader.GetString()!.ToLowerInvariant();
                     nameStart = start;
-                    if (path is ["", "toolbox" or "pictures", "steps"]) ids.Add((start, NameEnd(json, start), reader.GetString()!));
+                    if (path is ["", "toolbox" or "pictures", "steps"] or ["", "moretoolboxes", "", "steps"]) ids.Add((start, NameEnd(json, start), reader.GetString()!));
                     break;
                 case JsonTokenType.StartObject or JsonTokenType.StartArray:
                     // Array items have no name of their own; whatever was read last is not it.

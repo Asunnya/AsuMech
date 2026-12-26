@@ -10,7 +10,9 @@ using AsuMech.Scenarios;
 namespace AsuMech.Learn.Tools;
 
 // The scenario's rolled state as strings: every public member of each *State object the scenario
-// holds, read by reflection so no scenario has to declare anything. Sim objects are skipped.
+// holds, read by reflection so no scenario has to declare anything. Sim objects are skipped. A phase's
+// rolls per mechanic (records nested in the State) are read too: "MirrorMirror.Pairs", counting
+// the passes of one that repeats ("FulgentBlade2.Mirrored"), and just "Pairs" while no other holds a different one.
 public static class StateSnapshot
 {
     public static Dictionary<string, string> Of(object scenario)
@@ -21,11 +23,32 @@ public static class StateSnapshot
             if (!field.FieldType.Name.EndsWith("State", StringComparison.Ordinal)) continue;
             if (field.GetValue(scenario) is not { } state) continue;
             var type = state.GetType();
+            var nested = new List<(string Name, string Roll, string Value)>();
             foreach (var p in type.GetProperties(BindingFlags.Instance | BindingFlags.Public).Where(p => p.GetIndexParameters().Length == 0))
-                Add(result, p.Name, Try(() => p.GetValue(state)));
+            {
+                var value = Try(() => p.GetValue(state));
+                if (p.PropertyType.DeclaringType == type && p.PropertyType.IsClass)
+                {
+                    if (value != null) nested.AddRange(Members(value).Select(m => (p.Name, m.Key, m.Value)));
+                }
+                else if (p.PropertyType.IsArray && p.PropertyType.GetElementType()!.DeclaringType == type)
+                    nested.AddRange(((Array)value!).Cast<object?>().SelectMany((v, i) => v is null ? [] : Members(v).Select(m => ($"{p.Name}{i + 1}", m.Key, m.Value))));
+                else Add(result, p.Name, value);
+            }
             foreach (var f in type.GetFields(BindingFlags.Instance | BindingFlags.Public))
                 Add(result, f.Name, Try(() => f.GetValue(state)));
+            foreach (var (name, roll, value) in nested) result.TryAdd($"{name}.{roll}", value);
+            foreach (var group in nested.GroupBy(n => n.Roll))
+                if (group.Select(n => n.Value).Distinct().Count() == 1) result.TryAdd(group.Key, group.First().Value);
         }
+        return result;
+    }
+
+    private static Dictionary<string, string> Members(object rolls)
+    {
+        var result = new Dictionary<string, string>();
+        foreach (var p in rolls.GetType().GetProperties(BindingFlags.Instance | BindingFlags.Public).Where(p => p.GetIndexParameters().Length == 0))
+            Add(result, p.Name, Try(() => p.GetValue(rolls)));
         return result;
     }
 

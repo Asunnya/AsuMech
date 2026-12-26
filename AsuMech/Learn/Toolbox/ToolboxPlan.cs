@@ -75,6 +75,8 @@ public sealed record LessonToolbox(string PlanId, Dictionary<string, string> Rol
     [JsonIgnore]
     public IEnumerable<int> AllPages => Steps.Values.Concat(Pages ?? []);
 
+    public bool Links(string stepId) => Steps.Keys.Any(k => k.Split('|')[0] == stepId);
+
     public int? PageFor(string stepId, IReadOnlyDictionary<string, string> rolls)
     {
         int? plain = null;

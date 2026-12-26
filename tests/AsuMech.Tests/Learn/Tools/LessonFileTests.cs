@@ -53,6 +53,13 @@ public class LessonFileTests
         => Assert.That(With(Json, First with { Time = 14.25f }, Loop), Is.EqualTo(Json.Replace("14.0", "14.25").Replace("Ai@14\"", "Ai@14.25\"")));
 
     [Test]
+    public void ANewTimeRenamesTheStepInEveryToolbox()
+    {
+        var json = Json.Replace("\"toolbox\"", "\"moreToolboxes\": [{ \"planId\": \"q\", \"roleMap\": {}, \"steps\": { \"Ai@14\": 3 } }],\n  \"toolbox\"");
+        Assert.That(LessonLoader.Parse(With(json, First with { Time = 14.25f }, Loop)).MoreToolboxes!.Single().Steps.Keys, Is.EqualTo(new[] { "Ai@14.25" }));
+    }
+
+    [Test]
     public void ALoopThatBecameOneOrderKeepsItsIndentation()
     {
         var written = With(Json, First, new LessonStepKey("Ai", Time: 20.5f, Line: 11));

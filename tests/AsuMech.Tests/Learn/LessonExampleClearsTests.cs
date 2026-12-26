@@ -11,7 +11,7 @@ public class LessonExampleClearsTests
     private static readonly ScenarioCatalog Catalog = ScenarioCatalog.Create();
 
     public static IEnumerable<TestCaseData> Examples()
-        => LessonLoader.All.Where(l => l.Toolbox is { ExampleSeed: not null })
+        => LessonLoader.All.Where(l => l.Toolboxes.FirstOrDefault() is { ExampleSeed: not null })
             .Select(l => new TestCaseData(l.Scenario, l.Strat).SetName($"ExampleClears({l.Scenario},{l.Strat})".Replace("(", " ").Replace(")", "")));
 
     [TestCaseSource(nameof(Examples))]
@@ -19,11 +19,11 @@ public class LessonExampleClearsTests
     {
         var scenario = Catalog.Scenarios.Single(s => s.GetType().Name == scenarioName);
         var stratIndex = scenario.AiStrats.ToList().FindIndex(a => a.Name == strat);
-        var link = LessonLoader.For(scenario, scenario.AiStrats[stratIndex])!.Toolbox!;
-        var run = ScenarioRun.Execute(scenario.GetType(), stratIndex, link.ExampleSeed!.Value, new ScenarioRunOptions
+        var lesson = LessonLoader.For(scenario, scenario.AiStrats[stratIndex])!;
+        var run = ScenarioRun.Execute(scenario.GetType(), stratIndex, lesson.Toolboxes.First().ExampleSeed!.Value, new ScenarioRunOptions
         {
             WriteArtifactsOnFailure = false,
-            Overrides = link.Example is { Count: > 0 } example ? o => ExampleOverrides.Apply(o, example) : null,
+            Overrides = lesson.Example is { Count: > 0 } example ? o => ExampleOverrides.Apply(o, example) : null,
         });
         Assert.That(run.Passed, Is.True, run.ToString);
     }

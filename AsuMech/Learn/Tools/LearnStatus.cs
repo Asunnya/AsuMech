@@ -67,7 +67,7 @@ public static class LearnStatus
             var rules = steps.SelectMany(s => new[] { s.Rule }.Concat(s.Roles?.Values.Select(r => r.Rule) ?? [])).Where(r => !string.IsNullOrWhiteSpace(r)).ToList();
             var sentences = rules.Count == 0 ? 0f : 100f * rules.Count(r => !Lesson.IsTable(r)) / rules.Count;
             var cues = steps.Count == 0 ? 0f : 100f * steps.Count(s => !string.IsNullOrWhiteSpace(s.Cue) || (s.Roles?.Values.Any(r => !string.IsNullOrWhiteSpace(r.Cue)) ?? false)) / steps.Count;
-            var residuals = family.Select(l => l.Toolbox?.Residual).OfType<float>().ToList();
+            var residuals = family.SelectMany(l => l.Toolboxes).Select(t => t.Residual).OfType<float>().ToList();
             sb.AppendLine($"{family.Key,-6} {family.Count(),7} {family.Count(l => !l.Draft),8}  {steps.Count,5}  {sentences,8:0}%  {cues,3:0}%  {(residuals.Count == 0 ? "-" : $"{residuals.Average():0.0} m ({residuals.Count})")}");
         }
         return sb.ToString();

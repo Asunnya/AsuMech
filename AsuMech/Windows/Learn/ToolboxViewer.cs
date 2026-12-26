@@ -59,18 +59,15 @@ internal sealed class ToolboxViewer : Window
     public override void PreOpenCheck()
     {
         var session = LearnSession.Current;
-        if (session is { Ended: false, Lesson.Toolbox: { } tb } && session.Level != LearnLevel.Exam)
+        if (session is { Ended: false, Lesson: { } lesson } && lesson.Toolboxes.FirstOrDefault() is { } first && session.Level != LearnLevel.Exam)
         {
             if (!ReferenceEquals(subscribed, session.Director))
             {
                 if (subscribed != null) subscribed.StepChanged -= OnStepChanged;
                 subscribed = session.Director;
                 subscribed.StepChanged += OnStepChanged;
-                plan = ToolboxPlans.Load(tb.PlanId);
-                link = tb;
-                own = plan is null ? [] : tb.AllPages.Where(i => i >= 0 && i < plan.Steps.Count).Distinct().Order().ToList();
+                Open(first);
                 role = session.Role;
-                shown = own.Count > 0 ? own[0] : 0;
                 follow = true;
             }
             IsOpen = plan != null;
@@ -81,6 +78,14 @@ internal sealed class ToolboxViewer : Window
             subscribed = null;
             IsOpen = false;
         }
+    }
+
+    private void Open(LessonToolbox toolbox)
+    {
+        link = toolbox;
+        plan = ToolboxPlans.Load(toolbox.PlanId);
+        own = plan is null ? [] : toolbox.AllPages.Where(i => i >= 0 && i < plan.Steps.Count).Distinct().Order().ToList();
+        shown = own.Count > 0 ? own[0] : 0;
     }
 
     private void OnStepChanged(ActiveStep step)
@@ -96,8 +101,10 @@ internal sealed class ToolboxViewer : Window
     private void Show(ActiveStep step)
     {
         if (link is null || step.Step is null) return;
+        var id = MasteryStore.StepId(step.Step.Key);
+        if (!link.Links(id) && LearnSession.Current?.Lesson?.Toolboxes.FirstOrDefault(t => t.Links(id)) is { } other && ToolboxPlans.Load(other.PlanId) != null) Open(other);
         var rolls = LearnSession.Current is { } session ? StateSnapshot.Of(session.Scenario) : [];
-        if (link.PageFor(MasteryStore.StepId(step.Step.Key), rolls) is { } index) shown = index;
+        if (link.PageFor(id, rolls) is { } index) shown = index;
     }
 
     private IDisposable? theme;

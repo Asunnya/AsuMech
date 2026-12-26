@@ -1,5 +1,7 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
+using System.Text.Json.Serialization;
 using AsuMech.Core.Game.Ai;
 using AsuMech.Core.Game.Party;
 
@@ -43,8 +45,17 @@ public sealed record LessonStep(
 public sealed record LessonSource(string Label, string Url);
 
 // Draft: the text came out of the authoring chain and nobody has reviewed it in game yet.
-public sealed record Lesson(string Scenario, string Strat, List<LessonSource> Sources, List<LessonStep> Steps, Toolbox.LessonToolbox? Toolbox = null, bool Draft = false, LessonPictures? Pictures = null)
+public sealed record Lesson(string Scenario, string Strat, List<LessonSource> Sources, List<LessonStep> Steps, Toolbox.LessonToolbox? Toolbox = null, bool Draft = false, LessonPictures? Pictures = null,
+    List<Toolbox.LessonToolbox>? MoreToolboxes = null)
 {
+    // A phase whose mechanics are drawn in separate plans: Toolbox first, then the rest.
+    [JsonIgnore]
+    public IEnumerable<Toolbox.LessonToolbox> Toolboxes => (Toolbox is { } first ? [first] : Enumerable.Empty<Toolbox.LessonToolbox>()).Concat(MoreToolboxes ?? []);
+
+    // The rolls the plans draw, over every plan; plans draw different mechanics, so none pins another's.
+    [JsonIgnore]
+    public Dictionary<string, string> Example => Toolboxes.SelectMany(t => t.Example ?? []).DistinctBy(kv => kv.Key).ToDictionary(kv => kv.Key, kv => kv.Value);
+
     // A drafted rule that still lists rolls and spots instead of telling the player what to read.
     public static bool IsTable(string? rule) => rule != null && (rule.StartsWith("Depends on ", StringComparison.Ordinal) || rule.Contains("read the strat", StringComparison.OrdinalIgnoreCase));
 

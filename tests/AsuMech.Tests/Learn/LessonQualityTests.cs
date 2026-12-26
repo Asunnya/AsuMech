@@ -148,18 +148,18 @@ public class LessonQualityTests
     private static bool HoldsLiteral(string text, string? literal) => literal != null && LessonSkeleton.HoldsLiteral(text, literal);
 
     public static IEnumerable<TestCaseData> LessonsWithAResidual()
-        => LessonLoader.All.Where(l => l.Toolbox is { ExampleSeed: not null, Residual: not null })
-            .Select(l => new TestCaseData(l.Scenario, l.Strat).SetName($"ToolboxStillAgrees({l.Scenario},{l.Strat})"));
+        => LessonLoader.All.SelectMany(l => l.Toolboxes.Select((t, i) => (Lesson: l, Link: t, Index: i))).Where(x => x.Link is { ExampleSeed: not null, Residual: not null })
+            .Select(x => new TestCaseData(x.Lesson.Scenario, x.Lesson.Strat, x.Index).SetName($"ToolboxStillAgrees({x.Lesson.Scenario},{x.Lesson.Strat}{(x.Index > 0 ? $",{x.Index}" : "")})"));
 
     // The plan's example seed, every role: the mean residual over the aligned steps may not grow by
     // more than a metre past what the author saw.
     [TestCaseSource(nameof(LessonsWithAResidual))]
-    public void ToolboxStillAgreesAsWellAsWhenAuthored(string scenarioName, string strat)
+    public void ToolboxStillAgreesAsWellAsWhenAuthored(string scenarioName, string strat, int toolbox)
     {
         var scenario = Catalog.Scenarios.Single(s => s.GetType().Name == scenarioName);
         var stratIndex = scenario.AiStrats.ToList().FindIndex(a => a.Name == strat);
         var lesson = LessonLoader.For(scenario, scenario.AiStrats[stratIndex])!;
-        var link = lesson.Toolbox!;
+        var link = lesson.Toolboxes.ElementAt(toolbox);
         var plan = ToolboxPlans.Load(link.PlanId);
         Assert.That(plan, Is.Not.Null, $"plan {link.PlanId} is not embedded");
         var seed = link.ExampleSeed!.Value;
@@ -170,7 +170,7 @@ public class LessonQualityTests
             ScenarioRun.Execute(scenario.GetType(), stratIndex, seed, new ScenarioRunOptions
             {
                 PlayerRole = role, WriteArtifactsOnFailure = false,
-                Overrides = link.Example is { Count: > 0 } example ? o => ExampleOverrides.Apply(o, example) : null,
+                Overrides = lesson.Example is { Count: > 0 } example ? o => ExampleOverrides.Apply(o, example) : null,
                 Probe = p => p.World.Guidance ??= sink,
             });
         }
