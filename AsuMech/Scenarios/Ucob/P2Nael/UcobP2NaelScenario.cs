@@ -19,7 +19,7 @@ namespace AsuMech.Scenarios.Ucob.P2Nael;
 
 // Nael deus Darnus from Heavensfall to the Ravensbeak that ends the dragons' elements. Pushed, she
 // leaves with her dragons, as a clear does; not pushed, the divebombs follow. Her HP is not
-// simulated. The main tank holds her throughout.
+// simulated. She chases the main tank throughout.
 public sealed class UcobP2NaelScenario : ISectionedScenario, IMultiplayerReplayable
 {
     public string Name => "Nael deus Darnus";
@@ -69,6 +69,8 @@ public sealed class UcobP2NaelScenario : ISectionedScenario, IMultiplayerReplaya
     public const float ThunderstruckSeconds = 5.09f;
     public static readonly float[] Quotes = [38.81f, 66.81f, 99.81f];
     public static readonly float[][] QuoteMoves = [[44.43f, 47.52f], [72.82f, 75.86f], [106.17f, 109.22f]];
+    // With her next auto-attack.
+    public const float NaelResumesAfterLastMove = 3f;
     public static readonly float[] IceHits =
     [
         41.22f, 43.27f, 45.32f, 47.38f, 56.53f, 58.59f, 60.64f, 62.70f,
@@ -144,6 +146,7 @@ public sealed class UcobP2NaelScenario : ISectionedScenario, IMultiplayerReplaya
     private readonly List<(Vector2 At, float HurtsAt, float Until)> hypernovaPuddles = [];
     private readonly List<SimEnemy?> dragons = [];
     private IReadOnlyList<Waymark> waymarks = [];
+    private UcobNaelChase chase = null!;
 
     public void Run(SimWorld worldParam, int? selectedAi)
     {
@@ -158,6 +161,7 @@ public sealed class UcobP2NaelScenario : ISectionedScenario, IMultiplayerReplaya
         hypernovaPuddles.Clear();
         dragons.Clear();
         nael = null;
+        chase = new UcobNaelChase(() => nael, () => party.Get(TankNaelHolds(world.Events.Elapsed)));
 
         if (selectedAi is { } idx && idx < AiStrats.Count)
             ((IScenarioAi<State>)AiStrats[idx]).Run(state, world);
@@ -199,7 +203,12 @@ public sealed class UcobP2NaelScenario : ISectionedScenario, IMultiplayerReplaya
         for (var i = 0; i < Quotes.Length; i++)
         {
             var quote = state.Quotes[i];
-            world.Events.Add(Quotes[i], () => UcobNaelQuotes.Say(world, nael, quote.YellRow, quote.Text));
+            world.Events.Add(Quotes[i], () =>
+            {
+                UcobNaelQuotes.Say(world, nael, quote.YellRow, quote.Text);
+                chase.Hold();
+            });
+            world.Events.Add(QuoteMoves[i][^1] + NaelResumesAfterLastMove, chase.Resume);
             foreach (var (move, at) in new[] { quote.First, quote.Second }.Zip(QuoteMoves[i]))
             {
                 var beam = move == NaelMove.ThermionicBeam ? beams++ : -1;
@@ -246,7 +255,11 @@ public sealed class UcobP2NaelScenario : ISectionedScenario, IMultiplayerReplaya
             if (state.Push == NaelPush.DivebombsOnly) StartAtTheDivebombs();
             return;
         }
-        world.Events.Add(NaelUntargetable, () => nael?.SetTargetable(false));
+        world.Events.Add(NaelUntargetable, () =>
+        {
+            chase.Stop();
+            nael?.SetTargetable(false);
+        });
         world.Events.Add(LeaveAnimations, PlayLeaveAnimations);
         world.Events.Add(DragonsLeave, DespawnDragons);
         world.Events.Add(End, DespawnAll);
@@ -266,6 +279,7 @@ public sealed class UcobP2NaelScenario : ISectionedScenario, IMultiplayerReplaya
             nael?.SetPosition(new Placement(ToWorld(DivebombsNaelSpot), 0f));
             nael?.SetVisible(true);
             nael?.SetTargetable(true);
+            chase.Chase();
         });
         var (_, from, to) = SwordSinks[^1];
         world.Events.Add(SwordAttaches, () => UcobZone.DalamudSword?.PlayBeat(from, to));
@@ -290,6 +304,7 @@ public sealed class UcobP2NaelScenario : ISectionedScenario, IMultiplayerReplaya
         }
         world.Events.Add(NaelLeavesForTheDive, () =>
         {
+            chase.Stop();
             nael?.SetTargetable(false);
             nael?.PlayActionTimeline(TimelineId.NaelLeaves);
         });
@@ -383,6 +398,7 @@ public sealed class UcobP2NaelScenario : ISectionedScenario, IMultiplayerReplaya
         boss.SetPosition(new Placement(tank.Position, boss.Rotation));
         boss.SetVisible(true);
         boss.SetTargetable(true);
+        chase.Chase();
         PlayEffect(boss, ActionId.DalamudDive, 1.1f, target: tank.GameObjectId, at: tank.Position, hits: [tank]);
         foreach (var hit in AliveMembers().Where(m => Vector2.Distance(Flat(m.Position), Flat(tank.Position)) <= State.DalamudDiveRadius).ToList())
         {

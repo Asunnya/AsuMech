@@ -42,6 +42,8 @@ public sealed class UcobP2NaelTuuflessAi : UcobP2NaelAi, IUcobStrat
     private const float FirstThunderEarDegrees = 118f;
 
     protected override bool BaitsOnTheMarkers => false;
+    protected override Vector2 NaelHome => Vector2.Zero;
+    protected override bool MainTankHoldsHerFromTheNorth => true;
 
     protected override Vector2 StackForHeavensfall
     {

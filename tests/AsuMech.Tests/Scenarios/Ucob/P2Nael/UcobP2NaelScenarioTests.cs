@@ -235,6 +235,65 @@ public class UcobP2NaelScenarioTests
             .ShouldKill(ActionId.IronChariot, CasterDps);
 
     [Test]
+    public void NaelGoesAfterTheMainTankAndThePartyGoesWithHer([Values(0, 1)] int strat)
+    {
+        Vector2 nael = default, tank = default;
+        var party = new List<Vector2>();
+        Negative<UcobP2NaelScenario>(MainTank, strat)
+            .TeleportAt(26f, to: new Vector2(-9f, 1f))
+            .At(36.8f, p =>
+            {
+                nael = NaelAt(p);
+                tank = Flat(p.Member(MainTank)!.Position);
+                party.AddRange(AllBut(MainTank).Select(r => Flat(p.Member(r)!.Position)));
+            })
+            .Play();
+        Assert.Multiple(() =>
+        {
+            Assert.That(Vector2.Distance(nael, tank), Is.LessThan(3.3f));
+            Assert.That(party.Select(at => Vector2.Distance(at, nael)), Is.All.LessThan(6f));
+        });
+    }
+
+    [Test]
+    public void NaelStandsStillFromAQuoteUntilAfterItsLastMove()
+    {
+        Vector2 atTheQuote = default, afterTheMoves = default, later = default;
+        Negative<UcobP2NaelScenario>(MainTank)
+            .TeleportAt(UcobP2NaelScenario.Quotes[0] + 0.3f, to: new Vector2(-14f, 9f))
+            .At(UcobP2NaelScenario.Quotes[0] + 0.1f, p => atTheQuote = NaelAt(p))
+            .At(UcobP2NaelScenario.QuoteMoves[0][1] + 0.2f, p => afterTheMoves = NaelAt(p))
+            .At(UcobP2NaelScenario.QuoteMoves[0][1] + UcobP2NaelScenario.NaelResumesAfterLastMove + 1f, p => later = NaelAt(p))
+            .Overrides<UcobP2NaelStateOverrides>(o => o.Quotes[0] = 0)
+            .Play();
+        Assert.That(Vector2.Distance(afterTheMoves, atTheQuote), Is.LessThan(0.1f));
+        Assert.That(Vector2.Distance(later, atTheQuote), Is.GreaterThan(2f));
+    }
+
+    // The raidplan holds her on marker D; Tuufless in the middle.
+    [TestCase(0, 9f)]
+    [TestCase(1, 0f)]
+    public void TheMainTankBotKeepsHerWhereTheStratHoldsHer(int strat, float z)
+    {
+        for (var seed = 0; seed < 10; seed++)
+        {
+            var spots = new List<Vector2>();
+            var run = ScenarioRun.Execute(typeof(UcobP2NaelScenario), strat, seed, new ScenarioRunOptions
+            {
+                StopAt = UcobP2NaelScenario.QuoteMoves[2][0] - 1f,
+                Probe = p => { if (UcobP2NaelScenario.Quotes.Any(q => p.Crossed(q))) spots.Add(NaelAt(p)); },
+            });
+            Assert.That(run.Passed, run.ToString);
+            Assert.That(spots.Select(at => Vector2.Distance(at, new Vector2(0f, z))), Is.All.LessThan(4f), $"seed {seed}");
+        }
+    }
+
+    private static Vector2 NaelAt(ScenarioProbe p)
+        => Flat(p.World.Children.OfType<SimEnemy>().First(e => e.IsActive && e.BNpcBaseId == BNpcBaseId.NaelDeusDarnus).Position);
+
+    private static Vector2 Flat(Vector3 at) => new(at.X, at.Z);
+
+    [Test]
     public void AnUncleansedDoomKills()
         => Negative<UcobP2NaelScenario>(CasterDps)
             .Overrides<UcobP2NaelStateOverrides>(o => o.DoomTargets = [[CasterDps, MeleeDpsA], [RegenHealer, ShieldHealer, MeleeDpsB], [OffTank, MainTank, PhysRangedDps]])

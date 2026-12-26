@@ -47,6 +47,7 @@ public class UcobP2NaelAi : IScenarioAi<UcobP2NaelState>
     private State state = null!;
     private SimWorld world = null!;
     private Vector2 nael = new(0f, 9f);
+    private Vector2 inward = new(0f, -1f);
     private int danceStep;
     private float danceRadius = StackRadius;
     private Vector2? ravenSpot;
@@ -58,6 +59,7 @@ public class UcobP2NaelAi : IScenarioAi<UcobP2NaelState>
         state = stateParam;
         world = worldParam;
         nael = new Vector2(0f, 9f);
+        inward = new Vector2(0f, -1f);
         ResetDance();
         ravenSpot = null;
         dodges.Clear();
@@ -70,12 +72,18 @@ public class UcobP2NaelAi : IScenarioAi<UcobP2NaelState>
         if (state.Push == NaelPush.DivebombsOnly)
         {
             nael = Scenario.DivebombsNaelSpot;
-            ai.Move(Scenario.DivebombsStart + After, () => Formation(), jitter: 0f, sprint: true);
+            FaceTheMiddle();
+            ai.Move(Scenario.DivebombsStart + After, () => Formation(), jitter: 0f, sprint: true, live: true);
             BaitTheDivebombs(ai);
             return;
         }
         var times = new SortedSet<float> { 0.3f, Scenario.Heavensfall + 0.2f, Scenario.ThermionicBurstCasts[0] + Scenario.ThermionicBurstCastSeconds + After };
-        ai.Move(Scenario.DalamudDive + After, () => { nael = WhereItStands(MainTank) ?? nael; return Formation(); }, jitter: 0f, sprint: true);
+        ai.Move(Scenario.DalamudDive + After, () =>
+        {
+            nael = WhereItStands(MainTank) ?? nael;
+            FaceTheMiddle();
+            return Formation(look: false);
+        }, jitter: 0f, sprint: true);
         times.Add(Scenario.DalamudDive + 0.15f);
 
         for (var i = 0; i < Scenario.ThunderMarks.Length; i++)
@@ -102,16 +110,23 @@ public class UcobP2NaelAi : IScenarioAi<UcobP2NaelState>
         }
         times.Add(DanceStarts[1]);
         times.Add(DanceStarts[2]);
+        foreach (var (from, to) in TimeToDrag)
+        {
+            times.Add(from);
+            times.Add(from + SheIsDraggedBy);
+            times.Add(to);
+        }
         ai.Move(Scenario.QuoteMoves[2][0] + After, () =>
         {
             var home = nael;
             nael = WhereItStands(state.RavenDiveTarget) ?? nael;
+            FaceTheMiddle();
             ravenSpot = nael + Vector2.Normalize(home - nael + new Vector2(0.001f, 0f)) * (state.Quotes[2].Second == NaelMove.LunarDynamo ? RavenDynamoDistance : RavenChariotDistance);
-            return Formation();
-        }, jitter: 0f, sprint: true);
-        ai.Move(DanceStarts[2], StartTheLastDanceWhereTheStackStands, jitter: 0f, sprint: true);
-        ai.Move(DanceStarts[1], () => { ResetDance(); return Formation(DanceStarts[1]); }, jitter: 0f, sprint: true);
-        ai.Move(StackRegroupsAfterFirstDance, () => { ResetDance(); return Formation(StackRegroupsAfterFirstDance); }, jitter: 0f, sprint: true);
+            return Formation(look: false);
+        }, jitter: 0f, sprint: true, live: true);
+        ai.Move(DanceStarts[2], StartTheLastDanceWhereTheStackStands, jitter: 0f, sprint: true, live: true);
+        ai.Move(DanceStarts[1], () => { ResetDance(); return Formation(DanceStarts[1]); }, jitter: 0f, sprint: true, live: true);
+        ai.Move(StackRegroupsAfterFirstDance, () => { ResetDance(); return Formation(StackRegroupsAfterFirstDance); }, jitter: 0f, sprint: true, live: true);
 
         for (var set = 0; set < Scenario.WingsCasts.Length; set++)
         {
@@ -119,7 +134,7 @@ public class UcobP2NaelAi : IScenarioAi<UcobP2NaelState>
             {
                 var (s, n) = (set, i);
                 var cast = Scenario.WingsCasts[set][i];
-                ai.Move(cast + 0.08f, () => DodgeWings(s, n, cast), jitter: 0f, sprint: true);
+                ai.Move(cast + 0.08f, () => DodgeWings(s, n, cast), jitter: 0f, sprint: true, live: true);
                 times.Add(cast + Scenario.WingsCastSeconds + After);
                 var go = CleanseWalkFrom(cast);
                 for (var t = go; t <= go + DoomWalk + 0.01f; t += WalkRecheck) times.Add(t);
@@ -127,10 +142,83 @@ public class UcobP2NaelAi : IScenarioAi<UcobP2NaelState>
         }
 
         foreach (var at in times)
-            ai.Move(at, () => Formation(at), jitter: 0f, sprint: true);
+            ai.Move(at, () => Formation(at), jitter: 0f, sprint: true, live: at > Scenario.DalamudDive + After);
+
+        for (var at = Scenario.DalamudDive + FollowNaelEvery; at < Scenario.RavensbeakCast; at += FollowNaelEvery)
+            ai.Move(at, GoWithNael, jitter: 0f, sprint: true, live: true);
 
         if (state.HasDivebombs) BaitTheDivebombs(ai);
     }
+
+    protected virtual Vector2 NaelHome => new(0f, 9f);
+    protected virtual bool MainTankHoldsHerFromTheNorth => false;
+
+    private const float FollowNaelEvery = 0.5f;
+    private const float NaelMoved = 0.6f;
+    private const float HoldReach = 2.9f;
+    private const float PullReach = 3.1f;
+    private const float DraggedPastTheMiddle = 4f;
+    private const float SheIsDraggedBy = 2.5f;
+    private const float BesideNaelClearance = State.WingsRadius + 0.4f;
+    private const int EarsPastTheLoneFire = 1;
+    private const float AboutToLand = 0.3f;
+    private static readonly (float From, float To)[] TimeToDrag = [(Scenario.DalamudDive + 0.5f, 36.5f), (57.85f, 62.5f), (91.6f, 98f)];
+
+    private void FaceTheMiddle()
+    {
+        if (nael.LengthSquared() > 0.01f) inward = Vector2.Normalize(-nael);
+    }
+
+    private Vector2? NaelStands()
+        => world.Children.OfType<SimEnemy>().FirstOrDefault(e => e.IsActive && e.BNpcBaseId == UcobConstants.BNpcBaseId.NaelDeusDarnus) is { } boss
+            ? UcobSim.Flat(boss.Position)
+            : null;
+
+    private void LookForNael()
+    {
+        if (world.Events.Elapsed <= Scenario.DalamudDive + After) return;
+        nael = NaelStands() ?? nael;
+        if (danceStep == 0 && ravenSpot is null && Vector2.Dot(inward, nael) > DraggedPastTheMiddle) FaceTheMiddle();
+    }
+
+    private ISwapStep GoWithNael()
+        => NaelStands() is { } at && Vector2.Distance(at, nael) > NaelMoved ? Formation() : AiMove.Create(new Vector2?[8]).NaturalOrder();
+
+    private Vector2 MainTankSpot(float now)
+    {
+        if (TimeToDrag.Any(w => now >= w.From && now < w.To))
+        {
+            if (Vector2.Distance(nael, NaelHome) > NaelMoved) return NaelHome + Vector2.Normalize(NaelHome - nael) * PullReach;
+            if (MainTankHoldsHerFromTheNorth) return nael + new Vector2(0f, -HoldReach);
+        }
+        var towardTheStack = nael + Vector2.Normalize(Cluster() - nael) * HoldReach;
+        var spot = livePuddles.Any(p => p.Until > now && Vector2.Distance(p.At, towardTheStack) < BesideNaelClearance) ? Cluster() : towardTheStack;
+        return WhereItStands(MainTank) is { } here && WalksIntoALivePuddle(here, spot, now, float.MaxValue) ? here : spot;
+    }
+
+    private bool WalksIntoALivePuddle(Vector2 here, Vector2 spot, float now, float landsWithin)
+        => livePuddles.Any(p => p.Until > now && p.Until - now < landsWithin && Vector2.Distance(p.At, here) > State.WingsRadius
+                                && DistanceToSegment(p.At, here, spot) < BesideNaelClearance);
+
+    private static readonly float[] AcrossOffsets = [0f, 20f, -20f, 40f, -40f, 60f, -60f, 75f, -75f];
+
+    private Vector2 MainTankAcrossFromTheStack
+    {
+        get
+        {
+            var across = Vector2.Normalize(nael - Cluster()) * HoldReach;
+            return AcrossOffsets.Select(degrees => nael + Rotate(across, degrees))
+                .OrderByDescending(spot => livePuddles.Where(p => p.Until > world.Events.Elapsed)
+                    .Select(p => MathF.Min(BesideNaelClearance, Vector2.Distance(p.At, spot))).DefaultIfEmpty(BesideNaelClearance).Min())
+                .First();
+        }
+    }
+
+    private Vector2? WingsPuddleShown()
+        => world.Children.OfType<SimEnemy>()
+            .Where(e => e.IsActive && e.IsCasting && e.CastActionId == UcobConstants.ActionId.WingsOfSalvation)
+            .Select(e => Flat(e.CastTargetLocation))
+            .FirstOrDefault();
 
     private const float BaitRadius = 21f;
     private const float StagingRadius = 14f;
@@ -387,7 +475,8 @@ public class UcobP2NaelAi : IScenarioAi<UcobP2NaelState>
 
     private ISwapStep StartTheLastDanceWhereTheStackStands()
     {
-        var here = ravenSpot ?? Cluster();
+        LookForNael();
+        var here = ravenSpot is { } afterTheDive ? StackForTheFourthFire(afterTheDive) : Cluster();
         ravenSpot = null;
         ResetDance();
         danceStep = Enumerable.Range(0, DanceDegrees.Length).MinBy(step => Vector2.Distance(DanceSpot(step), here));
@@ -400,15 +489,19 @@ public class UcobP2NaelAi : IScenarioAi<UcobP2NaelState>
         danceRadius = StackRadius;
     }
 
-    private ISwapStep Formation(float? at = null, [CallerLineNumber] int step = 0) => SendTo(Spots(world.Events.Elapsed), at, step);
+    private ISwapStep Formation(float? at = null, bool look = true, [CallerLineNumber] int step = 0)
+    {
+        if (look) LookForNael();
+        return SendTo(Spots(world.Events.Elapsed), at, step);
+    }
 
     private ISwapStep DodgeWings(int set, int index, float cast, [CallerLineNumber] int step = 0)
     {
+        LookForNael();
         var now = world.Events.Elapsed;
-        var spots = Spots(now);
         if (world.Party.Get(state.WingsTargets[set][index]) is { } target && target.IsAlive())
         {
-            var puddle = WhereItStands(state.WingsTargets[set][index])!.Value;
+            var puddle = WingsPuddleShown() ?? WhereItStands(state.WingsTargets[set][index])!.Value;
             var until = cast + Scenario.WingsCastSeconds + After;
             livePuddles.Add((puddle, until));
             TurnTheStackAQuarterClockwise();
@@ -417,7 +510,7 @@ public class UcobP2NaelAi : IScenarioAi<UcobP2NaelState>
             {
                 if (later[(int)role] is not { } walking) continue;
                 var spot = Spot(role, until - 0.3f, afterWalk: true);
-                if (IsInCluster(spot)) continue;
+                if (IsInCluster(spot) || (role == MainTank && Vector2.Distance(walking, puddle) > State.WingsRadius + 0.1f)) continue;
                 var at = WhereItStands(role) ?? spot;
                 if (new[] { walking, spot, at }.All(p => Vector2.Distance(p, puddle) > DodgeTrigger)) continue;
                 var from = now;
@@ -498,6 +591,8 @@ public class UcobP2NaelAi : IScenarioAi<UcobP2NaelState>
         var result = new Vector2?[8];
         foreach (var group in Enum.GetValues<PartyRole>().GroupBy(role => OffOthersCircles(role, Spot(role, now), now)))
             Place(result, Cluster(group.Key, group));
+        if (ravenSpot is null && IsInCluster(OffOthersCircles(MainTank, Spot(MainTank, now), now)))
+            result[(int)MainTank] = OffOthersCircles(MainTank, MainTankSpot(now), now);
         return result;
     }
 
@@ -510,6 +605,7 @@ public class UcobP2NaelAi : IScenarioAi<UcobP2NaelState>
         if (role == alone && ((now >= Scenario.FireTethers[State.FireTakenAlone] && now < Fireball(State.FireTakenAlone) + After)
                               || (now >= FireballAloneAgainFrom && now < Fireball(2) + After)))
         {
+            if (role == MainTank) return MainTankAcrossFromTheStack;
             foreach (var walk in doomWalks)
                 if (Walker(walk, now) == role && walk.From >= FireballAloneAgainFrom - 3f && walk.From <= Fireball(2))
                     return nael + Vector2.Normalize(walk.Circle - nael + new Vector2(0.001f, 0f)) * FireOutRadius;
@@ -520,17 +616,17 @@ public class UcobP2NaelAi : IScenarioAi<UcobP2NaelState>
         {
             var holders = state.ThunderTargets[i];
             var index = holders.ToList().IndexOf(role);
-            if (index < 0 || now < ThunderEarsFrom(i)) continue;
+            if (index < 0 || now < ThunderEarsFrom(i) || (i == EarsPastTheLoneFire && alone == MainTank && now < Fireball(State.FireTakenAlone) + After)) continue;
             if (now < ThunderSplash(i) + After) return Ear(i, index, now);
         }
         var q = Array.FindIndex(Scenario.QuoteMoves, moves => now >= moves[0] - 10f && now < moves[1] + After);
         if (q == 2)
         {
             if (now < Scenario.QuoteMoves[2][0] + After)
-                return RavenSpreadSpot(role, nael, Inward);
+                return role == MainTank ? WithinReach(RavenSpreadSpot(role, nael, inward)) : RavenSpreadSpot(role, nael, inward);
             if (ravenSpot is { } raven) return raven;
         }
-        if (ravenSpot is { } fourthFire) return fourthFire;
+        if (ravenSpot is { } afterTheDive) return role == MainTank ? WithinReach(StackForTheFourthFire(afterTheDive)) : StackForTheFourthFire(afterTheDive);
         if (q >= 0)
         {
             var moves = Scenario.QuoteMoves[q];
@@ -539,7 +635,7 @@ public class UcobP2NaelAi : IScenarioAi<UcobP2NaelState>
             var at = moves[next];
             if (now >= at - StackLead)
             {
-                if (move == NaelMove.IronChariot) return nael + Inward * ChariotRadius;
+                if (move == NaelMove.IronChariot) return nael + inward * ChariotRadius;
                 if (move == NaelMove.ThermionicBeam) return Cluster();
             }
         }
@@ -572,12 +668,34 @@ public class UcobP2NaelAi : IScenarioAi<UcobP2NaelState>
 
     private Vector2 Ear(int set, int holder, float now)
     {
-        if (set == 0) return FirstThunderEar(nael, Inward, state.ThunderTargets[0], holder);
-        if (fixedEars.TryGetValue((set, holder), out var known)) return known.Spot;
+        if (set == 0) return FirstThunderEar(nael, inward, state.ThunderTargets[0], holder);
+        if (state.ThunderTargets[set][holder] == MainTank) return MainTankAcrossFromTheStack;
+        var ear = FarEar(set, holder, now);
+        if (WhereItStands(state.ThunderTargets[set][holder]) is not { } here) return ear;
+        if (WalksIntoALivePuddle(here, ear, world.Events.Elapsed, AboutToLand)) return here;
+        if (!state.ThunderTargets[set].Contains(MainTank)) return ear;
+        var stillReached = MathF.Max(0f, ThunderSplash(set) - world.Events.Elapsed) * AiManager.SprintSpeed;
+        return stillReached >= Vector2.Distance(here, ear) ? ear : FarthestFromEveryone(here, stillReached);
+    }
+
+    private Vector2 FarthestFromEveryone(Vector2 here, float reached)
+    {
+        var (mainTank, stack, now) = (MainTankAcrossFromTheStack, Cluster(), world.Events.Elapsed);
+        return Enumerable.Range(0, 24).Select(i => here + Compass(15f * i) * reached).Append(here)
+            .Where(spot => spot == here || livePuddles.All(p => p.Until <= now || DistanceToSegment(p.At, here, spot) > BesideNaelClearance))
+            .MaxBy(spot => MathF.Min(Vector2.Distance(spot, mainTank), Vector2.Distance(spot, stack)));
+    }
+
+    private Vector2 FarEar(int set, int holder, float now)
+    {
+        var withTheMainTank = state.ThunderTargets[set].Contains(MainTank);
+        if (fixedEars.TryGetValue((set, holder), out var known)
+            && (!withTheMainTank || Vector2.Distance(known.Spot, MainTankAcrossFromTheStack) >= EarClearance)) return known.Spot;
         var away = Vector2.Normalize(nael - Cluster() + new Vector2(0.001f, 0f));
         var sign = FarEarDegrees[holder] < 0f ? -1f : 1f;
         var taken = fixedEars.Where(e => e.Key.Set == set).Select(e => e.Value.Spot).ToList();
         var avoid = new List<Vector2> { Cluster() };
+        if (withTheMainTank) avoid.Add(MainTankAcrossFromTheStack);
         avoid.AddRange(livePuddles.Where(p => p.Until > now).Select(p => p.At));
         var ear = nael + Rotate(away, FarEarDegrees[holder]) * FarEarRadius;
         for (var degrees = MathF.Abs(FarEarDegrees[holder]); degrees <= 180f; degrees += 15f)
@@ -618,9 +736,11 @@ public class UcobP2NaelAi : IScenarioAi<UcobP2NaelState>
 
     private Vector2 Cluster() => DanceSpot(danceStep);
 
-    private Vector2 DanceSpot(int step) => nael + Rotate(Inward, DanceDegrees[step]) * danceRadius;
+    private Vector2 DanceSpot(int step) => nael + Rotate(inward, DanceDegrees[step]) * danceRadius;
 
-    private Vector2 Inward => nael.LengthSquared() < 0.01f ? new Vector2(0f, -1f) : Vector2.Normalize(-nael);
+    private Vector2 StackForTheFourthFire(Vector2 raven) => nael + Vector2.Normalize(raven - nael) * StackRadius;
+
+    private Vector2 WithinReach(Vector2 spot) => nael + Vector2.Normalize(spot - nael) * MathF.Min(HoldReach, Vector2.Distance(spot, nael));
 
     protected static Vector2 Rotate(Vector2 v, float degrees)
     {

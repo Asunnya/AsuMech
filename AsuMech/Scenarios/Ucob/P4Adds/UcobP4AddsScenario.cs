@@ -99,7 +99,7 @@ public sealed class UcobP4AddsScenario : IMultiplayerReplayable
     private AddsTwisters twisters = null!;
     private UcobLiquidHell liquidHell = null!;
     private AddsHatches hatches = null!;
-    private bool naelHolding;
+    private UcobNaelChase naelChase = null!;
 
     public static PartyRole TwintaniaHolder(State state, float at) => at < AggroSwap ? state.TwintaniaTank : state.NaelTank;
 
@@ -119,7 +119,7 @@ public sealed class UcobP4AddsScenario : IMultiplayerReplayable
         liquidHell = new UcobLiquidHell(world, damage);
         hatches = new AddsHatches(world, damage, neurolinks, spawned);
         twintania = nael = bahamut = null;
-        naelHolding = false;
+        naelChase = new UcobNaelChase(() => nael, NaelTank);
 
         if (selectedAi is { } idx && idx < AiStrats.Count)
             ((IScenarioAi<State>)AiStrats[idx]).Run(state, world);
@@ -167,7 +167,7 @@ public sealed class UcobP4AddsScenario : IMultiplayerReplayable
             world.Events.Add(Quotes[q], () => HoldNael(quote));
             foreach (var (move, at) in quote.Moves.Zip(QuoteMoves[q]))
                 world.Events.Add(at, () => NaelMoveHit(move, dive, beam));
-            world.Events.Add(QuoteMoves[q][^1] + NaelResumesAfterLastMove, ReleaseNael);
+            world.Events.Add(QuoteMoves[q][^1] + NaelResumesAfterLastMove, naelChase.Resume);
         }
 
         world.Events.Add(MegaflareCast, () => UcobSim.CastSelf(nael, ActionId.Megaflare, MegaflareCastSeconds));
@@ -275,22 +275,13 @@ public sealed class UcobP4AddsScenario : IMultiplayerReplayable
     private void ChaseHolders()
     {
         twintania?.SetTarget(TwintaniaTank());
-        if (naelHolding) nael?.SetTarget(NaelTank(), follow: false);
-        else nael?.SetTarget(NaelTank());
+        naelChase.Chase();
     }
 
     private void HoldNael(NaelTripleQuote quote)
     {
         UcobNaelQuotes.Say(world, nael, quote.YellRow, quote.Text);
-        naelHolding = true;
-        nael?.Follow(null);
-        nael?.StopMoving();
-    }
-
-    private void ReleaseNael()
-    {
-        naelHolding = false;
-        nael?.SetTarget(NaelTank());
+        naelChase.Hold();
     }
 
     private void NaelMoveHit(NaelMove move, PartyRole dive, PartyRole beam)
