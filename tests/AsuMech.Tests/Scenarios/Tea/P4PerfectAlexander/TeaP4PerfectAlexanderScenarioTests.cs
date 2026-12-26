@@ -423,6 +423,20 @@ public class TeaP4PerfectAlexanderScenarioTests
     }
 
     // SunnyDay runs only the whole phase.
+    // The Ai's chase of a walker who has not arrived would never let go of a player.
+    [TestCase(P4Practice.CapitalPunishmentOne, OffTank, 2)]
+    [TestCase(P4Practice.CapitalPunishmentTwo, MainTank, 1)]
+    [TestCase(P4Practice.CapitalPunishmentThree, OffTank, 3)]
+    public void ATankWhoNeverWalksToItsSpotDoesNotHoldTheRunOpen(P4Practice practice, PartyRole tank, int seed)
+    {
+        var run = ScenarioRun.Execute(typeof(TeaP4PerfectAlexanderScenario), 0, seed, new ScenarioRunOptions
+        {
+            PlayerRole = tank, WriteArtifactsOnFailure = false, Takeovers = [new Takeover(0.5f, null)],
+            Overrides = o => ((TeaP4PerfectAlexanderStateOverrides)o).Practice = practice,
+        });
+        Assert.That(run.Failure, Is.Null);
+    }
+
     [TestCaseSource(nameof(Practices))]
     public void EachPracticeClearsWithTheStrat(P4Practice practice)
     {
