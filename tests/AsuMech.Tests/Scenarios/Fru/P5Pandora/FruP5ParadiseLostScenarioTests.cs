@@ -6,12 +6,13 @@ using AsuMech.Scenarios.Fru.P5Pandora;
 using static AsuMech.Tests.FruP5Tab;
 using static AsuMech.Core.Game.Party.PartyRole;
 using static AsuMech.Scenarios.Fru.FruConstants;
+using static AsuMech.Tests.NegativeRun;
 
 namespace AsuMech.Tests;
 
 // On the phase clock: Paradise Lost starts at 250.52 with an 11.7s cast on Pandora's own bar and the
 // 21.2s enrage under it. The party's limit break fills to three bars at 262.96, and Pandora falls
-// at 271.6 as the enrage runs out, which never goes off.
+// at 271.6 as the enrage runs out, which only goes off when it is asked to play out.
 public class FruP5ParadiseLostScenarioTests
 {
     private const float CastAt = 250.52f;
@@ -30,6 +31,34 @@ public class FruP5ParadiseLostScenarioTests
             Assert.That(run.Passed, run.ToString);
             Assert.That(Rows().Where(r => r["id"] == ActionId.ParadiseLostEnrage.ToString()), Is.Empty);
         });
+    }
+
+    [Test]
+    public void PlayedOutTheEnrageWipesTheParty()
+        => Negative<FruP5PandoraScenario>(MeleeDpsA)
+            .Overrides<FruP5PandoraStateOverrides>(o => TabParadiseLost(o).PlayOutEnrage = true)
+            .ShouldKill(ActionId.ParadiseLostEnrage, PerRole.All);
+
+    [Test]
+    public void TheEnrageLandsAsItsCastRunsOut()
+    {
+        var run = ScenarioRun.Execute(typeof(FruP5PandoraScenario), 0, 1, new ScenarioRunOptions
+        {
+            PlayerRole = MeleeDpsA, WriteArtifactsOnFailure = false, Overrides = o => TabParadiseLost(o).PlayOutEnrage = true,
+        });
+        var lands = Rows().Where(r => r["kind"] == "ability" && r["id"] == ActionId.ParadiseLostEnrage.ToString()).Select(Time).ToList();
+        Assert.Multiple(() =>
+        {
+            Assert.That(lands, Is.EqualTo(new[] { CastAt + 21.4f }).Within(0.25f));
+            Assert.That(run.Deaths.Select(d => d.Role), Is.EquivalentTo(PerRole.All));
+        });
+    }
+
+    [Test]
+    public void PlayingOutTheEnrageLeavesTheOtherTabsAlone()
+    {
+        var run = ScenarioRun.Execute(typeof(FruP5PandoraScenario), 0, 1, new ScenarioRunOptions { PlayerRole = MeleeDpsA, Overrides = o => TabFulgentBlade(o).PlayOutEnrage = true });
+        Assert.That(run.Passed, run.ToString());
     }
 
     [Test]
