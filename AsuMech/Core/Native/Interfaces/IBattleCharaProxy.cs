@@ -46,6 +46,9 @@ public interface IBattleCharaProxy
     bool HasDrawObject { get; }
     bool IsDrawObjectVisible { get; set; }
 
+    // The rule IsDrawObjectVisible is written from, for the other clients of a multiplayer session.
+    void SetSight(ModelSight sight, float range) { }
+
     byte ModelState { get; }
 
     // GameObject.Scale, mirrored onto the DrawObject so the model resizes.

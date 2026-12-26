@@ -453,7 +453,7 @@ public sealed partial class SimEnemy : SimNpc
     public override void Tick(float deltaSeconds)
     {
         base.Tick(deltaSeconds);
-        TickForkVisibility();
+        ApplySight();
         TickTimelineWatch(deltaSeconds);
         TickPacketSpawnCheckpoints();
 

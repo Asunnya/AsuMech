@@ -1,6 +1,9 @@
+using System.Globalization;
 using System.Numerics;
 using AsuMech.Core.Game.Party;
 using AsuMech.Scenarios;
+using AsuMech.Scenarios.Fru;
+using AsuMech.Scenarios.Fru.P1Fatebreaker;
 using AsuMech.Scenarios.Fru.P2UsurperOfFrost;
 using AsuMech.Scenarios.Fru.P5Pandora;
 using static AsuMech.Core.Game.Party.PartyRole;
@@ -58,6 +61,23 @@ public class FruPlayerSeatTests
             });
         Assert.That(run.Failure, Is.Null);
         Assert.That(run.Deaths.Select(d => (d.Role, d.ActionId)), Is.EqualTo(botControlled ? [] : new[] { (MainTank, ActionId.QuadrupleSlap) }));
+    }
+
+    // The off tank takes Fatebreaker as the first Powder Mark lands: a bot peer's by itself, a player's with their own Provoke.
+    [TestCase(false, MainTank)]
+    [TestCase(true, OffTank)]
+    public void APeerOffTanksProvokeIsTheirsToPress(bool botControlled, PartyRole swungAt)
+    {
+        const float afterTheSwap = 22f, beforeTheFog = 28f;
+        var run = MultiplayerRun.Play(typeof(FruP1FatebreakerScenario), 0, 1, BotHost, [new PlayerSeat(OffTank, botControlled)], immortal: true);
+        Assert.That(run.Failure, Is.Null);
+        var swings = run.Host.Fake.Timeline.Rows
+            .Where(r => r["kind"] == "ability" && r["id"] == FruActions.FatebreakerAttack.ActionId.ToString())
+            .Select(r => (At: double.Parse(r["t"], CultureInfo.InvariantCulture) - run.StartedAt, Target: uint.Parse(r["target"], NumberStyles.HexNumber)))
+            .Where(s => s.At is > afterTheSwap and < beforeTheFog)
+            .Select(s => run.Host.NameAt(s.Target, run.StartedAt + s.At)).ToList();
+        Assert.That(swings, Is.Not.Empty);
+        Assert.That(swings, Is.All.EqualTo(swungAt.ToString()));
     }
 
     // Hallowed Ray goes the way its target stands: a peer who never moves has the party come to them.

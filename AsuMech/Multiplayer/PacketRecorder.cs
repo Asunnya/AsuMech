@@ -283,6 +283,12 @@ internal sealed class PacketRecorder
         Add(new DespawnPacket(entityId));
     }
 
+    // Sent even before the actor arrived here: a peer's copy can load first.
+    private void RecordSight(uint entityId, ModelSight sight, float range)
+    {
+        if (spawned.Contains(entityId)) Add(new SightPacket(entityId, sight, range));
+    }
+
     private IBattleCharaProxy? SpawnNpc(EnemySpawnConfig config, Placement placement, out uint entityId)
     {
         if (realCharas.SpawnBattleNpcFromPacket(config, placement, out entityId) is not { } chara) return null;
@@ -383,6 +389,12 @@ internal sealed class PacketRecorder
         public float HitboxRadius => inner.HitboxRadius;
         public bool HasDrawObject => inner.HasDrawObject;
         public bool IsDrawObjectVisible { get => inner.IsDrawObjectVisible; set => inner.IsDrawObjectVisible = value; }
+        public void SetSight(ModelSight sight, float range)
+        {
+            recorder.RecordSight(spawnedEntityId, sight, range);
+            inner.SetSight(sight, range);
+        }
+
         public byte ModelState => inner.ModelState;
         public float ModelScale { get => inner.ModelScale; set => inner.ModelScale = value; }
         public NpcAppearance? Appearance => inner.Appearance;

@@ -39,6 +39,7 @@ internal sealed class PacketReplay(PeerNatives natives, SimWorld world, PartyRol
     private const int RememberedEffects = 4096;
     private const uint MaxBattleTalkMilliseconds = 30_000;
     private const float MaxYellSeconds = 30f;
+    private const float MaxSightRange = 100f;
 
     private sealed class Spawned
     {
@@ -197,6 +198,7 @@ internal sealed class PacketReplay(PeerNatives natives, SimWorld world, PartyRol
     {
         ObjStatePacket p => p.Actor,
         DespawnPacket p => p.Actor,
+        SightPacket p => p.Actor,
         SetPosPacket p => p.Actor,
         MovePacket p => p.Actor,
         NpcKnockbackPacket p => p.Actor,
@@ -387,6 +389,9 @@ internal sealed class PacketReplay(PeerNatives natives, SimWorld world, PartyRol
                 if (p.From is { } from) prop.UpdateSharedTimelineState(from, p.State);
                 else prop.SetState(p.State);
                 break;
+            case SightPacket p when Enum.IsDefined(p.Sight) && p.Range is >= 0f and <= MaxSightRange:
+                spawned.GetValueOrDefault(p.Actor)?.Enemy?.SetSight(p.Sight, p.Range);
+                break;
             case SetPosPacket p when NetGuard.TryPosition(p.X, p.Y, p.Z, out var position):
                 Character(p.Actor)?.SetPos(position, NetGuard.Rotation(p.Rotation));
                 Follow(p.Actor, position, NetGuard.Rotation(p.Rotation));
@@ -412,6 +417,8 @@ internal sealed class PacketReplay(PeerNatives natives, SimWorld world, PartyRol
                 if (IsOurSeat(p.Actor)) natives.RealConditions.SetAfflictions(p.Status, p.Control);
                 break;
         }
+        // Or a warp timeline just played would show a hidden model until the mirror's next tick.
+        spawned.GetValueOrDefault(ActorOf(packet))?.Enemy?.ApplySight();
     }
 
     // A spawned actor's mirror and a bot seat's puppet stand where the host's packets put them.
