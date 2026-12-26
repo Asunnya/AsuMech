@@ -152,6 +152,8 @@ public sealed class FruP3OracleOfDarknessScenario : ISectionedScenario, IMultipl
         At(34.9f, ThePartyIsHealedUp);
 
         // Ultimate Relativity.
+        if (state.Practice == FruP3Practice.UltimateRelativity)
+            At(Practiced.Start, () => SpawnOracle(new Placement(OracleEntrance, MathF.PI)));
         At(34.94f, StopTime);
         At(34.94f, () => BattleTalk(0xC, BNpcNameId.Oracle, oracle));
         At(CastAt, () => oracle?.Cast(Actions.UltimateRelativity));
@@ -354,6 +356,16 @@ public sealed class FruP3OracleOfDarknessScenario : ISectionedScenario, IMultipl
         Visibility: SpawnVisibility.HiddenUntilShown,
         EnemyList: EnemyListMode.Always,
         Placement: new Placement(OracleEntrance, MathF.PI),
+        LayoutId: LayoutId.OracleP3,
+        Appearance: Appearance.Oracle)));
+
+    private void SpawnOracle(Placement placement) => Spawned(world.SpawnEnemy(new EnemySpawnConfig(
+        BNpcBaseId: BNpcBaseId.OracleP3,
+        NameId: BNpcNameId.Oracle,
+        Level: Level,
+        Targetable: true,
+        EnemyList: EnemyListMode.Always,
+        Placement: placement,
         LayoutId: LayoutId.OracleP3,
         Appearance: Appearance.Oracle)));
 
@@ -571,16 +583,7 @@ public sealed class FruP3OracleOfDarknessScenario : ISectionedScenario, IMultipl
     // Black Halo is out: a tank who starts the tab at the edge would otherwise pull her across the party.
     private void PickUpAtApocalypse()
     {
-        if (oracle is null)
-            Spawned(world.SpawnEnemy(new EnemySpawnConfig(
-                BNpcBaseId: BNpcBaseId.OracleP3,
-                NameId: BNpcNameId.Oracle,
-                Level: Level,
-                Targetable: true,
-                EnemyList: EnemyListMode.Always,
-                Placement: new Placement(Vector3.Zero, MathF.PI),
-                LayoutId: LayoutId.OracleP3,
-                Appearance: Appearance.Oracle)));
+        SpawnOracle(new Placement(Vector3.Zero, MathF.PI));
         oracle?.SetTarget(Tank(), follow: false);
     }
 
