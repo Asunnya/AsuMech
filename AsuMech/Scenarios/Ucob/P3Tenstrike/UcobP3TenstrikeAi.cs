@@ -26,7 +26,7 @@ public class UcobP3TenstrikeAi : IScenarioAi<UcobP3TenstrikeState>
     private const float LastAdaptBeforeCone = 0.9f;
     private static readonly float[] ConeClearances = [55f, 50f, 46f];
     private const float PeopleCountFrom = 5f;
-    private const float PuddleClearance = Scenario.PuddleRadius + 0.4f;
+    private const float PuddleClearance = UcobEarthShakerPuddles.Radius + 0.4f;
 
     private static readonly Dictionary<PartyRole, float> HomeBearings = new()
     {

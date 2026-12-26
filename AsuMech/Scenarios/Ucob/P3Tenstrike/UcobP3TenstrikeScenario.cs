@@ -4,6 +4,7 @@ using System.Linq;
 using System.Numerics;
 using AsuMech.Core.Game;
 using AsuMech.Core.Game.Ai;
+using AsuMech.Core.Game.Geometry;
 using AsuMech.Core.Game.Party;
 using AsuMech.Core.SimObjects;
 using AsuMech.Multiplayer;
@@ -50,10 +51,6 @@ public sealed class UcobP3TenstrikeScenario : IMultiplayerReplayable
     public const float BahamutReturns = 29.10f;
     private const float ArrivalAfterSpawn = 0.17f;
     public static readonly float[] EarthShakers = [30.43f, 35.47f];
-    public const float PuddleAppears = 1.09f;
-    public const float PuddleFades = 8.68f;
-    private const float PuddleGone = 9.0f;
-    public const float PuddleRadius = 4f;
     public const float GigaflareCast = 37.56f;
     public const float End = 46f;
 
@@ -65,8 +62,7 @@ public sealed class UcobP3TenstrikeScenario : IMultiplayerReplayable
     private SimEnemy? nael;
     private SimEnemy? twintania;
     private readonly List<SimEnemy> spawned = [];
-    private readonly List<SimEventObject> eobjs = [];
-    private readonly List<(Vector2 At, float Until)> puddles = [];
+    private UcobEarthShakerPuddles puddles = null!;
 
     public void Run(SimWorld worldParam, int? selectedAi)
     {
@@ -74,9 +70,8 @@ public sealed class UcobP3TenstrikeScenario : IMultiplayerReplayable
         party = world.Party;
         state = new State(world.Rng, settingsWindow.Overrides);
         hatches = new UcobHatches(world);
+        puddles = new UcobEarthShakerPuddles(world);
         spawned.Clear();
-        eobjs.Clear();
-        puddles.Clear();
         bahamut = nael = twintania = null;
 
         if (selectedAi is { } idx && idx < AiStrats.Count)
@@ -144,7 +139,7 @@ public sealed class UcobP3TenstrikeScenario : IMultiplayerReplayable
     public void Tick(float delta, float elapsed)
     {
         hatches.Tick();
-        KillInPuddles(world.Events.Elapsed);
+        puddles.Tick(world.Events.Elapsed);
     }
 
     public MpMessage? BuildReplayStateMessage()
@@ -157,6 +152,10 @@ public sealed class UcobP3TenstrikeScenario : IMultiplayerReplayable
         ((IScenarioAi<State>)AiStrats[aiIndex]).Run(shadowState, replayWorld);
         return shadowState;
     }
+
+    public void RebuildPeerObstacles(ObstacleField obstacles, IReadOnlyDictionary<int, SimEnemy> peerEnemies,
+        IReadOnlyDictionary<int, SimEventObject> peerEventObjects, SimCharacter? localPlayer)
+        => UcobEarthShakerPuddles.AddPeerObstacles(obstacles, peerEventObjects.Values);
 
     private void SpawnTrio()
     {
@@ -213,36 +212,7 @@ public sealed class UcobP3TenstrikeScenario : IMultiplayerReplayable
             // The helper turns to its target, so each cone is drawn where it hits.
             bahamut?.CastFromHelper(UcobActions.EarthShakerCone, member, at: new Placement(Vector3.Zero, 0f).Face(member.Position));
         }
-        world.Events.Add(PuddleAppears, () => DropPuddles(spots));
-    }
-
-    private void DropPuddles(IEnumerable<Vector2> spots)
-    {
-        foreach (var at in spots)
-        {
-            var puddle = (at, world.Events.Elapsed + PuddleFades);
-            puddles.Add(puddle);
-            var eobj = world.SpawnEventObject(new EventObjectSpawnConfig
-            {
-                EObjId = EObjId.EarthShakerPuddle,
-                Placement = new Placement(ToWorld(at), 0f),
-                TimelineState = 1,
-            });
-            if (eobj != null) eobjs.Add(eobj);
-            world.Events.Add(PuddleFades, () =>
-            {
-                puddles.Remove(puddle);
-                eobj?.FadeOut();
-            });
-            world.Events.Add(PuddleGone, () => eobj?.Despawn());
-        }
-    }
-
-    private void KillInPuddles(float now)
-    {
-        foreach (var member in party.ActiveMembers().Where(m => m.IsAlive()).ToList())
-            if (puddles.Any(p => now < p.Until && Vector2.Distance(Flat(member.Position), p.At) <= PuddleRadius))
-                member.Die(ActionId.EarthShaker, "stood in an Earth Shaker puddle (leave your spot as the cone goes off)");
+        puddles.Drop(spots);
     }
 
     private IEnumerable<SimCharacter> Members(IEnumerable<PartyRole> roles)
@@ -251,8 +221,6 @@ public sealed class UcobP3TenstrikeScenario : IMultiplayerReplayable
     private void DespawnAll()
     {
         hatches.Clear();
-        foreach (var eobj in eobjs) eobj.Despawn();
-        eobjs.Clear();
         puddles.Clear();
         foreach (var enemy in spawned) enemy.Despawn();
         spawned.Clear();

@@ -4,6 +4,7 @@ using System.Linq;
 using System.Numerics;
 using AsuMech.Core.Game;
 using AsuMech.Core.Game.Ai;
+using AsuMech.Core.Game.Geometry;
 using AsuMech.Core.Game.Party;
 using AsuMech.Core.SimObjects;
 using AsuMech.Multiplayer;
@@ -77,6 +78,7 @@ public sealed class UcobP3QuickmarchScenario : IMultiplayerReplayable
     private SimEnemy? twintania;
     private readonly List<Twister> twisters = [];
     private readonly UcobTempestWing tempestWing = new();
+    private UcobEarthShakerPuddles earthShakerPuddles = null!;
 
     private sealed class Twister(Vector2 at, SimEventObject? eobj, float armsAt, float fadesAt)
     {
@@ -93,6 +95,7 @@ public sealed class UcobP3QuickmarchScenario : IMultiplayerReplayable
         state = new State(world.Rng, settingsWindow.Overrides);
         twisters.Clear();
         tempestWing.Clear();
+        earthShakerPuddles = new UcobEarthShakerPuddles(world);
 
         if (selectedAi is { } idx && idx < AiStrats.Count)
             ((IScenarioAi<State>)AiStrats[idx]).Run(state, world);
@@ -151,6 +154,7 @@ public sealed class UcobP3QuickmarchScenario : IMultiplayerReplayable
     {
         TriggerTwisters(world.Events.Elapsed);
         tempestWing.Tick();
+        earthShakerPuddles.Tick(world.Events.Elapsed);
     }
 
     public void OnActionResolved(ActionResolved resolved)
@@ -170,6 +174,10 @@ public sealed class UcobP3QuickmarchScenario : IMultiplayerReplayable
         ((IScenarioAi<State>)AiStrats[aiIndex]).Run(shadowState, replayWorld);
         return shadowState;
     }
+
+    public void RebuildPeerObstacles(ObstacleField obstacles, IReadOnlyDictionary<int, SimEnemy> peerEnemies,
+        IReadOnlyDictionary<int, SimEventObject> peerEventObjects, SimCharacter? localPlayer)
+        => UcobEarthShakerPuddles.AddPeerObstacles(obstacles, peerEventObjects.Values);
 
     private void SpawnDragons()
     {
@@ -322,7 +330,9 @@ public sealed class UcobP3QuickmarchScenario : IMultiplayerReplayable
     {
         if (bahamut is not { } boss) return;
         boss.Cast(ActionId.EarthShaker, animationLock: 1.1f);
-        foreach (var member in Alive(state.EarthShakerTargets))
+        var baiters = Alive(state.EarthShakerTargets).ToList();
+        earthShakerPuddles.Drop(baiters.Select(m => new Vector2(m.Position.X, m.Position.Z)).ToList());
+        foreach (var member in baiters)
             boss.CastFromHelper(Actions.EarthShakerCone, member, at: boss.Placement().Face(member.Position));
     }
 
@@ -331,6 +341,7 @@ public sealed class UcobP3QuickmarchScenario : IMultiplayerReplayable
         foreach (var twister in twisters) twister.EObj?.Despawn();
         twisters.Clear();
         tempestWing.Clear();
+        earthShakerPuddles.Clear();
         foreach (var enemy in new[] { bahamut, nael, twintania }) enemy?.Despawn();
     }
 

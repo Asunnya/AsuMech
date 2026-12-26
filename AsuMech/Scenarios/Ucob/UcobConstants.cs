@@ -136,6 +136,8 @@ public class UcobConstants
         public const ushort GunmetalSoul = 1931;
         public const ushort PiercingResistanceDownII = 0x59B;
         public const ushort DamageUp = 0x122;
+        public const ushort Sludge = 0x11F;
+        public const ushort Heavy = 0x43;
     }
 
     public const uint HeavensfallKnockback = 115;

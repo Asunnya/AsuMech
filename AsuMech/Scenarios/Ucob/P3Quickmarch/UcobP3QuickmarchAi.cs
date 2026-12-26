@@ -58,6 +58,10 @@ public sealed class UcobP3QuickmarchAi(bool tuufless = false) : IScenarioAi<Ucob
     private static readonly Vector2 DpsStackSouth = Polar(180f, 8f);
     private static readonly Vector2 RegenHealerClearOfTheTempestWing = Polar(-125f, 14f);
     private static readonly Vector2 ShieldHealerClearOfTheTempestWing = Polar(125f, 14f);
+    private static readonly Vector2 DpsBetweenTheNorthAndEastPuddles = Polar(55f, 11.5f);
+    private static readonly Vector2 RegenHealerOffThePuddle = Polar(-85f, 13f);
+    private static readonly Vector2 ShieldHealerOffThePuddle = Polar(85f, 13f);
+    private static readonly Vector2 DpsOffThePuddle = Polar(180f, 11f);
     private static readonly Vector2 MainTankFacingFlareBreath = new(0f, 4.5f);
     private static readonly Vector2 OffTankBehindBahamut = new(2.5f, -3f);
     private static readonly Vector2 PartyBehindBahamut = new(0f, -5f);
@@ -90,6 +94,7 @@ public sealed class UcobP3QuickmarchAi(bool tuufless = false) : IScenarioAi<Ucob
         else
         {
             ai.Move(TakeEarthShakersAndStack, () => FromTheDives(EarthShakerAndStackSpot), jitter: 0f, sprint: true);
+            ai.Move(LeaveTheEarthShakerSpots, () => FromTheDives(OffTheEarthShakerPuddlesSpot), jitter: 0f, sprint: true);
         }
         ai.Move(GatherBehindForFlareBreath, () => FromTheDives(FlareBreathSpot), jitter: 0f, sprint: true);
     }
@@ -101,6 +106,16 @@ public sealed class UcobP3QuickmarchAi(bool tuufless = false) : IScenarioAi<Ucob
         RegenHealer => RegenHealerEarthShaker,
         ShieldHealer => ShieldHealerEarthShaker,
         _ when role == state.EarthShakerDps => DpsEarthShaker,
+        _ => DpsStack,
+    };
+
+    private Vector2 OffTheEarthShakerPuddlesSpot(PartyRole role) => role switch
+    {
+        MainTank => MainTankAtTheBoss,
+        OffTank => OffTankAtTheBoss,
+        RegenHealer => RegenHealerOffThePuddle,
+        ShieldHealer => ShieldHealerOffThePuddle,
+        _ when role == state.EarthShakerDps => DpsOffThePuddle,
         _ => DpsStack,
     };
 
@@ -129,7 +144,7 @@ public sealed class UcobP3QuickmarchAi(bool tuufless = false) : IScenarioAi<Ucob
         OffTank => OffTankInFrontOfShieldHealer,
         RegenHealer => RegenHealerClearOfTheTempestWing,
         ShieldHealer => ShieldHealerClearOfTheTempestWing,
-        _ when role == state.EarthShakerDps => DpsEarthShakerNorth,
+        _ when role == state.EarthShakerDps => DpsBetweenTheNorthAndEastPuddles,
         _ => DpsStackSouth,
     };
 
