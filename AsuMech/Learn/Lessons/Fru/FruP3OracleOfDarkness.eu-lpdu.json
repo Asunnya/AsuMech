@@ -291,9 +291,9 @@
       "ApocalypseBoxes@159.81": 16,
       "ApocalypseBoxes@163.09": 18
     },
-    "exampleSeed": 1,
-    "residual": 9.4,
-    "pages": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21]
+    "exampleSeed": 2,
+    "pages": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21],
+    "residual": 6.0
   },
   "draft": true
 }

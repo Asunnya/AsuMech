@@ -379,5 +379,66 @@
       "skip": false
     }
   ],
+  "toolbox": {
+    "planId": "scWeh81_SDmJyOsn",
+    "roleMap": {
+      "OffTank": "tank1",
+      "MainTank": "tank2",
+      "ShieldHealer": "healer1",
+      "RegenHealer": "healer2",
+      "MeleeDpsA": "dps1",
+      "PhysRangedDps": "dps2",
+      "MeleeDpsB": "dps3",
+      "CasterDps": "dps4"
+    },
+    "steps": {
+      "DarklitDragonsong@31.96": 0,
+      "DarklitDragonsong@41.66": 3,
+      "DarklitDragonsong@45.66": 5,
+      "DarklitDragonsong@50.56": 8,
+      "DarklitDragonsong@53.11": 10,
+      "DarklitDragonsong@58.06": 11,
+      "DarklitDragonsong@59.86": 11,
+      "DarklitDragonsong@62.46": 12
+    },
+    "exampleSeed": 4,
+    "pages": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20],
+    "residual": 8.4
+  },
+  "moreToolboxes": [
+    {
+      "planId": "PPZ2sl43DYxq2vZ8",
+      "roleMap": {
+        "CasterDps": "dps4",
+        "MainTank": "tank1",
+        "OffTank": "tank2",
+        "RegenHealer": "healer1",
+        "ShieldHealer": "healer2",
+        "MeleeDpsA": "dps1",
+        "MeleeDpsB": "dps2",
+        "PhysRangedDps": "dps3"
+      },
+      "steps": {
+        "FruP4UsurperAndOracleAi@104.57": 2,
+        "FruP4UsurperAndOracleAi@112.37": 4,
+        "FruP4UsurperAndOracleAi@115.07": 5,
+        "FruP4UsurperAndOracleAi@115.77": 6,
+        "FruP4UsurperAndOracleAi@117.57": 6,
+        "FruP4UsurperAndOracleAi@118.87": 7,
+        "FruP4UsurperAndOracleAi@119.6-119.66": 8,
+        "FruP4UsurperAndOracleAi@122.67": 9,
+        "FruP4UsurperAndOracleAi@123.67": 9,
+        "FruP4UsurperAndOracleAi@125.57": 9,
+        "FruP4UsurperAndOracleAi@126.88-128.18": 10,
+        "FruP4UsurperAndOracleAi@127.97": 10,
+        "FruP4UsurperAndOracleAi@130.17": 11,
+        "FruP4UsurperAndOracleAi@150.77|LightPartyAkhMorn=true": 15,
+        "FruP4UsurperAndOracleAi@161.47": 15
+      },
+      "exampleSeed": 4,
+      "pages": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
+      "residual": 12.8
+    }
+  ],
   "draft": true
 }

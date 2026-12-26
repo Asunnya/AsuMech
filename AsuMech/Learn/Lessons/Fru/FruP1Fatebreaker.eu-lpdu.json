@@ -323,5 +323,84 @@
       "skip": true
     }
   ],
+  "toolbox": {
+    "planId": "VDACL8AfJQ485AxD",
+    "roleMap": {
+      "MainTank": "tank1",
+      "OffTank": "tank2",
+      "RegenHealer": "healer1",
+      "ShieldHealer": "healer2",
+      "MeleeDpsB": "dps1",
+      "MeleeDpsA": "dps2",
+      "PhysRangedDps": "dps3",
+      "CasterDps": "dps4"
+    },
+    "steps": {
+      "FruCyclonicBreakDance@0.1": 0,
+      "FruCyclonicBreakDance@10.15": 1,
+      "FruCyclonicBreakDance@12.29": 2,
+      "FruCyclonicBreakDance@14.22": 2,
+      "UtopianSky@26.94": 4,
+      "UtopianSky@37.15": 5,
+      "UtopianSky@37.95": 5,
+      "UtopianSky@39.74": 5
+    },
+    "exampleSeed": 4,
+    "pages": [0, 1, 2, 3, 4, 5],
+    "residual": 7.0
+  },
+  "moreToolboxes": [
+    {
+      "planId": "VDACL8AfJQ485AxD",
+      "roleMap": {
+        "MainTank": "tank1",
+        "OffTank": "tank2",
+        "RegenHealer": "healer1",
+        "ShieldHealer": "healer2",
+        "MeleeDpsB": "dps1",
+        "MeleeDpsA": "dps2",
+        "PhysRangedDps": "dps3",
+        "CasterDps": "dps4"
+      },
+      "steps": {
+        "TurnOfTheHeavens@45.85": 6,
+        "TurnOfTheHeavens@52.14": 6,
+        "TurnOfTheHeavens@54.28": 6,
+        "TurnOfTheHeavens@56.21": 6,
+        "TurnOfTheHeavens@58.31": 7,
+        "TurnOfTheHeavens@62.36": 9,
+        "TurnOfTheHeavens@66.31": 8,
+        "TurnOfTheHeavens@70.71": 10
+      },
+      "exampleSeed": 4,
+      "pages": [6, 7, 8, 9, 10],
+      "residual": 9.7
+    },
+    {
+      "planId": "VDACL8AfJQ485AxD",
+      "roleMap": {
+        "MainTank": "tank1",
+        "OffTank": "tank2",
+        "ShieldHealer": "healer1",
+        "RegenHealer": "healer2",
+        "CasterDps": "dps1",
+        "PhysRangedDps": "dps2",
+        "MeleeDpsA": "dps3",
+        "MeleeDpsB": "dps4"
+      },
+      "steps": {
+        "FallOfFaith@86.14": 11,
+        "FallOfFaith@89.24-97.38": 12,
+        "FallOfFaith@97.38": 13,
+        "FallOfFaith@102.14": 14,
+        "FallOfFaith@105.23": 15,
+        "FallOfFaith@131.17": 18,
+        "FallOfFaith@137.37": 17
+      },
+      "exampleSeed": 4,
+      "pages": [11, 12, 13, 14, 15, 16, 17, 18, 19],
+      "residual": 6.7
+    }
+  ],
   "draft": true
 }

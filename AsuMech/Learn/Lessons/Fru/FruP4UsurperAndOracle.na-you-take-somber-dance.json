@@ -387,5 +387,42 @@
       "skip": false
     }
   ],
+  "toolbox": {
+    "planId": "pcrbL0iqrAYMKFV3",
+    "roleMap": {
+      "CasterDps": "dps4",
+      "MainTank": "tank1",
+      "OffTank": "tank2",
+      "RegenHealer": "healer1",
+      "ShieldHealer": "healer2",
+      "MeleeDpsA": "dps1",
+      "MeleeDpsB": "dps2",
+      "PhysRangedDps": "dps3"
+    },
+    "steps": {
+      "DarklitDragonsong@24.11": 1,
+      "DarklitDragonsong@31.96": 2,
+      "DarklitDragonsong@41.66": 6,
+      "DarklitDragonsong@45.66": 7,
+      "DarklitDragonsong@50.56": 9,
+      "DarklitDragonsong@53.11": 10,
+      "DarklitDragonsong@58.06": 11,
+      "DarklitDragonsong@59.86": 11,
+      "DarklitDragonsong@78.56": 14
+    },
+    "exampleSeed": 1,
+    "example": {
+      "EastWing": "true",
+      "ChainedTank": "OffTank",
+      "ChainedHealer": "RegenHealer",
+      "DpsOrder": "[CasterDps,MeleeDpsA,PhysRangedDps,MeleeDpsB]",
+      "Shape": "1",
+      "TetherWaterIndex": "0",
+      "FreeWaterIndex": "0",
+      "SpiritTakerTarget": "CasterDps"
+    },
+    "pages": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 14],
+    "residual": 3.6
+  },
   "draft": true
 }

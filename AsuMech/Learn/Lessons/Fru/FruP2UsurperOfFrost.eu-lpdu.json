@@ -578,5 +578,107 @@
       }
     }
   ],
+  "toolbox": {
+    "planId": "mi0w4jnkggWnOTDT",
+    "roleMap": {
+      "MainTank": "tank1",
+      "OffTank": "tank2",
+      "RegenHealer": "healer1",
+      "ShieldHealer": "healer2",
+      "MeleeDpsB": "dps1",
+      "CasterDps": "dps2",
+      "MeleeDpsA": "dps3",
+      "PhysRangedDps": "dps4"
+    },
+    "steps": {
+      "DiamondDust@39.28": 1,
+      "DiamondDust@39.28|Axe=true": 3,
+      "DiamondDust@44.68": 2,
+      "DiamondDust@44.68|Axe=true": 4,
+      "DiamondDust@47.33": 5,
+      "DiamondDust@53.03": 6,
+      "DiamondDust@54.08": 7,
+      "DiamondDust@55.68-60.38": 8,
+      "DiamondDust@61.95": 12
+    },
+    "exampleSeed": 4,
+    "pages": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14],
+    "residual": 12.4
+  },
+  "moreToolboxes": [
+    {
+      "planId": "mi0w4jnkggWnOTDT",
+      "roleMap": {
+        "MainTank": "tank1",
+        "OffTank": "tank2",
+        "RegenHealer": "healer1",
+        "ShieldHealer": "healer2",
+        "MeleeDpsA": "dps1",
+        "MeleeDpsB": "dps2",
+        "PhysRangedDps": "dps3",
+        "CasterDps": "dps4"
+      },
+      "steps": {
+        "MirrorMirror@76.73-79.17": 14,
+        "MirrorMirror@95.17": 17,
+        "MirrorMirror@108.47": 18,
+        "MirrorMirror@118.47": 19,
+        "MirrorMirror@118.47|MirrorMirror.Pairs=true": 20
+      },
+      "exampleSeed": 4,
+      "pages": [14, 15, 16, 17, 18, 19, 20],
+      "residual": 11.2
+    },
+    {
+      "planId": "VI5eMECB1_yN4u8G",
+      "roleMap": {
+        "CasterDps": "dps4",
+        "ShieldHealer": "healer2",
+        "RegenHealer": "healer1",
+        "MainTank": "tank1",
+        "OffTank": "tank2",
+        "MeleeDpsA": "dps1",
+        "MeleeDpsB": "dps2",
+        "PhysRangedDps": "dps3"
+      },
+      "steps": {
+        "LightRampant@126.84": 0,
+        "LightRampant@134.59": 1,
+        "LightRampant@136.04": 2,
+        "LightRampant@140.39-145.13": 2,
+        "LightRampant@144.1": 3,
+        "LightRampant@146.71": 3,
+        "LightRampant@149.78": 4,
+        "LightRampant@152.04": 4,
+        "LightRampant@154.99": 5,
+        "LightRampant@158.69": 6,
+        "LightRampant@161.99": 7
+      },
+      "exampleSeed": 4,
+      "pages": [0, 1, 2, 3, 4, 5, 6, 7],
+      "residual": 11.7
+    },
+    {
+      "planId": "5HlBHfcjcqn2TjpY",
+      "roleMap": {
+        "CasterDps": "dps4",
+        "MainTank": "tank1",
+        "OffTank": "tank2",
+        "RegenHealer": "healer1",
+        "ShieldHealer": "healer2",
+        "MeleeDpsA": "dps1",
+        "MeleeDpsB": "dps2",
+        "PhysRangedDps": "dps3"
+      },
+      "steps": {
+        "IceVeil@209.06": 0,
+        "IceVeil@222.43-232.47": 1,
+        "IceVeil@235.12": 5
+      },
+      "exampleSeed": 4,
+      "pages": [0, 1, 2, 3, 4, 5],
+      "residual": 5.1
+    }
+  ],
   "draft": true
 }

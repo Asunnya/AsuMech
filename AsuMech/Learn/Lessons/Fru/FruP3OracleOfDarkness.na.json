@@ -316,29 +316,72 @@
     }
   ],
   "toolbox": {
-    "planId": "gU44027CtpmKs-sC",
+    "planId": "oYnDQe4ZbVaoxA5r",
     "roleMap": {
+      "CasterDps": "dps4",
+      "MainTank": "tank1",
+      "OffTank": "tank2",
       "RegenHealer": "healer1",
       "ShieldHealer": "healer2",
       "MeleeDpsA": "dps1",
       "MeleeDpsB": "dps2",
-      "PhysRangedDps": "dps3",
-      "CasterDps": "dps4"
+      "PhysRangedDps": "dps3"
     },
     "steps": {
-      "Apocalypse@116.89": 0,
-      "Apocalypse@134.89": 4,
-      "Apocalypse@142.69": 8,
-      "Apocalypse@151.69": 11,
-      "Apocalypse@156.76": 13
+      "UltimateRelativity@53.23": 7,
+      "UltimateRelativity@57.99": 8,
+      "UltimateRelativity@62.71": 9,
+      "UltimateRelativity@64.71": 9,
+      "UltimateRelativity@68": 10,
+      "UltimateRelativity@72.77": 11,
+      "UltimateRelativity@79.05": 12,
+      "UltimateRelativity@89.94": 14
     },
-    "exampleSeed": 1,
+    "exampleSeed": 5,
     "example": {
-      "Rotation": "1",
-      "Clockwise": "true",
-      "WaterDurations": "[1,3,1,2,3,2,0,0]"
+      "North": "0",
+      "DpsIce": "true",
+      "Debuffs": "[(MainTank,MediumSupport),(OffTank,LongSupport),(RegenHealer,ShortSupport),(ShieldHealer,LongSupport),(MeleeDpsA,ShortDps),(MeleeDpsB,MediumDps),(PhysRangedDps,LongDps),(CasterDps,ShortDps)]"
     },
-    "residual": 2.2579553
+    "pages": [6, 7, 8, 9, 10, 11, 12, 13, 14],
+    "residual": 4.1
   },
+  "moreToolboxes": [
+    {
+      "planId": "gU44027CtpmKs-sC",
+      "roleMap": {
+        "CasterDps": "dps4",
+        "MainTank": "tank1",
+        "OffTank": "tank2",
+        "RegenHealer": "healer1",
+        "ShieldHealer": "healer2",
+        "MeleeDpsA": "dps1",
+        "MeleeDpsB": "dps2",
+        "PhysRangedDps": "dps3"
+      },
+      "steps": {
+        "Apocalypse@116.89": 0,
+        "Apocalypse@131.59": 2,
+        "Apocalypse@134.89": 4,
+        "Apocalypse@137.58": 6,
+        "Apocalypse@139.64": 7,
+        "Apocalypse@142.69": 8,
+        "Apocalypse@150.8": 10,
+        "Apocalypse@151.69": 11,
+        "Apocalypse@156.46": 12,
+        "Apocalypse@156.76": 13,
+        "Apocalypse@159.81": 14,
+        "Apocalypse@163.09": 16
+      },
+      "exampleSeed": 5,
+      "example": {
+        "Rotation": "1",
+        "Clockwise": "true",
+        "WaterDurations": "[1,3,1,2,3,2,0,0]"
+      },
+      "pages": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16],
+      "residual": 3.9
+    }
+  ],
   "draft": true
 }

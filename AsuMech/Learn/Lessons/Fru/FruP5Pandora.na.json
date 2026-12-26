@@ -454,5 +454,69 @@
       "skip": false
     }
   ],
+  "toolbox": {
+    "planId": "xE5dM62WDf6sYUYf",
+    "roleMap": {
+      "MainTank": "tank1",
+      "OffTank": "tank2",
+      "RegenHealer": "healer1",
+      "ShieldHealer": "healer2",
+      "MeleeDpsA": "dps1",
+      "MeleeDpsB": "dps2",
+      "PhysRangedDps": "dps3",
+      "CasterDps": "dps4"
+    },
+    "steps": {
+      "FulgentBlade@16.96": 0,
+      "FulgentBlade@130.2": 0,
+      "FulgentBlade@220.82": 0,
+      "FulgentBlade@20.96": 1,
+      "FulgentBlade@134.2": 1,
+      "FulgentBlade@224.82": 1,
+      "FulgentBlade@25.41-33.61": 2,
+      "FulgentBlade@138.65-146.85": 2,
+      "FulgentBlade@229.27-237.47": 2,
+      "FulgentBlade@35.66": 10,
+      "FulgentBlade@148.9": 10,
+      "FulgentBlade@239.52": 10
+    },
+    "exampleSeed": 2,
+    "pages": [3, 4, 5, 6, 7, 8, 9],
+    "residual": 1.2
+  },
+  "moreToolboxes": [
+    {
+      "planId": "Bf91HcD3ckk_S-Lw",
+      "roleMap": {
+        "MainTank": "tank1",
+        "OffTank": "tank2",
+        "RegenHealer": "healer1",
+        "ShieldHealer": "healer2",
+        "MeleeDpsA": "dps1",
+        "MeleeDpsB": "dps2",
+        "PhysRangedDps": "dps3",
+        "CasterDps": "dps4"
+      },
+      "steps": {
+        "ParadiseRegained@43.15": 1,
+        "ParadiseRegained@160.48": 1,
+        "ParadiseRegained@51.15": 2,
+        "ParadiseRegained@168.48": 2,
+        "ParadiseRegained@57.9": 3,
+        "ParadiseRegained@175.23": 3,
+        "ParadiseRegained@51.15|ParadiseRegained1.DarkFirst=false": 5,
+        "ParadiseRegained@168.48|ParadiseRegained2.DarkFirst=false": 5,
+        "ParadiseRegained@57.9|ParadiseRegained1.DarkFirst=false": 6,
+        "ParadiseRegained@175.23|ParadiseRegained2.DarkFirst=false": 6
+      },
+      "exampleSeed": 2,
+      "example": {
+        "Rotation": "0",
+        "DarkFirst": "true"
+      },
+      "pages": [0, 4],
+      "residual": 3.7
+    }
+  ],
   "draft": true
 }
