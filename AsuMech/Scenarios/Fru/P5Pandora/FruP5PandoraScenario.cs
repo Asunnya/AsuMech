@@ -144,8 +144,8 @@ public sealed class FruP5PandoraScenario : ISectionedScenario, IMultiplayerRepla
             At(ParadiseLostAt, () => pandora?.CastFromHelper(Actions.ParadiseLostEnrage, at: new Placement(Vector3.Zero, MathF.PI)));
         else
         {
+            At(267.73f, () => world.Map.DirectorUpdate(0x80000027U, 0x33U, 0x2U, ClosingBattleTalk, NoActor));
             At(271.6f, () => pandora?.Defeat());
-            At(272.5f, () => world.Map.DirectorUpdate(0x80000027U, 0x33U, 0x2U, ClosingBattleTalk, NoActor));
         }
 
         At(FruP5PandoraPractice.RunEnd(state.Practice) - HandOverSeconds, () => { });

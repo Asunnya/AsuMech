@@ -1,6 +1,7 @@
 using System.Globalization;
 using AsuMech.Core.Game.Party;
 using AsuMech.Core.Native.Interfaces;
+using AsuMech.Scenarios.Fru.P1Fatebreaker;
 using AsuMech.Scenarios.Fru.P3OracleOfDarkness;
 using AsuMech.Scenarios.Fru.P4UsurperAndOracle;
 using AsuMech.Scenarios.Fru.P5Pandora;
@@ -24,7 +25,7 @@ public class FruWholePhaseTests
     }
 
     // Rows on one clock across the parts, each tagged with the part it was sent in.
-    private static WholeRun PlayWhole(Type scenario, int seed)
+    private static WholeRun PlayWhole(Type scenario, int seed, bool runToEnd = false)
     {
         var frames = 0;
         var part = -1;
@@ -32,7 +33,8 @@ public class FruWholePhaseTests
         List<Dictionary<string, string>> raw = [];
         var run = ScenarioRun.Execute(scenario, 0, seed, new ScenarioRunOptions
         {
-            WholePhase = true,
+            WholePhase = !runToEnd,
+            RunToEnd = runToEnd,
             PlayerRole = PartyRole.MainTank,
             Configure = c => c.SuppressBgm = false,
             Started = _ =>
@@ -51,6 +53,9 @@ public class FruWholePhaseTests
         return new WholeRun(run, rows);
     }
 
+    private static float MusicAt(WholeRun whole, int part) => float.Parse(
+        whole.Rows.First(r => r.Part == part && r.Kind == "bgm" && r.Detail.StartsWith("seconds_in=")).Detail["seconds_in=".Length..], CultureInfo.InvariantCulture);
+
     // Each part's music against where the previous part's track had got to; parts listed in
     // `jumps` are known to skip.
     private static void AssertMusicCarriesOn(WholeRun whole, params int[] jumps)
@@ -64,6 +69,23 @@ public class FruWholePhaseTests
             var started = float.Parse(plays[i].Detail["seconds_in=".Length..], CultureInfo.InvariantCulture);
             Assert.That(started, Is.EqualTo(carried).Within(Tolerance), $"music at part {plays[i].Part}");
         }
+    }
+
+    [TestCase(1)]
+    [TestCase(7)]
+    public void RunToEndGoesFromOnePhaseToTheNextAsFastAsRetail(int seed)
+    {
+        var whole = PlayWhole(typeof(FruP1FatebreakerScenario), seed, runToEnd: true);
+        var fatebreakerFalls = whole.FirstCast(0, ActionId.BurnishedGloryEnrage) + FruP1FatebreakerScenario.Clear - 146.77f;
+        Assert.Multiple(() =>
+        {
+            Assert.That(whole.Run.Passed, whole.Run.ToString);
+            Assert.That(whole.FirstCast(1, ActionId.QuadrupleSlap) - fatebreakerFalls, Is.EqualTo(8.4f).Within(0.3f));
+            Assert.That(whole.Gap(1, ActionId.Icecrusher, ActionId.HellsJudgment), Is.EqualTo(29.7f).Within(0.3f));
+            Assert.That(whole.Gap(2, ActionId.MemorysEnd, ActionId.Materialization), Is.EqualTo(14.2f).Within(0.5f));
+            Assert.That(MusicAt(whole, 1), Is.EqualTo(4.94f).Within(0.1f), "P2 music");
+            Assert.That(MusicAt(whole, 2), Is.EqualTo(3.62f).Within(0.1f), "P3 music");
+        });
     }
 
     [TestCase(1)]

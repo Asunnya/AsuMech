@@ -61,6 +61,24 @@ public class FruP2PresentationTests
     }
 
     [Test]
+    public void TheUsurpersEncasementPlaysAsSheChangesStance()
+    {
+        var stance = ActorControl(IceVeil, ModelState, 7);
+        var encased = ActorControl(IceVeil, ActionTimeline, 0xCA6);
+        Assert.That(encased["actor"], Is.EqualTo(stance["actor"]));
+        Assert.That(At(encased), Is.EqualTo(At(stance)).Within(0.05f));
+    }
+
+    [Test]
+    public void GaiaShoutsAsSheStrikesTheVeil()
+    {
+        var shout = IceVeil.Single(r => r["kind"] == "ac" && r["id"] == "0x46" && r["p"].Split(',')[0] == $"0x{VoiceLineId.GaiaIcecrusher:X}");
+        var strike = IceVeil.Single(r => r["kind"] == "ability" && r["id"] == ActionId.Icecrusher.ToString());
+        Assert.That(shout["actor"], Is.EqualTo(strike["actor"]));
+        Assert.That(At(shout), Is.EqualTo(At(strike)).Within(0.05f));
+    }
+
+    [Test]
     public void GaiaPlaysHerLinkAnimationAsSheTethersTheVeil()
         => Assert.That(At(ActorControl(IceVeil, ActionTimeline, 0x1DE6)), Is.EqualTo(213.05f).Within(0.1f));
 

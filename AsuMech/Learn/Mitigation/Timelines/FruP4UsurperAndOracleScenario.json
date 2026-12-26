@@ -716,10 +716,24 @@
       "occurrence": 6
     },
     {
+      "actionId": 40245,
+      "name": "Absolute Zero",
+      "start": 170.386,
+      "resolve": 180.086,
+      "occurrence": 1
+    },
+    {
+      "actionId": 40305,
+      "name": "Memory\u0027s End",
+      "start": 170.386,
+      "resolve": 180.086,
+      "occurrence": 1
+    },
+    {
       "actionId": 40231,
       "name": "",
-      "start": 178.984,
-      "resolve": 178.984,
+      "start": 188.881,
+      "resolve": 188.881,
       "occurrence": 13
     }
   ],
@@ -750,6 +764,8 @@
     "Dark Blizzard III",
     "Unholy Darkness",
     "Tidal Light",
-    "Quietus"
+    "Quietus",
+    "Absolute Zero",
+    "Memory\u0027s End"
   ]
 }

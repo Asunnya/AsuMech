@@ -173,7 +173,7 @@ public class FruP4CrystallizeTimeScenarioTests
 
     [Test]
     public void TheWholePhaseRunsOnToTheUsurpersFarewell()
-        => Assert.That(RunLength(o => ((FruP4UsurperAndOracleStateOverrides)o).Practice = FruP4Practice.WholePhase), Is.GreaterThan(178.9f));
+        => Assert.That(RunLength(o => ((FruP4UsurperAndOracleStateOverrides)o).Practice = FruP4Practice.WholePhase), Is.GreaterThan(188.8f));
 
     private static float RunLength(Action<object> tab)
     {
