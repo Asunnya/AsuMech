@@ -2,12 +2,15 @@ using System;
 using System.Linq;
 using AsuMech.Core.Game.Party;
 using Dalamud.Bindings.ImGui;
+using Dalamud.Interface.Utility.Raii;
 
 namespace AsuMech.Scenarios.Ucob.P2Nael;
 
 public sealed class UcobP2NaelSettingsWindow
 {
     private static readonly PartyRole[] Everyone = Enum.GetValues<PartyRole>();
+    private static readonly string[] BearingLabels = ["N", "NE", "E", "SE", "S", "SW", "W", "NW"];
+    private static readonly string[] BaitLabels = ["As the strat plays it", "Fixed on markers A, B, C", "Next to the dragons"];
 
     public UcobP2NaelStateOverrides Overrides { get; } = new();
 
@@ -20,6 +23,8 @@ public sealed class UcobP2NaelSettingsWindow
             Array.Clear(Overrides.ThunderIncludes);
             Array.Clear(Overrides.DoomIncludes);
             Array.Clear(Overrides.DivebombPicks);
+            Array.Clear(Overrides.DragonPicks);
+            Overrides.DivebombBaits = DivebombBaits.StratsOwn;
             Overrides.DivebombQuote = null;
         }
 
@@ -48,7 +53,7 @@ public sealed class UcobP2NaelSettingsWindow
             SettingsGrid.Row($"Doom {i + 1} on:");
             Overrides.DoomIncludes[i] = RoleCombo($"##ucobp2doom{i}", Overrides.DoomIncludes[i]);
         }
-        if (Overrides.Push == NaelPush.NoPush)
+        if (Overrides.Push != NaelPush.Push)
         {
             SettingsGrid.Row("Divebomb quote:");
             var labels = new[] { "Random" }.Concat(UcobP2NaelState.DivebombQuoteChoices.Select(q => $"{q.First} > {q.Second}")).ToArray();
@@ -61,8 +66,30 @@ public sealed class UcobP2NaelSettingsWindow
                 SettingsGrid.Row($"Divebomb {i + 1} on:");
                 Overrides.DivebombPicks[i] = RoleCombo($"##ucobp2dive{i}", Overrides.DivebombPicks[i]);
             }
+            SettingsGrid.Row("Divebomb baits:");
+            var baits = (int)Overrides.DivebombBaits;
+            SettingsGrid.ItemWidth(220);
+            ImGui.Combo("##ucobp2baits", ref baits, BaitLabels, BaitLabels.Length);
+            Overrides.DivebombBaits = (DivebombBaits)baits;
+            SettingsGrid.Row("Dragons at:");
+            DrawDragonPicks();
         }
         SettingsGrid.End();
+    }
+
+    // Past five ticks the rest are locked: there are only five dragons.
+    private void DrawDragonPicks()
+    {
+        var picks = Overrides.DragonPicks;
+        var full = picks.Count(p => p) >= UcobP2NaelState.DragonCount;
+        for (var i = 0; i < picks.Length; i++)
+        {
+            if (i % (picks.Length / 2) != 0) ImGui.SameLine();
+            var picked = picks[i];
+            using (ImRaii.Disabled(full && !picked))
+                ImGui.Checkbox($"{BearingLabels[i]}##ucobp2dragon{i}", ref picked);
+            picks[i] = picked;
+        }
     }
 
     private static PartyRole? RoleCombo(string id, PartyRole? current, PartyRole[]? choices = null)

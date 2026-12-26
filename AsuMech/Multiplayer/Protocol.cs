@@ -381,7 +381,7 @@ public sealed record UcobP1TwintaniaAiReplayStateMessage(
 public sealed record UcobP2NaelAiReplayStateMessage(
     int[] Quotes, PartyRole[] FireTargets, PartyRole[][] ThunderTargets, PartyRole[][] DoomTargets, PartyRole[][] WingsTargets, PartyRole RavenDiveTarget,
     int[] DragonSlots, NaelPush Push, int DivebombQuote, PartyRole[] DivebombTargets, PartyRole[] DivebombSpreads,
-    PartyRole DivebombStackTarget) : MpMessage, IScenarioReplayStateMessage;
+    PartyRole DivebombStackTarget, DivebombBaits DivebombBaits) : MpMessage, IScenarioReplayStateMessage;
 
 // Nothing is rolled: it only starts a bot peer's strat.
 public sealed record UcobP3SeventhUmbralEraAiReplayStateMessage : MpMessage, IScenarioReplayStateMessage;

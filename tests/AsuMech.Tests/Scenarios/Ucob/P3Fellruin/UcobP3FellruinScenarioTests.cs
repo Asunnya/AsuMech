@@ -34,7 +34,19 @@ public class UcobP3FellruinScenarioTests
         => Negative<UcobP3FellruinScenario>(CasterDps)
             .Overrides<UcobP3FellruinStateOverrides>(BahamutWestNael)
             .TeleportAt(22.9f, to: new Vector2(2.84f, -8.4f))
-            .ShouldKill(ActionId.TempestWingSplash, CasterDps);
+            .ShouldKill(ActionId.TempestWingBlast, CasterDps);
+
+    [Test]
+    public void TheBlastsComeAMomentAfterTheTethersHit()
+    {
+        Negative<UcobP3FellruinScenario>(CasterDps).Overrides<UcobP3FellruinStateOverrides>(BahamutWestNael).ShouldKillNoOneElse();
+        float[] At(uint action) => ((FakeBattleCharas)Natives.BattleCharas).Timeline.Rows
+            .Where(r => r["kind"] == "ability" && r["id"] == action.ToString())
+            .Select(r => float.Parse(r["t"], System.Globalization.CultureInfo.InvariantCulture)).ToArray();
+        var hit = At(ActionId.TempestWing);
+        Assert.That(hit, Has.Length.EqualTo(1));
+        Assert.That(At(ActionId.TempestWingBlast).Select(t => t - hit[0]).ToArray(), Has.Length.EqualTo(2).And.All.InRange(1.1f, 1.35f));
+    }
 
     [Test]
     public void LeavingTheNeurolinkForAethericProfusionKills()

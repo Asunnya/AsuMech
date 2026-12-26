@@ -20,27 +20,29 @@ public class UcobP2NaelTuuflessTests
         Assert.That(UcobMarkers.Of(scenario.AiStrats, 0), Is.SameAs(UcobMarkers.Aether));
     }
 
-    // The main tank takes the dive where Nael is held, centred just north, and the party stacks south of her.
+    // The main tank drags Nael from where she dives to the middle, facing north; the party stacks south of her.
     [Test]
     public void NaelIsHeldCentredWithThePartyStackedSouthOfHer([Range(0, 4)] int seed)
     {
-        Vector3? nael = null;
+        Vector3? nael = null, tank = null;
         var stack = new List<Vector3>();
         var run = ScenarioRun.Execute(typeof(UcobP2NaelScenario), Tuufless, seed, new ScenarioRunOptions
         {
-            StopAt = UcobP2NaelScenario.ThunderMarks[0],
+            StopAt = 36f,
             Probe = p =>
             {
-                if (!p.Crossed(UcobP2NaelScenario.ThunderMarks[0] - 0.5f)) return;
+                if (!p.Crossed(35.5f)) return;
+                tank = p.Member(MainTank)!.Position;
                 nael = p.World.Children.OfType<SimEnemy>().First(e => e.IsActive && e.BNpcBaseId == BNpcBaseId.NaelDeusDarnus).Position;
-                stack.AddRange(Enum.GetValues<PartyRole>().Select(r => p.Member(r)!.Position));
+                stack.AddRange(Enum.GetValues<PartyRole>().Where(r => r != MainTank).Select(r => p.Member(r)!.Position));
             },
         });
         Assert.That(run.Passed, run.ToString);
         Assert.Multiple(() =>
         {
             Assert.That(nael!.Value.X, Is.EqualTo(0f).Within(0.5f));
-            Assert.That(nael.Value.Z, Is.EqualTo(-3.1f).Within(0.5f));
+            Assert.That(nael.Value.Z, Is.EqualTo(0f).Within(0.7f));
+            Assert.That(tank!.Value.Z, Is.LessThan(nael.Value.Z - 2f));
             Assert.That(stack.Select(at => at.Z - nael.Value.Z), Is.All.GreaterThan(3f));
         });
     }

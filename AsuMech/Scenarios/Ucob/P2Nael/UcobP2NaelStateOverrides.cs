@@ -20,6 +20,9 @@ public sealed class UcobP2NaelStateOverrides
 
     public NaelPush Push { get; set; } = NaelPush.Push;
     public int? DivebombQuote { get; set; }
+    public DivebombBaits DivebombBaits { get; set; }
+    // By bearing, in 45° steps clockwise from north: a dragon must stand there.
+    public bool[] DragonPicks { get; } = new bool[UcobP2NaelState.DragonBearings];
     public PartyRole?[] DivebombPicks { get; } = new PartyRole?[UcobP2NaelState.Divebombs];
 
     // Index into that quote's two choices.

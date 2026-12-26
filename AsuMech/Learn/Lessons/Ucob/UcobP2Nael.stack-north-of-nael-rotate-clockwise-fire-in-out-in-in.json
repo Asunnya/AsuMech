@@ -17,11 +17,11 @@
         "cls": "UcobP2NaelAi",
         "from": 0.3,
         "to": 128.31001,
-        "line": 122
+        "line": 145
       },
       "title": "Stack north of Nael and answer her quote",
       "cue": "Nael's quote",
-      "rule": "The party stacks 5m north of Nael and moves as one. Two moves follow each quote: step under her for Lunar Dynamo, out for Iron Chariot, stay together for Thermionic Beam, spread for Raven Dive. The two Thunderstruck players stay on the other side of her, away from the party and each other.",
+      "rule": "Nael follows the main tank, who keeps her on marker D and stands between her and the stack. The party stacks 5m north of her and moves as one. Two moves follow each quote: step under her for Lunar Dynamo, out for Iron Chariot, stay together for Thermionic Beam, spread for Raven Dive. The two Thunderstruck players stay on the other side of her, away from the party and each other.",
       "tolerance": 1.5,
       "skip": false
     },
@@ -29,7 +29,7 @@
       "key": {
         "cls": "UcobP2NaelAi",
         "time": 20,
-        "line": 70
+        "line": 81
       },
       "title": "After Dalamud Dive hits you",
       "tolerance": 1.5,
@@ -40,7 +40,7 @@
         "cls": "UcobP2NaelAi",
         "from": 48.27,
         "to": 121.32,
-        "line": 114
+        "line": 137
       },
       "title": "Rotate clockwise off the wing puddles",
       "cue": "Wings of Salvation drops under a player",
@@ -52,11 +52,11 @@
       "key": {
         "cls": "UcobP2NaelAi",
         "time": 57.8,
-        "line": 106
+        "line": 129
       },
       "title": "Back north, second fire goes out",
       "cue": "The first rotation ends",
-      "rule": "The stack returns north of Nael. The second player tethered by the fire dragon walks away and takes that Fireball alone; the other three are shared by the stack.",
+      "rule": "The stack returns north of Nael. The second player tethered by the fire dragon walks away and takes that Fireball alone (the main tank only steps to her far side, so she stays put); the other three are shared by the stack.",
       "tolerance": 1.5,
       "skip": false
     },
@@ -64,7 +64,7 @@
       "key": {
         "cls": "UcobP2NaelAi",
         "time": 75.91,
-        "line": 105
+        "line": 128
       },
       "title": "After Lunar Dynamo resolves",
       "tolerance": 1.5,
@@ -74,11 +74,11 @@
       "key": {
         "cls": "UcobP2NaelAi",
         "time": 106.22,
-        "line": 97
+        "line": 119
       },
       "title": "Regroup after Raven Dive",
       "cue": "Nael dives onto the Raven Dive target",
-      "rule": "Nael lands on the Raven Dive target and finishes the quote from there. Everyone regroups on the line from her new spot back toward where she was: right under her (2m) for Lunar Dynamo, 11.5m out for Iron Chariot.",
+      "rule": "Nael lands on the Raven Dive target and finishes the quote from there. Everyone regroups on the line from her new spot back toward where she was: right under her (2m) for Lunar Dynamo, 11.5m out for Iron Chariot. Once that resolves, stack 5m from her on that same line for the last shared Fireball.",
       "tolerance": 2,
       "skip": false
     },
@@ -86,7 +86,7 @@
       "key": {
         "cls": "UcobP2NaelAi",
         "time": 112.67,
-        "line": 104
+        "line": 127
       },
       "title": "Last clockwise rotation",
       "cue": "The fourth Fireball goes off",
