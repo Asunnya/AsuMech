@@ -73,6 +73,39 @@ public class UcobP3TenstrikeScenarioTests
     }
 
     [Test]
+    public void TheFourWaitingStandOnTheCornerOfTheSideTheyThenGoTo([Values(0, 1)] int strat, [Range(0, 9)] int seed)
+    {
+        Dictionary<PartyRole, Vector2> waiting = [], shaking = [];
+        var player = seed % 2 == 0 ? MainTank : CasterDps;
+        PartyRole[] first = [];
+        Negative<UcobP3TenstrikeScenario>(player, strat)
+            .Seed(seed)
+            .At(0.1f, p => p.World.ActionResolved += r =>
+            {
+                if (r.Action.ActionId == ActionId.EarthShakerCone && p.Time < UcobP3TenstrikeScenario.EarthShakers[1] - 1f)
+                    first = [.. first, .. r.Hits.OfType<ISimPartyMember>().Select(h => h.Role)];
+            })
+            .At(UcobP3TenstrikeScenario.EarthShakers[0] - 0.2f, p => waiting = Positions(p))
+            .At(UcobP3TenstrikeScenario.EarthShakers[1] - 0.2f, p => shaking = Positions(p))
+            .ShouldKillNoOneElse();
+        var second = Enum.GetValues<PartyRole>().Except(first).ToList();
+        Assert.That(second, Has.Count.EqualTo(4));
+        var middle = second.Aggregate(Vector2.Zero, (sum, r) => sum + waiting[r]) / 4f;
+        Assert.Multiple(() =>
+        {
+            Assert.That(second.Select(r => (waiting[r].X > middle.X, waiting[r].Y > middle.Y)), Is.Unique, "one on each corner");
+            foreach (var role in second)
+            {
+                Assert.That(MathF.Abs(waiting[role].X - middle.X), Is.EqualTo(1.1f).Within(0.2f), $"{role}");
+                Assert.That(MathF.Sign(waiting[role].X - middle.X), Is.EqualTo(MathF.Sign(shaking[role].X)), $"{role} waits on the side it goes to");
+            }
+        });
+    }
+
+    private static Dictionary<PartyRole, Vector2> Positions(ScenarioProbe p)
+        => Enum.GetValues<PartyRole>().ToDictionary(r => r, r => new Vector2(p.Member(r)!.Position.X, p.Member(r)!.Position.Z));
+
+    [Test]
     public void ASecondEarthShakerKills()
         => Negative<UcobP3TenstrikeScenario>(RegenHealer)
             .Overrides<UcobP3TenstrikeStateOverrides>(TanksAndHealersShakeFirst)

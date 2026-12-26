@@ -37,6 +37,8 @@ public class UcobP3TenstrikeAi : IScenarioAi<UcobP3TenstrikeState>
     private static readonly int[] AroundOneEdgeCuttingIntoNeurolink = [4, 2, 1];
     private static readonly float[] AwayFromOneShakerBearings = [67f, 140f, 220f, 293f];
     private static readonly Vector2 One = new(0f, -8f);
+    private static readonly float[] CornerBearings = [45f, 135f, 225f, 315f];
+    private const float CornerRadius = 1.55f;
 
     protected virtual IReadOnlyList<Vector2> Neurolinks => Geometry.Neurolinks;
     protected virtual float[] EdgeBearings => AroundOneEdgeBearings;
@@ -110,8 +112,16 @@ public class UcobP3TenstrikeAi : IScenarioAi<UcobP3TenstrikeState>
 
     private Vector2?[] FirstShakersOutOthersWaiting()
     {
-        var spots = Cluster(WaitingSpot, state.SecondEarthShakers);
+        var spots = OnTheCornerOfTheSideTheyAreGoingTo(state.SecondEarthShakers);
         Place(spots, ShakerSpots(state.FirstEarthShakers, FirstShakerRadius));
+        return spots;
+    }
+
+    private Vector2?[] OnTheCornerOfTheSideTheyAreGoingTo(IReadOnlyList<PartyRole> nextShakers)
+    {
+        var spots = new Vector2?[8];
+        foreach (var (role, bearing) in DefaultShakerBearings(nextShakers))
+            spots[(int)role] = WaitingSpot + AtBearing(CornerBearings.MinBy(c => AngleBetween(c, bearing)), CornerRadius);
         return spots;
     }
 
