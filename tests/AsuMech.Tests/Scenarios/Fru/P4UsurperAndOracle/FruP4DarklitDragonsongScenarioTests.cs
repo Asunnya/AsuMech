@@ -124,12 +124,19 @@ public class FruP4DarklitDragonsongScenarioTests
             .TeleportAt(DarklitDragonsongStarts + 67.5f, to: new(10, 10))
             .ShouldKill(ActionId.MornAfah, AllBut(MeleeDpsA));
 
-    [Test]
-    public void TheUsurperAndHerWyrmAreMovedToTheCentre()
-        => Darklit(MainTank)
+    [TestCase(false)]
+    [TestCase(true)]
+    public void TheUsurperWaitsOnHerSideWithHerWyrmUntilSheTakesTheCentreFacingNorth(bool north)
+        => Darklit(MainTank, o => o.UsurperNorth = north)
+            .At(DarklitDragonsongStarts + 6.5f, p =>
+            {
+                Assert.That(Enemy(p, BNpcBaseId.UsurperP4).Position.Z * (north ? -1 : 1), Is.EqualTo(10f).Within(0.01f));
+                Assert.That(Enemy(p, BNpcBaseId.GreatWyrm).Position.Z * (north ? -1 : 1), Is.EqualTo(10f).Within(0.01f));
+            })
             .At(DarklitDragonsongStarts + 15.6f, p =>
             {
                 Assert.That(Enemy(p, BNpcBaseId.UsurperP4).Position.Length(), Is.LessThan(0.01f));
+                Assert.That(MathF.Cos(Enemy(p, BNpcBaseId.UsurperP4).Rotation), Is.EqualTo(-1f).Within(0.01f));
                 Assert.That(Enemy(p, BNpcBaseId.GreatWyrm).Position.Length(), Is.LessThan(0.01f));
             })
             .ShouldKillNoOneElse();

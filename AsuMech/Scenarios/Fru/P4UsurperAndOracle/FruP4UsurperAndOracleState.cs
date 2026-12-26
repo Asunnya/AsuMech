@@ -16,9 +16,6 @@ public enum CrystallizeCorner { NW, NE, SE, SW }
 
 // The rolls of the mechanics a run plays, in the order the phase meets them. A practice rolls only
 // its own mechanic. Every time is counted from the Usurper's spawn after Memory's End.
-//
-// Simplification: the Usurper always comes back south, where retail puts her whenever Gaia ends P3
-// north of centre.
 public sealed class FruP4UsurperAndOracleState
 {
     public const float TargetableAt = 4.7f;
@@ -28,20 +25,25 @@ public sealed class FruP4UsurperAndOracleState
     public const float CrystallizeTimeStartsAt = 89.07f;
 
     public FruP4Practice Practice { get; }
+    // Where she comes back and waits until she takes the centre; south otherwise.
+    public bool UsurperNorth { get; }
     public DarklitDragonsongRolls? DarklitDragonsong { get; }
     public CrystallizeTimeRolls? CrystallizeTime { get; }
 
     public FruP4UsurperAndOracleState(Rng rng, PartyRole playerRole, FruP4UsurperAndOracleStateOverrides overrides)
     {
         Practice = overrides.Practice;
-        if (Plays(FruP4Practice.DarklitDragonsong)) DarklitDragonsong = new DarklitDragonsongRolls(rng, playerRole, overrides);
+        var usurperNorth = rng.NextBool();
+        UsurperNorth = overrides.UsurperNorth ?? usurperNorth;
+        if (Plays(FruP4Practice.DarklitDragonsong)) DarklitDragonsong = new DarklitDragonsongRolls(rng, playerRole, overrides, UsurperNorth);
         if (Plays(FruP4Practice.CrystallizeTime)) CrystallizeTime = new CrystallizeTimeRolls(rng, playerRole, overrides);
     }
 
     // A peer's shadow of the host's roll (see IMultiplayerReplayable): nothing rolled.
-    public FruP4UsurperAndOracleState(FruP4Practice practice, DarklitDragonsongRolls? darklitDragonsong, CrystallizeTimeRolls? crystallizeTime)
+    public FruP4UsurperAndOracleState(FruP4Practice practice, bool usurperNorth, DarklitDragonsongRolls? darklitDragonsong, CrystallizeTimeRolls? crystallizeTime)
     {
         Practice = practice;
+        UsurperNorth = usurperNorth;
         DarklitDragonsong = darklitDragonsong;
         CrystallizeTime = crystallizeTime;
     }
@@ -73,18 +75,29 @@ public sealed class FruP4UsurperAndOracleState
         public int FreeWaterIndex { get; }
         public PartyRole SpiritTakerTarget { get; }
         public bool EastWing { get; }
+        public bool UsurperNorth { get; }
         public bool LightPartyAkhMorn { get; }
 
-        public DarklitDragonsongRolls(Rng rng, PartyRole playerRole, FruP4UsurperAndOracleStateOverrides overrides)
+        public DarklitDragonsongRolls(Rng rng, PartyRole playerRole, FruP4UsurperAndOracleStateOverrides overrides, bool usurperNorth)
         {
-            var tank = overrides.ChainedTank ?? rng.NextTankRole();
-            var healer = overrides.ChainedHealer ?? rng.NextHealerRole();
-            var dps = overrides.DpsOrder?.ToArray() ?? rng.Shuffle(LineupDps);
-            var shape = overrides.Shape ?? rng.Next(3);
-            var tetherWaterIndex = overrides.TetherWaterIndex ?? rng.Next(4);
-            var freeWaterIndex = overrides.FreeWaterIndex ?? rng.Next(4);
-            SpiritTakerTarget = overrides.SpiritTakerTarget ?? rng.NextRole();
-            EastWing = overrides.EastWing ?? rng.NextBool();
+            UsurperNorth = usurperNorth;
+            // All drawn before any pin replaces one, so a pin leaves the seed's other rolls alone.
+            var tank = rng.NextTankRole();
+            var healer = rng.NextHealerRole();
+            var dps = rng.Shuffle(LineupDps).ToArray();
+            var shape = rng.Next(3);
+            var tetherWaterIndex = rng.Next(4);
+            var freeWaterIndex = rng.Next(4);
+            var spiritTakerTarget = rng.NextRole();
+            var eastWing = rng.NextBool();
+            tank = overrides.ChainedTank ?? tank;
+            healer = overrides.ChainedHealer ?? healer;
+            dps = overrides.DpsOrder?.ToArray() ?? dps;
+            shape = overrides.Shape ?? shape;
+            tetherWaterIndex = overrides.TetherWaterIndex ?? tetherWaterIndex;
+            freeWaterIndex = overrides.FreeWaterIndex ?? freeWaterIndex;
+            SpiritTakerTarget = overrides.SpiritTakerTarget ?? spiritTakerTarget;
+            EastWing = overrides.EastWing ?? eastWing;
             LightPartyAkhMorn = overrides.LightPartyAkhMorn;
 
             var rolled = Loop(tank, healer, dps[0], dps[1], shape).Lineup;
@@ -155,7 +168,7 @@ public sealed class FruP4UsurperAndOracleState
         public PartyRole? SomberTank { get; set; }
 
         // A peer's shadow of the host's roll (see IMultiplayerReplayable): only what the Ai reads.
-        private DarklitDragonsongRolls(IReadOnlyList<PartyRole> lineupOrder, int tetherWaterIndex, int freeWaterIndex, bool eastWing, PartyRole somberTank, bool lightPartyAkhMorn)
+        private DarklitDragonsongRolls(IReadOnlyList<PartyRole> lineupOrder, int tetherWaterIndex, int freeWaterIndex, bool eastWing, PartyRole somberTank, bool lightPartyAkhMorn, bool usurperNorth)
         {
             links = [];
             LineupOrder = lineupOrder;
@@ -163,14 +176,15 @@ public sealed class FruP4UsurperAndOracleState
             FreeWaterIndex = freeWaterIndex;
             EastWing = eastWing;
             SomberTank = somberTank;
+            UsurperNorth = usurperNorth;
             LightPartyAkhMorn = lightPartyAkhMorn;
         }
 
         public static DarklitDragonsongRolls? FromNetworkReplay(IReadOnlyList<PartyRole>? lineupOrder, int tetherWaterIndex, int freeWaterIndex,
-            bool eastWing, PartyRole somberTank, bool lightPartyAkhMorn = false)
+            bool eastWing, PartyRole somberTank, bool lightPartyAkhMorn = false, bool usurperNorth = false)
             => lineupOrder is { Count: 8 } && lineupOrder.All(Enum.IsDefined) && lineupOrder.Distinct().Count() == 8
                && tetherWaterIndex is >= 0 and < 4 && freeWaterIndex is >= 0 and < 4 && somberTank.IsTank()
-                ? new(lineupOrder.ToList(), tetherWaterIndex, freeWaterIndex, eastWing, somberTank, lightPartyAkhMorn)
+                ? new(lineupOrder.ToList(), tetherWaterIndex, freeWaterIndex, eastWing, somberTank, lightPartyAkhMorn, usurperNorth)
                 : null;
 
         public PartyRole TetherWater => LineupOrder[TetherWaterIndex];
@@ -225,8 +239,10 @@ public sealed class FruP4UsurperAndOracleState
             Corner = (CrystallizeCorner)rng.Next(4);
             if (overrides.SlowNorthwest is { } slowNorthwest) SlowNorthwest = slowNorthwest;
             if (overrides.Corner is { } corner) Corner = corner;
-            Quietus = overrides.Quietus ?? rng.Shuffle(Enum.GetValues<PartyRole>()).Take(3).ToList();
-            SpiritTakerTarget = overrides.CrystallizeSpiritTakerTarget ?? rng.NextRole();
+            var quietus = rng.Shuffle(Enum.GetValues<PartyRole>()).Take(3).ToList();
+            Quietus = overrides.Quietus ?? quietus;
+            var spiritTakerTarget = rng.NextRole();
+            SpiritTakerTarget = overrides.CrystallizeSpiritTakerTarget ?? spiritTakerTarget;
             LightPartyAkhMorn = overrides.LightPartyAkhMorn;
         }
 

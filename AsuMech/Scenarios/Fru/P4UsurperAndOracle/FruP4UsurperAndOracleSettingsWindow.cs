@@ -22,20 +22,32 @@ public sealed class FruP4UsurperAndOracleSettingsWindow
     // a host assigns seats from the Multiplayer window.
     public void Draw()
     {
-        if (Overrides.Practice == FruP4Practice.Materialization) return;
         if (ImGui.Button("Auto")) ResetAll();
-        DrawAkhMorn();
+        DrawPhase();
         if (Plays(FruP4Practice.DarklitDragonsong)) DrawDarklitDragonsong();
         if (Plays(FruP4Practice.CrystallizeTime)) DrawCrystallizeTime();
     }
 
-    private void DrawAkhMorn()
+    private void DrawPhase()
     {
         if (!SettingsGrid.Begin("##frup4phase")) return;
-        SettingsGrid.Row("Akh Morn:");
-        if (ImGui.RadioButton("7-1, one tank alone##p4morn", !Overrides.LightPartyAkhMorn)) Overrides.LightPartyAkhMorn = false;
-        ImGui.SameLine();
-        if (ImGui.RadioButton("4-4, light parties##p4morn", Overrides.LightPartyAkhMorn)) Overrides.LightPartyAkhMorn = true;
+        if (Plays(FruP4Practice.Materialization) || Plays(FruP4Practice.DarklitDragonsong))
+        {
+            var north = Overrides.UsurperNorth;
+            SettingsGrid.Row("Usurper starts:");
+            if (ImGui.RadioButton("Auto##p4usurper", north == null)) Overrides.UsurperNorth = null;
+            ImGui.SameLine();
+            if (ImGui.RadioButton("North##p4usurper", north == true)) Overrides.UsurperNorth = true;
+            ImGui.SameLine();
+            if (ImGui.RadioButton("South##p4usurper", north == false)) Overrides.UsurperNorth = false;
+        }
+        if (Overrides.Practice != FruP4Practice.Materialization)
+        {
+            SettingsGrid.Row("Akh Morn:");
+            if (ImGui.RadioButton("7-1, one tank alone##p4morn", !Overrides.LightPartyAkhMorn)) Overrides.LightPartyAkhMorn = false;
+            ImGui.SameLine();
+            if (ImGui.RadioButton("4-4, light parties##p4morn", Overrides.LightPartyAkhMorn)) Overrides.LightPartyAkhMorn = true;
+        }
         SettingsGrid.End();
     }
 
@@ -165,6 +177,7 @@ public sealed class FruP4UsurperAndOracleSettingsWindow
     // Solo's own picks only: a host's seat assignments are kept apart.
     private void ResetAll()
     {
+        Overrides.UsurperNorth = null;
         Overrides.LightPartyAkhMorn = false;
         Overrides.Shape = null;
         Overrides.EastWing = null;
