@@ -82,12 +82,13 @@ internal sealed class MultiplayerRun
     // beforeFrame: what a client's player does at the start of each of that client's frames.
     // liveConnection: over the real relay on this machine's loopback, in real time, the links'
     // own limits left out. network: the session's network, either kind, before anyone connects. flush: how long the
-    // session goes on after the fight.
+    // session goes on after the fight. between: how long the stay goes on after a run ends, before
+    // the host's Reset and again before the next start.
     public static MultiplayerRun Play(Type scenarioType, int strat, int seed, PlayerSeat host, IReadOnlyList<PlayerSeat> peers,
         ConnectionProfile? hostLink = null, ConnectionProfile? peerLink = null, double timeout = 600, bool immortal = false, int runs = 1,
         Action<TestRelay>? interrupt = null, IEnumerable<(double At, int Client, Action<TestClient> Input)>? inputs = null,
         Action<TestClient>? configure = null, Action<TestClient>? beforeFrame = null, bool liveConnection = false,
-        Action<ISessionNetwork>? network = null, double flush = FlushSeconds)
+        Action<ISessionNetwork>? network = null, double flush = FlushSeconds, double between = 0)
     {
         using var outside = new PluginServicesState();
         var run = new MultiplayerRun(seed, host, peers, hostLink ?? TestRelay.Perfect, peerLink ?? TestRelay.Perfect, liveConnection);
@@ -103,7 +104,12 @@ internal sealed class MultiplayerRun
             run.Lobby(host, peers);
             for (var i = 0; i < runs; i++)
             {
-                if (i > 0) run.Reset();
+                if (i > 0)
+                {
+                    run.Stay(between);
+                    run.Reset();
+                    run.Stay(between);
+                }
                 run.Fight(scenarioType, strat, seed, timeout, flush);
             }
         }
@@ -171,6 +177,12 @@ internal sealed class MultiplayerRun
     {
         Host.Do(() => Host.Game.Reset());
         RunUntil(() => Host.Game.ActiveScenario == null && Peers.All(p => p.Game.ActiveScenario == null), ResetSeconds, "everyone resetting");
+    }
+
+    private void Stay(double seconds)
+    {
+        var until = Network.Now + seconds;
+        RunUntil(() => Network.Now >= until, seconds + 1, "the stay between runs");
     }
 
     private void Fight(Type scenarioType, int strat, int seed, double timeout, double flush)

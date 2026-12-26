@@ -13,6 +13,8 @@ internal interface IRelayConnection : IDisposable
     bool FellBackToUnencrypted { get; }
     bool SupportsCompression { get; }
     bool SupportsSenderIdentity { get; }
+    // For the log when the connection ends or goes quiet.
+    string Health => "";
 
     // (message, isFromHost, relay-assigned sender connection id, authenticated sender identity)
     event Action<MpMessage, bool, uint, Guid>? MessageReceived;

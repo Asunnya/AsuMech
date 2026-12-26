@@ -9,8 +9,9 @@ namespace AsuMech.Tests;
 // Up is the client's upload: a socket buffer of SendBufferBytes, drained at UploadRate, each
 // write arriving UploadLatency after its last byte left. Down is the relay's sending to it:
 // DownloadRate, DownloadLatency and DownloadJitter per write, in order. Stalls hold back whatever
-// is behind them. Cut is the link going down: whatever it carries is lost and the relay's end
-// never hears of it. An end closing reaches the other end behind its data.
+// is behind them, as does DownloadsHeldUntil on this connection alone. Cut is the link going down:
+// whatever it carries is lost and the relay's end never hears of it. An end closing reaches the
+// other end behind its data.
 internal sealed class Wire
 {
     // Per write: the TCP/IP and TLS framing around it.
@@ -30,6 +31,7 @@ internal sealed class Wire
 
     public End ClientEnd { get; }
     public End RelayEnd { get; }
+    public double DownloadsHeldUntil { get; set; } = double.NegativeInfinity;
     public bool Idle => waiting.Count == 0 && sendBuffer.Count == 0 && goingUp.Count == 0 && goingDown.Count == 0;
 
     // relayRead: the tag of what the relay's end just read. relayWriting: the tag for what it
@@ -107,7 +109,7 @@ internal sealed class Wire
             goingUp.Dequeue();
             if (!uploadsDead(at)) RelayEnd.Arrive(up.Write);
         }
-        while (!cut && goingDown.TryPeek(out var down) && down.At <= at)
+        while (!cut && at >= DownloadsHeldUntil && goingDown.TryPeek(out var down) && down.At <= at)
         {
             goingDown.Dequeue();
             if (!downloadsDead(at)) ClientEnd.Arrive(down.Write);

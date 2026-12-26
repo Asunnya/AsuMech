@@ -110,6 +110,11 @@ public sealed partial class MultiplayerManager : IDisposable
     // lastHostMessageMs is seeded to "now" on join, so it alone can't tell "never heard" from
     // "went silent".
     private bool everHeardFromHost;
+    // Whether the current connection has carried anything from the host: one that has and then
+    // goes quiet is failing, a fresh one the host never answers means the host is gone.
+    private bool hostHeardOnLink;
+    // The reconnect under way replaces a connection the host went quiet on.
+    private bool replacingQuietLink;
     // When the current connection's Hello left; 0 until it has. Written off the framework thread.
     private long helloSentMs;
     private long joinStartedMs;
@@ -220,6 +225,7 @@ public sealed partial class MultiplayerManager : IDisposable
     private bool joinRedirected;
     // Why the session ended, when it wasn't this client's own Leave.
     public string? SessionEndReason { get; private set; }
+    private const string LostHostReason = "Lost contact with the host.";
 
     public PartyRole? MyClaimedRole => Session.RoleOf(MyPeerId);
 
@@ -338,6 +344,7 @@ public sealed partial class MultiplayerManager : IDisposable
         // Seeded to now, or the host reads as silent since 1970 until its first broadcast.
         lastHostMessageMs = NowMs;
         everHeardFromHost = false;
+        hostHeardOnLink = false;
         Interlocked.Exchange(ref helloSentMs, 0);
         joinStartedMs = NowMs;
         joinReachedRelay = false;
@@ -400,6 +407,7 @@ public sealed partial class MultiplayerManager : IDisposable
         reconnectCts = null;
         reconnecting = false;
         reconnectAttemptInFlight = false;
+        replacingQuietLink = false;
         ReconnectAttempt = 0;
         disconnectedSinceMs = null;
         hostFallbacks.Clear();
@@ -476,14 +484,43 @@ public sealed partial class MultiplayerManager : IDisposable
     // ---- Reconnection ---------------------------------------------------
 
     // No attempt limit: "Leave session" is always the user's way out.
-    private void BeginReconnect()
+    private void BeginReconnect(bool now = false)
     {
         if (SessionCode == null || RelayUrl == null || reconnecting) return;
         DiagnosticLog.Info($"[Multiplayer] Connection to {RelayUrl} lost -- beginning reconnect loop for session {SessionCode}.");
         reconnecting = true;
         ReconnectAttempt = 0;
         reconnectCts = new CancellationTokenSource();
-        reconnectDueMs = NowMs + (long)ReconnectBackoff[0].TotalMilliseconds;
+        reconnectDueMs = NowMs + (now ? 0 : (long)ReconnectBackoff[0].TotalMilliseconds);
+    }
+
+    // A connection that stops bringing the host's traffic without failing: TCP backing off on a
+    // lossy path keeps it stuck long after a new connection would get through. Replaced as a
+    // dropped one is, seat, stay, run and stream carrying over; at once, since the quiet already
+    // took most of the host's MaxBehindMs.
+    private void ReplaceQuietLink()
+    {
+        DiagnosticLog.Warn($"[Multiplayer] The host went quiet on this connection ({LinkDiagnostics(relay)}) -- replacing it.");
+        var quiet = relay;
+        relay = null;
+        quiet?.Dispose();
+        Interlocked.Exchange(ref helloSentMs, 0);
+        disconnectedSinceMs ??= NowMs;
+        LobbyChanged?.Invoke();
+        BeginReconnect(now: true);
+        replacingQuietLink = true;
+    }
+
+    // For the log when a connection ends or goes quiet: how stale the host's traffic is, the last
+    // round trips, and the connection's own state.
+    private string LinkDiagnostics(IRelayConnection? link)
+    {
+        var parts = new List<string>();
+        if (!IsHost && everHeardFromHost) parts.Add($"host last heard {SecondsSinceHostMessage:F1}s ago");
+        if (roundTripsMs.Count > 0) parts.Add($"round trips {string.Join("/", roundTripsMs.Select(ms => ms.ToString("F0")))} ms");
+        if (Volatile.Read(ref pendingMessageCount) is > 0 and var waiting) parts.Add($"{waiting} received, not yet handled");
+        if (link?.Health is { Length: > 0 } health) parts.Add(health);
+        return string.Join(", ", parts);
     }
 
     // On Time rather than a timer task, so a test's virtual clock paces it too.
@@ -519,11 +556,14 @@ public sealed partial class MultiplayerManager : IDisposable
             _ = Plugin.Framework.Run(() =>
             {
                 if (token.IsCancellationRequested) return;
+                // The room goes once everyone has left it: after the host went quiet, the host too.
+                var hostGone = replacingQuietLink && rejected.Message == "session not found";
                 // Refused mid-run (a ban, a lost room), this client would otherwise stay in the
                 // fake instance; every other way a session ends leaves it too.
                 if (Plugin.Game.World.Map.IsInInstance) Plugin.Game.Leave();
                 LeaveSessionInternal(notifyOthers: false);
-                SessionEndReason = rejected is RelayPasswordRejectedException
+                SessionEndReason = hostGone ? LostHostReason
+                    : rejected is RelayPasswordRejectedException
                     ? rejected.Message
                     : rejected.Message == "banned from room"
                     ? "You were banned from the session by the host."
@@ -558,10 +598,12 @@ public sealed partial class MultiplayerManager : IDisposable
         }
         relay = client;
         reconnecting = false;
+        replacingQuietLink = false;
         ReconnectAttempt = 0;
         disconnectedSinceMs = null;
         DiagnosticLog.Info($"[Multiplayer] Reconnected to session {SessionCode}.");
         lastHostMessageMs = NowMs;
+        hostHeardOnLink = false;
         ConnectionError = null;
         // The poses sent meanwhile went with the link.
         lastSelfPose = null;
