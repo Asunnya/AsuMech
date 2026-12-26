@@ -19,6 +19,8 @@ public sealed class FruP5PandoraState
     public ParadiseRegainedRolls?[] ParadiseRegained { get; } = new ParadiseRegainedRolls?[ParadiseRegainedPasses];
     // Who answers Pandora's Box with the tank limit break; null when the practice leaves it out.
     public PartyRole? LimitBreakTank { get; }
+    // Pandora falls just before the enrage lands unless it is asked to play out.
+    public bool PlayOutEnrage { get; }
 
     public static FruP5Practice FulgentBladePractice(int pass)
         => pass switch { 0 => FruP5Practice.FulgentBlade, 1 => FruP5Practice.FulgentBlade2, _ => FruP5Practice.FulgentBlade3 };
@@ -38,6 +40,7 @@ public sealed class FruP5PandoraState
             var rolled = rng.NextBool() ? PartyRole.MainTank : PartyRole.OffTank;
             LimitBreakTank = overrides.LimitBreakTank ?? rolled;
         }
+        PlayOutEnrage = overrides.PlayOutEnrage && Plays(FruP5Practice.ParadiseLost);
     }
 
     // A peer's shadow of the host's roll (see IMultiplayerReplayable): nothing rolled.

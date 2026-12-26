@@ -1079,7 +1079,7 @@ public sealed class TeaP4PerfectAlexanderAi(bool tuufless = false, bool lpdu = f
 
     private void Arrive(PartyRole role, Vector2 to, float speed, int order)
     {
-        if (walkOrders.GetValueOrDefault(role) != order || Member(role) is not { } member) return;
+        if (walkOrders.GetValueOrDefault(role) != order || Member(role) is not { } member || !world.Party.IsBotDriven(member)) return;
         var distance = Vector2.Distance(Flat(member.Position), to);
         var stopped = member.MoveDestination is null && !member.MovementLocked;
         if (stopped && distance <= ArrivedWithin) return;

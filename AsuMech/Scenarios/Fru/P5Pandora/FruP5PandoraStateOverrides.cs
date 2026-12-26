@@ -30,4 +30,8 @@ public sealed class FruP5PandoraStateOverrides
 
     // MainTank or OffTank.
     public PartyRole? LimitBreakTank { get; set; }
+
+    // -- Paradise Lost --
+
+    public bool PlayOutEnrage { get; set; }
 }

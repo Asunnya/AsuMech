@@ -22,6 +22,7 @@ public sealed class FruP5PandoraSettingsWindow
         if (PlaysFulgentBlade) DrawFulgentBlade();
         if (PlaysParadiseRegained) DrawParadiseRegained();
         if (Plays(FruP5Practice.PandorasBox)) DrawPandorasBox();
+        if (Plays(FruP5Practice.ParadiseLost)) DrawParadiseLost();
     }
 
     private void ResetAll()
@@ -39,6 +40,7 @@ public sealed class FruP5PandoraSettingsWindow
             Overrides.DarkFirst = null;
         }
         if (Plays(FruP5Practice.PandorasBox)) Overrides.LimitBreakTank = null;
+        if (Plays(FruP5Practice.ParadiseLost)) Overrides.PlayOutEnrage = false;
     }
 
     private void DrawFulgentBlade()
@@ -97,6 +99,17 @@ public sealed class FruP5PandoraSettingsWindow
         if (ImGui.RadioButton("MT##pblb", tank == PartyRole.MainTank)) Overrides.LimitBreakTank = PartyRole.MainTank;
         ImGui.SameLine();
         if (ImGui.RadioButton("OT##pblb", tank == PartyRole.OffTank)) Overrides.LimitBreakTank = PartyRole.OffTank;
+        SettingsGrid.End();
+    }
+
+    private void DrawParadiseLost()
+    {
+        ImGui.TextDisabled("Paradise Lost");
+        if (!SettingsGrid.Begin("##frup5paradiselost")) return;
+        SettingsGrid.FightOnlyNote();
+        SettingsGrid.Row("Enrage:");
+        var enrage = Overrides.PlayOutEnrage;
+        if (ImGui.Checkbox("Play out the enrage##pllost", ref enrage)) Overrides.PlayOutEnrage = enrage;
         SettingsGrid.End();
     }
 }
