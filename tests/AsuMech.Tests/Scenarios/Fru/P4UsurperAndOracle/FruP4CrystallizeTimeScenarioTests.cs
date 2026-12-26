@@ -183,4 +183,20 @@ public class FruP4CrystallizeTimeScenarioTests
             new ScenarioRunOptions { Overrides = tab, Probe = probe => last = probe.Time, WriteArtifactsOnFailure = false });
         return last;
     }
+
+    [Test]
+    public void TheHourglassesStandWhenTheDebuffsLand()
+    {
+        var hourglasses = -1;
+        ScenarioRun.Execute(typeof(FruP4UsurperAndOracleScenario), 0, 1, new ScenarioRunOptions
+        {
+            Overrides = o => TabCrystallizeTime(o),
+            Probe = p =>
+            {
+                if (hourglasses < 0 && p.Member(MainTank)!.HasStatus(StatusId.CrystallizeReturnWaiting))
+                    hourglasses = p.World.Children.OfType<AsuMech.Core.SimObjects.SimEnemy>().Count(e => e.IsActive && e.BNpcBaseId == BNpcBaseId.SorrowsHourglassP4);
+            },
+        });
+        Assert.That(hourglasses, Is.EqualTo(6));
+    }
 }
