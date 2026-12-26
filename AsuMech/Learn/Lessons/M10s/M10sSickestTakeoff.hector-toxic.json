@@ -86,32 +86,32 @@
         "line": 35
       },
       "title": "Alley-oop: protean clock",
-      "cue": "The orbs have hit",
-      "rule": "Clock spots 4m from Deep Blue, counted from where it faces (north here): main tank in front, off tank behind, healers on its flanks, ranged on the front corners, melee on the back corners.",
+      "cue": "Deep Blue lands back in the middle: see where it faces",
+      "rule": "Clock spots 4m from Deep Blue, counted from where it faces, which changes from pull to pull: main tank in front, off tank behind, healers on its flanks, ranged on the front corners, melee on the back corners.",
       "roles": {
         "MainTank": {
-          "rule": "Clock spots count from where Deep Blue faces, north here. Yours is north."
+          "rule": "Look at where Deep Blue faces. Your spot is in front of it."
         },
         "OffTank": {
-          "rule": "Clock spots count from where Deep Blue faces, north here. Yours is south."
+          "rule": "Look at where Deep Blue faces. Your spot is right behind it."
         },
         "RegenHealer": {
-          "rule": "Clock spots count from where Deep Blue faces, north here. Yours is west."
+          "rule": "Look at where Deep Blue faces. Your spot is its left flank."
         },
         "ShieldHealer": {
-          "rule": "Clock spots count from where Deep Blue faces, north here. Yours is east."
+          "rule": "Look at where Deep Blue faces. Your spot is its right flank."
         },
         "MeleeDpsA": {
-          "rule": "Clock spots count from where Deep Blue faces, north here. Yours is south-west."
+          "rule": "Look at where Deep Blue faces. Your spot is its back left corner."
         },
         "MeleeDpsB": {
-          "rule": "Clock spots count from where Deep Blue faces, north here. Yours is south-east."
+          "rule": "Look at where Deep Blue faces. Your spot is its back right corner."
         },
         "PhysRangedDps": {
-          "rule": "Clock spots count from where Deep Blue faces, north here. Yours is north-west."
+          "rule": "Look at where Deep Blue faces. Your spot is its front left corner."
         },
         "CasterDps": {
-          "rule": "Clock spots count from where Deep Blue faces, north here. Yours is north-east."
+          "rule": "Look at where Deep Blue faces. Your spot is its front right corner."
         }
       },
       "tolerance": 2,
@@ -135,12 +135,12 @@
         "time": 44.95,
         "line": 37
       },
-      "title": "Deep Impact: main tank far north",
+      "title": "Deep Impact: main tank far in front",
       "cue": "The second cones hit",
-      "rule": "The buster goes to the furthest player and knocks back. The party stacks just south of the centre.",
+      "rule": "The buster goes to the furthest player and knocks back. The party stacks just behind Deep Blue.",
       "roles": {
         "MainTank": {
-          "rule": "Run 12m north to be the furthest player. The buster hits you alone and knocks you back a little."
+          "rule": "Run 12m straight out in front of Deep Blue to be the furthest player. The buster hits you alone and knocks you back a little."
         }
       },
       "tolerance": 2,
@@ -179,6 +179,9 @@
       "M10sSickestTakeoffAi@44.95": 7
     },
     "exampleSeed": 6,
+    "example": {
+      "Facing": "0"
+    },
     "residual": 4.4,
     "pages": [4, 5, 6, 7]
   },

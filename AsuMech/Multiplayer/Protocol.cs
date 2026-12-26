@@ -600,7 +600,7 @@ public sealed record FruP3ApocalypseRolls(int[] WaterDurations, int Rotation, bo
 // What FruP4UsurperAndOracleAi reads, each mechanic's rolls null when the practice leaves it out.
 // Practice is the FruP4Practice the host plays.
 public sealed record FruP4UsurperAndOracleAiReplayStateMessage(
-    int Practice, FruP4DarklitDragonsongRolls? DarklitDragonsong, FruP4CrystallizeTimeRolls? CrystallizeTime) : MpMessage, IScenarioReplayStateMessage;
+    int Practice, FruP4DarklitDragonsongRolls? DarklitDragonsong, FruP4CrystallizeTimeRolls? CrystallizeTime, bool UsurperNorth = false) : MpMessage, IScenarioReplayStateMessage;
 
 // With the Somber Dance bait the host's strat picked.
 public sealed record FruP4DarklitDragonsongRolls(PartyRole[] LineupOrder, int TetherWaterIndex, int FreeWaterIndex, bool EastWing, PartyRole SomberTank, bool LightPartyAkhMorn = false);

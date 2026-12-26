@@ -26,15 +26,15 @@
         "time": 0.5,
         "line": 65
       },
-      "title": "Gather on the Usurper in the south",
-      "cue": "The Usurper of Frost reappears south of the middle",
-      "rule": "Run to the Usurper as she comes back: MT tanks her from the north side with OT beside them, melee on her east and west flanks, healers and ranged spread between her and the middle.",
+      "title": "Gather on the Usurper",
+      "cue": "The Usurper of Frost reappears north or south of the middle",
+      "rule": "Run to the Usurper as she comes back: MT tanks her from the side nearest the middle with OT beside them, melee on her flanks, healers and ranged spread between her and the middle.",
       "roles": {
         "MainTank": {
-          "rule": "Pick her up from the north side, about 4 m in front of her, so she faces the middle."
+          "rule": "Pick her up from the side nearest the middle, about 4 m in front of her, so she faces the middle."
         },
         "OffTank": {
-          "rule": "Stand next to the MT on her north side."
+          "rule": "Stand next to the MT, on the same side of her."
         }
       },
       "tolerance": 2.5,
@@ -44,7 +44,7 @@
       "key": {
         "cls": "DarklitDragonsong",
         "time": 19.46,
-        "line": 104
+        "line": 109
       },
       "title": "Stack in the middle",
       "cue": "The Usurper turns into her dragon form",
@@ -56,7 +56,7 @@
       "key": {
         "cls": "DarklitDragonsong",
         "time": 24.11,
-        "line": 105
+        "line": 110
       },
       "title": "Dodge Akh Rhai into your role quadrant",
       "cue": "Akh Rhai puddles appear under the party",
@@ -68,7 +68,7 @@
       "key": {
         "cls": "DarklitDragonsong",
         "time": 31.96,
-        "line": 106
+        "line": 111
       },
       "title": "Line up for Darklit Dragonsong",
       "cue": "The Akh Rhai puddles finish",
@@ -80,7 +80,7 @@
       "key": {
         "cls": "DarklitDragonsong",
         "time": 41.66,
-        "line": 107
+        "line": 112
       },
       "title": "Chains make the bowtie",
       "cue": "Refulgent Chain links four players",
@@ -92,7 +92,7 @@
       "key": {
         "cls": "DarklitDragonsong",
         "time": 45.66,
-        "line": 108
+        "line": 113
       },
       "title": "One Dark Water north, one south",
       "cue": "The Path of Light cast starts",
@@ -104,7 +104,7 @@
       "key": {
         "cls": "DarklitDragonsong",
         "time": 50.56,
-        "line": 109
+        "line": 114
       },
       "title": "Spread for Spirit Taker",
       "cue": "The Path of Light resolves",
@@ -116,7 +116,7 @@
       "key": {
         "cls": "DarklitDragonsong",
         "time": 53.11,
-        "line": 110
+        "line": 115
       },
       "title": "Stack for Dark Water away from the wing",
       "cue": "Hallowed Wings cast starts: one wing glows",
@@ -128,7 +128,7 @@
       "key": {
         "cls": "DarklitDragonsong",
         "time": 58.06,
-        "line": 112
+        "line": 117
       },
       "title": "Bait Somber Dance far",
       "cue": "Hallowed Wings resolves",
@@ -140,7 +140,7 @@
       "key": {
         "cls": "DarklitDragonsong",
         "time": 59.86,
-        "line": 113
+        "line": 118
       },
       "title": "Group up north and south",
       "cue": "The Dark Water stacks resolve",
@@ -152,7 +152,7 @@
       "key": {
         "cls": "DarklitDragonsong",
         "time": 62.46,
-        "line": 114
+        "line": 119
       },
       "title": "Take the close hit too",
       "cue": "Somber Dance's first slam hits",
@@ -164,7 +164,7 @@
       "key": {
         "cls": "DarklitDragonsong",
         "time": 67.61,
-        "line": 115
+        "line": 120
       },
       "title": "Akh Morn: MT solo, party stacks",
       "cue": "Somber Dance resolves",
@@ -181,7 +181,7 @@
       "key": {
         "cls": "DarklitDragonsong",
         "time": 78.56,
-        "line": 116
+        "line": 121
       },
       "title": "Stack for Morn Afah",
       "cue": "Morn Afah cast starts",
@@ -193,7 +193,7 @@
       "key": {
         "cls": "FruP4UsurperAndOracleAi",
         "time": 104.57,
-        "line": 474
+        "line": 483
       },
       "title": "Go to your Crystallize Time spot",
       "cue": "Gaia casts Speed: yellow tethers north-south, purple on one diagonal",
@@ -205,7 +205,7 @@
       "key": {
         "cls": "FruP4UsurperAndOracleAi",
         "time": 112.37,
-        "line": 475
+        "line": 484
       },
       "title": "Line up for the Aero knockback",
       "cue": "The first hourglasses explode",
@@ -217,7 +217,7 @@
       "key": {
         "cls": "FruP4UsurperAndOracleAi",
         "time": 115.07,
-        "line": 477
+        "line": 486
       },
       "title": "Red Ice: dodge out to the wall",
       "cue": "Your dragon head pops on you",
@@ -229,7 +229,7 @@
       "key": {
         "cls": "FruP4UsurperAndOracleAi",
         "time": 115.77,
-        "line": 478
+        "line": 487
       },
       "title": "Land in the north purple corner",
       "cue": "Dark Aero III knocks the group north",
@@ -241,7 +241,7 @@
       "key": {
         "cls": "FruP4UsurperAndOracleAi",
         "time": 117.57,
-        "line": 479
+        "line": 488
       },
       "title": "Aeros step in to the dragon heads",
       "cue": "The second hourglasses explode",
@@ -253,7 +253,7 @@
       "key": {
         "cls": "FruP4UsurperAndOracleAi",
         "time": 118.87,
-        "line": 480
+        "line": 489
       },
       "title": "Gather north for the exalines",
       "cue": "Tidal Light cast starts: Shiva moves east or west",
@@ -266,7 +266,7 @@
         "cls": "FruP4UsurperAndOracleAi",
         "from": 119.6,
         "to": 119.66,
-        "line": 611
+        "line": 620
       },
       "title": "Aero: run due south",
       "cue": "Your dragon head pops on you",
@@ -278,7 +278,7 @@
       "key": {
         "cls": "FruP4UsurperAndOracleAi",
         "time": 120.57,
-        "line": 481
+        "line": 490
       },
       "title": "Aeros hold south",
       "tolerance": 1.5,
@@ -288,7 +288,7 @@
       "key": {
         "cls": "FruP4UsurperAndOracleAi",
         "time": 122.67,
-        "line": 482
+        "line": 491
       },
       "title": "First cleanse on the far side",
       "cue": "The last hourglasses explode",
@@ -300,7 +300,7 @@
       "key": {
         "cls": "FruP4UsurperAndOracleAi",
         "time": 123.67,
-        "line": 483
+        "line": 492
       },
       "title": "Reds behind the first wave, near cleanses",
       "cue": "The first exaline passes",
@@ -312,7 +312,7 @@
       "key": {
         "cls": "FruP4UsurperAndOracleAi",
         "time": 125.57,
-        "line": 484
+        "line": 493
       },
       "title": "Toward the exaline corner",
       "cue": "The second Tidal Light cast starts",
@@ -325,7 +325,7 @@
         "cls": "FruP4UsurperAndOracleAi",
         "from": 126.88,
         "to": 128.18,
-        "line": 620
+        "line": 629
       },
       "title": "Cleansed: wait for the waves",
       "cue": "Your Wyrmfang is cleansed",
@@ -337,7 +337,7 @@
       "key": {
         "cls": "FruP4UsurperAndOracleAi",
         "time": 127.97,
-        "line": 491
+        "line": 500
       },
       "title": "Gather in the exaline corner",
       "cue": "The second exalines start moving",
@@ -349,7 +349,7 @@
       "key": {
         "cls": "FruP4UsurperAndOracleAi",
         "time": 130.17,
-        "line": 498
+        "line": 507
       },
       "title": "Place Return at the corner waymark",
       "cue": "The last exaline passes",
@@ -361,7 +361,7 @@
       "key": {
         "cls": "FruP4UsurperAndOracleAi",
         "time": 150.77,
-        "line": 500
+        "line": 509
       },
       "title": "Akh Morn: MT solo, party stacks",
       "cue": "Hallowed Wings resolves",
@@ -378,7 +378,7 @@
       "key": {
         "cls": "FruP4UsurperAndOracleAi",
         "time": 161.47,
-        "line": 501
+        "line": 510
       },
       "title": "Stack for Morn Afah",
       "cue": "Morn Afah cast starts",

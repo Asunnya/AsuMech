@@ -448,6 +448,16 @@ public class TeaP2BjCcScenarioTests
         });
     }
 
+    // The third lightning's holder far from a partner who leaves late, and the healers side by side
+    // for the third nisi pass.
+    [TestCase(1265827587)]
+    [TestCase(9765)]
+    public void RareRollsClearToo(int seed)
+    {
+        var run = ScenarioRun.Execute(typeof(TeaP2BjCcScenario), 0, seed, new ScenarioRunOptions());
+        Assert.That(run.Passed, run.ToString);
+    }
+
     // The third water's holder steps 2.5y in from B just before it goes off, so its tornado settles
     // there; whoever rolls the third water, every bot keeps out of its reach.
     [Test]

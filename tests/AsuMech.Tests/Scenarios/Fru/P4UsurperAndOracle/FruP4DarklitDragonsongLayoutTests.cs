@@ -117,4 +117,42 @@ public class FruP4DarklitDragonsongLayoutTests
         Assert.That(p.X, Is.LessThan(0), $"{role} at ({p.X:F1}, {p.Z:F1}) should be west");
         Assert.That(p.Z < 0, Is.EqualTo(north), $"{role} at ({p.X:F1}, {p.Z:F1}) should be {(north ? "north" : "south")}");
     }
+
+    // LPDU stacks south-east or north-west of the centre and JP south-west or north-east, on the
+    // Usurper's side; NA stays in the middle.
+    [TestCase(Na, true, 0f, 0f)]
+    [TestCase(Na, false, 0f, 0f)]
+    [TestCase(JpMana, true, 6.9f, -6.9f)]
+    [TestCase(JpMana, false, -6.9f, 6.9f)]
+    [TestCase(EuLpdu, true, -6.9f, -6.9f)]
+    [TestCase(EuLpdu, false, 6.9f, 6.9f)]
+    public void AkhRhaiIsBaitedInOneStackOnTheUsurpersSide(int strat, bool usurperNorth, float x, float z)
+    {
+        foreach (var practice in new[] { FruP4Practice.DarklitDragonsong, FruP4Practice.WholePhase })
+        {
+            var spots = new Dictionary<PartyRole, Vector3>();
+            var run = ScenarioRun.Execute(typeof(FruP4UsurperAndOracleScenario), strat, seed: 1, new ScenarioRunOptions
+            {
+                PlayerRole = MainTank,
+                StopAt = DarklitDragonsongStarts + 16f,
+                Overrides = o =>
+                {
+                    var overrides = (FruP4UsurperAndOracleStateOverrides)o;
+                    overrides.Practice = practice;
+                    overrides.UsurperNorth = usurperNorth;
+                },
+                Probe = p =>
+                {
+                    if (p.Crossed(DarklitDragonsongStarts + 6.55f)) Capture(p, spots);
+                },
+            });
+            Assert.Multiple(() =>
+            {
+                Assert.That(run.Passed, Is.True, run.ToString);
+                Assert.That(spots, Has.Count.EqualTo(8));
+                foreach (var (role, spot) in spots)
+                    Assert.That(Vector3.Distance(spot, new Vector3(x, 0, z)), Is.LessThan(1.2f), $"{practice} {role}");
+            });
+        }
+    }
 }

@@ -17,8 +17,8 @@ public enum CrystallizeCorner { NW, NE, SE, SW }
 // The rolls of the mechanics a run plays, in the order the phase meets them. A practice rolls only
 // its own mechanic. Every time is counted from the Usurper's spawn after Memory's End.
 //
-// Simplification: the Usurper always comes back south, where retail puts her whenever Gaia ends P3
-// north of centre.
+// Simplification: which side the Usurper comes back on is rolled, where retail puts her across from
+// where P3 ended.
 public sealed class FruP4UsurperAndOracleState
 {
     public const float TargetableAt = 4.7f;
@@ -28,6 +28,8 @@ public sealed class FruP4UsurperAndOracleState
     public const float CrystallizeTimeStartsAt = 89.07f;
 
     public FruP4Practice Practice { get; }
+    // Where she comes back, and waits until she takes the centre; south otherwise.
+    public bool UsurperNorth { get; }
     public DarklitDragonsongRolls? DarklitDragonsong { get; }
     public CrystallizeTimeRolls? CrystallizeTime { get; }
 
@@ -36,14 +38,17 @@ public sealed class FruP4UsurperAndOracleState
         Practice = overrides.Practice;
         if (Plays(FruP4Practice.DarklitDragonsong)) DarklitDragonsong = new DarklitDragonsongRolls(rng, playerRole, overrides);
         if (Plays(FruP4Practice.CrystallizeTime)) CrystallizeTime = new CrystallizeTimeRolls(rng, playerRole, overrides);
+        var usurperNorth = rng.NextBool();
+        UsurperNorth = overrides.UsurperNorth ?? usurperNorth;
     }
 
     // A peer's shadow of the host's roll (see IMultiplayerReplayable): nothing rolled.
-    public FruP4UsurperAndOracleState(FruP4Practice practice, DarklitDragonsongRolls? darklitDragonsong, CrystallizeTimeRolls? crystallizeTime)
+    public FruP4UsurperAndOracleState(FruP4Practice practice, DarklitDragonsongRolls? darklitDragonsong, CrystallizeTimeRolls? crystallizeTime, bool usurperNorth = false)
     {
         Practice = practice;
         DarklitDragonsong = darklitDragonsong;
         CrystallizeTime = crystallizeTime;
+        UsurperNorth = usurperNorth;
     }
 
     public bool Plays(FruP4Practice mechanic) => FruP4UsurperAndOraclePractice.Plays(Practice, mechanic);
@@ -85,7 +90,8 @@ public sealed class FruP4UsurperAndOracleState
             var freeWaterIndex = overrides.FreeWaterIndex ?? rng.Next(4);
             SpiritTakerTarget = overrides.SpiritTakerTarget ?? rng.NextRole();
             LightPartyAkhMorn = overrides.LightPartyAkhMorn;
-            EastWing = overrides.EastWing ?? rng.NextBool();
+            var eastWing = rng.NextBool();
+            EastWing = overrides.EastWing ?? eastWing;
 
             var rolled = Loop(tank, healer, dps[0], dps[1], shape).Lineup;
             var deal = new Deal(tank, healer, dps[0], dps[1], rolled[tetherWaterIndex], rolled[4 + freeWaterIndex]);

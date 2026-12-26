@@ -22,8 +22,8 @@ public sealed class FruP4UsurperAndOracleSettingsWindow
     // a host assigns seats from the Multiplayer window.
     public void Draw()
     {
-        if (Overrides.Practice == FruP4Practice.Materialization) return;
         if (ImGui.Button("Auto")) ResetAll();
+        if (Plays(FruP4Practice.Materialization) || Plays(FruP4Practice.DarklitDragonsong)) DrawUsurperSide();
         if (Plays(FruP4Practice.DarklitDragonsong)) DrawDarklitDragonsong();
         if (Plays(FruP4Practice.CrystallizeTime)) DrawCrystallizeTime();
     }
@@ -54,6 +54,19 @@ public sealed class FruP4UsurperAndOracleSettingsWindow
             SettingsGrid.End();
         }
         SettingsGrid.ConflictRows(Overrides.Validate());
+    }
+
+    private void DrawUsurperSide()
+    {
+        if (!SettingsGrid.Begin("##frup4usurper")) return;
+        var north = Overrides.UsurperNorth;
+        SettingsGrid.Row("Usurper starts:");
+        if (ImGui.RadioButton("Auto##p4usurper", north == null)) Overrides.UsurperNorth = null;
+        ImGui.SameLine();
+        if (ImGui.RadioButton("North##p4usurper", north == true)) Overrides.UsurperNorth = true;
+        ImGui.SameLine();
+        if (ImGui.RadioButton("South##p4usurper", north == false)) Overrides.UsurperNorth = false;
+        SettingsGrid.End();
     }
 
     private void DrawDarklitDragonsong()
@@ -164,6 +177,7 @@ public sealed class FruP4UsurperAndOracleSettingsWindow
     // Solo's own picks only: a host's seat assignments are kept apart.
     private void ResetAll()
     {
+        Overrides.UsurperNorth = null;
         Overrides.Shape = null;
         Overrides.EastWing = null;
         Overrides.SpiritTakerTarget = null;

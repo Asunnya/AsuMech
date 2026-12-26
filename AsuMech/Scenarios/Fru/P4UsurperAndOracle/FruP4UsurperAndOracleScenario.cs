@@ -192,7 +192,7 @@ public sealed class FruP4UsurperAndOracleScenario : ISectionedScenario, IMultipl
         At(FruP4Practice.DarklitDragonsong, 32.26f, () => usurper?.Cast(ActionId.Unnamed, animationLock: 1.1f));
         At(FruP4Practice.DarklitDragonsong, 32.26f, () => oracle?.Face(OracleCenterSpot));
         At(FruP4Practice.DarklitDragonsong, 32.26f, () => oracle?.Cast(ActionId.OracleReposition, animationLock: 1.1f));
-        At(FruP4Practice.DarklitDragonsong, 32.86f, () => usurper?.SetPosition(new Placement(Vector3.Zero, FruP4Actors.UsurperSpawn.Rotation)));
+        At(FruP4Practice.DarklitDragonsong, 32.86f, () => usurper?.SetPosition(new Placement(Vector3.Zero, MathF.PI)));
         At(FruP4Practice.DarklitDragonsong, 32.86f, () => wyrm?.SetPosition(Vector3.Zero));
         At(FruP4Practice.DarklitDragonsong, 32.86f, () => oracle?.SetPosition(OracleCenterSpot));
         At(FruP4Practice.DarklitDragonsong, 33.46f, () => oracle?.SetRotation(0f));
@@ -380,13 +380,13 @@ public sealed class FruP4UsurperAndOracleScenario : ISectionedScenario, IMultipl
     {
         if (state.Plays(FruP4Practice.Materialization))
         {
-            usurper = world.SpawnEnemy(FruP4Actors.Usurper(shown: false));
+            usurper = world.SpawnEnemy(FruP4Actors.Usurper(shown: false, state.UsurperNorth));
             gaia = world.SpawnEnemy(FruP4Actors.VisionOfGaia(shown: false));
             ryne = world.SpawnEnemy(FruP4Actors.VisionOfRyne(shown: false));
         }
         else if (state.Plays(FruP4Practice.DarklitDragonsong))
         {
-            usurper = world.SpawnEnemy(FruP4Actors.Usurper(shown: true));
+            usurper = world.SpawnEnemy(FruP4Actors.Usurper(shown: true, state.UsurperNorth));
             fragment = world.SpawnEnemy(FruP4Actors.Fragment());
             gaia = world.SpawnEnemy(FruP4Actors.VisionOfGaia(shown: true));
             ryne = world.SpawnEnemy(FruP4Actors.VisionOfRyne(shown: true));
@@ -516,7 +516,7 @@ public sealed class FruP4UsurperAndOracleScenario : ISectionedScenario, IMultipl
         NameId: BNpcNameId.GreatWyrm,
         Level: Level,
         EnemyList: EnemyListMode.Never,
-        Placement: new Placement(usurper?.Position ?? FruP4Actors.UsurperSpawn.Position, 1.99f)));
+        Placement: new Placement(usurper?.Position ?? FruP4Actors.UsurperSpawn(state.UsurperNorth).Position, state.UsurperNorth ? 1.16f : 1.99f)));
 
     private void BattleTalk(SimEnemy? speaker, uint line, uint nameId)
     {
@@ -985,7 +985,7 @@ public sealed class FruP4UsurperAndOracleScenario : ISectionedScenario, IMultipl
             darklitRolls = new(d.LineupOrder.ToArray(), d.TetherWaterIndex, d.FreeWaterIndex, d.EastWing, somberTank, d.LightPartyAkhMorn);
         }
         return new FruP4UsurperAndOracleAiReplayStateMessage((int)s.Practice, darklitRolls,
-            s.CrystallizeTime is { } c ? new(Enum.GetValues<PartyRole>().Select(c.Debuff).ToArray(), c.SlowNorthwest, c.Corner, c.LightPartyAkhMorn) : null);
+            s.CrystallizeTime is { } c ? new(Enum.GetValues<PartyRole>().Select(c.Debuff).ToArray(), c.SlowNorthwest, c.Corner, c.LightPartyAkhMorn) : null, s.UsurperNorth);
     }
 
     public object? StartReplay(MpMessage message, int aiIndex, PartyRole myRole, SimWorld replayWorld)
@@ -995,7 +995,7 @@ public sealed class FruP4UsurperAndOracleScenario : ISectionedScenario, IMultipl
         var darklitRolls = msg.DarklitDragonsong is { } d
             ? DarklitDragonsongRolls.FromNetworkReplay(d.LineupOrder, d.TetherWaterIndex, d.FreeWaterIndex, d.EastWing, d.SomberTank, d.LightPartyAkhMorn) : null;
         var crystallizeRolls = msg.CrystallizeTime is { } c ? CrystallizeTimeRolls.FromNetworkReplay(c.Debuffs, c.SlowNorthwest, c.Corner, c.LightPartyAkhMorn) : null;
-        var shadowState = new FruP4UsurperAndOracleState((FruP4Practice)msg.Practice, darklitRolls, crystallizeRolls);
+        var shadowState = new FruP4UsurperAndOracleState((FruP4Practice)msg.Practice, darklitRolls, crystallizeRolls, msg.UsurperNorth);
         if (shadowState.Plays(FruP4Practice.DarklitDragonsong) != darklitRolls is not null
             || shadowState.Plays(FruP4Practice.CrystallizeTime) != crystallizeRolls is not null) return null;
         var replayAi = (IScenarioAi<FruP4UsurperAndOracleState>)AiStrats[aiIndex];

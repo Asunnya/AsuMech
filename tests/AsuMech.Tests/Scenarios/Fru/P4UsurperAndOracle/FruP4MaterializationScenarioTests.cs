@@ -11,14 +11,15 @@ namespace AsuMech.Tests;
 
 public class FruP4MaterializationScenarioTests
 {
-    [Test]
-    public void TheUsurperComesBackSouthAndTheFragmentAppearsNorthAfterMaterialization()
+    [TestCase(false, 10f)]
+    [TestCase(true, -10f)]
+    public void TheUsurperComesBackOnHerSideAndTheFragmentAppearsNorthAfterMaterialization(bool north, float z)
         => Negative<FruP4UsurperAndOracleScenario>(MainTank)
-            .Overrides<FruP4UsurperAndOracleStateOverrides>(o => { TabMaterialization(o); })
+            .Overrides<FruP4UsurperAndOracleStateOverrides>(o => TabMaterialization(o).UsurperNorth = north)
             .At(1f, p =>
             {
                 var usurper = Enemy(p, BNpcBaseId.UsurperP4)!;
-                Assert.That(Vector3.Distance(usurper.Position, new Vector3(0, 0, 10)), Is.LessThan(0.01f));
+                Assert.That(Vector3.Distance(usurper.Position, new Vector3(0, 0, z)), Is.LessThan(0.01f));
                 Assert.That(usurper.Targetable, Is.False);
                 Assert.That(Enemy(p, BNpcBaseId.FragmentOfFate), Is.Null);
             })

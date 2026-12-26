@@ -13,6 +13,7 @@ public enum CrystallizeDebuffChoice { RedIce, RedAero, BlueDarkness, BlueIceWate
 public sealed class FruP4UsurperAndOracleStateOverrides
 {
     public FruP4Practice Practice { get; set; }
+    public bool? UsurperNorth { get; set; }
 
     // -- Darklit Dragonsong --
     public bool? EastWing { get; set; }

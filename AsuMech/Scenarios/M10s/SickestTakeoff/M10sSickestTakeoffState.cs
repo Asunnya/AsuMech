@@ -11,6 +11,8 @@ public sealed class M10sSickestTakeoffState
     public int Lane { get; }
     public bool EightOrbs { get; }
     public bool DoubleDip { get; }
+    // Deep Blue lands facing its tank: 0 north, 1 east, 2 south, 3 west.
+    public int Facing { get; }
 
     // Where each protean helper aimed its first cone, by helper.
     public List<float> FirstCones { get; } = [];
@@ -26,6 +28,8 @@ public sealed class M10sSickestTakeoffState
         EightOrbs = overrides.EightOrbs ?? eight;
         var doubleDip = rng.NextBool();
         DoubleDip = overrides.DoubleDip ?? doubleDip;
+        var facing = rng.Next(4);
+        Facing = overrides.Facing ?? facing;
     }
 
     // The way the wave pushes, away from the wall it rises at.
@@ -39,6 +43,8 @@ public sealed class M10sSickestTakeoffState
 
     // Left, for someone facing back toward the wave.
     public Vector2 Left => new(-Push.Y, Push.X);
+
+    public float FacingHeading => System.MathF.PI * (1f - Facing / 2f);
 
     public float PushHeading => System.MathF.Atan2(Push.X, Push.Y);
 
