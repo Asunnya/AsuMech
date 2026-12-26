@@ -78,11 +78,11 @@ TopP6AlphaOmegaScenario/Magic Number 2	afk MeleeDpsA	it asks only for the main t
 TopP6AlphaOmegaScenario/Magic Number 2	afk MeleeDpsB	it asks only for the main tank's and the shield healer's LB3
 TopP6AlphaOmegaScenario/Magic Number 2	afk PhysRangedDps	it asks only for the main tank's and the shield healer's LB3
 TopP6AlphaOmegaScenario/Magic Number 2	afk CasterDps	it asks only for the main tank's and the shield healer's LB3
-TopP6AlphaOmegaScenario/Run: ****mi*	afk MainTank	only a melee has a job, the LB3 on the enrage
-TopP6AlphaOmegaScenario/Run: ****mi*	afk OffTank	only a melee has a job, the LB3 on the enrage
-TopP6AlphaOmegaScenario/Run: ****mi*	afk RegenHealer	only a melee has a job, the LB3 on the enrage
-TopP6AlphaOmegaScenario/Run: ****mi*	afk ShieldHealer	only a melee has a job, the LB3 on the enrage
-TopP6AlphaOmegaScenario/Run: ****mi*	afk PhysRangedDps	only a melee has a job, the LB3 on the enrage
-TopP6AlphaOmegaScenario/Run: ****mi*	afk CasterDps	only a melee has a job, the LB3 on the enrage
-TopP6AlphaOmegaScenario/Run: ****mi*	afk MeleeDpsA	KNOWN GAP: Alpha Omega dies at the end of the enrage even when the melee LB3 is left out
-TopP6AlphaOmegaScenario/Run: ****mi*	afk MeleeDpsB	KNOWN GAP: Alpha Omega dies at the end of the enrage even when the melee LB3 is left out
+TopP6AlphaOmegaScenario/Run: ****mi*	afk MainTank	nothing to dodge or press; the enrage's LB3 is a melee's
+TopP6AlphaOmegaScenario/Run: ****mi*	afk OffTank	nothing to dodge or press; the enrage's LB3 is a melee's
+TopP6AlphaOmegaScenario/Run: ****mi*	afk RegenHealer	nothing to dodge or press; the enrage's LB3 is a melee's
+TopP6AlphaOmegaScenario/Run: ****mi*	afk ShieldHealer	nothing to dodge or press; the enrage's LB3 is a melee's
+TopP6AlphaOmegaScenario/Run: ****mi*	afk PhysRangedDps	nothing to dodge or press; the enrage's LB3 is a melee's
+TopP6AlphaOmegaScenario/Run: ****mi*	afk CasterDps	nothing to dodge or press; the enrage's LB3 is a melee's
+TopP6AlphaOmegaScenario/Run: ****mi*	afk MeleeDpsA	the enrage is a damage check, which the fight does not model; this LB3 left out does not wipe a party by itself
+TopP6AlphaOmegaScenario/Run: ****mi*	afk MeleeDpsB	the enrage is a damage check, which the fight does not model; this LB3 left out does not wipe a party by itself
