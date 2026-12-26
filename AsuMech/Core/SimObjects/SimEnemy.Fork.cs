@@ -41,17 +41,42 @@ public sealed partial class SimEnemy
 
     public bool IsMoving => Motion.Destination != null;
 
-    private bool? desiredVisible;
+    private ModelSight? sight;
+    private float sightRange;
+    private bool heldVisible;
 
     // Writes the DrawObject flag directly; a model still streaming in shows itself once loaded,
     // so a hidden enemy is re-checked every tick.
-    public void SetVisible(bool visible) => desiredVisible = visible;
+    public void SetVisible(bool visible) => SetSight(visible ? ModelSight.Shown : ModelSight.Hidden);
 
-    public bool Visible => desiredVisible ?? SpawnConfig.Visibility == SpawnVisibility.Visible;
+    // Only while the player this client controls stands within `range`.
+    public void SetVisibleWithin(float range) => SetSight(ModelSight.NearOwnPlayer, range);
 
-    private void TickForkVisibility()
+    // Stops following the player's distance, as drawn now.
+    public void HoldVisibility() => SetSight(ModelSight.Held);
+
+    internal void SetSight(ModelSight wished, float range = 0f)
     {
-        if (desiredVisible is not { } visible || Proxy is not { HasDrawObject: true } drawn) return;
+        if (sight == wished && sightRange == range) return;
+        heldVisible = Visible;
+        sight = wished;
+        sightRange = range;
+        Proxy?.SetSight(wished, range);
+    }
+
+    public bool Visible => sight switch
+    {
+        ModelSight.Hidden => false,
+        ModelSight.Shown => true,
+        ModelSight.NearOwnPlayer => world.Party.Player is not { } player || Vector3.Distance(Position, player.Position) <= sightRange,
+        ModelSight.Held => heldVisible,
+        _ => SpawnConfig.Visibility == SpawnVisibility.Visible,
+    };
+
+    internal void ApplySight()
+    {
+        if (sight is null || Proxy is not { HasDrawObject: true } drawn) return;
+        var visible = Visible;
         if (drawn.IsDrawObjectVisible != visible) drawn.IsDrawObjectVisible = visible;
     }
 

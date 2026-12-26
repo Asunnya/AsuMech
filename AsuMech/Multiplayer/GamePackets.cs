@@ -37,6 +37,7 @@ internal static class PacketActor
 [JsonDerivedType(typeof(SpawnObjPacket), "obj")]
 [JsonDerivedType(typeof(ObjStatePacket), "objState")]
 [JsonDerivedType(typeof(DespawnPacket), "despawn")]
+[JsonDerivedType(typeof(SightPacket), "sight")]
 [JsonDerivedType(typeof(SetPosPacket), "setPos")]
 [JsonDerivedType(typeof(MovePacket), "move")]
 [JsonDerivedType(typeof(NpcKnockbackPacket), "npcKnockback")]
@@ -83,6 +84,9 @@ public sealed record SpawnObjPacket(
 public sealed record ObjStatePacket(uint Actor, ushort State, ushort? From = null) : GamePacket;
 
 public sealed record DespawnPacket(uint Actor) : GamePacket;
+
+// The rule, not what the host's client draws: each peer works it out for its own player.
+public sealed record SightPacket(uint Actor, ModelSight Sight, float Range) : GamePacket;
 
 public sealed record SetPosPacket(uint Actor, float X, float Y, float Z, float Rotation) : GamePacket;
 
