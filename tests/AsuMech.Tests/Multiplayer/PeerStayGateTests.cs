@@ -19,7 +19,7 @@ public class PeerStayGateTests
     private static readonly string[] HostSide = [$"{Manager}::OnSelfPoseReceived"];
 
     private static bool IsStayCheck(Instruction i)
-        => i.Operand is MethodReference m && PluginIL.Name(m) is $"{Manager}::get_PeerInRun" or $"{Manager}::InFirewalledStay";
+        => i.Operand is MethodReference m && PluginIL.Name(m) is $"{Manager}::get_PeerInRun" or $"{Manager}::get_PeerInStay" or $"{Manager}::InFirewalledStay";
 
     [Test]
     public void HostMessagesThatActOnTheCharacter_AreDroppedOutsideTheStay()
@@ -31,7 +31,7 @@ public class PeerStayGateTests
             var acts = (Func<Instruction, bool>)(i => i.Operand is MethodReference r && i.OpCode.Code is Code.Call or Code.Callvirt && ActsOnTheCharacter.IsMatch(PluginIL.Name(r)));
             if (!m.Body.Instructions.Any(acts) || HostSide.Contains(PluginIL.Owner(m))) continue;
             checkedAny = true;
-            failures.AddRange(EveryPathPasses(m, IsStayCheck, "PeerInRun / InFirewalledStay", true, acts, "an action on the character"));
+            failures.AddRange(EveryPathPasses(m, IsStayCheck, "PeerInRun / PeerInStay / InFirewalledStay", true, acts, "an action on the character"));
         }
         if (!checkedAny) failures.Add("found no MultiplayerManager code acting on the character; update this rule.");
         AssertNone(failures);

@@ -166,6 +166,14 @@ internal static class MotionCheck
         }
     }
 
+    // The copy of `seat` as each of the viewer's frames draws it.
+    public static List<(double At, Vector3 Position)> DrawnCopy(TestClient viewer, PartyRole seat, List<double> frames)
+        => Draw(Packets(viewer, seat), frames);
+
+    // When the viewer's client was told to put that copy down outright.
+    public static List<double> Snaps(TestClient viewer, PartyRole seat)
+        => Packets(viewer, seat).Where(p => p.Kind == "set_pos").Select(p => p.At).ToList();
+
     private static List<Packet> Packets(TestClient viewer, PartyRole seat)
     {
         var packets = new List<Packet>();
