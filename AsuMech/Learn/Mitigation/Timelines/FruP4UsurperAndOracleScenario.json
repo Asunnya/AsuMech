@@ -1,0 +1,771 @@
+{
+  "scenario": "FruP4UsurperAndOracleScenario",
+  "casts": [
+    {
+      "actionId": 40246,
+      "name": "Materialization",
+      "start": 9.85,
+      "resolve": 12.55,
+      "occurrence": 1
+    },
+    {
+      "actionId": 40237,
+      "name": "Akh Rhai",
+      "start": 24.066,
+      "resolve": 26.266,
+      "occurrence": 1
+    },
+    {
+      "actionId": 40186,
+      "name": "Drachen Armor",
+      "start": 24.066,
+      "resolve": 24.066,
+      "occurrence": 1
+    },
+    {
+      "actionId": 40174,
+      "name": "Edge of Oblivion",
+      "start": 24.066,
+      "resolve": 28.765999,
+      "occurrence": 1
+    },
+    {
+      "actionId": 40238,
+      "name": "Akh Rhai",
+      "start": 26.616,
+      "resolve": 26.616,
+      "occurrence": 2
+    },
+    {
+      "actionId": 40177,
+      "name": "\u653B\u6483",
+      "start": 27.016,
+      "resolve": 27.016,
+      "occurrence": 1
+    },
+    {
+      "actionId": 40238,
+      "name": "Akh Rhai",
+      "start": 27.216,
+      "resolve": 27.216,
+      "occurrence": 3
+    },
+    {
+      "actionId": 40238,
+      "name": "Akh Rhai",
+      "start": 27.8,
+      "resolve": 27.8,
+      "occurrence": 4
+    },
+    {
+      "actionId": 40238,
+      "name": "Akh Rhai",
+      "start": 28.383,
+      "resolve": 28.383,
+      "occurrence": 5
+    },
+    {
+      "actionId": 40238,
+      "name": "Akh Rhai",
+      "start": 28.983,
+      "resolve": 28.983,
+      "occurrence": 6
+    },
+    {
+      "actionId": 40238,
+      "name": "Akh Rhai",
+      "start": 29.566,
+      "resolve": 29.566,
+      "occurrence": 7
+    },
+    {
+      "actionId": 40177,
+      "name": "\u653B\u6483",
+      "start": 30.033,
+      "resolve": 30.033,
+      "occurrence": 2
+    },
+    {
+      "actionId": 40238,
+      "name": "Akh Rhai",
+      "start": 30.166,
+      "resolve": 30.166,
+      "occurrence": 8
+    },
+    {
+      "actionId": 40238,
+      "name": "Akh Rhai",
+      "start": 30.75,
+      "resolve": 30.75,
+      "occurrence": 9
+    },
+    {
+      "actionId": 40238,
+      "name": "Akh Rhai",
+      "start": 31.333,
+      "resolve": 31.333,
+      "occurrence": 10
+    },
+    {
+      "actionId": 40238,
+      "name": "Akh Rhai",
+      "start": 31.933,
+      "resolve": 31.933,
+      "occurrence": 11
+    },
+    {
+      "actionId": 40175,
+      "name": "",
+      "start": 32.266,
+      "resolve": 32.266,
+      "occurrence": 1
+    },
+    {
+      "actionId": 40117,
+      "name": "",
+      "start": 32.266,
+      "resolve": 32.266,
+      "occurrence": 2
+    },
+    {
+      "actionId": 40177,
+      "name": "\u653B\u6483",
+      "start": 33.066,
+      "resolve": 33.066,
+      "occurrence": 3
+    },
+    {
+      "actionId": 40239,
+      "name": "Darklit Dragonsong",
+      "start": 33.566,
+      "resolve": 38.266003,
+      "occurrence": 1
+    },
+    {
+      "actionId": 40301,
+      "name": "Darklit Dragonsong",
+      "start": 33.566,
+      "resolve": 38.266003,
+      "occurrence": 2
+    },
+    {
+      "actionId": 40187,
+      "name": "the Path of Light",
+      "start": 41.666,
+      "resolve": 49.366,
+      "occurrence": 1
+    },
+    {
+      "actionId": 40213,
+      "name": "Bright Hunger",
+      "start": 49.666,
+      "resolve": 49.666,
+      "occurrence": 1
+    },
+    {
+      "actionId": 40288,
+      "name": "Spirit Taker",
+      "start": 49.666,
+      "resolve": 52.366,
+      "occurrence": 1
+    },
+    {
+      "actionId": 40190,
+      "name": "the Path of Light",
+      "start": 50.516,
+      "resolve": 50.516,
+      "occurrence": 2
+    },
+    {
+      "actionId": 40227,
+      "name": "Hallowed Wings",
+      "start": 52.766,
+      "resolve": 57.466,
+      "occurrence": 1
+    },
+    {
+      "actionId": 40289,
+      "name": "Spirit Taker",
+      "start": 53.066,
+      "resolve": 53.066,
+      "occurrence": 2
+    },
+    {
+      "actionId": 40283,
+      "name": "Somber Dance",
+      "start": 55.866,
+      "resolve": 60.566,
+      "occurrence": 1
+    },
+    {
+      "actionId": 40271,
+      "name": "Dark Water III",
+      "start": 57.616,
+      "resolve": 57.616,
+      "occurrence": 1
+    },
+    {
+      "actionId": 40284,
+      "name": "Somber Dance",
+      "start": 61.266,
+      "resolve": 61.266,
+      "occurrence": 2
+    },
+    {
+      "actionId": 40174,
+      "name": "Edge of Oblivion",
+      "start": 62.866,
+      "resolve": 67.566,
+      "occurrence": 2
+    },
+    {
+      "actionId": 40285,
+      "name": "Somber Dance",
+      "start": 64.466,
+      "resolve": 64.466,
+      "occurrence": 3
+    },
+    {
+      "actionId": 40175,
+      "name": "",
+      "start": 69.017,
+      "resolve": 69.017,
+      "occurrence": 3
+    },
+    {
+      "actionId": 40117,
+      "name": "",
+      "start": 69.017,
+      "resolve": 69.017,
+      "occurrence": 4
+    },
+    {
+      "actionId": 40247,
+      "name": "Akh Morn",
+      "start": 70.367,
+      "resolve": 74.06699,
+      "occurrence": 1
+    },
+    {
+      "actionId": 40302,
+      "name": "Akh Morn",
+      "start": 70.367,
+      "resolve": 74.06699,
+      "occurrence": 2
+    },
+    {
+      "actionId": 40248,
+      "name": "Akh Morn",
+      "start": 75.218,
+      "resolve": 75.218,
+      "occurrence": 3
+    },
+    {
+      "actionId": 40303,
+      "name": "Akh Morn",
+      "start": 75.218,
+      "resolve": 75.218,
+      "occurrence": 4
+    },
+    {
+      "actionId": 40248,
+      "name": "Akh Morn",
+      "start": 76.268,
+      "resolve": 76.268,
+      "occurrence": 5
+    },
+    {
+      "actionId": 40303,
+      "name": "Akh Morn",
+      "start": 76.268,
+      "resolve": 76.268,
+      "occurrence": 6
+    },
+    {
+      "actionId": 40248,
+      "name": "Akh Morn",
+      "start": 77.319,
+      "resolve": 77.319,
+      "occurrence": 7
+    },
+    {
+      "actionId": 40303,
+      "name": "Akh Morn",
+      "start": 77.319,
+      "resolve": 77.319,
+      "occurrence": 8
+    },
+    {
+      "actionId": 40248,
+      "name": "Akh Morn",
+      "start": 78.369,
+      "resolve": 78.369,
+      "occurrence": 9
+    },
+    {
+      "actionId": 40303,
+      "name": "Akh Morn",
+      "start": 78.369,
+      "resolve": 78.369,
+      "occurrence": 10
+    },
+    {
+      "actionId": 40249,
+      "name": "Morn Afah",
+      "start": 78.519,
+      "resolve": 84.218994,
+      "occurrence": 1
+    },
+    {
+      "actionId": 40304,
+      "name": "Morn Afah",
+      "start": 78.519,
+      "resolve": 84.218994,
+      "occurrence": 2
+    },
+    {
+      "actionId": 40250,
+      "name": "Morn Afah",
+      "start": 85.47,
+      "resolve": 85.47,
+      "occurrence": 3
+    },
+    {
+      "actionId": 40175,
+      "name": "",
+      "start": 88.838,
+      "resolve": 88.838,
+      "occurrence": 5
+    },
+    {
+      "actionId": 40117,
+      "name": "",
+      "start": 88.838,
+      "resolve": 88.838,
+      "occurrence": 6
+    },
+    {
+      "actionId": 40240,
+      "name": "Crystallize Time",
+      "start": 90.071,
+      "resolve": 99.770996,
+      "occurrence": 1
+    },
+    {
+      "actionId": 40298,
+      "name": "Crystallize Time",
+      "start": 90.071,
+      "resolve": 99.770996,
+      "occurrence": 2
+    },
+    {
+      "actionId": 40174,
+      "name": "Edge of Oblivion",
+      "start": 101.074,
+      "resolve": 105.773994,
+      "occurrence": 3
+    },
+    {
+      "actionId": 40293,
+      "name": "Speed",
+      "start": 104.274,
+      "resolve": 109.474,
+      "occurrence": 1
+    },
+    {
+      "actionId": 40294,
+      "name": "Quicken",
+      "start": 109.876,
+      "resolve": 109.876,
+      "occurrence": 1
+    },
+    {
+      "actionId": 40295,
+      "name": "Slow",
+      "start": 109.876,
+      "resolve": 109.876,
+      "occurrence": 1
+    },
+    {
+      "actionId": 40299,
+      "name": "Maelstrom",
+      "start": 110.726,
+      "resolve": 111.925995,
+      "occurrence": 1
+    },
+    {
+      "actionId": 40271,
+      "name": "Dark Water III",
+      "start": 112.976,
+      "resolve": 112.976,
+      "occurrence": 2
+    },
+    {
+      "actionId": 40241,
+      "name": "Longing of the Lost",
+      "start": 114.61,
+      "resolve": 114.61,
+      "occurrence": 1
+    },
+    {
+      "actionId": 40280,
+      "name": "Dark Aero III",
+      "start": 114.977,
+      "resolve": 114.977,
+      "occurrence": 1
+    },
+    {
+      "actionId": 40274,
+      "name": "Dark Eruption",
+      "start": 114.977,
+      "resolve": 114.977,
+      "occurrence": 1
+    },
+    {
+      "actionId": 40279,
+      "name": "Dark Blizzard III",
+      "start": 114.977,
+      "resolve": 114.977,
+      "occurrence": 1
+    },
+    {
+      "actionId": 40299,
+      "name": "Maelstrom",
+      "start": 116.127,
+      "resolve": 117.326996,
+      "occurrence": 2
+    },
+    {
+      "actionId": 40175,
+      "name": "",
+      "start": 117.077,
+      "resolve": 117.077,
+      "occurrence": 7
+    },
+    {
+      "actionId": 40277,
+      "name": "Unholy Darkness",
+      "start": 117.877,
+      "resolve": 117.877,
+      "occurrence": 1
+    },
+    {
+      "actionId": 40251,
+      "name": "Tidal Light",
+      "start": 118.377,
+      "resolve": 121.076996,
+      "occurrence": 1
+    },
+    {
+      "actionId": 40252,
+      "name": "Tidal Light",
+      "start": 118.377,
+      "resolve": 121.076996,
+      "occurrence": 2
+    },
+    {
+      "actionId": 40241,
+      "name": "Longing of the Lost",
+      "start": 118.978,
+      "resolve": 118.978,
+      "occurrence": 2
+    },
+    {
+      "actionId": 40244,
+      "name": "",
+      "start": 118.978,
+      "resolve": 118.978,
+      "occurrence": 8
+    },
+    {
+      "actionId": 40299,
+      "name": "Maelstrom",
+      "start": 121.211,
+      "resolve": 122.410995,
+      "occurrence": 3
+    },
+    {
+      "actionId": 40253,
+      "name": "Tidal Light",
+      "start": 121.478,
+      "resolve": 123.17799,
+      "occurrence": 3
+    },
+    {
+      "actionId": 40175,
+      "name": "",
+      "start": 123.479,
+      "resolve": 123.479,
+      "occurrence": 9
+    },
+    {
+      "actionId": 40253,
+      "name": "Tidal Light",
+      "start": 123.479,
+      "resolve": 125.17899,
+      "occurrence": 4
+    },
+    {
+      "actionId": 40251,
+      "name": "Tidal Light",
+      "start": 124.779,
+      "resolve": 127.479,
+      "occurrence": 5
+    },
+    {
+      "actionId": 40252,
+      "name": "Tidal Light",
+      "start": 124.779,
+      "resolve": 127.479,
+      "occurrence": 6
+    },
+    {
+      "actionId": 40253,
+      "name": "Tidal Light",
+      "start": 125.479,
+      "resolve": 127.17899,
+      "occurrence": 7
+    },
+    {
+      "actionId": 40253,
+      "name": "Tidal Light",
+      "start": 127.88,
+      "resolve": 129.58,
+      "occurrence": 8
+    },
+    {
+      "actionId": 40253,
+      "name": "Tidal Light",
+      "start": 129.879,
+      "resolve": 131.579,
+      "occurrence": 9
+    },
+    {
+      "actionId": 40253,
+      "name": "Tidal Light",
+      "start": 131.895,
+      "resolve": 133.595,
+      "occurrence": 10
+    },
+    {
+      "actionId": 40281,
+      "name": "Quietus",
+      "start": 131.979,
+      "resolve": 131.979,
+      "occurrence": 1
+    },
+    {
+      "actionId": 40288,
+      "name": "Spirit Taker",
+      "start": 134.178,
+      "resolve": 136.87799,
+      "occurrence": 3
+    },
+    {
+      "actionId": 40175,
+      "name": "",
+      "start": 135.278,
+      "resolve": 135.278,
+      "occurrence": 10
+    },
+    {
+      "actionId": 40229,
+      "name": "Hallowed Wings",
+      "start": 136.577,
+      "resolve": 140.97699,
+      "occurrence": 2
+    },
+    {
+      "actionId": 40289,
+      "name": "Spirit Taker",
+      "start": 137.577,
+      "resolve": 137.577,
+      "occurrence": 4
+    },
+    {
+      "actionId": 40332,
+      "name": "Hallowed Wings",
+      "start": 142.776,
+      "resolve": 142.976,
+      "occurrence": 3
+    },
+    {
+      "actionId": 40230,
+      "name": "Hallowed Wings",
+      "start": 145.375,
+      "resolve": 145.575,
+      "occurrence": 4
+    },
+    {
+      "actionId": 40332,
+      "name": "Hallowed Wings",
+      "start": 147.242,
+      "resolve": 147.442,
+      "occurrence": 5
+    },
+    {
+      "actionId": 40175,
+      "name": "",
+      "start": 151.774,
+      "resolve": 151.774,
+      "occurrence": 11
+    },
+    {
+      "actionId": 40117,
+      "name": "",
+      "start": 151.774,
+      "resolve": 151.774,
+      "occurrence": 12
+    },
+    {
+      "actionId": 40247,
+      "name": "Akh Morn",
+      "start": 153.073,
+      "resolve": 156.773,
+      "occurrence": 11
+    },
+    {
+      "actionId": 40302,
+      "name": "Akh Morn",
+      "start": 153.073,
+      "resolve": 156.773,
+      "occurrence": 12
+    },
+    {
+      "actionId": 40248,
+      "name": "Akh Morn",
+      "start": 157.922,
+      "resolve": 157.922,
+      "occurrence": 13
+    },
+    {
+      "actionId": 40303,
+      "name": "Akh Morn",
+      "start": 157.922,
+      "resolve": 157.922,
+      "occurrence": 14
+    },
+    {
+      "actionId": 40248,
+      "name": "Akh Morn",
+      "start": 159.005,
+      "resolve": 159.005,
+      "occurrence": 15
+    },
+    {
+      "actionId": 40303,
+      "name": "Akh Morn",
+      "start": 159.005,
+      "resolve": 159.005,
+      "occurrence": 16
+    },
+    {
+      "actionId": 40248,
+      "name": "Akh Morn",
+      "start": 160.072,
+      "resolve": 160.072,
+      "occurrence": 17
+    },
+    {
+      "actionId": 40303,
+      "name": "Akh Morn",
+      "start": 160.072,
+      "resolve": 160.072,
+      "occurrence": 18
+    },
+    {
+      "actionId": 40174,
+      "name": "Edge of Oblivion",
+      "start": 160.222,
+      "resolve": 164.922,
+      "occurrence": 4
+    },
+    {
+      "actionId": 40248,
+      "name": "Akh Morn",
+      "start": 161.138,
+      "resolve": 161.138,
+      "occurrence": 19
+    },
+    {
+      "actionId": 40303,
+      "name": "Akh Morn",
+      "start": 161.138,
+      "resolve": 161.138,
+      "occurrence": 20
+    },
+    {
+      "actionId": 40249,
+      "name": "Morn Afah",
+      "start": 161.205,
+      "resolve": 166.905,
+      "occurrence": 4
+    },
+    {
+      "actionId": 40304,
+      "name": "Morn Afah",
+      "start": 161.205,
+      "resolve": 166.905,
+      "occurrence": 5
+    },
+    {
+      "actionId": 40250,
+      "name": "Morn Afah",
+      "start": 168.086,
+      "resolve": 168.086,
+      "occurrence": 6
+    },
+    {
+      "actionId": 40245,
+      "name": "Absolute Zero",
+      "start": 170.386,
+      "resolve": 180.086,
+      "occurrence": 1
+    },
+    {
+      "actionId": 40305,
+      "name": "Memory\u0027s End",
+      "start": 170.386,
+      "resolve": 180.086,
+      "occurrence": 1
+    },
+    {
+      "actionId": 40231,
+      "name": "",
+      "start": 188.881,
+      "resolve": 188.881,
+      "occurrence": 13
+    }
+  ],
+  "names": [
+    "Materialization",
+    "Akh Rhai",
+    "Drachen Armor",
+    "Edge of Oblivion",
+    "\u653B\u6483",
+    "",
+    "Darklit Dragonsong",
+    "the Path of Light",
+    "Bright Hunger",
+    "Spirit Taker",
+    "Hallowed Wings",
+    "Somber Dance",
+    "Dark Water III",
+    "Akh Morn",
+    "Morn Afah",
+    "Crystallize Time",
+    "Speed",
+    "Quicken",
+    "Slow",
+    "Maelstrom",
+    "Longing of the Lost",
+    "Dark Aero III",
+    "Dark Eruption",
+    "Dark Blizzard III",
+    "Unholy Darkness",
+    "Tidal Light",
+    "Quietus",
+    "Absolute Zero",
+    "Memory\u0027s End"
+  ]
+}

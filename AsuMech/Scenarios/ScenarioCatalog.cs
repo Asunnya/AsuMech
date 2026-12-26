@@ -42,23 +42,11 @@ using AsuMech.Scenarios.M9s.Flails;
 using AsuMech.Scenarios.M9s.HellInACell;
 using AsuMech.Scenarios.M9s.VampStomp;
 using AsuMech.Scenarios.M9s.VampStomp2;
-using AsuMech.Scenarios.Fru.IntermissionIceVeil;
-using AsuMech.Scenarios.Fru.P1FallOfFaith;
-using AsuMech.Scenarios.Fru.P1TurnOfTheHeavens;
-using AsuMech.Scenarios.Fru.P1UtopianSky;
-using AsuMech.Scenarios.Fru.P2DiamondDust;
-using AsuMech.Scenarios.Fru.P2LightRampant;
-using AsuMech.Scenarios.Fru.P2MirrorMirror;
-using AsuMech.Scenarios.Fru.P2QuadrupleSlap;
-using AsuMech.Scenarios.Fru.P3Apocalypse;
-using AsuMech.Scenarios.Fru.P3UltimateRelativity;
-using AsuMech.Scenarios.Fru.P4CrystallizeTime;
-using AsuMech.Scenarios.Fru.P4DarklitDragonsong;
-using AsuMech.Scenarios.Fru.P4Materialization;
-using AsuMech.Scenarios.Fru.P5FulgentBlade;
-using AsuMech.Scenarios.Fru.P5PandorasBox;
-using AsuMech.Scenarios.Fru.P5ParadiseLost;
-using AsuMech.Scenarios.Fru.P5ParadiseRegained;
+using AsuMech.Scenarios.Fru.P1Fatebreaker;
+using AsuMech.Scenarios.Fru.P2UsurperOfFrost;
+using AsuMech.Scenarios.Fru.P3OracleOfDarkness;
+using AsuMech.Scenarios.Fru.P4UsurperAndOracle;
+using AsuMech.Scenarios.Fru.P5Pandora;
 using AsuMech.Scenarios.Top.P1Pantokrator;
 using AsuMech.Scenarios.Top.P1ProgramLoop;
 using AsuMech.Scenarios.Top.P2PartySynergy;
@@ -193,26 +181,11 @@ public sealed class ScenarioCatalog
         new UmadP5CelestriadScenario(),
         new UmadP5ExaflaresScenario(),
         new UmadP5ForsakenNull(),
-        new FruP1UtopianSkyScenario(),
-        new FruP1TurnOfTheHeavensScenario(),
-        new FruP1FallOfFaithScenario(),
-        new FruP2QuadrupleSlapScenario(),
-        new FruP2DiamondDustScenario(),
-        new FruP2MirrorMirrorScenario(),
-        new FruP2LightRampantScenario(),
-        new FruIceVeilScenario(),
-        new FruP3UltimateRelativityScenario(),
-        new FruP3ApocalypseScenario(),
-        new FruP4MaterializationScenario(),
-        new FruP4DarklitDragonsongScenario(),
-        new FruP4CrystallizeTimeScenario(),
-        new FruP5FulgentBladeScenario(),
-        new FruP5ParadiseRegainedScenario(),
-        new FruP5PandorasBoxScenario(),
-        new FruP5FulgentBlade2Scenario(),
-        new FruP5ParadiseRegained2Scenario(),
-        new FruP5FulgentBlade3Scenario(),
-        new FruP5ParadiseLostScenario(),
+        new FruP1FatebreakerScenario(),
+        new FruP2UsurperOfFrostScenario(),
+        new FruP3OracleOfDarknessScenario(),
+        new FruP4UsurperAndOracleScenario(),
+        new FruP5PandoraScenario(),
         new TopP1ProgramLoopScenario(),
         new TopP1PantokratorScenario(),
         new TopP2PartySynergyScenario(),

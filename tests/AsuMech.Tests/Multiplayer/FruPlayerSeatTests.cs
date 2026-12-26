@@ -1,9 +1,8 @@
 using System.Numerics;
 using AsuMech.Core.Game.Party;
 using AsuMech.Scenarios;
-using AsuMech.Scenarios.Fru.P2MirrorMirror;
-using AsuMech.Scenarios.Fru.P2QuadrupleSlap;
-using AsuMech.Scenarios.Fru.P5PandorasBox;
+using AsuMech.Scenarios.Fru.P2UsurperOfFrost;
+using AsuMech.Scenarios.Fru.P5Pandora;
 using static AsuMech.Core.Game.Party.PartyRole;
 using static AsuMech.Scenarios.Fru.FruConstants;
 
@@ -19,8 +18,13 @@ public class FruPlayerSeatTests
     [TestCase(true)]
     public void APeerTanksLimitBreakIsTheirsToPress(bool botControlled)
     {
-        var run = MultiplayerRun.Play(typeof(FruP5PandorasBoxScenario), 0, 1, BotHost, [new PlayerSeat(OffTank, botControlled)],
-            configure: client => Overrides<FruP5PandorasBoxScenario, FruP5PandorasBoxStateOverrides>(client).LimitBreakTank = OffTank);
+        var run = MultiplayerRun.Play(typeof(FruP5PandoraScenario), 0, 1, BotHost, [new PlayerSeat(OffTank, botControlled)],
+            configure: client =>
+            {
+                var overrides = Overrides<FruP5PandoraScenario, FruP5PandoraStateOverrides>(client);
+                overrides.Practice = FruP5Practice.PandorasBox;
+                overrides.LimitBreakTank = OffTank;
+            });
         Assert.That(run.Failure, Is.Null);
         Assert.That(run.Deaths.Select(d => d.Role), Is.EquivalentTo(botControlled ? [] : PerRole.All));
     }
@@ -29,8 +33,13 @@ public class FruPlayerSeatTests
     [Test]
     public void ABotPeersLimitBreakIsShownToEveryone()
     {
-        var run = MultiplayerRun.Play(typeof(FruP5PandorasBoxScenario), 0, 1, BotHost, [new PlayerSeat(OffTank), new PlayerSeat(CasterDps)],
-            configure: client => Overrides<FruP5PandorasBoxScenario, FruP5PandorasBoxStateOverrides>(client).LimitBreakTank = OffTank);
+        var run = MultiplayerRun.Play(typeof(FruP5PandoraScenario), 0, 1, BotHost, [new PlayerSeat(OffTank), new PlayerSeat(CasterDps)],
+            configure: client =>
+            {
+                var overrides = Overrides<FruP5PandoraScenario, FruP5PandoraStateOverrides>(client);
+                overrides.Practice = FruP5Practice.PandorasBox;
+                overrides.LimitBreakTank = OffTank;
+            });
         Assert.That(run.Failure, Is.Null);
         foreach (var peer in run.Peers) Assert.That(ClientParity.Compare(run, peer), Is.Empty, peer.Name);
         Assert.That(run.Host.Fake.Timeline.Rows.Count(r => r["kind"] is "ac" or "ac_self" && r["id"] == "0x48"), Is.EqualTo(PerRole.All.Length));
@@ -40,9 +49,10 @@ public class FruPlayerSeatTests
     [TestCase(true)]
     public void APeerMainTankInvulnsTheSlapsThemselves(bool botControlled)
     {
-        var run = MultiplayerRun.Play(typeof(FruP2QuadrupleSlapScenario), 0, 1, BotHost, [new PlayerSeat(MainTank, botControlled)],
+        var run = MultiplayerRun.Play(typeof(FruP2UsurperOfFrostScenario), 0, 1, BotHost, [new PlayerSeat(MainTank, botControlled)],
             configure: client =>
             {
+                Overrides<FruP2UsurperOfFrostScenario, FruP2UsurperOfFrostStateOverrides>(client).Practice = P2Practice.QuadrupleSlap;
                 client.Config.EnableTankMitigation = true;
                 client.Fake.UserActions.Enabled = true;
             });
@@ -54,10 +64,14 @@ public class FruPlayerSeatTests
     [Test]
     public void ThePartyStacksHallowedRayOnThePeerItTargets()
     {
-        const float RayGoesOff = 7.7f;
+        const float RayGoesOff = 83.87f;
         var spots = new Dictionary<PartyRole, Vector3>();
-        var run = MultiplayerRun.Play(typeof(FruP2MirrorMirrorScenario), 0, 1, BotHost, [new PlayerSeat(CasterDps, false)], immortal: true,
-            configure: client => Overrides<FruP2MirrorMirrorScenario, FruP2MirrorMirrorStateOverrides>(client).RayTarget = CasterDps,
+        var run = MultiplayerRun.Play(typeof(FruP2UsurperOfFrostScenario), 0, 1, BotHost, [new PlayerSeat(CasterDps, false)], immortal: true,
+            configure: client =>
+            {
+                Overrides<FruP2UsurperOfFrostScenario, FruP2UsurperOfFrostStateOverrides>(client).Practice = P2Practice.MirrorMirror;
+                Overrides<FruP2UsurperOfFrostScenario, FruP2UsurperOfFrostStateOverrides>(client).RayTarget = CasterDps;
+            },
             beforeFrame: client =>
             {
                 if (!client.IsHost || spots.Count > 0 || client.Game.ActiveScenario is null || client.Game.Events.Elapsed < RayGoesOff) return;

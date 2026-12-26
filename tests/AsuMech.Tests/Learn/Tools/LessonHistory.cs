@@ -32,6 +32,7 @@ public sealed class LessonHistory
         this.root = root;
         filesNow = Directory.EnumerateFiles(Path.Combine([root, .. Scenarios.Split('/')]), "*.cs", SearchOption.AllDirectories)
             .GroupBy(f => Path.GetFileNameWithoutExtension(f)).ToDictionary(g => g.Key, g => g.First());
+        foreach (var (name, file) in NestedStratClasses(filesNow.Values.ToList())) filesNow.TryAdd(name, file);
         Unavailable = Git("rev-parse", "--is-shallow-repository", "--show-prefix")?.Split('\n').Select(l => l.Trim()).ToArray() switch
         {
             null => "git or the repository is not available",
@@ -47,10 +48,10 @@ public sealed class LessonHistory
     {
         if (now.TryGetValue(cls, out var known)) return known;
         var found = new List<(string, string[])>();
-        for (var name = cls; name != null && filesNow.TryGetValue(name, out var file) && found.All(f => f.Item1 != name);)
+        for (var name = cls; name != null && filesNow.TryGetValue(name, out var file) && found.All(f => f.Item1 != Path.GetFileNameWithoutExtension(file));)
         {
             var text = File.ReadAllText(file);
-            found.Add((name, Lines(text)));
+            found.Add((Path.GetFileNameWithoutExtension(file), Lines(text)));
             var match = Regex.Match(text, $@"class\s+{Regex.Escape(name)}(?:\([^)]*\))?\s*:\s*(\w+)");
             name = match.Success ? match.Groups[1].Value : null;
         }
@@ -122,6 +123,12 @@ public sealed class LessonHistory
             strats[(commit, path)] = lines = Git("show", $"{commit}:{path}") is { } text ? Lines(text) : null;
         return lines;
     }
+
+    // A strat class nested in another strat's file is keyed by its own name, which no file has.
+    public static IEnumerable<(string Name, string File)> NestedStratClasses(IEnumerable<string> files)
+        => from file in files.Where(f => f.EndsWith("Ai.cs", StringComparison.Ordinal))
+           from Match nested in Regex.Matches(File.ReadAllText(file), @"^ {4}(?:public |internal |private )?(?:sealed |static )?class (\w+)", RegexOptions.Multiline)
+           select (nested.Groups[1].Value, file);
 
     private static string[] Lines(string text) => text.TrimStart('﻿').Split('\n').Select(l => l.TrimEnd('\r')).ToArray();
 

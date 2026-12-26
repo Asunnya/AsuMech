@@ -1,9 +1,10 @@
 using System.Globalization;
 using AsuMech.Core.Game.Party;
 using AsuMech.Core.Native.Interfaces;
-using AsuMech.Scenarios.Fru.P3Apocalypse;
-using AsuMech.Scenarios.Fru.P4CrystallizeTime;
-using AsuMech.Scenarios.Fru.P5ParadiseLost;
+using AsuMech.Scenarios.Fru.P1Fatebreaker;
+using AsuMech.Scenarios.Fru.P3OracleOfDarkness;
+using AsuMech.Scenarios.Fru.P4UsurperAndOracle;
+using AsuMech.Scenarios.Fru.P5Pandora;
 using static AsuMech.Scenarios.Fru.FruConstants;
 
 namespace AsuMech.Tests;
@@ -24,7 +25,7 @@ public class FruWholePhaseTests
     }
 
     // Rows on one clock across the parts, each tagged with the part it was sent in.
-    private static WholeRun PlayWhole(Type scenario, int seed)
+    private static WholeRun PlayWhole(Type scenario, int seed, bool runToEnd = false)
     {
         var frames = 0;
         var part = -1;
@@ -32,7 +33,8 @@ public class FruWholePhaseTests
         List<Dictionary<string, string>> raw = [];
         var run = ScenarioRun.Execute(scenario, 0, seed, new ScenarioRunOptions
         {
-            WholePhase = true,
+            WholePhase = !runToEnd,
+            RunToEnd = runToEnd,
             PlayerRole = PartyRole.MainTank,
             Configure = c => c.SuppressBgm = false,
             Started = _ =>
@@ -51,6 +53,9 @@ public class FruWholePhaseTests
         return new WholeRun(run, rows);
     }
 
+    private static float MusicAt(WholeRun whole, int part) => float.Parse(
+        whole.Rows.First(r => r.Part == part && r.Kind == "bgm" && r.Detail.StartsWith("seconds_in=")).Detail["seconds_in=".Length..], CultureInfo.InvariantCulture);
+
     // Each part's music against where the previous part's track had got to; parts listed in
     // `jumps` are known to skip.
     private static void AssertMusicCarriesOn(WholeRun whole, params int[] jumps)
@@ -68,59 +73,68 @@ public class FruWholePhaseTests
 
     [TestCase(1)]
     [TestCase(7)]
-    public void P3RelativityToApocalypseWaitsOutBlackHalo(int seed)
+    public void RunToEndGoesFromOnePhaseToTheNextAsFastAsRetail(int seed)
     {
-        var whole = PlayWhole(typeof(FruP3ApocalypseScenario), seed);
+        var whole = PlayWhole(typeof(FruP1FatebreakerScenario), seed, runToEnd: true);
+        var fatebreakerFalls = whole.FirstCast(0, ActionId.BurnishedGloryEnrage) + FruP1FatebreakerScenario.Clear - 146.77f;
         Assert.Multiple(() =>
         {
             Assert.That(whole.Run.Passed, whole.Run.ToString);
-            Assert.That(whole.Gap(0, ActionId.ShockwavePulsar, ActionId.SpellInWaitingRefrain), Is.EqualTo(15.6f).Within(Tolerance));
-            Assert.That(whole.FirstCast(1, ActionId.BlackHalo) - whole.LastHit(0, ActionId.ShockwavePulsar), Is.EqualTo(3.2f).Within(Tolerance));
-            Assert.That(whole.Rows.Single(r => r.Kind == "ability" && r.Id == ActionId.BlackHalo).Detail, Does.StartWith("hits=2 "));
-            AssertMusicCarriesOn(whole);
+            Assert.That(whole.FirstCast(1, ActionId.QuadrupleSlap) - fatebreakerFalls, Is.EqualTo(8.4f).Within(0.3f));
+            Assert.That(whole.Gap(1, ActionId.Icecrusher, ActionId.HellsJudgment), Is.EqualTo(29.7f).Within(0.3f));
+            Assert.That(whole.Gap(2, ActionId.MemorysEnd, ActionId.Materialization), Is.EqualTo(14.2f).Within(0.5f));
+            Assert.That(MusicAt(whole, 1), Is.EqualTo(4.94f).Within(0.1f), "P2 music");
+            Assert.That(MusicAt(whole, 2), Is.EqualTo(3.62f).Within(0.1f), "P3 music");
         });
-    }
-
-    [Test]
-    public void ApocalypsePlayedAloneHasNoBlackHalo()
-    {
-        var rows = CastTimelines.SimRows(typeof(FruP3ApocalypseScenario), 0, 1, out var failure);
-        Assert.That(failure, Is.Null);
-        Assert.That(rows.Where(r => r["id"] == ActionId.BlackHalo.ToString()), Is.Empty);
-        Assert.That(rows.First(r => r["kind"] == "cast")["id"], Is.EqualTo(ActionId.SpellInWaitingRefrain.ToString()));
-        Assert.That(float.Parse(rows.First(r => r["kind"] == "cast")["t"], CultureInfo.InvariantCulture), Is.EqualTo(2.1f).Within(0.05f));
     }
 
     [TestCase(1)]
     [TestCase(7)]
-    public void P4HandoffsMatchRetail(int seed)
+    public void P3BlackHaloComesBetweenRelativityAndApocalypse(int seed)
     {
-        var whole = PlayWhole(typeof(FruP4CrystallizeTimeScenario), seed);
+        var rows = CastTimelines.SimRows(typeof(FruP3OracleOfDarknessScenario), 0, seed, out var failure);
+        float At(string kind, uint id) => float.Parse(rows.First(r => r["kind"] == kind && r["id"] == id.ToString())["t"], CultureInfo.InvariantCulture);
         Assert.Multiple(() =>
         {
-            Assert.That(whole.Run.Passed, whole.Run.ToString);
-            Assert.That(whole.Gap(0, ActionId.Materialization, ActionId.AkhRhaiCast), Is.EqualTo(11.2f).Within(Tolerance));
-            Assert.That(whole.Gap(1, ActionId.MornAfahUsurper, ActionId.CrystallizeTimeUsurper), Is.EqualTo(5.6f).Within(Tolerance));
-            AssertMusicCarriesOn(whole, 1);
+            Assert.That(failure, Is.Null);
+            Assert.That(At("cast", ActionId.SpellInWaitingRefrain) - At("ability", ActionId.ShockwavePulsar), Is.EqualTo(15.6f).Within(Tolerance));
+            Assert.That(At("cast", ActionId.BlackHalo) - At("ability", ActionId.ShockwavePulsar), Is.EqualTo(3.2f).Within(Tolerance));
+            Assert.That(rows.Single(r => r["kind"] == "ability" && r["id"] == ActionId.BlackHalo.ToString())["detail"], Does.StartWith("hits=2 "));
         });
     }
 
-    // Fulgent Blade I to Paradise Regained I runs 4.6 s long: retail starts Paradise Regained while
-    // the exalines still roll, and a part only hands off once its own events are done.
     [TestCase(1)]
     [TestCase(7)]
-    public void P5HandoffsMatchRetail(int seed)
+    public void P4MechanicsComeAsLongApartAsInRetail(int seed)
     {
-        var whole = PlayWhole(typeof(FruP5ParadiseLostScenario), seed);
+        var whole = PlayWhole(typeof(FruP4UsurperAndOracleScenario), seed);
         Assert.Multiple(() =>
         {
             Assert.That(whole.Run.Passed, whole.Run.ToString);
-            Assert.That(whole.Gap(1, ActionId.CruelPathOfLightEcho, ActionId.PandorasBox), Is.EqualTo(5.9f).Within(Tolerance));
-            Assert.That(whole.Gap(2, ActionId.PandorasBox, ActionId.FulgentBlade), Is.EqualTo(6.3f).Within(Tolerance));
-            Assert.That(whole.Gap(3, ActionId.AkhMornPandoraLeft, ActionId.ParadiseRegained), Is.EqualTo(8.4f).Within(Tolerance));
-            Assert.That(whole.Gap(4, ActionId.CruelPathOfLightEcho, ActionId.FulgentBlade), Is.EqualTo(2.7f).Within(Tolerance));
-            Assert.That(whole.Gap(5, ActionId.AkhMornPandoraLeft, ActionId.ParadiseLost), Is.EqualTo(8.4f).Within(Tolerance));
-            AssertMusicCarriesOn(whole, 1);
+            Assert.That(whole.FirstCast(0, ActionId.AkhRhaiCast) - whole.FirstCast(0, ActionId.Materialization), Is.EqualTo(14.2f).Within(Tolerance));
+            Assert.That(whole.FirstCast(0, ActionId.CrystallizeTimeUsurper) - whole.Rows.First(r => r.Kind == "ability" && r.Id == ActionId.MornAfah).At, Is.EqualTo(4.7f).Within(Tolerance));
+        });
+    }
+
+    [TestCase(1)]
+    [TestCase(7)]
+    public void P5MechanicsFollowOneAnotherAsInRetail(int seed)
+    {
+        var rows = CastTimelines.SimRows(typeof(FruP5PandoraScenario), 0, seed, out var failure);
+        float[] Casts(uint id) => [.. rows.Where(r => r["kind"] == "cast" && r["id"] == id.ToString()).Select(r => float.Parse(r["t"], CultureInfo.InvariantCulture))];
+        var (blades, paradises) = (Casts(ActionId.FulgentBlade), Casts(ActionId.ParadiseRegained));
+        Assert.Multiple(() =>
+        {
+            Assert.That(failure, Is.Null);
+            Assert.That(blades, Has.Length.EqualTo(3));
+            Assert.That(paradises, Has.Length.EqualTo(2));
+            if (blades.Length != 3 || paradises.Length != 2) return;
+            Assert.That(paradises[0] - blades[0], Is.EqualTo(37.2f).Within(Tolerance));
+            Assert.That(Casts(ActionId.PandorasBox)[0] - paradises[0], Is.EqualTo(57.9f).Within(Tolerance));
+            Assert.That(blades[1] - Casts(ActionId.PandorasBox)[0], Is.EqualTo(18.2f).Within(Tolerance));
+            Assert.That(paradises[1] - blades[1], Is.EqualTo(41.3f).Within(Tolerance));
+            Assert.That(blades[2] - paradises[1], Is.EqualTo(49.3f).Within(Tolerance));
+            Assert.That(Casts(ActionId.ParadiseLost)[0] - blades[2], Is.EqualTo(41.4f).Within(Tolerance));
         });
     }
 }

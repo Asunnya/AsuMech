@@ -1,0 +1,383 @@
+{
+  "scenario": "FruP4UsurperAndOracleScenario",
+  "strat": "EU · LPDU",
+  "sources": [
+    {
+      "label": "LPDU Mami Darklit raidplan",
+      "url": "https://raidplan.io/plan/scWeh81_SDmJyOsn"
+    },
+    {
+      "label": "LPDU Crystallize Time raidplan (fast dragon)",
+      "url": "https://raidplan.io/plan/PPZ2sl43DYxq2vZ8"
+    }
+  ],
+  "steps": [
+    {
+      "key": {
+        "cls": "Materialization",
+        "time": 0.5,
+        "line": 65
+      },
+      "title": "Gather on the Usurper",
+      "cue": "The Usurper of Frost reappears north or south of the middle",
+      "rule": "Run to the Usurper as she comes back: MT tanks her from the side nearest the middle with OT beside him, melee on her flanks, healers and ranged spread between her and the middle.",
+      "roles": {
+        "MainTank": {
+          "rule": "Pick her up from the side nearest the middle, about 4 m in front of her, so she faces the middle."
+        },
+        "OffTank": {
+          "rule": "Stand next to the MT, on the same side of her."
+        }
+      },
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "DarklitDragonsong",
+        "time": 19.46,
+        "line": 109
+      },
+      "title": "Stack beside the Usurper",
+      "cue": "The Usurper turns into her dragon form",
+      "rule": "The Usurper starts north or south of the middle. Stack on the diagonal beside her, about 10m out: south-east if she is south, north-west if she is north. Every Akh Rhai puddle then lands on that one spot.",
+      "tolerance": 2.0,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "DarklitDragonsong",
+        "time": 24.11,
+        "line": 110
+      },
+      "title": "Dodge Akh Rhai into the middle",
+      "cue": "Akh Rhai puddles appear under the party",
+      "rule": "Run to the middle as soon as the puddles drop. They keep hitting the spot you left.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "DarklitDragonsong",
+        "time": 31.96,
+        "line": 111
+      },
+      "title": "Line up for Darklit Dragonsong",
+      "cue": "The Akh Rhai puddles finish",
+      "rule": "Healers just north of the middle toward A (H1 west, H2 east), tanks west toward D (MT north of OT), DPS in an arc between C and B: M1 south, M2 south-south-east, R1 south-east, R2 east. DPS, don't line up with another DPS toward the healers, so you can tell who your chain goes to.",
+      "tolerance": 2.0,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "DarklitDragonsong",
+        "time": 41.66,
+        "line": 112
+      },
+      "title": "Chains: take your corner",
+      "cue": "Refulgent Chain links four players",
+      "rule": "Chained: the healer goes north-west and the chained player not linked to the healer goes north-east, about 8 m out; of the two linked to the healer, the one earlier in MT, OT, M1, M2, R1, R2 order goes south-west and the other south-east. Free: the healer goes west just north of the middle and the tank west just south of it; the free DPS go east, the one earlier in that order south-east, the other north-east.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "DarklitDragonsong",
+        "time": 45.66,
+        "line": 113
+      },
+      "title": "One Dark Water north, one south",
+      "cue": "The Path of Light cast starts",
+      "rule": "If both Dark Waters sit on the same half, the free player with water swaps with the other free player on their side (west: healer and tank; east: the two DPS), so one water is north and one south. Chained players then hold their corner to soak a tower; free players stay close to the boss for the cones.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "DarklitDragonsong",
+        "time": 50.56,
+        "line": 114
+      },
+      "title": "Spread for Spirit Taker",
+      "cue": "The Path of Light resolves",
+      "rule": "Chained players move out to their intercardinal. Free players spread on an east-west line through the middle: the healer at the west wall, the tank halfway west, the free DPS earlier in MT, OT, M1, M2, R1, R2 order under the boss and the other halfway east. Keep clear of the crystal north.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "DarklitDragonsong",
+        "time": 53.11,
+        "line": 115
+      },
+      "title": "Stack for Dark Water away from the wing",
+      "cue": "Hallowed Wings cast starts: one wing glows",
+      "rule": "The glowing wing's half of the arena gets hit: go to the other half. North group stacks about 7 m to that side and 6 m north (near waymark 1 or 2), south group about 10 m south, slightly to the safe side. Don't let the north stack touch the crystal.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "DarklitDragonsong",
+        "time": 58.06,
+        "line": 117
+      },
+      "title": "Bait Somber Dance far",
+      "cue": "Hallowed Wings resolves",
+      "rule": "The Somber Dance tank runs to the wall east or west, whichever is farther from Gaia, to take the first, farthest slam.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "DarklitDragonsong",
+        "time": 59.86,
+        "line": 118
+      },
+      "title": "Group up north and south",
+      "cue": "The Dark Water stacks resolve",
+      "rule": "Everyone else regroups in two stacks about 6 m north and south of the middle, keeping their half, well away from the baiting tank.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "DarklitDragonsong",
+        "time": 62.46,
+        "line": 119
+      },
+      "title": "Take the close hit too",
+      "cue": "Somber Dance's first slam hits",
+      "rule": "The same tank runs straight back to Gaia and stands just past her on the outside to take the second, closest slam (plan an invuln).",
+      "tolerance": 2.0,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "DarklitDragonsong",
+        "time": 67.61,
+        "line": 120
+      },
+      "title": "Akh Morn: MT solo, party stacks",
+      "cue": "Somber Dance resolves",
+      "rule": "7-1 Akh Morn: everyone stacks in the middle while the MT takes his share alone about 9 m west.",
+      "roles": {
+        "MainTank": {
+          "rule": "Take Akh Morn alone about 9 m west of the middle, away from the party stack."
+        }
+      },
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "DarklitDragonsong",
+        "time": 78.56,
+        "line": 121
+      },
+      "title": "Stack for Morn Afah",
+      "cue": "Morn Afah cast starts",
+      "rule": "Everyone, MT included, stacks in the middle for Morn Afah.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "FruP4UsurperAndOracleAi",
+        "time": 104.57,
+        "line": 483
+      },
+      "title": "Go to your Crystallize Time spot",
+      "cue": "Gaia casts Speed: yellow tethers north-south, purple on one diagonal",
+      "rule": "Red Aero: south-west or south-east wall. Red Ice: west or east, 12 m out, to catch a dragon head. Blue Eruption: the north purple corner. Other blues: the south purple corner. Supports take west, DPS east; if one role holds both of the same red, the first of MT > OT > H1 > H2 or M1 > M2 > R1 > R2 crosses over.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "FruP4UsurperAndOracleAi",
+        "time": 112.37,
+        "line": 484
+      },
+      "title": "Line up for the Aero knockback",
+      "cue": "The first hourglasses explode",
+      "rule": "The south blue group slides along the wall toward due south so the Aero on its side stands just behind it and knocks it north; both Aeros shift toward due south as well. Red Ice and the Eruption hold.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "FruP4UsurperAndOracleAi",
+        "time": 115.07,
+        "line": 486
+      },
+      "title": "Red Ice: dodge out to the wall",
+      "cue": "Your dragon head pops on you",
+      "rule": "Red Ice: once your dragon head has hit you, step out to the wall on your side, slightly north, clear of the puddle it drops.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "FruP4UsurperAndOracleAi",
+        "time": 115.77,
+        "line": 487
+      },
+      "title": "Land in the north purple corner",
+      "cue": "Dark Aero III knocks the group north",
+      "rule": "The knocked-back blues land in the north purple corner with the Eruption; the red Ice on that side joins them, the other red Ice waits at its wall slightly south. Aeros stay near the south wall.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "FruP4UsurperAndOracleAi",
+        "time": 117.57,
+        "line": 488
+      },
+      "title": "Aeros into the south circle",
+      "cue": "The second hourglasses explode",
+      "rule": "Both Aeros step in to the south circle to meet their dragon heads; the red Ice on the south-purple side moves up to the north corner on its side.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "FruP4UsurperAndOracleAi",
+        "time": 118.87,
+        "line": 489
+      },
+      "title": "Gather north for the exalines",
+      "cue": "Tidal Light cast starts: Shiva moves east or west",
+      "rule": "After Unholy Darkness, everyone but the Aeros gathers at the north edge beside the crystal (never let a stack clip it); the two blues whose cleanse is on the side away from Shiva stand a bit toward that side.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "FruP4UsurperAndOracleAi",
+        "from": 119.6,
+        "to": 119.66,
+        "line": 620
+      },
+      "title": "Aero: back to the south circle",
+      "cue": "Your dragon head pops on you",
+      "rule": "Aero: as soon as your dragon head pops on you, run back to the south circle.",
+      "tolerance": 1.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "FruP4UsurperAndOracleAi",
+        "time": 120.57,
+        "line": 490
+      },
+      "title": "Aeros hold south",
+      "tolerance": 1.5,
+      "skip": true
+    },
+    {
+      "key": {
+        "cls": "FruP4UsurperAndOracleAi",
+        "time": 122.67,
+        "line": 491
+      },
+      "title": "First cleanse on the far side",
+      "cue": "The last hourglasses explode",
+      "rule": "The far-side cleanses start: with Shiva east, the Eruption cleanses in the west puddle and the blue Ice heads toward waymark 4; with Shiva west, Unholy cleanses in the east puddle and Water heads toward waymark 3. Everyone else holds.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "FruP4UsurperAndOracleAi",
+        "time": 123.67,
+        "line": 492
+      },
+      "title": "Reds behind the first wave, near cleanses",
+      "cue": "The first exaline passes",
+      "rule": "Reds gather about 8 m out on Shiva's side, behind the first wave. The blues whose cleanse is on Shiva's side grab their puddles there (Unholy and Water when she is east, Eruption and Ice when she is west).",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "FruP4UsurperAndOracleAi",
+        "time": 125.57,
+        "line": 493
+      },
+      "title": "Toward the exaline corner",
+      "cue": "The second Tidal Light cast starts",
+      "rule": "The next waves come from north or south: reds move about 10 m out toward the corner both wave sets start from; the last blue keeps chasing its puddle along behind the waves.",
+      "tolerance": 3.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "FruP4UsurperAndOracleAi",
+        "from": 126.88,
+        "to": 128.18,
+        "line": 629
+      },
+      "title": "Cleansed: wait for the waves",
+      "cue": "Your Wyrmfang is cleansed",
+      "rule": "Once your puddle cleanses you, move to your waiting spot on the way to the exaline corner, dodging into the waves behind them.",
+      "tolerance": 2.0,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "FruP4UsurperAndOracleAi",
+        "time": 127.97,
+        "line": 500
+      },
+      "title": "Gather in the exaline corner",
+      "cue": "The second exalines start moving",
+      "rule": "Everyone heads into the corner both exaline sets started from, about 14 m out; a blue still cleansing joins after its puddle.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "FruP4UsurperAndOracleAi",
+        "time": 130.17,
+        "line": 507
+      },
+      "title": "Place Return at the corner waymark",
+      "cue": "The last exaline passes",
+      "rule": "Split into light parties on the corner waymark: group 1 (MT, H1, M1, R1) on the left and group 2 on the right as you face the wall, tanks a few steps further out than their group. Hold still while Return saves your spot.",
+      "tolerance": 2.0,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "FruP4UsurperAndOracleAi",
+        "time": 150.77,
+        "line": 509
+      },
+      "title": "Akh Morn: MT solo, party stacks",
+      "cue": "Hallowed Wings resolves",
+      "rule": "7-1 Akh Morn: everyone stacks in the middle while the MT takes his share alone about 9 m west.",
+      "roles": {
+        "MainTank": {
+          "rule": "Take Akh Morn alone about 9 m west of the middle, away from the party stack."
+        }
+      },
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "FruP4UsurperAndOracleAi",
+        "time": 161.47,
+        "line": 510
+      },
+      "title": "Stack for Morn Afah",
+      "cue": "Morn Afah cast starts",
+      "rule": "Everyone, MT included, stacks in the middle for Morn Afah.",
+      "tolerance": 2,
+      "skip": false
+    }
+  ],
+  "draft": true
+}

@@ -1,0 +1,649 @@
+{
+  "scenario": "FruP2UsurperOfFrostScenario",
+  "casts": [
+    {
+      "actionId": 40191,
+      "name": "Quadruple Slap",
+      "start": 10.35,
+      "resolve": 15.05,
+      "occurrence": 1
+    },
+    {
+      "actionId": 40192,
+      "name": "Quadruple Slap",
+      "start": 16.983,
+      "resolve": 19.183,
+      "occurrence": 2
+    },
+    {
+      "actionId": 40176,
+      "name": "\u653B\u6483",
+      "start": 22.566,
+      "resolve": 22.566,
+      "occurrence": 1
+    },
+    {
+      "actionId": 40175,
+      "name": "",
+      "start": 24.666,
+      "resolve": 24.666,
+      "occurrence": 1
+    },
+    {
+      "actionId": 40180,
+      "name": "Mirror Image",
+      "start": 25.983,
+      "resolve": 28.683,
+      "occurrence": 1
+    },
+    {
+      "actionId": 40197,
+      "name": "Diamond Dust",
+      "start": 31.083,
+      "resolve": 35.783,
+      "occurrence": 1
+    },
+    {
+      "actionId": 40198,
+      "name": "Icicle Impact",
+      "start": 38.633,
+      "resolve": 47.333,
+      "occurrence": 1
+    },
+    {
+      "actionId": 40202,
+      "name": "Axe Kick",
+      "start": 38.933,
+      "resolve": 44.633,
+      "occurrence": 1
+    },
+    {
+      "actionId": 40198,
+      "name": "Icicle Impact",
+      "start": 42.683,
+      "resolve": 51.383,
+      "occurrence": 2
+    },
+    {
+      "actionId": 40206,
+      "name": "the House of Light",
+      "start": 45.683,
+      "resolve": 45.683,
+      "occurrence": 1
+    },
+    {
+      "actionId": 40198,
+      "name": "Icicle Impact",
+      "start": 46.683,
+      "resolve": 55.383,
+      "occurrence": 3
+    },
+    {
+      "actionId": 40199,
+      "name": "Frigid Stone",
+      "start": 47.283,
+      "resolve": 47.283,
+      "occurrence": 1
+    },
+    {
+      "actionId": 40175,
+      "name": "",
+      "start": 48.466,
+      "resolve": 48.466,
+      "occurrence": 2
+    },
+    {
+      "actionId": 40201,
+      "name": "Frigid Needle",
+      "start": 49.316,
+      "resolve": 54.016003,
+      "occurrence": 1
+    },
+    {
+      "actionId": 40200,
+      "name": "Frigid Needle",
+      "start": 49.316,
+      "resolve": 54.016003,
+      "occurrence": 2
+    },
+    {
+      "actionId": 40208,
+      "name": "Sinbound Holy",
+      "start": 49.783,
+      "resolve": 54.483,
+      "occurrence": 1
+    },
+    {
+      "actionId": 40207,
+      "name": "Heavenly Strike",
+      "start": 51.583,
+      "resolve": 51.583,
+      "occurrence": 1
+    },
+    {
+      "actionId": 40209,
+      "name": "Sinbound Holy",
+      "start": 55.683,
+      "resolve": 55.683,
+      "occurrence": 2
+    },
+    {
+      "actionId": 40209,
+      "name": "Sinbound Holy",
+      "start": 57.249,
+      "resolve": 57.249,
+      "occurrence": 3
+    },
+    {
+      "actionId": 40209,
+      "name": "Sinbound Holy",
+      "start": 58.816,
+      "resolve": 58.816,
+      "occurrence": 4
+    },
+    {
+      "actionId": 40209,
+      "name": "Sinbound Holy",
+      "start": 60.383,
+      "resolve": 60.383,
+      "occurrence": 5
+    },
+    {
+      "actionId": 40185,
+      "name": "Shining Armor",
+      "start": 64.033,
+      "resolve": 64.033,
+      "occurrence": 1
+    },
+    {
+      "actionId": 40184,
+      "name": "Frost Armor",
+      "start": 64.033,
+      "resolve": 64.033,
+      "occurrence": 1
+    },
+    {
+      "actionId": 40194,
+      "name": "Twin Silence",
+      "start": 66.983,
+      "resolve": 70.183,
+      "occurrence": 1
+    },
+    {
+      "actionId": 40195,
+      "name": "Twin Silence",
+      "start": 72.634,
+      "resolve": 72.634,
+      "occurrence": 2
+    },
+    {
+      "actionId": 40176,
+      "name": "\u653B\u6483",
+      "start": 78.319,
+      "resolve": 78.319,
+      "occurrence": 2
+    },
+    {
+      "actionId": 40210,
+      "name": "Hallowed Ray",
+      "start": 78.402,
+      "resolve": 83.102,
+      "occurrence": 1
+    },
+    {
+      "actionId": 40211,
+      "name": "Hallowed Ray",
+      "start": 83.92,
+      "resolve": 83.92,
+      "occurrence": 2
+    },
+    {
+      "actionId": 40176,
+      "name": "\u653B\u6483",
+      "start": 86.371,
+      "resolve": 86.371,
+      "occurrence": 3
+    },
+    {
+      "actionId": 40176,
+      "name": "\u653B\u6483",
+      "start": 89.405,
+      "resolve": 89.405,
+      "occurrence": 4
+    },
+    {
+      "actionId": 40179,
+      "name": "Mirror, Mirror",
+      "start": 90.021,
+      "resolve": 92.721,
+      "occurrence": 1
+    },
+    {
+      "actionId": 40176,
+      "name": "\u653B\u6483",
+      "start": 95.456,
+      "resolve": 95.456,
+      "occurrence": 5
+    },
+    {
+      "actionId": 40176,
+      "name": "\u653B\u6483",
+      "start": 98.49,
+      "resolve": 98.49,
+      "occurrence": 6
+    },
+    {
+      "actionId": 40203,
+      "name": "Scythe Kick",
+      "start": 101.19,
+      "resolve": 106.89,
+      "occurrence": 1
+    },
+    {
+      "actionId": 40205,
+      "name": "Reflected Scythe Kick",
+      "start": 107.175,
+      "resolve": 116.875,
+      "occurrence": 1
+    },
+    {
+      "actionId": 40204,
+      "name": "Reflected Scythe Kick",
+      "start": 107.225,
+      "resolve": 107.225,
+      "occurrence": 2
+    },
+    {
+      "actionId": 40176,
+      "name": "\u653B\u6483",
+      "start": 107.525,
+      "resolve": 107.525,
+      "occurrence": 7
+    },
+    {
+      "actionId": 40206,
+      "name": "the House of Light",
+      "start": 107.942,
+      "resolve": 107.942,
+      "occurrence": 2
+    },
+    {
+      "actionId": 40176,
+      "name": "\u653B\u6483",
+      "start": 110.542,
+      "resolve": 110.542,
+      "occurrence": 8
+    },
+    {
+      "actionId": 40176,
+      "name": "\u653B\u6483",
+      "start": 113.576,
+      "resolve": 113.576,
+      "occurrence": 9
+    },
+    {
+      "actionId": 40176,
+      "name": "\u653B\u6483",
+      "start": 116.594,
+      "resolve": 116.594,
+      "occurrence": 10
+    },
+    {
+      "actionId": 40206,
+      "name": "the House of Light",
+      "start": 117.911,
+      "resolve": 117.911,
+      "occurrence": 3
+    },
+    {
+      "actionId": 40221,
+      "name": "Banish III",
+      "start": 118.227,
+      "resolve": 122.926994,
+      "occurrence": 1
+    },
+    {
+      "actionId": 40223,
+      "name": "Banish III Divided",
+      "start": 123.445,
+      "resolve": 123.445,
+      "occurrence": 1
+    },
+    {
+      "actionId": 40176,
+      "name": "\u653B\u6483",
+      "start": 124.645,
+      "resolve": 124.645,
+      "occurrence": 11
+    },
+    {
+      "actionId": 40175,
+      "name": "",
+      "start": 126.579,
+      "resolve": 126.579,
+      "occurrence": 3
+    },
+    {
+      "actionId": 40212,
+      "name": "Light Rampant",
+      "start": 127.846,
+      "resolve": 132.546,
+      "occurrence": 1
+    },
+    {
+      "actionId": 40176,
+      "name": "\u653B\u6483",
+      "start": 132.728,
+      "resolve": 132.728,
+      "occurrence": 12
+    },
+    {
+      "actionId": 40176,
+      "name": "\u653B\u6483",
+      "start": 135.728,
+      "resolve": 135.728,
+      "occurrence": 13
+    },
+    {
+      "actionId": 40218,
+      "name": "Luminous Hammer",
+      "start": 140.693,
+      "resolve": 140.693,
+      "occurrence": 1
+    },
+    {
+      "actionId": 40218,
+      "name": "Luminous Hammer",
+      "start": 142.276,
+      "resolve": 142.276,
+      "occurrence": 2
+    },
+    {
+      "actionId": 40218,
+      "name": "Luminous Hammer",
+      "start": 143.859,
+      "resolve": 143.859,
+      "occurrence": 3
+    },
+    {
+      "actionId": 40213,
+      "name": "Bright Hunger",
+      "start": 144.009,
+      "resolve": 144.009,
+      "occurrence": 1
+    },
+    {
+      "actionId": 40218,
+      "name": "Luminous Hammer",
+      "start": 145.442,
+      "resolve": 145.442,
+      "occurrence": 4
+    },
+    {
+      "actionId": 40218,
+      "name": "Luminous Hammer",
+      "start": 147.025,
+      "resolve": 147.025,
+      "occurrence": 5
+    },
+    {
+      "actionId": 40219,
+      "name": "Burst",
+      "start": 147.275,
+      "resolve": 151.97499,
+      "occurrence": 1
+    },
+    {
+      "actionId": 40217,
+      "name": "Powerful Light",
+      "start": 149.741,
+      "resolve": 149.741,
+      "occurrence": 1
+    },
+    {
+      "actionId": 40219,
+      "name": "Burst",
+      "start": 150.241,
+      "resolve": 154.941,
+      "occurrence": 2
+    },
+    {
+      "actionId": 40220,
+      "name": "Banish III",
+      "start": 156.856,
+      "resolve": 161.556,
+      "occurrence": 2
+    },
+    {
+      "actionId": 40213,
+      "name": "Bright Hunger",
+      "start": 158.655,
+      "resolve": 158.655,
+      "occurrence": 2
+    },
+    {
+      "actionId": 40222,
+      "name": "Banish III",
+      "start": 161.955,
+      "resolve": 161.955,
+      "occurrence": 3
+    },
+    {
+      "actionId": 40176,
+      "name": "\u653B\u6483",
+      "start": 164.954,
+      "resolve": 164.954,
+      "occurrence": 14
+    },
+    {
+      "actionId": 40189,
+      "name": "the House of Light",
+      "start": 165.07,
+      "resolve": 169.77,
+      "occurrence": 4
+    },
+    {
+      "actionId": 40188,
+      "name": "the House of Light",
+      "start": 170.802,
+      "resolve": 170.802,
+      "occurrence": 5
+    },
+    {
+      "actionId": 40176,
+      "name": "\u653B\u6483",
+      "start": 172.919,
+      "resolve": 172.919,
+      "occurrence": 15
+    },
+    {
+      "actionId": 40176,
+      "name": "\u653B\u6483",
+      "start": 175.951,
+      "resolve": 175.951,
+      "occurrence": 16
+    },
+    {
+      "actionId": 40175,
+      "name": "",
+      "start": 176.384,
+      "resolve": 176.384,
+      "occurrence": 4
+    },
+    {
+      "actionId": 40224,
+      "name": "Absolute Zero",
+      "start": 179.267,
+      "resolve": 188.967,
+      "occurrence": 1
+    },
+    {
+      "actionId": 40333,
+      "name": "Absolute Zero",
+      "start": 190.131,
+      "resolve": 190.131,
+      "occurrence": 2
+    },
+    {
+      "actionId": 40225,
+      "name": "Swelling Frost",
+      "start": 192.464,
+      "resolve": 192.464,
+      "occurrence": 1
+    },
+    {
+      "actionId": 40259,
+      "name": "Endless Ice Age",
+      "start": 216.058,
+      "resolve": 255.758,
+      "occurrence": 1
+    },
+    {
+      "actionId": 40262,
+      "name": "Sinbound Blizzard III",
+      "start": 221.19,
+      "resolve": 224.19,
+      "occurrence": 1
+    },
+    {
+      "actionId": 40256,
+      "name": "Hiemal Storm",
+      "start": 222.09,
+      "resolve": 225.09,
+      "occurrence": 1
+    },
+    {
+      "actionId": 40256,
+      "name": "Hiemal Storm",
+      "start": 225.539,
+      "resolve": 228.539,
+      "occurrence": 2
+    },
+    {
+      "actionId": 40262,
+      "name": "Sinbound Blizzard III",
+      "start": 226.589,
+      "resolve": 229.589,
+      "occurrence": 2
+    },
+    {
+      "actionId": 40256,
+      "name": "Hiemal Storm",
+      "start": 228.822,
+      "resolve": 231.822,
+      "occurrence": 3
+    },
+    {
+      "actionId": 40262,
+      "name": "Sinbound Blizzard III",
+      "start": 231.971,
+      "resolve": 234.971,
+      "occurrence": 3
+    },
+    {
+      "actionId": 40256,
+      "name": "Hiemal Storm",
+      "start": 232.121,
+      "resolve": 235.121,
+      "occurrence": 4
+    },
+    {
+      "actionId": 40257,
+      "name": "Hiemal Ray",
+      "start": 232.287,
+      "resolve": 232.287,
+      "occurrence": 1
+    },
+    {
+      "actionId": 40257,
+      "name": "Hiemal Ray",
+      "start": 234.354,
+      "resolve": 234.354,
+      "occurrence": 2
+    },
+    {
+      "actionId": 40256,
+      "name": "Hiemal Storm",
+      "start": 235.437,
+      "resolve": 238.437,
+      "occurrence": 5
+    },
+    {
+      "actionId": 40257,
+      "name": "Hiemal Ray",
+      "start": 236.37,
+      "resolve": 236.37,
+      "occurrence": 3
+    },
+    {
+      "actionId": 40262,
+      "name": "Sinbound Blizzard III",
+      "start": 237.386,
+      "resolve": 240.386,
+      "occurrence": 4
+    },
+    {
+      "actionId": 40256,
+      "name": "Hiemal Storm",
+      "start": 238.736,
+      "resolve": 241.736,
+      "occurrence": 6
+    },
+    {
+      "actionId": 40262,
+      "name": "Sinbound Blizzard III",
+      "start": 242.685,
+      "resolve": 245.685,
+      "occurrence": 5
+    },
+    {
+      "actionId": 40262,
+      "name": "Sinbound Blizzard III",
+      "start": 247.984,
+      "resolve": 250.984,
+      "occurrence": 6
+    },
+    {
+      "actionId": 40121,
+      "name": "Icecrusher",
+      "start": 252.266,
+      "resolve": 252.266,
+      "occurrence": 1
+    }
+  ],
+  "names": [
+    "Quadruple Slap",
+    "\u653B\u6483",
+    "",
+    "Mirror Image",
+    "Diamond Dust",
+    "Icicle Impact",
+    "Axe Kick",
+    "the House of Light",
+    "Frigid Stone",
+    "Frigid Needle",
+    "Sinbound Holy",
+    "Heavenly Strike",
+    "Shining Armor",
+    "Frost Armor",
+    "Twin Silence",
+    "Hallowed Ray",
+    "Mirror, Mirror",
+    "Scythe Kick",
+    "Reflected Scythe Kick",
+    "Banish III",
+    "Banish III Divided",
+    "Light Rampant",
+    "Luminous Hammer",
+    "Bright Hunger",
+    "Burst",
+    "Powerful Light",
+    "Absolute Zero",
+    "Swelling Frost",
+    "Endless Ice Age",
+    "Sinbound Blizzard III",
+    "Hiemal Storm",
+    "Hiemal Ray",
+    "Icecrusher"
+  ]
+}

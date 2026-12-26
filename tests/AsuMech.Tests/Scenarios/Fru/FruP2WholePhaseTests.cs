@@ -1,8 +1,4 @@
-using AsuMech.Scenarios.Fru.IntermissionIceVeil;
-using AsuMech.Scenarios.Fru.P2DiamondDust;
-using AsuMech.Scenarios.Fru.P2LightRampant;
-using AsuMech.Scenarios.Fru.P2MirrorMirror;
-using AsuMech.Scenarios.Fru.P2QuadrupleSlap;
+using AsuMech.Scenarios.Fru.P2UsurperOfFrost;
 using static AsuMech.Scenarios.Fru.FruConstants;
 
 namespace AsuMech.Tests;
@@ -10,58 +6,74 @@ namespace AsuMech.Tests;
 public class FruP2WholePhaseTests
 {
     private static WholePhaseTimeline? recorded;
-    private static WholePhaseTimeline Phase => recorded ??= WholePhaseTimeline.Record(typeof(FruIceVeilScenario));
+    private static WholePhaseTimeline Phase => recorded ??= WholePhaseTimeline.Record(typeof(FruP2UsurperOfFrostScenario));
+    private static readonly string Usurper = new FruP2UsurperOfFrostScenario().Name;
 
     [Test]
     public void ItClearsStraightThrough()
         => Assert.That(Phase.Run.Passed, Phase.Run.ToString());
 
     [Test]
+    public void TheUsurperOfFrostPlaysTheWholePhaseAsOnePart()
+        => Assert.That(Phase.Parts, Is.EqualTo(new[] { Usurper }));
+
+    [Test]
     public void DiamondDustComesAsLongAfterTheSecondSlapAsInRetail()
-        => Assert.That(Phase.Gap(new FruP2QuadrupleSlapScenario().Name, [ActionId.QuadrupleSlapSecond], [ActionId.MirrorImage]),
+        => Assert.That(Phase.FirstCast(Usurper, ActionId.MirrorImage) - Phase.LastAbility(Usurper, ActionId.QuadrupleSlapSecond),
             Is.EqualTo(6.5f).Within(1f));
 
     [Test]
     public void MirrorMirrorComesAsLongAfterTwinStillnessAsInRetail()
-        => Assert.That(Phase.Gap(new FruP2DiamondDustScenario().Name, [ActionId.TwinSilenceSecond, ActionId.TwinStillnessSecond],
-            [ActionId.HallowedRayCast]), Is.EqualTo(5.76f).Within(0.5f));
+        => Assert.That(Phase.FirstCast(Usurper, ActionId.HallowedRayCast) - Phase.LastAbility(Usurper, ActionId.TwinSilenceSecond, ActionId.TwinStillnessSecond),
+            Is.EqualTo(5.76f).Within(0.5f));
 
     [Test]
     public void LightRampantComesAsLongAfterBanishAsInRetail()
-        => Assert.That(Phase.Gap(new FruP2MirrorMirrorScenario().Name, [ActionId.BanishPairs, ActionId.BanishSpread], [ActionId.LightRampant]),
-            Is.EqualTo(4.5f).Within(0.5f));
+    {
+        var lightRampant = Phase.FirstCast(Usurper, ActionId.LightRampant);
+        var banish = Phase.Rows.Where(r => r.Kind == "ability" && r.At < lightRampant
+                                           && r.Id is ActionId.BanishPairs or ActionId.BanishSpread).Max(r => r.At);
+        Assert.That(lightRampant - banish, Is.EqualTo(4.5f).Within(0.5f));
+    }
 
     [Test]
     public void IceVeilComesAsLongAfterTheHouseOfLightAsInRetail()
-        => Assert.That(Phase.Gap(new FruP2LightRampantScenario().Name, [ActionId.HouseOfLight], [ActionId.AbsoluteZero]),
+        => Assert.That(Phase.FirstCast(Usurper, ActionId.AbsoluteZero) - Phase.LastAbility(Usurper, ActionId.HouseOfLight),
             Is.EqualTo(8.4f).Within(0.5f));
 
     [Test]
-    public void TheUsurperCarriesOnInHerLightForm()
+    public void TheUsurperTurnsSouthForAbsoluteZero()
     {
-        foreach (var name in new[] { new FruP2MirrorMirrorScenario().Name, new FruIceVeilScenario().Name })
-        {
-            var part = Phase.PartIndex(name);
-            var spawn = Phase.Rows.First(r => r.Part == part && r.Kind == "spawn" && r.Id == BNpcBaseId.UsurperP2);
-            Assert.That(spawn.Raw["detail"], Does.Contain("model_state=0x4"), name);
-            Assert.That(Phase.Rows.Any(r => r.Part == part && r.Kind == "status_gain" && r.Id == TransfigurationStatus
-                                            && r.Raw["detail"].Contains($"param={UsurperLightTransformation} on_spawn")), name);
-        }
+        var cast = Phase.Rows.Single(r => r.Kind == "cast" && r.Id == ActionId.AbsoluteZero);
+        Assert.That(float.Parse(cast.Raw["rot"], System.Globalization.CultureInfo.InvariantCulture), Is.EqualTo(0f).Within(0.01f));
     }
+
+    [Test]
+    public void TheUsurperChangesStanceAroundHerMirrorMirrorKick()
+    {
+        // 0x31 sets the mode attribute flags.
+        var stances = Phase.Rows.Where(r => r.Kind == "ac" && r.Raw["id"] == "0x31" && r.At is > 95f and < 115f).ToList();
+        Assert.That(stances.Select(r => r.Raw["p"].Split(',')[0]), Is.EqualTo(new[] { "0xF9", "0xFC" }));
+        Assert.That(stances.Select(r => r.At), Is.EqualTo(new[] { 102.22f, 108.55f }).Within(0.1f));
+    }
+
+    [Test]
+    public void OneUsurperPlaysThePhaseThrough()
+        => Assert.That(Phase.Rows.Count(r => r.Kind == "spawn" && r.Id == BNpcBaseId.UsurperP2), Is.EqualTo(1));
 
     [Test]
     public void TheIntermissionsTrackStartsAsTheVeilTurnsInvincible()
     {
-        var part = Phase.PartIndex(new FruIceVeilScenario().Name);
-        var music = Phase.Rows.Single(r => r.Part == part && r.Kind == "bgm" && r.Id == BgmId.Intermission);
-        var invincible = Phase.Rows.First(r => r.Part == part && r.Kind == "status_gain" && r.Id == StatusId.Invincibility);
+        var music = Phase.Rows.Single(r => r.Kind == "bgm" && r.Id == BgmId.Intermission);
+        var invincible = Phase.Rows.First(r => r.Kind == "status_gain" && r.Id == StatusId.Invincibility);
         Assert.That(music.At, Is.EqualTo(invincible.At).Within(0.05f));
     }
 
-    [TestCase(typeof(FruP2DiamondDustScenario), 23.9f)]
-    [TestCase(typeof(FruP2MirrorMirrorScenario), 76.2f)]
-    [TestCase(typeof(FruP2LightRampantScenario), 124.8f)]
-    [TestCase(typeof(FruIceVeilScenario), 177.3f)]
-    public void EachPartStartsTheUsurpersTrackWhereRetailIsThen(Type scenario, float seconds)
-        => Assert.That(((AsuMech.Scenarios.IScenario)Activator.CreateInstance(scenario)!).BgmSecondsAtStart, Is.EqualTo(seconds));
+    [Test]
+    public void ThePhaseEndsAsTheIceVeilFalls()
+        => Assert.That(Phase.Rows.Where(r => r.Kind is "cast" or "ability").Max(r => r.At), Is.LessThanOrEqualTo(FruP2UsurperOfFrostPractice.PhaseEnd));
+
+    [Test]
+    public void TheOraclesTrackIsLeftToP3()
+        => Assert.That(Phase.Rows.Any(r => r.Kind == "bgm" && r.Id == BgmId.Oracle), Is.False);
 }

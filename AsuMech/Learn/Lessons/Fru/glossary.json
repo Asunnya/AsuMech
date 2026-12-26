@@ -67,8 +67,7 @@
     "EastSecond": "the second tower's side",
     "DarkFirst": "the wing that glows first",
     "PolarizingStrikesAt": "the Polarizing Strikes timing",
-    "LimitBreakTank": "the tank on LB3",
-    "PlayOutEnrage": "the enrage playing out"
+    "LimitBreakTank": "the tank on LB3"
   },
   "values": {
     "*": {
@@ -242,10 +241,6 @@
     "Mirrored": {
       "true": "mirrored",
       "false": "not mirrored"
-    },
-    "PlayOutEnrage": {
-      "true": "the enrage goes off",
-      "false": "Pandora falls first"
     }
   }
 }

@@ -7,6 +7,9 @@ namespace AsuMech.Scenarios.Fru;
 
 public static class FruConstants
 {
+    // UNVERIFIED: how far Utopian Sky's fog lets a Concealed image be seen. Neighbouring images stand 15 apart.
+    public const float ConcealedSightRange = 12f;
+
     public const byte Level = 100;
 
     public static IReadOnlyList<Waymark> InnerCircleWaymarks =>
@@ -41,6 +44,7 @@ public static class FruConstants
 
     public static class BgmId
     {
+        public const ushort Fatebreaker = 20134;
         public const ushort Usurper = 20135;
         public const ushort Oracle = 20105;
         public const ushort OracleAndUsurper = 20137;
@@ -74,9 +78,14 @@ public static class FruConstants
         public const uint MirrorRedKicking = 0x08000001;
         public const uint MirrorHide = 0x00080004;
 
-        // UNVERIFIED what it draws: switched as the Usurper is encased for the Ice Veil.
+        // The white blizzard around the arena while the Ice Veil stands.
         public const byte IceVeilArena = 24;
         public const uint IceVeilArenaShow = 0x00020001;
+        public const uint IceVeilArenaHide = 0x00080004;
+        // UNVERIFIED what it draws: shown as Gaia breaks the Ice Veil, hidden six seconds later.
+        public const byte IceVeilBreaking = 25;
+        public const uint StageShow = 0x00020001;
+        public const uint StageHide = 0x00080004;
 
         // Clockwise from north. UNVERIFIED which slot is which tower: retail switches them in this
         // order, each beside its helper's move onto a tower.
@@ -87,6 +96,8 @@ public static class FruConstants
         public const byte LightRampantCenterTowerBase = 22;
         public const uint TowerShow = 0x00020001;
         public const uint TowerHide = 0x00080004;
+        public const uint PandorasBoxOpens = 0x00100008;
+        public const uint PandorasBoxOpened = 0x00200001;
         public const uint TowerBase = 0x00010004;
         // A tower's state by how many party members stand in it. The outer towers only light up;
         // the centre one counts to four.
@@ -122,6 +133,7 @@ public static class FruConstants
         public const uint HaloOfLevin = 17822;
         public const uint UsurperP2 = 17823;
         public const uint FrozenMirror = 17824;
+        public const uint RedMirror = 17825;
         public const uint HolyLight = 17826;
         public const uint OracleP3 = 17831;
         public const uint SorrowsHourglassP3 = 17832;
@@ -169,6 +181,7 @@ public static class FruConstants
         public const uint UsurperAndOracle = 13700;
         public const uint HolyLight = 9318;
         public const uint FrozenMirror = 13554;
+        public const uint RedMirror = 9317;
         public const uint FragmentOfFate = 13559;
         public const uint Pandora = 13561;
         public const uint CrystalOfLight = 13555;
@@ -225,6 +238,7 @@ public static class FruConstants
     {
         // Unnamed; retail uses it on an actor right before moving it.
         public const uint Unnamed = 40175;
+        public const uint UsurperFarewell = 40231;
         // Unnamed; the Oracle uses it before walking back to the centre.
         public const uint OracleReposition = 40117;
         public const uint DrachenArmor = 40186;
@@ -276,6 +290,9 @@ public static class FruConstants
         public const uint UnmitigatedExplosionFire = 40132;
         public const uint UnmitigatedExplosionLightning = 40136;
         public const uint BurnishedGloryEnrage = 40128;
+        public const uint FatebreakerAttack = 40116;
+        // Unnamed; he plays it as he jumps back to the centre.
+        public const uint FatebreakerJump = 40173;
 
         // -- P2 Diamond Dust --
         public const uint MirrorImage = 40180;
@@ -314,6 +331,8 @@ public static class FruConstants
         public const uint HouseOfLight = 40188;
 
         // -- P2 Quadruple Slap, Mirror, Mirror --
+        public const uint UsurperAttack = 40176;
+        public const uint UsurperDragonAttack = 40177;
         public const uint QuadrupleSlap = 40191;
         public const uint QuadrupleSlapSecond = 40192;
         public const uint HallowedRayCast = 40210;
@@ -325,6 +344,7 @@ public static class FruConstants
         // -- Intermission --
         public const uint AbsoluteZero = 40224;
         public const uint AbsoluteZeroHit = 40333;
+        public const uint AbsoluteZeroEnrage = 40245;
         public const uint SwellingFrost = 40225;
         public const uint HiemalStorm = 40256;
         public const uint HiemalRay = 40257;
@@ -332,8 +352,14 @@ public static class FruConstants
         public const uint SinboundBlizzard = 40262;
         public const uint EndlessIceAge = 40259;
         public const uint Icecrusher = 40121;
+        public const uint Junction = 40226;
+        public const uint HellsJudgment = 40265;
 
         // -- P3 --
+        public const uint OracleAttack = 40264;
+        public const uint MemorysEnd = 40300;
+        public const uint MemorysEndHit = 40335;
+        public const uint MemorysEndEnrage = 40305;
         public const uint UltimateRelativity = 40266;
         public const uint Return = 40267;
         public const uint ReturnIV = 40268;
@@ -435,6 +461,8 @@ public static class FruConstants
 
     public static class StatusId
     {
+        // UNVERIFIED what it draws: on the Usurper from her encasing until Gaia breaks the Veil.
+        public const ushort IceVeilAura = 2056;
         public const ushort Prey = 1051;
         // UNVERIFIED that the client hides a Concealed actor from afar, as Utopian Sky's fog does.
         public const ushort Concealed = 1621;
@@ -523,6 +551,7 @@ public static class FruConstants
         public const uint LuminousHammer = 375;      // target_ae_s7k1
         public const uint HallowedRay = 525;
         public const uint QuadrupleSlap = 218;
+        public const uint BlackHalo = 259;
     }
 
     public static class VfxId
@@ -556,6 +585,7 @@ public static class FruConstants
         public const uint SpellInWaitingRefrain = 8205572;
         public const uint ShockwavePulsar = 8205574;
         public const uint AkhMorn = 8205529;
+        public const uint GaiaIcecrusher = 8205558;
     }
 
     // The duty director's EventId, which retail's director-bound EObjs carry.

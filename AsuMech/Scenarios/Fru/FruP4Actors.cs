@@ -13,7 +13,7 @@ public static class FruP4Actors
     public static Placement UsurperSpawn(bool north) => north ? new(new Vector3(0, 0, -10), 0f) : new(new Vector3(0, 0, 10), MathF.PI);
     public static readonly Vector3 FragmentPosition = new(0, 0, -16);
 
-    public static EnemySpawnConfig Usurper(bool shown, bool north = false) => new(
+    public static EnemySpawnConfig Usurper(bool shown, bool north) => new(
         BNpcBaseId: BNpcBaseId.UsurperP4,
         NameId: BNpcNameId.Usurper,
         Level: Level,

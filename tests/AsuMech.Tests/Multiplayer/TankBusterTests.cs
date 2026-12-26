@@ -7,7 +7,7 @@ using AsuMech.Scenarios;
 using AsuMech.Scenarios.Dsr.P1Knights;
 using AsuMech.Scenarios.Dsr.P2Thordan;
 using AsuMech.Scenarios.Dsr.P7DragonKing;
-using AsuMech.Scenarios.Fru.P5PandorasBox;
+using AsuMech.Scenarios.Fru.P5Pandora;
 using AsuMech.Scenarios.Top.P6AlphaOmega;
 using static AsuMech.Core.Game.Party.PartyRole;
 
@@ -38,7 +38,7 @@ public class TankBusterTests
     // These judge what a tank owes them on their own, not as an EnemyAction's mitigation, so the busters can't be listed:
     // Pandora's Box and Alpha Omega's Cosmo Memory are a tank limit break, the DSR ones an invuln or a DamageSolver hit.
     private static readonly Type[] JudgedByTheScenario =
-        [typeof(FruP5PandorasBoxScenario), typeof(DsrP1KnightsScenario), typeof(DsrP2ThordanScenario), typeof(DsrP7DragonKingScenario),
+        [typeof(FruP5PandoraScenario), typeof(DsrP1KnightsScenario), typeof(DsrP2ThordanScenario), typeof(DsrP7DragonKingScenario),
          typeof(TopP6AlphaOmegaScenario)];
 
     private static bool Covered(IScenario scenario)
