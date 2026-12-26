@@ -289,6 +289,11 @@ internal sealed class PacketRecorder
         if (spawned.Contains(entityId)) Add(new SightPacket(entityId, sight, range));
     }
 
+    private void RecordScale(IBattleCharaProxy proxy, float scale)
+    {
+        if (proxy.Exists && proxy.ModelScale != scale && spawned.Contains(proxy.EntityId)) Add(new ScalePacket(proxy.EntityId, scale));
+    }
+
     private IBattleCharaProxy? SpawnNpc(EnemySpawnConfig config, Placement placement, out uint entityId)
     {
         if (realCharas.SpawnBattleNpcFromPacket(config, placement, out entityId) is not { } chara) return null;
@@ -396,7 +401,16 @@ internal sealed class PacketRecorder
         }
 
         public byte ModelState => inner.ModelState;
-        public float ModelScale { get => inner.ModelScale; set => inner.ModelScale = value; }
+        public float ModelScale
+        {
+            get => inner.ModelScale;
+            set
+            {
+                recorder.RecordScale(this, value);
+                inner.ModelScale = value;
+            }
+        }
+
         public NpcAppearance? Appearance => inner.Appearance;
         public bool IsCasting => inner.IsCasting;
         public uint CastActionId => inner.CastActionId;
