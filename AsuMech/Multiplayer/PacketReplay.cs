@@ -40,6 +40,8 @@ internal sealed class PacketReplay(PeerNatives natives, SimWorld world, PartyRol
     private const uint MaxBattleTalkMilliseconds = 30_000;
     private const float MaxYellSeconds = 30f;
     private const float MaxSightRange = 100f;
+    private const float MinModelScale = 0.01f;
+    private const float MaxModelScale = 20f;
 
     private sealed class Spawned
     {
@@ -199,6 +201,7 @@ internal sealed class PacketReplay(PeerNatives natives, SimWorld world, PartyRol
         ObjStatePacket p => p.Actor,
         DespawnPacket p => p.Actor,
         SightPacket p => p.Actor,
+        ScalePacket p => p.Actor,
         SetPosPacket p => p.Actor,
         MovePacket p => p.Actor,
         NpcKnockbackPacket p => p.Actor,
@@ -391,6 +394,9 @@ internal sealed class PacketReplay(PeerNatives natives, SimWorld world, PartyRol
                 break;
             case SightPacket p when Enum.IsDefined(p.Sight) && p.Range is >= 0f and <= MaxSightRange:
                 spawned.GetValueOrDefault(p.Actor)?.Enemy?.SetSight(p.Sight, p.Range);
+                break;
+            case ScalePacket p when p.Scale is >= MinModelScale and <= MaxModelScale && spawned.GetValueOrDefault(p.Actor)?.Character is { } resized:
+                resized.ModelScale = p.Scale;
                 break;
             case SetPosPacket p when NetGuard.TryPosition(p.X, p.Y, p.Z, out var position):
                 Character(p.Actor)?.SetPos(position, NetGuard.Rotation(p.Rotation));
