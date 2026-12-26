@@ -170,23 +170,29 @@ public class RealRecordingsTests
 
     private static PullRun? Play(Type scenario, List<Dictionary<string, string>> rows)
     {
-        var sim1 = Sim(scenario, Seeds[0]);
-        if (sim1.Count == 0) return null;
         var real = Casts(rows);
-        if (!real.Any(c => c.ActionId == sim1[0].ActionId)) return null;
         var wipe = rows.Where(r => r.GetValueOrDefault("kind") == "duty" && r.GetValueOrDefault("id") == "wipe").Select(SimTimeline.Time).Cast<float?>().FirstOrDefault();
         var deaths = rows.Where(r => r.GetValueOrDefault("kind") == "death")
             .Select(r => (SimTimeline.Time(r), uint.TryParse(r.GetValueOrDefault("actor"), System.Globalization.NumberStyles.HexNumber, null, out var a) ? a : 0u)).ToList();
-        var best = Openings(real, sim1)
-            .SelectMany(t0 => Seeds.Select(seed => Align(scenario, seed, Sim(scenario, seed), real, t0, wipe, deaths)))
-            .Where(p => !p.CasterNeverSeen)
-            .OrderBy(p => p.Missing.Count).ThenBy(p => p.Drifted.Count).ThenBy(p => p.Waits.Sum(w => Math.Abs(w.Real - w.Sim)))
+        // An opening the scenario rolls (a fire or a lightning Cyclonic Break) plays only against the seeds that
+        // roll it, and has to pass on its own: a stray cast of the other one must not take its place.
+        return Best(Seeds.Where(seed => Sim(scenario, seed).Count > 0).GroupBy(seed => Sim(scenario, seed)[0].ActionId)
+            .Select(seeds => Best(Openings(real, Sim(scenario, seeds.First()))
+                .SelectMany(t0 => seeds.Select(seed => Align(scenario, seed, Sim(scenario, seed), real, t0, wipe, deaths)))
+                .Where(p => !p.CasterNeverSeen)))
+            .Where(IsThisStretch).Select(p => p!));
+    }
+
+    private static PullRun? Best(IEnumerable<PullRun> runs)
+        => runs.OrderBy(p => p.Missing.Count).ThenBy(p => p.Drifted.Count).ThenBy(p => p.Waits.Sum(w => Math.Abs(w.Real - w.Sim)))
             .ThenByDescending(p => p.Matched.Count).FirstOrDefault();
-        if (best is null) return null;
+
+    private static bool IsThisStretch(PullRun? best)
+    {
+        if (best is null) return false;
         var matchedBeats = best.Matched.Select(m => m.Sim.T).Distinct().Count();
         var missingBeats = best.Missing.Select(c => c.T).Distinct().Count(t => !best.Matched.Any(m => m.Sim.T == t));
-        if (best.InStepBeats < MinMatchedBeats || matchedBeats <= (matchedBeats + missingBeats) * RecordingParityRun.MinMatchedShare) return null;
-        return best;
+        return best.InStepBeats >= MinMatchedBeats && matchedBeats > (matchedBeats + missingBeats) * RecordingParityRun.MinMatchedShare;
     }
 
     // Every cast of the opening action, unless the scenario repeats it itself: then only those a
