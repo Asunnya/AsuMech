@@ -32,7 +32,7 @@ public static class StateSnapshot
                     if (value != null) nested.AddRange(Members(value).Select(m => (p.Name, m.Key, m.Value)));
                 }
                 else if (p.PropertyType.IsArray && p.PropertyType.GetElementType()!.DeclaringType == type)
-                    nested.AddRange(((Array)value!).Cast<object?>().SelectMany((v, i) => v is null ? [] : Members(v).Select(m => ($"{p.Name}{i + 1}", m.Key, m.Value))));
+                    nested.AddRange((value as Array ?? Array.Empty<object>()).Cast<object?>().SelectMany((v, i) => v is null ? [] : Members(v).Select(m => ($"{p.Name}{i + 1}", m.Key, m.Value))));
                 else Add(result, p.Name, value);
             }
             foreach (var f in type.GetFields(BindingFlags.Instance | BindingFlags.Public))
