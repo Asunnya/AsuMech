@@ -274,7 +274,6 @@ public class UcobConstants
         public const uint AethericProfusion = 0x26B1;
         public const uint HeavensfallCast = 0x26B7;
         public const uint Flatten = 0x26D5;
-        public const uint TempestWingSplash = 0x26D8;
         public const uint FellruinTrio = 0x26E4;
         public const uint HeavensfallTrio = 0x26E5;
         public const uint TenstrikeTrio = 0x26E6;

@@ -55,7 +55,6 @@ public sealed class UcobP3QuickmarchScenario : IMultiplayerReplayable
     public const float MegaflareStack = 23.81f;
     public const float EarthShakers = 26.13f;
     public const float TempestWing = 28.13f;
-    public static readonly float[] TempestWingBlasts = [29.29f, 29.42f];
     public const float FlareBreath = 32.23f;
     public const float End = 35f;
 
@@ -141,7 +140,7 @@ public sealed class UcobP3QuickmarchScenario : IMultiplayerReplayable
         world.Events.Add(Tethers, () => tempestWing.Start(world, bahamut));
         world.Events.Add(MegaflareStack, StackMegaflare);
         world.Events.Add(EarthShakers, CastEarthShakers);
-        world.Events.Add(TempestWing, CastTempestWing);
+        world.Events.Add(TempestWing, () => tempestWing.GoOff(world, bahamut));
         world.Events.Add(FlareBreath, () =>
         {
             if (world.Party.Get(PartyRole.MainTank) is { } tank && tank.IsAlive()) bahamut?.Cast(Actions.FlareBreath, tank);
@@ -301,20 +300,6 @@ public sealed class UcobP3QuickmarchScenario : IMultiplayerReplayable
     {
         foreach (var member in Alive(state.SpreadTargets))
             bahamut?.CastFromHelper(Actions.MegaflareSpread, member, at: new Placement(member.Position, 0f));
-    }
-
-    private void CastTempestWing()
-    {
-        var holders = tempestWing.Release();
-        if (holders.Count > 0) bahamut?.Cast(Actions.TempestWing(holders));
-        for (var i = 0; i < holders.Count && i < TempestWingBlasts.Length; i++)
-        {
-            var holder = holders[i];
-            world.Events.Add(TempestWingBlasts[i] - TempestWing, () =>
-            {
-                if (holder.IsAlive()) bahamut?.CastFromHelper(Actions.TempestWingBlast, holder, at: new Placement(holder.Position, 0f));
-            });
-        }
     }
 
     // On whichever marked player has the most of the others with them.

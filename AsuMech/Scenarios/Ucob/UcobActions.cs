@@ -132,14 +132,6 @@ public static class UcobActions
         DeathExplanation = "shared a Meteor Stream (spread for them)",
     };
 
-    // UNVERIFIED: a non-tank holding it dies.
-    public static readonly EnemyAction TempestWingSplash = new(ActionId.TempestWingSplash)
-    {
-        Area = new() { CastTypeOverride = CastType.Circle },
-        Effects = [OnTarget(Damage(TankBuster)), OnOthers(Damage(Lethal))],
-        DeathExplanation = "stood near a Tempest Wing tether as it went off (tanks take them away from the party)",
-    };
-
     public static readonly EnemyAction AethericProfusion = new(ActionId.AethericProfusion)
     {
         Effects = [Damage(ProtectedBy(StatusId.Neurolink), Lethal)],
