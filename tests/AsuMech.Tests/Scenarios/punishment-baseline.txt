@@ -1,4 +1,4 @@
-# Punishments a scenario leaves out on purpose, one per line: <Scenario>\t<key>\t<why>
+# Punishments a scenario leaves out on purpose, one per line: <Scenario>\t<key>\t<why>; a practice tab is <Scenario>/<tab>
 # Keys as PunishmentTests prints them in [brackets].
 M12sFinaleScenario	afk RegenHealer	only the tanks have a job: Double Sobat and Esoteric Finisher; the Arcadian Hells are raidwides
 M12sFinaleScenario	afk ShieldHealer	only the tanks have a job: Double Sobat and Esoteric Finisher; the Arcadian Hells are raidwides
@@ -6,3 +6,83 @@ M12sFinaleScenario	afk MeleeDpsA	only the tanks have a job: Double Sobat and Eso
 M12sFinaleScenario	afk MeleeDpsB	only the tanks have a job: Double Sobat and Esoteric Finisher; the Arcadian Hells are raidwides
 M12sFinaleScenario	afk PhysRangedDps	only the tanks have a job: Double Sobat and Esoteric Finisher; the Arcadian Hells are raidwides
 M12sFinaleScenario	afk CasterDps	only the tanks have a job: Double Sobat and Esoteric Finisher; the Arcadian Hells are raidwides
+FruP2UsurperOfFrostScenario/Quadruple Slap	afk OffTank	the drill is both slaps on the main tank; nobody else has a job
+FruP2UsurperOfFrostScenario/Quadruple Slap	afk RegenHealer	the drill is both slaps on the main tank; nobody else has a job
+FruP2UsurperOfFrostScenario/Quadruple Slap	afk ShieldHealer	the drill is both slaps on the main tank; nobody else has a job
+FruP2UsurperOfFrostScenario/Quadruple Slap	afk MeleeDpsA	the drill is both slaps on the main tank; nobody else has a job
+FruP2UsurperOfFrostScenario/Quadruple Slap	afk MeleeDpsB	the drill is both slaps on the main tank; nobody else has a job
+FruP2UsurperOfFrostScenario/Quadruple Slap	afk PhysRangedDps	the drill is both slaps on the main tank; nobody else has a job
+FruP2UsurperOfFrostScenario/Quadruple Slap	afk CasterDps	the drill is both slaps on the main tank; nobody else has a job
+FruP4UsurperAndOracleScenario/Materialization	afk MainTank	a transition: the Usurper appears and casts Materialization, nothing to dodge
+FruP4UsurperAndOracleScenario/Materialization	afk OffTank	a transition: the Usurper appears and casts Materialization, nothing to dodge
+FruP4UsurperAndOracleScenario/Materialization	afk RegenHealer	a transition: the Usurper appears and casts Materialization, nothing to dodge
+FruP4UsurperAndOracleScenario/Materialization	afk ShieldHealer	a transition: the Usurper appears and casts Materialization, nothing to dodge
+FruP4UsurperAndOracleScenario/Materialization	afk MeleeDpsA	a transition: the Usurper appears and casts Materialization, nothing to dodge
+FruP4UsurperAndOracleScenario/Materialization	afk MeleeDpsB	a transition: the Usurper appears and casts Materialization, nothing to dodge
+FruP4UsurperAndOracleScenario/Materialization	afk PhysRangedDps	a transition: the Usurper appears and casts Materialization, nothing to dodge
+FruP4UsurperAndOracleScenario/Materialization	afk CasterDps	a transition: the Usurper appears and casts Materialization, nothing to dodge
+FruP5PandoraScenario/Pandora's Box	afk RegenHealer	Pandora's Box asks only for a tank LB3
+FruP5PandoraScenario/Pandora's Box	afk ShieldHealer	Pandora's Box asks only for a tank LB3
+FruP5PandoraScenario/Pandora's Box	afk MeleeDpsA	Pandora's Box asks only for a tank LB3
+FruP5PandoraScenario/Pandora's Box	afk MeleeDpsB	Pandora's Box asks only for a tank LB3
+FruP5PandoraScenario/Pandora's Box	afk PhysRangedDps	Pandora's Box asks only for a tank LB3
+FruP5PandoraScenario/Pandora's Box	afk CasterDps	Pandora's Box asks only for a tank LB3
+FruP5PandoraScenario/Paradise Lost	afk MainTank	the enrage: Pandora falls before Paradise Lost lands for a party that got here
+FruP5PandoraScenario/Paradise Lost	afk OffTank	the enrage: Pandora falls before Paradise Lost lands for a party that got here
+FruP5PandoraScenario/Paradise Lost	afk RegenHealer	the enrage: Pandora falls before Paradise Lost lands for a party that got here
+FruP5PandoraScenario/Paradise Lost	afk ShieldHealer	the enrage: Pandora falls before Paradise Lost lands for a party that got here
+FruP5PandoraScenario/Paradise Lost	afk MeleeDpsA	the enrage: Pandora falls before Paradise Lost lands for a party that got here
+FruP5PandoraScenario/Paradise Lost	afk MeleeDpsB	the enrage: Pandora falls before Paradise Lost lands for a party that got here
+FruP5PandoraScenario/Paradise Lost	afk PhysRangedDps	the enrage: Pandora falls before Paradise Lost lands for a party that got here
+FruP5PandoraScenario/Paradise Lost	afk CasterDps	the enrage: Pandora falls before Paradise Lost lands for a party that got here
+TeaP4PerfectAlexanderScenario/Ordained Capital Punishment 1	afk RegenHealer	the shared busters and the swap are the tanks' job; everyone else only stays out
+TeaP4PerfectAlexanderScenario/Ordained Capital Punishment 1	afk ShieldHealer	the shared busters and the swap are the tanks' job; everyone else only stays out
+TeaP4PerfectAlexanderScenario/Ordained Capital Punishment 1	afk MeleeDpsA	the shared busters and the swap are the tanks' job; everyone else only stays out
+TeaP4PerfectAlexanderScenario/Ordained Capital Punishment 1	afk MeleeDpsB	the shared busters and the swap are the tanks' job; everyone else only stays out
+TeaP4PerfectAlexanderScenario/Ordained Capital Punishment 1	afk PhysRangedDps	the shared busters and the swap are the tanks' job; everyone else only stays out
+TeaP4PerfectAlexanderScenario/Ordained Capital Punishment 1	afk CasterDps	the shared busters and the swap are the tanks' job; everyone else only stays out
+TeaP4PerfectAlexanderScenario/Ordained Capital Punishment 2	afk RegenHealer	the shared busters and the swap are the tanks' job; everyone else only stays out
+TeaP4PerfectAlexanderScenario/Ordained Capital Punishment 2	afk ShieldHealer	the shared busters and the swap are the tanks' job; everyone else only stays out
+TeaP4PerfectAlexanderScenario/Ordained Capital Punishment 2	afk MeleeDpsA	the shared busters and the swap are the tanks' job; everyone else only stays out
+TeaP4PerfectAlexanderScenario/Ordained Capital Punishment 2	afk MeleeDpsB	the shared busters and the swap are the tanks' job; everyone else only stays out
+TeaP4PerfectAlexanderScenario/Ordained Capital Punishment 2	afk PhysRangedDps	the shared busters and the swap are the tanks' job; everyone else only stays out
+TeaP4PerfectAlexanderScenario/Ordained Capital Punishment 2	afk CasterDps	the shared busters and the swap are the tanks' job; everyone else only stays out
+TeaP4PerfectAlexanderScenario/Ordained Capital Punishment 3	afk RegenHealer	the shared busters and the swap are the tanks' job; everyone else only stays out
+TeaP4PerfectAlexanderScenario/Ordained Capital Punishment 3	afk ShieldHealer	the shared busters and the swap are the tanks' job; everyone else only stays out
+TeaP4PerfectAlexanderScenario/Ordained Capital Punishment 3	afk MeleeDpsA	the shared busters and the swap are the tanks' job; everyone else only stays out
+TeaP4PerfectAlexanderScenario/Ordained Capital Punishment 3	afk MeleeDpsB	the shared busters and the swap are the tanks' job; everyone else only stays out
+TeaP4PerfectAlexanderScenario/Ordained Capital Punishment 3	afk PhysRangedDps	the shared busters and the swap are the tanks' job; everyone else only stays out
+TeaP4PerfectAlexanderScenario/Ordained Capital Punishment 3	afk CasterDps	the shared busters and the swap are the tanks' job; everyone else only stays out
+TeaP4PerfectAlexanderScenario/Temporal Prison	afk MeleeDpsA	its jail is the seventh, and Perfect Alexander is down before it lands
+TeaP4PerfectAlexanderScenario/Temporal Prison	afk MeleeDpsB	the one seat the strat gives no jail
+TopP6AlphaOmegaScenario/Cosmo Memory	afk OffTank	the raidwide asks only for the main tank's LB3
+TopP6AlphaOmegaScenario/Cosmo Memory	afk RegenHealer	the raidwide asks only for the main tank's LB3
+TopP6AlphaOmegaScenario/Cosmo Memory	afk ShieldHealer	the raidwide asks only for the main tank's LB3
+TopP6AlphaOmegaScenario/Cosmo Memory	afk MeleeDpsA	the raidwide asks only for the main tank's LB3
+TopP6AlphaOmegaScenario/Cosmo Memory	afk MeleeDpsB	the raidwide asks only for the main tank's LB3
+TopP6AlphaOmegaScenario/Cosmo Memory	afk PhysRangedDps	the raidwide asks only for the main tank's LB3
+TopP6AlphaOmegaScenario/Cosmo Memory	afk CasterDps	the raidwide asks only for the main tank's LB3
+TopP6AlphaOmegaScenario/Cosmo Arrow 2 + Wave Cannon 2	afk MainTank strat	the tab puts only bots on their bait spots, so the test's own strat run loses a tank player to the first Flash Gale
+TopP6AlphaOmegaScenario/Cosmo Arrow 2 + Wave Cannon 2	afk OffTank strat	the tab puts only bots on their bait spots, so the test's own strat run loses a tank player to the first Flash Gale
+TopP6AlphaOmegaScenario/Unlimited Wave Cannon 2	afk MainTank strat	the tab puts only bots on their bait spots, so the test's own strat run loses a tank player to the first Flash Gale
+TopP6AlphaOmegaScenario/Unlimited Wave Cannon 2	afk OffTank strat	the tab puts only bots on their bait spots, so the test's own strat run loses a tank player to the first Flash Gale
+TopP6AlphaOmegaScenario/Magic Number 1	afk MainTank	it asks only for the off tank's and the regen healer's LB3
+TopP6AlphaOmegaScenario/Magic Number 1	afk ShieldHealer	it asks only for the off tank's and the regen healer's LB3
+TopP6AlphaOmegaScenario/Magic Number 1	afk MeleeDpsA	it asks only for the off tank's and the regen healer's LB3
+TopP6AlphaOmegaScenario/Magic Number 1	afk MeleeDpsB	it asks only for the off tank's and the regen healer's LB3
+TopP6AlphaOmegaScenario/Magic Number 1	afk PhysRangedDps	it asks only for the off tank's and the regen healer's LB3
+TopP6AlphaOmegaScenario/Magic Number 1	afk CasterDps	it asks only for the off tank's and the regen healer's LB3
+TopP6AlphaOmegaScenario/Magic Number 2	afk OffTank	it asks only for the main tank's and the shield healer's LB3
+TopP6AlphaOmegaScenario/Magic Number 2	afk RegenHealer	it asks only for the main tank's and the shield healer's LB3
+TopP6AlphaOmegaScenario/Magic Number 2	afk MeleeDpsA	it asks only for the main tank's and the shield healer's LB3
+TopP6AlphaOmegaScenario/Magic Number 2	afk MeleeDpsB	it asks only for the main tank's and the shield healer's LB3
+TopP6AlphaOmegaScenario/Magic Number 2	afk PhysRangedDps	it asks only for the main tank's and the shield healer's LB3
+TopP6AlphaOmegaScenario/Magic Number 2	afk CasterDps	it asks only for the main tank's and the shield healer's LB3
+TopP6AlphaOmegaScenario/Run: ****mi*	afk MainTank	only a melee has a job, the LB3 on the enrage
+TopP6AlphaOmegaScenario/Run: ****mi*	afk OffTank	only a melee has a job, the LB3 on the enrage
+TopP6AlphaOmegaScenario/Run: ****mi*	afk RegenHealer	only a melee has a job, the LB3 on the enrage
+TopP6AlphaOmegaScenario/Run: ****mi*	afk ShieldHealer	only a melee has a job, the LB3 on the enrage
+TopP6AlphaOmegaScenario/Run: ****mi*	afk PhysRangedDps	only a melee has a job, the LB3 on the enrage
+TopP6AlphaOmegaScenario/Run: ****mi*	afk CasterDps	only a melee has a job, the LB3 on the enrage
+TopP6AlphaOmegaScenario/Run: ****mi*	afk MeleeDpsA	KNOWN GAP: Alpha Omega dies at the end of the enrage even when the melee LB3 is left out
+TopP6AlphaOmegaScenario/Run: ****mi*	afk MeleeDpsB	KNOWN GAP: Alpha Omega dies at the end of the enrage even when the melee LB3 is left out

@@ -51,6 +51,9 @@ internal sealed record ScenarioRunOptions
     // settings go in their seats, not in Mine.
     public Action<object>? Overrides { get; init; }
 
+    // The part of an ISectionedScenario to play; null leaves the whole scenario.
+    public int? Section { get; init; }
+
     // Plays solo instead of as a host: per-role settings come from Mine, for the player's seat.
     public bool Solo { get; init; }
 
@@ -143,6 +146,7 @@ internal sealed record ScenarioRun(
             game.MechanicFailed += reason => mechanicFailures.Add(new MechanicFailure(reason, game.World.Events.Elapsed));
             game.World.HelperPoolExhausted += actionId => failure ??=
                 $"helper pool exhausted at t={game.World.Events.Elapsed:F2}: {Natives.Data.ActionName(actionId)} ({actionId}) dropped";
+            if (options.Section is { } section) ((ISectionedScenario)scenario).SelectedSection = section;
             if (options.Overrides is { } setOverrides)
                 setOverrides(scenario.SettingsOverrides
                              ?? throw new InvalidOperationException($"{scenarioType.Name} has no settings overrides."));
@@ -174,7 +178,7 @@ internal sealed record ScenarioRun(
             {
                 if (elapsed >= timeout)
                 {
-                    failure = $"not finished after {timeout} s";
+                    failure = $"not finished after {timeout} s ({game.Status}, last fired {log.LastFired})";
                     break;
                 }
                 if (options.StopAt is { } stopAt && game.World.Events.Elapsed >= stopAt)
