@@ -19,11 +19,10 @@ using Actions = AsuMech.Scenarios.Fru.FruActions;
 
 namespace AsuMech.Scenarios.Fru.P4UsurperAndOracle;
 
-// The Usurper and the Oracle from the Usurper's return to the second Morn Afah, on one clock that
+// The Usurper and the Oracle from the Usurper's return to their enrage, on one clock that
 // starts as she spawns. A practice plays one mechanic alone from where the phase has it.
 //
-// Simplifications: the enrage casts after the second Morn Afah are left out, and the Great Wyrm is
-// gone from Crystallize Time on.
+// Simplification: the Great Wyrm is gone from Crystallize Time on.
 public sealed class FruP4UsurperAndOracleScenario : ISectionedScenario, IMultiplayerReplayable
 {
     public string Name => "Usurper and Oracle";
@@ -63,8 +62,7 @@ public sealed class FruP4UsurperAndOracleScenario : ISectionedScenario, IMultipl
     private const float Reach = 2f;
     // She stops a little inside it, so a swing is not lost to where her last step ends.
     private const float ClosesTo = Reach - 0.25f;
-    // UNVERIFIED: her own pace was never observed.
-    private const float WalkSpeed = 6f;
+    private const float WalkSpeed = 9f;
 
     // Only the Usurper swings, and only while targetable with no cast bar up.
     private static readonly float[] UsurperAutoAttacks = [27f, 30.03f, 33.06f, 67.97f];
@@ -295,7 +293,7 @@ public sealed class FruP4UsurperAndOracleScenario : ISectionedScenario, IMultipl
         At(FruP4Practice.CrystallizeTime, 117.07f, () => TurnToward(usurper, crystallize.WaveOrigin(false, 0)));
         At(FruP4Practice.CrystallizeTime, 117.07f, () => usurper?.Cast(ActionId.Unnamed, animationLock: 1.1f));
         At(FruP4Practice.CrystallizeTime, 117.77f, () => MoveFacingTravel(usurper, crystallize.WaveOrigin(false, 0)));
-        At(FruP4Practice.CrystallizeTime, 117.87f, () => usurper?.AddStatus(StatusId.UsurperReturn, 56.8f - 28.8f, sourceObject: WaveReturnSource(second: false)));
+        At(FruP4Practice.CrystallizeTime, 117.87f, () => usurper?.AddStatus(StatusId.UsurperReturn, 23f, sourceObject: WaveReturnSource(second: false)));
         At(FruP4Practice.CrystallizeTime, 117.87f, () => CastOnHolders(CrystallizeDebuff.BlueDarkness, Actions.UnholyDarkness));
         At(FruP4Practice.CrystallizeTime, 118.27f, () => usurper?.SetRotation(WaveRotation(second: false)));
         At(FruP4Practice.CrystallizeTime, 118.27f, () => world.PlaceGroundVfx(VfxId.TidalLightOrigin, crystallize.WaveOrigin(false, 0)));
@@ -303,7 +301,7 @@ public sealed class FruP4UsurperAndOracleScenario : ISectionedScenario, IMultipl
         At(FruP4Practice.CrystallizeTime, 121.2f, () => Maelstrom(2));
         At(FruP4Practice.CrystallizeTime, 123.47f, () => TurnToward(usurper, crystallize.WaveOrigin(true, 0)));
         At(FruP4Practice.CrystallizeTime, 123.47f, () => usurper?.Cast(ActionId.Unnamed, animationLock: 1.1f));
-        At(FruP4Practice.CrystallizeTime, 123.87f, () => usurper?.AddStatus(StatusId.UsurperReturn, 51.8f - 34.8f, sourceObject: WaveReturnSource(second: true)));
+        At(FruP4Practice.CrystallizeTime, 123.87f, () => usurper?.AddStatus(StatusId.UsurperReturn, 22f, sourceObject: WaveReturnSource(second: true)));
         At(FruP4Practice.CrystallizeTime, 124.17f, () => MoveFacingTravel(usurper, crystallize.WaveOrigin(true, 0)));
         At(FruP4Practice.CrystallizeTime, 124.67f, () => usurper?.SetRotation(WaveRotation(second: true)));
         At(FruP4Practice.CrystallizeTime, 124.67f, () => world.PlaceGroundVfx(VfxId.TidalLightOrigin, crystallize.WaveOrigin(true, 0)));
@@ -351,16 +349,21 @@ public sealed class FruP4UsurperAndOracleScenario : ISectionedScenario, IMultipl
         At(FruP4Practice.CrystallizeTime, 161.2f, () => usurper?.Cast(ActionId.MornAfahUsurper, animationLock: 6.1f));
         At(FruP4Practice.CrystallizeTime, 161.2f, () => oracle?.Cast(ActionId.MornAfahOracle, animationLock: 6.1f));
         At(FruP4Practice.CrystallizeTime, 168.07f, MornAfah);
-        At(FruP4Practice.WholePhase, 170.23f, () => usurper?.SetTargetable(false));
-        At(FruP4Practice.WholePhase, 170.23f, () => oracle?.SetTargetable(false));
-        At(FruP4Practice.WholePhase, 170.32f, () => usurper?.PlayActionTimeline(TimelineId.UsurperHide));
-        At(FruP4Practice.WholePhase, 170.32f, () => oracle?.PlayActionTimeline(TimelineId.OracleHide));
-        At(FruP4Practice.WholePhase, 173.53f, () => usurper?.SetPosition(new Placement(new Vector3(-5.5f, 0, 0), 0f)));
-        At(FruP4Practice.WholePhase, 173.53f, () => oracle?.SetPosition(new Placement(new Vector3(5.5f, 0, 0), 0f)));
-        At(FruP4Practice.WholePhase, 173.76f, () => usurper?.PlayActionTimeline(ActionTimelineId.WarpEnd));
-        At(FruP4Practice.WholePhase, 173.76f, () => oracle?.PlayActionTimeline(TimelineId.OracleShow));
-        At(FruP4Practice.WholePhase, 175.86f, () => BattleTalk(usurper, 0x36, UsurperBattleTalk));
-        At(FruP4Practice.WholePhase, 178.98f, () => usurper?.Cast(ActionId.UsurperFarewell, animationLock: 1.1f));
+        // The enrage runs its whole bar, and the two go down before it lands.
+        At(FruP4Practice.WholePhase, 170.38f, () => usurper?.Cast(ActionId.AbsoluteZeroEnrage));
+        At(FruP4Practice.WholePhase, 170.38f, () => oracle?.Cast(ActionId.MemorysEndEnrage));
+        At(FruP4Practice.WholePhase, 180.13f, () => usurper?.CancelCast(CastCancelReason.Cancelled));
+        At(FruP4Practice.WholePhase, 180.13f, () => oracle?.CancelCast(CastCancelReason.Cancelled));
+        At(FruP4Practice.WholePhase, 180.13f, () => usurper?.SetTargetable(false));
+        At(FruP4Practice.WholePhase, 180.13f, () => oracle?.SetTargetable(false));
+        At(FruP4Practice.WholePhase, 180.22f, () => usurper?.PlayActionTimeline(TimelineId.UsurperHide));
+        At(FruP4Practice.WholePhase, 180.22f, () => oracle?.PlayActionTimeline(TimelineId.OracleHide));
+        At(FruP4Practice.WholePhase, 183.43f, () => usurper?.SetPosition(new Placement(new Vector3(-5.5f, 0, 0), 0f)));
+        At(FruP4Practice.WholePhase, 183.43f, () => oracle?.SetPosition(new Placement(new Vector3(5.5f, 0, 0), 0f)));
+        At(FruP4Practice.WholePhase, 183.66f, () => usurper?.PlayActionTimeline(ActionTimelineId.WarpEnd));
+        At(FruP4Practice.WholePhase, 183.66f, () => oracle?.PlayActionTimeline(TimelineId.OracleShow));
+        At(FruP4Practice.WholePhase, 185.76f, () => BattleTalk(usurper, 0x36, UsurperBattleTalk));
+        At(FruP4Practice.WholePhase, 188.88f, () => usurper?.Cast(ActionId.UsurperFarewell, animationLock: 1.1f));
 
         world.Events.Advance(Practiced.Start);
     }

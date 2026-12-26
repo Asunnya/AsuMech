@@ -54,8 +54,7 @@ public sealed class FruP1FatebreakerScenario : ISectionedScenario, IMultiplayerR
     private const float Reach = 2f;
     // He stops a little inside it, so a swing is not lost to where his last step ends.
     private const float ClosesTo = Reach - 0.25f;
-    // UNVERIFIED: his own pace was never observed.
-    private const float WalkSpeed = 6f;
+    private const float WalkSpeed = 9f;
     private const float RecentreSeconds = 0.67f;
 
     // He swings every 3.03s while targetable with no cast bar up.
@@ -236,7 +235,8 @@ public sealed class FruP1FatebreakerScenario : ISectionedScenario, IMultiplayerR
         At(P1Practice.FallOfFaith, 131.11f, SpawnTowers);
         At(P1Practice.FallOfFaith, 146.57f, () => BattleTalk(0x2U));
         At(P1Practice.FallOfFaith, 146.77f, () => fatebreaker?.Cast(Actions.BurnishedGloryEnrage));
-        At(P1Practice.FallOfFaith, Clear, () => fatebreaker?.Defeat(corpseFadeDelay: 3f));
+        // Run to end waits for him to be gone before P2 starts, so he fades at once.
+        At(P1Practice.FallOfFaith, Clear, () => fatebreaker?.Defeat(corpseFadeDelay: 0.3f));
 
         world.Events.Advance(Practiced.Start);
     }

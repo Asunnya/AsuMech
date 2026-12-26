@@ -263,8 +263,8 @@
     {
       "actionId": 40206,
       "name": "the House of Light",
-      "start": 107.542,
-      "resolve": 107.542,
+      "start": 107.942,
+      "resolve": 107.942,
       "occurrence": 2
     },
     {
@@ -277,15 +277,22 @@
     {
       "actionId": 40176,
       "name": "\u653B\u6483",
+      "start": 113.576,
+      "resolve": 113.576,
+      "occurrence": 9
+    },
+    {
+      "actionId": 40176,
+      "name": "\u653B\u6483",
       "start": 116.594,
       "resolve": 116.594,
-      "occurrence": 9
+      "occurrence": 10
     },
     {
       "actionId": 40206,
       "name": "the House of Light",
-      "start": 117.594,
-      "resolve": 117.594,
+      "start": 117.911,
+      "resolve": 117.911,
       "occurrence": 3
     },
     {
@@ -298,8 +305,8 @@
     {
       "actionId": 40223,
       "name": "Banish III Divided",
-      "start": 123.012,
-      "resolve": 123.012,
+      "start": 123.445,
+      "resolve": 123.445,
       "occurrence": 1
     },
     {
@@ -314,7 +321,7 @@
       "name": "\u653B\u6483",
       "start": 127.713,
       "resolve": 127.713,
-      "occurrence": 10
+      "occurrence": 11
     },
     {
       "actionId": 40212,
@@ -328,14 +335,14 @@
       "name": "\u653B\u6483",
       "start": 132.728,
       "resolve": 132.728,
-      "occurrence": 11
+      "occurrence": 12
     },
     {
       "actionId": 40176,
       "name": "\u653B\u6483",
       "start": 135.728,
       "resolve": 135.728,
-      "occurrence": 12
+      "occurrence": 13
     },
     {
       "actionId": 40218,
@@ -426,7 +433,7 @@
       "name": "\u653B\u6483",
       "start": 164.954,
       "resolve": 164.954,
-      "occurrence": 13
+      "occurrence": 14
     },
     {
       "actionId": 40189,
@@ -447,14 +454,21 @@
       "name": "\u653B\u6483",
       "start": 172.919,
       "resolve": 172.919,
-      "occurrence": 14
+      "occurrence": 15
     },
     {
       "actionId": 40176,
       "name": "\u653B\u6483",
       "start": 175.951,
       "resolve": 175.951,
-      "occurrence": 15
+      "occurrence": 16
+    },
+    {
+      "actionId": 40175,
+      "name": "",
+      "start": 176.384,
+      "resolve": 176.384,
+      "occurrence": 4
     },
     {
       "actionId": 40224,
@@ -520,13 +534,6 @@
       "occurrence": 3
     },
     {
-      "actionId": 40257,
-      "name": "Hiemal Ray",
-      "start": 231.921,
-      "resolve": 231.921,
-      "occurrence": 1
-    },
-    {
       "actionId": 40262,
       "name": "Sinbound Blizzard III",
       "start": 231.971,
@@ -543,8 +550,15 @@
     {
       "actionId": 40257,
       "name": "Hiemal Ray",
-      "start": 233.854,
-      "resolve": 233.854,
+      "start": 232.287,
+      "resolve": 232.287,
+      "occurrence": 1
+    },
+    {
+      "actionId": 40257,
+      "name": "Hiemal Ray",
+      "start": 234.354,
+      "resolve": 234.354,
       "occurrence": 2
     },
     {
@@ -557,8 +571,8 @@
     {
       "actionId": 40257,
       "name": "Hiemal Ray",
-      "start": 235.937,
-      "resolve": 235.937,
+      "start": 236.37,
+      "resolve": 236.37,
       "occurrence": 3
     },
     {
@@ -592,8 +606,8 @@
     {
       "actionId": 40121,
       "name": "Icecrusher",
-      "start": 251.866,
-      "resolve": 251.866,
+      "start": 252.266,
+      "resolve": 252.266,
       "occurrence": 1
     }
   ],

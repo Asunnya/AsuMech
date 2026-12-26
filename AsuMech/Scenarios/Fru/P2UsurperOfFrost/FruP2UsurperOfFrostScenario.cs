@@ -47,7 +47,7 @@ public sealed class FruP2UsurperOfFrostScenario : ISectionedScenario, IMultiplay
         set => settingsWindow.Overrides.Practice = (P2Practice)value;
     }
 
-    public float BgmSecondsAtStart => Practiced.Start;
+    public float BgmSecondsAtStart => Practiced.Start + (world is { Continued: true } ? ContinuedFrom : 0f);
 
     private readonly FruP2UsurperOfFrostSettingsWindow settingsWindow = new();
     private P2PracticeEntry Practiced => FruP2UsurperOfFrostPractice.Of(settingsWindow.Overrides.Practice);
@@ -57,12 +57,17 @@ public sealed class FruP2UsurperOfFrostScenario : ISectionedScenario, IMultiplay
     private const float Reach = 2f;
     // She stops a little inside it, so a swing is not lost to where her last step ends.
     private const float ClosesTo = Reach - 0.25f;
-    // UNVERIFIED: the pace her walk to the Mirror, Mirror kick was given; her own was never observed.
-    private const float WalkSpeed = 6f;
+    private const float WalkSpeed = 9f;
+    // Fatebreaker falls 1.9s into this phase's clock, and a run carried on from P1 starts 3s after that.
+    private const float ContinuedFrom = 4.94f;
+    // An actor told to show before its model is drawn stays hidden.
+    private const float DrawnAfter = 0.5f;
 
     // She swings every 3.03s while targetable with no cast bar up.
     private const int IceVeilAuraLook = 0xAB;
     private const ushort GaiaDrawsOnTheCrystalsTimeline = 0x1DE6;
+    // The snowstorm and the ice that grows over her are effects of this animation, 20s long. UNVERIFIED that retail sends this row.
+    private const ushort UsurperEncasedTimeline = 0xCA6;
     private const ushort UsurperBoundTimeline = 0xCA7;
 
     private static readonly float[] AutoAttacks =
@@ -114,9 +119,11 @@ public sealed class FruP2UsurperOfFrostScenario : ISectionedScenario, IMultiplay
     // Polled by the multiplayer host; null until Run has rolled it.
     public FruP2UsurperOfFrostState? LastState { get; private set; }
     private SimEnemy? usurper, mirror, gaia, veil;
+    private readonly SimEnemy?[] redMirrors = new SimEnemy?[2];
     private readonly SimEnemy?[] lights = new SimEnemy?[4];
     private readonly SimEnemy?[] darks = new SimEnemy?[4];
     private readonly Dictionary<SimEnemy, SimTether> veilTethers = [];
+    private readonly List<SimTether> channels = [];
     private readonly SimCharacter?[] rayTargets = new SimCharacter?[4];
     private readonly FruPuddles rayPuddles = new(EObjId.HiemalRayPuddle, 4f);
     private PartyRole enmity;
@@ -143,6 +150,7 @@ public sealed class FruP2UsurperOfFrostScenario : ISectionedScenario, IMultiplay
         Array.Clear(lights);
         Array.Clear(darks);
         veilTethers.Clear();
+        channels.Clear();
         Array.Clear(rayTargets);
         rayPuddles.Clear();
         enmity = PartyRole.MainTank;
@@ -156,9 +164,11 @@ public sealed class FruP2UsurperOfFrostScenario : ISectionedScenario, IMultiplay
         centerTower = null;
         strat?.Run(state, world);
 
+        var appearsAt = world.Continued ? ContinuedFrom + DrawnAfter : TargetableAt;
+
         // Between these she closes on whoever holds her. From her dash for Mirror Image to her walk
         // to the Mirror, Mirror kick, and from her dash for Light Rampant on, she keeps her spot.
-        At(4.2f, () => Release(onlyToAPerson: false));
+        At(appearsAt + 0.1f, () => Release(onlyToAPerson: false));
         At(24.6f, Root);
         At(95.47f, WalkToTheKick);
         At(97f, () => Release(onlyToAPerson: true));
@@ -168,8 +178,8 @@ public sealed class FruP2UsurperOfFrostScenario : ISectionedScenario, IMultiplay
 
         // Quadruple Slap.
         At(0f, SpawnUsurperUnseen);
-        At(TargetableAt, () => world.Map.DirectorUpdate(0x80000027U, 0x3, 0x2U, UsurperBattleTalk, usurper?.EntityId ?? 0));
-        At(TargetableAt, Appear);
+        At(appearsAt, () => world.Map.DirectorUpdate(0x80000027U, 0x3, 0x2U, UsurperBattleTalk, usurper?.EntityId ?? 0));
+        At(appearsAt, Appear);
         At(FirstSlapAt, () => usurper?.SetModeAttributeFlags(0xF3));
         At(FirstSlapAt, () => Slap(Actions.QuadrupleSlap, marked: true));
         At(16.2f, () => usurper?.SetModelState(5));
@@ -254,16 +264,19 @@ public sealed class FruP2UsurperOfFrostScenario : ISectionedScenario, IMultiplay
         At(95f, ShowMirrors);
         At(101.19f, () => usurper?.VoiceLine(VoiceLineId.ScytheKick));
         At(101.19f, () => usurper?.Cast(Actions.ScytheKick));
+        At(102.22f, () => usurper?.SetModeAttributeFlags(0xF9));
         At(107.17f, RedMirrorsKick);
         At(107.22f, () => usurper?.CastFromHelper(Actions.ReflectedScytheKick, at: new Placement(mirrorMirror.Blue, 0f)));
-        At(107.54f, () => HouseOfLightFrom(mirrorMirror.Blue));
-        At(107.62f, () => HouseOfLightFrom(usurper?.Position ?? mirrorMirror.BossSpot));
+        At(107.93f, () => HouseOfLightFrom(mirrorMirror.Blue));
+        At(107.93f, () => HouseOfLightFrom(usurper?.Position ?? mirrorMirror.BossSpot));
+        At(108.55f, () => usurper?.SetModeAttributeFlags(0xFC));
         At(109.24f, () => world.Map.AddEffect(MapEffect.MirrorHide, MirrorSlot(mirrorMirror.BlueOctant)));
-        At(117.59f, () => { foreach (var red in mirrorMirror.RedOctants) HouseOfLightFrom(Mirror(red)); });
+        At(117.90f, () => { foreach (var red in mirrorMirror.RedOctants) HouseOfLightFrom(Mirror(red)); });
         At(118.22f, () => usurper?.Cast(mirrorMirror.Pairs ? ActionId.BanishPairsCast : ActionId.BanishSpreadCast, animationLock: 3.1f));
         At(118.22f, () => usurper?.VoiceLine(VoiceLineId.Banish));
         At(119.27f, () => { foreach (var red in mirrorMirror.RedOctants) world.Map.AddEffect(MapEffect.MirrorHide, MirrorSlot(red)); });
-        At(123.01f, BanishFromHer);
+        At(119.27f, DespawnRedMirrors);
+        At(123.44f, BanishFromHer);
 
         // Light Rampant.
         At(124.84f, SpawnForLightRampant);
@@ -308,15 +321,18 @@ public sealed class FruP2UsurperOfFrostScenario : ISectionedScenario, IMultiplay
         At(165.07f, () => usurper?.Cast(ActionId.HouseOfLightCast, animationLock: 3.1f));
         At(170.79f, HouseOfLightOnEveryone);
 
+        At(176.37f, () => usurper?.Cast(ActionId.Unnamed, animationLock: 1.1f));
+
         // Ice Veil.
         At(177.26f, SpawnForIceVeil);
+        At(177.52f, () => usurper?.TurnTo(0f));
         At(177.64f, () => BattleTalk(0x10, UsurperBattleTalk, usurper));
         At(AbsoluteZeroAt, () => usurper?.Cast(ActionId.AbsoluteZero, animationLock: 2.1f));
         At(185.19f, () => BattleTalk(0x11, RyneBattleTalk, usurper));
         At(189.23f, () => usurper?.SetTargetable(false));
         At(190.12f, () => usurper?.CastFromHelper(Actions.AbsoluteZero, at: new Placement(Vector3.Zero, 0f)));
-        // UNVERIFIED what model state 7 shows: retail sends it as she is encased.
         At(191.91f, () => usurper?.SetModelState(7));
+        At(191.91f, () => usurper?.PlayActionTimeline(UsurperEncasedTimeline));
         At(191.91f, () => gaia?.SetModelState(4));
         At(192.1f, () => BattleTalk(0x12, RyneBattleTalk, usurper));
         At(192.45f, () => usurper?.CastFromHelper(Actions.SwellingFrost, at: new Placement(Vector3.Zero, 0f)));
@@ -326,7 +342,7 @@ public sealed class FruP2UsurperOfFrostScenario : ISectionedScenario, IMultiplay
         At(205.36f, () => usurper?.AddStatus(StatusId.IceVeilAura, stacks: IceVeilAuraLook, overrideStacks: true));
         At(205.54f, () => BattleTalk(0x15, GaiaBattleTalk, gaia));
         At(CrystalsSpawnAt, SpawnCrystals);
-        At(212.89f, () => world.Tether(gaia, veil, TetherId.GaiaToVeil));
+        At(212.89f, () => Channel(gaia, veil, TetherId.GaiaToVeil));
         At(212.93f, () => BattleTalk(0x16, GaiaBattleTalk, gaia));
         At(213.05f, () => gaia?.PlayActionTimeline(GaiaDrawsOnTheCrystalsTimeline));
         At(213.8f, () => gaia?.SetModelState(5));
@@ -350,7 +366,7 @@ public sealed class FruP2UsurperOfFrostScenario : ISectionedScenario, IMultiplay
             if (iceVeil is not null) At(iceVeil.LightFallsAt(l), () => LightFalls(l));
         }
         At(LastLightFallsAt, DarknessChannelsIntoTheVeil);
-        At(251.74f, () => gaia?.SetModelState(0));
+        At(252.17f, () => gaia?.SetModelState(0));
         At(IcecrusherAt, Icecrusher);
         At(254.24f, () => gaia?.SetModelState(0x21));
         At(254.26f, () => world.Map.AddEffect(MapEffect.IceVeilArenaHide, MapEffect.IceVeilArena));
@@ -360,8 +376,8 @@ public sealed class FruP2UsurperOfFrostScenario : ISectionedScenario, IMultiplay
         At(254.36f, DespawnCrystals);
         At(VeilFallsAt, VeilFalls);
 
-
         world.Events.Advance(Practiced.Start);
+        if (world.Continued) world.Events.Advance(ContinuedFrom);
     }
 
     // Counted from the clock, which Run has already moved to the practice's start.
@@ -446,7 +462,7 @@ public sealed class FruP2UsurperOfFrostScenario : ISectionedScenario, IMultiplay
     private void WalkToTheKick()
     {
         var spot = mirrorMirror.BossSpot;
-        usurper?.MoveTo(spot, finalRotation: new Placement(spot, 0f).Face(Vector3.Zero).Rotation);
+        usurper?.MoveTo(spot, WalkSpeed, finalRotation: new Placement(spot, 0f).Face(Vector3.Zero).Rotation);
     }
 
     private void AutoAttack()
@@ -646,16 +662,33 @@ public sealed class FruP2UsurperOfFrostScenario : ISectionedScenario, IMultiplay
     private void ShowMirrors()
     {
         world.Map.AddEffect(MapEffect.MirrorBlue, MirrorSlot(mirrorMirror.BlueOctant));
-        foreach (var red in mirrorMirror.RedOctants) world.Map.AddEffect(MapEffect.MirrorRed, MirrorSlot(red));
+        for (var i = 0; i < redMirrors.Length; i++)
+        {
+            var red = mirrorMirror.RedOctants[i];
+            world.Map.AddEffect(MapEffect.MirrorRed, MirrorSlot(red));
+            redMirrors[i] = SpawnRedMirror(red);
+        }
+    }
+
+    // The mirror itself is scenery in its MapEffect slot; the BNpc only casts. UNVERIFIED that retail
+    // lists it: it is listed here so its cast bar times the move to the mirrors.
+    private SimEnemy? SpawnRedMirror(int octant) => world.SpawnEnemy(new EnemySpawnConfig(
+        BNpcBaseId: BNpcBaseId.RedMirror,
+        NameId: BNpcNameId.RedMirror,
+        Level: Level,
+        EnemyList: EnemyListMode.Always,
+        Placement: new Placement(Mirror(octant), 0f).Face(Vector3.Zero)));
+
+    private void DespawnRedMirrors()
+    {
+        foreach (var red in redMirrors) red?.Despawn();
+        Array.Clear(redMirrors);
     }
 
     private void RedMirrorsKick()
     {
-        foreach (var red in mirrorMirror.RedOctants)
-        {
-            world.Map.AddEffect(MapEffect.MirrorRedKicking, MirrorSlot(red));
-            usurper?.CastFromHelper(Actions.ReflectedScytheKickCast, at: new Placement(Mirror(red), 0f).Face(Vector3.Zero));
-        }
+        foreach (var red in mirrorMirror.RedOctants) world.Map.AddEffect(MapEffect.MirrorRedKicking, MirrorSlot(red));
+        foreach (var red in redMirrors) red?.Cast(Actions.ReflectedScytheKickCast);
     }
 
     // On the four nearest the source.
@@ -988,12 +1021,25 @@ public sealed class FruP2UsurperOfFrostScenario : ISectionedScenario, IMultiplay
         if (veil is null || Living(lights).Any()) return;
         foreach (var tether in veilTethers.Values) tether.Despawn();
         veilTethers.Clear();
-        var living = Living(darks).ToList();
-        for (var i = 0; i < living.Count; i++)
-            world.Tether(living[i], i % 2 == 0 ? living[(i + 1) % living.Count] : gaia, TetherId.DarknessChannel);
+        var (northeast, southeast, southwest, northwest) = (darks[0], darks[1], darks[2], darks[3]);
+        Channel(northeast, southeast, TetherId.DarknessChannel);
+        Channel(southeast, gaia, TetherId.DarknessChannel);
+        Channel(northwest, southwest, TetherId.DarknessChannel);
+        Channel(southwest, gaia, TetherId.DarknessChannel);
         GaiaYells(18313, "My power surges!");
         veil.RemoveStatus(StatusId.Invincibility);
         veil.AddStatus(StatusId.VulnerabilityDown);
+    }
+
+    private void Channel(SimEnemy? from, SimEnemy? to, ushort tetherId)
+    {
+        if (from is not null && to is not null) channels.Add(world.Tether(from, to, tetherId));
+    }
+
+    private void ReleaseTheChannels()
+    {
+        foreach (var channel in channels) channel.Despawn();
+        channels.Clear();
     }
 
     private void GaiaYells(uint yellRow, string english)
@@ -1008,6 +1054,8 @@ public sealed class FruP2UsurperOfFrostScenario : ISectionedScenario, IMultiplay
     private void Icecrusher()
     {
         if (!VeilBreakable) return;
+        ReleaseTheChannels();
+        gaia?.VoiceLine(VoiceLineId.GaiaIcecrusher);
         gaia?.Cast(ActionId.Icecrusher, veil, animationLock: 2.1f);
         veil?.SetHpFraction(0.25f);
     }
@@ -1022,7 +1070,8 @@ public sealed class FruP2UsurperOfFrostScenario : ISectionedScenario, IMultiplay
     {
         if (!VeilBreakable || veil is null) return;
         veil.SetHpFraction(0f);
-        veil.Defeat(corpseFadeDelay: 8f);
+        // Its break is scenery, and Run to end waits for the actor to be gone before P3 starts.
+        veil.Defeat(corpseFadeDelay: 0f);
         world.Announce("The Eternal Ice Fragment is saved.");
     }
 

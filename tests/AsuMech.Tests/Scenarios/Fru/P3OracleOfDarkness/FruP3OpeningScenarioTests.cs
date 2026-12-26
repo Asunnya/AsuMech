@@ -13,6 +13,9 @@ public class FruP3OpeningScenarioTests
     private const byte GaiaModelState = 0x21;
     private const string UsurperBoundTimeline = "0xCA7";
     private const string UsurperLeavingTimeline = "0x11E5";
+    private const string UsurperJunctionTimeline = "0xCA8";
+    private const string GaiaJunctionTimeline = "0x11DE";
+    private const string OracleJunctionTimeline = "0x11D3";
     private const string PlayActionTimeline = "0x197";
 
     private sealed record Seen(bool There, bool Targetable, byte ModelState);
@@ -20,6 +23,7 @@ public class FruP3OpeningScenarioTests
     private static readonly float[] Moments = [5f, 12.38f, 24.8f, 25f, 25.9f, 26.15f, 30.6f, 31f, 34.8f, 35.1f];
     private static Dictionary<float, Seen>? usurper;
     private static Dictionary<float, Seen>? gaia;
+    private static Dictionary<float, Seen>? oracle;
     private static Dictionary<float, (uint Lowest, uint Highest, bool Full)>? health;
     private static List<Dictionary<string, string>> rows = [];
     private static ScenarioRun? run;
@@ -29,6 +33,7 @@ public class FruP3OpeningScenarioTests
         if (run is not null) return;
         usurper = [];
         gaia = [];
+        oracle = [];
         health = [];
         run = ScenarioRun.Execute(typeof(FruP3OracleOfDarknessScenario), 0, 1, new ScenarioRunOptions
         {
@@ -42,6 +47,7 @@ public class FruP3OpeningScenarioTests
                     if (!p.Crossed(at)) continue;
                     usurper[at] = Look(p, BNpcBaseId.UsurperP2);
                     gaia[at] = Look(p, BNpcBaseId.GaiaIntermission);
+                    oracle[at] = Look(p, BNpcBaseId.OracleP3);
                     var party = Enum.GetValues<PartyRole>().Select(p.Member).OfType<SimCharacter>().ToList();
                     health[at] = (party.Min(m => m.Health), party.Max(m => m.Health), party.All(m => m.Health == m.MaxHealth));
                 }
@@ -131,14 +137,27 @@ public class FruP3OpeningScenarioTests
     }
 
     [Test]
-    public void GaiaLeavesBeforeTheUsurper()
+    public void GaiaLeavesWithTheUsurper()
     {
         Play();
         Assert.Multiple(() =>
         {
-            Assert.That(gaia![24.8f].There, Is.True);
-            Assert.That(gaia[25f].There, Is.False);
-            Assert.That(usurper![25f].There, Is.True);
+            Assert.That(gaia![25.9f].There, Is.True);
+            Assert.That(gaia[26.15f].There, Is.False);
+        });
+    }
+
+    [Test]
+    public void TheJunctionScenePlaysOnAllThreeAtOnce()
+    {
+        Play();
+        Assert.Multiple(() =>
+        {
+            foreach (var timeline in new[] { UsurperJunctionTimeline, GaiaJunctionTimeline, OracleJunctionTimeline })
+                Assert.That(TimelinePlayed(timeline), Is.EqualTo(new[] { 10.33f }).Within(0.1f), timeline);
+            Assert.That(oracle![25.9f].There, Is.True);
+            Assert.That(oracle[25.9f].Targetable, Is.False);
+            Assert.That(oracle[30.6f].Targetable, Is.True);
         });
     }
 

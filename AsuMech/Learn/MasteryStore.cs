@@ -10,8 +10,9 @@ public sealed class MasteryStore(IDictionary<string, int> hits, Action save)
 {
     public const int HitsToMaster = 3;
 
+    // The lesson files name steps by these ids, so the PC's number format must not reach them.
     public static string StepId(LessonStepKey key)
-        => key.Time is { } t ? $"{key.Cls}@{t:0.##}" : $"{key.Cls}@{key.From:0.##}-{key.To:0.##}";
+        => key.Time is { } t ? FormattableString.Invariant($"{key.Cls}@{t:0.##}") : FormattableString.Invariant($"{key.Cls}@{key.From:0.##}-{key.To:0.##}");
 
     public static string Id(Lesson lesson, PartyRole role, LessonStepKey key) => $"{lesson.Scenario}|{lesson.Strat}|{role}|{StepId(key)}";
 

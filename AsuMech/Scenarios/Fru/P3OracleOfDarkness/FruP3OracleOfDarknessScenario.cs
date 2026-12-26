@@ -44,7 +44,7 @@ public sealed class FruP3OracleOfDarknessScenario : ISectionedScenario, IMultipl
     }
 
     // Her music starts just before the Veil falls.
-    public float BgmSecondsAtStart => Practiced.Start + 0.9f;
+    public float BgmSecondsAtStart => Practiced.Start + 0.9f + (world is { Continued: true } ? ContinuedFrom : 0f);
 
     private readonly FruP3OracleOfDarknessSettingsWindow settingsWindow = new();
     private FruP3PracticeEntry Practiced => FruP3OracleOfDarknessPractice.Of(settingsWindow.Overrides.Practice);
@@ -61,9 +61,17 @@ public sealed class FruP3OracleOfDarknessScenario : ISectionedScenario, IMultipl
     private const ushort UsurperBoundTimeline = 0xCA7;
     private const float DrawnAfter = 0.5f;
     private const ushort UsurperLeavingTimeline = 0x11E5;
+    // One scene over the three of them, 15s long and started together: the Usurper reaches out and the
+    // purple burst goes off as Junction hits, Gaia fades, and the Oracle steps out of the portal where
+    // she stood. UNVERIFIED that these are the rows retail sends: matched by length and by when Gaia
+    // and the Oracle hide and show.
+    private const float JunctionSceneAt = 10.33f;
+    private const ushort UsurperJunctionTimeline = 0xCA8;
+    private const ushort GaiaJunctionTimeline = 0x11DE;
+    private const ushort OracleJunctionTimeline = 0x11D3;
     private const byte GaiaModelState = 0x21;
-    // A run carried on from P2 starts this long after P2 ended, which is this phase's time 0.
-    private const float GapAfterTheIceVeilFalls = 1f;
+    // The Ice Veil falls at this phase's time 0, and a run carried on from P2 starts this long after that.
+    private const float ContinuedFrom = 2.72f;
 
     private static readonly float[] AutoAttacks = [96.21f, 104.24f, 112.28f, 115.32f, 120.37f, 128.41f, 135.48f, 164.69f, 172.74f];
 
@@ -124,24 +132,25 @@ public sealed class FruP3OracleOfDarknessScenario : ISectionedScenario, IMultipl
         foreach (var swing in AutoAttacks) At(swing, AutoAttack);
 
         // The Oracle of Darkness takes the stage.
+        var drawnAt = (world.Continued ? ContinuedFrom : 0f) + DrawnAfter;
         At(0f, SpawnUsurperAndGaia);
+        At(0f, SpawnOracleUnseen);
         At(0f, () => world.Map.AddEffect(MapEffect.StageShow, MapEffect.IceVeilBreaking));
         // Retail poses the two P2 leaves standing. Here they have only just spawned: a pose given in
         // the spawn itself does not show, and one sent before the model is drawn is lost.
-        At(DrawnAfter, () => gaia?.SetModelState(GaiaModelState));
-        At(DrawnAfter, () => usurper?.SetModelState(UsurperBoundModelState));
-        At(DrawnAfter + 0.09f, () => usurper?.PlayActionTimeline(UsurperBoundTimeline));
+        At(drawnAt, () => gaia?.SetModelState(GaiaModelState));
+        At(drawnAt, () => usurper?.SetModelState(UsurperBoundModelState));
+        At(drawnAt + 0.09f, () => usurper?.PlayActionTimeline(UsurperBoundTimeline));
         At(2.25f, () => BattleTalk(0x17, GaiaBattleTalk, gaia));
         At(5.14f, () => world.Map.AddEffect(MapEffect.StageHide, MapEffect.IceVeilBreaking));
         At(8.29f, () => BattleTalk(0x18, UsurperBattleTalk, usurper));
+        At(JunctionSceneAt, PlayTheJunctionScene);
         At(12.32f, () => usurper?.SetModelState(0));
         At(12.42f, () => usurper?.CastFromHelper(Actions.Junction, at: new Placement(Vector3.Zero, 0f)));
         At(15.31f, () => BattleTalk(0x19, GaiaBattleTalk, gaia));
-        At(23.35f, SpawnOracleUnseen);
         At(23.35f, () => BattleTalk(0x1A, BNpcNameId.Oracle, oracle));
         At(24.45f, () => usurper?.PlayActionTimeline(UsurperLeavingTimeline));
-        At(24.88f, GaiaLeaves);
-        At(26.02f, UsurperLeaves);
+        At(26.02f, UsurperAndGaiaLeave);
         At(26.64f, TheStageTurnsToTheOracles);
         At(26.68f, OracleAppears);
         At(HellsJudgmentAt, () => oracle?.Cast(Actions.HellsJudgment));
@@ -244,7 +253,7 @@ public sealed class FruP3OracleOfDarknessScenario : ISectionedScenario, IMultipl
         At(FruP3OracleOfDarknessPractice.RunEnd(state.Practice) - HandOverSeconds, () => { });
 
         world.Events.Advance(Practiced.Start);
-        if (world.Continued) world.Events.Advance(GapAfterTheIceVeilFalls);
+        if (world.Continued) world.Events.Advance(ContinuedFrom);
     }
 
     private void At(float time, Action action)
@@ -352,19 +361,22 @@ public sealed class FruP3OracleOfDarknessScenario : ISectionedScenario, IMultipl
         NameId: BNpcNameId.Oracle,
         Level: Level,
         Visibility: SpawnVisibility.HiddenUntilShown,
-        EnemyList: EnemyListMode.Always,
+        EnemyList: EnemyListMode.Manual,
         Placement: new Placement(OracleEntrance, MathF.PI),
         LayoutId: LayoutId.OracleP3,
         Appearance: Appearance.Oracle)));
 
-    private void GaiaLeaves()
+    private void PlayTheJunctionScene()
+    {
+        usurper?.PlayActionTimeline(UsurperJunctionTimeline);
+        gaia?.PlayActionTimeline(GaiaJunctionTimeline);
+        oracle?.PlayActionTimeline(OracleJunctionTimeline);
+    }
+
+    private void UsurperAndGaiaLeave()
     {
         gaia?.Despawn();
         gaia = null;
-    }
-
-    private void UsurperLeaves()
-    {
         usurper?.Despawn();
         usurper = null;
     }
@@ -393,7 +405,7 @@ public sealed class FruP3OracleOfDarknessScenario : ISectionedScenario, IMultipl
     {
         if (oracle is not { } boss) return;
         boss.SetTargetable(true);
-        boss.PlayActionTimeline(ActionTimelineId.WarpEnd);
+        boss.SetVisibleInEnemyList(true);
     }
 
     // -- Ultimate Relativity --

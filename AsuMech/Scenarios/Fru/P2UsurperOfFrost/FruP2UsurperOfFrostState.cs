@@ -263,7 +263,7 @@ public sealed class FruP2UsurperOfFrostState
         public const float CrystalsTetheredAt = 215.09f;
         public const float EndlessIceAgeAt = 216.05f;
         public const float LightTethersAt = 227.05f;
-        public const float IcecrusherAt = 251.86f;
+        public const float IcecrusherAt = 252.26f;
         // Retail's falls as Endless Ice Age's bar ends; a second sooner here, so the cast is cut.
         public const float VeilFallsAt = 255.16f;
         public const float LightRadius = 15f;
@@ -271,7 +271,7 @@ public sealed class FruP2UsurperOfFrostState
 
         public static readonly float[] StormAt = [222.08f, 225.53f, 228.81f, 232.12f, 235.42f, 238.72f];
         public static readonly float[] BlizzardAt = [221.19f, 226.58f, 231.96f, 237.38f, 242.67f, 247.98f];
-        public static readonly float[] HiemalRayAt = [231.91f, 233.84f, 235.93f];
+        public static readonly float[] HiemalRayAt = [232.28f, 234.34f, 236.36f];
         private static readonly float[] FallTimes = [235.81f, 236.44f, 238.68f, 240.63f];
 
         // Light i stands on cardinal i clockwise from north; dark i on the intercard after it.

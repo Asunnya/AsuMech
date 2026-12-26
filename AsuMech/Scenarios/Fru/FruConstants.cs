@@ -78,7 +78,7 @@ public static class FruConstants
         public const uint MirrorRedKicking = 0x08000001;
         public const uint MirrorHide = 0x00080004;
 
-        // UNVERIFIED what it draws: switched as the Usurper is encased for the Ice Veil.
+        // The white blizzard around the arena while the Ice Veil stands.
         public const byte IceVeilArena = 24;
         public const uint IceVeilArenaShow = 0x00020001;
         public const uint IceVeilArenaHide = 0x00080004;
@@ -133,6 +133,7 @@ public static class FruConstants
         public const uint HaloOfLevin = 17822;
         public const uint UsurperP2 = 17823;
         public const uint FrozenMirror = 17824;
+        public const uint RedMirror = 17825;
         public const uint HolyLight = 17826;
         public const uint OracleP3 = 17831;
         public const uint SorrowsHourglassP3 = 17832;
@@ -180,6 +181,7 @@ public static class FruConstants
         public const uint UsurperAndOracle = 13700;
         public const uint HolyLight = 9318;
         public const uint FrozenMirror = 13554;
+        public const uint RedMirror = 9317;
         public const uint FragmentOfFate = 13559;
         public const uint Pandora = 13561;
         public const uint CrystalOfLight = 13555;
@@ -342,6 +344,7 @@ public static class FruConstants
         // -- Intermission --
         public const uint AbsoluteZero = 40224;
         public const uint AbsoluteZeroHit = 40333;
+        public const uint AbsoluteZeroEnrage = 40245;
         public const uint SwellingFrost = 40225;
         public const uint HiemalStorm = 40256;
         public const uint HiemalRay = 40257;
@@ -356,6 +359,7 @@ public static class FruConstants
         public const uint OracleAttack = 40264;
         public const uint MemorysEnd = 40300;
         public const uint MemorysEndHit = 40335;
+        public const uint MemorysEndEnrage = 40305;
         public const uint UltimateRelativity = 40266;
         public const uint Return = 40267;
         public const uint ReturnIV = 40268;
@@ -581,6 +585,7 @@ public static class FruConstants
         public const uint SpellInWaitingRefrain = 8205572;
         public const uint ShockwavePulsar = 8205574;
         public const uint AkhMorn = 8205529;
+        public const uint GaiaIcecrusher = 8205558;
     }
 
     // The duty director's EventId, which retail's director-bound EObjs carry.

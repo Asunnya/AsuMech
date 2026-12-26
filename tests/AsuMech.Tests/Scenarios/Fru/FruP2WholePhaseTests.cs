@@ -42,6 +42,22 @@ public class FruP2WholePhaseTests
             Is.EqualTo(8.4f).Within(0.5f));
 
     [Test]
+    public void TheUsurperTurnsSouthForAbsoluteZero()
+    {
+        var cast = Phase.Rows.Single(r => r.Kind == "cast" && r.Id == ActionId.AbsoluteZero);
+        Assert.That(float.Parse(cast.Raw["rot"], System.Globalization.CultureInfo.InvariantCulture), Is.EqualTo(0f).Within(0.01f));
+    }
+
+    [Test]
+    public void TheUsurperChangesStanceAroundHerMirrorMirrorKick()
+    {
+        // 0x31 sets the mode attribute flags.
+        var stances = Phase.Rows.Where(r => r.Kind == "ac" && r.Raw["id"] == "0x31" && r.At is > 95f and < 115f).ToList();
+        Assert.That(stances.Select(r => r.Raw["p"].Split(',')[0]), Is.EqualTo(new[] { "0xF9", "0xFC" }));
+        Assert.That(stances.Select(r => r.At), Is.EqualTo(new[] { 102.22f, 108.55f }).Within(0.1f));
+    }
+
+    [Test]
     public void OneUsurperPlaysThePhaseThrough()
         => Assert.That(Phase.Rows.Count(r => r.Kind == "spawn" && r.Id == BNpcBaseId.UsurperP2), Is.EqualTo(1));
 

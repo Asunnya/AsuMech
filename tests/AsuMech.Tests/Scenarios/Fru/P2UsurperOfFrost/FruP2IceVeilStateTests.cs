@@ -14,7 +14,7 @@ public class FruP2IceVeilStateTests
             var times = Enumerable.Range(0, 4).Select(state.LightFallsAt).ToList();
             Assert.That(times.Distinct().Count(), Is.EqualTo(4));
             Assert.That(times.Max(), Is.EqualTo(FruP2UsurperOfFrostState.IceVeilRolls.LastLightFallsAt));
-            Assert.That(times.Min(), Is.GreaterThan(FruP2UsurperOfFrostState.IceVeilRolls.HiemalRayAt[^1] - 0.2f));
+            Assert.That(times.Min(), Is.GreaterThan(FruP2UsurperOfFrostState.IceVeilRolls.HiemalRayAt[^1] - 0.6f));
         }
     }
 

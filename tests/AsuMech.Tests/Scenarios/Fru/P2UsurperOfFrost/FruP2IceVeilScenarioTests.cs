@@ -14,9 +14,9 @@ namespace AsuMech.Tests;
 //         3.3y behind them on the intercards.
 //   222.08 Hiemal Storm from each Crystal of Light at its nearest: MT N, OT E, M2 S, M1 W at 17y,
 //         4y aside, swapping sides each wave.
-//   227.05 the lights tether those four; Hiemal Ray on them at 231.91, 233.84, 235.93, each leaving an
+//   227.05 the lights tether those four; Hiemal Ray on them at 232.28, 234.34, 236.36, each leaving an
 //         ice puddle 0.53s later; after the second the four walk in to 7y from the centre.
-//   235.81-240.63 the lights fall; 251.86 Icecrusher; 255.16 the Ice Veil falls before Endless Ice Age.
+//   235.81-240.63 the lights fall; 252.26 Icecrusher; 255.16 the Ice Veil falls before Endless Ice Age.
 public class FruP2IceVeilScenarioTests
 {
     [Test]
@@ -45,7 +45,7 @@ public class FruP2IceVeilScenarioTests
             Overrides = o => TabIceVeil(o),
             Probe = p =>
             {
-                if (p.Crossed(IceVeilStarts + 59.5f))
+                if (p.Crossed(IceVeilStarts + 59.9f))
                     puddles = p.World.Children.OfType<SimEventObject>().Count(e => e.IsActive && e.EObjRowId == EObjId.HiemalRayPuddle);
             },
         });

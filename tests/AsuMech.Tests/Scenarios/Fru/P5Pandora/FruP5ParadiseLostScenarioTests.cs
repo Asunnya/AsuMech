@@ -33,6 +33,19 @@ public class FruP5ParadiseLostScenarioTests
     }
 
     [Test]
+    public void TheClosingLineComesWhileSheStillStands()
+    {
+        IReadOnlyList<Dictionary<string, string>> rows = [];
+        ScenarioRun.Execute(typeof(FruP5PandoraScenario), 0, 1, new ScenarioRunOptions
+        {
+            Overrides = o => TabParadiseLost(o),
+            Finished = fake => rows = fake.Timeline.Rows.ToList(),
+        });
+        var line = rows.Single(r => r["kind"] == "director" && r["detail"].StartsWith("values=0x33,"));
+        Assert.That(Time(line), Is.EqualTo(267.73f).Within(0.1f));
+    }
+
+    [Test]
     public void PandoraLivesThroughTheWholeCast()
     {
         var alive = new Dictionary<float, bool>();

@@ -6,7 +6,7 @@ namespace AsuMech.Tests;
 
 //     9.85  Materialization, the Oracle at 17.46, Darklit Dragonsong at 33.56, Hallowed Wings at 52.76.
 //    70.36  Akh Morn, Morn Afah at 78.51, Crystallize Time from 88.57, the second Morn Afah at 161.20.
-//   170.32  the two fade, are back side by side at 173.76, and the Usurper's farewell is at 178.98.
+//   170.38  the enrage. 180.22  the two fade, are back side by side at 183.66, and the Usurper's farewell is at 188.88.
 public class FruP4UsurperAndOracleScenarioTests
 {
     private const string ActionTimeline = "0x197";
@@ -107,7 +107,7 @@ public class FruP4UsurperAndOracleScenarioTests
     [TestCase(0x8u, 46.56f)]
     [TestCase(0x9u, 52.46f)]
     [TestCase(0x35u, 70.26f)]
-    [TestCase(0x36u, 175.86f)]
+    [TestCase(0x36u, 185.76f)]
     public void EachLineIsSpokenWhenRetailsIs(uint line, float at)
     {
         var said = WholePhase.Rows
@@ -117,6 +117,36 @@ public class FruP4UsurperAndOracleScenarioTests
         Assert.That(said[0], Is.EqualTo(at).Within(0.05f));
     }
 
+    [TestCase(ActionId.AbsoluteZeroEnrage)]
+    [TestCase(ActionId.MemorysEndEnrage)]
+    public void TheEnrageRunsItsWholeBarAndNeverLands(uint enrage)
+    {
+        var bar = WholePhase.Rows.Single(r => Row(r, "cast", enrage));
+        var fade = WholePhase.Rows.Last(r => r["kind"] == "ac" && r["id"] == ActionTimeline && r["actor"] == bar["actor"]
+            && r["p"].Split(',')[0] is var played && (played == $"0x{TimelineId.UsurperHide:X}" || played == $"0x{TimelineId.OracleHide:X}"));
+        Assert.Multiple(() =>
+        {
+            Assert.That(At(bar), Is.EqualTo(170.38f).Within(0.05f));
+            Assert.That(At(fade) - At(bar), Is.GreaterThan(9.7f));
+            Assert.That(WholePhase.Rows.Any(r => Row(r, "ability", enrage)), Is.False, "it landed");
+        });
+    }
+
+    [Test]
+    public void HerReturnForTheFirstWaveRunsOutFiveSecondsBeforeTheSecond()
+    {
+        var returns = WholePhase.Rows.Where(r => Row(r, "status_gain", StatusId.UsurperReturn)).ToList();
+        Assert.Multiple(() =>
+        {
+            Assert.That(returns.Select(At), Is.EqualTo(new[] { 117.87f, 123.87f }).Within(0.05f));
+            Assert.That(returns.Select(r => r["detail"].Split(' ')[0]), Is.EqualTo(new[] { "dur=23.0", "dur=22.0" }));
+        });
+    }
+
+    [Test]
+    public void TheEnrageIsLeftOutOfTheCrystallizeTimeTab()
+        => Assert.That(Play(FruP4Practice.CrystallizeTime).Rows.Any(r => Row(r, "cast", ActionId.AbsoluteZeroEnrage, ActionId.MemorysEndEnrage)), Is.False);
+
     [Test]
     public void TheTwoFadeThenReturnSideBySideForTheFarewell()
     {
@@ -125,8 +155,8 @@ public class FruP4UsurperAndOracleScenarioTests
         var farewell = WholePhase.Rows.Single(r => Row(r, "ability", ActionId.UsurperFarewell));
         Assert.Multiple(() =>
         {
-            Assert.That(At(hide), Is.EqualTo(170.32f).Within(0.05f));
-            Assert.That(At(farewell), Is.EqualTo(178.98f).Within(0.05f));
+            Assert.That(At(hide), Is.EqualTo(180.22f).Within(0.05f));
+            Assert.That(At(farewell), Is.EqualTo(188.88f).Within(0.05f));
             Assert.That(Cell(farewell, "x"), Is.EqualTo(94.5f).Within(0.05f));
             Assert.That(Cell(farewell, "z"), Is.EqualTo(100f).Within(0.05f));
         });

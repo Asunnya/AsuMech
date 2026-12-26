@@ -608,7 +608,7 @@ public sealed class FruP2UsurperOfFrostAi : IScenarioAi<FruP2UsurperOfFrostState
             ai.Move(79.17f, () => ByRole(_ => RayStack()), arrivalTime: 82.17f);
             ai.Move(81.77f, () => ByRole(_ => RayStack()), arrivalTime: 83.07f);
             ai.Move(95.17f, () => ByRole(KickBait), jitter: 0f, arrivalTime: 100.67f);
-            ai.Move(108.47f, () => ByRole(RedMirrorBait), jitter: 0f, arrivalTime: 114.17f);
+            ai.Move(108.07f, () => ByRole(RedMirrorBait), jitter: 0f, arrivalTime: 112.17f);
             ai.Move(118.47f, () => ByRole(BanishSpot), arrivalTime: 122.37f);
             if (straightFromDiamondDust) ai.Move(IceEnd + 0.3f, () => ByRole(_ => RayStack()));
         }
