@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Numerics;
+using AsuMech.Core.Game;
 using AsuMech.Core.SimObjects;
 using static AsuMech.Scenarios.Ucob.UcobConstants;
 
@@ -12,6 +13,8 @@ namespace AsuMech.Scenarios.Ucob;
 public sealed class UcobTempestWing
 {
     private const int Holders = 2;
+    // Each holder's blast follows the hit, the second a moment after the first.
+    private static readonly float[] BlastsAfter = [1.16f, 1.29f];
 
     private readonly List<SimTether> tethers = [];
     private SimWorld? world;
@@ -26,12 +29,18 @@ public sealed class UcobTempestWing
 
     public void Tick() => Follow();
 
-    // The players holding a tether as it goes off, in the order they took it.
-    public IReadOnlyList<SimCharacter> Release()
+    // Bahamut hits everyone holding one, then each of them goes off around whoever stands close.
+    public void GoOff(SimWorld on, SimEnemy? boss)
     {
         var holders = tethers.Select(t => t.A).OfType<SimCharacter>().Where(m => m.IsAlive()).ToList();
         Clear();
-        return holders;
+        if (holders.Count == 0) return;
+        boss?.Cast(UcobActions.TempestWing(holders));
+        foreach (var (holder, after) in holders.Zip(BlastsAfter))
+            on.Events.Add(after, () =>
+            {
+                if (holder.IsAlive()) boss?.CastFromHelper(UcobActions.TempestWingBlast, holder, at: new Placement(holder.Position, 0f));
+            });
     }
 
     public void Clear()

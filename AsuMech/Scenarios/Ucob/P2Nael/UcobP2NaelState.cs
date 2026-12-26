@@ -7,7 +7,12 @@ using AsuMech.Core.Game.Party;
 namespace AsuMech.Scenarios.Ucob.P2Nael;
 
 // Push: the party kills her phase off after Ravensbeak and she leaves. NoPush: the divebombs follow.
-public enum NaelPush { Push, NoPush }
+// DivebombsOnly: NoPush from just before that Ravensbeak.
+public enum NaelPush { Push, NoPush, DivebombsOnly }
+
+// Where the three divebombs are baited. FixedMarkers: markers A, B and C in turn, moved only where the
+// dragons make one unsafe.
+public enum DivebombBaits { StratsOwn, FixedMarkers, ReadTheDragons }
 
 public sealed class UcobP2NaelState
 {
@@ -59,6 +64,8 @@ public sealed class UcobP2NaelState
     public const int FireTethers = 4;
     // The second fire is taken alone; the rest are shared by the whole party.
     public const int FireTakenAlone = 1;
+    public const int DragonCount = 5;
+    public const int DragonBearings = 8;
     public const int Divebombs = 3;
     public const int DivebombSpreadCount = 4;
 
@@ -76,6 +83,8 @@ public sealed class UcobP2NaelState
     public IReadOnlyList<int> DragonSlots { get; }
 
     public NaelPush Push { get; }
+    public bool HasDivebombs => Push != NaelPush.Push;
+    public DivebombBaits DivebombBaits { get; }
     public NaelQuote DivebombQuote { get; }
     public IReadOnlyList<PartyRole> DivebombTargets { get; }
     // Slots each divebomb sends, from north clockwise: the first two, the third, the last two.
@@ -102,10 +111,11 @@ public sealed class UcobP2NaelState
             }).ToList();
         BeamTargets = overrides.BeamTargets ?? Enumerable.Range(0, 3).Select(_ => rng.NextObj(roles)).ToList();
         RavenDiveTarget = overrides.RavenDiveTarget ?? rng.NextObj(roles);
-        var rolledSlots = rng.Shuffle(Enumerable.Range(0, 8)).Take(5).ToList();
+        var rolledSlots = PickDragons(rng.Shuffle(Enumerable.Range(0, DragonBearings)), overrides.DragonPicks);
         DragonSlots = overrides.DragonSlots ?? rolledSlots;
 
         Push = overrides.Push;
+        DivebombBaits = overrides.DivebombBaits;
         var rolledQuote = rng.NextObj(DivebombQuoteChoices);
         DivebombQuote = overrides.DivebombQuote is { } quote ? DivebombQuoteChoices[quote] : rolledQuote;
         DivebombTargets = RollDivebombs(rng, overrides.DivebombPicks);
@@ -119,7 +129,7 @@ public sealed class UcobP2NaelState
     private UcobP2NaelState(IReadOnlyList<NaelQuote> quotes, IReadOnlyList<PartyRole> fireTargets, IReadOnlyList<IReadOnlyList<PartyRole>> thunderTargets,
         IReadOnlyList<IReadOnlyList<PartyRole>> doomTargets, IReadOnlyList<IReadOnlyList<PartyRole>> wingsTargets, PartyRole ravenDiveTarget,
         IReadOnlyList<int> dragonSlots, NaelPush push, NaelQuote divebombQuote, IReadOnlyList<PartyRole> divebombTargets,
-        IReadOnlyList<PartyRole> divebombSpreads, PartyRole divebombStackTarget)
+        IReadOnlyList<PartyRole> divebombSpreads, PartyRole divebombStackTarget, DivebombBaits divebombBaits)
     {
         Quotes = quotes;
         FireTargets = fireTargets;
@@ -134,27 +144,35 @@ public sealed class UcobP2NaelState
         DiveDragons = DiveOrder(dragonSlots);
         DivebombSpreads = divebombSpreads;
         DivebombStackTarget = divebombStackTarget;
+        DivebombBaits = divebombBaits;
         MeteorOrder = IceOrder = BeamTargets = [];
     }
 
     // quotes: each an index into its own pair; divebombQuote: into DivebombQuoteChoices.
     public static UcobP2NaelState? FromNetworkReplay(int[]? quotes, PartyRole[]? fireTargets, PartyRole[]?[]? thunderTargets, PartyRole[]?[]? doomTargets,
         PartyRole[]?[]? wingsTargets, PartyRole ravenDiveTarget, int[]? dragonSlots, NaelPush push, int divebombQuote, PartyRole[]? divebombTargets,
-        PartyRole[]? divebombSpreads, PartyRole divebombStackTarget)
+        PartyRole[]? divebombSpreads, PartyRole divebombStackTarget, DivebombBaits divebombBaits)
     {
         if (quotes is null || quotes.Length != QuoteChoices.Length || quotes.Any(q => q is not (0 or 1)) || divebombQuote is not (0 or 1)) return null;
         if (fireTargets is not { Length: FireTethers } || !fireTargets.All(Enum.IsDefined)) return null;
         if (!AreSets(thunderTargets, ThunderCounts, distinct: true) || !AreSets(doomTargets, DoomCounts, distinct: true) || !AreSets(wingsTargets, WingsCounts, distinct: false)) return null;
-        if (dragonSlots is not { Length: 5 } || dragonSlots.Distinct().Count() != 5 || dragonSlots.Any(s => s is < 0 or > 7)) return null;
-        if (!Enum.IsDefined(push) || !Enum.IsDefined(ravenDiveTarget) || !Enum.IsDefined(divebombStackTarget)) return null;
+        if (dragonSlots is not { Length: DragonCount } || dragonSlots.Distinct().Count() != DragonCount || dragonSlots.Any(s => s is < 0 or > 7)) return null;
+        if (!Enum.IsDefined(push) || !Enum.IsDefined(ravenDiveTarget) || !Enum.IsDefined(divebombStackTarget) || !Enum.IsDefined(divebombBaits)) return null;
         if (!UcobReplay.AreDistinct(divebombTargets, Divebombs) || !UcobReplay.AreDistinct(divebombSpreads, DivebombSpreadCount)) return null;
         return new(quotes.Select((q, i) => QuoteChoices[i][q]).ToList(), fireTargets, thunderTargets!, doomTargets!, wingsTargets!, ravenDiveTarget, dragonSlots,
-            push, DivebombQuoteChoices[divebombQuote], divebombTargets!, divebombSpreads!, divebombStackTarget);
+            push, DivebombQuoteChoices[divebombQuote], divebombTargets!, divebombSpreads!, divebombStackTarget, divebombBaits);
     }
 
     private static bool AreSets(PartyRole[]?[]? sets, int[] counts, bool distinct)
         => sets is not null && sets.Length == counts.Length && sets.Zip(counts).All(s =>
             distinct ? UcobReplay.AreDistinct(s.First, s.Second) : s.First is { } roles && roles.Length == s.Second && roles.All(Enum.IsDefined));
+
+    // The picked bearings keep a dragon and the roll fills the rest; which dragon stands where stays rolled.
+    private static List<int> PickDragons(IReadOnlyList<int> rolled, bool[] picks)
+    {
+        var there = rolled.OrderByDescending(slot => picks[slot]).Take(DragonCount).ToHashSet();
+        return rolled.Where(there.Contains).ToList();
+    }
 
     private static IReadOnlyList<IReadOnlyList<int>> DiveOrder(IReadOnlyList<int> dragonSlots)
     {

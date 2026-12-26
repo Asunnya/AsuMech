@@ -29,6 +29,7 @@ public sealed class UcobZone : IZone
     private const float ArenaBeatAt = 1f;
     private SimEventObject? p5Arena;
     private SimEventObject? dalamudSword;
+    private SimEventObject? deathWall;
 
     // The sword of Dalamud standing in the arena centre, which sinks over each Heavensfall.
     public static SimEventObject? DalamudSword => Instance.dalamudSword;
@@ -56,14 +57,17 @@ public sealed class UcobZone : IZone
     // TODO: Spotted issue with rendering, arena appears dependent on inn the sim starts in
     public void Run(SimWorld world)
     {
-        var deathWall = SpawnArenaEObj(world, UcobConstants.ArenaLayoutId.DeathWall, 0x6BF5D1, 1);
+        deathWall = SpawnArenaEObj(world, UcobConstants.ArenaLayoutId.DeathWall, 0x6BF5D1, 1);
         p5Arena = SpawnArenaEObj(world, UcobConstants.ArenaLayoutId.P5Arena, 0x6D0597, 1);
         SpawnArenaEObj(world, UcobConstants.ArenaLayoutId.Piece1, 0x6D0616, 1);
         SpawnArenaEObj(world, UcobConstants.ArenaLayoutId.Piece2, 0x6B6DD9, 4);
         SpawnArenaEObj(world, UcobConstants.ArenaLayoutId.Piece3, 0x6B6DBB, 1);
         dalamudSword = SpawnArenaEObj(world, UcobConstants.ArenaLayoutId.Piece4, 0x6B6CB2, 1);
-        world.Events.Add(ArenaBeatAt, () => deathWall?.PlayBeat(4, 0x8));
+        RaiseTheDeathWall(world);
     }
+
+    // Again for a drill whose window dropped the zone's own beat.
+    public static void RaiseTheDeathWall(SimWorld world) => world.Events.Add(ArenaBeatAt, () => Instance.deathWall?.PlayBeat(4, 0x8));
 
     private static SimEventObject? SpawnArenaEObj(SimWorld world, uint layoutId, uint gimmickId, ushort timelineState)
         => world.SpawnEventObject(new EventObjectSpawnConfig

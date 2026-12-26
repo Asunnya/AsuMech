@@ -94,7 +94,7 @@ public sealed class UcobP3FellruinScenario : IMultiplayerReplayable
         world.Events.Add(QuoteMoves[0], () => ResolveNaelMove(state.Quote.First));
         world.Events.Add(AethericProfusion, () => twintania?.Cast(Actions.AethericProfusion));
         world.Events.Add(QuoteMoves[1], () => ResolveNaelMove(state.Quote.Second));
-        world.Events.Add(TempestWing, ResolveTempestWing);
+        world.Events.Add(TempestWing, () => tempestWing.GoOff(world, bahamut));
         world.Events.Add(NaelLeaves, () => nael?.PlayActionTimeline(TimelineId.TrioLeave));
         world.Events.Add(Gigaflare, () =>
         {
@@ -188,15 +188,6 @@ public sealed class UcobP3FellruinScenario : IMultiplayerReplayable
     }
 
     private void TetherTempestWing() => tempestWing.Start(world, bahamut);
-
-    private void ResolveTempestWing()
-    {
-        foreach (var holder in tempestWing.Release())
-        {
-            bahamut?.Cast(ActionId.TempestWing, holder);
-            bahamut?.CastFromHelper(Actions.TempestWingSplash, holder, holder.Placement());
-        }
-    }
 
     private void GeminiLandOnTheirTargets()
     {
