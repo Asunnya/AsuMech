@@ -17,7 +17,7 @@
         "cls": "UcobP2NaelAi",
         "from": 0.3,
         "to": 128.31001,
-        "line": 122
+        "line": 130
       },
       "title": "Stack north of Nael and answer her quote",
       "cue": "Nael's quote",
@@ -29,7 +29,7 @@
       "key": {
         "cls": "UcobP2NaelAi",
         "time": 20,
-        "line": 70
+        "line": 78
       },
       "title": "After Dalamud Dive hits you",
       "tolerance": 1.5,
@@ -40,7 +40,7 @@
         "cls": "UcobP2NaelAi",
         "from": 48.27,
         "to": 121.32,
-        "line": 114
+        "line": 122
       },
       "title": "Rotate clockwise off the wing puddles",
       "cue": "Wings of Salvation drops under a player",
@@ -52,7 +52,7 @@
       "key": {
         "cls": "UcobP2NaelAi",
         "time": 57.8,
-        "line": 106
+        "line": 114
       },
       "title": "Back north, second fire goes out",
       "cue": "The first rotation ends",
@@ -64,7 +64,7 @@
       "key": {
         "cls": "UcobP2NaelAi",
         "time": 75.91,
-        "line": 105
+        "line": 113
       },
       "title": "After Lunar Dynamo resolves",
       "tolerance": 1.5,
@@ -74,7 +74,7 @@
       "key": {
         "cls": "UcobP2NaelAi",
         "time": 106.22,
-        "line": 97
+        "line": 105
       },
       "title": "Regroup after Raven Dive",
       "cue": "Nael dives onto the Raven Dive target",
@@ -86,7 +86,7 @@
       "key": {
         "cls": "UcobP2NaelAi",
         "time": 112.67,
-        "line": 104
+        "line": 112
       },
       "title": "Last clockwise rotation",
       "cue": "The fourth Fireball goes off",

@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Numerics;
 using System.Runtime.CompilerServices;
+using AsuMech.Core.Game;
 using AsuMech.Core.Game.Ai;
 using AsuMech.Core.Game.Party;
 using AsuMech.Core.SimObjects;
@@ -66,6 +67,13 @@ public class UcobP2NaelAi : IScenarioAi<UcobP2NaelState>
         Array.Clear(sentTo);
         Array.Clear(arrivesAt);
         ai = new AiManager(world);
+        if (state.Push == NaelPush.DivebombsOnly)
+        {
+            nael = Scenario.DivebombsNaelSpot;
+            ai.Move(Scenario.DivebombsStart + After, () => Formation(), jitter: 0f, sprint: true);
+            BaitTheDivebombs(ai);
+            return;
+        }
         var times = new SortedSet<float> { 0.3f, Scenario.Heavensfall + 0.2f, Scenario.ThermionicBurstCasts[0] + Scenario.ThermionicBurstCastSeconds + After };
         ai.Move(Scenario.DalamudDive + After, () => { nael = WhereItStands(MainTank) ?? nael; return Formation(); }, jitter: 0f, sprint: true);
         times.Add(Scenario.DalamudDive + 0.15f);
@@ -121,7 +129,7 @@ public class UcobP2NaelAi : IScenarioAi<UcobP2NaelState>
         foreach (var at in times)
             ai.Move(at, () => Formation(at), jitter: 0f, sprint: true);
 
-        if (state.Push == NaelPush.NoPush) BaitTheDivebombs(ai);
+        if (state.HasDivebombs) BaitTheDivebombs(ai);
     }
 
     private const float BaitRadius = 21f;
@@ -135,6 +143,8 @@ public class UcobP2NaelAi : IScenarioAi<UcobP2NaelState>
     private const float SpreadOutRadius = 7f;
     private const float TankDiveRadius = 12f;
     private const float PathClearance = 1.5f;
+    private const float SpreadClearance = 0.5f;
+    private const float LongestDashBetweenTheQuoteMoves = 20.5f;
     private const float HalfSlot = 22.5f;
     private const float MeetTheLastBaitRadius = 6f;
     private static readonly float[] SingleDragonOffsets = [35f, -35f, 25f, -25f, 50f, -50f, 15f, -15f, 60f, -60f, 70f, -70f, 80f, -80f];
@@ -161,11 +171,13 @@ public class UcobP2NaelAi : IScenarioAi<UcobP2NaelState>
         ai.Move(Scenario.DivebombLocks[1] + RegroupBeforeTheQuote, OutForTheFirstQuoteMove, jitter: 0f, sprint: true);
         ai.Move(Scenario.DivebombLocks[1] + Scenario.CauterizeCastSeconds + After, InForTheSecondQuoteMove, jitter: 0f, sprint: true);
         ai.Move(Scenario.DivebombQuoteSecondMove(state.DivebombQuote) + After, () => AiMove.Create(Cluster(Vector2.Zero, everyone.Where(r => r != OffTank))).NaturalOrder(), jitter: 0f, sprint: true);
-        ai.Move(OffTankWalksBackOnceTheLastDragonHasDived, () => AiMove.Create(Cluster(Vector2.Zero, everyone)).NaturalOrder(), jitter: 0f, sprint: true);
+        ai.Move(OffTankWalksBack, () => AiMove.Create(Cluster(Vector2.Zero, everyone)).NaturalOrder(), jitter: 0f, sprint: true);
     }
 
-    private float OffTankWalksBackOnceTheLastDragonHasDived
-        => MathF.Max(Scenario.DivebombQuoteSecondMove(state.DivebombQuote), Scenario.DivebombLocks[^1] + Scenario.CauterizeCastSeconds) + After;
+    private float OffTankWalksBack => After + (Bait(2) == OffTank ? Scenario.DivebombQuoteSecondMove(state.DivebombQuote) : NaelAndTheLastDragonHaveDived);
+
+    private float NaelAndTheLastDragonHaveDived
+        => MathF.Max(Scenario.DivebombQuoteSecondMove(state.DivebombQuote), Scenario.DivebombLocks[^1] + Scenario.CauterizeCastSeconds);
 
     private PartyRole Bait(int dive) => state.DivebombTargets[dive];
 
@@ -176,27 +188,57 @@ public class UcobP2NaelAi : IScenarioAi<UcobP2NaelState>
         return AiMove.Create(spots).NaturalOrder();
     }
 
+    protected virtual bool BaitsOnTheMarkers => true;
+
+    private static readonly Vector2[] MarkerBaits = new[] { WaymarkSlot.A, WaymarkSlot.B, WaymarkSlot.C }
+        .Select(slot => UcobConstants.AetherWaymarks.First(w => w.Slot == slot).Offset)
+        .Select(at => Vector2.Normalize(new Vector2(at.X, at.Z)) * BaitRadius)
+        .ToArray();
+
     private void PlanTheBaitRoutes()
     {
         var dives = state.DiveDragons;
-        baitSpots[0] = Compass(MidwayClockwise(dives[0][0], dives[0][1])) * BaitRadius;
-        stagingSpots[0] = Compass(CompassDegrees(baitSpots[0]) + FirstStagingSwing) * StagingRadius;
-        sideSteps[0] = baitSpots[0];
-        var betweenTheLastDragons = Compass(MidwayClockwise(dives[2][0], dives[2][1])) * BaitRadius;
-        var pastTheLastDragon = Compass(dives[2][1] * 45f + HalfSlot) * BaitRadius;
-        var best = SecondBaitRoute(betweenTheLastDragons);
-        if (best.Score < PathClearance && SecondBaitRoute(pastTheLastDragon) is var past && past.Score > best.Score) best = past;
-        (baitSpots[1], stagingSpots[1], sideSteps[1], baitSpots[2]) = (best.Second.Bait, best.Second.Staging, best.Second.SideStep, best.ThirdBait);
+        var nextToTheFirst = Compass(MidwayClockwise(dives[0][0], dives[0][1])) * BaitRadius;
+        var nextToTheSecond = SingleDragonOffsets.Select(offset => Compass(dives[1][0] * 45f + offset) * BaitRadius).ToArray();
+        Vector2[] nextToTheLast = [Compass(MidwayClockwise(dives[2][0], dives[2][1])) * BaitRadius, Compass(dives[2][1] * 45f + HalfSlot) * BaitRadius];
+        var onTheMarkers = state.DivebombBaits == DivebombBaits.StratsOwn ? BaitsOnTheMarkers : state.DivebombBaits == DivebombBaits.FixedMarkers;
+        if (onTheMarkers)
+        {
+            var (a, b, c) = (MarkerBaits[0], MarkerBaits[1], MarkerBaits[2]);
+            (Vector2 First, Vector2[] Seconds, Vector2[] Thirds)[] fewestMovedFirst =
+            [
+                (a, [b], [c]),
+                (a, [b], nextToTheLast), (a, nextToTheSecond, [c]), (nextToTheFirst, [b], [c]),
+                (a, nextToTheSecond, nextToTheLast), (nextToTheFirst, [b], nextToTheLast), (nextToTheFirst, nextToTheSecond, [c]),
+            ];
+            if (fewestMovedFirst.Any(plan => SettleOn(plan.First, plan.Seconds, plan.Thirds) >= PathClearance && MiddleAndSpreadStaySafe())) return;
+        }
+        SettleOn(nextToTheFirst, nextToTheSecond, nextToTheLast);
     }
 
-    private (float Score, BaitRoute Second, Vector2 ThirdBait) SecondBaitRoute(Vector2 thirdBait)
+    private bool MiddleAndSpreadStaySafe()
+        => new[] { 0, 2 }.All(dive => OutsideLines(LinesOf(state.DiveDragons[dive], baitSpots[dive]), Vector2.Zero, Vector2.Zero) - CentreClusterRadius >= PathClearance)
+           && SpreadAndTankDiveBearings().Score >= SpreadClearance;
+
+    private float SettleOn(Vector2 first, IReadOnlyList<Vector2> seconds, IReadOnlyList<Vector2> thirds)
+    {
+        baitSpots[0] = first;
+        stagingSpots[0] = Compass(CompassDegrees(first) + FirstStagingSwing) * StagingRadius;
+        sideSteps[0] = first;
+        var best = SecondBaitRoute(seconds, thirds[0]);
+        foreach (var third in thirds.Skip(1))
+            if (best.Score < PathClearance && SecondBaitRoute(seconds, third) is var other && other.Score > best.Score) best = other;
+        (baitSpots[1], stagingSpots[1], sideSteps[1], baitSpots[2]) = (best.Second.Bait, best.Second.Staging, best.Second.SideStep, best.ThirdBait);
+        return best.Score;
+    }
+
+    private (float Score, BaitRoute Second, Vector2 ThirdBait) SecondBaitRoute(IReadOnlyList<Vector2> secondBaits, Vector2 thirdBait)
     {
         var dives = state.DiveDragons;
         var firstLines = LinesOf(dives[0], baitSpots[0]);
         var best = (Score: float.MinValue, Second: default(BaitRoute), ThirdBait: thirdBait);
-        foreach (var offset in SingleDragonOffsets)
+        foreach (var secondBait in secondBaits)
         {
-            var secondBait = Compass(dives[1][0] * 45f + offset) * BaitRadius;
             var second = BestRoute(secondBait, firstLines, [stagingSpots[0], baitSpots[0]]);
             var secondLines = LinesOf(dives[1], secondBait);
             var hard = MathF.Min(OutsideLines(firstLines, secondBait, secondBait), OutsideLines(secondLines, Vector2.Zero, Vector2.Zero) - CentreClusterRadius);
@@ -264,7 +306,7 @@ public class UcobP2NaelAi : IScenarioAi<UcobP2NaelState>
 
     private ISwapStep OutForTheFirstQuoteMove()
     {
-        var (spread, tank) = SpreadAndTankDiveBearings();
+        var (_, spread, tank) = SpreadAndTankDiveBearings();
         var spots = Cluster(Vector2.Zero, Enum.GetValues<PartyRole>().Where(r => r != OffTank));
         spots[(int)OffTank] = Compass(tank) * TankDiveRadius;
         if (state.DivebombQuote.First == NaelMove.MeteorStream)
@@ -283,30 +325,36 @@ public class UcobP2NaelAi : IScenarioAi<UcobP2NaelState>
         return AiMove.Create(spots).NaturalOrder();
     }
 
-    private (float Spread, float Tank) SpreadAndTankDiveBearings()
+    private (float Score, float Spread, float Tank) SpreadAndTankDiveBearings()
     {
         var puddles = new[] { stagingSpots[0], baitSpots[0], stagingSpots[1], sideSteps[1] };
         var secondLines = LinesOf(state.DiveDragons[1], baitSpots[1]);
         var thirdLines = LinesOf(state.DiveDragons[2], baitSpots[2]);
         var best = (Score: float.MinValue, Spread: 0f, Tank: 0f);
         foreach (var spread in new[] { 0f, 45f, 22.5f, 67.5f })
-            for (var k = 0; k < 4; k++)
+            foreach (var tank in TankDiveBearings(spread))
             {
-                var tank = spread + 45f + 90f * k;
                 var tankSpot = Compass(tank) * TankDiveRadius;
                 var spreads = Enumerable.Range(0, 4).Select(i => Compass(spread + 90f * i) * SpreadOutRadius).ToList();
                 var score = new[]
                 {
-                    AwayFromPuddles(puddles, Vector2.Zero, tankSpot),
+                    AwayFromPuddles(puddles, Bait(2) == OffTank ? baitSpots[2] : Vector2.Zero, tankSpot),
                     OutsideLines(secondLines, tankSpot, tankSpot),
                     OutsideLines(thirdLines, tankSpot, tankSpot),
-                    Walk(baitSpots[2], Vector2.Zero).Min(at => Vector2.Distance(at, tankSpot)) - State.DalamudDiveRadius,
+                    Bait(2) == OffTank
+                        ? LongestDashBetweenTheQuoteMoves - Vector2.Distance(baitSpots[2], tankSpot)
+                        : Walk(baitSpots[2], Vector2.Zero).Min(at => Vector2.Distance(at, tankSpot)) - State.DalamudDiveRadius,
                     spreads.Min(at => MathF.Min(AwayFromPuddles(puddles, Vector2.Zero, at), OutsideLines(secondLines, at, at))),
                 }.Min();
                 if (score > best.Score) best = (score, spread, tank);
             }
-        return (best.Spread, best.Tank);
+        return best;
     }
+
+    private IEnumerable<float> TankDiveBearings(float spread)
+        => Bait(2) == OffTank && state.DivebombQuote.Second == NaelMove.DalamudDive
+            ? Enumerable.Range(0, 24).Select(i => 15f * i)
+            : Enumerable.Range(0, 4).Select(k => spread + 45f + 90f * k);
 
     private static float MidwayClockwise(int firstSlot, int secondSlot) => (firstSlot + secondSlot) * 45f / 2f;
 

@@ -286,6 +286,88 @@ public class UcobP2NaelScenarioTests
             .ShouldKillNoOneElse();
 
     [Test]
+    public void EveryStratClearsEveryDragonLayoutHoweverItBaits([Values(0, 1)] int strat, [Values(DivebombBaits.FixedMarkers, DivebombBaits.ReadTheDragons)] DivebombBaits baits,
+        [Range(0, 55)] int layout)
+        => Negative<UcobP2NaelScenario>(PhysRangedDps, strat)
+            .Overrides<UcobP2NaelStateOverrides>(o =>
+            {
+                o.Push = NaelPush.DivebombsOnly;
+                o.DivebombBaits = baits;
+                o.DragonSlots = EveryDragonLayout[layout];
+                o.DivebombQuote = layout % 2;
+            })
+            .Seed(layout)
+            .ShouldKillNoOneElse();
+
+    [TestCase(0, DivebombBaits.StratsOwn, true)]
+    [TestCase(0, DivebombBaits.ReadTheDragons, false)]
+    [TestCase(1, DivebombBaits.StratsOwn, false)]
+    [TestCase(1, DivebombBaits.FixedMarkers, true)]
+    public void TheFirstRaidplanStratBaitsOnMarkersABAndCWhereThatIsSafe(int strat, DivebombBaits baits, bool onTheMarkers)
+    {
+        var markers = new[] { AetherWaymarks[0], AetherWaymarks[1], AetherWaymarks[2] }.Select(w => Bearing(w.Offset)).ToArray();
+        var allThree = 0;
+        for (var layout = 0; layout < EveryDragonLayout.Length; layout++)
+        {
+            var off = new List<float>();
+            ScenarioRun.Execute(typeof(UcobP2NaelScenario), strat, layout, new ScenarioRunOptions
+            {
+                PlayerRole = PhysRangedDps,
+                WriteArtifactsOnFailure = false,
+                StopAt = UcobP2NaelScenario.DivebombLocks[2] + 0.1f,
+                Overrides = o =>
+                {
+                    var overrides = (UcobP2NaelStateOverrides)o;
+                    overrides.Push = NaelPush.DivebombsOnly;
+                    overrides.DivebombBaits = baits;
+                    overrides.DragonSlots = EveryDragonLayout[layout];
+                    (overrides.DivebombPicks[0], overrides.DivebombPicks[1], overrides.DivebombPicks[2]) = (MeleeDpsA, MeleeDpsB, RegenHealer);
+                },
+                Probe = p =>
+                {
+                    PartyRole[] baiters = [MeleeDpsA, MeleeDpsB, RegenHealer];
+                    for (var i = 0; i < baiters.Length; i++)
+                        if (p.Crossed(UcobP2NaelScenario.DivebombLocks[i] - 0.05f))
+                            off.Add(MathF.Abs(MathF.IEEERemainder(Bearing(p.Member(baiters[i])!.Position) - markers[i], 360f)));
+                },
+            });
+            if (off.Count == 3 && off.All(o => o < 3f)) allThree++;
+        }
+        TestContext.Out.WriteLine($"all three on their markers in {allThree} of {EveryDragonLayout.Length} layouts");
+        if (onTheMarkers) Assert.That(allThree, Is.GreaterThan(5));
+        else Assert.That(allThree, Is.LessThan(5));
+    }
+
+    private static float Bearing(Vector3 at) => MathF.Atan2(at.X, -at.Z) * 180f / MathF.PI;
+
+    [Test]
+    public void DivebombsOnlyStartsBeforeRavensbeakWithNaelAndHerDragonsThere([Values(0, 1)] int strat)
+    {
+        float? starts = null;
+        var dragons = 0;
+        bool? naelTargetable = null;
+        var run = ScenarioRun.Execute(typeof(UcobP2NaelScenario), strat, 3, new ScenarioRunOptions
+        {
+            Overrides = o => ((UcobP2NaelStateOverrides)o).Push = NaelPush.DivebombsOnly,
+            Probe = p =>
+            {
+                starts ??= p.Time;
+                if (!p.Crossed(UcobP2NaelScenario.RavensbeakCast - 0.5f)) return;
+                var enemies = p.World.Children.OfType<SimEnemy>().Where(e => e.IsActive).ToList();
+                dragons = enemies.Count(e => e.BNpcBaseId is >= BNpcBaseId.Firehorn and <= BNpcBaseId.FangOfLight);
+                naelTargetable = enemies.FirstOrDefault(e => e.BNpcBaseId == BNpcBaseId.NaelDeusDarnus)?.Targetable;
+            },
+        });
+        Assert.That(run.Passed, run.ToString);
+        Assert.That(starts, Is.EqualTo(UcobP2NaelScenario.DivebombsStart).Within(0.1f));
+        Assert.That(dragons, Is.EqualTo(5));
+        Assert.That(naelTargetable, Is.True);
+        var rows = ((FakeBattleCharas)Natives.BattleCharas).Timeline.Rows;
+        Assert.That(rows.Any(r => r["id"] == ActionId.Heavensfall.ToString()), Is.False);
+        Assert.That(rows.Count(r => r["kind"] == "ability" && r["id"] == ActionId.Ravensbeak.ToString()), Is.EqualTo(2));
+    }
+
+    [Test]
     public void WithoutThePushTheDragonsDiveAndNaelComesBackForTheTank()
     {
         int? dragonsAfter = null;
@@ -423,6 +505,20 @@ public class UcobP2NaelScenarioTests
                 o.DivebombQuote = quote;
             })
             .Seed(dive * 2 + quote + (int)tank * 6)
+            .ShouldKillNoOneElse();
+
+    // It then has to be away from the party for her dive and out of that divebomb's path after it.
+    [Test]
+    public void TheOffTankCanBaitTheLastDivebombJustBeforeNaelDivesOnIt([Range(0, 55)] int layout)
+        => Negative<UcobP2NaelScenario>(PhysRangedDps)
+            .Overrides<UcobP2NaelStateOverrides>(o =>
+            {
+                o.Push = NaelPush.DivebombsOnly;
+                o.DragonSlots = EveryDragonLayout[layout];
+                o.DivebombPicks[2] = OffTank;
+                o.DivebombQuote = 0;
+            })
+            .Seed(layout)
             .ShouldKillNoOneElse();
 
     [Test]

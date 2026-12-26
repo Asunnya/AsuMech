@@ -21,6 +21,7 @@ public class UcobP2NaelReplayStateTests
         Assert.Multiple(() =>
         {
             Assert.That(state?.Quotes[1], Is.EqualTo(UcobP2NaelState.QuoteChoices[1][1]));
+            Assert.That(Rebuild(push: NaelPush.DivebombsOnly, baits: DivebombBaits.ReadTheDragons) is { Push: NaelPush.DivebombsOnly, DivebombBaits: DivebombBaits.ReadTheDragons });
             Assert.That(state?.DiveDragons, Is.EqualTo(new[] { new[] { 0, 2 }, [3], [5, 7] }));
         });
     }
@@ -34,11 +35,13 @@ public class UcobP2NaelReplayStateTests
             Assert.That(Rebuild(thunders: [Thunders[0], [MainTank, MainTank], Thunders[2], Thunders[3]]), Is.Null, "one player with both Thunders");
             Assert.That(Rebuild(dragons: [0, 2, 3, 5, 5]), Is.Null, "two dragons on a spot");
             Assert.That(Rebuild(dragons: [0, 2, 3, 5, 8]), Is.Null, "a ninth spot");
-            Assert.That(Rebuild(push: (NaelPush)2), Is.Null, "neither a push nor none");
+            Assert.That(Rebuild(baits: (DivebombBaits)3), Is.Null, "a bait setting there is none of");
+            Assert.That(Rebuild(push: (NaelPush)3), Is.Null, "neither a push nor none");
         });
     }
 
-    private static UcobP2NaelState? Rebuild(int[]? quotes = null, PartyRole[][]? thunders = null, int[]? dragons = null, NaelPush push = NaelPush.NoPush)
+    private static UcobP2NaelState? Rebuild(int[]? quotes = null, PartyRole[][]? thunders = null, int[]? dragons = null, NaelPush push = NaelPush.NoPush,
+        DivebombBaits baits = DivebombBaits.StratsOwn)
         => UcobP2NaelState.FromNetworkReplay(quotes ?? [0, 1, 0], Fires, thunders ?? Thunders, Dooms, Wings, MainTank, dragons ?? [7, 0, 3, 2, 5], push, 1,
-            [MainTank, OffTank, CasterDps], FourDps, MainTank);
+            [MainTank, OffTank, CasterDps], FourDps, MainTank, baits);
 }

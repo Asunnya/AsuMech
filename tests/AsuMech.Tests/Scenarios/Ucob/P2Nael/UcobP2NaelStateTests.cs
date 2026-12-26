@@ -101,6 +101,31 @@ public class UcobP2NaelStateTests
     }
 
     [Test]
+    public void PickedDragonsStandThereAndNoOtherRollMoves([Range(0, 29)] int seed)
+    {
+        var overrides = new UcobP2NaelStateOverrides { DivebombBaits = DivebombBaits.ReadTheDragons };
+        overrides.DragonPicks[2] = overrides.DragonPicks[5] = overrides.DragonPicks[6] = true;
+        var (free, pinned) = (new UcobP2NaelState(new Rng(seed)), new UcobP2NaelState(new Rng(seed), overrides));
+        Assert.Multiple(() =>
+        {
+            Assert.That(pinned.DragonSlots, Has.Count.EqualTo(5).And.Unique);
+            Assert.That(pinned.DragonSlots, Is.SupersetOf(new[] { 2, 5, 6 }));
+            Assert.That(pinned.DivebombTargets, Is.EqualTo(free.DivebombTargets));
+            Assert.That(pinned.DivebombQuote, Is.EqualTo(free.DivebombQuote));
+            Assert.That(pinned.DivebombSpreads, Is.EqualTo(free.DivebombSpreads));
+            Assert.That(pinned.DivebombStackTarget, Is.EqualTo(free.DivebombStackTarget));
+        });
+    }
+
+    [Test]
+    public void FivePickedDragonsAreExactlyThose()
+    {
+        var overrides = new UcobP2NaelStateOverrides();
+        foreach (var slot in new[] { 0, 1, 3, 4, 7 }) overrides.DragonPicks[slot] = true;
+        Assert.That(new UcobP2NaelState(new Rng(5), overrides).DragonSlots, Is.EquivalentTo(new[] { 0, 1, 3, 4, 7 }));
+    }
+
+    [Test]
     public void NaelIsPushedUnlessToldOtherwise()
     {
         Assert.That(new UcobP2NaelState(new Rng(3)).Push, Is.EqualTo(NaelPush.Push));

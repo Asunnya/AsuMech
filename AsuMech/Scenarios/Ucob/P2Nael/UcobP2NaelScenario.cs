@@ -38,6 +38,7 @@ public sealed class UcobP2NaelScenario : ISectionedScenario, IMultiplayerReplaya
     [
         new("Push (clear)", "Heavensfall to Ravensbeak; the party kills Nael's phase and she leaves."),
         new("No push (divebombs)", "Heavensfall to Ravensbeak, then the three divebombs and the Fleeting light quote."),
+        new("Divebombs only", "The same end, starting just before that Ravensbeak."),
     ];
 
     public int SelectedSection
@@ -45,6 +46,8 @@ public sealed class UcobP2NaelScenario : ISectionedScenario, IMultiplayerReplaya
         get => (int)settingsWindow.Overrides.Push;
         set => settingsWindow.Overrides.Push = (NaelPush)value;
     }
+
+    public float BgmSecondsAtStart => settingsWindow.Overrides.Push == NaelPush.DivebombsOnly ? DivebombsStart : 0f;
 
     public const float Heavensfall = 8.41f;
     // The centre sword's steps down through the opener, each an (old, new) timeline pair.
@@ -97,6 +100,11 @@ public sealed class UcobP2NaelScenario : ISectionedScenario, IMultiplayerReplaya
     public const float HypernovaPuddleHurts = 3.2f;
     public const float HypernovaPuddleLasts = 11.7f;
 
+    // After the last Iceball.
+    public const float DivebombsStart = 126.4f;
+    // Where she stands as they start.
+    public static readonly Vector2 DivebombsNaelSpot = new(0f, -4f);
+
     // The fourth quote and the first marker come 5.2s after Ravensbeak lands; a dragon locks its line as
     // it starts its cast.
     public const float DivebombQuoteAt = 139.61f;
@@ -116,6 +124,7 @@ public sealed class UcobP2NaelScenario : ISectionedScenario, IMultiplayerReplaya
 
     // Checked just before the status itself runs out and is gone.
     private const float DoomCheckLead = 0.05f;
+    private const float SwordAttaches = 1f;
     private const float EffectCarrierLinger = 3f;
     // Meteor Streams and Chain Lightning splashes; the zone's pool casts everything else.
     private const int HelperPoolSize = 8;
@@ -134,6 +143,7 @@ public sealed class UcobP2NaelScenario : ISectionedScenario, IMultiplayerReplaya
     private readonly List<(Vector2 At, SimEventObject? EObj, float Until)> cleanses = [];
     private readonly List<(Vector2 At, float HurtsAt, float Until)> hypernovaPuddles = [];
     private readonly List<SimEnemy?> dragons = [];
+    private IReadOnlyList<Waymark> waymarks = [];
 
     public void Run(SimWorld worldParam, int? selectedAi)
     {
@@ -153,7 +163,8 @@ public sealed class UcobP2NaelScenario : ISectionedScenario, IMultiplayerReplaya
             ((IScenarioAi<State>)AiStrats[idx]).Run(state, world);
 
         world.Events.Add(0f, () => world.EnforceArenaBoundary(Geometry.P1ArenaRadius, "Fell into the death wall"));
-        world.Events.Add(0f, () => world.PlaceWaymarks(UcobMarkers.Of(AiStrats, selectedAi).Waymarks));
+        waymarks = UcobMarkers.Of(AiStrats, selectedAi).Waymarks;
+        world.Events.Add(0f, () => world.PlaceWaymarks(waymarks));
         world.Events.Add(0f, SpawnNael);
         world.Events.Add(0f, FillHelperPool);
 
@@ -229,15 +240,35 @@ public sealed class UcobP2NaelScenario : ISectionedScenario, IMultiplayerReplaya
 
         world.Events.Add(RavensbeakCast, () => UcobNaelAttacks.CastRavensbeak(nael, party.Get(PartyRole.MainTank)));
         world.Events.Add(RavensbeakCast + RavensbeakLands, () => UcobNaelAttacks.Ravensbeak(damage, nael, party.Get(PartyRole.MainTank)));
-        if (state.Push == NaelPush.NoPush)
+        if (state.HasDivebombs)
         {
             ScheduleDivebombs();
+            if (state.Push == NaelPush.DivebombsOnly) StartAtTheDivebombs();
             return;
         }
         world.Events.Add(NaelUntargetable, () => nael?.SetTargetable(false));
         world.Events.Add(LeaveAnimations, PlayLeaveAnimations);
         world.Events.Add(DragonsLeave, DespawnDragons);
         world.Events.Add(End, DespawnAll);
+    }
+
+    private void StartAtTheDivebombs()
+    {
+        world.Events.KeepWindow(DivebombsStart, DivebombsEnd);
+        UcobZone.RaiseTheDeathWall(world);
+        world.Events.Add(0f, () => world.EnforceArenaBoundary(Geometry.P1ArenaRadius, "Fell into the death wall"));
+        world.Events.Add(0f, () => world.PlaceWaymarks(waymarks));
+        world.Events.Add(0f, FillHelperPool);
+        world.Events.Add(0f, SpawnDragons);
+        world.Events.Add(0f, () =>
+        {
+            SpawnNael();
+            nael?.SetPosition(new Placement(ToWorld(DivebombsNaelSpot), 0f));
+            nael?.SetVisible(true);
+            nael?.SetTargetable(true);
+        });
+        var (_, from, to) = SwordSinks[^1];
+        world.Events.Add(SwordAttaches, () => UcobZone.DalamudSword?.PlayBeat(from, to));
     }
 
     private void ScheduleDivebombs()
@@ -286,15 +317,16 @@ public sealed class UcobP2NaelScenario : ISectionedScenario, IMultiplayerReplaya
             ? new UcobP2NaelAiReplayStateMessage(s.Quotes.Select((q, i) => Array.IndexOf(State.QuoteChoices[i], q)).ToArray(), s.FireTargets.ToArray(),
                 s.ThunderTargets.Select(t => t.ToArray()).ToArray(), s.DoomTargets.Select(t => t.ToArray()).ToArray(), s.WingsTargets.Select(t => t.ToArray()).ToArray(),
                 s.RavenDiveTarget, s.DragonSlots.ToArray(), s.Push, Array.IndexOf(State.DivebombQuoteChoices, s.DivebombQuote), s.DivebombTargets.ToArray(),
-                s.DivebombSpreads.ToArray(), s.DivebombStackTarget)
+                s.DivebombSpreads.ToArray(), s.DivebombStackTarget, s.DivebombBaits)
             : null;
 
     public object? StartReplay(MpMessage message, int aiIndex, PartyRole myRole, SimWorld replayWorld)
     {
         if (message is not UcobP2NaelAiReplayStateMessage msg || aiIndex < 0 || aiIndex >= AiStrats.Count) return null;
         if (State.FromNetworkReplay(msg.Quotes, msg.FireTargets, msg.ThunderTargets, msg.DoomTargets, msg.WingsTargets, msg.RavenDiveTarget,
-                msg.DragonSlots, msg.Push, msg.DivebombQuote, msg.DivebombTargets, msg.DivebombSpreads, msg.DivebombStackTarget) is not { } shadowState) return null;
+                msg.DragonSlots, msg.Push, msg.DivebombQuote, msg.DivebombTargets, msg.DivebombSpreads, msg.DivebombStackTarget, msg.DivebombBaits) is not { } shadowState) return null;
         ((IScenarioAi<State>)AiStrats[aiIndex]).Run(shadowState, replayWorld);
+        if (shadowState.Push == NaelPush.DivebombsOnly) replayWorld.Events.KeepWindow(DivebombsStart, DivebombsEnd);
         return shadowState;
     }
 
@@ -555,7 +587,7 @@ public sealed class UcobP2NaelScenario : ISectionedScenario, IMultiplayerReplaya
     }
 
     private PartyRole TankNaelHolds(float elapsed)
-        => state.Push == NaelPush.NoPush && elapsed >= NaelGone ? PartyRole.OffTank : PartyRole.MainTank;
+        => state.HasDivebombs && elapsed >= NaelGone ? PartyRole.OffTank : PartyRole.MainTank;
 
     private static readonly uint[] CauterizeIds =
     [
