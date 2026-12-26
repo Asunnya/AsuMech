@@ -69,6 +69,8 @@ public sealed class UmadP2ForsakenState
 
     public int Rotation { get; }
 
+    public bool FinalBaitBetweenTowers { get; }
+
     public const int TowerRounds = 8;
 
     // Each tower's two new lockons, dealt to its soakers in PartyRole order; indexed as
@@ -83,6 +85,7 @@ public sealed class UmadP2ForsakenState
         EndAttacks = overrides.EndAttacks.Select(e => e ?? NextEnd()).ToArray();
         NewNorth = overrides.NewNorth ?? rng.NextDirection();
         Rotation = overrides.Rotation ?? rng.NextSign();
+        FinalBaitBetweenTowers = overrides.FinalBaitBetweenTowers;
 
         var supportLockon = overrides.SupportLockon ?? rng.NextObj(LockonId.ForsakenChariot, LockonId.ForsakenCone);
         var dpsLockon = supportLockon == LockonId.ForsakenChariot ? LockonId.ForsakenCone : LockonId.ForsakenChariot;
@@ -118,17 +121,18 @@ public sealed class UmadP2ForsakenState
     // so this reconstructs everything rather than a curated subset -- there's
     // no per-strat "only some fields are read" distinction to worry about
     // across P2's 7 debug-bot Ai variants.
-    private UmadP2ForsakenState(EndAttack[] endAttacks, Direction newNorth, int rotation, Dictionary<PartyRole, uint> lockons)
+    private UmadP2ForsakenState(EndAttack[] endAttacks, Direction newNorth, int rotation, Dictionary<PartyRole, uint> lockons, bool finalBaitBetweenTowers)
     {
         EndAttacks = endAttacks;
         NewNorth = newNorth;
         Rotation = rotation;
+        FinalBaitBetweenTowers = finalBaitBetweenTowers;
         Lockons = lockons;
     }
 
     public static UmadP2ForsakenState FromNetworkReplay(
-        EndAttack[] endAttacks, float newNorthRadians, int rotation, Dictionary<PartyRole, uint> lockons)
-        => new(endAttacks.Select(e => EndAttack.FromCastBarAction(e.CastBarAction)).ToArray(), new Direction(newNorthRadians), rotation, lockons);
+        EndAttack[] endAttacks, float newNorthRadians, int rotation, Dictionary<PartyRole, uint> lockons, bool finalBaitBetweenTowers = false)
+        => new(endAttacks.Select(e => EndAttack.FromCastBarAction(e.CastBarAction)).ToArray(), new Direction(newNorthRadians), rotation, lockons, finalBaitBetweenTowers);
 
     public (Direction, Direction) GetTowers(int index)
     {

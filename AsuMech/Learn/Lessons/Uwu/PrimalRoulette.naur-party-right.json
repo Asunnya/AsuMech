@@ -26,19 +26,19 @@
         "time": 0.5,
         "line": 28
       },
-      "title": "Beside Ultima",
-      "rule": "Tanks on Ultima's left, party on her right.",
-      "tolerance": 2.0,
-      "skip": false,
-      "cue": "Primal Roulette begins",
+      "title": "Tanks west, party east of Ultima",
+      "cue": "Tank Purge cast",
+      "rule": "Stay on your side of Ultima for Aetheric Boom: the knockback sends the tanks to the west orbs and the party to the east ones.",
       "roles": {
         "MainTank": {
-          "rule": "Left of Ultima with the off tank."
+          "rule": "West of Ultima with the off tank."
         },
         "OffTank": {
-          "rule": "Left of Ultima with the main tank."
+          "rule": "West of Ultima with the main tank."
         }
-      }
+      },
+      "tolerance": 2.0,
+      "skip": false
     },
     {
       "key": {
@@ -47,10 +47,8 @@
         "line": 29
       },
       "title": "South orbs",
-      "rule": "Tanks pop the south-west orb; party the south-east one.",
-      "tolerance": 2.0,
-      "skip": false,
-      "cue": "Aetheric Boom, orbs spawn",
+      "cue": "Aetheric Boom knocks everyone back",
+      "rule": "The tanks soak the south-west orbs, the party the south-east ones.",
       "roles": {
         "MainTank": {
           "rule": "South-west orb."
@@ -58,7 +56,9 @@
         "OffTank": {
           "rule": "South-west orb."
         }
-      }
+      },
+      "tolerance": 2.0,
+      "skip": false
     },
     {
       "key": {
@@ -67,10 +67,8 @@
         "line": 30
       },
       "title": "North orbs",
-      "rule": "Tanks pop the north-west orb; party the north-east one.",
-      "tolerance": 2.0,
-      "skip": false,
-      "cue": "Orbs drift together",
+      "cue": "The south orbs are gone",
+      "rule": "Run straight north: the tanks soak the north-west orbs, the party the north-east ones.",
       "roles": {
         "MainTank": {
           "rule": "North-west orb."
@@ -78,7 +76,9 @@
         "OffTank": {
           "rule": "North-west orb."
         }
-      }
+      },
+      "tolerance": 2.0,
+      "skip": false
     },
     {
       "key": {
@@ -86,11 +86,11 @@
         "time": 35.3,
         "line": 31
       },
-      "title": "North edge",
-      "rule": "Everyone stacks at the north edge.",
+      "title": "Stack at the north marker",
+      "cue": "All orbs are soaked",
+      "rule": "Everyone stacks at the north edge. Every primal starts from here and you come back after each one.",
       "tolerance": 1.5,
-      "skip": false,
-      "cue": "Orbs resolve"
+      "skip": false
     },
     {
       "key": {
@@ -99,11 +99,11 @@
         "to": 115.0,
         "line": 61
       },
-      "title": "Garuda: north-west edge",
-      "rule": "Sprint to the north-west edge for Garuda's wheel and tornado.",
+      "title": "Ifrit: sprint north-west",
+      "cue": "Ifrit's Eruptions appear under the stack",
+      "rule": "Bait the Eruptions in place, then sprint together along the edge to the north-west, out of the puddles and between the Crimson Cyclone dashes. Stay there for Hellfire.",
       "tolerance": 2.5,
-      "skip": false,
-      "cue": "Garuda appears"
+      "skip": false
     },
     {
       "key": {
@@ -112,11 +112,11 @@
         "to": 115.0,
         "line": 65
       },
-      "title": "Ifrit: toward the centre",
-      "rule": "Move in toward the centre, ahead of the Crimson Cyclone.",
+      "title": "Garuda: edge of Wicked Wheel",
+      "cue": "Garuda appears in the centre",
+      "rule": "Move in from the edge, just short of the Wicked Wheel circle.",
       "tolerance": 2.5,
-      "skip": false,
-      "cue": "Ifrit appears"
+      "skip": false
     },
     {
       "key": {
@@ -125,11 +125,11 @@
         "to": 115.0,
         "line": 54
       },
-      "title": "Titan: dodge the first Weight",
-      "rule": "Sprint to the other side, out of the first puddles.",
+      "title": "Titan: first dodge",
+      "cue": "Weight of the Land under the stack",
+      "rule": "The whole stack sprints to the other of the two spots, north edge or north-west edge, out of the first puddles.",
       "tolerance": 2.5,
-      "skip": false,
-      "cue": "Weight of the Land"
+      "skip": false
     },
     {
       "key": {
@@ -138,11 +138,11 @@
         "to": 115.0,
         "line": 55
       },
-      "title": "Titan: back to the anchor",
-      "rule": "Sprint back to the anchor spot.",
+      "title": "Titan: second dodge",
+      "cue": "The first Weight resolves",
+      "rule": "Sprint back to the spot you came from.",
       "tolerance": 2.5,
-      "skip": false,
-      "cue": "Second Weight"
+      "skip": false
     },
     {
       "key": {
@@ -151,11 +151,11 @@
         "to": 115.0,
         "line": 66
       },
-      "title": "Ifrit: inner spot",
-      "rule": "Step to the inner spot so the Eruptions land behind you.",
+      "title": "Garuda: run into the tornado",
+      "cue": "Wicked Wheel hits",
+      "rule": "As soon as the wheel goes off, run in close to Garuda: the tornado that follows hits everything outside. Stay in for Aerial Blast.",
       "tolerance": 2.5,
-      "skip": false,
-      "cue": "Eruption markers"
+      "skip": false
     },
     {
       "key": {
@@ -164,11 +164,11 @@
         "to": 115.0,
         "line": 56
       },
-      "title": "Titan: dodge the third Weight",
-      "rule": "Sprint to the other side again.",
+      "title": "Titan: third dodge",
+      "cue": "The second Weight resolves",
+      "rule": "Sprint to the other spot once more.",
       "tolerance": 2.5,
-      "skip": false,
-      "cue": "Third Weight"
+      "skip": false
     },
     {
       "key": {
@@ -177,11 +177,11 @@
         "to": 115.0,
         "line": 57
       },
-      "title": "Titan: back north",
+      "title": "Titan: back to the north marker",
+      "cue": "Earthen Fury",
       "rule": "Return to the north edge.",
       "tolerance": 2.0,
-      "skip": false,
-      "cue": "Earthen Fury"
+      "skip": false
     },
     {
       "key": {
@@ -190,11 +190,11 @@
         "to": 115.0,
         "line": 67
       },
-      "title": "Ifrit: back north",
-      "rule": "Sprint back to the north edge.",
+      "title": "Garuda: back to the north marker",
+      "cue": "Garuda jumps away",
+      "rule": "Sprint back to the north edge together, off the Feather Rain puddles.",
       "tolerance": 2.0,
-      "skip": false,
-      "cue": "Hellfire"
+      "skip": false
     },
     {
       "key": {
@@ -202,12 +202,36 @@
         "time": 115.5,
         "line": 45
       },
-      "title": "North for the burn",
-      "rule": "Everyone at the north edge for Ultima's return.",
+      "title": "Stay north for the burn",
+      "cue": "Ultima returns",
+      "rule": "Everyone at the north edge: spend everything before the enrage.",
       "tolerance": 1.5,
-      "skip": false,
-      "cue": "Ultima returns"
+      "skip": false
     }
   ],
+  "toolbox": {
+    "planId": "830635036646261",
+    "roleMap": {
+      "MainTank": "tank1",
+      "OffTank": "tank2",
+      "RegenHealer": "healer1",
+      "ShieldHealer": "healer2",
+      "MeleeDpsA": "dps1",
+      "MeleeDpsB": "dps2",
+      "PhysRangedDps": "dps3",
+      "CasterDps": "dps4"
+    },
+    "steps": {
+      "PrimalRouletteAi@0.5": 15,
+      "PrimalRouletteAi@30.15": 16,
+      "PrimalRouletteAi@32.2": 18,
+      "PrimalRouletteAi@35.3": 19,
+      "PrimalRouletteAi@40-115": 19,
+      "PrimalRouletteAi@115.5": 33
+    },
+    "exampleSeed": 1,
+    "residual": 4.6,
+    "pages": [14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34]
+  },
   "draft": true
 }

@@ -105,5 +105,29 @@
       "skip": false
     }
   ],
+  "toolbox": {
+    "planId": "OnhUS061LkI3xlmg",
+    "roleMap": {
+      "MainTank": "tank1",
+      "OffTank": "tank2",
+      "RegenHealer": "healer1",
+      "ShieldHealer": "healer2",
+      "MeleeDpsA": "dps1",
+      "MeleeDpsB": "dps2",
+      "PhysRangedDps": "dps3",
+      "CasterDps": "dps4"
+    },
+    "steps": {
+      "M12sMutatingCellsAi@0.3": 0,
+      "M12sMutatingCellsAi@17.61": 3,
+      "M12sMutatingCellsAi@33.8": 5,
+      "M12sMutatingCellsAi@42.61": 6,
+      "M12sMutatingCellsAi@47.69|NetherworldFar=true": 7,
+      "M12sMutatingCellsAi@47.69|NetherworldFar=false": 8
+    },
+    "exampleSeed": 2,
+    "residual": 7.1,
+    "pages": [0, 1, 2, 3, 4, 5, 6, 7, 8]
+  },
   "draft": true
 }

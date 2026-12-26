@@ -44,6 +44,7 @@ internal sealed class Navigator(INavigated walker)
     private Vector3? destination;
     private float speed;
     private float? finalRotation;
+    private Vector2? lastHeading;
     private int steerSide;
     private bool moveForced;
 
@@ -164,6 +165,7 @@ internal sealed class Navigator(INavigated walker)
             steerSide = 0;
         }
         destination = to;
+        lastHeading = null;
         moveForced = forced;
         speed = MathF.Max(0f, sp);
         finalRotation = finalRot;
@@ -231,7 +233,9 @@ internal sealed class Navigator(INavigated walker)
 
         if (corner is null && (distSq <= step * step || step <= 0f))
         {
-            var rot = finalRotation ?? (distSq > 1e-6f ? MathF.Atan2(dx, dz) : walker.Rotation);
+            // The client walks its player a frame's worth past the spot: they still face the way they went.
+            var overshot = lastHeading is { } went && went.X * dx + went.Y * dz < 0f;
+            var rot = finalRotation ?? (overshot ? MathF.Atan2(lastHeading!.Value.X, lastHeading.Value.Y) : distSq > 1e-6f ? MathF.Atan2(dx, dz) : walker.Rotation);
             var arrival = new Vector3(dest2.X, dest.Y, dest2.Y);
             walker.Step(arrival, arrival, walkSpeed, arrived: true);
             walker.Turn(rot);
@@ -250,6 +254,7 @@ internal sealed class Navigator(INavigated walker)
                 ? new Vector3(dest2.X, dest.Y, dest2.Y)
                 : new Vector3(cur.X + heading.X * lead, cur.Y, cur.Z + heading.Y * lead);
             walker.Step(next, glide, walkSpeed, arrived: false);
+            lastHeading = heading;
             if (walker.TurnsAlongPath) walker.Turn(MathF.Atan2(heading.X, heading.Y));
         }
     }

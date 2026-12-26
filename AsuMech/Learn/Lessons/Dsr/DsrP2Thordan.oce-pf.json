@@ -36,7 +36,7 @@
         "line": 74
       },
       "title": "Fan out of the Mercy cones",
-      "cue": "King Thordan appears",
+      "cue": "Ascalon's Mercy Concealed cast",
       "rule": "As Ascalon's Mercy Concealed finishes, step a few metres out of the stack so each protean gets its own lane: both healers and M2 to the west, the off tank, M1 and both ranged to the south-east.",
       "roles": {
         "MainTank": {
@@ -70,6 +70,7 @@
         "line": 77
       },
       "title": "Spread on the safe line",
+      "cue": "The knights line up at the edge",
       "rule": "Spread on the safe line, the one no knight dashes along: light party 1 at the numbered end, light party 2 at the lettered end. Healers on the line at the wall, tanks in front of them, melee a little to the healer's left and ranged to the right (facing in).",
       "roles": {
         "MainTank": {
@@ -111,8 +112,8 @@
         "time": 50.18,
         "line": 121
       },
-      "title": "After Lightning Resistance Down II on you",
-      "cue": "Lightning Resistance Down II on you",
+      "title": "Rotate out of the Mercy cones",
+      "cue": "Ascalon's Mercy Concealed locks onto you",
       "rule": "Ascalon's Mercy Concealed: step sideways out of the cone you baited, clockwise round the centre, staying inside the quake rings that already went off. If you're still out on the last ring, slide along it instead: melee clockwise, ranged counter-clockwise.",
       "tolerance": 2.5,
       "skip": false
@@ -124,6 +125,7 @@
         "line": 122
       },
       "title": "Leave the outer ring",
+      "cue": "The last quake ring passes you",
       "rule": "If you're still out past the last quake ring, walk straight in to about 14m from the centre once it has gone off.",
       "tolerance": 2.5,
       "skip": false
@@ -134,8 +136,8 @@
         "time": 53,
         "line": 81
       },
-      "title": "After a marker lands on you",
-      "cue": "A marker lands on you",
+      "title": "Defamations out, everyone else under Thordan",
+      "cue": "Defamation markers appear and Thordan leaps to the wall",
       "rule": "Thordan lands where the two knights looked: treat him as north. Defamations go to the wall west, south and east of him (in party order healers, melee, ranged: first west, second south, third east); everyone else without a defamation stacks under Thordan at the wall.",
       "roles": {
         "MainTank": {
@@ -211,7 +213,7 @@
         "line": 87
       },
       "title": "Plunge groups on the wall",
-      "cue": "A marker lands on another player",
+      "cue": "Sword markers appear",
       "rule": "Light party 1 goes to the wall across from the Dark Knight, light party 2 to the wall behind him. One sword has to be across from him and two swords behind him: if a marked player is on the wrong side, they trade with the same role of the other light party. Stand a little round the wall in the direction the knights charge.",
       "tolerance": 2.5,
       "skip": false
@@ -236,7 +238,7 @@
         "line": 91
       },
       "title": "Meteor pairs on the cardinals",
-      "cue": "Sacred Sever hits you",
+      "cue": "The last Sacred Sever hits and two players get meteor markers",
       "rule": "Pairs on the cardinals, 10m out: MT and phys ranged north, OT and caster south, H1 and M1 west, H2 and M2 east. The two meteors must end north or south: from east or west move clockwise to the next of those (keep going if the other meteor has it), and the same-role player there takes your old spot.",
       "tolerance": 2,
       "skip": false
@@ -248,7 +250,7 @@
         "line": 92
       },
       "title": "Soak the first towers",
-      "cue": "Ice Resistance Down II on you",
+      "cue": "The ice stacks hit",
       "rule": "First towers: the meteor role in each pair takes the wall tower in its quadrant (the one on the cardinal first). The other takes the second wall tower if there is one, or else goes in to the nearest free middle tower clockwise. North and south meteor roles take towers straight across from each other when they can.",
       "tolerance": 2.5,
       "skip": false
@@ -260,7 +262,7 @@
         "line": 93
       },
       "title": "Wait for the second towers",
-      "cue": "Ice Resistance Down II on you",
+      "cue": "The first towers resolve",
       "rule": "Get ready for the second towers on the wall. The meteor role (not the meteors) waits at the wall on its cardinal; the other role waits at the wall on its cardinal if it soaked a wall tower, or just off the centre towards the intercardinal clockwise of its cardinal if it soaked a middle one.",
       "tolerance": 2.5,
       "skip": false
@@ -273,7 +275,7 @@
         "line": 98
       },
       "title": "Meteors sweep clockwise",
-      "cue": "Ice Resistance Down II on you",
+      "cue": "The first towers resolve and your meteors start dropping",
       "rule": "Meteors: drop your puddles walking clockwise along the wall from your tower, about a third of the way round, keeping them spaced out.",
       "tolerance": 2.5,
       "skip": false
@@ -285,7 +287,7 @@
         "line": 94
       },
       "title": "Line up for the knockback",
-      "cue": "Ice Resistance Down II on you",
+      "cue": "Your ice debuff fades",
       "rule": "Once the ice fades, the non-meteor role lines up for the intercardinal tower clockwise of its cardinal: at the wall if you're out there (knockback immunity on Conviction), or just off the centre to ride the knockback out into it.",
       "tolerance": 2,
       "skip": false
@@ -297,7 +299,7 @@
         "line": 101
       },
       "title": "Meteors to the opposite cardinal",
-      "cue": "holy comet appears",
+      "cue": "Your last meteor drops",
       "rule": "Meteors: finish at the wall on the cardinal opposite where you started, and take that tower.",
       "tolerance": 2.5,
       "skip": false
@@ -385,10 +387,10 @@
       "MainTank": "tank2",
       "RegenHealer": "healer1",
       "ShieldHealer": "healer2",
-      "MeleeDpsA": "dps1",
-      "CasterDps": "dps2",
-      "MeleeDpsB": "dps4",
-      "PhysRangedDps": "dps3"
+      "MeleeDpsA": "dps3",
+      "CasterDps": "dps4",
+      "MeleeDpsB": "dps2",
+      "PhysRangedDps": "dps1"
     },
     "steps": {
       "DsrP2ThordanAi@0.3": 1,
@@ -417,8 +419,8 @@
       "DsrP2ThordanAi@185.82": 33,
       "DsrP2ThordanAi@189.52": 33
     },
-    "exampleSeed": 7,
-    "residual": 15.6,
+    "exampleSeed": 8,
+    "residual": 10.0,
     "pages": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33]
   },
   "draft": true

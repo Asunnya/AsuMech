@@ -26,21 +26,33 @@
         "time": 0.5,
         "line": 41
       },
-      "title": "After the Tyrant appears",
-      "cue": "the Tyrant appears",
-      "rule": "Go to 3m west of the centre.",
+      "title": "Pick your side",
+      "cue": "Flatliner is next",
+      "rule": "Flatliner throws everyone away from the boss and the middle falls. Group 1 (MT, H1, M1, R1) stands west of the boss, group 2 (OT, H2, M2, R2) east, close to the boss.",
       "roles": {
+        "MainTank": {
+          "rule": "Flatliner throws you away from the boss and the middle falls. Stand close to the boss on the west side, so you land on the west platform."
+        },
         "OffTank": {
-          "rule": "Go to 3m north-east of the centre."
+          "rule": "Flatliner throws you away from the boss and the middle falls. Stand close to the boss on the east side, so you land on the east platform."
+        },
+        "RegenHealer": {
+          "rule": "Flatliner throws you away from the boss and the middle falls. Stand close to the boss on the west side, so you land on the west platform."
         },
         "ShieldHealer": {
-          "rule": "Go to 3m south-east of the centre."
+          "rule": "Flatliner throws you away from the boss and the middle falls. Stand close to the boss on the east side, so you land on the east platform."
+        },
+        "MeleeDpsA": {
+          "rule": "Flatliner throws you away from the boss and the middle falls. Stand close to the boss on the west side, so you land on the west platform."
         },
         "MeleeDpsB": {
-          "rule": "Go to 3m east of the centre."
+          "rule": "Flatliner throws you away from the boss and the middle falls. Stand close to the boss on the east side, so you land on the east platform."
+        },
+        "PhysRangedDps": {
+          "rule": "Flatliner throws you away from the boss and the middle falls. Stand close to the boss on the west side, so you land on the west platform."
         },
         "CasterDps": {
-          "rule": "Go to 3m east of the centre."
+          "rule": "Flatliner throws you away from the boss and the middle falls. Stand close to the boss on the east side, so you land on the east platform."
         }
       },
       "tolerance": 2,
@@ -53,9 +65,35 @@
         "to": 61.55,
         "line": 46
       },
-      "title": "After Explosion cast starts",
-      "cue": "Explosion cast starts",
-      "rule": "Soak your tower on its edge so the knockback lands you on your platform for this Meteowrath round: tethered players go to the platform across from their shade, the others stay unless their platform already has two untethered players. To cross, stand on the tower's inner edge; to stay, on its edge towards the middle of the platform.",
+      "title": "Towers: stay or cross",
+      "cue": "Towers appear, four players have a tether",
+      "rule": "Four towers, two players each. The hit throws you: stand on the inner edge to cross to the other platform, on the edge towards the middle of your platform to stay. Tethered players cross to the platform away from their shade; the others fill up so each platform has four.",
+      "roles": {
+        "MainTank": {
+          "rule": "First round: soak the north-west tower. Second round: soak the one where you ended the first round. The hit throws you: tethered, cross to the platform away from your shade. To cross stand on the inner edge, to stay on the edge towards the middle of your platform."
+        },
+        "OffTank": {
+          "rule": "First round: soak the north-east tower. Second round: soak the one where you ended the first round. The hit throws you: tethered, cross to the platform away from your shade. To cross stand on the inner edge, to stay on the edge towards the middle of your platform."
+        },
+        "RegenHealer": {
+          "rule": "First round: soak the south-west tower. Second round: soak the one where you ended the first round. The hit throws you: tethered, cross to the platform away from your shade. To cross stand on the inner edge, to stay on the edge towards the middle of your platform."
+        },
+        "ShieldHealer": {
+          "rule": "First round: soak the south-east tower. Second round: soak the one where you ended the first round. The hit throws you: tethered, cross to the platform away from your shade. To cross stand on the inner edge, to stay on the edge towards the middle of your platform."
+        },
+        "MeleeDpsA": {
+          "rule": "First round: soak the south-west tower. Second round: soak the one where you ended the first round. The hit throws you: tethered, cross to the platform away from your shade. To cross stand on the inner edge, to stay on the edge towards the middle of your platform."
+        },
+        "MeleeDpsB": {
+          "rule": "First round: soak the south-east tower. Second round: soak the one where you ended the first round. The hit throws you: tethered, cross to the platform away from your shade. To cross stand on the inner edge, to stay on the edge towards the middle of your platform."
+        },
+        "PhysRangedDps": {
+          "rule": "First round: soak the north-west tower. Second round: soak the one where you ended the first round. The hit throws you: tethered, cross to the platform away from your shade. To cross stand on the inner edge, to stay on the edge towards the middle of your platform."
+        },
+        "CasterDps": {
+          "rule": "First round: soak the north-east tower. Second round: soak the one where you ended the first round. The hit throws you: tethered, cross to the platform away from your shade. To cross stand on the inner edge, to stay on the edge towards the middle of your platform."
+        }
+      },
       "tolerance": 2,
       "skip": false
     },
@@ -66,9 +104,9 @@
         "to": 72.55,
         "line": 47
       },
-      "title": "After Explosion resolves",
-      "cue": "Explosion resolves",
-      "rule": "Once you land, wait at the inner edge of your platform, level with its middle, side by side with the player who shares your end. Tethered players take the end away from their shade; the free players fill the other spots so each end holds two.",
+      "title": "Regroup at the inner edge",
+      "cue": "You land on your platform",
+      "rule": "Line up at the inner edge, level with the boss, next to the player who shares your end. Tethered players take the end away from their shade, and each end gets two players.",
       "tolerance": 2.5,
       "skip": false
     },
@@ -79,9 +117,9 @@
         "to": 82.62,
         "line": 51
       },
-      "title": "After a marker lands on you",
-      "cue": "A marker lands on you",
-      "rule": "Each time a puddle drops, step 7m further towards your end of the platform. After the third, take your spot in the gap the meteor lines leave: tethered players at the far corner to stretch the tether, the others level with the number marker.",
+      "title": "Drop three puddles, then take your spot",
+      "cue": "A puddle lands under you",
+      "rule": "Walk 7m towards your end after each puddle. After the third, stand in the gap between the meteor lines: tethered players in the far corner, the others level with the number marker.",
       "tolerance": 2.5,
       "skip": false
     },
@@ -91,9 +129,9 @@
         "time": 86.39,
         "line": 54
       },
-      "title": "After Fire Breath hits you",
-      "cue": "Fire Breath hits you",
-      "rule": "Stack in the middle of your platform, 9m from the centre, for Massive Meteor.",
+      "title": "Massive Meteor: stack on your platform",
+      "cue": "The second Fire Breath has hit",
+      "rule": "Each platform stacks in the middle, 9m from the centre, for a five-hit light party stack.",
       "tolerance": 2.5,
       "skip": false
     },
@@ -103,9 +141,9 @@
         "time": 103.88,
         "line": 55
       },
-      "title": "After Massive Meteor hits you",
-      "cue": "Massive Meteor hits you",
-      "rule": "Last towers: on your platform the tanks and ranged take the north tower and the healers and melee the south one, two per tower. If Arcadion Avalanche spares the other platform, stand on the tower's inner edge to be knocked across; if it spares yours, stand on its edge towards the platform's middle.",
+      "title": "Last towers: get behind the boss",
+      "cue": "The boss turns to one platform, towers appear",
+      "rule": "Two players per tower: take the tower at the end of the platform where you resolved your second tether or number marker. If the boss faces your platform, stand on the inner edge to be thrown across. If not, stand on the edge towards the middle to stay.",
       "tolerance": 2.5,
       "skip": false
     },
@@ -115,9 +153,9 @@
         "time": 110.6,
         "line": 56
       },
-      "title": "After Arcadion Avalanche resolves",
-      "cue": "Arcadion Avalanche resolves",
-      "rule": "Stack in the far corner of the platform Arcadion Avalanche spares.",
+      "title": "Dodge Arcadion Avalanche",
+      "cue": "You land on the safe platform",
+      "rule": "Look where the boss points and stack in the far corner of the other platform.",
       "tolerance": 2,
       "skip": false
     },
@@ -127,9 +165,9 @@
         "time": 119.48,
         "line": 57
       },
-      "title": "After Arcadion Avalanche resolves",
-      "cue": "Arcadion Avalanche resolves",
-      "rule": "As Crown of Arcadia brings the arena back, step in from that corner to 16m out, 15m along, inside the crown.",
+      "title": "Step in before Crown of Arcadia",
+      "cue": "Arcadion Avalanche hits",
+      "rule": "Move a few metres in from that corner. The arena comes back with Crown of Arcadia.",
       "tolerance": 2,
       "skip": false
     }
@@ -147,17 +185,17 @@
       "PhysRangedDps": "dps3"
     },
     "steps": {
-      "M11sArenaSplitAi@0.5": 14,
-      "M11sArenaSplitAi@29.52-61.55": 22,
-      "M11sArenaSplitAi@40.52-72.55": 23,
-      "M11sArenaSplitAi@46.57-82.62": 24,
-      "M11sArenaSplitAi@86.39": 25,
-      "M11sArenaSplitAi@103.88": 29,
-      "M11sArenaSplitAi@110.6": 30,
-      "M11sArenaSplitAi@119.48": 31
+      "M11sArenaSplitAi@0.5": 22,
+      "M11sArenaSplitAi@29.52-61.55": 23,
+      "M11sArenaSplitAi@40.52-72.55": 24,
+      "M11sArenaSplitAi@46.57-82.62": 25,
+      "M11sArenaSplitAi@86.39": 29,
+      "M11sArenaSplitAi@103.88": 30,
+      "M11sArenaSplitAi@110.6": 31
     },
-    "exampleSeed": 8,
-    "residual": 17.356615
+    "exampleSeed": 2,
+    "residual": 10.3,
+    "pages": [22, 23, 24, 25, 26, 27, 28, 29, 30, 31]
   },
   "draft": true
 }

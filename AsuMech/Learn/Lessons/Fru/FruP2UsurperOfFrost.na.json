@@ -15,7 +15,7 @@
       "url": "https://docs.google.com/presentation/d/1VqIifgNf8RzXIWb8EGGVdKvOtKk0HmhPcHIMpizYuig/edit#slide=id.g31ad41a9148_0_9"
     },
     {
-      "label": "Materia Raiding Mirror, Mirror raidplan (red mirror page matches; its kick sides and Banish layout differ)",
+      "label": "Materia Raiding Mirror, Mirror raidplan (red mirror and Banish pages match; its Hallowed Ray stack and first kick spots differ)",
       "url": "https://raidplan.io/plan/gFwpXMjpVgxgcnpi"
     },
     {
@@ -240,33 +240,33 @@
         "time": 118.47,
         "line": 612
       },
-      "title": "Banish spreads or pairs",
+      "title": "Banish between the red mirrors",
       "cue": "Banish III cast starts",
-      "rule": "Spread (Banish III): take your clock spot about 7.5m out: MT north, OT east, H1 west, H2 south, M1 south-west, M2 south-east, R1 north-west, R2 north-east. Pairs: DPS keep their intercard spot and each support joins one.",
+      "rule": "Stay in the half between the two red mirrors: tanks and melee toward theirs, healers and ranged toward theirs, in the same left to right order as at the mirror. Four orbs: spread, tanks and ranged out by the wall, melee and healers nearer the centre. One orb: pairs, MT with M1, OT with M2, H1 with R1, H2 with R2.",
       "roles": {
         "MainTank": {
-          "rule": "Spread: north, by waymark A. Pairs: join R1 north-west, by waymark 1."
+          "rule": "Four orbs: out by the wall on the melee side, left of OT as you face out. One orb: with M1."
         },
         "OffTank": {
-          "rule": "Spread: east, by waymark B. Pairs: join R2 north-east, by waymark 2."
+          "rule": "Four orbs: out by the wall on the melee side, right of MT as you face out. One orb: with M2."
         },
         "RegenHealer": {
-          "rule": "Spread: west, by waymark D. Pairs: join M1 south-west, by waymark 4."
+          "rule": "Four orbs: nearer the centre on the ranged side, left of H2 as you face out. One orb: with R1."
         },
         "ShieldHealer": {
-          "rule": "Spread: south, by waymark C. Pairs: join M2 south-east, by waymark 3."
+          "rule": "Four orbs: nearer the centre on the ranged side, right of H1 as you face out. One orb: with R2."
         },
         "MeleeDpsA": {
-          "rule": "South-west, by waymark 4."
+          "rule": "Four orbs: nearer the centre on the melee side, left of M2 as you face out. One orb: with MT."
         },
         "MeleeDpsB": {
-          "rule": "South-east, by waymark 3."
+          "rule": "Four orbs: nearer the centre on the melee side, right of M1 as you face out. One orb: with OT."
         },
         "PhysRangedDps": {
-          "rule": "North-west, by waymark 1."
+          "rule": "Four orbs: out by the wall on the ranged side, left of R2 as you face out. One orb: with H1."
         },
         "CasterDps": {
-          "rule": "North-east, by waymark 2."
+          "rule": "Four orbs: out by the wall on the ranged side, right of R1 as you face out. One orb: with H2."
         }
       },
       "tolerance": 2,
@@ -276,7 +276,7 @@
       "key": {
         "cls": "LightRampant",
         "time": 126.84,
-        "line": 796
+        "line": 799
       },
       "title": "Arc up: supports north, DPS south",
       "cue": "Light Rampant cast starts",
@@ -288,7 +288,7 @@
       "key": {
         "cls": "LightRampant",
         "time": 134.59,
-        "line": 818
+        "line": 821
       },
       "title": "Puddle players to the east and west walls",
       "cue": "Purple AoE marker on you",
@@ -300,7 +300,7 @@
       "key": {
         "cls": "LightRampant",
         "time": 135.59,
-        "line": 819
+        "line": 822
       },
       "title": "Tethers: make the hexagon",
       "cue": "Chain tethers appear on the other six",
@@ -312,7 +312,7 @@
       "key": {
         "cls": "LightRampant",
         "time": 137.14,
-        "line": 820
+        "line": 823
       },
       "title": "Cross into the towers",
       "cue": "Hexagon formed, towers appear at the wall",
@@ -325,7 +325,7 @@
         "cls": "LightRampant",
         "from": 140.39,
         "to": 145.129999,
-        "line": 802
+        "line": 805
       },
       "title": "Drop the puddles in an L",
       "cue": "Luminous Hammer puddles start dropping on you",
@@ -337,7 +337,7 @@
       "key": {
         "cls": "LightRampant",
         "time": 144.1,
-        "line": 831
+        "line": 834
       },
       "title": "Towers done: meet your group",
       "cue": "Towers go off",
@@ -349,7 +349,7 @@
       "key": {
         "cls": "LightRampant",
         "time": 146.709999,
-        "line": 805
+        "line": 808
       },
       "title": "Puddles done: join your group",
       "cue": "Your last puddle drops",
@@ -361,7 +361,7 @@
       "key": {
         "cls": "LightRampant",
         "time": 148.14,
-        "line": 832
+        "line": 835
       },
       "title": "Step clockwise for the orbs",
       "cue": "Lightsteeped stacks tick up",
@@ -373,7 +373,7 @@
       "key": {
         "cls": "LightRampant",
         "time": 149.78,
-        "line": 809
+        "line": 812
       },
       "title": "Dodge the first orbs",
       "cue": "The first set of orbs explodes",
@@ -385,7 +385,7 @@
       "key": {
         "cls": "LightRampant",
         "time": 152.04,
-        "line": 810
+        "line": 813
       },
       "title": "Dodge the second orbs",
       "cue": "The first orbs go off",
@@ -397,7 +397,7 @@
       "key": {
         "cls": "LightRampant",
         "time": 154.99,
-        "line": 811
+        "line": 814
       },
       "title": "Two stacks: soak the centre tower",
       "cue": "The second orbs go off",
@@ -409,7 +409,7 @@
       "key": {
         "cls": "LightRampant",
         "time": 158.69,
-        "line": 812
+        "line": 815
       },
       "title": "Banish spreads or pairs",
       "cue": "Banish III cast starts",
@@ -421,7 +421,7 @@
       "key": {
         "cls": "LightRampant",
         "time": 161.99,
-        "line": 813
+        "line": 816
       },
       "title": "Clock spots for the proteans",
       "cue": "Banish III goes off",

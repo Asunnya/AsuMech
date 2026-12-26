@@ -34,14 +34,14 @@ public sealed class M10sAlleyOopTwoAi : IScenarioAi<M10sAlleyOopTwoState>
         ai.Move(0.3f, () => ByRole(role => OnYourMarker(role)));
         ai.Move(FirstConesAt + 0.25f, () => ByRole(role => state.DoubleDip ? Turned(OnYourMarker(role), DodgeTurn) : null), jitter: 0f, sprint: true);
         ai.Move(SecondConesAt + 0.2f, () => ByRole(role => UnderDeepBlue + StackOffset(role)), jitter: 0f, sprint: true);
-        ai.Move(SteamHitAt + 0.2f, () => ByRole(role => role == PartyRole.MainTank ? BaitDeepImpactFar() : null), jitter: 0f, sprint: true);
+        ai.Move(SteamHitAt + 0.2f, () => ByRole(role => role == PartyRole.OffTank ? BaitDeepImpactFar() : null), jitter: 0f, sprint: true);
         for (var i = 0; i < AroundRedHot.Length; i++)
         {
             var spot = AroundRedHot[i];
-            ai.Move(PyrotationHitAt[i] + 0.1f, () => ByRole(role => role == PartyRole.MainTank ? null : spot + StackOffset(role)), jitter: 0f, sprint: true);
+            ai.Move(PyrotationHitAt[i] + 0.1f, () => ByRole(role => role == PartyRole.OffTank ? null : spot + StackOffset(role)), jitter: 0f, sprint: true);
         }
-        ai.Move(PyrotationHitAt[^1] + 0.5f, () => ByRole(role => role == PartyRole.MainTank ? null : ClearOfThePuddles + StackOffset(role)), jitter: 0f, sprint: true);
-        ai.Move(DeepImpactHitAt + 1.5f, () => ByRole(role => role == PartyRole.MainTank ? ClearOfThePuddles + StackOffset(role) : null), jitter: 0f, sprint: true);
+        ai.Move(PyrotationHitAt[^1] + 0.5f, () => ByRole(role => role == PartyRole.OffTank ? null : ClearOfThePuddles + StackOffset(role)), jitter: 0f, sprint: true);
+        ai.Move(DeepImpactHitAt + 1.5f, () => ByRole(role => role == PartyRole.OffTank ? ClearOfThePuddles + StackOffset(role) : null), jitter: 0f, sprint: true);
     }
 
     private static Vector2 OnYourMarker(PartyRole role)

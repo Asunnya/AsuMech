@@ -62,23 +62,9 @@
         "time": 29.4,
         "line": 83
       },
-      "title": "After Wyrmclaw hits you",
+      "title": "Light parties north and south",
       "cue": "Wyrmclaw hits you",
-      "rule": "Stand 6m north of the centre.",
-      "roles": {
-        "OffTank": {
-          "rule": "Stand 6m south of the centre."
-        },
-        "ShieldHealer": {
-          "rule": "Stand 6m south of the centre."
-        },
-        "MeleeDpsB": {
-          "rule": "Stand 6m south of the centre."
-        },
-        "CasterDps": {
-          "rule": "Stand 6m south of the centre."
-        }
-      },
+      "rule": "Light party 1 stacks 6m north of the centre, light party 2 6m south, so each healer's stack has four players.",
       "tolerance": 2,
       "skip": false
     },
@@ -88,9 +74,9 @@
         "time": 40.96,
         "line": 84
       },
-      "title": "After Akh Afah hits you",
+      "title": "Regroup in the middle",
       "cue": "Akh Afah hits you",
-      "rule": "Stand at the centre.",
+      "rule": "Stack at the centre.",
       "tolerance": 1.5,
       "skip": false
     },
@@ -100,7 +86,7 @@
         "time": 46.38,
         "line": 85
       },
-      "title": "After Hallowed Wings cast starts",
+      "title": "Stack on the side Hallowed Wings leaves safe",
       "cue": "Hallowed Wings cast starts",
       "rule": "Everyone stacks 6m from the centre on the half Hraesvelgr's wing does not cover: south when it cleaves the north, north when it cleaves the south.",
       "tolerance": 2,
@@ -132,24 +118,12 @@
         "time": 55.059998,
         "line": 87
       },
-      "title": "After Hallowed Plume hits you",
+      "title": "Pass Mortal Vow to the main tank",
       "cue": "Hallowed Plume hits you",
-      "rule": "If you have Mortal Vow, go to the centre and pass it to the main tank; otherwise wait 9m south of the centre.",
+      "rule": "If you have Mortal Vow, meet the main tank in the centre and pass it. Everyone else waits 9m south.",
       "roles": {
         "MainTank": {
-          "rule": "Stand at the centre."
-        },
-        "OffTank": {
-          "rule": "Stand 9m south of the centre."
-        },
-        "RegenHealer": {
-          "rule": "Stand 9m south of the centre."
-        },
-        "ShieldHealer": {
-          "rule": "Stand 9m south of the centre."
-        },
-        "CasterDps": {
-          "rule": "If you have Mortal Vow, go to the centre and pass it to the main tank; otherwise wait 9m south of the centre."
+          "rule": "Meet the Mortal Vow holder in the centre and take it."
         }
       },
       "tolerance": 2,
@@ -161,9 +135,9 @@
         "time": 63.370003,
         "line": 88
       },
-      "title": "After Mortal Vow hits you",
+      "title": "Regroup in the middle",
       "cue": "Mortal Vow hits you",
-      "rule": "Stand at the centre.",
+      "rule": "Stack at the centre.",
       "tolerance": 1.5,
       "skip": false
     },
@@ -199,25 +173,8 @@
         "line": 95
       },
       "title": "Line up for Wroth Flames",
-      "cue": "Wyrmclaw hits you",
+      "cue": "Nidhogg casts Hot Wing or Hot Tail",
       "rule": "Hot Wing: line up on the middle line. Hot Tail: line up out on the south side. Spreads go west toward Nidhogg, stacks east toward Hraesvelgr; west to east the order is melee, ranged, healers, tanks.",
-      "roles": {
-        "MainTank": {
-          "rule": "Take your place in the line by your debuff: spread toward Nidhogg, stack or no debuff toward Hraesvelgr."
-        },
-        "OffTank": {
-          "rule": "Take your place in the line by your debuff: spread toward Nidhogg, stack or no debuff toward Hraesvelgr."
-        },
-        "RegenHealer": {
-          "rule": "Take your place in the line by your debuff: spread toward Nidhogg, stack or no debuff toward Hraesvelgr."
-        },
-        "ShieldHealer": {
-          "rule": "Take your place in the line by your debuff: spread toward Nidhogg, stack or no debuff toward Hraesvelgr."
-        },
-        "MeleeDpsA": {
-          "rule": "Take your place in the line by your debuff: spread toward Nidhogg, stack or no debuff toward Hraesvelgr."
-        }
-      },
       "tolerance": 2.5,
       "skip": false
     },
@@ -227,15 +184,15 @@
         "time": 93.310005,
         "line": 96
       },
-      "title": "After Spreading Flames hits you",
+      "title": "Pass Mortal Vow to the off tank",
       "cue": "Spreading Flames hits you",
-      "rule": "Stand about 7m south-south-west of the centre.",
+      "rule": "The tanks pass Mortal Vow 6m north of the centre. Everyone else stays 6m south, away from them.",
       "roles": {
         "MainTank": {
-          "rule": "Stand about 8m north-north-east of the centre."
+          "rule": "Meet the off tank 6m north of the centre and pass Mortal Vow."
         },
         "OffTank": {
-          "rule": "Stand about 8m north-north-east of the centre."
+          "rule": "Meet the main tank 6m north of the centre and take Mortal Vow."
         }
       },
       "tolerance": 2,
@@ -247,9 +204,9 @@
         "time": 97.43,
         "line": 97
       },
-      "title": "After Mortal Atonement on you",
+      "title": "Regroup in the middle",
       "cue": "Mortal Atonement on you",
-      "rule": "Stand at the centre.",
+      "rule": "Stack at the centre.",
       "tolerance": 1.5,
       "skip": false
     },
@@ -277,14 +234,24 @@
       "CasterDps": "dps4"
     },
     "steps": {
-      "DsrP6DoubleDragonsAi@0.3": 1,
+      "DsrP6DoubleDragonsAi@0.3": 0,
+      "DsrP6DoubleDragonsAi@15.05": 1,
+      "DsrP6DoubleDragonsAi@22.33": 7,
       "DsrP6DoubleDragonsAi@29.4": 8,
-      "DsrP6DoubleDragonsAi@40.96": 13,
-      "DsrP6DoubleDragonsAi@74.71": 16,
-      "DsrP6DoubleDragonsAi@97.43": 20
+      "DsrP6DoubleDragonsAi@40.96": 9,
+      "DsrP6DoubleDragonsAi@46.38": 9,
+      "DsrP6DoubleDragonsAi@49.83": 10,
+      "DsrP6DoubleDragonsAi@55.06": 12,
+      "DsrP6DoubleDragonsAi@63.37": 12,
+      "DsrP6DoubleDragonsAi@74.71": 14,
+      "DsrP6DoubleDragonsAi@79.41-84.18": 16,
+      "DsrP6DoubleDragonsAi@87.74": 20,
+      "DsrP6DoubleDragonsAi@93.31": 23,
+      "DsrP6DoubleDragonsAi@97.43": 23
     },
-    "exampleSeed": 1,
-    "residual": 2.241723
+    "exampleSeed": 6,
+    "residual": 8.7,
+    "pages": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23]
   },
   "draft": true
 }

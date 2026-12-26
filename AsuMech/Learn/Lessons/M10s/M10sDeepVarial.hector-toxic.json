@@ -18,9 +18,35 @@
         "time": 0.3,
         "line": 39
       },
-      "title": "After Watersnaking on you",
-      "cue": "Watersnaking on you",
-      "rule": "Firesnaking party spreads along Deep Blue's wall on the east half: tank 6m east of the middle, melee 12m east, healer in the corner, ranged on the east wall just short of it. Watersnaking party stacks by Deep Blue's wall, 7m west of the middle.",
+      "title": "Deep Varial: fire east, water west",
+      "cue": "The wave rises opposite Deep Blue's wall",
+      "rule": "Go to Deep Blue's wall, the one opposite the wave. Fire spreads along its east half, water stacks 7m west of the middle.",
+      "roles": {
+        "MainTank": {
+          "rule": "Go to Deep Blue's wall, the one opposite the wave. Fire: spread east, 6m from the middle. Water: stack 7m west of the middle."
+        },
+        "OffTank": {
+          "rule": "Go to Deep Blue's wall, the one opposite the wave. Fire: spread east, 6m from the middle. Water: stack 7m west of the middle."
+        },
+        "RegenHealer": {
+          "rule": "Go to Deep Blue's wall, the one opposite the wave. Fire: spread east, in the corner. Water: stack 7m west of the middle."
+        },
+        "ShieldHealer": {
+          "rule": "Go to Deep Blue's wall, the one opposite the wave. Fire: spread east, in the corner. Water: stack 7m west of the middle."
+        },
+        "MeleeDpsA": {
+          "rule": "Go to Deep Blue's wall, the one opposite the wave. Fire: spread east, 12m from the middle. Water: stack 7m west of the middle."
+        },
+        "MeleeDpsB": {
+          "rule": "Go to Deep Blue's wall, the one opposite the wave. Fire: spread east, 12m from the middle. Water: stack 7m west of the middle."
+        },
+        "PhysRangedDps": {
+          "rule": "Go to Deep Blue's wall, the one opposite the wave. Fire: spread east, on the east wall just before the corner. Water: stack 7m west of the middle."
+        },
+        "CasterDps": {
+          "rule": "Go to Deep Blue's wall, the one opposite the wave. Fire: spread east, on the east wall just before the corner. Water: stack 7m west of the middle."
+        }
+      },
       "tolerance": 2,
       "skip": false
     },
@@ -30,9 +56,35 @@
         "time": 4.68,
         "line": 40
       },
-      "title": "After Watersnaking on you",
-      "cue": "Watersnaking on you",
-      "rule": "Watersnaking party: if Deep Varial shows four orbs, spread along Deep Blue's wall to the west, tank 6m west of the middle, healer 12m, melee in the corner, ranged on the west wall just short of it; with one orb, stay stacked.",
+      "title": "Four balls: water spreads",
+      "cue": "Deep Varial, 1 or 4 balls on the wave",
+      "rule": "One ball: water stays stacked. Four balls: water spreads along the west half of the wall.",
+      "roles": {
+        "MainTank": {
+          "rule": "Water with one ball: stay stacked. Water with four balls: spread west, 6m from the middle."
+        },
+        "OffTank": {
+          "rule": "Water with one ball: stay stacked. Water with four balls: spread west, 6m from the middle."
+        },
+        "RegenHealer": {
+          "rule": "Water with one ball: stay stacked. Water with four balls: spread west, 12m from the middle."
+        },
+        "ShieldHealer": {
+          "rule": "Water with one ball: stay stacked. Water with four balls: spread west, 12m from the middle."
+        },
+        "MeleeDpsA": {
+          "rule": "Water with one ball: stay stacked. Water with four balls: spread west, in the corner."
+        },
+        "MeleeDpsB": {
+          "rule": "Water with one ball: stay stacked. Water with four balls: spread west, in the corner."
+        },
+        "PhysRangedDps": {
+          "rule": "Water with one ball: stay stacked. Water with four balls: spread west, on the west wall just before the corner."
+        },
+        "CasterDps": {
+          "rule": "Water with one ball: stay stacked. Water with four balls: spread west, on the west wall just before the corner."
+        }
+      },
       "tolerance": 2,
       "skip": false
     },
@@ -42,9 +94,17 @@
         "time": 14.77,
         "line": 41
       },
-      "title": "After Alley-oop Inferno hits you",
-      "cue": "Alley-oop Inferno hits you",
-      "rule": "Firesnaking tank takes the corner by Deep Blue's wall on the east, where the first Hot Aerial lands; the Watersnaking party waits 10m west of the centre.",
+      "title": "Fire tank to the corner, water out",
+      "cue": "The puddles drop",
+      "rule": "Red Hot jumps four times, always to the furthest fire player. Water waits 10m west of the centre; the fire tank goes first.",
+      "roles": {
+        "MainTank": {
+          "rule": "Fire: take the east corner on Deep Blue's side, you bait the first jump. Water: wait 10m west of the centre."
+        },
+        "OffTank": {
+          "rule": "Fire: take the east corner on Deep Blue's side, you bait the first jump. Water: wait 10m west of the centre."
+        }
+      },
       "tolerance": 2,
       "skip": false
     },
@@ -54,9 +114,35 @@
         "time": 15.85,
         "line": 42
       },
-      "title": "After Alley-oop Inferno hits you",
-      "cue": "Alley-oop Inferno hits you",
-      "rule": "Firesnaking players wait on the east wall for their Hot Aerial jump: tank in the corner on Deep Blue's side, melee halfway along the wall on that side, healer and ranged halfway along on the wave's side.",
+      "title": "Hot Aerial: line up on the east wall",
+      "cue": "The steam has burst",
+      "rule": "Fire players wait on the east wall. The jumps go tank, healer, melee, ranged, one player furthest at a time.",
+      "roles": {
+        "MainTank": {
+          "rule": "Fire: hold the corner on Deep Blue's side for the first jump."
+        },
+        "OffTank": {
+          "rule": "Fire: hold the corner on Deep Blue's side for the first jump."
+        },
+        "RegenHealer": {
+          "rule": "Fire: wait halfway along the east wall, on the wave's side. You bait the second jump."
+        },
+        "ShieldHealer": {
+          "rule": "Fire: wait halfway along the east wall, on the wave's side. You bait the second jump."
+        },
+        "MeleeDpsA": {
+          "rule": "Fire: wait halfway along the east wall, on Deep Blue's side. You bait the third jump."
+        },
+        "MeleeDpsB": {
+          "rule": "Fire: wait halfway along the east wall, on Deep Blue's side. You bait the third jump."
+        },
+        "PhysRangedDps": {
+          "rule": "Fire: wait halfway along the east wall, on the wave's side. You bait the fourth jump."
+        },
+        "CasterDps": {
+          "rule": "Fire: wait halfway along the east wall, on the wave's side. You bait the fourth jump."
+        }
+      },
       "tolerance": 2,
       "skip": false
     },
@@ -66,9 +152,9 @@
         "time": 23.65,
         "line": 43
       },
-      "title": "After Hot Aerial resolves",
-      "cue": "Hot Aerial resolves",
-      "rule": "Firesnaking healer: take the east corner on the wave's side for the second jump.",
+      "title": "Healer baits jump 2",
+      "cue": "The first jump starts",
+      "rule": "The fire healer runs to the east corner on the wave's side, to be the furthest player.",
       "tolerance": 2,
       "skip": false
     },
@@ -78,9 +164,9 @@
         "time": 25.009998,
         "line": 44
       },
-      "title": "After Fire Resistance Down II on you",
-      "cue": "Fire Resistance Down II on you",
-      "rule": "Firesnaking tank, your jump is done: wait 4m west of the centre. Firesnaking melee: take the corner on Deep Blue's side for the third jump.",
+      "title": "Melee baits jump 3",
+      "cue": "The first jump lands",
+      "rule": "The fire melee runs to the east corner on Deep Blue's side. The fire tank is done and comes in, 4m west of the centre.",
       "tolerance": 2,
       "skip": false
     },
@@ -90,9 +176,9 @@
         "time": 27.15,
         "line": 50
       },
-      "title": "After Fire Resistance Down II on you",
-      "cue": "Fire Resistance Down II on you",
-      "rule": "Firesnaking healer, your jump is done: wait 4m west of the centre. Firesnaking ranged: take the corner on the wave's side for the last jump.",
+      "title": "Ranged baits jump 4",
+      "cue": "The second jump lands",
+      "rule": "The fire ranged runs to the east corner on the wave's side. The fire healer is done and comes in, 4m west of the centre.",
       "tolerance": 2,
       "skip": false
     },
@@ -102,9 +188,9 @@
         "time": 29.230001,
         "line": 56
       },
-      "title": "After Fire Resistance Down II on you",
-      "cue": "Fire Resistance Down II on you",
-      "rule": "Sickest Take-off: line up in the west lane, or just west of the middle when Deep Blue rides the west lane. Firesnaking party stacks 12m towards the wave wall. Watersnaking party stacks 3m towards it with one orb; with four orbs, spread in a square there, tanks and healers on the wave's side, tanks and melee on the west.",
+      "title": "Sickest Take-off: line up west",
+      "cue": "Deep Blue takes a lane, 2 or 8 orbs",
+      "rule": "Use the west lane; if Deep Blue rides it, stand just west of the middle. Fire stacks 12m towards the wave, water 3m towards it. With eight orbs water spreads in a small square instead.",
       "tolerance": 2.5,
       "skip": false
     },
@@ -114,9 +200,9 @@
         "time": 31.289999,
         "line": 57
       },
-      "title": "After Fire Resistance Down II on you",
-      "cue": "Fire Resistance Down II on you",
-      "rule": "Firesnaking ranged: after your jump, join the Firesnaking stack 12m towards the wave wall.",
+      "title": "Ranged joins the fire stack",
+      "cue": "The last jump lands",
+      "rule": "The fire ranged runs to the fire stack, 12m towards the wave.",
       "tolerance": 2.5,
       "skip": false
     },
@@ -126,9 +212,9 @@
         "time": 36.93,
         "line": 58
       },
-      "title": "After Fire Resistance Down II on you",
-      "cue": "Fire Resistance Down II on you",
-      "rule": "The wave carries you towards Deep Blue's wall: keep the same formation where it drops you.",
+      "title": "Hold your spot after the push",
+      "cue": "The wave carries you 10m",
+      "rule": "Keep the same formation where the wave leaves you. The orbs go off right after.",
       "tolerance": 2.5,
       "skip": false
     },
@@ -138,9 +224,9 @@
         "time": 38.91,
         "line": 59
       },
-      "title": "After Awesome Slab hits you",
-      "cue": "Awesome Slab hits you",
-      "rule": "Everyone stacks on the Firesnaking party's spot for the Take-off orbs.",
+      "title": "Cutback Blaze: stack to bait",
+      "cue": "The orbs have hit",
+      "rule": "Everyone stacks on the fire group's spot. Cutback Blaze spares only the slice towards the closest player, so stay until it hits.",
       "tolerance": 2,
       "skip": false
     },
@@ -150,9 +236,17 @@
         "time": 42.88,
         "line": 60
       },
-      "title": "After Cutback Blaze resolves",
-      "cue": "Cutback Blaze resolves",
-      "rule": "Cutback Blaze leaves fire in the slice the party baited: stack 3.5m behind Red Hot. The Watersnaking tank instead takes the corner furthest from the party and from Deep Blue, to take Deep Impact.",
+      "title": "Cross behind Red Hot",
+      "cue": "Cutback Blaze hits",
+      "rule": "Your slice burns next: the party moves to the other side of Red Hot, 3.5m out.",
+      "roles": {
+        "MainTank": {
+          "rule": "Fire: cross behind Red Hot with the party. Water: run to the corner furthest from Deep Blue and the party, you take Deep Impact alone."
+        },
+        "OffTank": {
+          "rule": "Fire: cross behind Red Hot with the party. Water: run to the corner furthest from Deep Blue and the party, you take Deep Impact alone."
+        }
+      },
       "tolerance": 2.5,
       "skip": false
     },
@@ -162,9 +256,9 @@
         "time": 49.3,
         "line": 61
       },
-      "title": "After Deep Impact hits you",
-      "cue": "Deep Impact hits you",
-      "rule": "Stand at the centre.",
+      "title": "Back to the middle",
+      "cue": "Deep Impact hits the water tank",
+      "rule": "Stack in the centre for Divers' Dare.",
       "tolerance": 1.5,
       "skip": false
     }
@@ -172,20 +266,28 @@
   "toolbox": {
     "planId": "syjvfhacdxz7awet",
     "roleMap": {
-      "PhysRangedDps": "dps4",
-      "OffTank": "tank1",
-      "MainTank": "tank2",
-      "ShieldHealer": "healer1",
-      "RegenHealer": "healer2",
-      "MeleeDpsB": "dps1",
-      "MeleeDpsA": "dps2",
-      "CasterDps": "dps3"
+      "CasterDps": "dps4",
+      "MainTank": "tank1",
+      "OffTank": "tank2",
+      "RegenHealer": "healer1",
+      "ShieldHealer": "healer2",
+      "MeleeDpsA": "dps1",
+      "MeleeDpsB": "dps2",
+      "PhysRangedDps": "dps3"
     },
     "steps": {
-      "M10sDeepVarialAi@49.3": 3
+      "M10sDeepVarialAi@0.3": 15,
+      "M10sDeepVarialAi@4.68": 15,
+      "M10sDeepVarialAi@15.85": 16,
+      "M10sDeepVarialAi@23.65": 16,
+      "M10sDeepVarialAi@25.01": 16,
+      "M10sDeepVarialAi@27.15": 16,
+      "M10sDeepVarialAi@38.91": 17,
+      "M10sDeepVarialAi@42.88": 17
     },
     "exampleSeed": 1,
-    "residual": 1.8
+    "residual": 14.2,
+    "pages": [15, 16, 17]
   },
   "draft": true
 }

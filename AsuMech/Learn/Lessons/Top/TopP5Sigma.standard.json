@@ -18,15 +18,15 @@
         "time": 0.5,
         "line": 36
       },
-      "title": "Initial positions",
-      "cue": "Quickening Dynamis  on you",
-      "rule": "Go to 7m south of the centre.",
+      "title": "Tanks north, party south",
+      "cue": "Omega-M starts Run: mi, Sigma Version",
+      "rule": "The tanks hold Omega-M north of the middle. Everyone else stacks about 6m south.",
       "roles": {
         "MainTank": {
-          "rule": "Go to 5m north of the centre."
+          "rule": "Stand 5m north of the centre, a little west."
         },
         "OffTank": {
-          "rule": "Go to 5m north of the centre."
+          "rule": "Stand 5m north of the centre, a little east."
         }
       },
       "tolerance": 2,
@@ -38,9 +38,9 @@
         "time": 14.1,
         "line": 37
       },
-      "title": "Lineup next to omega M",
-      "cue": "A tether lands on another player",
-      "rule": "Line up toward Omega-M in tether pairs, partners side by side: cross pair nearest it, then square, circle, and triangle at 11m.",
+      "title": "Line up by symbol on Omega-M",
+      "cue": "Symbols and tethers land; Omega-M appears at the edge",
+      "rule": "Line up in front of Omega-M side by side with the partner who has your symbol: Cross nearest to him, then Square, Circle, Triangle. The line decides who takes which Wave Cannon spot.",
       "tolerance": 2.5,
       "skip": false
     },
@@ -50,17 +50,9 @@
         "time": 20,
         "line": 38
       },
-      "title": "Wave cannon spread",
-      "cue": "A tether lands on you",
-      "rule": "Spread on the clock around Omega-M\u0027s side, 12.5m out (at the wall for the far glitch), partners opposite each other: the two pairs without a Wave Cannon mark on the cardinals, the two pairs with one on the intercardinals.",
-      "roles": {
-        "RegenHealer": {
-          "rule": "Spread on the clock around Omega-M\u0027s side, 12.5m out (at the wall for the far glitch), partners opposite each other: the two pairs without a Wave Cannon mark on the cardinals, the two pairs with one on the intercardinals."
-        },
-        "MeleeDpsA": {
-          "rule": "Spread on the clock around Omega-M\u0027s side, 12.5m out (at the wall for the far glitch), partners opposite each other: the two pairs without a Wave Cannon mark on the cardinals, the two pairs with one on the intercardinals."
-        }
-      },
+      "title": "Wave Cannon: go to your clock spot",
+      "cue": "Six players get a Wave Cannon marker",
+      "rule": "Treat Omega-M as north. The pairs where both are marked take the cardinals: the first such pair north and south, the next west and east, left player first. The pairs with one unmarked player take the diagonals: in the first pair the unmarked player goes north-west and the marked one south-east, in the second the unmarked goes north-east and the marked south-west. Mid glitch: 12.5m out. Far glitch: at the wall.",
       "tolerance": 2.5,
       "skip": false
     },
@@ -70,20 +62,9 @@
         "time": 32,
         "line": 39
       },
-      "title": "Knockback pre position",
-      "cue": "Looper on you",
-      "rule": "Come in to 4m from the centre on your Wave Cannon clock spot.",
-      "roles": {
-        "MeleeDpsA": {
-          "rule": "Come in to 4m from the centre on your Wave Cannon clock spot."
-        },
-        "MeleeDpsB": {
-          "rule": "Come in to 4m from the centre on your Wave Cannon clock spot."
-        },
-        "PhysRangedDps": {
-          "rule": "Come in to 4m from the centre on your Wave Cannon clock spot."
-        }
-      },
+      "title": "Come in for the knockback",
+      "cue": "The Wave Cannons and arm lasers go off",
+      "rule": "Step in to 4m from the centre on the same line, and remember the waymark you stood by: it picks your tower.",
       "tolerance": 2.5,
       "skip": false
     },
@@ -93,9 +74,9 @@
         "time": 36,
         "line": 40
       },
-      "title": "Knockback position",
-      "cue": "Looper on you",
-      "rule": "Stand at the centre.",
+      "title": "Set up the knockback to your tower",
+      "cue": "The towers appear; Discharger comes next",
+      "rule": "Stand 1-2m off the centre on the side of your tower, so the knockback throws you into it. With the mid glitch, north is the side with only two towers: 1 and 2 take those two solos, B and C the two south solos, A and 3 share the west pair tower, D and 4 the east one. With the far glitch, north is the pair tower standing alone: 1 and 2 share it, B and 3 the south-west pair, C and 4 the south-east pair, A and D the solos west and east.",
       "tolerance": 1.5,
       "skip": false
     },
@@ -105,20 +86,9 @@
         "time": 41.5,
         "line": 41
       },
-      "title": "Tower positions",
-      "cue": "Discharger resolves",
-      "rule": "The knockback throws you out to your tower: two players on each pair tower, one on each solo tower, set by your clock spot.",
-      "roles": {
-        "OffTank": {
-          "rule": "The knockback throws you out to your tower: two players on each pair tower, one on each solo tower, set by your clock spot."
-        },
-        "MeleeDpsA": {
-          "rule": "The knockback throws you out to your tower: two players on each pair tower, one on each solo tower, set by your clock spot."
-        },
-        "PhysRangedDps": {
-          "rule": "The knockback throws you out to your tower: two players on each pair tower, one on each solo tower, set by your clock spot."
-        }
-      },
+      "title": "Stand in your tower",
+      "cue": "Discharger knocked you back",
+      "rule": "Adjust until you are inside your tower: in its middle with the mid glitch, at the wall end of it with the far glitch.",
       "tolerance": 2.5,
       "skip": false
     },
@@ -128,17 +98,9 @@
         "time": 44,
         "line": 43
       },
-      "title": "Initial positions",
-      "cue": "Twice-come Ruin on you",
-      "rule": "Go to 7m south of the centre.",
-      "roles": {
-        "MainTank": {
-          "rule": "Go to 5m north of the centre."
-        },
-        "OffTank": {
-          "rule": "Go to 5m north of the centre."
-        }
-      },
+      "title": "Back to the middle",
+      "cue": "The towers go off; markers land",
+      "rule": "Come back to the middle and check your marker and whether you have Hello, Near World or Hello, Distant World.",
       "tolerance": 2,
       "skip": false
     },
@@ -148,14 +110,9 @@
         "time": 50,
         "line": 44
       },
-      "title": "Rear lasers pre position",
-      "cue": "Twice-come Ruin on you",
-      "rule": "Bind 1, Attack 1 and Bind 2 go 17m out toward Omega-M, everyone else 17m out on the opposite side; both groups sit 6.5m off the line, to your right as you face out when the lasers turn counter-clockwise, to your left when clockwise.",
-      "roles": {
-        "ShieldHealer": {
-          "rule": "Bind 1, Attack 1 and Bind 2 go 17m out toward Omega-M, everyone else 17m out on the opposite side; both groups sit 6.5m off the line, to your right as you face out when the lasers turn counter-clockwise, to your left when clockwise."
-        }
-      },
+      "title": "Split for the spinning lasers",
+      "cue": "Omega-F and the laser unit appear; its arrow shows the turn",
+      "rule": "Bind 1, Attack 1 and Bind 2 go to the wall on Omega-F\u0027s side, everyone else to the opposite wall. Stand off the line of the first laser so it turns away from you: facing the wall, that is to your right when it turns counter-clockwise, to your left when it turns clockwise.",
       "tolerance": 2.5,
       "skip": false
     },
@@ -165,9 +122,9 @@
         "time": 58,
         "line": 45
       },
-      "title": "Adjust for legs",
-      "cue": "Rear Lasers resolves",
-      "rule": "If Omega-F shows legs, both groups move to 18m out, 2m off the line; with the staff, stay put.",
+      "title": "Legs: hug the laser",
+      "cue": "Omega-F shows legs",
+      "rule": "With legs the sides get hit: both groups step in right behind the laser line, 2m off it at the wall. With the staff her cross hits the middle lines: stay where you are.",
       "tolerance": 2.5,
       "skip": false
     },
@@ -179,7 +136,7 @@
       },
       "title": "Binds show their side",
       "cue": "The first Rear Lasers beam goes off",
-      "rule": "Once the first beam has fired, Bind 1 and Bind 2 take a short step toward the side they'll take for Hello World and hold it for a second, so the party sees who goes where. Don't step early: before that beam the spot is inside it.",
+      "rule": "Once the first laser has fired, Bind 1 and Bind 2 take a short step toward the side they\u0027ll take for Hello World and hold it for a second, so the party sees who goes where. Don\u0027t step earlier: that spot is inside the first laser.",
       "tolerance": 1.5,
       "skip": false
     },
@@ -191,7 +148,7 @@
       },
       "title": "Binds rejoin and hug the line",
       "cue": "Omega-F starts its attack",
-      "rule": "Bind 1 and Bind 2 step back next to Attack 1: with the legs, 2m off the line to hug it; with the staff, back on the lasers' spot. Then go to your Hello World spot behind the sweep.",
+      "rule": "Bind 1 and Bind 2 step back next to Attack 1: 2m off the line with legs, on the first spot with the staff. Then follow the lasers around to your Hello World spot.",
       "tolerance": 1.5,
       "skip": false
     },
@@ -201,26 +158,9 @@
         "time": 62,
         "line": 47
       },
-      "title": "Hello world positions",
-      "cue": "Rear Lasers resolves",
-      "rule": "By marker around Omega-M\u0027s side: Bind 1 and Bind 2 on the front diagonals, Attack 1 at the front wall, Attack 2 and 3 at the side wall, Attack 4 at the back wall, Near World 10m out to the side and Distant World 10m out behind; the side flips with the lasers\u0027 rotation.",
-      "roles": {
-        "OffTank": {
-          "rule": "By marker around Omega-M\u0027s side: Bind 1 and Bind 2 on the front diagonals, Attack 1 at the front wall, Attack 2 and 3 at the side wall, Attack 4 at the back wall, Near World 10m out to the side and Distant World 10m out behind; the side flips with the lasers\u0027 rotation."
-        },
-        "RegenHealer": {
-          "rule": "By marker around Omega-M\u0027s side: Bind 1 and Bind 2 on the front diagonals, Attack 1 at the front wall, Attack 2 and 3 at the side wall, Attack 4 at the back wall, Near World 10m out to the side and Distant World 10m out behind; the side flips with the lasers\u0027 rotation."
-        },
-        "MeleeDpsA": {
-          "rule": "By marker around Omega-M\u0027s side: Bind 1 and Bind 2 on the front diagonals, Attack 1 at the front wall, Attack 2 and 3 at the side wall, Attack 4 at the back wall, Near World 10m out to the side and Distant World 10m out behind; the side flips with the lasers\u0027 rotation."
-        },
-        "MeleeDpsB": {
-          "rule": "By marker around Omega-M\u0027s side: Bind 1 and Bind 2 on the front diagonals, Attack 1 at the front wall, Attack 2 and 3 at the side wall, Attack 4 at the back wall, Near World 10m out to the side and Distant World 10m out behind; the side flips with the lasers\u0027 rotation."
-        },
-        "CasterDps": {
-          "rule": "By marker around Omega-M\u0027s side: Bind 1 and Bind 2 on the front diagonals, Attack 1 at the front wall, Attack 2 and 3 at the side wall, Attack 4 at the back wall, Near World 10m out to the side and Distant World 10m out behind; the side flips with the lasers\u0027 rotation."
-        }
-      },
+      "title": "Hello World: spread by marker",
+      "cue": "Omega-F\u0027s attack goes off; follow the lasers around",
+      "rule": "Treat Omega-F as north. Bind 1 and Bind 2 take the two north diagonals at the wall to bait the arms, Attack 1 the north wall. Attack 4 goes to the south wall and Distant World 10m south. When the lasers turn counter-clockwise, Attack 2 and 3 go to the east wall and Near World 10m east; when they turn clockwise, west.",
       "tolerance": 2.5,
       "skip": false
     },
@@ -230,15 +170,15 @@
         "time": 73,
         "line": 48
       },
-      "title": "Initial positions",
-      "cue": "Quickening Dynamis  on you",
-      "rule": "Go to 7m south of the centre.",
+      "title": "Regroup in the middle",
+      "cue": "The last Hello World hit goes off",
+      "rule": "Come back to the middle: tanks north, party south.",
       "roles": {
         "MainTank": {
-          "rule": "Go to 5m north of the centre."
+          "rule": "Stand 5m north of the centre, a little west."
         },
         "OffTank": {
-          "rule": "Go to 5m north of the centre."
+          "rule": "Stand 5m north of the centre, a little east."
         }
       },
       "tolerance": 2,
@@ -248,20 +188,43 @@
   "toolbox": {
     "planId": "107380954136761\u002Bstgy-f3f6e30d\u002Bstgy-cd5e154e\u002Bstgy-74f579c7",
     "roleMap": {
-      "OffTank": "tank1",
       "MainTank": "tank2",
+      "OffTank": "tank1",
       "RegenHealer": "healer1",
       "ShieldHealer": "healer2",
-      "CasterDps": "dps1",
-      "PhysRangedDps": "dps2",
-      "MeleeDpsB": "dps3",
-      "MeleeDpsA": "dps4"
+      "MeleeDpsA": "dps3",
+      "MeleeDpsB": "dps2",
+      "PhysRangedDps": "dps1",
+      "CasterDps": "dps4"
     },
     "steps": {
-      "TopP5SigmaAi@0.5": 0
+      "TopP5SigmaAi@0.5": 0,
+      "TopP5SigmaAi@14.1": 4,
+      "TopP5SigmaAi@20": 12,
+      "TopP5SigmaAi@20|GlitchType=Far": 13,
+      "TopP5SigmaAi@32": 14,
+      "TopP5SigmaAi@36": 17,
+      "TopP5SigmaAi@36|GlitchType=Far": 21,
+      "TopP5SigmaAi@41.5": 18,
+      "TopP5SigmaAi@41.5|GlitchType=Far": 22,
+      "TopP5SigmaAi@44": 23,
+      "TopP5SigmaAi@50": 27,
+      "TopP5SigmaAi@62": 42,
+      "TopP5SigmaAi@73": 39
     },
-    "exampleSeed": 1,
-    "residual": 3.3
+    "exampleSeed": 273663,
+    "example": {
+      "NewNorthA": "N",
+      "CloseFarTether": "Mid",
+      "TowerNorthFlip": "false",
+      "NewNorthB": "N",
+      "SpinnerRotation": "CounterClockwise",
+      "OmegaFForm": "Staff",
+      "HelloWorld": "[(PhysRangedDps,Near),(ShieldHealer,Far)]",
+      "Dynamis": "[(MainTank,true),(OffTank,true)]"
+    },
+    "residual": 5.3,
+    "pages": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42]
   },
   "draft": true
 }

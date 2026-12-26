@@ -13,9 +13,9 @@ public sealed class M11sOrbitalOmenAi : IScenarioAi<M11sOrbitalOmenState>
 {
     public string Name => "Hector (Toxic)";
 
-    private static readonly Vector2 MainTankTakesTheFirstLine = new(0f, -5f);
-    private static readonly Vector2 OffTankWaitsNortheast = new(4.5f, -4.5f);
-    private static readonly Vector2 MainTankStepsNorthwest = new(-4.5f, -4.5f);
+    private static readonly Vector2 MainTankInFrontForTheFirstLine = new(0f, -4.7f);
+    private static readonly Vector2 OffTankBehindForTheFirstLine = new(0f, -7.4f);
+    private static readonly Vector2 MainTankBehindForTheSecondLine = new(5.3f, -5.3f);
     private static readonly Vector2 OffTankStepsEast = new(5f, 0f);
     private static readonly Vector2 MainTankHoldsTheBossNorth = new(0f, -5f);
     private static readonly Vector2 PartyBehind = new(0f, 6f);
@@ -28,8 +28,8 @@ public sealed class M11sOrbitalOmenAi : IScenarioAi<M11sOrbitalOmenState>
         state = stateParam;
         var ai = new AiManager(world);
 
-        ai.Move(0.3f, () => ByRole(TanksBaitTheLinesPartyBehind));
-        ai.Move(LineAt[0] + 0.3f, () => ByRole(role => role == PartyRole.MainTank ? MainTankStepsNorthwest : null), jitter: 0f, sprint: true);
+        ai.Move(0.3f, () => ByRole(TanksShareTheFirstLinePartyBehind));
+        ai.Move(LineAt[0] + 0.3f, () => ByRole(TanksTurnClockwiseAndSwap), jitter: 0f, sprint: true);
         ai.Move(LineAt[1] + 0.3f, () => ByRole(role => role == PartyRole.OffTank ? OffTankStepsEast : null), jitter: 0f, sprint: true);
         ai.Move(WallExplodesCastAt[0] + WallExplosionResolves + 0.5f, () => ByRole(role => role == PartyRole.MainTank ? MainTankHoldsTheBossNorth : null), jitter: 0f);
         ai.Move(FuryCastAt, () => ByRole(role => InTheSecondPairsQuadrant(1f) + M11sOpenerAi.StackOffset(role)), jitter: 0f, sprint: true);
@@ -37,11 +37,20 @@ public sealed class M11sOrbitalOmenAi : IScenarioAi<M11sOrbitalOmenState>
         ai.Move(PairCastAt[1] + PairResolves + 0.05f, () => ByRole(role => InTheSecondPairsQuadrant(1f) + M11sOpenerAi.StackOffset(role)), jitter: 0f, sprint: true);
     }
 
-    private static Vector2? TanksBaitTheLinesPartyBehind(PartyRole role) => role switch
+    private static Vector2? TanksShareTheFirstLinePartyBehind(PartyRole role) => role switch
     {
-        PartyRole.MainTank => MainTankTakesTheFirstLine,
-        PartyRole.OffTank => OffTankWaitsNortheast,
+        PartyRole.MainTank => MainTankInFrontForTheFirstLine,
+        PartyRole.OffTank => OffTankBehindForTheFirstLine,
         _ => PartyBehind + M11sOpenerAi.StackOffset(role),
+    };
+
+    private static readonly Vector2 OffTankInFrontForTheSecondLine = new(3.6f, -3.6f);
+
+    private static Vector2? TanksTurnClockwiseAndSwap(PartyRole role) => role switch
+    {
+        PartyRole.MainTank => MainTankBehindForTheSecondLine,
+        PartyRole.OffTank => OffTankInFrontForTheSecondLine,
+        _ => null,
     };
 
     private Vector2 InTheSecondPairsQuadrant(float side)

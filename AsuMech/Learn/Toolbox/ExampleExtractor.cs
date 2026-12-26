@@ -73,11 +73,13 @@ public static class ExampleExtractor
                 var count = ExampleOverrides.Items(free[stateName]).Count();
                 var aligned = Aligned(alignedSteps, tokens);
                 if (aligned is null) { skipped.Add($"{name}: no aligned lesson step mentions {string.Join("/", tokens)}"); continue; }
-                // The plan's buffs may land a step or two after the aligned one; look up to the next aligned step.
+                // The plan's buffs may land on an unaligned step after the aligned one, or before it.
                 var end = alignedSteps.Select(a => a.Toolbox).Where(t => t > aligned.Value.Toolbox).DefaultIfEmpty(plan.Steps.Count).Min();
+                var start = alignedSteps.Select(a => a.Toolbox).Where(t => t < aligned.Value.Toolbox).DefaultIfEmpty(-1).Max() + 1;
                 var found = false;
-                for (var t = aligned.Value.Toolbox; t < end && !found; t++)
+                foreach (var t in Enumerable.Range(aligned.Value.Toolbox, end - aligned.Value.Toolbox).Concat(Enumerable.Range(start, aligned.Value.Toolbox - start).Reverse()))
                 {
+                    if (found) break;
                     var previous = t > 0 ? plan.Steps[t - 1] : null;
                     List<string>? Before(ToolboxObject o) => previous?.Objects.FirstOrDefault(p => p.Key == o.Key)?.Buffs;
                     var players = plan.Steps[t].Objects.Where(o => o.Kind == "player" && o.Buffs is { Count: > 0 }).ToList();
@@ -88,7 +90,7 @@ public static class ExampleExtractor
                     pins.Add(new ExtractedPin(name, "[" + string.Join(",", drawn) + "]", $"{how} {string.Join(", ", drawn)} at toolbox step {t} \"{plan.Steps[t].Label}\""));
                     found = true;
                 }
-                if (!found) skipped.Add($"{name}: toolbox steps {aligned.Value.Toolbox}-{end - 1} (\"{plan.Steps[aligned.Value.Toolbox].Label}\"…) draw no group of {count} new buffs");
+                if (!found) skipped.Add($"{name}: toolbox steps {start}-{end - 1} (\"{plan.Steps[aligned.Value.Toolbox].Label}\"…) draw no group of {count} new buffs");
                 continue;
             }
         }

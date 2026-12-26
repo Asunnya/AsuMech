@@ -58,16 +58,16 @@
         "time": 40.9,
         "line": 44
       },
-      "title": "Nails: party by the centre, Ifrit between the close pair",
-      "rule": "Two nails stand close together, two stand alone. The party gathers at the centre marker, shifted a little toward the lone nails, and spreads loosely.",
-      "tolerance": 2,
-      "skip": false,
+      "title": "Nails: party by the first nail, Ifrit in the close pair",
       "cue": "The four Infernal Nails rise",
+      "rule": "Two nails stand close together, two stand alone. The party gathers at the centre marker, a step toward the lone nail on the diagonal, which dies first.",
       "roles": {
         "MainTank": {
           "rule": "Drag Ifrit out between the two close nails, ten metres from the centre, and face him away from the party."
         }
-      }
+      },
+      "tolerance": 2,
+      "skip": false
     },
     {
       "key": {
@@ -75,19 +75,19 @@
         "time": 48.3,
         "line": 45
       },
-      "title": "Baiters to the wall",
-      "rule": "Physical ranged goes to the wall just clockwise of the lone nail across from the close pair; caster goes to the wall just counterclockwise of the other lone nail. Everyone else stays with Ifrit.",
-      "tolerance": 2,
-      "skip": false,
+      "title": "Eruption baiters to the wall",
       "cue": "Inferno Howl goes out and Infernal Fetters ties two players",
+      "rule": "The ranged each go to the wall beside a lone nail, on the side away from the close pair. They are the farthest players, so all four Eruptions follow them. Everyone else stays with Ifrit.",
       "roles": {
         "PhysRangedDps": {
-          "rule": "Wall, just clockwise of the lone nail that faces the close pair."
+          "rule": "The lone nail on the diagonal."
         },
         "CasterDps": {
-          "rule": "Wall, just counterclockwise of the other lone nail."
+          "rule": "The lone nail on the cardinal."
         }
-      }
+      },
+      "tolerance": 2,
+      "skip": false
     },
     {
       "key": {
@@ -107,19 +107,11 @@
         "time": 51.2,
         "line": 47
       },
-      "title": "Bait Eruption 1",
-      "rule": "Baiters: step along the wall toward the close pair, a third of a quarter turn, so the puddle drops behind you.",
+      "title": "Bait the Eruptions over the nails",
+      "cue": "Eruption cast starts under you",
+      "rule": "Baiters run along the wall toward the close pair, past the lone nail, so each Eruption drops where they just stood and hits the nails.",
       "tolerance": 2,
-      "skip": false,
-      "cue": "Eruption cast starts",
-      "roles": {
-        "PhysRangedDps": {
-          "rule": "Along the wall toward the close pair, a third of a quarter turn."
-        },
-        "CasterDps": {
-          "rule": "Along the wall toward the close pair, a third of a quarter turn."
-        }
-      }
+      "skip": false
     },
     {
       "key": {
@@ -127,8 +119,9 @@
         "time": 53.2,
         "line": 48
       },
-      "title": "Bait Eruption 2",
-      "rule": "Baiters: another third of a quarter turn along the wall, toward the close pair.",
+      "title": "Second Eruption: keep moving",
+      "cue": "The next puddle appears under you",
+      "rule": "Baiters keep going the same way along the wall, one more step toward the close pair.",
       "tolerance": 2,
       "skip": false
     },
@@ -138,8 +131,9 @@
         "time": 55.2,
         "line": 49
       },
-      "title": "Bait Eruption 3",
-      "rule": "Baiters: one more step along the wall; you end up a quarter turn from where you started.",
+      "title": "Last Eruption beside the close pair",
+      "cue": "The next puddle appears under you",
+      "rule": "Baiters take one more step along the wall, up to the close pair, so the last Eruptions hit those nails too.",
       "tolerance": 2,
       "skip": false
     },
@@ -149,11 +143,11 @@
         "time": 58.3,
         "line": 50
       },
-      "title": "Baiters return",
+      "title": "Baiters rejoin the party",
+      "cue": "The last Eruption hits and the first nail dies",
       "rule": "Baiters walk back to the party at the centre marker.",
       "tolerance": 2.5,
-      "skip": false,
-      "cue": "The last Eruption hits and the first nail dies"
+      "skip": false
     },
     {
       "key": {
@@ -203,18 +197,10 @@
         "line": 55
       },
       "title": "Baiters to the far wall",
-      "rule": "Physical ranged and caster run to the wall a little past the opposite side of the party's corner, side by side.",
+      "cue": "Ifrit lands in the corner",
+      "rule": "The ranged stand together at the far wall, a bit short of the point opposite the party, on the clockwise side of the corner.",
       "tolerance": 2,
-      "skip": false,
-      "cue": "Ifrit begins Inferno Howl",
-      "roles": {
-        "PhysRangedDps": {
-          "rule": "Wall, slightly clockwise of the point opposite the corner."
-        },
-        "CasterDps": {
-          "rule": "Wall, slightly clockwise of the point opposite the corner, next to the physical ranged."
-        }
-      }
+      "skip": false
     },
     {
       "key": {
@@ -234,11 +220,11 @@
         "time": 89.9,
         "line": 57
       },
-      "title": "Bait Eruption 1",
-      "rule": "Baiters: a third of a quarter turn along the wall, counterclockwise, away from the corner side you came from.",
+      "title": "Bait the Eruptions back toward the party",
+      "cue": "Eruption cast starts under you",
+      "rule": "Baiters run counterclockwise along the wall, back toward the party's corner, one step per Eruption.",
       "tolerance": 2,
-      "skip": false,
-      "cue": "Eruption cast starts"
+      "skip": false
     },
     {
       "key": {
@@ -246,8 +232,9 @@
         "time": 91.9,
         "line": 58
       },
-      "title": "Bait Eruption 2",
-      "rule": "Baiters: same step again, counterclockwise along the wall.",
+      "title": "Second Eruption: keep moving",
+      "cue": "The next puddle appears under you",
+      "rule": "Baiters take the same step again, counterclockwise along the wall.",
       "tolerance": 2,
       "skip": false
     },
@@ -257,8 +244,9 @@
         "time": 93.9,
         "line": 59
       },
-      "title": "Bait Eruption 3",
-      "rule": "Baiters: last step; you are now a quarter turn from the opposite point.",
+      "title": "Last Eruption",
+      "cue": "The next puddle appears under you",
+      "rule": "Baiters take one last step, stopping short of the party so the puddle does not reach the corner.",
       "tolerance": 2,
       "skip": false
     },
@@ -346,19 +334,11 @@
         "time": 149.5,
         "line": 72
       },
-      "title": "Bait Eruption 1",
-      "rule": "Baiters go to the south-east wall.",
+      "title": "Baiters to the south-east wall",
+      "cue": "The last Incinerate lands",
+      "rule": "The ranged stand together at the south-east wall, on the far side from Ifrit.",
       "tolerance": 2,
-      "skip": false,
-      "cue": "Eruption markers after Incinerate",
-      "roles": {
-        "PhysRangedDps": {
-          "rule": "South-east wall, left of the caster."
-        },
-        "CasterDps": {
-          "rule": "South-east wall, right of the physical ranged."
-        }
-      }
+      "skip": false
     },
     {
       "key": {
@@ -366,8 +346,9 @@
         "time": 152.3,
         "line": 73
       },
-      "title": "Bait Eruption 2",
-      "rule": "Baiters: a third of a quarter turn counterclockwise along the wall, toward east.",
+      "title": "Bait the Eruptions along the east wall",
+      "cue": "Eruption cast starts under you",
+      "rule": "Baiters run counterclockwise along the wall, toward east.",
       "tolerance": 2,
       "skip": false
     },
@@ -377,8 +358,9 @@
         "time": 154.3,
         "line": 74
       },
-      "title": "Bait Eruption 3",
-      "rule": "Baiters: east wall.",
+      "title": "Second Eruption: east wall",
+      "cue": "The next puddle appears under you",
+      "rule": "Baiters keep going, just past east.",
       "tolerance": 2,
       "skip": false
     },
@@ -388,8 +370,9 @@
         "time": 156.3,
         "line": 75
       },
-      "title": "Bait Eruption 4",
-      "rule": "Baiters: north-east wall.",
+      "title": "Last Eruption: north-east wall",
+      "cue": "The next puddle appears under you",
+      "rule": "Baiters take one last step to the north-east wall.",
       "tolerance": 2,
       "skip": false
     },
@@ -399,34 +382,59 @@
         "time": 158.3,
         "line": 76
       },
-      "title": "Baiters return",
-      "rule": "Baiters rejoin the party south-west of the centre.",
+      "title": "Stack for the last Flaming Crush",
+      "cue": "The last Eruption hits",
+      "rule": "Baiters rejoin the party south-west of the centre and everyone stacks on the marked player.",
       "tolerance": 2.5,
-      "skip": false,
-      "cue": "The last Eruption hits"
+      "skip": false
     }
   ],
   "toolbox": {
     "planId": "562530446784261",
     "roleMap": {
-      "OffTank": "tank1",
       "MainTank": "tank2",
-      "ShieldHealer": "healer1",
-      "RegenHealer": "healer2",
+      "OffTank": "tank1",
+      "RegenHealer": "healer1",
+      "ShieldHealer": "healer2",
+      "MeleeDpsA": "dps2",
+      "MeleeDpsB": "dps4",
       "PhysRangedDps": "dps1",
-      "CasterDps": "dps2",
-      "MeleeDpsA": "dps3",
-      "MeleeDpsB": "dps4"
+      "CasterDps": "dps3"
     },
     "steps": {
       "UwuP2IfritAi@0.5": 0,
       "UwuP2IfritAi@5.3": 1,
       "UwuP2IfritAi@10.3": 2,
-      "UwuP2IfritAi@67": 7,
-      "UwuP2IfritAi@117.7": 15,
-      "UwuP2IfritAi@156.3": 19
+      "UwuP2IfritAi@40.9": 6,
+      "UwuP2IfritAi@48.3": 6,
+      "UwuP2IfritAi@48.5": 7,
+      "UwuP2IfritAi@51.2": 7,
+      "UwuP2IfritAi@53.2": 8,
+      "UwuP2IfritAi@55.2": 8,
+      "UwuP2IfritAi@58.3": 9,
+      "UwuP2IfritAi@67": 12,
+      "UwuP2IfritAi@72": 12,
+      "UwuP2IfritAi@79.6": 14,
+      "UwuP2IfritAi@82": 15,
+      "UwuP2IfritAi@84.8": 15,
+      "UwuP2IfritAi@89.9": 15,
+      "UwuP2IfritAi@91.9": 16,
+      "UwuP2IfritAi@93.9": 16,
+      "UwuP2IfritAi@95.9": 17,
+      "UwuP2IfritAi@104.85": 19,
+      "UwuP2IfritAi@117.7": 19,
+      "UwuP2IfritAi@119.5": 20,
+      "UwuP2IfritAi@123-133.2": 21,
+      "UwuP2IfritAi@134.9": 27,
+      "UwuP2IfritAi@149.5": 29,
+      "UwuP2IfritAi@152.3": 29,
+      "UwuP2IfritAi@154.3": 29,
+      "UwuP2IfritAi@156.3": 29,
+      "UwuP2IfritAi@158.3": 30
     },
-    "exampleSeed": 1
+    "exampleSeed": 1,
+    "residual": 6.9,
+    "pages": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31]
   },
   "draft": true
 }

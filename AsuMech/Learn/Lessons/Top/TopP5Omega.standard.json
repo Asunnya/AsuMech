@@ -18,9 +18,9 @@
         "time": 20,
         "line": 31
       },
-      "title": "After Diffuse Wave Cannon cast starts",
-      "cue": "Diffuse Wave Cannon cast starts",
-      "rule": "Stack on the side the Diffuse Wave Cannon leaves open: 2.5m from the centre when Omega-F shows legs; with the staff, 17m out away from Omega-M\u0027s sword or 10m out away from its shield.",
+      "title": "First dodge: read the first clones",
+      "cue": "Diffuse Wave Cannon cast: the first Omega-F and Omega-M are out",
+      "rule": "Everyone dodges together. Go to a cardinal the orbs leave open, next to the clone whose side is safe. Omega-F with legs: 2.5m from the middle, on her side if Omega-M has the sword, on his side if he has the shield. Omega-F with the staff: always on Omega-M\u0027s side, 10m out if he has the shield, 17m out if he has the sword.",
       "tolerance": 2.5,
       "skip": false
     },
@@ -30,9 +30,9 @@
         "time": 24,
         "line": 32
       },
-      "title": "After Diffuse Wave Cannon cast starts",
-      "cue": "Diffuse Wave Cannon cast starts",
-      "rule": "Stack on the side the Diffuse Wave Cannon leaves open: 2.5m from the centre when Omega-F shows legs; with the staff, 17m out away from Omega-M\u0027s sword or 10m out away from its shield.",
+      "title": "Second dodge: read the second clones",
+      "cue": "The first pair of attacks goes off",
+      "rule": "Move the moment the first attacks land. Read the second Omega-F and Omega-M the same way: legs, 2.5m from the middle; staff, 10m out against the shield or 17m against the sword. The open cardinal is a quarter turn from the first one.",
       "tolerance": 2.5,
       "skip": false
     },
@@ -42,9 +42,9 @@
         "time": 32,
         "line": 34
       },
-      "title": "Hello world1 pos",
-      "cue": "Oversampled Wave Cannon cast starts",
-      "rule": "Monitor targets go 14m out on the two diagonals of the side the monitor fires at, Near World 10m out on the other side, Distant World 10m out on the north-south axis, the four others to the edge in jump order: north, two on the far side, then south.",
+      "title": "Hello World 1: monitors and jumps",
+      "cue": "Oversampled Wave Cannon cast: Omega shows its side, markers land",
+      "rule": "Bind 1 and Bind 2 stand 14m out on the two diagonals of the side the monitor hits. On the other side, Near World (Triangle) stands 10m out with Attack 2 and 3 behind at the wall. Distant World (Cross) stands 10m south, with Attack 1 at the north wall and Attack 4 behind at the south wall. Some groups stand Distant World north: pick it in the settings if yours does.",
       "tolerance": 2.5,
       "skip": false
     },
@@ -54,9 +54,9 @@
         "time": 48,
         "line": 40
       },
-      "title": "Gather middle",
-      "cue": "Blaster cast starts",
-      "rule": "Stand at the centre.",
+      "title": "Gather in the middle, tethers to Beetle",
+      "cue": "Beetle Omega appears and tethers two players",
+      "rule": "Stack in the middle. The two players with three stacks of Quickening Dynamis (Bind 1 and Bind 2) stand 3m toward Beetle Omega and take its tethers.",
       "tolerance": 1.5,
       "skip": false
     },
@@ -66,17 +66,9 @@
         "time": 53,
         "line": 41
       },
-      "title": "Hello world2 pos",
-      "cue": "A tether lands on ",
-      "rule": "Positions turn with the beetle: Near World 10m out opposite it, Distant World 10m out to its side, the two tethered players at the wall on either side of it, the other four at the wall on the two sides and the far end.",
-      "roles": {
-        "MainTank": {
-          "rule": "Positions turn with the beetle: Near World 10m out opposite it, Distant World 10m out to its side, the two tethered players at the wall on either side of it, the other four at the wall on the two sides and the far end."
-        },
-        "PhysRangedDps": {
-          "rule": "Positions turn with the beetle: Near World 10m out opposite it, Distant World 10m out to its side, the two tethered players at the wall on either side of it, the other four at the wall on the two sides and the far end."
-        }
-      },
+      "title": "Hello World 2: Beetle is north",
+      "cue": "The Blaster tethers are on Bind 1 and Bind 2",
+      "rule": "Treat Beetle Omega as north. Bind 1 and Bind 2 carry the tethers to the wall north-west and north-east. Near World (Triangle) stands 10m south with Attack 2 and 3 behind at the wall. Distant World (Cross) stands 10m east. Attack 1 goes to the west wall, Attack 4 to the east wall.",
       "tolerance": 2.5,
       "skip": false
     },
@@ -86,15 +78,15 @@
         "time": 62,
         "line": 42
       },
-      "title": "Initial positions",
-      "cue": "Hello, Distant World hits you",
-      "rule": "Go to 7m south of the centre.",
+      "title": "Regroup in the middle",
+      "cue": "The last Hello World hit goes off",
+      "rule": "Come back to the middle: tanks north, party south.",
       "roles": {
         "MainTank": {
-          "rule": "Go to 5m north of the centre."
+          "rule": "Stand 5m north of the centre, a little west."
         },
         "OffTank": {
-          "rule": "Go to 5m north of the centre."
+          "rule": "Stand 5m north of the centre, a little east."
         }
       },
       "tolerance": 2,
@@ -108,16 +100,34 @@
       "OffTank": "tank2",
       "RegenHealer": "healer1",
       "ShieldHealer": "healer2",
+      "MeleeDpsA": "dps3",
+      "MeleeDpsB": "dps2",
       "PhysRangedDps": "dps1",
-      "MeleeDpsA": "dps2",
-      "MeleeDpsB": "dps3",
       "CasterDps": "dps4"
     },
     "steps": {
-      "TopP5OmegaAi@20": 4
+      "TopP5OmegaAi@20": 12,
+      "TopP5OmegaAi@24": 21,
+      "TopP5OmegaAi@32": 28,
+      "TopP5OmegaAi@48": 33,
+      "TopP5OmegaAi@53": 36,
+      "TopP5OmegaAi@62": 41
     },
-    "exampleSeed": 5,
-    "residual": 1.9
+    "exampleSeed": 11001,
+    "example": {
+      "FirstFAttack": "Staff",
+      "FirstMAttack": "Shield",
+      "SecondFAttack": "Legs",
+      "SecondMAttack": "Sword",
+      "FirstWaveCannonFront": "false",
+      "MonitorSide": "Right",
+      "BettleSpawnDirection": "N",
+      "ExtraDynamis": "[(MeleeDpsA,true),(MeleeDpsB,true),(PhysRangedDps,true),(CasterDps,true)]",
+      "HelloWorldOrder": "[(MeleeDpsA,First),(OffTank,First),(MainTank,Second),(PhysRangedDps,Second)]",
+      "HelloWorldType": "[(MeleeDpsA,Near),(OffTank,Far),(MainTank,Near),(PhysRangedDps,Far)]"
+    },
+    "residual": 4.2,
+    "pages": [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 44, 45]
   },
   "draft": true
 }

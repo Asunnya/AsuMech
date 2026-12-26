@@ -18,9 +18,9 @@
         "time": 1.1,
         "line": 41
       },
-      "title": "After Flood cast starts",
-      "cue": "Flood cast starts",
-      "rule": "Stack with the party about 4m from Kefka on the side (north, east, south or west) that the first two pairs of waves both miss. After the second hit, and again after the third, move a quarter round Kefka the same way, into ground the waves have already crossed.",
+      "title": "Flood: start on the safe side, then rotate",
+      "cue": "Chaotic Flood's first waves appear",
+      "rule": "Stack about 4m from Kefka on the side (north, east, south or west) that the first two pairs of waves both miss, and hold it through both hits. After the second hit, and again after the third, move a quarter round Kefka the same way, into ground the waves have already crossed.",
       "tolerance": 2,
       "skip": false
     }
@@ -42,11 +42,7 @@
     },
     "exampleSeed": 4,
     "residual": 6.1,
-    "pages": [
-      4,
-      5,
-      6
-    ]
+    "pages": [4, 5, 6]
   },
   "draft": true
 }

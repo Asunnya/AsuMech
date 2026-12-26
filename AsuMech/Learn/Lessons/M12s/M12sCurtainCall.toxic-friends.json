@@ -12,11 +12,11 @@
       "key": {
         "cls": "M12sCurtainCallAi",
         "time": 0.5,
-        "line": 33
+        "line": 38
       },
       "title": "Stack to start the puddles",
       "cue": "Lindwurm appears",
-      "rule": "Stack a few metres south of the centre, leaning toward the side the dragon head will cleave (west when the head rises east, east when it rises west).",
+      "rule": "Act 3 left holes in the floor, so look at which squares are missing. Cardinal platforms: stack at the north edge, to the west of Lindwurm. Intercardinal platforms: stack a little north-west of the middle, between the north and west holes. The first puddle lands there.",
       "tolerance": 1.5,
       "skip": false
     },
@@ -25,47 +25,48 @@
         "cls": "M12sCurtainCallAi",
         "from": 7.71,
         "to": 13.650001,
-        "line": 37
+        "line": 42
       },
-      "title": "Walk the puddles in a loop",
+      "title": "Walk the puddles around the holes",
       "cue": "Phagocyte Spotlight drops a puddle under you",
-      "rule": "Each puddle lands where you stood, so move on as a group after each one: out to the cleave side, up that side to the north, across the north, then back in toward the middle on the head's side.",
+      "rule": "Each puddle lands where you stood, so move on as a group after each one. Cardinal platforms: east along the north edge, then south, then west to just north of the middle. Intercardinal platforms: a full lap of the north-west platform, north first, then west, south and back to the start.",
       "tolerance": 2.5,
       "skip": false
     },
     {
       "key": {
         "cls": "M12sCurtainCallAi",
-        "time": 15.610001,
-        "line": 39
+        "from": 16.75,
+        "to": 20.5,
+        "line": 78
       },
       "title": "Rotting in the cleave, Bursting by the head",
       "cue": "The dragon head rises on one side",
-      "rule": "With Rotting Flesh, stand spread inside the head's cleave: the hit cures it and you then spread Cell Shedding. With Bursting Grotesquerie, spread on the head's side, out of the cleave. Each role's four players take the same four spots.",
+      "rule": "Leave once the fourth puddle has gone off, walking around the holes. With Rotting Flesh, stand spread inside the head's cleave: the hit cures it and you then spread Cell Shedding. With Bursting Grotesquerie, spread on the head's side, out of the cleave. Each role's four players take the same four spots.",
       "roles": {
         "MainTank": {
-          "rule": "Rotting: in the cleave close to the middle, north half. Bursting: beside the head, at the north edge."
+          "rule": "Rotting, cardinal platforms: at the north edge, on the side away from the head; intercardinal: just north of the middle. Bursting: at the north edge, on the head's side."
         },
         "MeleeDpsA": {
-          "rule": "Rotting: in the cleave close to the middle, north half. Bursting: beside the head, at the north edge."
+          "rule": "Rotting, cardinal platforms: at the north edge, on the side away from the head; intercardinal: just north of the middle. Bursting: at the north edge, on the head's side."
         },
         "OffTank": {
-          "rule": "Rotting: deep in the cleave by the far wall, just north of the middle line. Bursting: the head-side wall, north half."
+          "rule": "Rotting, cardinal platforms: away from the head, a little north of the middle line; intercardinal: between the middle and the hole on the head's side. Bursting, cardinal platforms: on the head's side, a little north of the middle line; intercardinal: on the northern platform of the head's side."
         },
         "MeleeDpsB": {
-          "rule": "Rotting: deep in the cleave by the far wall, just north of the middle line. Bursting: the head-side wall, north half."
+          "rule": "Rotting, cardinal platforms: away from the head, a little north of the middle line; intercardinal: between the middle and the hole on the head's side. Bursting, cardinal platforms: on the head's side, a little north of the middle line; intercardinal: on the northern platform of the head's side."
         },
         "RegenHealer": {
-          "rule": "Rotting: in the cleave close to the middle, south half. Bursting: the head-side wall, south half."
+          "rule": "Rotting: in the cleave, just south of the middle. Bursting, cardinal platforms: on the head's side, middle line, near the wall; intercardinal: at the south edge, on the head's side."
         },
         "PhysRangedDps": {
-          "rule": "Rotting: in the cleave close to the middle, south half. Bursting: the head-side wall, south half."
+          "rule": "Rotting: in the cleave, just south of the middle. Bursting, cardinal platforms: on the head's side, middle line, near the wall; intercardinal: at the south edge, on the head's side."
         },
         "ShieldHealer": {
-          "rule": "Rotting: deep in the cleave toward the far south corner. Bursting: on the head's side near the south edge."
+          "rule": "Rotting, cardinal platforms: away from the head, south half; intercardinal: between the middle and the hole across from the head. Bursting: on the head's side, south half; with intercardinal platforms, on the southern one."
         },
         "CasterDps": {
-          "rule": "Rotting: deep in the cleave toward the far south corner. Bursting: on the head's side near the south edge."
+          "rule": "Rotting, cardinal platforms: away from the head, south half; intercardinal: between the middle and the hole across from the head. Bursting: on the head's side, south half; with intercardinal platforms, on the southern one."
         }
       },
       "tolerance": 2.0,
@@ -75,7 +76,7 @@
       "key": {
         "cls": "M12sCurtainCallAi",
         "time": 22.01,
-        "line": 40
+        "line": 45
       },
       "title": "Stack in the middle",
       "cue": "Cell chain marker on everyone",
@@ -87,7 +88,7 @@
       "key": {
         "cls": "M12sCurtainCallAi",
         "time": 27.09,
-        "line": 41
+        "line": 46
       },
       "title": "Break the chains on the walls",
       "cue": "Unbreakable Flesh α: you are chained to a partner",
@@ -113,7 +114,7 @@
       "key": {
         "cls": "M12sCurtainCallAi",
         "time": 29.94,
-        "line": 42
+        "line": 47
       },
       "title": "Safe corner on your side",
       "cue": "Your chain breaks",
@@ -125,7 +126,7 @@
       "key": {
         "cls": "M12sCurtainCallAi",
         "time": 35.48,
-        "line": 43
+        "line": 48
       },
       "title": "Stack north for Splattershed",
       "cue": "Burst goes off",
@@ -134,5 +135,32 @@
       "skip": false
     }
   ],
+  "toolbox": {
+    "planId": "m1AMDbG_jxkgkPRc",
+    "roleMap": {
+      "MainTank": "tank1",
+      "OffTank": "tank2",
+      "RegenHealer": "healer1",
+      "ShieldHealer": "healer2",
+      "MeleeDpsA": "dps1",
+      "MeleeDpsB": "dps2",
+      "PhysRangedDps": "dps3",
+      "CasterDps": "dps4"
+    },
+    "steps": {
+      "M12sCurtainCallAi@0.5|CardinalPlatforms=true": 23,
+      "M12sCurtainCallAi@0.5|CardinalPlatforms=false": 25,
+      "M12sCurtainCallAi@7.71-13.65|CardinalPlatforms=true": 23,
+      "M12sCurtainCallAi@7.71-13.65|CardinalPlatforms=false": 25,
+      "M12sCurtainCallAi@16.75-20.5|CardinalPlatforms=true": 24,
+      "M12sCurtainCallAi@16.75-20.5|CardinalPlatforms=false": 26,
+      "M12sCurtainCallAi@22.01": 27,
+      "M12sCurtainCallAi@27.09": 28,
+      "M12sCurtainCallAi@29.94": 29
+    },
+    "exampleSeed": 6,
+    "residual": 7.0,
+    "pages": [23, 24, 25, 26, 27, 28, 29]
+  },
   "draft": true
 }

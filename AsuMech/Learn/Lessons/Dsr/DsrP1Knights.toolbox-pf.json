@@ -14,27 +14,15 @@
         "time": 0.3,
         "line": 54
       },
-      "title": "After Ser Grinnaux appears",
+      "title": "Tanks north, party south",
       "cue": "Ser Grinnaux appears",
-      "rule": "Stand near waymark 2, 4m north of the centre.",
+      "rule": "Tanks on the north side, everyone else on the south side, a few metres from the centre.",
       "roles": {
-        "RegenHealer": {
-          "rule": "Stand near waymark B, 4m south of the centre."
+        "MainTank": {
+          "rule": "Hold Adelphel north-west of the centre."
         },
-        "ShieldHealer": {
-          "rule": "Stand near waymark C, 4m south of the centre."
-        },
-        "MeleeDpsA": {
-          "rule": "Stand near waymark B, 4m south-west of the centre."
-        },
-        "MeleeDpsB": {
-          "rule": "Stand near waymark C, 4m south-east of the centre."
-        },
-        "PhysRangedDps": {
-          "rule": "Stand near waymark B, 5m south of the centre."
-        },
-        "CasterDps": {
-          "rule": "Stand near waymark C, 5m south of the centre."
+        "OffTank": {
+          "rule": "Hold Grinnaux north-east of the centre."
         }
       },
       "tolerance": 2,
@@ -46,15 +34,15 @@
         "time": 16.4,
         "line": 56
       },
-      "title": "After a tether lands on you",
-      "cue": "A tether lands on you",
-      "rule": "Go to 4m south of the centre.",
+      "title": "Stack south for Heavensblaze",
+      "cue": "Empty Dimension resolves",
+      "rule": "Stack just south of the centre to share Heavensblaze.",
       "roles": {
-        "MainTank": {
-          "rule": "Stand near waymark 2, 5m north-west of the centre."
-        },
         "OffTank": {
-          "rule": "Go to 4m north of the centre."
+          "rule": "Walk through the Holy Shield Bash tether to take it, then hold it north of the centre."
+        },
+        "MainTank": {
+          "rule": "Keep Adelphel north-west, off the stack and off the off tank."
         }
       },
       "tolerance": 2,
@@ -66,29 +54,9 @@
         "time": 25,
         "line": 57
       },
-      "title": "After Holy Bladedance hits you",
-      "cue": "Holy Bladedance hits you",
-      "rule": "Stand near waymark 2, 4m north of the centre.",
-      "roles": {
-        "RegenHealer": {
-          "rule": "Stand near waymark B, 4m south of the centre."
-        },
-        "ShieldHealer": {
-          "rule": "Stand near waymark C, 4m south of the centre."
-        },
-        "MeleeDpsA": {
-          "rule": "Stand near waymark B, 4m south-west of the centre."
-        },
-        "MeleeDpsB": {
-          "rule": "Stand near waymark C, 4m south-east of the centre."
-        },
-        "PhysRangedDps": {
-          "rule": "Stand near waymark B, 5m south of the centre."
-        },
-        "CasterDps": {
-          "rule": "Stand near waymark C, 5m south of the centre."
-        }
-      },
+      "title": "Back to your spots",
+      "cue": "Holy Bladedance ends",
+      "rule": "Tanks on the north side, everyone else on the south side, a few metres from the centre.",
       "tolerance": 2,
       "skip": false
     },
@@ -122,29 +90,9 @@
         "time": 48.6,
         "line": 61
       },
-      "title": "After Hyperdimensional Slash hits you",
-      "cue": "Hyperdimensional Slash hits you",
-      "rule": "Stand near waymark 2, 4m north of the centre.",
-      "roles": {
-        "RegenHealer": {
-          "rule": "Stand near waymark B, 4m south of the centre."
-        },
-        "ShieldHealer": {
-          "rule": "Stand near waymark C, 4m south of the centre."
-        },
-        "MeleeDpsA": {
-          "rule": "Stand near waymark B, 4m south-west of the centre."
-        },
-        "MeleeDpsB": {
-          "rule": "Stand near waymark C, 4m south-east of the centre."
-        },
-        "PhysRangedDps": {
-          "rule": "Stand near waymark B, 5m south of the centre."
-        },
-        "CasterDps": {
-          "rule": "Stand near waymark C, 5m south of the centre."
-        }
-      },
+      "title": "Regroup for the knockback",
+      "cue": "The second Hyperdimensional Slash resolves",
+      "rule": "Tanks on the north side, everyone else on the south side, a few metres from the centre.",
       "tolerance": 2,
       "skip": false
     },
@@ -178,27 +126,12 @@
         "time": 66,
         "line": 65
       },
-      "title": "After Execution hits you",
-      "cue": "Execution hits you",
-      "rule": "Stand near waymark 2, 4m north of the centre.",
+      "title": "Interrupt Holiest Hallowing",
+      "cue": "Execution resolves",
+      "rule": "Tanks on the north side, everyone else on the south side, a few metres from the centre.",
       "roles": {
-        "RegenHealer": {
-          "rule": "Stand near waymark B, 4m south of the centre."
-        },
-        "ShieldHealer": {
-          "rule": "Stand near waymark C, 4m south of the centre."
-        },
-        "MeleeDpsA": {
-          "rule": "Stand near waymark B, 4m south-west of the centre."
-        },
-        "MeleeDpsB": {
-          "rule": "Stand near waymark C, 4m south-east of the centre."
-        },
-        "PhysRangedDps": {
-          "rule": "Stand near waymark B, 5m south of the centre."
-        },
-        "CasterDps": {
-          "rule": "Stand near waymark C, 5m south of the centre."
+        "MainTank": {
+          "rule": "Bring Adelphel back north and interrupt his Holiest Hallowing."
         }
       },
       "tolerance": 2,
@@ -210,10 +143,10 @@
         "time": 77.2,
         "line": 67
       },
-      "title": "After Heavensflame cast starts",
-      "cue": "Heavensflame cast starts",
-      "rule": "Stand at the centre.",
-      "tolerance": 2,
+      "title": "Chain starts by symbol",
+      "cue": "A playstation symbol lands on you",
+      "rule": "Line up around Grinnaux on the side the knockback should throw you. Crosses go north and south, circles east and west, squares north-east and south-west, triangles south-east and north-west. Tanks take the north and north-east ends, healers the south and south-east ones, DPS the west half; with two circles, the melee goes east.",
+      "tolerance": 1.5,
       "skip": false
     },
     {
@@ -222,29 +155,9 @@
         "time": 85.6,
         "line": 68
       },
-      "title": "After Heavensflame hits you",
-      "cue": "Heavensflame hits you",
-      "rule": "Stand near waymark 2, 4m north of the centre.",
-      "roles": {
-        "RegenHealer": {
-          "rule": "Stand near waymark B, 4m south of the centre."
-        },
-        "ShieldHealer": {
-          "rule": "Stand near waymark C, 4m south of the centre."
-        },
-        "MeleeDpsA": {
-          "rule": "Stand near waymark B, 4m south-west of the centre."
-        },
-        "MeleeDpsB": {
-          "rule": "Stand near waymark C, 4m south-east of the centre."
-        },
-        "PhysRangedDps": {
-          "rule": "Stand near waymark B, 5m south of the centre."
-        },
-        "CasterDps": {
-          "rule": "Stand near waymark C, 5m south of the centre."
-        }
-      },
+      "title": "Regroup after the chains",
+      "cue": "Holy Chain breaks",
+      "rule": "Tanks on the north side, everyone else on the south side, a few metres from the centre.",
       "tolerance": 2,
       "skip": false
     },
@@ -266,29 +179,9 @@
         "time": 100.4,
         "line": 70
       },
-      "title": "After Holiest of Holy resolves",
+      "title": "Back to your spots",
       "cue": "Holiest of Holy resolves",
-      "rule": "Stand near waymark 2, 4m north of the centre.",
-      "roles": {
-        "RegenHealer": {
-          "rule": "Stand near waymark B, 4m south of the centre."
-        },
-        "ShieldHealer": {
-          "rule": "Stand near waymark C, 4m south of the centre."
-        },
-        "MeleeDpsA": {
-          "rule": "Stand near waymark B, 4m south-west of the centre."
-        },
-        "MeleeDpsB": {
-          "rule": "Stand near waymark C, 4m south-east of the centre."
-        },
-        "PhysRangedDps": {
-          "rule": "Stand near waymark B, 5m south of the centre."
-        },
-        "CasterDps": {
-          "rule": "Stand near waymark C, 5m south of the centre."
-        }
-      },
+      "rule": "Tanks on the north side, everyone else on the south side, a few metres from the centre.",
       "tolerance": 2,
       "skip": false
     },
@@ -298,9 +191,9 @@
         "time": 109.5,
         "line": 72
       },
-      "title": "After Holiest Hallowing cast starts",
-      "cue": "Holiest Hallowing cast starts",
-      "rule": "Go to 11m west of the centre.",
+      "title": "Stack behind Charibert",
+      "cue": "Pure of Heart begins",
+      "rule": "The prison closes on the west side: stack in its middle, behind Charibert, and wait for your pair to be called.",
       "tolerance": 1.5,
       "skip": false
     },
@@ -311,9 +204,9 @@
         "to": 140.27,
         "line": 78
       },
-      "title": "After Shockwave resolves",
+      "title": "Bait Brightwing with your pair",
       "cue": "Shockwave resolves",
-      "rule": "Go to 12m south-west of the centre.",
+      "rule": "The two players closest to Charibert take the cones: healers first, then melee, ranged and tanks. On your turn step in front of him with your partner, one on each side.",
       "tolerance": 2,
       "skip": false
     },
@@ -324,9 +217,9 @@
         "to": 143.67,
         "line": 79
       },
-      "title": "After Brightwing hits you",
-      "cue": "Brightwing hits you",
-      "rule": "Stand near waymark 1, 5m west of the centre.",
+      "title": "Carry Skyblind out",
+      "cue": "Skyblind on you",
+      "rule": "Take your puddle away from the stack before Skyblind runs out. The pairs alternate sides: healers east, melee west, ranged east, tanks west.",
       "tolerance": 2,
       "skip": false
     },
@@ -337,9 +230,9 @@
         "to": 148.97,
         "line": 80
       },
-      "title": "After Light Resistance Down on you",
-      "cue": "Light Resistance Down on you",
-      "rule": "Go to 11m west of the centre.",
+      "title": "Return behind Charibert",
+      "cue": "Skyblind runs out",
+      "rule": "Once your puddle is down, walk back into the stack behind Charibert.",
       "tolerance": 2,
       "skip": false
     },
@@ -349,15 +242,15 @@
         "time": 149,
         "line": 82
       },
-      "title": "After Light Resistance Down on you",
-      "cue": "Light Resistance Down on you",
-      "rule": "Stand near waymark B, 5m south of the centre.",
+      "title": "Get ready for Thordan",
+      "cue": "Charibert falls",
+      "rule": "Stack south of the centre as King Thordan arrives.",
       "roles": {
         "MainTank": {
-          "rule": "Stand near waymark 2, 6m north of the centre."
+          "rule": "Wait north of the centre to pick up Thordan."
         },
         "OffTank": {
-          "rule": "Stand near waymark 3, 5m north of the centre."
+          "rule": "Wait just beside the main tank."
         }
       },
       "tolerance": 2,
@@ -371,42 +264,34 @@
       "MainTank": "tank2",
       "RegenHealer": "healer1",
       "ShieldHealer": "healer2",
-      "MeleeDpsA": "dps1",
-      "PhysRangedDps": "dps2",
+      "PhysRangedDps": "dps1",
+      "MeleeDpsA": "dps2",
       "MeleeDpsB": "dps3",
       "CasterDps": "dps4"
     },
     "steps": {
-      "DsrP1KnightsAi@0.3": 1,
+      "DsrP1KnightsAi@0.3": 0,
       "DsrP1KnightsAi@16.4": 2,
       "DsrP1KnightsAi@25": 3,
       "DsrP1KnightsAi@35": 4,
       "DsrP1KnightsAi@41.2": 6,
+      "DsrP1KnightsAi@48.6": 7,
       "DsrP1KnightsAi@50.9": 7,
       "DsrP1KnightsAi@59.2": 8,
-      "DsrP1KnightsAi@77.2": 11,
+      "DsrP1KnightsAi@66": 10,
+      "DsrP1KnightsAi@77.2": 12,
       "DsrP1KnightsAi@85.6": 14,
+      "DsrP1KnightsAi@95.4": 14,
+      "DsrP1KnightsAi@100.4": 14,
       "DsrP1KnightsAi@109.5": 15,
-      "DsrP1KnightsAi@125.16-140.27": 16,
+      "DsrP1KnightsAi@125.16-140.27": 15,
       "DsrP1KnightsAi@128.56-143.67": 17,
-      "DsrP1KnightsAi@133.86-148.97": 18
+      "DsrP1KnightsAi@133.86-148.97": 18,
+      "DsrP1KnightsAi@149": 22
     },
-    "exampleSeed": 3,
-    "residual": 3.857058,
-    "pages": [
-      0,
-      5,
-      9,
-      10,
-      12,
-      13,
-      19,
-      20,
-      21,
-      22,
-      23,
-      24
-    ]
+    "exampleSeed": 6,
+    "residual": 5.3,
+    "pages": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24]
   },
   "draft": true
 }

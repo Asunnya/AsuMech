@@ -159,10 +159,10 @@
       "OffTank": "tank2",
       "RegenHealer": "healer1",
       "ShieldHealer": "healer2",
-      "PhysRangedDps": "dps1",
-      "CasterDps": "dps2",
-      "MeleeDpsA": "dps3",
-      "MeleeDpsB": "dps4"
+      "PhysRangedDps": "dps3",
+      "CasterDps": "dps4",
+      "MeleeDpsA": "dps2",
+      "MeleeDpsB": "dps1"
     },
     "steps": {
       "DsrP5WrathAi@0.3": 0,
@@ -176,8 +176,8 @@
       "DsrP5WrathAi@56.1": 10,
       "DsrP5WrathAi@58.84": 11
     },
-    "exampleSeed": 1,
-    "residual": 12.9,
+    "exampleSeed": 5,
+    "residual": 9.9,
     "pages": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
   },
   "draft": true

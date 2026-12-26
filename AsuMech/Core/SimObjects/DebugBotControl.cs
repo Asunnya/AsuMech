@@ -7,4 +7,7 @@ namespace AsuMech.Core.SimObjects;
 internal static class DebugBotControl
 {
     public static bool Enabled { get; set; }
+
+    // The fight's speed: the client walks the player in real time whatever it is.
+    public static float TimeScale { get; set; } = 1f;
 }

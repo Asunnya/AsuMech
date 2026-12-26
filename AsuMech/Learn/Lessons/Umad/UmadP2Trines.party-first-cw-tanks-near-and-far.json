@@ -42,15 +42,15 @@
         "time": 12.3,
         "line": 36
       },
-      "title": "Wait outside the first trines",
+      "title": "Wait in the middle for the first trines",
       "cue": "Wings of Destruction resolves",
-      "rule": "Step just outside the circles of the first three trines, as close as you can to the spot you dive into next: the party next to the first trine clockwise from north.",
+      "rule": "Go back to the middle and stay there until the first three trines explode. Use the time to find the spot you run to next: the party takes the first trine clockwise from north.",
       "roles": {
         "MainTank": {
-          "rule": "Wait next to your near spot: the clear spot closest to the centre that the later trines miss, away from the party."
+          "rule": "Wait in the middle and find your near spot: the clear spot closest to the centre that the later trines miss, away from the party."
         },
         "OffTank": {
-          "rule": "Wait next to your far spot: the outer edge clear of the later trines, on the west side when there's a choice."
+          "rule": "Wait in the middle and find your far spot: the outer edge clear of the later trines, on the west side when there's a choice."
         }
       },
       "tolerance": 2.5,
@@ -64,7 +64,7 @@
       },
       "title": "Dive into the first explosion",
       "cue": "The first trines explode",
-      "rule": "As the first trines go off, run into them. The party stacks in the first trine clockwise from north; tanks take their near and far spots for the Wings of Destruction busters on the nearest and farthest players.",
+      "rule": "As the first trines go off, sprint out of the middle. The party stacks in the first trine clockwise from north; tanks take their near and far spots for the Wings of Destruction busters on the nearest and farthest players.",
       "roles": {
         "MainTank": {
           "rule": "Near spot: the clear spot closest to the centre, at least 4m out, that the later trines miss."
@@ -112,17 +112,21 @@
   "toolbox": {
     "planId": "apkh6ytq72w8pt3v",
     "roleMap": {
-      "MainTank": "tank1",
-      "OffTank": "tank2",
+      "MainTank": "tank2",
+      "OffTank": "tank1",
       "RegenHealer": "healer1",
       "MeleeDpsA": "dps1",
       "PhysRangedDps": "dps3"
     },
     "steps": {
-      "UmadP2TrinesAi@29.64": 12
+      "UmadP2TrinesAi@0.3": 12,
+      "UmadP2TrinesAi@8.32": 12,
+      "UmadP2TrinesAi@12.3": 13,
+      "UmadP2TrinesAi@17.94": 14
     },
-    "exampleSeed": 1,
-    "residual": 1.5044575
+    "exampleSeed": 13,
+    "residual": 6.1,
+    "pages": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 15, 16]
   },
   "draft": true
 }

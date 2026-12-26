@@ -18,27 +18,33 @@
         "time": 0.5,
         "line": 44
       },
-      "title": "After Red Hot appears",
-      "cue": "Red Hot appears",
-      "rule": "Go to the north-west wall.",
+      "title": "Spread to the corners",
+      "cue": "Red Hot is about to split the arena",
+      "rule": "Group 1 (MT, H1, M1, R1) goes west and group 2 (OT, H2, M2, R2) east, close to the side wall, ranged and tanks north, healers and melee south. The fire line keeps you on your side.",
       "roles": {
+        "MainTank": {
+          "rule": "Drop your puddle by the side wall, west, 12.5m north of the middle. The fire line keeps you on your side."
+        },
         "OffTank": {
-          "rule": "Go to the north-east wall."
+          "rule": "Drop your puddle by the side wall, east, 12.5m north of the middle. The fire line keeps you on your side."
         },
         "RegenHealer": {
-          "rule": "Go to the south-west wall."
+          "rule": "Drop your puddle by the side wall, in the south-west corner. The fire line keeps you on your side."
         },
         "ShieldHealer": {
-          "rule": "Go to the south-east wall."
+          "rule": "Drop your puddle by the side wall, in the south-east corner. The fire line keeps you on your side."
         },
         "MeleeDpsA": {
-          "rule": "Go to the south-west wall."
+          "rule": "Drop your puddle by the side wall, west, 12.5m south of the middle. The fire line keeps you on your side."
         },
         "MeleeDpsB": {
-          "rule": "Go to the south-east wall."
+          "rule": "Drop your puddle by the side wall, east, 12.5m south of the middle. The fire line keeps you on your side."
+        },
+        "PhysRangedDps": {
+          "rule": "Drop your puddle by the side wall, in the north-west corner. The fire line keeps you on your side."
         },
         "CasterDps": {
-          "rule": "Go to the north-east wall."
+          "rule": "Drop your puddle by the side wall, in the north-east corner. The fire line keeps you on your side."
         }
       },
       "tolerance": 2,
@@ -50,9 +56,35 @@
         "time": 20.81,
         "line": 45
       },
-      "title": "After Alley-oop Inferno hits you",
-      "cue": "Alley-oop Inferno hits you",
-      "rule": "Take your protean spot on your side of the fire. If Deep Blue landed on your half, stand 5m around her: ranged north, healers south, tanks outer-north, melee outer-south. On the other half, line up 5m off the fire: ranged far north, tanks just north of the middle, melee just south, healers far south.",
+      "title": "Alley-oop: proteans on your side",
+      "cue": "The puddles drop, Deep Blue lands on one half",
+      "rule": "Next to Deep Blue: stand 5m around the boss. On the other half: line up north to south, 5m from the fire line.",
+      "roles": {
+        "MainTank": {
+          "rule": "Next to Deep Blue: outer side of the boss, a little north. On the other half: just north of the middle, 5m from the fire line."
+        },
+        "OffTank": {
+          "rule": "Next to Deep Blue: outer side of the boss, a little north. On the other half: just north of the middle, 5m from the fire line."
+        },
+        "RegenHealer": {
+          "rule": "Next to Deep Blue: 5m south of the boss. On the other half: at the south wall, 5m from the fire line."
+        },
+        "ShieldHealer": {
+          "rule": "Next to Deep Blue: 5m south of the boss. On the other half: at the south wall, 5m from the fire line."
+        },
+        "MeleeDpsA": {
+          "rule": "Next to Deep Blue: outer side of the boss, a little south. On the other half: just south of the middle, 5m from the fire line."
+        },
+        "MeleeDpsB": {
+          "rule": "Next to Deep Blue: outer side of the boss, a little south. On the other half: just south of the middle, 5m from the fire line."
+        },
+        "PhysRangedDps": {
+          "rule": "Next to Deep Blue: 5m north of the boss. On the other half: at the north wall, 5m from the fire line."
+        },
+        "CasterDps": {
+          "rule": "Next to Deep Blue: 5m north of the boss. On the other half: at the north wall, 5m from the fire line."
+        }
+      },
       "tolerance": 2,
       "skip": false
     },
@@ -62,9 +94,9 @@
         "time": 26.15,
         "line": 46
       },
-      "title": "After Alley-oop Double-dip resolves",
-      "cue": "Alley-oop Double-dip resolves",
-      "rule": "Dodge Deep Blue's second cones: on Alley-oop Double-dip the same cones fire again, so step into a gap; on Reverse Alley-oop they fire into the gaps, so step onto a line the first cones just hit. Stay on your side of the fire and your half (tanks and ranged north, healers and melee south), off the puddles.",
+      "title": "Dodge the second cones",
+      "cue": "The first cones hit",
+      "rule": "Double-dip fires the same cones again: step into a gap. Reverse Alley-oop fires into the gaps: stand where a cone just hit. Keep off the puddles and on your side of the fire.",
       "tolerance": 2,
       "skip": false
     },
@@ -74,9 +106,9 @@
         "time": 28.73,
         "line": 47
       },
-      "title": "After a marker lands on you",
-      "cue": "A marker lands on you",
-      "rule": "Get 10m clear of every fire puddle and of where the cone lines crossed the fire, where steam bursts; within that, drift towards your Freaky Pyrotation pair spot.",
+      "title": "Get away from the steam",
+      "cue": "The second cones hit, puddles start to boil",
+      "rule": "Steam bursts from every fire puddle and where the cones crossed the fire line. Stay 10m from those spots and drift towards your pair.",
       "tolerance": 2,
       "skip": false
     },
@@ -86,29 +118,9 @@
         "time": 30.5,
         "line": 48
       },
-      "title": "After a marker lands on you",
-      "cue": "A marker lands on you",
-      "rule": "Go to the north-west wall.",
-      "roles": {
-        "OffTank": {
-          "rule": "Go to the north-east wall."
-        },
-        "RegenHealer": {
-          "rule": "Stand near waymark 4, 14m south-west of the centre."
-        },
-        "ShieldHealer": {
-          "rule": "Stand near waymark 3, 14m south-east of the centre."
-        },
-        "MeleeDpsA": {
-          "rule": "Stand near waymark 4, 14m south-west of the centre."
-        },
-        "MeleeDpsB": {
-          "rule": "Stand near waymark 3, 14m south-east of the centre."
-        },
-        "CasterDps": {
-          "rule": "Stand near waymark 2, the north-east wall."
-        }
-      },
+      "title": "Freaky Pyrotation: pair up",
+      "cue": "Stack markers on four players",
+      "rule": "Two players per stack, 10m to the side. Tank and ranged pair in the north, healer and melee in the south.",
       "tolerance": 2,
       "skip": false
     },
@@ -118,9 +130,9 @@
         "time": 34.04,
         "line": 49
       },
-      "title": "After Freaky Pyrotation hits you",
-      "cue": "Freaky Pyrotation hits you",
-      "rule": "Before Sickest Take-off's wave, stand so it carries you onto your light party stack, 10m out from the middle on your side of the fire: wave from the north, wait 10m north of it; wave from a side wall, wait 10m towards that wall, but no closer than 5m to the fire.",
+      "title": "Stand upwind of your stack",
+      "cue": "Freaky Pyrotation has hit, a wave rises at a wall",
+      "rule": "The wave carries you 10m. Stand 10m towards it from your light party spot, which is 10m out on your side, level with the middle. Never cross the fire line.",
       "tolerance": 2,
       "skip": false
     },
@@ -130,23 +142,9 @@
         "time": 42.72,
         "line": 50
       },
-      "title": "After Sickest Take-off resolves",
-      "cue": "Sickest Take-off resolves",
-      "rule": "Go to 10m west of the centre.",
-      "roles": {
-        "OffTank": {
-          "rule": "Go to 10m east of the centre."
-        },
-        "ShieldHealer": {
-          "rule": "Go to 10m east of the centre."
-        },
-        "MeleeDpsB": {
-          "rule": "Go to 10m east of the centre."
-        },
-        "CasterDps": {
-          "rule": "Go to 10m east of the centre."
-        }
-      },
+      "title": "Light party stack",
+      "cue": "The wave carries you",
+      "rule": "Stack with your group 10m out on your side, level with the middle.",
       "tolerance": 2,
       "skip": false
     }
@@ -154,24 +152,24 @@
   "toolbox": {
     "planId": "syjvfhacdxz7awet",
     "roleMap": {
-      "MeleeDpsA": "dps4",
-      "OffTank": "tank1",
-      "MainTank": "tank2",
-      "ShieldHealer": "healer1",
-      "RegenHealer": "healer2",
-      "MeleeDpsB": "dps1",
-      "PhysRangedDps": "dps2",
-      "CasterDps": "dps3"
+      "CasterDps": "dps4",
+      "MainTank": "tank1",
+      "OffTank": "tank2",
+      "RegenHealer": "healer1",
+      "ShieldHealer": "healer2",
+      "MeleeDpsA": "dps1",
+      "MeleeDpsB": "dps2",
+      "PhysRangedDps": "dps3"
     },
     "steps": {
       "M10sArenaSplitAi@0.5": 19,
       "M10sArenaSplitAi@20.81": 20,
       "M10sArenaSplitAi@26.15": 20,
-      "M10sArenaSplitAi@28.73": 21
+      "M10sArenaSplitAi@30.5": 21
     },
-    "exampleSeed": 3,
-    "residual": 25.3,
-    "pages": []
+    "exampleSeed": 4,
+    "residual": 1.8,
+    "pages": [19, 20, 21]
   },
   "draft": true
 }

@@ -168,6 +168,22 @@ public class FruP4CrystallizeTimeScenarioTests
             .ShouldKill(ActionId.MornAfah, AllBut(MeleeDpsA));
 
     [Test]
+    public void TheHourglassesStandWhenTheDebuffsLand()
+    {
+        var hourglasses = -1;
+        ScenarioRun.Execute(typeof(FruP4UsurperAndOracleScenario), Na, 1, new ScenarioRunOptions
+        {
+            Overrides = o => TabCrystallizeTime(o),
+            Probe = p =>
+            {
+                if (hourglasses < 0 && p.Member(PartyRole.MainTank)!.HasStatus(StatusId.CrystallizeReturnWaiting))
+                    hourglasses = p.World.Children.OfType<AsuMech.Core.SimObjects.SimEnemy>().Count(e => e.IsActive && e.BNpcBaseId == BNpcBaseId.SorrowsHourglassP4);
+            },
+        });
+        Assert.That(hourglasses, Is.EqualTo(6));
+    }
+
+    [Test]
     public void TheCrystallizeTimeTabEndsWithTheSecondMornAfah()
         => Assert.That(RunLength(o => TabCrystallizeTime(o)), Is.LessThan(FruP4UsurperAndOraclePractice.CrystallizeTimeEnd + 5f));
 

@@ -305,7 +305,7 @@ public sealed record AiReplayStateMessage(
 
 // The whole P2 state surface: every field is a plain value and 7 Ai variants read different subsets.
 public sealed record P2AiReplayStateMessage(
-    EndAttack[] EndAttacks, float NewNorthRadians, int Rotation, Dictionary<PartyRole, uint> Lockons) : MpMessage, IScenarioReplayStateMessage;
+    EndAttack[] EndAttacks, float NewNorthRadians, int Rotation, Dictionary<PartyRole, uint> Lockons, bool FinalBaitBetweenTowers = false) : MpMessage, IScenarioReplayStateMessage;
 
 // Lockons are reassigned mid-run by ReapplyLockons (host-only); a stale replay lookup would
 // miss and throw inside EventScheduler.Tick, killing every later scheduled move.
@@ -544,7 +544,7 @@ public sealed record TopP5OmegaAiReplayStateMessage(
     PartyRole[] HelloWorldTargets, PartyRole[] DoubleDynamicTargets, PartyRole[] MonitorTargets,
     PartyRole[] HelloWorld1JumpOrder, float[] AttackDirectionsRadians,
     OmegaAttack[] OmegaAttacks, float BettleSpawnDirectionRadians, bool FirstWaveCannonFront,
-    bool MonitorIsLeft) : MpMessage, IScenarioReplayStateMessage;
+    bool MonitorIsLeft, bool DistantWorldNorth = false) : MpMessage, IScenarioReplayStateMessage;
 
 // Resolved live at t=46s (a status-stack read + shuffle), so it follows the replay state.
 public sealed record TopP5OmegaHelloWorld2UpdateMessage(PartyRole[] Roles) : MpMessage, IScenarioMidRunUpdateMessage;
@@ -554,7 +554,8 @@ public sealed record TopP5OmegaHelloWorld2UpdateMessage(PartyRole[] Roles) : MpM
 public sealed record TopP5DeltaAiReplayStateMessage(
     PartyRole[] TetherOrder, uint[] FistColors, int PlayerMonitorIndex, bool PlayerMonitorSideIsLeft,
     bool OmegaMonitorSideIsLeft, bool EyeSpawnIsNorth, bool SwivelCannonSideIsLeft, bool[] ArmRotatesClockwise,
-    PartyRole FarWorldRole, PartyRole NearWorldRole, int FarWorldTetherIndex) : MpMessage, IScenarioReplayStateMessage;
+    PartyRole FarWorldRole, PartyRole NearWorldRole, int FarWorldTetherIndex,
+    bool BeyondDefenseTowardFinalOmega = false) : MpMessage, IScenarioReplayStateMessage;
 
 public sealed record TopP5DeltaBeyondDefenseUpdateMessage(PartyRole BeyondDefenseTarget) : MpMessage, IScenarioMidRunUpdateMessage;
 

@@ -138,12 +138,7 @@ public sealed class M11sArenaSplitAi : IScenarioAi<M11sArenaSplitState>
         => new Vector2(finals[1][role].Side * StackOnThePlatform, 0f) + M11sOpenerAi.StackOffset(role);
 
     private Vector2? LastTowerStance(PartyRole role)
-    {
-        var side = finals[1][role].Side;
-        var onSide = finals[1].Where(kv => kv.Value.Side == side).Select(kv => kv.Key).OrderBy(NorthOrSouth).ThenBy(r => r).ToList();
-        var z = onSide.IndexOf(role) < 2 ? -1 : 1;
-        return TowerStance((side, z), state.AvalancheSafeSide) + new Vector2(0f, (onSide.IndexOf(role) % 2) * 0.6f - 0.3f);
-    }
+        => TowerStance(finals[1][role], state.AvalancheSafeSide) + new Vector2(0f, PairIndex(1, role) * 0.6f - 0.3f);
 
     private Vector2? SafeSlice(PartyRole role)
         => new Vector2(state.AvalancheSafeSide * SliceCorner, state.AvalancheSafeZ * SliceEnd) + M11sOpenerAi.StackOffset(role);

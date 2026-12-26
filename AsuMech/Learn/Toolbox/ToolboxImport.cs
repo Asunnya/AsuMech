@@ -219,7 +219,10 @@ public static class ToolboxImport
         if (!inst.TryGetProperty(manager, out var m) || !m.TryGetProperty("instances", out var list)) return;
         var i = 0;
         foreach (var o in list.EnumerateArray())
-            into.Add(Obj(kind, $"{kind}{i++}", o, scale, offset));
+        {
+            var obj = Obj(kind, $"{kind}{i++}", o, scale, offset);
+            into.Add(kind == "zone" ? Shaped(obj, o) : obj);
+        }
     }
 
     private static ToolboxObject Obj(string kind, string key, JsonElement o, float scale, Vector2 offset, string? job = null, List<string>? buffs = null)
@@ -229,8 +232,26 @@ public static class ToolboxImport
         var shape = Str(o, "shape") is { Length: > 0 } s ? s : "circle";
         var color = Str(o, "backgroundColor");
         return new ToolboxObject(kind, key, Str(o, "label"), c.X, c.Y, w * scale, h * scale, Num(o, "rotation"), shape,
-            color is "transparent" or "" ? null : color, job, buffs);
+            color is "transparent" or "" ? null : color, job, buffs, IsHidden(o) ? true : null);
     }
+
+    // The board's presets are pictures: its arrow and its triangle point right, the other set's cone
+    // down. The viewer's arrow and cone point up, their height being their length.
+    private static ToolboxObject Shaped(ToolboxObject o, JsonElement raw) => Str(raw, "presetId") switch
+    {
+        "default-arrow" => o with { Kind = "arrow", Width = o.Height, Height = o.Width, Rotation = o.Rotation + 90f },
+        "triangle-default-aoe" => o with { Shape = "cone", Width = o.Height, Height = o.Width, Rotation = o.Rotation + 90f },
+        "denmo-triangle-default-aoe" => o with { Shape = "cone", Rotation = o.Rotation + 180f },
+        "circle-donut-aoe" or "denmo-circle-donut-aoe" => o with { Shape = "donut" },
+        "" when o.Color is null => o with { NoFill = true, Color = OutlineColor(raw) },
+        _ => o,
+    };
+
+    private static string? OutlineColor(JsonElement raw)
+        => raw.TryGetProperty("outline", out var line) && line.ValueKind == JsonValueKind.Object && Num(line, "thickness") > 0f && Str(line, "color") is { Length: > 0 } color ? color : null;
+
+    private static bool IsHidden(JsonElement o)
+        => Num(o, "opacity", 100f) <= 0f || (o.TryGetProperty("layer", out var layer) && layer.ValueKind == JsonValueKind.Object && layer.TryGetProperty("hidden", out var h) && h.ValueKind == JsonValueKind.True);
 
     private static List<string>? Buffs(JsonElement p)
     {

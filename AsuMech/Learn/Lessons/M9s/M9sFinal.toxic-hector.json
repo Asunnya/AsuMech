@@ -18,27 +18,33 @@
         "time": 0.5,
         "line": 27
       },
-      "title": "Uptime",
+      "title": "Spread around the boss",
       "cue": "Vamp Fatale appears",
-      "rule": "Go to 8m south-west of the centre.",
+      "rule": "Loose uptime spread close to the boss: main tank in front to the north, the rest around and behind. Tanks and melee stay in reach.",
       "roles": {
         "MainTank": {
-          "rule": "Go to 5m north of the centre."
+          "rule": "Hold the boss in the middle, facing north; stand 5m north."
         },
         "OffTank": {
-          "rule": "Go to 5m north-west of the centre."
+          "rule": "Stand next to the main tank, slightly north-west."
+        },
+        "RegenHealer": {
+          "rule": "Stand behind the boss, on the south-west side."
         },
         "ShieldHealer": {
-          "rule": "Go to 8m south-east of the centre."
+          "rule": "Stand behind the boss, on the south-east side."
         },
         "MeleeDpsA": {
-          "rule": "Go to 5m west of the centre."
+          "rule": "Take the west flank."
         },
         "MeleeDpsB": {
-          "rule": "Go to 5m east of the centre."
+          "rule": "Take the east flank."
+        },
+        "PhysRangedDps": {
+          "rule": "Stand behind the boss, on the south-west side."
         },
         "CasterDps": {
-          "rule": "Go to 8m south-east of the centre."
+          "rule": "Stand behind the boss, on the south-east side."
         }
       },
       "tolerance": 2,
@@ -50,33 +56,33 @@
         "time": 1.72,
         "line": 28
       },
-      "title": "After Vamp Fatale appears",
-      "cue": "Vamp Fatale appears",
-      "rule": "Each role has its own spot.",
+      "title": "Vamp Stomp: go to your marker",
+      "cue": "Vamp Stomp is next",
+      "rule": "Vamp Stomp hits everything within 10m of the centre and gives everyone a curse that explodes. Spread to your marker, 12m out: tanks north and south, melee west and east, ranged on the north corners, healers on the south corners.",
       "roles": {
         "MainTank": {
-          "rule": "Stand on waymark A."
+          "rule": "Vamp Stomp hits everything within 10m of the centre and gives everyone a curse that explodes. Spread to your marker, 12m out: you have A, north."
         },
         "OffTank": {
-          "rule": "Stand on waymark C."
+          "rule": "Vamp Stomp hits everything within 10m of the centre and gives everyone a curse that explodes. Spread to your marker, 12m out: you have C, south."
         },
         "RegenHealer": {
-          "rule": "Stand near waymark 4, 12m south-west of the centre."
+          "rule": "Vamp Stomp hits everything within 10m of the centre and gives everyone a curse that explodes. Spread to your marker, 12m out: you have 4, south-west."
         },
         "ShieldHealer": {
-          "rule": "Stand near waymark 3, 12m south-east of the centre."
+          "rule": "Vamp Stomp hits everything within 10m of the centre and gives everyone a curse that explodes. Spread to your marker, 12m out: you have 3, south-east."
         },
         "MeleeDpsA": {
-          "rule": "Stand on waymark D."
+          "rule": "Vamp Stomp hits everything within 10m of the centre and gives everyone a curse that explodes. Spread to your marker, 12m out: you have D, west."
         },
         "MeleeDpsB": {
-          "rule": "Stand on waymark B."
+          "rule": "Vamp Stomp hits everything within 10m of the centre and gives everyone a curse that explodes. Spread to your marker, 12m out: you have B, east."
         },
         "PhysRangedDps": {
-          "rule": "Stand near waymark 1, 12m north-west of the centre."
+          "rule": "Vamp Stomp hits everything within 10m of the centre and gives everyone a curse that explodes. Spread to your marker, 12m out: you have 1, north-west."
         },
         "CasterDps": {
-          "rule": "Stand near waymark 2, 12m north-east of the centre."
+          "rule": "Vamp Stomp hits everything within 10m of the centre and gives everyone a curse that explodes. Spread to your marker, 12m out: you have 2, north-east."
         }
       },
       "tolerance": 2,
@@ -86,11 +92,11 @@
       "key": {
         "cls": "M9sBatStompDodge",
         "time": 11.72,
-        "line": 62
+        "line": 63
       },
-      "title": "Dodge the bat ring",
-      "cue": "Bats appear",
-      "rule": "Near your marker, step to the spot the bats' blasts leave clear; back towards the marker between rings.",
+      "title": "Bats 1: dodge the two inner bats",
+      "cue": "Bats circle the arena, a ring grows from the centre",
+      "rule": "The two bats closest to the centre explode first, 8m around where they stop. Tanks and melee stay near their marker, healers and ranged go behind theirs towards the wall; step away from the two bats. When the growing ring reaches you, your curse explodes for 8m: have nobody next to you.",
       "tolerance": 2.0,
       "skip": false
     },
@@ -98,11 +104,11 @@
       "key": {
         "cls": "M9sBatStompDodge",
         "time": 16.02,
-        "line": 62
+        "line": 63
       },
-      "title": "Dodge the bat ring",
-      "cue": "Bats appear",
-      "rule": "Near your marker, step to the spot the bats' blasts leave clear; back towards the marker between rings.",
+      "title": "Bats 2: dodge the three middle bats",
+      "cue": "The two inner bats explode",
+      "rule": "The next blasts come from the three bats about 13m out, so your marker itself may be hit. Tanks and melee run in to the middle, meeting the ring on the way. Healers and ranged stay out by the wall, more than 8m from each bat, so their curses explode away from everyone.",
       "tolerance": 2.0,
       "skip": false
     },
@@ -110,11 +116,11 @@
       "key": {
         "cls": "M9sBatStompDodge",
         "time": 19.52,
-        "line": 62
+        "line": 63
       },
-      "title": "Dodge the bat ring",
-      "cue": "Bats appear",
-      "rule": "Near your marker, step to the spot the bats' blasts leave clear; back towards the marker between rings.",
+      "title": "Bats 3: dodge the five outer bats",
+      "cue": "The three middle bats explode",
+      "rule": "The last five bats explode at the edge of the arena. Tanks and melee stay in the middle; healers and ranged come in from the edge or stand in the gap between two bats.",
       "tolerance": 2.0,
       "skip": false
     },
@@ -124,9 +130,9 @@
         "time": 23.02,
         "line": 33
       },
-      "title": "After Blast Beat hits you",
-      "cue": "Blast Beat hits you",
-      "rule": "Stack beside the boss, about 5m out on the half the first Half Moon cleave misses.",
+      "title": "Half Moon: side that is safe first",
+      "cue": "Half Moon, one half of the arena lights up",
+      "rule": "Stack near the centre, 5m to the side the first cleave misses. With 8 or more Satisfied on the boss each cleave reaches 4m past the middle line: stand 9m to the side.",
       "tolerance": 2,
       "skip": false
     },
@@ -136,9 +142,9 @@
         "time": 28.02,
         "line": 34
       },
-      "title": "After Half Moon resolves",
-      "cue": "Half Moon resolves",
-      "rule": "Cross to the other side of the boss as the first cleave lands; the second one covers where you stood.",
+      "title": "Half Moon: cross over",
+      "cue": "The first cleave lands",
+      "rule": "Cross the middle line to the side that was just hit. The second cleave covers where you stood.",
       "tolerance": 2,
       "skip": false
     },
@@ -148,15 +154,15 @@
         "time": 31,
         "line": 36
       },
-      "title": "Tanks north party south for big hardcore",
-      "cue": "Half Moon resolves",
-      "rule": "Stand near waymark C, 12m south of the centre.",
+      "title": "Hardcore: tanks north, party south",
+      "cue": "The second cleave lands",
+      "rule": "The tankbusters come next. The party groups up 12m south of the centre, away from the tanks.",
       "roles": {
         "MainTank": {
-          "rule": "Stand near waymark A, 11m north of the centre."
+          "rule": "Take your buster 11m north, a few steps west of the off tank, away from the party."
         },
         "OffTank": {
-          "rule": "Stand near waymark A, 11m north of the centre."
+          "rule": "Take your buster 11m north, a few steps east of the main tank, away from the party."
         }
       },
       "tolerance": 2,
@@ -168,9 +174,9 @@
         "time": 38.2,
         "line": 37
       },
-      "title": "After Hardcore hits you",
-      "cue": "Hardcore hits you",
-      "rule": "Go to 10m south-west of the centre.",
+      "title": "Dodge the pulses",
+      "cue": "Pulping Pulse puddles appear",
+      "rule": "The party moves together to clear ground, about 10m south-west of the centre.",
       "tolerance": 1.5,
       "skip": false
     },
@@ -180,9 +186,9 @@
         "time": 47.5,
         "line": 39
       },
-      "title": "After Sanguine Scratch cast starts",
-      "cue": "Sanguine Scratch cast starts",
-      "rule": "Stand on waymark C.",
+      "title": "Sanguine Scratch: start south",
+      "cue": "Sanguine Scratch, eight cones light up",
+      "rule": "Only the first wave is shown. Stand in the gap between two cones closest to south, 8m out.",
       "tolerance": 1.5,
       "skip": false
     },
@@ -192,9 +198,9 @@
         "time": 50.46,
         "line": 40
       },
-      "title": "After Sanguine Scratch resolves",
-      "cue": "Sanguine Scratch resolves",
-      "rule": "Go to 8m south of the centre.",
+      "title": "Sanguine Scratch: next gap",
+      "cue": "A wave of cones lands",
+      "rule": "The cones shift by half a step every wave, so the next safe gap is where a cone just hit. Step sideways into the closest one, 8m out.",
       "tolerance": 1.5,
       "skip": false
     },
@@ -204,9 +210,9 @@
         "time": 52.88,
         "line": 41
       },
-      "title": "After Sanguine Scratch resolves",
-      "cue": "Sanguine Scratch resolves",
-      "rule": "Go to 8m south-east of the centre.",
+      "title": "Sanguine Scratch: next gap",
+      "cue": "A wave of cones lands",
+      "rule": "The cones shift by half a step every wave, so the next safe gap is where a cone just hit. Step sideways into the closest one, 8m out.",
       "tolerance": 1.5,
       "skip": false
     },
@@ -216,9 +222,9 @@
         "time": 55.28,
         "line": 42
       },
-      "title": "After Sanguine Scratch resolves",
-      "cue": "Sanguine Scratch resolves",
-      "rule": "Go to 8m east of the centre.",
+      "title": "Sanguine Scratch: next gap",
+      "cue": "A wave of cones lands",
+      "rule": "The cones shift by half a step every wave, so the next safe gap is where a cone just hit. Step sideways into the closest one, 8m out.",
       "tolerance": 1.5,
       "skip": false
     },
@@ -228,9 +234,9 @@
         "time": 57.66,
         "line": 43
       },
-      "title": "After Sanguine Scratch resolves",
-      "cue": "Sanguine Scratch resolves",
-      "rule": "Stand on waymark B.",
+      "title": "Sanguine Scratch: last gap",
+      "cue": "A wave of cones lands",
+      "rule": "Fifth and last wave: step sideways into the closest gap once more.",
       "tolerance": 1.5,
       "skip": false
     },
@@ -240,9 +246,9 @@
         "time": 60.1,
         "line": 44
       },
-      "title": "After Sanguine Scratch resolves",
-      "cue": "Sanguine Scratch resolves",
-      "rule": "Go to 3m south of the centre.",
+      "title": "Back to the middle",
+      "cue": "The last cones land",
+      "rule": "Regroup just south of the centre. Only raidwides are left before the enrage.",
       "tolerance": 1.5,
       "skip": false
     }
@@ -250,21 +256,31 @@
   "toolbox": {
     "planId": "c2L5iJfuYIWXk1v7",
     "roleMap": {
-      "MeleeDpsB": "dps4",
+      "CasterDps": "dps4",
       "MainTank": "tank1",
       "OffTank": "tank2",
       "RegenHealer": "healer1",
       "ShieldHealer": "healer2",
-      "PhysRangedDps": "dps1",
-      "CasterDps": "dps2",
-      "MeleeDpsA": "dps3"
+      "MeleeDpsA": "dps1",
+      "MeleeDpsB": "dps2",
+      "PhysRangedDps": "dps3"
     },
     "steps": {
-      "M9sFinalAi@50.46": 4,
-      "M9sFinalAi@60.1": 6
+      "M9sFinalAi@1.72": 0,
+      "M9sBatStompDodge@11.72": 1,
+      "M9sBatStompDodge@16.02": 1,
+      "M9sBatStompDodge@19.52": 1,
+      "M9sFinalAi@23.02": 7,
+      "M9sFinalAi@28.02": 7,
+      "M9sFinalAi@47.5": 17,
+      "M9sFinalAi@50.46": 17,
+      "M9sFinalAi@52.88": 17,
+      "M9sFinalAi@55.28": 17,
+      "M9sFinalAi@57.66": 17
     },
-    "exampleSeed": 1,
-    "residual": 2.3
+    "exampleSeed": 2,
+    "residual": 7.2,
+    "pages": [0, 1, 7, 17]
   },
   "draft": true
 }

@@ -14,5 +14,5 @@ public sealed class UmadP2ForsakenKroxyRinonAi : IScenarioAi<UmadP2ForsakenState
         => new UmadP2ForsakenRinonAiHelper(
                UmadP2ForsakenRinonAiHelper.StandardOdd,
                UmadP2ForsakenRinonAiHelper.DiamonMarkersEven,
-               UmadP2ForsakenRinonAiHelper.KroxyReorder).Run(state, world);
+               UmadP2ForsakenRinonAiHelper.KroxyReorder) { Lineup = UmadP2ForsakenRinonAiHelper.SecondDpsPairNorth }.Run(state, world);
 }

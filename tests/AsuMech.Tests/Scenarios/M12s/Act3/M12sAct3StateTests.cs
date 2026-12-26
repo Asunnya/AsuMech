@@ -1,4 +1,5 @@
 using System.Numerics;
+using AsuMech.Scenarios.M12s;
 using AsuMech.Core.Game.Party;
 using AsuMech.Scenarios;
 using AsuMech.Scenarios.M12s.Act3;
@@ -47,7 +48,7 @@ public class M12sAct3StateTests
                 foreach (var growth in Enum.GetValues<Growth>())
                 {
                     var spot = M12sAct3Ai.PlatformSpot(growth, dps, cardinal);
-                    Assert.That(M12sAct3State.OnSquare(state.Platforms, spot), Is.True, $"{growth} {dps} {cardinal}");
+                    Assert.That(new M12sBrokenFloor(cardinal).IsFloor(M12sBrokenFloor.Stage.Platforms, spot), Is.True, $"{growth} {dps} {cardinal}");
                     var tower = M12sAct3State.Projected(spot, growth);
                     Assert.That(spots.Any(s => s != spot && Vector2.Distance(s, tower) < 0.5f), Is.True, $"{growth} {dps} {cardinal}");
                     var mate = M12sAct3Ai.PlatformSpot(growth, !dps, cardinal);

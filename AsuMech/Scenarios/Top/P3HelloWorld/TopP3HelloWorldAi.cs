@@ -16,7 +16,7 @@ public sealed class TopP3HelloWorldAi(TopP3HelloWorldAi.Layout layout) : IScenar
 
     public sealed record Layout(string Name, LastSpread Remotes, LastSpread? Locals, LastSpread? Stacks);
 
-    public static readonly Layout Na = new("NA", new(8f, 70f, 1.2f, 0f), new(3f, 20f, 1.2f, 0.2f), null);
+    public static readonly Layout Na = new("NA", new(8f, 70f, 1.2f, 0f), new(3f, 20f, 1.2f, 0.2f), new(14.5f, 45f, 2f, 0.2f));
 
     public static readonly Layout Lpdu = new("LPDU", new(13.5f, 30f, 2.4f, 0f), null, new(14.5f, 60f, 1.2f, 0.2f));
 
@@ -107,7 +107,7 @@ public sealed class TopP3HelloWorldAi(TopP3HelloWorldAi.Layout layout) : IScenar
         foreach (var role in PerRole.All)
         {
             var spot = TopCompass.Point(3f, 180f + 45f * slot++);
-            ai.Move(106f + PromptMoveDelay, () => AiMove.Single(role, spot), jitter: 0.5f);
+            ai.Move(PartyRegroups + PromptMoveDelay, () => AiMove.Single(role, spot), jitter: 0.5f);
         }
     }
 
@@ -512,7 +512,7 @@ public sealed class TopP3HelloWorldAi(TopP3HelloWorldAi.Layout layout) : IScenar
     {
         foreach (var (role, walk) in walks.ToList())
         {
-            if (routes.GetValueOrDefault(role) != walk.Route || !Drives(role) || !IsAlive(role))
+            if (world.Events.Elapsed >= PartyRegroups || routes.GetValueOrDefault(role) != walk.Route || !Drives(role) || !IsAlive(role))
             {
                 walks.Remove(role);
                 continue;
@@ -712,6 +712,7 @@ public sealed class TopP3HelloWorldAi(TopP3HelloWorldAi.Layout layout) : IScenar
         return [TopCompass.Point(ring, start), .. Enumerable.Range(1, steps).Select(i => TopCompass.Point(ring, start + turn * i / steps)), TopCompass.Point(spot, bearing)];
     }
 
+    private const float PartyRegroups = 106f;
     private const float FirstRotsGoneOff = 38.2f;
     private const float TooFarToBreak = 5.5f;
 

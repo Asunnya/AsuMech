@@ -202,15 +202,21 @@ public static class M11sActions
         Effects = [Damage()],
     };
 
-    private static readonly VulnSpec VulnToFire = VulnerableTo(StatusId.FireResistanceDownII);
-
-    // A second line on the same tank kills through Fire Resistance Down II.
+    // A share of it is a tank buster and all of it takes an invuln, as does the front of the second
+    // line for whoever was in front of the first.
     public static readonly EnemyAction GreatWallOfFireLine = new(ActionId.GreatWallOfFireLine)
     {
         Cast = new() { AnimationLock = 0.6f },
-        Effects = [Damage(VulnToFire, TankBuster), ApplyStatus(StatusId.FireResistanceDownII, 7f)],
+        Effects =
+        [
+            Damage(TankBuster),
+            OnFewerThan(2, LethalShortOfInvuln()),
+            OnFront(1,
+                OnHavingStatus(StatusId.FireResistanceDownII, LethalShortOfInvuln()),
+                ApplyStatus(StatusId.FireResistanceDownII, 7f)),
+        ],
         Timing = new() { DamageDelay = 0.4f },
-        DeathExplanation = "swap for the second line, or invuln it",
+        DeathExplanation = "both tanks share each line and swap who is in front for the second, or one invulns it",
     };
 
     // UNVERIFIED: lethal; nobody stood in it in the logs.

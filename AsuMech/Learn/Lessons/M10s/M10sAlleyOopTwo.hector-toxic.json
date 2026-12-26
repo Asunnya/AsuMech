@@ -18,33 +18,33 @@
         "time": 0.3,
         "line": 34
       },
-      "title": "After Red Hot appears",
-      "cue": "Red Hot appears",
-      "rule": "Each role has its own spot.",
+      "title": "Clock spots on your marker",
+      "cue": "Alley-oop comes with Inferno",
+      "rule": "Everyone stands on their own marker, near the wall, for one cone and one puddle each.",
       "roles": {
         "MainTank": {
-          "rule": "Stand on waymark A."
+          "rule": "Stand on A, north. You get one cone and drop one puddle there."
         },
         "OffTank": {
-          "rule": "Stand on waymark C."
+          "rule": "Stand on C, south. You get one cone and drop one puddle there."
         },
         "RegenHealer": {
-          "rule": "Stand on waymark D."
+          "rule": "Stand on D, west. You get one cone and drop one puddle there."
         },
         "ShieldHealer": {
-          "rule": "Stand on waymark B."
+          "rule": "Stand on B, east. You get one cone and drop one puddle there."
         },
         "MeleeDpsA": {
-          "rule": "Stand on waymark 4."
+          "rule": "Stand on 4, south-west. You get one cone and drop one puddle there."
         },
         "MeleeDpsB": {
-          "rule": "Stand on waymark 3."
+          "rule": "Stand on 3, south-east. You get one cone and drop one puddle there."
         },
         "PhysRangedDps": {
-          "rule": "Stand on waymark 1."
+          "rule": "Stand on 1, north-west. You get one cone and drop one puddle there."
         },
         "CasterDps": {
-          "rule": "Stand on waymark 2."
+          "rule": "Stand on 2, north-east. You get one cone and drop one puddle there."
         }
       },
       "tolerance": 2,
@@ -56,35 +56,9 @@
         "time": 13.7,
         "line": 35
       },
-      "title": "After Alley-oop Inferno cast starts",
-      "cue": "Alley-oop Inferno cast starts",
-      "rule": "Each role has its own spot.",
-      "roles": {
-        "MainTank": {
-          "rule": "Go to 14m north-east of the centre."
-        },
-        "OffTank": {
-          "rule": "Go to 14m south of the centre."
-        },
-        "RegenHealer": {
-          "rule": "Go to 15m north-west of the centre."
-        },
-        "ShieldHealer": {
-          "rule": "Go to 15m east of the centre."
-        },
-        "MeleeDpsA": {
-          "rule": "Go to the west wall."
-        },
-        "MeleeDpsB": {
-          "rule": "Go to the south wall."
-        },
-        "PhysRangedDps": {
-          "rule": "Go to the north-west wall."
-        },
-        "CasterDps": {
-          "rule": "Go to the north-east wall."
-        }
-      },
+      "title": "Double-dip: step clockwise",
+      "cue": "Double-dip only, the first cones hit",
+      "rule": "Double-dip fires the same cones again: slide half a spot clockwise, same distance out. On Reverse Alley-oop the second cones hit the gaps, so stay.",
       "tolerance": 2,
       "skip": false
     },
@@ -94,9 +68,9 @@
         "time": 16.230001,
         "line": 36
       },
-      "title": "After Alley-oop Inferno hits you",
-      "cue": "Alley-oop Inferno hits you",
-      "rule": "Go to 3m north-east of the centre.",
+      "title": "Stack under Deep Blue",
+      "cue": "The second cones hit, your puddle drops",
+      "rule": "Run in together and stack just north-east of the centre, under Deep Blue. The steam bursts near the walls.",
       "tolerance": 1.5,
       "skip": false
     },
@@ -106,9 +80,14 @@
         "time": 21.2,
         "line": 37
       },
-      "title": "After Steam Burst resolves",
-      "cue": "Steam Burst resolves",
-      "rule": "Go to 8m south of the centre.",
+      "title": "Deep Impact: off tank runs far",
+      "cue": "The steam has burst",
+      "rule": "The buster goes to the furthest player from Deep Blue. The party stays for Pyrotation.",
+      "roles": {
+        "OffTank": {
+          "rule": "Run to the far side, at least 18m from Deep Blue. Pick a spot with no puddle behind you, the hit knocks you back."
+        }
+      },
       "tolerance": 2,
       "skip": false
     },
@@ -119,9 +98,14 @@
         "to": 26.95,
         "line": 41
       },
-      "title": "After Pyrotation hits you",
-      "cue": "Pyrotation hits you",
-      "rule": "Go to 4m north-west of the centre.",
+      "title": "Pyrotation: move around Red Hot",
+      "cue": "A Pyrotation hit lands",
+      "rule": "Three shared hits, each leaves a puddle. After each one step off it together: first just west of Red Hot, then north of there.",
+      "roles": {
+        "OffTank": {
+          "rule": "You are out for Deep Impact, the party moves without you."
+        }
+      },
       "tolerance": 1.5,
       "skip": false
     },
@@ -141,9 +125,9 @@
         "time": 29.36,
         "line": 43
       },
-      "title": "After Pyrotation hits you",
-      "cue": "Pyrotation hits you",
-      "rule": "Go to 4m south-west of the centre.",
+      "title": "Leave the puddles",
+      "cue": "The last Pyrotation hit lands",
+      "rule": "Stack just south-west of the centre, clear of the fire, for Divers' Dare.",
       "tolerance": 1.5,
       "skip": false
     }
@@ -151,22 +135,26 @@
   "toolbox": {
     "planId": "syjvfhacdxz7awet",
     "roleMap": {
-      "MeleeDpsA": "dps4",
-      "OffTank": "tank1",
-      "MainTank": "tank2",
-      "ShieldHealer": "healer1",
-      "RegenHealer": "healer2",
-      "MeleeDpsB": "dps1",
-      "PhysRangedDps": "dps2",
-      "CasterDps": "dps3"
+      "CasterDps": "dps4",
+      "MainTank": "tank1",
+      "OffTank": "tank2",
+      "RegenHealer": "healer1",
+      "ShieldHealer": "healer2",
+      "MeleeDpsA": "dps1",
+      "MeleeDpsB": "dps2",
+      "PhysRangedDps": "dps3"
     },
     "steps": {
-      "M10sAlleyOopTwoAi@16.23": 3,
-      "M10sAlleyOopTwoAi@24.94-26.95": 17,
+      "M10sAlleyOopTwoAi@0.3": 23,
+      "M10sAlleyOopTwoAi@13.7": 23,
+      "M10sAlleyOopTwoAi@16.23": 24,
+      "M10sAlleyOopTwoAi@21.2": 24,
+      "M10sAlleyOopTwoAi@24.94-26.95": 24,
       "M10sAlleyOopTwoAi@29.36": 24
     },
-    "exampleSeed": 1,
-    "residual": 2.5
+    "exampleSeed": 11,
+    "residual": 7.5,
+    "pages": [23, 24]
   },
   "draft": true
 }

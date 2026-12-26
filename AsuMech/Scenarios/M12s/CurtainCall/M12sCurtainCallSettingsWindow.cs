@@ -7,6 +7,7 @@ public sealed class M12sCurtainCallSettingsWindow
     private static readonly string[] DebuffLabels = ["Random", "Rotting Flesh (in the cleave)", "Bursting Grotesquerie (spread)"];
     private static readonly string[] DragonLabels = ["Random", "East", "West"];
     private static readonly string[] CornerLabels = ["Random", "North-west and south-east", "North-east and south-west"];
+    private static readonly string[] PlatformLabels = ["Random", "Cardinal", "Intercardinal"];
 
     public M12sCurtainCallStateOverrides Overrides { get; } = new();
 
@@ -17,6 +18,7 @@ public sealed class M12sCurtainCallSettingsWindow
             Overrides.PlayerRotting = null;
             Overrides.DragonEast = null;
             Overrides.NorthWestSafe = null;
+            Overrides.CardinalPlatforms = null;
         }
 
         if (SettingsGrid.Begin("##m12scurtain"))
@@ -27,6 +29,8 @@ public sealed class M12sCurtainCallSettingsWindow
             Overrides.DragonEast = Choice("##m12scurtaindragon", Overrides.DragonEast, DragonLabels, 140);
             SettingsGrid.Row("Safe corners:");
             Overrides.NorthWestSafe = Choice("##m12scurtaincorners", Overrides.NorthWestSafe, CornerLabels, 220);
+            SettingsGrid.Row("Platforms left by Act 3:");
+            Overrides.CardinalPlatforms = Choice("##m12scurtainplatforms", Overrides.CardinalPlatforms, PlatformLabels, 140);
             SettingsGrid.End();
         }
     }

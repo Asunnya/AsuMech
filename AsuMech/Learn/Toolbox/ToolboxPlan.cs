@@ -7,9 +7,11 @@ using System.Text.Json.Serialization;
 namespace AsuMech.Learn.Toolbox;
 
 // A toolbox object with its centre in scenario-local yalms (X east, Z south), sized in yalms.
+// Hidden: on the board, but the author turned it off on this step. NoFill: only its edge is known (a
+// ring, or a picture the plan links to).
 public sealed record ToolboxObject(
     string Kind, string Key, string Label, float X, float Z, float Width, float Height, float Rotation,
-    string Shape, string? Color = null, string? Job = null, List<string>? Buffs = null);
+    string Shape, string? Color = null, string? Job = null, List<string>? Buffs = null, bool? Hidden = null, bool? NoFill = null);
 
 public sealed record ToolboxStep(int Index, string Label, string Note, List<ToolboxObject> Objects);
 
@@ -36,7 +38,7 @@ public sealed record ToolboxPlan(string Id, string Label, string Author, string 
     // The step's first one-line text that isn't the footer or a debuff timer ("35", "5s"), else its
     // imported label.
     public string Title(ToolboxStep step)
-        => step.Objects.Where(o => o.Kind == "text" && !Footer.Contains(o.Label.Trim()))
+        => step.Objects.Where(o => o.Kind == "text" && o.Hidden != true && !Footer.Contains(o.Label.Trim()))
                .Select(o => o.Label.Trim().Split('\n')[0].Trim()).FirstOrDefault(l => l.Length <= MaxTitleChars && l.Count(char.IsLetter) >= MinTitleLetters)
            ?? step.Label;
 

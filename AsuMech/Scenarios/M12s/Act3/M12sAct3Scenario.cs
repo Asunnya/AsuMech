@@ -93,7 +93,7 @@ public sealed class M12sAct3Scenario : IScenario
 
     private SimWorld world = null!;
     private M12sAct3State state = null!;
-    private Act3Floor floor = null!;
+    private M12sBrokenFloor floor = null!;
     private SimEnemy? boss;
     private readonly List<SimEnemy> heads = [];
 
@@ -101,7 +101,7 @@ public sealed class M12sAct3Scenario : IScenario
     {
         world = worldParam;
         state = new M12sAct3State(world.Rng, settingsWindow.Overrides, world.Party.PlayerRole);
-        floor = new Act3Floor(state);
+        floor = new M12sBrokenFloor(state.CardinalPlatforms);
         heads.Clear();
         if (selectedAi is { } idx && idx < AiStrats.Count)
             ((IScenarioAi<M12sAct3State>)AiStrats[idx]).Run(state, world);
@@ -199,7 +199,7 @@ public sealed class M12sAct3Scenario : IScenario
             world.Map.AddEffect(MapEffect.SnakeGone, snake.LeaveSlot);
         }
         world.Map.AddEffect(state.CardinalPlatforms ? MapEffect.CardinalPlatforms : MapEffect.IntercardinalPlatforms, MapEffect.ArenaSlot);
-        floor.Now = Act3Floor.Stage.Platforms;
+        floor.Now = M12sBrokenFloor.Stage.Platforms;
         EachAlive(m => m.AddStatus(StatusId.FateOfTheWurm, FloorReturnsAt - PlatformsAt));
     }
 
@@ -218,7 +218,7 @@ public sealed class M12sAct3Scenario : IScenario
     private void FloorReturns()
     {
         world.Map.AddEffect(state.CardinalPlatforms ? MapEffect.CardinalHoles : MapEffect.IntercardinalHoles, MapEffect.ArenaSlot);
-        floor.Now = Act3Floor.Stage.Holes;
+        floor.Now = M12sBrokenFloor.Stage.Holes;
     }
 
     private void SpawnHeads()
@@ -251,27 +251,5 @@ public sealed class M12sAct3Scenario : IScenario
         var east = alive.Where(m => m.Position.X > 0f).OrderByDescending(m => m.Position.X).Take(3);
         foreach (var member in west.Concat(east).ToList())
             boss?.CastFromHelper(Actions.VenomousScourge, member, at: new Placement(member.Position, 0f));
-    }
-
-    // The whole floor, then only the platforms, then the floor again with holes where the other four
-    // squares fell.
-    public sealed class Act3Floor(M12sAct3State state) : IArenaShape
-    {
-        public enum Stage { Whole, Platforms, Holes }
-
-        public Stage Now { get; set; } = Stage.Whole;
-
-        public bool IsOutside(Vector3 p) => !IsFloor(state, Now, new Vector2(p.X, p.Z));
-
-        public static bool IsFloor(M12sAct3State state, Stage stage, Vector2 p)
-        {
-            if (MathF.Abs(p.X) > M12sConstants.Geometry.P1HalfWidth || MathF.Abs(p.Y) > M12sConstants.Geometry.P1HalfDepth) return false;
-            return stage switch
-            {
-                Stage.Platforms => M12sAct3State.OnSquare(state.Platforms, p),
-                Stage.Holes => !M12sAct3State.OnSquare(state.Holes, p),
-                _ => true,
-            };
-        }
     }
 }

@@ -22,11 +22,11 @@ namespace AsuMech.Windows.Learn;
 internal sealed class ToolboxViewer : Window
 {
     private const float DefaultSizePx = 340f;
-    // Plans are calibrated by waymarks; the wall sits near 15 yalms. Enemies dragged past it are parked
-    // off the arena by the author, and the toolbox's own "Main Boss" marker is unused when adds stand in.
+    // The toolbox's own "Main Boss" marker is unused when adds stand in, and authors park what they
+    // don't need in a corner; an enemy past the wall anywhere else is part of the fight.
     private const float ArenaYalms = 32f;
     private const float ArenaMarginYalms = 2f;
-    private const float ParkedYalms = 16.5f;
+    private const float ParkedCornerYalms = 19.5f;
     private const float PlayerIconPx = 24f;
     private const float EnemyIconPx = 28f;
     private const float OpacitySliderPx = 90f;
@@ -149,7 +149,8 @@ internal sealed class ToolboxViewer : Window
         // Labels that fit beside an object stay on the map; sentences go under it, where they wrap
         // instead of running past the arena's edge.
         var avail = ImGui.GetContentRegionAvail();
-        var texts = step.Objects.Where(o => o.Kind == "text" && o.Label.Trim().Length > 0 && !plan.Footer.Contains(o.Label.Trim())).ToList();
+        var objects = step.Objects.Where(o => o.Hidden != true).ToList();
+        var texts = objects.Where(o => o.Kind == "text" && o.Label.Trim().Length > 0 && !plan.Footer.Contains(o.Label.Trim())).ToList();
         var captions = texts.Where(o => !FitsOnMap(o.Label, avail.X)).Select(o => o.Label.Trim()).ToList();
         // Some authors write every step in its note rather than on the drawing, so the whole note shows.
         var noteLines = step.Note.Split('\n').Select(l => l.Trim()).Where(l => l.Length > 0).ToList();
@@ -186,19 +187,18 @@ internal sealed class ToolboxViewer : Window
         draw.AddText(new Vector2(centre.X - 4f, origin.Y), AsuTheme.U32(AsuTheme.Muted), "N");
 
         Vector2 At(ToolboxObject o) => centre + new Vector2(o.X, o.Z) * px;
-        foreach (var o in step.Objects.Where(o => o.Kind == "zone")) DrawZone(draw, o, At(o), px);
-        foreach (var o in step.Objects.Where(o => o.Kind == "tether")) DrawTether(draw, o, At(o), px);
-        foreach (var o in step.Objects.Where(o => o.Kind == "arrow")) DrawArrow(draw, o, At(o), px);
+        foreach (var o in objects.Where(o => o.Kind == "zone")) DrawZone(draw, o, At(o), px);
+        foreach (var o in objects.Where(o => o.Kind == "tether")) DrawTether(draw, o, At(o), px);
+        foreach (var o in objects.Where(o => o.Kind == "arrow")) DrawArrow(draw, o, At(o), px);
         if (config.ToolboxShowWaymarks)
-            foreach (var o in step.Objects.Where(o => o.Kind == "waymark")) DrawWaymark(draw, o, At(o), config.ToolboxOpacity);
-        var hasAdds = step.Objects.Any(o => o.Kind == "add");
-        foreach (var o in step.Objects.Where(o => o.Kind is "boss" or "add"))
+            foreach (var o in objects.Where(o => o.Kind == "waymark")) DrawWaymark(draw, o, At(o), config.ToolboxOpacity);
+        var hasAdds = objects.Any(o => o.Kind == "add");
+        foreach (var o in objects.Where(o => o.Kind is "boss" or "add"))
         {
-            if (new Vector2(o.X, o.Z).Length() > ParkedYalms) continue;
-            if (o.Kind == "boss" && hasAdds && o.Label == "Main Boss") continue;
-            DrawEnemy(draw, o, At(o), px);
+            if (IsParked(o) || (o.Kind == "boss" && hasAdds && o.Label == "Main Boss")) continue;
+            DrawEnemy(draw, o, At(o), centre, size * 0.5f, px);
         }
-        foreach (var o in step.Objects.Where(o => o.Kind == "player")) DrawPlayer(draw, o, At(o));
+        foreach (var o in objects.Where(o => o.Kind == "player")) DrawPlayer(draw, o, At(o));
         foreach (var o in texts.Where(o => FitsOnMap(o.Label, avail.X)))
         {
             var label = o.Label.Trim();
@@ -224,17 +224,35 @@ internal sealed class ToolboxViewer : Window
     private static bool FitsOnMap(string label, float width)
         => !label.Contains('\n') && ImGui.CalcTextSize(label.Trim()).X <= width * MaxMapLabelFraction;
 
-    private static void DrawEnemy(ImDrawListPtr draw, ToolboxObject o, Vector2 at, float px)
+    internal static bool IsParked(ToolboxObject o) => Math.Abs(o.X) > ParkedCornerYalms && Math.Abs(o.Z) > ParkedCornerYalms;
+
+    // A boss standing outside the drawing shows at its edge, on the side it is on.
+    internal static Vector2 OnMap(Vector2 at, Vector2 centre, float halfMap, float margin)
+    {
+        var half = Math.Max(0f, halfMap - margin);
+        return new Vector2(Math.Clamp(at.X, centre.X - half, centre.X + half), Math.Clamp(at.Y, centre.Y - half, centre.Y + half));
+    }
+
+    private static void DrawEnemy(ImDrawListPtr draw, ToolboxObject o, Vector2 at, Vector2 centre, float halfMap, float px)
     {
         var hitbox = Math.Max(4f, o.Width * 0.5f * px);
         draw.AddCircle(at, hitbox, AsuTheme.U32(AsuTheme.Bad with { W = 0.6f }), 32, 1.5f);
         var r = EnemyIconPx * 0.5f * ImGuiHelpers.GlobalScale;
+        at = OnMap(at, centre, halfMap, r + ImGui.GetTextLineHeight() + 2f);
         if (JobIcons.Enemy(o.Kind == "boss") is { } icon)
             draw.AddImage(icon.Handle, at - new Vector2(r), at + new Vector2(r));
         else
             draw.AddCircleFilled(at, r * 0.5f, AsuTheme.U32(AsuTheme.Bad));
-        draw.AddText(at + new Vector2(-ImGui.CalcTextSize(o.Label).X * 0.5f, r + 2f), AsuTheme.U32(AsuTheme.Muted), o.Label);
+        var w = ImGui.CalcTextSize(o.Label).X;
+        var left = Math.Clamp(at.X - w * 0.5f, centre.X - halfMap, Math.Max(centre.X - halfMap, centre.X + halfMap - w));
+        draw.AddText(new Vector2(left, at.Y + r + 2f), AsuTheme.U32(AsuTheme.Muted), o.Label);
     }
+
+    // Which seat a player without a job icon is: as the lesson maps it, else as the author wrote it.
+    internal static string SeatLabel(ToolboxObject o, IReadOnlyDictionary<string, string>? roleMap)
+        => roleMap?.FirstOrDefault(kv => kv.Value == o.Key).Key is { } seat && Enum.TryParse<PartyRole>(seat, out var mapped)
+            ? Scenarios.SettingsGrid.RoleLabel(mapped)
+            : o.Job is { Length: > 0 } ? o.Job : o.Label;
 
     private void DrawPlayer(ImDrawListPtr draw, ToolboxObject o, Vector2 at)
     {
@@ -246,8 +264,8 @@ internal sealed class ToolboxViewer : Window
         else
         {
             draw.AddCircleFilled(at, r, AsuTheme.U32((mine ? AsuTheme.Accent : AsuTheme.Text) with { W = alpha }));
-            if (mine)
-                draw.AddText(at + new Vector2(r + 2f, -ImGui.GetTextLineHeight() * 0.5f), AsuTheme.U32(AsuTheme.Text), o.Job is { Length: > 0 } ? o.Job : o.Key);
+            var label = SeatLabel(o, link?.RoleMap);
+            draw.AddText(at - ImGui.CalcTextSize(label) * 0.5f, AsuTheme.U32(AsuTheme.Element), label);
         }
         if (mine) draw.AddCircle(at, r + 2f, AsuTheme.U32(AsuTheme.Accent), 24, 2f);
         if (o.Buffs is { Count: > 0 })
@@ -261,7 +279,7 @@ internal sealed class ToolboxViewer : Window
         if (o.Shape == "circle")
         {
             var r = o.Width * 0.5f * px;
-            draw.AddCircleFilled(at, r, fill, 48);
+            if (o.NoFill != true) draw.AddCircleFilled(at, r, fill, 48);
             draw.AddCircle(at, r, edge, 48, 1.5f);
             return;
         }
@@ -269,9 +287,10 @@ internal sealed class ToolboxViewer : Window
         var rot = o.Rotation * MathF.PI / 180f;
         if (o.Shape == "donut")
         {
-            // raidplan.io's donut: inner radius is half the outer.
-            draw.AddCircle(at, half.X, edge, 48, half.X * 0.5f);
-            draw.AddCircle(at, half.X, fill, 48, half.X * 0.5f);
+            // Both sites' donut: the inner radius is half the outer. A stroke is centred on its radius.
+            draw.AddCircle(at, half.X * 0.75f, fill, 48, half.X * 0.5f);
+            draw.AddCircle(at, half.X, edge, 48, 1.5f);
+            draw.AddCircle(at, half.X * 0.5f, edge, 48, 1.5f);
             return;
         }
         if (o.Shape == "cone")
@@ -291,7 +310,7 @@ internal sealed class ToolboxViewer : Window
             var p = new Vector2(half.X * sx, half.Y * sy);
             return at + new Vector2(p.X * MathF.Cos(rot) - p.Y * MathF.Sin(rot), p.X * MathF.Sin(rot) + p.Y * MathF.Cos(rot));
         }
-        draw.AddQuadFilled(Corner(-1, -1), Corner(1, -1), Corner(1, 1), Corner(-1, 1), fill);
+        if (o.NoFill != true) draw.AddQuadFilled(Corner(-1, -1), Corner(1, -1), Corner(1, 1), Corner(-1, 1), fill);
         draw.AddQuad(Corner(-1, -1), Corner(1, -1), Corner(1, 1), Corner(-1, 1), edge, 1.5f);
     }
 
@@ -330,13 +349,20 @@ internal sealed class ToolboxViewer : Window
         draw.AddText(at + new Vector2(6f, -7f), color, label);
     }
 
-    private static Vector4 ParseColor(string? hex, Vector4 fallback)
+    // Plans write colours the way a page does: "#cc0000", "rgb(212, 107, 0)" or by name.
+    internal static Vector4 ParseColor(string? css, Vector4 fallback)
     {
-        if (hex is not { Length: 7 } || hex[0] != '#') return fallback;
-        try
+        var text = css?.Trim() ?? "";
+        if (text.StartsWith("rgb", StringComparison.OrdinalIgnoreCase))
         {
-            return new Vector4(Convert.ToInt32(hex[1..3], 16) / 255f, Convert.ToInt32(hex[3..5], 16) / 255f, Convert.ToInt32(hex[5..7], 16) / 255f, 1f);
+            var parts = text[(text.IndexOf('(') + 1)..].TrimEnd(')').Split(',');
+            return parts.Length >= 3 && byte.TryParse(parts[0], out var r) && byte.TryParse(parts[1], out var g) && byte.TryParse(parts[2], out var b)
+                ? new Vector4(r / 255f, g / 255f, b / 255f, 1f) : fallback;
         }
-        catch (FormatException) { return fallback; }
+        if (text.Length == 7 && text[0] == '#')
+            return uint.TryParse(text[1..], System.Globalization.NumberStyles.HexNumber, null, out var hex)
+                ? new Vector4((hex >> 16 & 0xFF) / 255f, (hex >> 8 & 0xFF) / 255f, (hex & 0xFF) / 255f, 1f) : fallback;
+        var named = System.Drawing.Color.FromName(text);
+        return named.IsKnownColor && named.A > 0 ? new Vector4(named.R / 255f, named.G / 255f, named.B / 255f, 1f) : fallback;
     }
 }

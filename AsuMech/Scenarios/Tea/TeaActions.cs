@@ -27,7 +27,7 @@ public static class TeaActions
 
     // Lethal, though a tank lives through it on an invuln.
     private static IEnemyActionEffect LethalShortOfAnInvuln(VulnSpec spec)
-        => new TankOrOtherEffect(new ShortOfTheirInvulnEffect(spec), Damage(spec, Lethal));
+        => new TankOrOtherEffect(LethalShortOfInvuln(spec), Damage(spec, Lethal));
 
     private static IEnemyActionEffect WaterDamage(Severity? severity = null)
         => new TankOrOtherEffect(Damage(TankWater, severity), Damage(Water, severity));
@@ -956,28 +956,4 @@ internal sealed class TankOrOtherEffect(IEnemyActionEffect tank, IEnemyActionEff
         tank.Apply(ctx, hits.Where(DamageCheck.IsTank).ToList());
         other.Apply(ctx, hits.Where(h => !DamageCheck.IsTank(h)).ToList());
     }
-}
-
-// Lethal to the tanks it reaches short of an invuln; a death names their own job's.
-internal sealed class ShortOfTheirInvulnEffect(VulnSpec spec) : IEnemyActionEffect
-{
-    private static readonly ushort[] Invulns = [.. Mitigation.ByStatusId.Where(m => m.Value.Damage >= 1f).Select(m => m.Key)];
-
-    public void Apply(EnemyActionContext ctx, IReadOnlyList<SimCharacter> hits)
-    {
-        foreach (var tank in hits)
-        {
-            var own = tank is ISimPartyMember member ? OwnInvuln((JobId)member.ClassJob) : null;
-            Damage(Invulns.OrderBy(id => id != own).Aggregate(spec, (s, id) => s.ProtectedBy(id)), Lethal).Apply(ctx, [tank]);
-        }
-    }
-
-    private static ushort? OwnInvuln(JobId job) => job switch
-    {
-        JobId.Paladin => 82,
-        JobId.Warrior => 409,
-        JobId.DarkKnight => 810,
-        JobId.Gunbreaker => 1836,
-        _ => null,
-    };
 }

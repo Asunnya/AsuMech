@@ -20,7 +20,7 @@
       },
       "title": "Stack south",
       "cue": "Omega appears",
-      "rule": "Everyone stacks on C, south of Omega.",
+      "rule": "Everyone stacks on waymark C, south of Omega.",
       "tolerance": 2.0,
       "skip": false
     },
@@ -30,7 +30,7 @@
         "time": 3.5,
         "line": 85
       },
-      "title": "Main tank pulls Omega",
+      "title": "Main tank pulls Omega north-west",
       "cue": "Omega appears",
       "rule": "Pull Omega a few metres north-west of the middle; the party stays south.",
       "tolerance": 2.0,
@@ -210,20 +210,32 @@
   "toolbox": {
     "planId": "832999250798471",
     "roleMap": {
-      "MainTank": "tank1",
-      "OffTank": "tank2",
-      "RegenHealer": "healer1",
-      "ShieldHealer": "healer2",
+      "MainTank": "tank2",
+      "OffTank": "tank1",
+      "RegenHealer": "healer2",
+      "ShieldHealer": "healer1",
+      "MeleeDpsA": "dps4",
+      "MeleeDpsB": "dps2",
       "PhysRangedDps": "dps1",
-      "MeleeDpsA": "dps2",
-      "CasterDps": "dps3",
-      "MeleeDpsB": "dps4"
+      "CasterDps": "dps3"
     },
     "steps": {
-      "TopP1ProgramLoopAi@10.62": 15
+      "TopP1ProgramLoopAi@0.3": 0,
+      "TopP1ProgramLoopAi@15.62": 2,
+      "TopP1ProgramLoopAi@20.92": 3,
+      "TopP1ProgramLoopAi@20.92-49.69": 3,
+      "TopP1ProgramLoopAi@25.92-52.99": 3,
+      "TopP1ProgramLoopAi@28.86-46.79": 4,
+      "TopP1ProgramLoopAi@29.16-47.09": 4,
+      "TopP1ProgramLoopAi@29.86-47.79": 4,
+      "TopP1ProgramLoopAi@31.76-49.69": 5
     },
-    "exampleSeed": 1,
-    "residual": 2.7292192
+    "exampleSeed": 401,
+    "example": {
+      "Number": "[(MainTank,1),(OffTank,3),(RegenHealer,4),(ShieldHealer,3),(MeleeDpsA,2),(MeleeDpsB,1),(PhysRangedDps,4),(CasterDps,2)]"
+    },
+    "residual": 12.4,
+    "pages": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
   },
   "draft": true
 }

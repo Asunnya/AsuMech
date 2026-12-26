@@ -18,9 +18,9 @@
         "time": 99.3,
         "line": 99
       },
-      "title": "After Mortal Atonement on you",
+      "title": "Regroup in the middle",
       "cue": "Mortal Atonement on you",
-      "rule": "Stand at the centre.",
+      "rule": "Stack at the centre.",
       "tolerance": 1.5,
       "skip": false
     },
@@ -30,23 +30,9 @@
         "time": 101.770004,
         "line": 100
       },
-      "title": "After Mortal Atonement on you",
+      "title": "Light parties north and south",
       "cue": "Mortal Atonement on you",
-      "rule": "Stand 6m north of the centre.",
-      "roles": {
-        "OffTank": {
-          "rule": "Stand 6m south of the centre."
-        },
-        "ShieldHealer": {
-          "rule": "Stand 6m south of the centre."
-        },
-        "MeleeDpsB": {
-          "rule": "Stand 6m south of the centre."
-        },
-        "CasterDps": {
-          "rule": "Stand 6m south of the centre."
-        }
-      },
+      "rule": "Light party 1 stacks 6m north of the centre, light party 2 6m south, so each healer's stack has four players.",
       "tolerance": 2,
       "skip": false
     },
@@ -56,9 +42,9 @@
         "time": 110.159996,
         "line": 101
       },
-      "title": "After Akh Afah hits you",
+      "title": "Regroup in the middle",
       "cue": "Akh Afah hits you",
-      "rule": "Stand at the centre.",
+      "rule": "Stack at the centre.",
       "tolerance": 1.5,
       "skip": false
     },
@@ -111,9 +97,9 @@
         "time": 131.45999,
         "line": 104
       },
-      "title": "After Mortal Atonement on you",
+      "title": "Stack north of the centre",
       "cue": "Mortal Atonement on you",
-      "rule": "Go to 3m north of the centre.",
+      "rule": "Stack 3m north of the centre.",
       "tolerance": 1.5,
       "skip": false
     },
@@ -149,27 +135,15 @@
         "time": 142.67,
         "line": 106
       },
-      "title": "After Ice Breath hits you",
+      "title": "Wait north for the dives",
       "cue": "Ice Breath hits you",
-      "rule": "Go to 15m north of the centre.",
+      "rule": "Wait 8m north of the centre, tanks further out, until the dives start.",
       "roles": {
-        "RegenHealer": {
-          "rule": "Stand 9m north of the centre."
+        "MainTank": {
+          "rule": "Wait 15m north of the centre."
         },
-        "ShieldHealer": {
-          "rule": "Stand 9m north of the centre."
-        },
-        "MeleeDpsA": {
-          "rule": "Stand 9m north of the centre."
-        },
-        "MeleeDpsB": {
-          "rule": "Stand 8m north of the centre."
-        },
-        "PhysRangedDps": {
-          "rule": "Stand 8m north of the centre."
-        },
-        "CasterDps": {
-          "rule": "Stand 8m north of the centre."
+        "OffTank": {
+          "rule": "Wait 15m north of the centre."
         }
       },
       "tolerance": 2,
@@ -201,9 +175,9 @@
         "time": 155.09999,
         "line": 109
       },
-      "title": "After Frostbite on you",
+      "title": "Stack at the north wall",
       "cue": "Frostbite on you",
-      "rule": "Go to the north wall.",
+      "rule": "Stack at the north wall.",
       "tolerance": 1.5,
       "skip": false
     },
@@ -239,17 +213,28 @@
       "MainTank": "tank2",
       "RegenHealer": "healer1",
       "ShieldHealer": "healer2",
-      "CasterDps": "dps1",
+      "CasterDps": "dps4",
       "MeleeDpsA": "dps2",
       "MeleeDpsB": "dps3",
-      "PhysRangedDps": "dps4"
+      "PhysRangedDps": "dps1"
     },
     "steps": {
-      "DsrP6DoubleDragonsAi@110.16": 8,
-      "DsrP6DoubleDragonsAi@155.1": 33
+      "DsrP6DoubleDragonsAi@99.3": 23,
+      "DsrP6DoubleDragonsAi@101.77": 24,
+      "DsrP6DoubleDragonsAi@110.16": 24,
+      "DsrP6DoubleDragonsAi@116.4": 25,
+      "DsrP6DoubleDragonsAi@123.12": 27,
+      "DsrP6DoubleDragonsAi@131.46": 28,
+      "DsrP6DoubleDragonsAi@135.4": 28,
+      "DsrP6DoubleDragonsAi@142.67": 31,
+      "DsrP6DoubleDragonsAi@149.8": 32,
+      "DsrP6DoubleDragonsAi@155.1": 33,
+      "DsrP6DoubleDragonsAi@162.34": 34,
+      "DsrP6DoubleDragonsAi@165.5": 34
     },
-    "exampleSeed": 1,
-    "residual": 3.335394
+    "exampleSeed": 6,
+    "residual": 8.5,
+    "pages": [23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34]
   },
   "draft": true
 }

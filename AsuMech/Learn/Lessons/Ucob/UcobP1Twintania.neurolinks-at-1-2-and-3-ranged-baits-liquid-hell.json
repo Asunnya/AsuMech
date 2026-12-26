@@ -16,17 +16,17 @@
       "key": {
         "cls": "UcobP1TwintaniaAi",
         "time": 0.5,
-        "line": 82
+        "line": 84
       },
-      "title": "After Twintania appears",
-      "cue": "Twintania appears",
-      "rule": "Stand near waymark 1, 5m north of the centre.",
+      "title": "Stack behind Twintania",
+      "cue": "Twintania is pulled",
+      "rule": "Twintania is held on marker 1 facing north. The party stacks behind her, south of the marker.",
       "roles": {
         "MainTank": {
-          "rule": "Go to 13m north of the centre."
+          "rule": "Hold her at the north, facing away from the party."
         },
         "OffTank": {
-          "rule": "Go to 8m north-west of the centre."
+          "rule": "Stand at her west side."
         }
       },
       "tolerance": 2,
@@ -36,29 +36,29 @@
       "key": {
         "cls": "UcobP1TwintaniaAi",
         "time": 9,
-        "line": 83
+        "line": 85
       },
-      "title": "After Plummet resolves",
-      "cue": "Plummet resolves",
-      "rule": "Each role has its own spot.",
+      "title": "Spread for the Twisters",
+      "cue": "Plummet, then the Twister cast",
+      "rule": "Each player takes their own spot on a half circle around the stack and gets ready to move: a Twister drops under everyone at the end of the cast.",
       "roles": {
         "RegenHealer": {
-          "rule": "Go to 8m north-west of the centre."
+          "rule": "West end of the half circle."
         },
         "ShieldHealer": {
-          "rule": "Go to 5m west of the centre."
+          "rule": "South-west, next to the regen healer."
         },
         "MeleeDpsA": {
-          "rule": "Stand near waymark 4, 3m south-west of the centre."
+          "rule": "South, on the west side."
         },
         "MeleeDpsB": {
-          "rule": "Stand near waymark 4, 3m south-east of the centre."
+          "rule": "South, on the east side."
         },
         "PhysRangedDps": {
-          "rule": "Go to 5m east of the centre."
+          "rule": "South-east, next to the caster."
         },
         "CasterDps": {
-          "rule": "Go to 8m north-east of the centre."
+          "rule": "East end of the half circle."
         }
       },
       "tolerance": 2,
@@ -68,17 +68,17 @@
       "key": {
         "cls": "UcobP1TwintaniaAi",
         "time": 12.72,
-        "line": 84
+        "line": 86
       },
-      "title": "After a marker lands on you",
-      "cue": "A marker lands on you",
-      "rule": "Stand near waymark 1, 5m north of the centre.",
+      "title": "Step off the Twister and stack for Fireball",
+      "cue": "The Twisters drop and a stack marker appears",
+      "rule": "Move the moment the Twisters drop, then five players stack behind Twintania to share the Fireball: both melee, both ranged and one healer. The shield healer stays out; if the marker is on them, the regen healer stays out instead.",
       "roles": {
         "MainTank": {
-          "rule": "Go to 13m north of the centre."
+          "rule": "Sidestep your Twister and stay north with Twintania."
         },
         "OffTank": {
-          "rule": "Go to 11m north-west of the centre."
+          "rule": "Sidestep your Twister and stay out of the stack."
         }
       },
       "tolerance": 2,
@@ -88,17 +88,17 @@
       "key": {
         "cls": "UcobP1TwintaniaAi",
         "time": 24.53,
-        "line": 85
+        "line": 87
       },
-      "title": "After Death Sentence hits you",
-      "cue": "Death Sentence hits you",
-      "rule": "Stand near waymark 1, 5m north of the centre.",
+      "title": "Tank swap after Death Sentence",
+      "cue": "Death Sentence hits the main tank",
+      "rule": "The off tank provokes and holds Twintania at the north. The party stays stacked behind her.",
       "roles": {
         "MainTank": {
-          "rule": "Go to 8m north-west of the centre."
+          "rule": "Move to her west side."
         },
         "OffTank": {
-          "rule": "Go to 13m north of the centre."
+          "rule": "Take her and stand at the north."
         }
       },
       "tolerance": 2,
@@ -108,17 +108,20 @@
       "key": {
         "cls": "UcobP1TwintaniaAi",
         "time": 30.6,
-        "line": 87
+        "line": 89
       },
-      "title": "After Slashing Resistance Down II on you",
-      "cue": "Slashing Resistance Down II on you",
-      "rule": "Go to 5m west of the centre.",
+      "title": "Twintania moves toward marker 2, baiter to the wall",
+      "cue": "The first Neurolink drops on marker 1",
+      "rule": "The off tank drags Twintania between markers 1 and 2. The party follows on her east side.",
       "roles": {
+        "MainTank": {
+          "rule": "Stay beside her, on the marker 2 side."
+        },
         "OffTank": {
-          "rule": "Go to 12m west of the centre."
+          "rule": "Drag her toward marker 2, facing west."
         },
         "PhysRangedDps": {
-          "rule": "Go to the north-east wall."
+          "rule": "Go to the south-east wall, near marker B, to bait Liquid Hell."
         }
       },
       "tolerance": 2,
@@ -129,11 +132,11 @@
         "cls": "UcobP1TwintaniaAi",
         "from": 35.4,
         "to": 134.37001,
-        "line": 151
+        "line": 160
       },
-      "title": "After Liquid Hell hits you",
-      "cue": "Liquid Hell hits you",
-      "rule": "Go to the east wall.",
+      "title": "Liquid Hell baiter: along the wall",
+      "cue": "A Liquid Hell drops on you",
+      "rule": "Liquid Hell drops on the farthest player. The baiter hugs the wall, counterclockwise from marker B toward A in the first set, and runs one step along it after each of the five drops, never back toward the party. The physical ranged baits; if they have a Hatch, the caster does, then the second melee.",
       "tolerance": 2,
       "skip": false
     },
@@ -142,11 +145,11 @@
         "cls": "UcobP1TwintaniaAi",
         "from": 41.24,
         "to": 135.56,
-        "line": 156
+        "line": 165
       },
-      "title": "After a marker lands on you",
-      "cue": "A marker lands on you",
-      "rule": "Stand on waymark 1.",
+      "title": "Hatch: stand in a Neurolink",
+      "cue": "A Hatch marker on you",
+      "rule": "With a Hatch, stand inside the Neurolink before the orb reaches you: marker 1, or marker 2 for the later player in party order when there are two.",
       "tolerance": 1.5,
       "skip": false
     },
@@ -154,11 +157,11 @@
       "key": {
         "cls": "UcobP1TwintaniaAi",
         "time": 44,
-        "line": 90
+        "line": 92
       },
-      "title": "After Neurolink on another player",
-      "cue": "Neurolink on another player",
-      "rule": "Go to the south wall.",
+      "title": "Second bait starts near marker A",
+      "cue": "The first Generate resolves",
+      "rule": "The baiter starts at the north-east wall, near marker A, and keeps running the same way: along the north wall, away from the first puddles, one step per drop.",
       "tolerance": 2,
       "skip": false
     },
@@ -166,11 +169,11 @@
       "key": {
         "cls": "UcobP1TwintaniaAi",
         "time": 48.6,
-        "line": 92
+        "line": 94
       },
-      "title": "After Mana Hypersensitivity on you",
-      "cue": "Mana Hypersensitivity on you",
-      "rule": "Go to 5m west of the centre.",
+      "title": "Hatch player returns to the stack",
+      "cue": "The Hatch hits the Neurolink",
+      "rule": "Leave the Neurolink and rejoin the party on Twintania\u0027s east side, unless you are baiting Liquid Hell.",
       "tolerance": 1.5,
       "skip": false
     },
@@ -178,17 +181,17 @@
       "key": {
         "cls": "UcobP1TwintaniaAi",
         "time": 54.03,
-        "line": 94
+        "line": 96
       },
-      "title": "After Liquid Hell hits you",
-      "cue": "Liquid Hell hits you",
-      "rule": "Go to 8m south-west of the centre.",
+      "title": "Twintania to marker 2",
+      "cue": "The second set of Liquid Hells ends",
+      "rule": "The off tank finishes the drag to marker 2. The party stacks on her east side.",
       "roles": {
         "MainTank": {
-          "rule": "Go to 13m south-west of the centre."
+          "rule": "Stand at her south side."
         },
         "OffTank": {
-          "rule": "Go to 14m south-west of the centre."
+          "rule": "Hold her on marker 2, facing west."
         }
       },
       "tolerance": 2,
@@ -198,14 +201,17 @@
       "key": {
         "cls": "UcobP1TwintaniaAi",
         "time": 60.54,
-        "line": 95
+        "line": 97
       },
-      "title": "After Death Sentence hits you",
-      "cue": "Death Sentence hits you",
-      "rule": "Go to 14m south-west of the centre.",
+      "title": "Tank swap after Death Sentence",
+      "cue": "Death Sentence hits the off tank",
+      "rule": "The main tank provokes and holds Twintania facing west.",
       "roles": {
+        "MainTank": {
+          "rule": "Take her and stand on her west side."
+        },
         "OffTank": {
-          "rule": "Go to 13m south-west of the centre."
+          "rule": "Move to her south side."
         }
       },
       "tolerance": 2,
@@ -215,11 +221,11 @@
       "key": {
         "cls": "UcobP1TwintaniaAi",
         "time": 63.86,
-        "line": 96
+        "line": 98
       },
-      "title": "After a marker lands on you",
-      "cue": "A marker lands on you",
-      "rule": "Stand near waymark 1, 11m north of the centre.",
+      "title": "Hatch: wait behind marker 1",
+      "cue": "A Hatch marker on you",
+      "rule": "Twisters come first. Wait just outside the Neurolink on marker 1, on the side away from Twintania, so your Twister drops outside it.",
       "tolerance": 1.5,
       "skip": false
     },
@@ -227,31 +233,11 @@
       "key": {
         "cls": "UcobP1TwintaniaAi",
         "time": 66,
-        "line": 97
+        "line": 99
       },
-      "title": "After Neurolink on another player",
-      "cue": "Neurolink on another player",
-      "rule": "Each role has its own spot.",
-      "roles": {
-        "RegenHealer": {
-          "rule": "Stand near waymark 4, 4m west of the centre."
-        },
-        "ShieldHealer": {
-          "rule": "Stand near waymark 4, 3m south of the centre."
-        },
-        "MeleeDpsA": {
-          "rule": "Stand near waymark D, 8m south of the centre."
-        },
-        "MeleeDpsB": {
-          "rule": "Spread on the half circle about 6.5m from the party\u0027s stack, after melee A. If a player before you in the order (healers, melee A) is the Hatch target, close up one spot."
-        },
-        "CasterDps": {
-          "rule": "Go to 14m south of the centre."
-        },
-        "PhysRangedDps": {
-          "rule": "Spread on the half circle about 6.5m from the party\u0027s stack, after melee B. If a player before you in the order (healers, melee A, melee B) is the Hatch target, close up one spot."
-        }
-      },
+      "title": "Spread for the second Twisters",
+      "cue": "Twister cast starts",
+      "rule": "Everyone without a Hatch takes a spot on a half circle around the stack, in party order: healers, melee, ranged. If a player before you has the Hatch, close up one spot.",
       "tolerance": 2,
       "skip": false
     },
@@ -259,7 +245,7 @@
       "key": {
         "cls": "UcobP1TwintaniaAi",
         "time": 70.060005,
-        "line": 98
+        "line": 100
       },
       "title": "Second Twisters: Hatch into the Neurolink",
       "cue": "The Twisters drop",
@@ -271,11 +257,11 @@
       "key": {
         "cls": "UcobP1TwintaniaAi",
         "time": 75.64,
-        "line": 99
+        "line": 101
       },
-      "title": "After Mana Hypersensitivity on you",
-      "cue": "Mana Hypersensitivity on you",
-      "rule": "Go to 8m south-west of the centre.",
+      "title": "Hatch player returns to the stack",
+      "cue": "The Twisters are gone",
+      "rule": "Leave the Neurolink and rejoin the party on Twintania\u0027s east side.",
       "tolerance": 1.5,
       "skip": false
     },
@@ -283,20 +269,20 @@
       "key": {
         "cls": "UcobP1TwintaniaAi",
         "time": 76.61,
-        "line": 101
+        "line": 103
       },
-      "title": "After Mana Hypersensitivity on you",
-      "cue": "Mana Hypersensitivity on you",
-      "rule": "Stand near waymark 3, 7m south-east of the centre.",
+      "title": "Twintania to marker 3, baiter to the north-west",
+      "cue": "The second Neurolink drops on marker 2",
+      "rule": "The main tank drags Twintania straight to marker 3; some groups stop her in the middle first, as the plan does. The party stacks on her west side.",
       "roles": {
         "MainTank": {
-          "rule": "Go to 14m south-east of the centre."
+          "rule": "Hold her on marker 3, facing east."
         },
         "OffTank": {
-          "rule": "Go to the south-east wall."
+          "rule": "Stand at her south side."
         },
         "PhysRangedDps": {
-          "rule": "Go to the north-west wall."
+          "rule": "Go to the north-west wall and bait Liquid Hell counterclockwise along it."
         }
       },
       "tolerance": 2,
@@ -306,11 +292,11 @@
       "key": {
         "cls": "UcobP1TwintaniaAi",
         "time": 85.229996,
-        "line": 103
+        "line": 105
       },
-      "title": "After Liquid Hell hits you",
-      "cue": "Liquid Hell hits you",
-      "rule": "Stand near waymark 3, 7m south-east of the centre.",
+      "title": "Baiter returns to the stack",
+      "cue": "The fifth Liquid Hell drops",
+      "rule": "The physical ranged rejoins the party on Twintania\u0027s west side.",
       "tolerance": 2,
       "skip": false
     },
@@ -318,7 +304,7 @@
       "key": {
         "cls": "UcobP1TwintaniaAi",
         "time": 86.42,
-        "line": 104
+        "line": 106
       },
       "title": "Generate: two Hatches and the Liquid Hell chase",
       "cue": "A marker lands on you",
@@ -331,11 +317,11 @@
         "cls": "UcobP1TwintaniaAi",
         "from": 92.78,
         "to": 97.43,
-        "line": 280
+        "line": 289
       },
-      "title": "After Liquid Hell hits you",
-      "cue": "Liquid Hell hits you",
-      "rule": "Go to the south-east wall.",
+      "title": "Chased by Liquid Hell: keep running",
+      "cue": "A Liquid Hell drops on you",
+      "rule": "This set follows one player instead of the farthest one. Run one step along the edge after each drop, away from the party and the Neurolinks.",
       "tolerance": 1.5,
       "skip": false
     },
@@ -343,11 +329,11 @@
       "key": {
         "cls": "UcobP1TwintaniaAi",
         "time": 95.600006,
-        "line": 106
+        "line": 108
       },
-      "title": "After Liquid Hell resolves",
-      "cue": "Liquid Hell resolves",
-      "rule": "Stand near waymark 3, 7m south-east of the centre.",
+      "title": "Stack for the second Fireball",
+      "cue": "The Hatches resolve and a stack marker appears",
+      "rule": "Everyone but the Liquid Hell target stacks on Twintania\u0027s west side and shares the Fireball.",
       "tolerance": 1.5,
       "skip": false
     },
@@ -355,17 +341,17 @@
       "key": {
         "cls": "UcobP1TwintaniaAi",
         "time": 106,
-        "line": 107
+        "line": 109
       },
-      "title": "After Death Sentence cast starts",
+      "title": "Set up again on marker 3",
       "cue": "Death Sentence cast starts",
-      "rule": "Stand near waymark 3, 7m south-east of the centre.",
+      "rule": "Twintania stays on marker 3. The party stacks on her west side.",
       "roles": {
         "MainTank": {
-          "rule": "Go to 14m south-east of the centre."
+          "rule": "Hold her facing east."
         },
         "OffTank": {
-          "rule": "Go to the south-east wall."
+          "rule": "Stand at her south side."
         }
       },
       "tolerance": 2,
@@ -375,14 +361,17 @@
       "key": {
         "cls": "UcobP1TwintaniaAi",
         "time": 110.47,
-        "line": 108
+        "line": 110
       },
-      "title": "After Death Sentence hits you",
-      "cue": "Death Sentence hits you",
-      "rule": "Go to the south-east wall.",
+      "title": "Tank swap after Death Sentence",
+      "cue": "Death Sentence hits the main tank",
+      "rule": "The off tank provokes and holds Twintania facing east.",
       "roles": {
+        "MainTank": {
+          "rule": "Move to her south side."
+        },
         "OffTank": {
-          "rule": "Go to 14m south-east of the centre."
+          "rule": "Take her and stand on her east side."
         }
       },
       "tolerance": 2,
@@ -392,7 +381,7 @@
       "key": {
         "cls": "UcobP1TwintaniaAi",
         "time": 116.16,
-        "line": 110
+        "line": 112
       },
       "title": "Last Generate: Hatches wait beside their Neurolinks",
       "cue": "A marker lands on you",
@@ -404,22 +393,11 @@
       "key": {
         "cls": "UcobP1TwintaniaAi",
         "time": 118.5,
-        "line": 111
+        "line": 113
       },
-      "title": "After Neurolink on another player",
-      "cue": "Neurolink on another player",
-      "rule": "Go to the north-west wall.",
-      "roles": {
-        "RegenHealer": {
-          "rule": "Go to 13m south-east of the centre."
-        },
-        "ShieldHealer": {
-          "rule": "Stand near waymark D, 6m south of the centre."
-        },
-        "MeleeDpsA": {
-          "rule": "Go to 5m east of the centre."
-        }
-      },
+      "title": "Spread for the last Twisters",
+      "cue": "Twister cast starts",
+      "rule": "Everyone without a Hatch takes a spot on a half circle south of the stack, in party order. If a player before you has a Hatch, close up one spot. The Liquid Hell baiter waits near the west wall instead.",
       "tolerance": 2,
       "skip": false
     },
@@ -427,7 +405,7 @@
       "key": {
         "cls": "UcobP1TwintaniaAi",
         "time": 122.35,
-        "line": 112
+        "line": 114
       },
       "title": "Last Twisters: Hatches in, baiter out",
       "cue": "The Twisters drop",
@@ -439,11 +417,11 @@
       "key": {
         "cls": "UcobP1TwintaniaAi",
         "time": 127.92999,
-        "line": 113
+        "line": 115
       },
-      "title": "After Mana Hypersensitivity on you",
-      "cue": "Mana Hypersensitivity on you",
-      "rule": "Stand near waymark 3, 7m south-east of the centre.",
+      "title": "Hatch players return to the stack",
+      "cue": "The Twisters are gone",
+      "rule": "Leave the Neurolinks and rejoin the party on Twintania\u0027s west side.",
       "tolerance": 2,
       "skip": false
     },
@@ -451,11 +429,11 @@
       "key": {
         "cls": "UcobP1TwintaniaAi",
         "time": 134.37001,
-        "line": 115
+        "line": 117
       },
-      "title": "After Liquid Hell hits you",
-      "cue": "Liquid Hell hits you",
-      "rule": "Stand near waymark 3, 7m south-east of the centre.",
+      "title": "Baiter returns to the stack",
+      "cue": "The fifth Liquid Hell drops",
+      "rule": "The baiter rejoins the party on Twintania\u0027s west side.",
       "tolerance": 2,
       "skip": false
     }
@@ -467,25 +445,37 @@
       "OffTank": "tank2",
       "RegenHealer": "healer1",
       "ShieldHealer": "healer2",
-      "MeleeDpsA": "dps2",
-      "MeleeDpsB": "dps1",
+      "MeleeDpsA": "dps1",
+      "MeleeDpsB": "dps2",
       "PhysRangedDps": "dps4",
       "CasterDps": "dps3"
     },
     "steps": {
       "UcobP1TwintaniaAi@0.5": 0,
+      "UcobP1TwintaniaAi@9": 0,
       "UcobP1TwintaniaAi@12.72": 1,
+      "UcobP1TwintaniaAi@24.53": 1,
       "UcobP1TwintaniaAi@30.6": 2,
-      "UcobP1TwintaniaAi@35.4-134.37": 3,
+      "UcobP1TwintaniaAi@35.4-134.37": 12,
       "UcobP1TwintaniaAi@41.24-135.56": 13,
       "UcobP1TwintaniaAi@44": 18,
-      "UcobP1TwintaniaAi@48.6": 17,
-      "UcobP1TwintaniaAi@70.06": 4,
+      "UcobP1TwintaniaAi@48.6": 3,
+      "UcobP1TwintaniaAi@54.03": 3,
+      "UcobP1TwintaniaAi@60.54": 3,
+      "UcobP1TwintaniaAi@70.06": 3,
+      "UcobP1TwintaniaAi@75.64": 3,
+      "UcobP1TwintaniaAi@76.61": 4,
       "UcobP1TwintaniaAi@106": 5,
-      "UcobP1TwintaniaAi@116.16": 6
+      "UcobP1TwintaniaAi@110.47": 5,
+      "UcobP1TwintaniaAi@116.16": 5,
+      "UcobP1TwintaniaAi@118.5": 5,
+      "UcobP1TwintaniaAi@122.35": 6,
+      "UcobP1TwintaniaAi@127.93": 6,
+      "UcobP1TwintaniaAi@134.37": 6
     },
-    "exampleSeed": 6,
-    "residual": 8.900372
+    "exampleSeed": 2,
+    "residual": 8.4,
+    "pages": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18]
   },
   "draft": true
 }

@@ -15,7 +15,6 @@
       "url": "https://pastebin.com/qXLm3VJ0"
     }
   ],
-  "draft": true,
   "steps": [
     {
       "key": {
@@ -234,5 +233,42 @@
       "tolerance": 2.0,
       "skip": false
     }
-  ]
+  ],
+  "toolbox": {
+    "planId": "PdUdKJ3dCYzmc-p8",
+    "roleMap": {
+      "MainTank": "tank1",
+      "OffTank": "tank2",
+      "RegenHealer": "healer1",
+      "ShieldHealer": "healer2",
+      "MeleeDpsA": "dps1",
+      "MeleeDpsB": "dps2",
+      "PhysRangedDps": "dps3",
+      "CasterDps": "dps4"
+    },
+    "steps": {
+      "M12sIdyllicDreamAi@52.14": 6,
+      "M12sIdyllicDreamAi@65.7": 7,
+      "M12sIdyllicDreamAi@73.82": 10,
+      "M12sIdyllicDreamAi@88.35": 12,
+      "M12sIdyllicDreamAi@96.29": 13,
+      "M12sIdyllicDreamAi@103.92|CardinalBossClonesDefa=true": 16,
+      "M12sIdyllicDreamAi@103.92|CardinalBossClonesDefa=false": 19,
+      "M12sIdyllicDreamAi@110.45-120.45": 17,
+      "M12sIdyllicDreamAi@125.45": 23,
+      "M12sIdyllicDreamAi@138.19": 24,
+      "M12sIdyllicDreamAi@139.6": 24,
+      "M12sIdyllicDreamAi@143.2": 27,
+      "M12sIdyllicDreamAi@170.51|CardinalClonesFirst=true": 32,
+      "M12sIdyllicDreamAi@170.51|CardinalClonesFirst=false": 36,
+      "M12sIdyllicDreamAi@179.08": 35,
+      "M12sIdyllicDreamAi@193.34|CardinalClonesFirst=true": 36,
+      "M12sIdyllicDreamAi@193.34|CardinalClonesFirst=false": 32,
+      "M12sIdyllicDreamAi@200.03": 37
+    },
+    "exampleSeed": 2,
+    "residual": 14.1,
+    "pages": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38]
+  },
+  "draft": true
 }

@@ -9,6 +9,7 @@ namespace AsuMech.Tests;
 public class FruP2MirrorMirrorLayoutTests
 {
     private static readonly FruP2UsurperOfFrostAi.MirrorMirror.Layout Lpdu = FruP2UsurperOfFrostAi.MirrorMirror.Layout.Lpdu;
+    private static readonly FruP2UsurperOfFrostAi.MirrorMirror.Layout LesBin = FruP2UsurperOfFrostAi.MirrorMirror.Layout.LesBin;
     private static readonly Vector3 MeleeRed = new(1, 0, 0);
     private static readonly Vector3 RangedRed = new(0, 0, 1);
 
@@ -48,6 +49,46 @@ public class FruP2MirrorMirrorLayoutTests
                 Assert.That(Vector3.Dot(spot, towardsMelee) > 0, Is.EqualTo(role is MainTank or OffTank or MeleeDpsA or MeleeDpsB), $"{role} side");
                 Assert.That(spots.Where(other => other.Key != role).Min(other => Vector3.Distance(other.Value, spot)), Is.GreaterThan(5f), $"{role} spacing");
             }
+        });
+    }
+
+    [TestCase(MainTank, MeleeDpsA)]
+    [TestCase(OffTank, MeleeDpsB)]
+    [TestCase(RegenHealer, PhysRangedDps)]
+    [TestCase(ShieldHealer, CasterDps)]
+    public void LesBinBanishPairsShareASpot(PartyRole support, PartyRole dps)
+        => Assert.That(LesBin.BanishSpot(support, true, MeleeRed, RangedRed), Is.EqualTo(LesBin.BanishSpot(dps, true, MeleeRed, RangedRed)));
+
+    [Test]
+    public void LesBinPlaysBanishBetweenTheRedsWithEachGroupOnItsOwnSide([Values] bool pairs, [Values] bool rangedClockwise)
+    {
+        var (melee, ranged) = rangedClockwise ? (MeleeRed, RangedRed) : (RangedRed, MeleeRed);
+        var between = Vector3.Normalize(melee + ranged);
+        var towardsMelee = Vector3.Normalize(melee - ranged);
+        var spots = Enum.GetValues<PartyRole>().ToDictionary(role => role, role => LesBin.BanishSpot(role, pairs, melee, ranged));
+        Assert.Multiple(() =>
+        {
+            foreach (var (role, spot) in spots)
+            {
+                Assert.That(Vector3.Dot(spot, between), Is.GreaterThan(2f), $"{role} on the reds' side");
+                Assert.That(Vector3.Dot(spot, towardsMelee) > 0, Is.EqualTo(role is MainTank or OffTank or MeleeDpsA or MeleeDpsB), $"{role} side");
+                Assert.That(spot.Length(), Is.LessThan(19f), $"{role} in the arena");
+                Assert.That(spots.Values.Where(other => other != spot).Min(other => Vector3.Distance(other, spot)), Is.GreaterThan(7f), $"{role} spacing");
+            }
+            Assert.That(spots.Values.Distinct().Count(), Is.EqualTo(pairs ? 4 : 8));
+        });
+    }
+
+    [TestCase(true, OffTank, RegenHealer)]
+    [TestCase(false, MainTank, ShieldHealer)]
+    public void LesBinKeepsTheLineupFacingOutSoTheInnerSeatsStayNextToTheOtherGroup(bool rangedClockwise, PartyRole innerTank, PartyRole innerHealer)
+    {
+        var (melee, ranged) = rangedClockwise ? (MeleeRed, RangedRed) : (RangedRed, MeleeRed);
+        float FromTheMiddle(PartyRole role) => MathF.Abs(Vector3.Dot(LesBin.BanishSpot(role, false, melee, ranged), Vector3.Normalize(melee - ranged)));
+        Assert.Multiple(() =>
+        {
+            Assert.That(FromTheMiddle(innerTank), Is.LessThan(FromTheMiddle(innerTank == MainTank ? OffTank : MainTank)));
+            Assert.That(FromTheMiddle(innerHealer), Is.LessThan(FromTheMiddle(innerHealer == RegenHealer ? ShieldHealer : RegenHealer)));
         });
     }
 }

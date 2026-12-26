@@ -31,6 +31,7 @@ public sealed class TopP5OmegaState
     public bool FirstWaveCannonFront { get; }
 
     public MonitorSide MonitorSide { get; }
+    public bool DistantWorldNorth { get; }
 
     public TopP5OmegaState(Rng rng, SimParty party, TopP5OmegaStateOverrides overrides)
     {
@@ -75,6 +76,7 @@ public sealed class TopP5OmegaState
             ? new RoleList(party, pinnedBlasterTethers)
             : RoleList.Random(rng, party, 2);
         HelloWorld2 = overrides.HelloWorld2?.ToArray();
+        DistantWorldNorth = overrides.DistantWorldNorth;
     }
 
     private OmegaAttack RandomFAttack() => rng.NextObj(OmegaAttack.Legs, OmegaAttack.Staff);
@@ -107,7 +109,7 @@ public sealed class TopP5OmegaState
     private TopP5OmegaState(
         SimParty party, PartyRole[] helloWorldTargets, PartyRole[] doubleDynamicTargets, PartyRole[] monitorTargets,
         PartyRole[] helloWorld1JumpOrder, float[] attackDirectionsRadians, OmegaAttack[] omegaAttacks,
-        float bettleSpawnDirectionRadians, bool firstWaveCannonFront, bool monitorIsLeft)
+        float bettleSpawnDirectionRadians, bool firstWaveCannonFront, bool monitorIsLeft, bool distantWorldNorth)
     {
         HelloWorldTargets = new RoleList(party, helloWorldTargets);
         DoubleDynamicTargets = new RoleList(party, doubleDynamicTargets);
@@ -119,14 +121,15 @@ public sealed class TopP5OmegaState
         BettleSpawnDirection = new Direction(bettleSpawnDirectionRadians);
         FirstWaveCannonFront = firstWaveCannonFront;
         MonitorSide = monitorIsLeft ? MonitorSide.Left : MonitorSide.Right;
+        DistantWorldNorth = distantWorldNorth;
     }
 
     public static TopP5OmegaState FromNetworkReplay(
         SimParty party, PartyRole[] helloWorldTargets, PartyRole[] doubleDynamicTargets, PartyRole[] monitorTargets,
         PartyRole[] helloWorld1JumpOrder, float[] attackDirectionsRadians, OmegaAttack[] omegaAttacks,
-        float bettleSpawnDirectionRadians, bool firstWaveCannonFront, bool monitorIsLeft)
+        float bettleSpawnDirectionRadians, bool firstWaveCannonFront, bool monitorIsLeft, bool distantWorldNorth)
         => new(party, helloWorldTargets, doubleDynamicTargets, monitorTargets, helloWorld1JumpOrder,
-               attackDirectionsRadians, omegaAttacks, bettleSpawnDirectionRadians, firstWaveCannonFront, monitorIsLeft);
+               attackDirectionsRadians, omegaAttacks, bettleSpawnDirectionRadians, firstWaveCannonFront, monitorIsLeft, distantWorldNorth);
 
     // Resolved live at t=46s and broadcast via TopP5OmegaHelloWorld2UpdateMessage.
     public PartyRole[]? HelloWorld2;

@@ -38,6 +38,7 @@ public sealed class UmadP2ForsakenSettingsWindow
             DrawSupportLockon();
             DrawSupportStack();
             DrawDpsStack();
+            DrawFinalBait();
             SettingsGrid.End();
         }
     }
@@ -102,6 +103,14 @@ public sealed class UmadP2ForsakenSettingsWindow
         }
     }
 
+    private void DrawFinalBait()
+    {
+        SettingsGrid.Row("Last bait (EU p3Z, zP6):");
+        if (ImGui.RadioButton("At A##finalbait", !Overrides.FinalBaitBetweenTowers)) Overrides.FinalBaitBetweenTowers = false;
+        ImGui.SameLine();
+        if (ImGui.RadioButton("Between the last towers##finalbait", Overrides.FinalBaitBetweenTowers)) Overrides.FinalBaitBetweenTowers = true;
+    }
+
     private void ResetAll()
     {
 #if DEBUG
@@ -111,5 +120,6 @@ public sealed class UmadP2ForsakenSettingsWindow
         Overrides.SupportLockon = null;
         Overrides.SupportStackRole = null;
         Overrides.DpsStackRole = null;
+        Overrides.FinalBaitBetweenTowers = false;
     }
 }

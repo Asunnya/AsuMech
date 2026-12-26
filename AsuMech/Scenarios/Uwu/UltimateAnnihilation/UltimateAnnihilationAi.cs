@@ -68,15 +68,15 @@ public class UltimateAnnihilationAi : IScenarioAi<UltimateAnnihilationState>
         ai.Move(17.6f, () => Live(17.6f, () => Plan(Dodging(17.6f, Everyone(WestStack), InsideTheEye))));
         ai.Move(20.6f, () => Live(20.6f, () => ClearOfTheFirstMesohigh(20.6f,
             BothHealersWest(Group(NorthWestOfStack, MainTankOrb, OffTankOrb, searingWind: HealersWest, firstMesohigh: new(-1f, 6.5f))))));
-        ai.Move(23f, () => Live(23f, () => Plan(Dodging(23f, Only(state.FirstMesohighTaker, new(12.5f, 1f))))));
+        ai.Move(23f, () => Live(23f, () => Plan(Dodging(23f, Only(state.FirstMesohighTaker, new(-8.5f, -3f))))));
         foreach (var at in new[] { 23.1f, 23.6f, 24.1f, 24.6f, 25.1f, 25.6f })
             ai.Move(at, () => Live(at, () => TanksPopTheOrbOnceThePartyIsClear(at)));
         ai.Move(24.5f, () => Live(24.5f, () => Plan(Dodging(24.5f, Only(state.SearingWindTarget, new(-3f, 14f))))));
         ai.Move(24.5f, () => Live(24.5f, () => Plan(Dodging(24.5f, Only(OtherHealer, NorthEdge)))));
         ai.Move(25.65f, () => Live(25.65f, () => AheadOfFeatherRain(25.65f, 26.81f,
-            Group(NorthEdge, new(4.5f, -8f), new(6f, -7f), searingWind: new(0f, 17.5f), firstMesohigh: new(11.5f, -11f)))));
+            Group(NorthEdge, new(4.5f, -8f), new(6f, -7f), searingWind: new(0f, 17.5f), firstMesohigh: new(-10.5f, -8f)))));
         ai.Move(26f, () => Live(26f, () => OutOfThePuddles(26f)));
-        ai.Move(27.3f, () => Plan(Group(NorthEdge, MainTankOrb, OffTankOrb, searingWind: new(0f, 17.5f), firstMesohigh: new(11.5f, -11f))));
+        ai.Move(27.3f, () => Plan(Group(NorthEdge, MainTankOrb, OffTankOrb, searingWind: new(0f, 17.5f), firstMesohigh: new(-10.5f, -8f))));
         ai.Move(28.8f, () => Plan(Group(null, new(-1.5f, -15.5f), new(1f, -16.5f))));
         ai.Move(29.2f, () => Plan(Only(state.FirstMesohighTaker, NorthEdge)));
         ai.Move(31.8f, () => Plan(SearingWindHoldsStill(Group(NorthWestOutOfLines, new(-8.5f, -10f), new(7.5f, -11f)))));

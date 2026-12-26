@@ -19,7 +19,7 @@ public sealed class M12sOpenerAi : IScenarioAi<M12sOpenerState>
     private static readonly Vector2 FirstBait = new(4f, -11f);
     private static readonly Vector2 SecondBait = new(11f, -9f);
     private static readonly Vector2 WaitInLine = new(6f, 2f);
-    private static readonly Vector2 BaitedAndPoisoned = new(13f, 8f);
+    private static readonly Vector2 BaitedInTheNorthCorner = new(17.5f, -13f);
 
     private static readonly PartyRole[] DpsOrder = [PartyRole.MeleeDpsA, PartyRole.MeleeDpsB, PartyRole.PhysRangedDps, PartyRole.CasterDps];
     private static readonly PartyRole[] HealerOrder = [PartyRole.RegenHealer, PartyRole.ShieldHealer];
@@ -72,7 +72,7 @@ public sealed class M12sOpenerAi : IScenarioAi<M12sOpenerState>
         var side = new Vector2(SideOf(role), 1f);
         var (baitPair, slot) = baits[role];
         if (baitPair == pair) return (slot == 0 ? FirstBait : SecondBait) * side;
-        if (baitPair < pair) return BaitedAndPoisoned * side + StackOffset(role);
+        if (baitPair < pair) return BaitedInTheNorthCorner * side + StackOffset(role);
         return WaitInLine * side + StackOffset(role);
     }
 

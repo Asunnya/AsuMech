@@ -22,15 +22,15 @@
         "time": 0.3,
         "line": 31
       },
-      "title": "After the Tyrant appears",
-      "cue": "the Tyrant appears",
-      "rule": "Go to 6m south of the centre.",
+      "title": "Great Wall of Fire: tanks share the line",
+      "cue": "Great Wall of Fire",
+      "rule": "A line tankbuster hits twice and both tanks share each hit; one tank alone dies to it without an invuln. Only the tank in front gets Fire Resistance Down II. The party stays 6m south, behind the boss.",
       "roles": {
         "MainTank": {
-          "rule": "Go to 5m north of the centre."
+          "rule": "Stand 5m north, in front of the off tank."
         },
         "OffTank": {
-          "rule": "Go to 6m north-east of the centre."
+          "rule": "Stand 7m north, right behind the main tank."
         }
       },
       "tolerance": 2,
@@ -42,9 +42,17 @@
         "time": 12.12,
         "line": 32
       },
-      "title": "After Great Wall of Fire hits you",
-      "cue": "Great Wall of Fire hits you",
-      "rule": "Go to 6m north-west of the centre.",
+      "title": "Turn 45 degrees and swap",
+      "cue": "The first line hits",
+      "rule": "The wall of fire on the first line explodes soon. Both tanks turn 45 degrees clockwise to the north-east and swap places, because the front tank cannot take a second line in front.",
+      "roles": {
+        "MainTank": {
+          "rule": "Go north-east, behind the off tank: you carry Fire Resistance Down II, so you cannot be in front."
+        },
+        "OffTank": {
+          "rule": "Go north-east, 5m from the boss, in front of the main tank."
+        }
+      },
       "tolerance": 2,
       "skip": false
     },
@@ -54,9 +62,14 @@
         "time": 15.320001,
         "line": 33
       },
-      "title": "After Great Wall of Fire hits you",
-      "cue": "Great Wall of Fire hits you",
-      "rule": "Go to 5m east of the centre.",
+      "title": "Off tank leaves the wall",
+      "cue": "The second line hits",
+      "rule": "The second wall explodes too. The party stays behind the boss.",
+      "roles": {
+        "OffTank": {
+          "rule": "Step out of your line, to the east side of the boss."
+        }
+      },
       "tolerance": 2,
       "skip": false
     },
@@ -66,9 +79,14 @@
         "time": 16.119999,
         "line": 34
       },
-      "title": "After the first wall explodes",
-      "cue": "the first wall explodes",
-      "rule": "Go back to 5m north of the centre, so the Tyrant faces north for Fire and Fury.",
+      "title": "Main tank turns the boss north",
+      "cue": "The first wall explodes",
+      "rule": "Fire and Fury hits in front of and behind the boss, so they must face north before Orbital Omen resolves.",
+      "roles": {
+        "MainTank": {
+          "rule": "Return to 5m north of the centre, so that the Tyrant faces north for Fire and Fury."
+        }
+      },
       "tolerance": 2,
       "skip": false
     },
@@ -78,9 +96,9 @@
         "time": 29.81,
         "line": 35
       },
-      "title": "After Orbital Omen cast starts",
-      "cue": "Orbital Omen cast starts",
-      "rule": "Stack beside the boss, 4m to the side and 2m out, in the quadrant where the second pair of portal lines will cross.",
+      "title": "Orbital Omen: stand beside the boss",
+      "cue": "Portals appear north and east in pairs, Fire and Fury",
+      "rule": "Fire and Fury makes only the sides of the boss safe. Stand 4m to the side, in the quarter where the second pair of portal lines will cross.",
       "tolerance": 2.5,
       "skip": false
     },
@@ -90,9 +108,9 @@
         "time": 34.35,
         "line": 36
       },
-      "title": "After Orbital Omen resolves",
-      "cue": "Orbital Omen resolves",
-      "rule": "The first pair of lines is done: cross to the opposite quadrant beside the boss before the second pair fires.",
+      "title": "Cross to the other quarter",
+      "cue": "The first pair of lines fires",
+      "rule": "Run to the opposite side of the boss, where the first lines have already gone off, before the second pair fires.",
       "tolerance": 2.5,
       "skip": false
     },
@@ -102,9 +120,9 @@
         "time": 35.859997,
         "line": 37
       },
-      "title": "After Orbital Omen resolves",
-      "cue": "Orbital Omen resolves",
-      "rule": "The second pair is done: go back to the first quadrant beside the boss.",
+      "title": "Cross back",
+      "cue": "The second pair of lines fires",
+      "rule": "Return to the first spot. The other two pairs miss it.",
       "tolerance": 2.5,
       "skip": false
     }
@@ -113,20 +131,25 @@
     "planId": "HJAbE7fuWodELUSB+B82fx_zDqUMr5KFC",
     "roleMap": {
       "CasterDps": "dps4",
-      "OffTank": "tank1",
-      "MainTank": "tank2",
-      "ShieldHealer": "healer1",
-      "RegenHealer": "healer2",
+      "MainTank": "tank1",
+      "OffTank": "tank2",
+      "RegenHealer": "healer1",
+      "ShieldHealer": "healer2",
       "MeleeDpsA": "dps1",
       "MeleeDpsB": "dps2",
       "PhysRangedDps": "dps3"
     },
     "steps": {
       "M11sOrbitalOmenAi@0.3": 8,
-      "M11sOrbitalOmenAi@29.81": 9
+      "M11sOrbitalOmenAi@12.12": 8,
+      "M11sOrbitalOmenAi@15.32": 8,
+      "M11sOrbitalOmenAi@29.81": 9,
+      "M11sOrbitalOmenAi@34.35": 9,
+      "M11sOrbitalOmenAi@35.86": 9
     },
-    "exampleSeed": 1,
-    "residual": 3.5011957
+    "exampleSeed": 8,
+    "residual": 4.7,
+    "pages": [8, 9]
   },
   "draft": true
 }

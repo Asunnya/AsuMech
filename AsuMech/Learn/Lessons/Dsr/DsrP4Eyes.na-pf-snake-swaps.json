@@ -14,9 +14,9 @@
         "time": 0.3,
         "line": 114
       },
-      "title": "After Nidhogg appears",
+      "title": "Stack on Alphinaud",
       "cue": "Nidhogg appears",
-      "rule": "Stand near waymark B, 9m south of the centre.",
+      "rule": "Stack 9m south of the centre on Alphinaud so the souls reach everyone.",
       "tolerance": 1.5,
       "skip": false
     },
@@ -26,29 +26,9 @@
         "time": 18,
         "line": 115
       },
-      "title": "After Soul of Friendship on you",
+      "title": "Supports to the red eye, DPS to the blue eye",
       "cue": "Soul of Friendship on you",
-      "rule": "Stand on waymark D.",
-      "roles": {
-        "RegenHealer": {
-          "rule": "Stand near waymark 3, 8m north-east of the centre."
-        },
-        "ShieldHealer": {
-          "rule": "Stand on waymark C."
-        },
-        "MeleeDpsA": {
-          "rule": "Stand near waymark 1, 6m west of the centre."
-        },
-        "MeleeDpsB": {
-          "rule": "Stand on waymark A."
-        },
-        "PhysRangedDps": {
-          "rule": "Stand on waymark 2."
-        },
-        "CasterDps": {
-          "rule": "Stand on waymark B."
-        }
-      },
+      "rule": "Tanks and healers spread a few metres apart west of the red eye (east side), DPS east of the blue eye (west side).",
       "tolerance": 2,
       "skip": false
     },
@@ -73,17 +53,19 @@
       "MainTank": "tank2",
       "RegenHealer": "healer1",
       "ShieldHealer": "healer2",
-      "MeleeDpsB": "dps1",
-      "CasterDps": "dps2",
+      "MeleeDpsB": "dps4",
+      "CasterDps": "dps1",
       "PhysRangedDps": "dps3",
-      "MeleeDpsA": "dps4"
+      "MeleeDpsA": "dps2"
     },
     "steps": {
       "DsrP4EyesAi@0.3": 0,
-      "DsrP4EyesAi@18": 1
+      "DsrP4EyesAi@18": 1,
+      "DsrP4EyesAi@35.5-74.93": 3
     },
-    "exampleSeed": 1,
-    "residual": 2.9518976
+    "exampleSeed": 5,
+    "residual": 1.8,
+    "pages": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]
   },
   "draft": true
 }

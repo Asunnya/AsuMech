@@ -90,7 +90,7 @@ public sealed class DsrP3NidhoggAi(DsrP3NidhoggAi.Layout layout = DsrP3NidhoggAi
         MoveLive(ai, 62.5f, () => SoakDiveTowers(3, 1), sprint: true);
         MoveLive(ai, 65.6f, () => BaitGeirskoguls(3), sprint: true);
         ai.Move(67.6f, () => AiMove.Create(EveryoneButMainTankNorthWest()).NaturalOrder(), jitter: 0f, sprint: true);
-        ai.Move(72.5f, () => AiMove.Create(MainTankNorthPartySouth()).NaturalOrder(), sprint: true);
+        ai.Move(72.5f, () => AiMove.Create(PartyOutOfTheComingDrachenlance()).NaturalOrder(), sprint: true);
 
         ai.Move(74.3f, () => AiMove.Create(MainTankStepsOutOfDrachenlance()).NaturalOrder(), jitter: 0f, sprint: true);
         ai.Move(77.8f, () => AiMove.Create(SoakFourTowers()).NaturalOrder(), jitter: 0f, sprint: true);
@@ -105,10 +105,33 @@ public sealed class DsrP3NidhoggAi(DsrP3NidhoggAi.Layout layout = DsrP3NidhoggAi
     private void MoveLive(AiManager ai, float at, Func<Vector2?[]> spots, bool sprint = false, [System.Runtime.CompilerServices.CallerFilePath] string file = "", [System.Runtime.CompilerServices.CallerLineNumber] int line = 0) =>
         ai.Move(at, () => state.LivePlan.Decide(at, () => AiMove.Create(spots()).NaturalOrder(), sprint), jitter: 0f, sprint: sprint, file: file, line: line);
 
-    private static Vector2?[] MainTankStepsOutOfDrachenlance()
+    private bool DrachenlancePointsNorthEast => layout == Layout.Naur;
+    private static readonly Vector2 MainTankNorthEastSpot = new(4.6f, -4.6f);
+    private static readonly Vector2 EastOfTheNorthEastDrachenlance = new(6f, 2.5f);
+    private static readonly Vector2 NorthOfTheNorthEastDrachenlance = new(-2.6f, -7f);
+    private const float BesideYourTowerRadius = 8f;
+
+    private Vector2?[] MainTankStepsOutOfDrachenlance()
     {
         var spots = new Vector2?[8];
-        spots[(int)PartyRole.MainTank] = SouthStack + new Vector2(2f, 0f);
+        spots[(int)PartyRole.MainTank] = DrachenlancePointsNorthEast ? EastOfTheNorthEastDrachenlance : SouthStack + new Vector2(2f, 0f);
+        return spots;
+    }
+
+    private Vector2?[] PartyOutOfTheComingDrachenlance() =>
+        DrachenlancePointsNorthEast ? MainTankNorthEastPairsBesideTheirTowers() : MainTankNorthPartySouth();
+
+    private Vector2?[] MainTankNorthEastPairsBesideTheirTowers()
+    {
+        var spots = new Vector2?[8];
+        for (var tower = 0; tower < FourTowerPairs.Length; tower++)
+        {
+            var beside = Flat(AtBearing(DsrP3NidhoggState.TowerBearings[tower], BesideYourTowerRadius));
+            spots[(int)FourTowerPairs[tower].Anchor] = beside + Spread(FourTowerPairs[tower].Anchor);
+            spots[(int)FourTowerPairs[tower].Partner] = beside + Spread(FourTowerPairs[tower].Partner);
+        }
+        spots[(int)FourTowerPairs[0].Anchor] = NorthOfTheNorthEastDrachenlance;
+        spots[(int)PartyRole.MainTank] = MainTankNorthEastSpot;
         return spots;
     }
 
@@ -277,7 +300,7 @@ public sealed class DsrP3NidhoggAi(DsrP3NidhoggAi.Layout layout = DsrP3NidhoggAi
     private Vector2?[] EveryoneButMainTankNorthWest()
     {
         var spots = Stacked(NorthWestHold);
-        spots[(int)PartyRole.MainTank] = MainTankSpot;
+        spots[(int)PartyRole.MainTank] = DrachenlancePointsNorthEast ? MainTankNorthEastSpot : MainTankSpot;
         return spots;
     }
 

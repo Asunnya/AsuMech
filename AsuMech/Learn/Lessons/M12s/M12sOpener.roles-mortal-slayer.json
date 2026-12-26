@@ -31,7 +31,7 @@
       "rule": "Supports take the side where the purple orbs fall, DPS the other side. Count the orbs on your side in the order they dropped: the next in your priority owns each one. If one of the first pair is yours, bait it in front of the boss on your side (first owner inside, second further out); otherwise wait just off the centre on your side.",
       "roles": {
         "MainTank": {
-          "rule": "Go to the purple side: you take the first purple orb, inner bait spot if it's in the first pair."
+          "rule": "Go to the purple side: you take the first purple orb."
         },
         "OffTank": {
           "rule": "Go to the purple side: you take the second purple orb."
@@ -44,6 +44,15 @@
         },
         "MeleeDpsA": {
           "rule": "Go to the all-green side: you take the first orb that falls there."
+        },
+        "MeleeDpsB": {
+          "rule": "Go to the all-green side: you take the second orb that falls there."
+        },
+        "PhysRangedDps": {
+          "rule": "Go to the all-green side: you take the third orb that falls there."
+        },
+        "CasterDps": {
+          "rule": "Go to the all-green side: you take the fourth orb that falls there."
         }
       },
       "tolerance": 2.5,
@@ -58,7 +67,7 @@
       },
       "title": "Rotate after each pair",
       "cue": "Mortal Slayer hits",
-      "rule": "After each pair lands, whoever just baited (Poison Resistance Down II) moves back south and out, toward the wall on their side, and the owners of the next pair step up to the bait spots in front of the boss. Everyone else keeps waiting off the centre on their side.",
+      "rule": "After each pair lands, whoever just baited (Poison Resistance Down II) goes to the north corner on their side, behind the bait spots, and the owners of the next pair step up to the bait spots in front of the boss. Everyone else keeps waiting off the centre on their side.",
       "tolerance": 2.5,
       "skip": false
     },
@@ -75,5 +84,25 @@
       "skip": false
     }
   ],
+  "toolbox": {
+    "planId": "KbxeCHoPkzWbt_HB",
+    "roleMap": {
+      "MainTank": "tank1",
+      "OffTank": "tank2",
+      "RegenHealer": "healer1",
+      "ShieldHealer": "healer2",
+      "MeleeDpsA": "dps1",
+      "MeleeDpsB": "dps2",
+      "PhysRangedDps": "dps3",
+      "CasterDps": "dps4"
+    },
+    "steps": {
+      "M12sOpenerAi@28.9": 6,
+      "M12sOpenerAi@32.51-38.54": 7
+    },
+    "exampleSeed": 10,
+    "residual": 9.0,
+    "pages": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+  },
   "draft": true
 }

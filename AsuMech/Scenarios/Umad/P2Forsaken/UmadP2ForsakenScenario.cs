@@ -297,12 +297,12 @@ public sealed class UmadP2ForsakenScenario : IMultiplayerReplayable
     }
 
     public MpMessage? BuildReplayStateMessage()
-        => LastState is { } s ? new P2AiReplayStateMessage(s.EndAttacks, s.NewNorth.RadiansFromNorth, s.Rotation, s.Lockons) : null;
+        => LastState is { } s ? new P2AiReplayStateMessage(s.EndAttacks, s.NewNorth.RadiansFromNorth, s.Rotation, s.Lockons, s.FinalBaitBetweenTowers) : null;
 
     public object? StartReplay(MpMessage message, int aiIndex, PartyRole myRole, SimWorld replayWorld)
     {
         if (message is not P2AiReplayStateMessage msg) return null;
-        var shadowState = UmadP2ForsakenState.FromNetworkReplay(msg.EndAttacks, msg.NewNorthRadians, msg.Rotation, msg.Lockons);
+        var shadowState = UmadP2ForsakenState.FromNetworkReplay(msg.EndAttacks, msg.NewNorthRadians, msg.Rotation, msg.Lockons, msg.FinalBaitBetweenTowers);
         ((IScenarioAi<UmadP2ForsakenState>)AiStrats[aiIndex]).Run(shadowState, replayWorld);
         return shadowState;
     }

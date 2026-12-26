@@ -93,8 +93,8 @@ public sealed class UcobP2NaelScenario : ISectionedScenario, IMultiplayerReplaya
 
     public const float CauterizeCastSeconds = 4f;
     public const float HypernovaPuddleAppears = 1.08f;
-    // It burns from 2s after the drop, a while after it shows.
-    public const float HypernovaPuddleHurts = 2f;
+    // It burns from 3.2s after the drop, a while after it shows.
+    public const float HypernovaPuddleHurts = 3.2f;
     public const float HypernovaPuddleLasts = 11.7f;
 
     // The fourth quote and the first marker come 5.2s after Ravensbeak lands; a dragon locks its line as

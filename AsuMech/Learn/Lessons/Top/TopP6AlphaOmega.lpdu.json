@@ -614,21 +614,29 @@
   "toolbox": {
     "planId": "mh3bX4KJ9d8rT9nk",
     "roleMap": {
-      "RegenHealer": "healer2",
-      "CasterDps": "dps4",
-      "ShieldHealer": "healer1",
       "MainTank": "tank1",
       "OffTank": "tank2",
+      "RegenHealer": "healer1",
+      "ShieldHealer": "healer2",
       "MeleeDpsA": "dps1",
-      "PhysRangedDps": "dps2",
-      "MeleeDpsB": "dps3"
+      "MeleeDpsB": "dps2",
+      "PhysRangedDps": "dps3",
+      "CasterDps": "dps4"
     },
     "steps": {
-      "TopP6AlphaOmegaAi@91.3-125.3": 0,
-      "TopP6AlphaOmegaAi@178.1-178.6": 1
+      "TopP6AlphaOmegaAi@76.11": 0,
+      "TopP6AlphaOmegaAi@79.16": 0,
+      "TopP6AlphaOmegaAi@99.87": 1,
+      "TopP6AlphaOmegaAi@110.99": 1,
+      "TopP6AlphaOmegaAi@111.04": 1,
+      "TopP6AlphaOmegaAi@113.04": 1,
+      "TopP6AlphaOmegaAi@115.05": 1,
+      "TopP6AlphaOmegaAi@116.06": 1,
+      "TopP6AlphaOmegaAi@117.05": 1,
+      "TopP6AlphaOmegaAi@178.1-178.6": 2
     },
     "exampleSeed": 1,
-    "residual": 2.9595528
+    "residual": 2.0
   },
   "draft": true
 }

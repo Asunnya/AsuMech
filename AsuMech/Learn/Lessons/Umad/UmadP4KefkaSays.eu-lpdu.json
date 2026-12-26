@@ -22,9 +22,9 @@
         "time": 2,
         "line": 55
       },
-      "title": "After Kefka Says cast starts",
+      "title": "Gather in the middle",
       "cue": "Kefka Says cast starts",
-      "rule": "Stand at the centre.",
+      "rule": "Stack in the middle: the first Mystery Magic is dodged from there.",
       "tolerance": 1.5,
       "skip": false
     },
@@ -106,7 +106,7 @@
         "time": 78.5,
         "line": 133
       },
-      "title": "After Thrumming Thunder III cast starts",
+      "title": "First Death Shriek: set your facing",
       "tolerance": 2.5,
       "skip": true
     },
@@ -116,9 +116,9 @@
         "time": 81,
         "line": 66
       },
-      "title": "After Death Shriek resolves",
+      "title": "Bait Stray Flames in the middle",
       "cue": "Death Shriek resolves",
-      "rule": "Stand at the centre.",
+      "rule": "Stack in the middle again: Entropy drops where each player stands, so everyone's lands together before you dodge.",
       "tolerance": 1.5,
       "skip": false
     },
@@ -164,7 +164,7 @@
         "time": 102.5,
         "line": 145
       },
-      "title": "Move at 102.5s",
+      "title": "Second Death Shriek: set your facing",
       "tolerance": 2.5,
       "skip": true
     },
@@ -174,9 +174,9 @@
         "time": 106,
         "line": 80
       },
-      "title": "After Death Shriek resolves",
+      "title": "Bait Stray Spray in the middle",
       "cue": "Death Shriek resolves",
-      "rule": "Stand at the centre.",
+      "rule": "Stack in the middle again: Dynamic Fluid drops where each player stands, so everyone's lands together before you dodge.",
       "tolerance": 1.5,
       "skip": false
     },

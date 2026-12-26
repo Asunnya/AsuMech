@@ -99,15 +99,18 @@
         "time": 46.8,
         "line": 45
       },
-      "title": "First Friction",
+      "title": "First Friction: three step out",
       "cue": "Friction cast",
-      "rule": "Party stays grouped.",
+      "rule": "The off tank and both melee step just out of the bubble, next to the group, and take a stack of Thermal Low. Everyone else stays inside.",
       "roles": {
         "OffTank": {
-          "rule": "Step out of the group for the first Friction."
+          "rule": "Step out of the bubble, next to the group."
         },
         "MeleeDpsA": {
-          "rule": "Step out of the group for the first Friction."
+          "rule": "Step out of the bubble, next to the group."
+        },
+        "MeleeDpsB": {
+          "rule": "Step out of the bubble, next to the group."
         }
       },
       "tolerance": 2,
@@ -119,11 +122,12 @@
         "time": 52.8,
         "line": 46
       },
-      "title": "Stack south",
-      "rule": "Stack south for the second Friction.",
+      "title": "Everyone out for the second Friction",
+      "cue": "The first Friction hits",
+      "rule": "Everyone leaves the bubble and stacks south of Garuda, so each player takes one stack of Thermal Low.",
       "roles": {
         "MainTank": {
-          "rule": "Hold Garuda north of the stack."
+          "rule": "Join the stack south."
         }
       },
       "tolerance": 2,
@@ -136,6 +140,7 @@
         "line": 47
       },
       "title": "Melee 2 into the bubble",
+      "cue": "The second Friction hits",
       "rule": "Stay in the stack.",
       "roles": {
         "MeleeDpsB": {
@@ -152,6 +157,7 @@
         "line": 48
       },
       "title": "Melee 1 into the bubble",
+      "cue": "Melee 2 is cleansed and the party is healed",
       "rule": "Stay in the stack.",
       "roles": {
         "MeleeDpsA": {
@@ -168,7 +174,8 @@
         "line": 49
       },
       "title": "Stack south",
-      "rule": "Stack south; tank north of centre.",
+      "cue": "Both melee are cleansed",
+      "rule": "Everyone stacks south again; the main tank takes Garuda north of the centre.",
       "tolerance": 2,
       "skip": false
     },
@@ -235,6 +242,7 @@
         "line": 54
       },
       "title": "Dodge feathers and tornadoes",
+      "cue": "Garuda jumps away and tornadoes appear where the songs hit",
       "rule": "Move away from the feathers and the two tornado spots.",
       "tolerance": 2,
       "skip": false
@@ -246,7 +254,8 @@
         "line": 55
       },
       "title": "Stack south",
-      "rule": "Stack south; main tank north.",
+      "cue": "The tornadoes resolve",
+      "rule": "Stack south of the centre; the main tank holds Garuda north of it.",
       "tolerance": 2,
       "skip": false
     },
@@ -256,8 +265,9 @@
         "time": 112.4,
         "line": 56
       },
-      "title": "Stack south, tank far north",
-      "rule": "Stack south; main tank far north for the sisters' return.",
+      "title": "Stack south, Garuda farther north",
+      "cue": "Garuda's second Satin Plumes",
+      "rule": "The party stays south and kills the plumes in the centre while the main tank walks Garuda north, ahead of the sisters' return.",
       "tolerance": 2,
       "skip": false
     },
@@ -268,15 +278,15 @@
         "to": 123.9,
         "line": 58
       },
-      "title": "Mesohigh tethers",
-      "cue": "Tethers from the sisters",
-      "rule": "Hold your spot; the tanks take the tethers.",
+      "title": "Take the Mesohigh tethers",
+      "cue": "Tethers from the sisters at west and east",
+      "rule": "Stay stacked south. The off tank and the caster run between a sister and the tethered player to take the tethers, then hold them away from the party. The plan's note swaps the two sides; its drawing and most groups do it this way.",
       "roles": {
-        "MainTank": {
-          "rule": "Grab the sister's tether on the west side."
-        },
         "OffTank": {
-          "rule": "Grab the sister's tether on the east side."
+          "rule": "Take the west sister's tether and hold it west."
+        },
+        "CasterDps": {
+          "rule": "Take the east sister's tether and hold it east."
         }
       },
       "tolerance": 2.5,
@@ -289,6 +299,7 @@
         "line": 59
       },
       "title": "Final stack",
+      "cue": "Mesohigh hits",
       "rule": "Stack south; main tank far north.",
       "tolerance": 2,
       "skip": false
@@ -300,6 +311,7 @@
         "line": 60
       },
       "title": "Dodge feathers",
+      "cue": "Garuda jumps away",
       "rule": "Step to the nearest clear spot.",
       "tolerance": 2,
       "skip": false
@@ -308,30 +320,36 @@
   "toolbox": {
     "planId": "122994122467471",
     "roleMap": {
-      "OffTank": "tank1",
       "MainTank": "tank2",
-      "RegenHealer": "healer1",
-      "ShieldHealer": "healer2",
-      "MeleeDpsA": "dps1",
-      "CasterDps": "dps2",
-      "PhysRangedDps": "dps3",
-      "MeleeDpsB": "dps4"
+      "OffTank": "tank1",
+      "RegenHealer": "healer2",
+      "ShieldHealer": "healer1",
+      "MeleeDpsA": "dps3",
+      "MeleeDpsB": "dps4",
+      "PhysRangedDps": "dps2",
+      "CasterDps": "dps1"
     },
     "steps": {
       "UwuP1GarudaAi@0.5": 0,
       "UwuP1GarudaAi@5.4": 2,
       "UwuP1GarudaAi@11.2": 3,
-      "UwuP1GarudaAi@38.4": 8,
-      "UwuP1GarudaAi@46.8": 10,
-      "UwuP1GarudaAi@52.8": 16,
-      "UwuP1GarudaAi@94.3": 22,
-      "UwuP1GarudaAi@106": 26,
-      "UwuP1GarudaAi@119.7-123.9": 28,
+      "UwuP1GarudaAi@34.3": 8,
+      "UwuP1GarudaAi@38.4": 9,
+      "UwuP1GarudaAi@43.6": 10,
+      "UwuP1GarudaAi@46.8": 12,
+      "UwuP1GarudaAi@52.8": 14,
+      "UwuP1GarudaAi@57.3": 16,
+      "UwuP1GarudaAi@60.3": 17,
+      "UwuP1GarudaAi@69.2": 18,
+      "UwuP1GarudaAi@72.3": 19,
       "UwuP1GarudaAi@90.1": 21,
-      "UwuP1GarudaAi@127.1": 31,
-      "UwuP1GarudaAi@125": 30,
+      "UwuP1GarudaAi@94.3": 24,
+      "UwuP1GarudaAi@101.35": 26,
+      "UwuP1GarudaAi@106": 27,
       "UwuP1GarudaAi@112.4": 27,
-      "UwuP1GarudaAi@101.35": 25
+      "UwuP1GarudaAi@119.7-123.9": 29,
+      "UwuP1GarudaAi@125": 30,
+      "UwuP1GarudaAi@127.1": 31
     },
     "exampleSeed": 7,
     "example": {
@@ -339,7 +357,8 @@
       "ChiradaSongBearing": "180",
       "SatinPlumesFirst": "[(16,-4),(-4,16),(-12,-12),(-16,4)]",
       "SatinPlumesSecond": "[(12,12),(-12,12),(-12,-12),(4,-16)]"
-    }
+    },
+    "pages": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34]
   },
   "draft": true
 }

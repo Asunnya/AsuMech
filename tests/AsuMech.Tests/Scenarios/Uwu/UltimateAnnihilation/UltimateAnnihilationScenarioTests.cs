@@ -129,4 +129,20 @@ public class UltimateAnnihilationScenarioTests
     }
 
     private static Vector2 Flat(Vector3 p) => new(MathF.Round(p.X, 1), MathF.Round(p.Z, 1));
+
+    [Test]
+    public void TheFirstTetherPlayerReturnsRoundTheWest([Range(0, 9)] int seed)
+    {
+        var sides = new List<float>();
+        var run = ScenarioRun.Execute(typeof(UltimateAnnihilationScenario), 0, seed, new ScenarioRunOptions
+        {
+            PlayerRole = MainTank, WriteArtifactsOnFailure = false,
+            Probe = p =>
+            {
+                if (p.Crossed(24.8f) || p.Crossed(27.5f)) sides.Add(p.Member(PhysRangedDps)!.Position.X);
+            },
+        });
+        Assert.That(run.Deaths, Is.Empty);
+        Assert.That(sides, Has.Count.EqualTo(2).And.All.LessThan(-4f));
+    }
 }
