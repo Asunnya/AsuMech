@@ -238,7 +238,8 @@ public sealed class TeaP4PerfectAlexanderScenario : IMultiplayerReplayable, ISec
             At(0f, () => SpawnPerfectAlexander(targetable: false));
             At(TeaP4PerfectAlexanderState.TargetableAt, PerfectAlexanderTurnsTargetable);
         }
-        for (var t = 6.83f; t < TeaP4PerfectAlexanderState.KillAt; t += AutoEvery) At(t, AutoAttack);
+        for (var t = 6.83f; t < TeaP4PerfectAlexanderState.KillAt; t += AutoEvery)
+            if (TeaP4PerfectAlexanderPractice.CoversAutoAttack(state.Practice, t)) world.Events.Add(t, AutoAttack);
 
         // The Final Word.
         Helpers(16.80f, 34.32f, 8);

@@ -423,6 +423,20 @@ public class TeaP4PerfectAlexanderScenarioTests
     }
 
     // SunnyDay runs only the whole phase.
+    // The co-tank never provokes, so the holder takes the auto after Ordained Punishment with its vulnerability.
+    [Test]
+    public void AMissedSwapKillsTheHolderInEveryCapitalPunishmentTab(
+        [Values(P4Practice.CapitalPunishmentOne, P4Practice.CapitalPunishmentTwo, P4Practice.CapitalPunishmentThree)] P4Practice practice, [Range(1, 4)] int seed)
+    {
+        var (holder, idle) = practice == P4Practice.CapitalPunishmentTwo ? (OffTank, MainTank) : (MainTank, OffTank);
+        var run = ScenarioRun.Execute(typeof(TeaP4PerfectAlexanderScenario), 0, seed, new ScenarioRunOptions
+        {
+            PlayerRole = idle, WriteArtifactsOnFailure = false, Takeovers = [new Takeover(0.5f, null)],
+            Overrides = o => ((TeaP4PerfectAlexanderStateOverrides)o).Practice = practice,
+        });
+        Assert.That(run.Deaths.Where(d => d.ActionId == ActionId.PerfectAlexanderAttack).Select(d => d.Role), Does.Contain(holder), run.ToString());
+    }
+
     // The Ai's chase of a walker who has not arrived would never let go of a player.
     [TestCase(P4Practice.CapitalPunishmentOne, OffTank, 2)]
     [TestCase(P4Practice.CapitalPunishmentTwo, MainTank, 1)]

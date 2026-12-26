@@ -56,6 +56,15 @@ public static class TeaP4PerfectAlexanderPractice
         return System.MathF.Min(TeaP4PerfectAlexanderState.KillAt, All[(int)practice + 1].Start);
     }
 
+    // A Capital Punishment tab plays the auto after Ordained Punishment too, which kills a tank who still
+    // holds Perfect Alexander; it falls on the next mechanic's start.
+    private const float AutoAfterThePunishment = 2f;
+
+    public static bool CoversAutoAttack(P4Practice practice, float time)
+        => Covers(practice, time)
+           || practice is P4Practice.CapitalPunishmentOne or P4Practice.CapitalPunishmentTwo or P4Practice.CapitalPunishmentThree
+           && time >= RunEnd(practice) && time < RunEnd(practice) + AutoAfterThePunishment;
+
     // Whether a timeline moment is part of the run.
     public static bool Covers(P4Practice practice, float time)
         => time >= Of(practice).Start && time <= RunEnd(practice)
