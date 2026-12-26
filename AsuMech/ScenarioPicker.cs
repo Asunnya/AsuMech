@@ -81,17 +81,19 @@ public sealed class ScenarioPicker
     }
 
     // Every frame. In a session the role comes from the party seat and only the host's
-    // region/strat runs; each is reset, not just disabled, so a stale pick can't apply.
-    public void Reconcile(bool inSession, bool guest)
+    // region/strat runs, so a guest shows that one; hostStrat is null for anyone else.
+    public void Reconcile(bool inSession, int? hostStrat = null)
     {
         roleLocked = inSession;
-        if (guest)
+        var wasGuest = guest;
+        guest = hostStrat != null;
+        if (hostStrat is { } shown)
         {
-            Strat = 0;
-            StratGroup = null;
+            Strat = Scenario is { } scenario && shown >= 0 && shown < scenario.AiStrats.Count ? shown : -1;
+            StratGroup = SelectedAi?.Group;
+            return;
         }
-        else if (this.guest) RecallStrat();
-        this.guest = guest;
+        if (wasGuest) RecallStrat();
         ReconcileStrat();
     }
 
