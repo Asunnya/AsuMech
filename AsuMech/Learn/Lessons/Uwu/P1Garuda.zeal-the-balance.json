@@ -16,7 +16,7 @@
       "key": {
         "cls": "UwuP1GarudaAi",
         "time": 0.5,
-        "line": 39
+        "line": 69
       },
       "title": "Opener",
       "rule": "Take your opener spot: tanks in front of Garuda, melee at her sides, ranged and healers behind.",
@@ -27,7 +27,7 @@
       "key": {
         "cls": "UwuP1GarudaAi",
         "time": 5.4,
-        "line": 40
+        "line": 70
       },
       "title": "Mistral Song target moves east",
       "cue": "Lock-on marker from Mistral Song",
@@ -39,7 +39,7 @@
       "key": {
         "cls": "UwuP1GarudaAi",
         "time": 11.2,
-        "line": 41
+        "line": 71
       },
       "title": "Drag Garuda west, party behind",
       "cue": "Mistral Song resolves",
@@ -56,7 +56,7 @@
       "key": {
         "cls": "UwuP1GarudaAi",
         "time": 34.3,
-        "line": 42
+        "line": 46
       },
       "title": "Dodge feathers, avoid Gigastorm",
       "cue": "Spiny Plume gathers the feathers",
@@ -68,7 +68,7 @@
       "key": {
         "cls": "UwuP1GarudaAi",
         "time": 38.4,
-        "line": 43
+        "line": 47
       },
       "title": "Leave Gigastorm, tank centre",
       "cue": "Garuda reappears in the centre",
@@ -85,7 +85,7 @@
       "key": {
         "cls": "UwuP1GarudaAi",
         "time": 43.6,
-        "line": 44
+        "line": 48
       },
       "title": "Bubble group",
       "cue": "Bubble spawns",
@@ -97,7 +97,7 @@
       "key": {
         "cls": "UwuP1GarudaAi",
         "time": 46.8,
-        "line": 45
+        "line": 49
       },
       "title": "First Friction: three step out",
       "cue": "Friction cast",
@@ -120,7 +120,7 @@
       "key": {
         "cls": "UwuP1GarudaAi",
         "time": 52.8,
-        "line": 46
+        "line": 50
       },
       "title": "Everyone out for the second Friction",
       "cue": "The first Friction hits",
@@ -137,7 +137,7 @@
       "key": {
         "cls": "UwuP1GarudaAi",
         "time": 57.3,
-        "line": 47
+        "line": 51
       },
       "title": "Melee 2 into the bubble",
       "cue": "The second Friction hits",
@@ -154,7 +154,7 @@
       "key": {
         "cls": "UwuP1GarudaAi",
         "time": 60.3,
-        "line": 48
+        "line": 52
       },
       "title": "Melee 1 into the bubble",
       "cue": "Melee 2 is cleansed and the party is healed",
@@ -171,7 +171,7 @@
       "key": {
         "cls": "UwuP1GarudaAi",
         "time": 63.3,
-        "line": 49
+        "line": 53
       },
       "title": "Stack south",
       "cue": "Both melee are cleansed",
@@ -183,7 +183,7 @@
       "key": {
         "cls": "UwuP1GarudaAi",
         "time": 69.2,
-        "line": 50
+        "line": 54
       },
       "title": "Dodge feathers",
       "cue": "Feather puddles",
@@ -195,7 +195,7 @@
       "key": {
         "cls": "UwuP1GarudaAi",
         "time": 72.3,
-        "line": 51
+        "line": 55
       },
       "title": "Stack for Aerial Blast",
       "cue": "Aerial Blast cast",
@@ -207,7 +207,7 @@
       "key": {
         "cls": "UwuP1GarudaAi",
         "time": 90.1,
-        "line": 52
+        "line": 56
       },
       "title": "Dodge feathers",
       "cue": "Feather puddles",
@@ -219,7 +219,7 @@
       "key": {
         "cls": "UwuP1GarudaAi",
         "time": 94.3,
-        "line": 53
+        "line": 57
       },
       "title": "Tanks intercept the sisters' songs, party stacks south-east",
       "cue": "Suparna and Chirada cast Mistral Song",
@@ -239,7 +239,7 @@
       "key": {
         "cls": "UwuP1GarudaAi",
         "time": 101.35,
-        "line": 54
+        "line": 58
       },
       "title": "Dodge feathers and tornadoes",
       "cue": "Garuda jumps away and tornadoes appear where the songs hit",
@@ -251,7 +251,7 @@
       "key": {
         "cls": "UwuP1GarudaAi",
         "time": 106,
-        "line": 55
+        "line": 59
       },
       "title": "Stack south",
       "cue": "The tornadoes resolve",
@@ -263,7 +263,7 @@
       "key": {
         "cls": "UwuP1GarudaAi",
         "time": 112.4,
-        "line": 56
+        "line": 60
       },
       "title": "Stack south, Garuda farther north",
       "cue": "Garuda's second Satin Plumes",
@@ -276,7 +276,7 @@
         "cls": "UwuP1GarudaAi",
         "from": 119.7,
         "to": 123.9,
-        "line": 58
+        "line": 62
       },
       "title": "Take the Mesohigh tethers",
       "cue": "Tethers from the sisters at west and east",
@@ -296,7 +296,7 @@
       "key": {
         "cls": "UwuP1GarudaAi",
         "time": 125,
-        "line": 59
+        "line": 63
       },
       "title": "Final stack",
       "cue": "Mesohigh hits",
@@ -308,7 +308,7 @@
       "key": {
         "cls": "UwuP1GarudaAi",
         "time": 127.1,
-        "line": 60
+        "line": 64
       },
       "title": "Dodge feathers",
       "cue": "Garuda jumps away",

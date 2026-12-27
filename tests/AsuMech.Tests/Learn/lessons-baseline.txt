@@ -52,6 +52,7 @@ M9sFlailsScenario	Toxic / Hector
 M9sHellInACellScenario	Toxic / Hector
 M9sVampStomp2Scenario	Toxic / Hector
 M9sVampStompScenario	Toxic / Hector
+PrimalRouletteScenario	EU · LPDU
 PrimalRouletteScenario	NAUR (party right)
 TopP2PartySynergyScenario	LPDU
 TopP2PartySynergyScenario	NA pf
@@ -64,8 +65,11 @@ UcobP2NaelScenario	Stack north of Nael, rotate clockwise, fire in-out-in-in
 UcobP3SeventhUmbralEraScenario	Stack on marker 3 for the knockback
 UcobP3SeventhUmbralEraScenario	Tuufless (Elemental)
 UcobP5ExaflaresScenario	Dodge
+UltimateAnnihilationScenario	EU · LPDU
 UltimateAnnihilationScenario	NAUR
+UltimatePredationScenario	EU · LPDU
 UltimatePredationScenario	NAUR
+UltimateSuppressionScenario	EU · LPDU
 UltimateSuppressionScenario	NAUR
 UmadP1OpeningScenario	Merry-Go-Round
 UmadP1TeleTrouncingScenario	Tele-trouncing
@@ -85,8 +89,11 @@ UmadP4KefkaSaysScenario	Kefka Says, gazes: supports N / DPS S
 UmadP5CelestriadScenario	Standard
 UmadP5ExaflaresScenario	Spread
 UmadP5FloodScenario	Rotate
+UwuP1GarudaScenario	EU · LPDU
 UwuP1GarudaScenario	Zeal / The Balance
+UwuP2IfritScenario	EU · LPDU
 UwuP2IfritScenario	Zeal / The Balance
+UwuP3TitanScenario	EU · LPDU
 UwuP3TitanScenario	Zeal / The Balance
 TeaI1LimitCutScenario	EU · LPDU
 TeaI1LimitCutScenario	Tuufless (Elemental) 1211

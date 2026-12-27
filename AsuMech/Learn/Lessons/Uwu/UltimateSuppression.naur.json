@@ -24,7 +24,7 @@
       "key": {
         "cls": "UltimateSuppressionAi",
         "time": 5,
-        "line": 24
+        "line": 27
       },
       "title": "Tanks by Titan, party spread by Garuda",
       "cue": "Ultimate Suppression cast",
@@ -36,7 +36,7 @@
       "key": {
         "cls": "UltimateSuppressionAi",
         "time": 15,
-        "line": 25
+        "line": 28
       },
       "title": "Party stacks in the centre",
       "cue": "The first Eruptions go off",
@@ -48,7 +48,7 @@
       "key": {
         "cls": "UltimateSuppressionAi",
         "time": 18.3,
-        "line": 26
+        "line": 29
       },
       "title": "Step south-east together",
       "cue": "The next Eruptions appear under the group",
@@ -60,7 +60,7 @@
       "key": {
         "cls": "UltimateSuppressionAi",
         "time": 18.8,
-        "line": 27
+        "line": 30
       },
       "title": "Split: Eruptions south-east, tethers south-west",
       "cue": "A gaol marker on one of the Eruption players",
@@ -72,7 +72,7 @@
       "key": {
         "cls": "UltimateSuppressionAi",
         "time": 21,
-        "line": 28
+        "line": 31
       },
       "title": "Eruption players leave the gaol",
       "cue": "The gaol is about to form",
@@ -84,7 +84,7 @@
       "key": {
         "cls": "UltimateSuppressionAi",
         "time": 23.25,
-        "line": 29
+        "line": 32
       },
       "title": "Off the songs, wait for Feather Rain",
       "cue": "The Mistral Songs hit the tanks",
@@ -96,7 +96,7 @@
       "key": {
         "cls": "UltimateSuppressionAi",
         "time": 23.6,
-        "line": 30
+        "line": 33
       },
       "title": "Main tank joins at the gaol",
       "cue": "The gaol is up",
@@ -108,7 +108,7 @@
       "key": {
         "cls": "UltimateSuppressionAi",
         "time": 25.25,
-        "line": 31
+        "line": 34
       },
       "title": "Dodge Feather Rain and break the gaol",
       "cue": "Feather Rain puddles appear",
@@ -120,7 +120,7 @@
       "key": {
         "cls": "UltimateSuppressionAi",
         "time": 27.05,
-        "line": 32
+        "line": 35
       },
       "title": "Light Pillar: run past the north",
       "cue": "Light Pillars drop behind you",
@@ -132,7 +132,7 @@
       "key": {
         "cls": "UltimateSuppressionAi",
         "time": 29.3,
-        "line": 33
+        "line": 36
       },
       "title": "Light Pillar: back to the party",
       "cue": "The last pillar drops",
@@ -144,7 +144,7 @@
       "key": {
         "cls": "UltimateSuppressionAi",
         "time": 31,
-        "line": 34
+        "line": 37
       },
       "title": "Stack east",
       "cue": "Garuda, Titan and Ifrit return",
@@ -156,7 +156,7 @@
       "key": {
         "cls": "UltimateSuppressionAi",
         "time": 33,
-        "line": 35
+        "line": 38
       },
       "title": "Main tank takes the Mesohigh tether",
       "cue": "Garuda's Mesohigh tether",
@@ -168,7 +168,7 @@
       "key": {
         "cls": "UltimateSuppressionAi",
         "time": 33.25,
-        "line": 36
+        "line": 39
       },
       "title": "Sidestep the Landslide south-east",
       "cue": "Landslide lines through the group",
@@ -180,7 +180,7 @@
       "key": {
         "cls": "UltimateSuppressionAi",
         "time": 35.75,
-        "line": 37
+        "line": 40
       },
       "title": "Step back for the second Landslide",
       "cue": "The first Landslide hits",
@@ -192,7 +192,7 @@
       "key": {
         "cls": "UltimateSuppressionAi",
         "time": 42,
-        "line": 38
+        "line": 41
       },
       "title": "Dodge the last Feather Rain",
       "cue": "Garuda jumps away",

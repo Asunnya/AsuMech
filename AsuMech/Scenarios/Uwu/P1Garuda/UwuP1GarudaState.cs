@@ -45,6 +45,9 @@ public sealed class UwuP1GarudaState
     public IReadOnlyList<Vector3> SatinPlumesSecond { get; }
     public IReadOnlyList<PartyRole> MesohighTargets { get; }
 
+    // Where the MT holds her through the first plumes, and where those gather behind her.
+    public Vector3 GarudaFirstPlumesSpot { get; set; } = new(-6.3f, 0f, -0.5f);
+    public Vector3 FirstPlumesGather { get; set; } = new(-7f, 0f, 3f);
     public Vector3 SuparnaSongIntercept { get; set; }
     public Vector3 ChiradaSongIntercept { get; set; }
     public SimTether? SuparnaMesohigh { get; set; }

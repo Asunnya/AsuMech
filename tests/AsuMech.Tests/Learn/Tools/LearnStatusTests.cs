@@ -20,7 +20,7 @@ public class LearnStatusTests
         Assert.That(rows.Count, Is.EqualTo(Catalog.Scenarios.Sum(s => s.AiStrats.Count)));
         foreach (var lesson in LessonLoader.All)
             Assert.That(rows.Any(r => r.Scenario == lesson.Scenario && r.Strat == lesson.Strat && r.Lesson), $"{lesson.Scenario} / {lesson.Strat}");
-        var garuda = rows.Single(r => r.Scenario == nameof(UwuP1GarudaScenario));
+        var garuda = rows.Single(r => r is { Scenario: nameof(UwuP1GarudaScenario), Strat: "Zeal / The Balance" });
         Assert.That(garuda, Is.EqualTo(garuda with { Lesson = true, Toolbox = true, PlanEmbedded = true, ExampleSeed = true, Example = true, Glossary = true, MitTimeline = true, MitPlan = true, Registered = true }));
     }
 

@@ -19,7 +19,7 @@ public sealed class PrimalRouletteScenario : IMultiplayerReplayable
     public string Name => "Primal Roulette";
     public IPhase Phase => UwuZone.Ultima;
     public bool SupportsMultiplayer => true;
-    public IReadOnlyList<IScenarioAi> AiStrats => [new PrimalRouletteAi()];
+    public IReadOnlyList<IScenarioAi> AiStrats => [new PrimalRouletteAi(), PrimalRouletteAi.Lpdu];
     public void DrawSettings() => settingsWindow.Draw();
     public object SettingsOverrides => settingsWindow.Overrides;
     public bool HasPerPlayerSettings => true;

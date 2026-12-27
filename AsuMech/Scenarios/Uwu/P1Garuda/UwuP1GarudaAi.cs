@@ -8,9 +8,12 @@ using AsuMech.Core.SimObjects;
 
 namespace AsuMech.Scenarios.Uwu.P1Garuda;
 
-public sealed class UwuP1GarudaAi : IScenarioAi<UwuP1GarudaState>
+public sealed class UwuP1GarudaAi(bool lpdu = false) : IScenarioAi<UwuP1GarudaState>
 {
-    public string Name => "Zeal / The Balance";
+    public static UwuP1GarudaAi Lpdu => new(lpdu: true);
+
+    public string Name => lpdu ? "EU · LPDU" : "Zeal / The Balance";
+    public string Group => lpdu ? "EU" : "NA";
 
     private const float RingRadius = 9.8f;
     private const float InterceptAheadOfStack = 2.2f;
@@ -26,6 +29,8 @@ public sealed class UwuP1GarudaAi : IScenarioAi<UwuP1GarudaState>
     private static readonly Vector2 BubbleCleanseSpot = new(-2.2f, 5.1f);
     private static readonly Vector2 WestTetherHold = new(-8.2f, 1.2f);
     private static readonly Vector2 EastTetherHold = new(7.6f, 0.2f);
+    private static readonly Vector3 GarudaHeldSouth = new(0f, 0f, 11f);
+    private static readonly Vector3 PlumesGatherBehindHer = new(-3.5f, 0f, 11.2f);
 
     private UwuP1GarudaState state = null!;
     private SimWorld world = null!;
@@ -36,9 +41,8 @@ public sealed class UwuP1GarudaAi : IScenarioAi<UwuP1GarudaState>
         world = worldParam;
         var ai = new AiManager(world);
 
-        ai.Move(0.5f, () => AiMove.Create(OpenerSpots()).NaturalOrder());
-        ai.Move(5.4f, MistralSongTargetJoinsHealersEast);
-        ai.Move(11.2f, DragGarudaWestPartyBehind);
+        if (lpdu) SongSouthThroughThePartyThenGarudaSouthFacingEast(ai);
+        else SongEastThenGarudaWest(ai);
         ai.Move(34.3f, () => DodgeFeathers(34.3f, -1f, Keepout.Around(UwuP1GarudaState.GigastormSpot, GigastormClearance)), jitter: 0f);
         ai.Move(38.4f, LeaveGigastormAndTankCentre);
         ai.Move(43.6f, () => AiMove.Create(BubbleGroupSpots()).NaturalOrder());
@@ -59,6 +63,52 @@ public sealed class UwuP1GarudaAi : IScenarioAi<UwuP1GarudaState>
         ai.Move(125.0f, () => StackAt(new Vector2(0f, 4.2f), new Vector2(0f, -8.8f)));
         ai.Move(127.1f, () => DodgeFeathers(127.1f, -5f), jitter: 0f);
     }
+
+    private void SongEastThenGarudaWest(AiManager ai)
+    {
+        ai.Move(0.5f, () => AiMove.Create(OpenerSpots()).NaturalOrder());
+        ai.Move(5.4f, MistralSongTargetJoinsHealersEast);
+        ai.Move(11.2f, DragGarudaWestPartyBehind);
+    }
+
+    private void SongSouthThroughThePartyThenGarudaSouthFacingEast(AiManager ai)
+    {
+        state.GarudaFirstPlumesSpot = GarudaHeldSouth;
+        state.FirstPlumesGather = PlumesGatherBehindHer;
+        ai.Move(0.5f, () => AiMove.Create(SouthOpenerSpots()).NaturalOrder());
+        ai.Move(5.4f, MistralSongTargetSouthBehindTheParty);
+        ai.Move(11.2f, DragGarudaSouthFacingEastPartyBehind);
+    }
+
+    private static Vector2?[] SouthOpenerSpots() =>
+    [
+        new(-1f, -3.4f),
+        new(0f, 2.2f),
+        new(-0.8f, 6.8f),
+        new(0.8f, 6.8f),
+        new(-1.2f, 4.6f),
+        new(1.2f, 4.6f),
+        new(-1.8f, 5.8f),
+        new(1.8f, 5.8f),
+    ];
+
+    private IAiMove MistralSongTargetSouthBehindTheParty()
+    {
+        var spots = SouthOpenerSpots();
+        spots[(int)state.MistralSongTarget] = new Vector2(0f, 8f);
+        return AiMove.Create(spots).NaturalOrder();
+    }
+
+    private static IAiMove DragGarudaSouthFacingEastPartyBehind() => AiMove.Create(
+        new(3.4f, 11f),
+        new(-6.4f, 9.2f),
+        new(-4.4f, 12.2f),
+        new(-4.6f, 11.4f),
+        new(-2.8f, 11.8f),
+        new(-3.0f, 12.6f),
+        new(-3.8f, 12.8f),
+        new(-3.6f, 12.0f)
+    ).NaturalOrder();
 
     private static Vector2?[] OpenerSpots() =>
     [
@@ -141,7 +191,7 @@ public sealed class UwuP1GarudaAi : IScenarioAi<UwuP1GarudaState>
 
     private IAiMove TanksInterceptSistersSongsPartyStackSouthEast()
     {
-        var mainTankTakesSuparna = UwuP1GarudaState.BearingOf(state.SuparnaSongSpot) < UwuP1GarudaState.BearingOf(state.ChiradaSongSpot);
+        var mainTankTakesSuparna = MainTankPriority(state.SuparnaSongSpot) < MainTankPriority(state.ChiradaSongSpot);
         state.SuparnaSongIntercept = ToWorld(InterceptSpot(state.SuparnaSongSpot, SistersStack));
         state.ChiradaSongIntercept = ToWorld(InterceptSpot(state.ChiradaSongSpot, SistersStack));
         var spots = new Vector2?[8];
@@ -149,6 +199,13 @@ public sealed class UwuP1GarudaAi : IScenarioAi<UwuP1GarudaState>
         spots[1] = Flat(mainTankTakesSuparna ? state.ChiradaSongIntercept : state.SuparnaSongIntercept);
         for (var slot = 2; slot < 8; slot++) spots[slot] = SistersStack;
         return AiMove.Create(spots).NaturalOrder();
+    }
+
+    private int MainTankPriority(Vector3 sister)
+    {
+        int[] clockwiseFromNorth = [0, 1, 2, 3];
+        int[] northWestEastSouth = [0, 2, 3, 1];
+        return (lpdu ? northWestEastSouth : clockwiseFromNorth)[UwuP1GarudaState.CardinalOf(sister)];
     }
 
     private static Vector2 InterceptSpot(Vector3 sister, Vector2 stack)
@@ -174,8 +231,9 @@ public sealed class UwuP1GarudaAi : IScenarioAi<UwuP1GarudaState>
     private IAiMove TakeMesohighTethers()
     {
         var spots = StackSpots(new Vector2(0f, 4.2f), new Vector2(0f, -8.8f));
-        spots[(int)PartyRole.OffTank] = TetherTakeSpot(state.SuparnaMesohigh, PartyRole.OffTank, WestTetherHold);
-        spots[(int)PartyRole.CasterDps] = TetherTakeSpot(state.ChiradaMesohigh, PartyRole.CasterDps, EastTetherHold);
+        var (west, east) = lpdu ? (PartyRole.CasterDps, PartyRole.OffTank) : (PartyRole.OffTank, PartyRole.CasterDps);
+        spots[(int)west] = TetherTakeSpot(state.SuparnaMesohigh, west, WestTetherHold);
+        spots[(int)east] = TetherTakeSpot(state.ChiradaMesohigh, east, EastTetherHold);
         return AiMove.Create(spots).NaturalOrder();
     }
 

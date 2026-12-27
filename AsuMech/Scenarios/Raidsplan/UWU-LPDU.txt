@@ -1,0 +1,90 @@
+========================================================================
+The Weapon's Refrain (Ultimate) - UWU
+LPDU (EU Light Party Finder) strats
+Source:  notes from the LPDU Discord, the UWU LPDU visual guide video (2022)
+         and the LPDU tank sheet, captured 2026-12-27.
+         Mit plan "uwu-lpdu": the same tank sheet (Zeph Xo), the healer sheet
+         (Maria Dalzer) and the DPS sheet (Cewes Mizuwiwo).
+         https://docs.google.com/spreadsheets/d/1bQufe7eIogQiR4S9Ut_ZzYRE_P2Gra-kIlPqUoAixVc
+         https://docs.google.com/spreadsheets/d/1p4E5VV-XPKvigBVRz6543ZcgfRIAs8dTwPVnm76H77g
+         Rules below are summarised, not copied. Where the notes and the
+         video disagree, the notes win and the difference is listed.
+========================================================================
+@fight: UWU-LPDU
+@family: Uwu
+@credits: LPDU
+
+------------------------------------------------------------------------
+P1: Garuda
+------------------------------------------------------------------------
+@scenarios: UwuP1GarudaScenario
+@strat: EU · LPDU
+@plans: -
+Video: UWU LPDU visual guide
+  https://www.youtube.com/watch?v=PwEVH50b-rg
+  - The marked healer takes the opening Mistral Song south through the party, off tank in front.
+  - Garuda is then held south facing east for Slipstream and Downburst; the Spiny Plume appears west and goes to the off tank.
+  - Sisters' songs: party south-east, main tank north or west, off tank south or east. North and west: main tank north. South and east: main tank east. The video gives the main tank east at east and west.
+  - Mesohigh tethers: off tank east, caster west.
+
+------------------------------------------------------------------------
+P2: Ifrit
+------------------------------------------------------------------------
+@scenarios: UwuP2IfritScenario
+@strat: EU · LPDU
+@plans: -
+Video: UWU LPDU visual guide
+  https://www.youtube.com/watch?v=PwEVH50b-rg
+Sheet: LPDU UWU tank sheet
+  https://docs.google.com/spreadsheets/d/1DYusQzBo9zkZfYVRdSA0Xawoi4f9vYTsRgbiKbpN6ys/edit
+  - The off tank holds Ifrit from Hellfire and uses an invulnerability on the first triple Incinerate, then the main tank provokes him back. The second triple goes main tank, off tank, main tank.
+  - Last dashes: start in front of the counterclockwise one of the last two clones and run counterclockwise, to the next cardinal if the flaming clone was on a cardinal, else to the intercardinal. The second Searing Wind healer mirrors it from the other side.
+
+------------------------------------------------------------------------
+P3: Titan
+------------------------------------------------------------------------
+@scenarios: UwuP3TitanScenario
+@strat: EU · LPDU
+@plans: -
+Video: UWU LPDU visual guide
+  https://www.youtube.com/watch?v=PwEVH50b-rg
+  - Last Weights with Titan as north: tanks and melee behind him, both ranged and both healers across the boulders.
+  - Everyone goes right, left, right looking into the arena. The video ends on left.
+
+------------------------------------------------------------------------
+P4: Ultimate Annihilation
+------------------------------------------------------------------------
+@scenarios: UltimateAnnihilationScenario
+@strat: EU · LPDU
+@plans: -
+Video: UWU LPDU visual guide
+  https://www.youtube.com/watch?v=PwEVH50b-rg
+  - Orbs are soaked 3-3-1-1: both tanks and melee 1 for the first two, the main tank alone for the last two.
+
+------------------------------------------------------------------------
+P4: Ultimate Predation
+------------------------------------------------------------------------
+@scenarios: UltimatePredationScenario
+@strat: EU · LPDU
+@plans: -
+  - Same as the NAUR strat.
+
+------------------------------------------------------------------------
+P4: Ultimate Suppression
+------------------------------------------------------------------------
+@scenarios: UltimateSuppressionScenario
+@strat: EU · LPDU
+@plans: -
+Video: Suppression
+  https://www.youtube.com/watch?v=PSrbDnFtIJ0
+  - Same as the NAUR strat ("Standard Clees").
+
+------------------------------------------------------------------------
+P4: Primal Roulette
+------------------------------------------------------------------------
+@scenarios: PrimalRouletteScenario
+@strat: EU · LPDU
+@plans: -
+Video: Primal Roulette
+  https://www.youtube.com/watch?v=MfV47Vn5S0A
+  - Same as the NAUR strat (party right). LPDU also uses tank LB1 on the Aetheric Boom orbs. The main tank presses it when both tanks are bots.

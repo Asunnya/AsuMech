@@ -1,15 +1,21 @@
 using System.Numerics;
 using AsuMech.Core.Game.Ai;
+using AsuMech.Core.Game.Party;
 using AsuMech.Core.SimObjects;
 
 namespace AsuMech.Scenarios.Uwu.PrimalRoulette;
 
-public sealed class PrimalRouletteAi : IScenarioAi<PrimalRouletteState>
+public sealed class PrimalRouletteAi(bool lpdu = false) : IScenarioAi<PrimalRouletteState>
 {
-    public string Name => "NAUR (party right)";
+    public static PrimalRouletteAi Lpdu => new(lpdu: true);
+
+    public string Name => lpdu ? "EU · LPDU" : "NAUR (party right)";
+    public string Group => lpdu ? "EU" : "NA";
 
     private const float WickedWheelEdge = 10.5f;
     private const float InsideTheTornado = 3.5f;
+    private const float LimitBreakReady = 27.8f;
+    private const float TankLimitBreakAt = 28.8f;
 
     private static readonly Vector2 TanksBesideUltima = new(-4.3f, 3.5f);
     private static readonly Vector2 PartyBesideUltima = new(4f, 4.5f);
@@ -19,13 +25,20 @@ public sealed class PrimalRouletteAi : IScenarioAi<PrimalRouletteState>
     private static readonly Vector2 PartyNorthOrb = new(9.5f, -6.5f);
 
     private PrimalRouletteState state = null!;
+    private SimWorld world = null!;
 
-    public void Run(PrimalRouletteState stateParam, SimWorld world)
+    public void Run(PrimalRouletteState stateParam, SimWorld worldParam)
     {
         state = stateParam;
+        world = worldParam;
         var ai = new AiManager(world);
 
         ai.Move(0.5f, () => TanksAndParty(TanksBesideUltima, PartyBesideUltima));
+        if (lpdu)
+        {
+            world.Events.Add(LimitBreakReady, () => world.Party.LimitBreak.Set(1f));
+            world.Events.Add(TankLimitBreakAt, MainTankLimitBreakIfBothTanksAreBots);
+        }
         ai.Move(30.15f, () => TanksAndParty(TanksSouthOrb, PartySouthOrb));
         ai.Move(32.20f, () => TanksAndParty(TanksNorthOrb, PartyNorthOrb));
         ai.Move(35.30f, () => AiMove.All(PrimalRouletteState.North));
@@ -43,6 +56,13 @@ public sealed class PrimalRouletteAi : IScenarioAi<PrimalRouletteState>
         }
 
         ai.Move(115.50f, () => AiMove.All(PrimalRouletteState.North));
+    }
+
+    private void MainTankLimitBreakIfBothTanksAreBots()
+    {
+        if (world.Party.Get(PartyRole.MainTank) is not { } mainTank || world.Party.Get(PartyRole.OffTank) is not { } offTank) return;
+        if (!world.Party.IsBotDriven(mainTank) || !world.Party.IsBotDriven(offTank)) return;
+        world.Party.UseLimitBreak(PartyRole.MainTank);
     }
 
     private static IAiMove TanksAndParty(Vector2 tanks, Vector2 party) =>

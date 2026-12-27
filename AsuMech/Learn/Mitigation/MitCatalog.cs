@@ -91,6 +91,7 @@ public static class MitCatalog
         new(24311, "Panhaima", ["SGE"], 15f, MitTarget.Party),
         new(24302, "Physis II", ["SGE"], 15f, MitTarget.Party),
         new(24300, "Zoe", ["SGE"], 30f, MitTarget.Self),
+        new(24292, "Eukrasian Prognosis", ["SGE"], 30f, MitTarget.Party),
         new(37034, "Eukrasian Prognosis II", ["SGE"], 30f, MitTarget.Party),
         new(24303, "Taurochole", ["SGE"], 15f, MitTarget.Ally),
         new(24296, "Druochole", ["SGE"], 0f, MitTarget.Ally),

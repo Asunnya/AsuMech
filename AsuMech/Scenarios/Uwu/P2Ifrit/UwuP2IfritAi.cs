@@ -6,12 +6,16 @@ using AsuMech.Core.Game.Ai;
 using AsuMech.Core.Game.Party;
 using AsuMech.Core.SimObjects;
 using AsuMech.Core.UserActions;
+using AsuMech.Scenarios.Legacy;
 
 namespace AsuMech.Scenarios.Uwu.P2Ifrit;
 
-public sealed class UwuP2IfritAi : IScenarioAi<UwuP2IfritState>
+public sealed class UwuP2IfritAi(bool lpdu = false) : IScenarioAi<UwuP2IfritState>
 {
-    public string Name => "Zeal / The Balance";
+    public static UwuP2IfritAi Lpdu => new(lpdu: true);
+
+    public string Name => lpdu ? "EU · LPDU" : "Zeal / The Balance";
+    public string Group => lpdu ? "EU" : "NA";
 
     private const float RunSpeed = 6f;
     private const float LaneMargin = 1.2f;
@@ -23,6 +27,14 @@ public sealed class UwuP2IfritAi : IScenarioAi<UwuP2IfritState>
     private const float RimRadius = 16.5f;
     private const float OppositeTheClosePairOfNails = 112.5f;
 
+    private const float DashRunRadius = 17f;
+    private const float DashRunSpread = 0.4f;
+    private const float InFrontOfTheLastClone = 270f;
+    private const float InvulnSeconds = 10f;
+
+    private static readonly Vector2 FrontTankSpot = new(0f, 6.5f);
+    private static readonly Vector2 BackTankSpot = new(0f, -3.5f);
+    private static readonly Vector2 FinalOffTankSpot = new(-8f, -6.5f);
     private static readonly Vector2 FinalMainTankSpot = new(-12.5f, 0f);
     private static readonly Vector2 FinalPartySpot = new(-4f, 5f);
 
@@ -60,13 +72,12 @@ public sealed class UwuP2IfritAi : IScenarioAi<UwuP2IfritState>
         ai.Move(95.9f, () => BaitersTo(CornerReference(PartyCornerRadius)));
         ai.Move(104.85f, () => Only(state.HowlThird, RimReference(45f)));
         ai.Move(117.7f, () => Only(state.HowlSecond, CornerReference(PartyCornerRadius)));
-        ai.Move(119.5f, () => Only(state.HowlThird, RimReference(135f)));
-
-        for (var t = 123.0f; t < 133.3f; t += 0.3f)
+        if (lpdu)
         {
-            var at = t;
-            ai.Move(at, () => state.LivePlan.Decide(at, () => DodgeCrimsonCyclones(at)), jitter: 0f);
+            SwapTanksForTheIncinerates(ai);
+            RunCounterclockwiseThroughTheLastDashes(ai);
         }
+        else TakeTheNearestSafeSpotFromTheLastDashes(ai);
 
         ai.Move(134.9f, TankIfritWestPartyEastOfHim);
         ai.Move(149.5f, () => BaitersTo(Rim(150f)));
@@ -74,6 +85,58 @@ public sealed class UwuP2IfritAi : IScenarioAi<UwuP2IfritState>
         ai.Move(154.3f, () => BaitersTo(Rim(83f)));
         ai.Move(156.3f, () => BaitersTo(Rim(49.5f)));
         ai.Move(158.3f, () => BaitersTo(FinalPartySpot));
+    }
+
+    private void TakeTheNearestSafeSpotFromTheLastDashes(AiManager ai)
+    {
+        ai.Move(119.5f, () => Only(state.HowlThird, RimReference(135f)));
+        for (var t = 123.0f; t < 133.3f; t += 0.3f)
+        {
+            var at = t;
+            ai.Move(at, () => state.LivePlan.Decide(at, () => DodgeCrimsonCyclones(at)), jitter: 0f);
+        }
+    }
+
+    private void SwapTanksForTheIncinerates(AiManager ai)
+    {
+        ai.UseAction(13.3f, PartyRole.OffTank, Enmity.ProvokeActionId, Ifrit);
+        world.Events.Add(25.8f, OffTankInvulnsTheFirstThreeIncinerates);
+        ai.Move(33.9f, () => Only(PartyRole.MainTank, FrontTankSpot));
+        ai.UseAction(35.2f, PartyRole.MainTank, Enmity.ProvokeActionId, Ifrit);
+        ai.Move(36.0f, () => Only(PartyRole.OffTank, BackTankSpot));
+
+        ai.Move(136.0f, () => Only(PartyRole.OffTank, FinalOffTankSpot));
+        ai.UseAction(140.5f, PartyRole.OffTank, Enmity.ProvokeActionId, Ifrit);
+        ai.UseAction(143.6f, PartyRole.MainTank, Enmity.ProvokeActionId, Ifrit);
+        ai.Move(147.5f, () => Only(PartyRole.OffTank, FinalPartySpot));
+    }
+
+    private void OffTankInvulnsTheFirstThreeIncinerates()
+    {
+        if (world.Party.Get(PartyRole.OffTank) is { } tank && tank.IsAlive() && world.Party.IsBotDriven(tank))
+            DamageSolver.GiveBotInvuln(tank, InvulnSeconds);
+    }
+
+    private SimEnemy? Ifrit() =>
+        world.Children.OfType<SimEnemy>().FirstOrDefault(e => e.IsActive && e.BNpcBaseId == UwuConstants.BNpcBaseId.Ifrit);
+
+    private void RunCounterclockwiseThroughTheLastDashes(AiManager ai)
+    {
+        ai.Move(119.5f, () => PartyAndSearingHealerOpposite(InFrontOfTheLastClone), jitter: 0f);
+        ai.Move(126.3f, () => PartyAndSearingHealerOpposite(InFrontOfTheLastClone - 45f), jitter: 0f);
+        ai.Move(127.9f, () => state.LivePlan.Decide(127.9f, RunOnToTheCardinalIfTheFlamingCloneWasOnOne), jitter: 0f);
+    }
+
+    private IAiMove RunOnToTheCardinalIfTheFlamingCloneWasOnOne() =>
+        PartyAndSearingHealerOpposite(FlamingCloneOnACardinal ? InFrontOfTheLastClone - 90f : InFrontOfTheLastClone - 45f);
+
+    private bool FlamingCloneOnACardinal => state.NailKillBearings[state.AwakenedDash] % 90f == 0f;
+
+    private IAiMove PartyAndSearingHealerOpposite(float bearing)
+    {
+        var spots = SpreadAround(RimReference(bearing, DashRunRadius), DashRunSpread);
+        spots[(int)state.HowlThird] = RimReference(bearing + 180f, DashRunRadius);
+        return AiMove.Create(spots).NaturalOrder();
     }
 
     private IAiMove RunToOpenerSafeSpot()
@@ -87,9 +150,9 @@ public sealed class UwuP2IfritAi : IScenarioAi<UwuP2IfritState>
         return AiMove.Create(spots).NaturalOrder();
     }
 
-    private static IAiMove TankIfritSouthPartyNorth() => AiMove.Create(
-        new(0f, 6.5f),
-        new(0f, -3.5f),
+    private IAiMove TankIfritSouthPartyNorth() => AiMove.Create(
+        lpdu ? BackTankSpot : FrontTankSpot,
+        lpdu ? FrontTankSpot : BackTankSpot,
         new(-2f, -5.5f),
         new(2f, -5.5f),
         new(-1f, -4.5f),

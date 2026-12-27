@@ -1,3 +1,5 @@
+using AsuMech.Core.Game.Party;
+using System.Collections.Generic;
 using System;
 using System.Linq;
 using System.Numerics;
@@ -115,5 +117,38 @@ public class UwuP3TitanScenarioTests
         Assert.That(talk["detail"], Is.EqualTo($"speaker={BNpcNameId.Titan} duration_ms=4000"));
         Assert.That(float.Parse(talk["t"], System.Globalization.CultureInfo.InvariantCulture),
             Is.EqualTo(float.Parse(woken["t"], System.Globalization.CultureInfo.InvariantCulture)).Within(0.05f));
+    }
+
+    private const int Lpdu = 1;
+
+    [Test]
+    public void LpduSplitsRoundTheBouldersAndDodgesTheLastWeightsRightLeftRight([Range(0, 15)] int seed)
+    {
+        float[] settled = [128.1f, 131.0f, 134.1f, 136.5f];
+        var sides = new List<(float TitansSide, float Across)>();
+        UwuP3TitanState? state = null;
+        var run = ScenarioRun.Execute(typeof(UwuP3TitanScenario), Lpdu, seed, new ScenarioRunOptions
+        {
+            Probe = probe =>
+            {
+                state = ((UwuP3TitanScenario)probe.Game.ActiveScenario!).LastState;
+                if (!settled.Any(probe.Crossed)) return;
+                foreach (var together in new[] { new[] { MainTank, OffTank, MeleeDpsA, MeleeDpsB }, [RegenHealer, ShieldHealer, PhysRangedDps, CasterDps] })
+                    Assert.That(together.Max(r => Vector3.Distance(probe.Member(r)!.Position, probe.Member(together[0])!.Position)), Is.LessThan(1f));
+                sides.Add((RightOfTitan(MainTank), RightOfTitan(CasterDps)));
+
+                float RightOfTitan(PartyRole role)
+                {
+                    var at = probe.Member(role)!.Position;
+                    return MathF.IEEERemainder(state!.SecondJumpBearing - UwuP3TitanState.BearingOf(new Vector2(at.X, at.Z)), 360f);
+                }
+            },
+        });
+
+        Assert.That(run.Deaths, Is.Empty);
+        Assert.That(sides.Take(3).Select(s => s.TitansSide), Is.EqualTo(new[] { 0f, 45f, 0f }).Within(5f));
+        Assert.That(sides[3].TitansSide, Is.InRange(15f, 100f), "right again");
+        Assert.That(sides.Take(3).Select(s => MathF.Abs(s.Across)), Is.EqualTo(new[] { 180f, 135f, 180f }).Within(5f));
+        Assert.That(sides[1].Across, Is.EqualTo(-135f).Within(5f), "the far side turns the same way");
     }
 }
