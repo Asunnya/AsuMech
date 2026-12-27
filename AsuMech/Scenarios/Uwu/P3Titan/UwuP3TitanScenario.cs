@@ -277,12 +277,13 @@ public class UwuP3TitanScenario : IMultiplayerReplayable
 
     private void StartAtTheGaols()
     {
-        world.Events.KeepWindow(GaolsFrom, GaolsTo);
         world.Events.Add(GaolsFrom, () => utils.SpawnArenaFloor());
         // Spawned shown: the landing cast that reveals him in the fight is skipped.
         world.Events.Add(GaolsFrom, () => SpawnTitan(shown: true));
         world.Events.Add(GaolsFrom, () => FaceJump(state.FirstJumpBearing));
         world.Events.Add(GaolsTo, DespawnAll);
+        // Last: offsets added after it would count from GaolsFrom.
+        world.Events.KeepWindow(GaolsFrom, GaolsTo);
     }
 
     public void Tick(float delta, float elapsed)

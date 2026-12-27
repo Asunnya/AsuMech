@@ -2,6 +2,20 @@
   "scenario": "UwuP3TitanGaolsScenario",
   "casts": [
     {
+      "actionId": 11110,
+      "name": "Geocrush",
+      "start": 32.683,
+      "resolve": 35.383,
+      "occurrence": 1
+    },
+    {
+      "actionId": 11111,
+      "name": "Upheaval",
+      "start": 40.216,
+      "resolve": 43.916,
+      "occurrence": 1
+    },
+    {
       "actionId": 11113,
       "name": "Bury",
       "start": 41.15,
@@ -16,6 +30,27 @@
       "occurrence": 1
     },
     {
+      "actionId": 11115,
+      "name": "Rock Throw",
+      "start": 46.316,
+      "resolve": 46.316,
+      "occurrence": 1
+    },
+    {
+      "actionId": 11119,
+      "name": "Landslide",
+      "start": 48.5,
+      "resolve": 50.4,
+      "occurrence": 1
+    },
+    {
+      "actionId": 11120,
+      "name": "Landslide",
+      "start": 48.5,
+      "resolve": 50.4,
+      "occurrence": 2
+    },
+    {
       "actionId": 11113,
       "name": "Bury",
       "start": 49.166,
@@ -28,6 +63,20 @@
       "start": 51.266,
       "resolve": 54.466,
       "occurrence": 2
+    },
+    {
+      "actionId": 11119,
+      "name": "Landslide",
+      "start": 52.966,
+      "resolve": 54.866,
+      "occurrence": 3
+    },
+    {
+      "actionId": 11120,
+      "name": "Landslide",
+      "start": 52.966,
+      "resolve": 54.866,
+      "occurrence": 4
     },
     {
       "actionId": 11117,
@@ -60,51 +109,58 @@
     {
       "actionId": 11288,
       "name": "Tumult",
+      "start": 57.283,
+      "resolve": 57.283,
+      "occurrence": 1
+    },
+    {
+      "actionId": 11288,
+      "name": "Tumult",
       "start": 58.416,
       "resolve": 58.416,
-      "occurrence": 1
+      "occurrence": 2
     },
     {
       "actionId": 11288,
       "name": "Tumult",
       "start": 59.516,
       "resolve": 59.516,
-      "occurrence": 2
+      "occurrence": 3
     },
     {
       "actionId": 11288,
       "name": "Tumult",
       "start": 60.633,
       "resolve": 60.633,
-      "occurrence": 3
+      "occurrence": 4
     },
     {
       "actionId": 11288,
       "name": "Tumult",
       "start": 61.75,
       "resolve": 61.75,
-      "occurrence": 4
+      "occurrence": 5
     },
     {
       "actionId": 11288,
       "name": "Tumult",
       "start": 62.866,
       "resolve": 62.866,
-      "occurrence": 5
+      "occurrence": 6
     },
     {
       "actionId": 11288,
       "name": "Tumult",
       "start": 63.983,
       "resolve": 63.983,
-      "occurrence": 6
+      "occurrence": 7
     },
     {
       "actionId": 11288,
       "name": "Tumult",
       "start": 65.083,
       "resolve": 65.083,
-      "occurrence": 7
+      "occurrence": 8
     },
     {
       "actionId": 11108,
@@ -129,8 +185,12 @@
     }
   ],
   "names": [
+    "Geocrush",
+    "Upheaval",
     "Bury",
     "Burst",
+    "Rock Throw",
+    "Landslide",
     "Granite Impact",
     "Freefire",
     "Tumult",

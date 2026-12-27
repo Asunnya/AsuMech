@@ -53,6 +53,16 @@ public class UwuP3TitanGaolsScenarioTests
     }
 
     [Test]
+    public void TitanIsThereFromTheStartAndCastsUpheaval()
+    {
+        var rows = CastTimelines.SimRows(typeof(UwuP3TitanGaolsScenario), 0, 1, out _);
+        var spawn = rows.Single(r => r["kind"] == "spawn" && r["id"] == BNpcBaseId.Titan.ToString());
+        Assert.That(float.Parse(spawn["t"], System.Globalization.CultureInfo.InvariantCulture), Is.EqualTo(UwuP3TitanScenario.GaolsFrom).Within(0.05f));
+        var upheaval = rows.Single(r => r["kind"] == "ability" && r["id"] == ActionId.Upheaval.ToString());
+        Assert.That(float.Parse(upheaval["t"], System.Globalization.CultureInfo.InvariantCulture), Is.EqualTo(44.17f).Within(0.05f));
+    }
+
+    [Test]
     public void TitanRoarsAsHeWakes()
     {
         var rows = CastTimelines.SimRows(typeof(UwuP3TitanGaolsScenario), 0, 1, out _);
