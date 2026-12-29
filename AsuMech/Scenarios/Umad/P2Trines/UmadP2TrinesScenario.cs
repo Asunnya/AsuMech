@@ -20,7 +20,7 @@ public sealed class UmadP2TrinesScenario : IMultiplayerReplayable
     public float BgmSecondsAtStart => 148.1f;
     public bool SupportsSolo => true;
     public bool SupportsMultiplayer => true;
-    public IReadOnlyList<IScenarioAi> AiStrats => [new UmadP2TrinesAi(), UmadP2TrinesAi.Lpdu];
+    public IReadOnlyList<IScenarioAi> AiStrats => [new UmadP2TrinesAi(), UmadP2TrinesAi.Lpdu, UmadP2TrinesAi.Yan];
     public void DrawSettings() => settingsWindow.Draw();
     public object SettingsOverrides => settingsWindow.Overrides;
     private readonly UmadP2TrinesSettingsWindow settingsWindow = new();

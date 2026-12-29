@@ -8,9 +8,10 @@ using static AsuMech.Scenarios.Umad.P3LimitCut.UmadP3LimitCutState;
 
 namespace AsuMech.Scenarios.Umad.P3LimitCut;
 
-public sealed class UmadP3LimitCutAi(string name = "Standard", string group = "NA") : IScenarioAi<UmadP3LimitCutState>
+public sealed class UmadP3LimitCutAi(string name = "Standard", string group = "NA", bool offTankHoldsChaos = false) : IScenarioAi<UmadP3LimitCutState>
 {
     public static UmadP3LimitCutAi Lpdu => new("EU · LPDU", "EU");
+    public static UmadP3LimitCutAi Yan => new("Yan", "JP", offTankHoldsChaos: true);
 
     public string Name => name;
     public string Group => group;
@@ -22,6 +23,7 @@ public sealed class UmadP3LimitCutAi(string name = "Standard", string group = "N
     {
         state = stateParam;
         world = worldParam;
+        if (offTankHoldsChaos) state.Objects.ChaosTank = PartyRole.OffTank;
         var ai = new AiManager(world);
 
         ai.Move(0.5f, StackAtBosses);
@@ -147,8 +149,8 @@ public sealed class UmadP3LimitCutAi(string name = "Standard", string group = "N
     private IAiMove StackAtBosses()
     {
         var coords = new Vector2?[8];
-        coords[(int)PartyRole.MainTank] = Flat(OnCircle(Hold, 7.5f));
-        coords[(int)PartyRole.OffTank] = Flat(OnCircle(Hold, 9.1f) + OnCircle(Hold + MathF.PI / 2f, 2.5f));
+        coords[(int)state.Objects.ChaosTank] = Flat(OnCircle(Hold, 7.5f));
+        coords[(int)state.Objects.ExdeathTank] = Flat(OnCircle(Hold, 9.1f) + OnCircle(Hold + MathF.PI / 2f, 2.5f));
         for (var slot = 2; slot < 8; slot++) coords[slot] = StackSpot(slot);
         return AiMove.Create(coords).NaturalOrder();
     }

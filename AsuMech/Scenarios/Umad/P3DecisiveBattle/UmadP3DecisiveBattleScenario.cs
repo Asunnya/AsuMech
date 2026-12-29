@@ -21,7 +21,7 @@ public sealed class UmadP3DecisiveBattleScenario : IMultiplayerReplayable
     public float BgmSecondsAtStart => 28.0f;
     public bool SupportsSolo => true;
     public bool SupportsMultiplayer => true;
-    public IReadOnlyList<IScenarioAi> AiStrats => [new UmadP3DecisiveBattleAi(), UmadP3DecisiveBattleAi.Lpdu];
+    public IReadOnlyList<IScenarioAi> AiStrats => [new UmadP3DecisiveBattleAi(), UmadP3DecisiveBattleAi.Lpdu, UmadP3DecisiveBattleAi.Yan];
     public void DrawSettings() => settingsWindow.Draw();
     public object SettingsOverrides => settingsWindow.Overrides;
     private readonly UmadP3DecisiveBattleSettingsWindow settingsWindow = new();
@@ -59,6 +59,7 @@ public sealed class UmadP3DecisiveBattleScenario : IMultiplayerReplayable
     private SimEnemy? chaos;
     private SimEnemy? exdeath;
     private SimEnemy? thunderAnchor;
+    private SimCharacter? exdeathTank;
     private SimEventObject? windCrystal;
     private SimEventObject? fireCrystal;
     private SimEventObject? waterCrystal;
@@ -89,6 +90,8 @@ public sealed class UmadP3DecisiveBattleScenario : IMultiplayerReplayable
         world.Events.Add(CrystalsAt, SpawnCrystals);
         world.Events.Add(CrystalsAt + 0.3f, () => chaos?.MoveTo(Wall(state.WindSpot, ChaosAtWall), speed: 6f));
 
+        world.Events.Add(CrystalsAt + 0.3f, () => exdeath?.Follow(exdeathTank));
+        world.Events.Add(PbaoeCastAt - 0.1f, () => exdeath?.Follow(null));
         world.Events.Add(PbaoeCastAt, () => exdeath?.Cast(UmadActions.ThunderIIIPbaoe));
         world.Events.Add(PbaoeCastAt, () => world.Tether(exdeath, thunderAnchor, TetherId.ExdeathThunder, duration: PbaoeAt - PbaoeCastAt));
         world.Events.Add(45.03f, () => world.Map.AddEffect(packetFlags: 0x00020001U, index: 0x22));
@@ -98,6 +101,7 @@ public sealed class UmadP3DecisiveBattleScenario : IMultiplayerReplayable
         world.Events.Add(BusterCastAt, () => exdeath?.Cast(ActionId.ThunderIII_Cast, animationLock: 3.1f));
         foreach (var at in BusterAt)
             world.Events.Add(at, BustClosestToExdeath);
+        world.Events.Add(BusterAt[1] + 0.5f, () => exdeath?.Follow(exdeathTank));
         world.Events.Add(56.27f, () => world.Map.AddEffect(packetFlags: 0x00080004U, index: 0x22));
 
         world.Events.Add(66.16f, () => kefka?.Cast(ActionId.KefkaUnrest, animationLock: 2.1f));
@@ -150,7 +154,8 @@ public sealed class UmadP3DecisiveBattleScenario : IMultiplayerReplayable
             Targetable: true, EnemyList: EnemyListMode.Always, Visibility: SpawnVisibility.Visible,
             LayoutId: BNpcLayoutId.Exdeath, Placement: new Placement(new Vector3(8f, 0f, 0f), 0f)));
         chaos?.SetTarget(party.Get(PartyRole.MainTank), follow: false);
-        exdeath?.SetTarget(party.Get(PartyRole.OffTank), follow: false);
+        exdeathTank = party.Get(PartyRole.OffTank);
+        exdeath?.SetTarget(exdeathTank, follow: false);
     }
 
     private IEnumerable<SimCharacter> Alive(Func<PartyRole, bool> which)
@@ -163,6 +168,13 @@ public sealed class UmadP3DecisiveBattleScenario : IMultiplayerReplayable
         exdeath?.AddStatus(StatusId.FatedVillain);
         if (chaos is null) return;
         var epic = party.Find.ClosestN(chaos.Position, 4);
+        var tanks = Alive(r => r.IsTank()).ToList();
+        if (tanks.Count(epic.Contains) == 1)
+        {
+            exdeathTank = tanks.First(t => !epic.Contains(t));
+            chaos.SetTarget(tanks.First(epic.Contains), follow: false);
+            exdeath?.SetTarget(exdeathTank, follow: false);
+        }
         foreach (var member in Alive(_ => true))
             member.AddStatus(epic.Contains(member) ? StatusId.EpicHero : StatusId.FatedHero);
     }

@@ -21,7 +21,7 @@ public sealed class UmadP1OpeningScenario : IMultiplayerReplayable
     public IPhase Phase => UmadZone.P1;
     public bool SupportsSolo => true;
     public bool SupportsMultiplayer => true;
-    public IReadOnlyList<IScenarioAi> AiStrats => [new UmadP1OpeningAi(), UmadP1OpeningAi.Lpdu];
+    public IReadOnlyList<IScenarioAi> AiStrats => [new UmadP1OpeningAi(), UmadP1OpeningAi.Lpdu, UmadP1OpeningAi.Yan];
     public void DrawSettings() => settingsWindow.Draw();
     public object SettingsOverrides => settingsWindow.Overrides;
     private readonly UmadP1OpeningSettingsWindow settingsWindow = new();

@@ -2,6 +2,7 @@ using System;
 using System.Numerics;
 using AsuMech.Core;
 using AsuMech.Core.Game.Ai;
+using AsuMech.Core.Game.Party;
 using AsuMech.Core.SimObjects;
 
 namespace AsuMech.Scenarios.Umad.P4KefkaSays;
@@ -34,11 +35,12 @@ namespace AsuMech.Scenarios.Umad.P4KefkaSays;
 // That covers every positional mechanic through to the LightOfJudgment enrage
 // (~120s). Mana Charge and Ultima Upsurge are raidwides that need no movement. See
 // UmadP2ForsakenRinonAiHelper for the fuller pattern.
-public sealed class UmadP4KefkaSaysAi(UmadP4KefkaSaysAi.GazeLayout gazeLayout, string? name = null, string group = "NA") : IScenarioAi<UmadP4KefkaSaysState>
+public sealed class UmadP4KefkaSaysAi(UmadP4KefkaSaysAi.GazeLayout gazeLayout, string? name = null, string group = "NA", bool halvesFromNeoExdeath = false) : IScenarioAi<UmadP4KefkaSaysState>
 {
     public enum GazeLayout { CentreLane, SupportsNorthDpsSouth }
 
     public static UmadP4KefkaSaysAi Lpdu => new(GazeLayout.SupportsNorthDpsSouth, "EU · LPDU", "EU");
+    public static UmadP4KefkaSaysAi Yan => new(GazeLayout.SupportsNorthDpsSouth, "Yan", "JP", halvesFromNeoExdeath: true);
 
     public string Name => name ?? gazeLayout switch
     {
@@ -58,7 +60,7 @@ public sealed class UmadP4KefkaSaysAi(UmadP4KefkaSaysAi.GazeLayout gazeLayout, s
         ai.Move(41.5f, () => Stack(SafeSpot(state.Mystery[2])), jitter: 0.8f, arrivalTime: 45.4f);
 
         ai.Move(57.6f, () => FloodOfNaught(state), jitter: 2.5f, arrivalTime: 62.2f);
-        ai.Move(63, () => ResolveElements(state.ElemRoles[0], state.ElemTrue[0]), arrivalTime: 70.5f);
+        ai.Move(63, () => halvesFromNeoExdeath ? ResolveElementsFromNeoExdeath(state) : ResolveElements(state.ElemRoles[0], state.ElemTrue[0]), arrivalTime: 70.5f);
         ScheduleWave1Gaze(ai, state, world);
 
         // Stray Flames: bait the fire stacked in the middle (scenario locks each bait
@@ -292,6 +294,22 @@ public sealed class UmadP4KefkaSaysAi(UmadP4KefkaSaysAi.GazeLayout gazeLayout, s
     // sits on the cardinals (support stack N + solo W, dps stack S + solo E).
     private IAiMove ResolveElements(RoleList roleList, bool isTrue) =>
         ElementFormation(roleList, isTrue, ElementCardinals);
+
+    private static readonly Vector2?[] ElementsOnTheHalves =
+    {
+        new(0f, -7f), new(0f, -7f), new(0f, -7f), new(11.8f, -12.4f),
+        new(0f, 7f), new(0f, 7f), new(0f, 7f), new(11.8f, 12.4f),
+    };
+
+    private static IAiMove ResolveElementsFromNeoExdeath(UmadP4KefkaSaysState state) =>
+        ElementFormation(state.ElemRoles[0], state.ElemTrue[0], Array.ConvertAll(ElementsOnTheHalves, spot => FromNeoExdeath(state, spot)));
+
+    private static Vector2? FromNeoExdeath(UmadP4KefkaSaysState state, Vector2? spot)
+    {
+        if (spot is not { } local) return null;
+        var world = state.NeoExdeathDirection.Apply(new Vector3(local.X, 0f, local.Y));
+        return new Vector2(world.X, world.Z);
+    }
 
     // Wave-2 elements (~96.5s) resolve in the same window as Mystery[3]'s Blizzard
     // cones (~97.4s). Keep the exact wave-1 cardinal cross, but step each spot one
@@ -529,14 +547,16 @@ public sealed class UmadP4KefkaSaysAi(UmadP4KefkaSaysAi.GazeLayout gazeLayout, s
     // must-cleanse parity and the lethal colour, so they cancel and the side each slot
     // takes doesn't depend on Wave3True.
     private const float AntilightLocalX = 8f; // off the Edge of Death, inside the side rect
-    private static IAiMove FloodOfNaught(UmadP4KefkaSaysState state)
+    private const float SupportAndDpsHalves = 8.5f;
+    private IAiMove FloodOfNaught(UmadP4KefkaSaysState state)
     {
         var coords = new Vector2?[8];
         for (var i = 0; i < 8; i++)
         {
             var role = state.Wave3[i];
             var rightSide = (i % 2 == 0) ^ state.Wounds[i] ^ (state.Antilights[0].Antilight == Antilight.White);
-            var local = new Vector3(rightSide ? -AntilightLocalX : AntilightLocalX, 0f, 0f);
+            var alongTheBeam = !halvesFromNeoExdeath ? 0f : role.IsDps() ? SupportAndDpsHalves : -SupportAndDpsHalves;
+            var local = new Vector3(rightSide ? -AntilightLocalX : AntilightLocalX, 0f, alongTheBeam);
             var world = state.NeoExdeathDirection.Apply(local);
             coords[(int)role] = new Vector2(world.X, world.Z);
         }

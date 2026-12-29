@@ -86,5 +86,17 @@ public sealed class UmadZone : IZone
             new(WaymarkSlot.Three, new Vector3( 12, 0,  12)),
             new(WaymarkSlot.Four,  new Vector3(-12, 0,  12)),
         ]),
+        // UNVERIFIED: read off the guide's pictures.
+        new WaymarkLayout("[JP] Yan",
+        [
+            new(WaymarkSlot.A,     new Vector3(     0, 0, -14.4f)),
+            new(WaymarkSlot.B,     new Vector3( 14.4f, 0,      0)),
+            new(WaymarkSlot.C,     new Vector3(     0, 0,  14.4f)),
+            new(WaymarkSlot.D,     new Vector3(-14.4f, 0,      0)),
+            new(WaymarkSlot.One,   new Vector3( -9.4f, 0,  -9.4f)),
+            new(WaymarkSlot.Two,   new Vector3(  9.4f, 0,  -9.4f)),
+            new(WaymarkSlot.Three, new Vector3(  9.4f, 0,   9.4f)),
+            new(WaymarkSlot.Four,  new Vector3( -9.4f, 0,   9.4f)),
+        ]),
     ];
 }

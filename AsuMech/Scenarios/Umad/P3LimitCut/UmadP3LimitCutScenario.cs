@@ -26,7 +26,7 @@ public sealed class UmadP3LimitCutScenario : IMultiplayerReplayable
     public float BgmSecondsAtStart => 108.67f;
     public bool SupportsSolo => true;
     public bool SupportsMultiplayer => true;
-    public IReadOnlyList<IScenarioAi> AiStrats => [new UmadP3LimitCutAi(), UmadP3LimitCutAi.Lpdu];
+    public IReadOnlyList<IScenarioAi> AiStrats => [new UmadP3LimitCutAi(), UmadP3LimitCutAi.Lpdu, UmadP3LimitCutAi.Yan];
     public void DrawSettings() => settingsWindow.Draw();
     public bool HasPerPlayerSettings => true;
     public void DrawPerPlayerSettings() => settingsWindow.DrawPerPlayer();
@@ -83,14 +83,14 @@ public sealed class UmadP3LimitCutScenario : IMultiplayerReplayable
 
         world.Events.Add(1.0f, () =>
         {
-            state.Objects.Chaos?.Follow(party.Get(PartyRole.MainTank));
-            state.Objects.Exdeath?.Follow(party.Get(PartyRole.OffTank));
+            state.Objects.Chaos?.Follow(party.Get(state.Objects.ChaosTank));
+            state.Objects.Exdeath?.Follow(party.Get(state.Objects.ExdeathTank));
         });
         world.Events.Add(1.988f, () => PlayKefkaLine(0x18));
         foreach (var at in ChaosAutoAt)
-            world.Events.Add(at, () => state.Objects.Chaos?.Cast(UmadActions.ChaosAutoAttack, party.Get(PartyRole.MainTank)));
+            world.Events.Add(at, () => state.Objects.Chaos?.Cast(UmadActions.ChaosAutoAttack, party.Get(state.Objects.ChaosTank)));
         foreach (var at in ExdeathAutoAt)
-            world.Events.Add(at, () => state.Objects.Exdeath?.Cast(UmadActions.ExdeathAutoAttack, party.Get(PartyRole.OffTank)));
+            world.Events.Add(at, () => state.Objects.Exdeath?.Cast(UmadActions.ExdeathAutoAttack, party.Get(state.Objects.ExdeathTank)));
         // The real packet refreshes Kefka's trance aura in place; AddStatusParam adds a slot, so
         // drop the first or Kefka wears two auras at once.
         world.Events.Add(6.915f, () =>
@@ -114,7 +114,7 @@ public sealed class UmadP3LimitCutScenario : IMultiplayerReplayable
             world.Events.Add(CloneAppearAt[k], () => CloneAppear(clone));
         }
         world.Events.Add(14.799f, ChaosLands);
-        world.Events.Add(17.56f, () => state.Objects.Exdeath?.Follow(party.Get(PartyRole.OffTank)));
+        world.Events.Add(17.56f, () => state.Objects.Exdeath?.Follow(party.Get(state.Objects.ExdeathTank)));
         world.Events.Add(NumbersAt, AttachNumbers);
         world.Events.Add(20.934f, () => windCrystal?.Despawn());
         world.Events.Add(21.379f, () =>
@@ -133,7 +133,7 @@ public sealed class UmadP3LimitCutScenario : IMultiplayerReplayable
         world.Events.Add(33.49f, () => state.Objects.Exdeath?.Cast(ActionId.ThunderIII_Cast, animationLock: 3.1f));
         world.Events.Add(38.57f, ResolveThunder);
         world.Events.Add(41.60f, ResolveThunder);
-        world.Events.Add(42.10f, () => state.Objects.Exdeath?.Follow(party.Get(PartyRole.OffTank)));
+        world.Events.Add(42.10f, () => state.Objects.Exdeath?.Follow(party.Get(state.Objects.ExdeathTank)));
         world.Events.Add(43.30f, () =>
         {
             state.Objects.Chaos?.Follow();
@@ -147,8 +147,8 @@ public sealed class UmadP3LimitCutScenario : IMultiplayerReplayable
         world.Events.Add(46.49f, ResolveDecisiveBattle);
         world.Events.Add(46.69f, () =>
         {
-            state.Objects.Chaos?.Follow(party.Get(PartyRole.MainTank));
-            state.Objects.Exdeath?.Follow(party.Get(PartyRole.OffTank));
+            state.Objects.Chaos?.Follow(party.Get(state.Objects.ChaosTank));
+            state.Objects.Exdeath?.Follow(party.Get(state.Objects.ExdeathTank));
         });
         world.Events.Add(50.581f, () => state.Objects.Kefka?.PlayActionTimeline(ActionTimelineId.WarpEnd));
         world.Events.Add(50.746f, () =>
@@ -281,7 +281,7 @@ public sealed class UmadP3LimitCutScenario : IMultiplayerReplayable
         state.Objects.Exdeath?.AddStatus(StatusId.FatedVillain);
         foreach (var role in Enum.GetValues<PartyRole>())
             if (party.Get(role) is { } member && member.IsAlive())
-                member.AddStatus(role is PartyRole.MainTank or PartyRole.RegenHealer or PartyRole.MeleeDpsA or PartyRole.MeleeDpsB
+                member.AddStatus(role == state.Objects.ChaosTank || role == state.Objects.ChaosHealer || role is PartyRole.MeleeDpsA or PartyRole.MeleeDpsB
                     ? StatusId.EpicHero : StatusId.FatedHero);
     }
 
@@ -298,7 +298,7 @@ public sealed class UmadP3LimitCutScenario : IMultiplayerReplayable
     {
         if (state.Objects.Chaos is not { } chaos) return;
         chaos.SetPosition(new Placement(umbraImpact, chaos.Rotation));
-        chaos.Follow(party.Get(PartyRole.MainTank));
+        chaos.Follow(party.Get(state.Objects.ChaosTank));
     }
 
     private void PlaceClone(int k)

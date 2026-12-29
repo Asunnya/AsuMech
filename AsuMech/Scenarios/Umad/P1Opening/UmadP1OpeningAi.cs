@@ -11,12 +11,13 @@ namespace AsuMech.Scenarios.Umad.P1Opening;
 
 public sealed class UmadP1OpeningAi(UmadP1OpeningAi.Layout layout = UmadP1OpeningAi.Layout.MerryGoRound) : IScenarioAi<UmadP1OpeningState>
 {
-    public enum Layout { MerryGoRound, Lpdu }
+    public enum Layout { MerryGoRound, Lpdu, Yan }
 
     public static UmadP1OpeningAi Lpdu => new(Layout.Lpdu);
+    public static UmadP1OpeningAi Yan => new(Layout.Yan);
 
-    public string Name => layout == Layout.Lpdu ? "EU · LPDU" : "Merry-Go-Round";
-    public string Group => layout == Layout.Lpdu ? "EU" : "NA";
+    public string Name => layout switch { Layout.Lpdu => "EU · LPDU", Layout.Yan => "Yan", _ => "Merry-Go-Round" };
+    public string Group => layout switch { Layout.Lpdu => "EU", Layout.Yan => "JP", _ => "NA" };
 
     private const float KnockbackDistance = 13f;
     private const float PreKnockbackReach = 19.5f;
@@ -31,7 +32,9 @@ public sealed class UmadP1OpeningAi(UmadP1OpeningAi.Layout layout = UmadP1Openin
 
     private static readonly Vector2[] SpreadInQuadrant = [new(2f, 6f), new(8f, 6f), new(13.5f, 4f), new(6f, 0.8f)];
     private static readonly Vector2[] LpduSpreadInQuadrant = [new(1.5f, 6.5f), new(6.5f, 1.5f), new(11f, 8.5f), new(17.5f, 2f)];
+    private static readonly Vector2[] YanSpreadInQuadrant = [new(1.8f, 9.8f), new(7.2f, 1.6f), new(11.2f, 10.4f), new(17.8f, 1.8f)];
     private static readonly Vector2 StackInQuadrant = new(5.5f, 3.5f);
+    private static readonly Vector2 YanStackInQuadrant = new(4.5f, 5.5f);
 
     private static readonly Dictionary<PartyRole, Vector2> FirstRockSpots = new()
     {
@@ -47,6 +50,9 @@ public sealed class UmadP1OpeningAi(UmadP1OpeningAi.Layout layout = UmadP1Openin
         [PartyRole.MeleeDpsA] = new(-8f, -1f), [PartyRole.MeleeDpsB] = new(8f, -1f),
         [PartyRole.PhysRangedDps] = new(-14.5f, 8.5f), [PartyRole.CasterDps] = new(14.5f, 8.5f),
     };
+
+    private static readonly Vector2[] YanRocksAroundTheSouthPuddle = [new(-9.3f, 3f), new(8.4f, 3f), new(-9.6f, 15.5f), new(9.5f, 15.3f)];
+    private const float YanPuddleRadius = 9.7f;
 
     private static readonly Vector2 TankSpotNorth = new(0f, -5f);
     private static readonly Vector2 RuinBaitNorth = new(0f, -5.5f);
@@ -72,14 +78,19 @@ public sealed class UmadP1OpeningAi(UmadP1OpeningAi.Layout layout = UmadP1Openin
         ai.Move(43.05f, () => ByRole(NearestSpotClearOfIceAndThunder), jitter: 0f, arrivalTime: SecondMysteryResolveAt - 0.3f, live: true);
         ai.Move(SecondMysteryResolveAt + 0.4f, () => ByRole(role => OpeningSpot(role, PartyRole.OffTank, PartyRole.MainTank)), jitter: 0f);
 
-        ai.Move(ThirdIceAt + 0.1f, () => ByRole(role => QuadStackNorthClearOfIce(role)), jitter: 0f, arrivalTime: GravitasAt[0] - 0.6f);
+        ai.Move(ThirdIceAt + 0.1f, () => ByRole(role => FirstGravityStackClearOfIce(role)), jitter: 0f, arrivalTime: GravitasAt[0] - 0.6f);
         ai.Move(GravitasAt[0] + 0.15f, () => ByRole(role => RocksSpreadGravityMiddle(role, 0)), jitter: 0f, arrivalTime: VitrophyreAt[0] - 0.4f);
         ai.Move(VitrophyreAt[0] + 0.2f, () => ByRole(GatherSouthOfTheRuinBait), jitter: 0f);
         ai.Move(WillWindUpAt[0] + 0.2f, () => ByRole(role => DodgeWill(role, 0, 4f)), jitter: 0f, arrivalTime: WillAt[0] - 0.4f);
-        ai.Move(WillAt[0] + 0.2f, () => ByRole(role => Cluster(new Vector2(0f, 12f), role)), jitter: 0f, arrivalTime: GravitasAt[1] - 0.5f);
+        ai.Move(WillAt[0] + 0.2f, () => ByRole(SecondGravityStack), jitter: 0f, arrivalTime: GravitasAt[1] - 0.5f);
         ai.Move(GravitasAt[1] + 0.15f, () => ByRole(role => RocksSpreadGravityMiddle(role, 1)), jitter: 0f, arrivalTime: VitrophyreAt[1] - 0.4f);
         ai.Move(VitrophyreAt[1] + 0.2f, () => ByRole(role => DodgeWill(role, 1, 2f)), jitter: 0f, arrivalTime: WillAt[1] - 0.4f);
-        if (layout == Layout.Lpdu)
+        if (layout == Layout.Yan)
+        {
+            ai.Move(WillAt[1] + 0.2f, () => ByRole(ConfettiFromTheSidesIntoThePuddles), jitter: 0f, arrivalTime: PuddlesArmAt - 0.3f);
+            ai.Move(SecondConfettiAt + 1.5f, () => ByRole(SupportsNorthPuddleDpsSouthPuddle), jitter: 0f);
+        }
+        else if (layout == Layout.Lpdu)
         {
             ai.Move(WillAt[1] + 0.2f, () => ByRole(ConfettiOnTheCleaveSafeSide), jitter: 0f, arrivalTime: PuddlesArmAt - 0.3f);
             ai.Move(SecondConfettiAt + 1.5f, () => ByRole(SoakThePuddlesAcrossFromYourConfetti), jitter: 0f);
@@ -117,8 +128,9 @@ public sealed class UmadP1OpeningAi(UmadP1OpeningAi.Layout layout = UmadP1Openin
         var side = Side(role);
         var north = state.FirstIce.RealNwSe ? -side : side;
         var unit = new Vector2(side, north);
-        if (state.FireIsStack) return StackInQuadrant * unit + Cluster(Vector2.Zero, role) * 0.5f;
-        return (layout == Layout.Lpdu ? LpduSpreadInQuadrant : SpreadInQuadrant)[SlotInGroup(role)] * unit;
+        if (state.FireIsStack) return (layout == Layout.Yan ? YanStackInQuadrant : StackInQuadrant) * unit + Cluster(Vector2.Zero, role) * 0.5f;
+        var spread = layout switch { Layout.Lpdu => LpduSpreadInQuadrant, Layout.Yan => YanSpreadInQuadrant, _ => SpreadInQuadrant };
+        return spread[SlotInGroup(role)] * unit;
     }
 
     private Vector2 FirstSetSpotBeforeTheKnockback(PartyRole role)
@@ -173,9 +185,25 @@ public sealed class UmadP1OpeningAi(UmadP1OpeningAi.Layout layout = UmadP1Openin
 
     private Vector2 QuadStackNorthClearOfIce(PartyRole role) => Cluster(new Vector2(NorthStackX, -12f), role);
 
+    private Vector2 YanSouthPuddle => new(-NorthStackX, YanPuddleRadius);
+    private static readonly Vector2 YanNorthPuddle = new(0f, -YanPuddleRadius);
+
+    private Vector2 FirstGravityStackClearOfIce(PartyRole role)
+        => layout == Layout.Yan ? Cluster(YanSouthPuddle, role) : QuadStackNorthClearOfIce(role);
+
+    private Vector2 SecondGravityStack(PartyRole role)
+        => Cluster(layout == Layout.Yan ? YanNorthPuddle : new Vector2(0f, 12f), role);
+
+    private Vector2 RocksAroundThePuddleGravityMiddle(PartyRole role, int round)
+    {
+        if (state.TakesGravitas(role, round)) return Cluster(new Vector2(0f, round == 0 ? 1f : -1f), role);
+        return YanRocksAroundTheSouthPuddle[SlotInGroup(role)] * new Vector2(1f, round == 0 ? 1f : -1f);
+    }
+
     private Vector2 RocksSpreadGravityMiddle(PartyRole role, int round)
     {
         if (round == 0 && role == PartyRole.OffTank) return RuinBaitNorth;
+        if (layout == Layout.Yan) return RocksAroundThePuddleGravityMiddle(role, round);
         if (!state.TakesGravitas(role, round)) return RockSpot(role, round);
         return Cluster(new Vector2(0f, round == 0 ? 3.5f : 3f), role);
     }
@@ -201,6 +229,18 @@ public sealed class UmadP1OpeningAi(UmadP1OpeningAi.Layout layout = UmadP1Openin
         var inColumn = SlotInGroup(role) * 0.4f;
         return role.IsDps() ? new Vector2(NorthStackX, 2.6f + inColumn) : new Vector2(0f, -2.6f - inColumn);
     }
+
+    private Vector2 ConfettiFromTheSidesIntoThePuddles(PartyRole role)
+    {
+        var (support, dps) = state.Confetti[1];
+        var holder = new Vector2(Side(role) * 4.7f, 0f);
+        if (role == support || role == dps) return holder;
+        var towardThePuddle = Vector2.Normalize((role.IsDps() ? YanSouthPuddle : YanNorthPuddle) - holder);
+        return holder + towardThePuddle * (3.3f + SlotInGroup(role) * 0.3f);
+    }
+
+    private Vector2 SupportsNorthPuddleDpsSouthPuddle(PartyRole role)
+        => Cluster(role.IsDps() ? YanSouthPuddle : YanNorthPuddle, role);
 
     private Vector2 SoakThePuddlesYouLandedOn(PartyRole role)
         => role.IsDps() ? Cluster(new Vector2(NorthStackX, -10.5f), role) : Cluster(new Vector2(0f, 10.5f), role);

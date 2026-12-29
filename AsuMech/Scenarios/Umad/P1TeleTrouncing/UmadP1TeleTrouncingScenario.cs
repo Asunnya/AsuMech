@@ -30,7 +30,7 @@ public sealed class UmadP1TeleTrouncingScenario : IMultiplayerReplayable
     public float BgmSecondsAtStart => 17.73f;
     public bool SupportsSolo => true;
     public bool SupportsMultiplayer => true;
-    public IReadOnlyList<IScenarioAi> AiStrats => [new UmadP1TeleTrouncingAi(), UmadP1TeleTrouncingAi.Lpdu];
+    public IReadOnlyList<IScenarioAi> AiStrats => [new UmadP1TeleTrouncingAi(), UmadP1TeleTrouncingAi.Lpdu, UmadP1TeleTrouncingAi.Yan];
     public object SettingsOverrides => settingsWindow.Overrides;
 
     private SimWorld world = null!;

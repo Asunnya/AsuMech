@@ -21,6 +21,7 @@ namespace AsuMech.Scenarios.Umad.P5Celestriad;
 public sealed class UmadP5CelestriadAi(string name = "Standard", string group = "NA") : IScenarioAi<UmadP5CelestriadState>
 {
     public static UmadP5CelestriadAi Lpdu => new("EU · LPDU", "EU");
+    public static UmadP5CelestriadAi Yan => new("Yan", "JP");
 
     public string Name => name;
     public string Group => group;

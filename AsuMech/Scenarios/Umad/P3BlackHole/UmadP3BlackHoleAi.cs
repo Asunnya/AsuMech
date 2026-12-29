@@ -5,24 +5,26 @@ using System.Numerics;
 using AsuMech.Core.Game.Ai;
 using AsuMech.Core.Game.Motion;
 using AsuMech.Core.Game.Party;
+using AsuMech.Core.Native.Interfaces;
 using AsuMech.Core.SimObjects;
 using static AsuMech.Scenarios.Umad.UmadConstants;
 
 namespace AsuMech.Scenarios.Umad.P3BlackHole;
 
-public sealed class UmadP3BlackHoleAi(UmadP3BlackHoleAi.TetherOrder tetherOrder, UmadP3BlackHoleAi.StompSplit stompSplit = UmadP3BlackHoleAi.StompSplit.LightParties) : IScenarioAi<UmadP3BlackHoleState>
+public sealed class UmadP3BlackHoleAi(UmadP3BlackHoleAi.TetherOrder tetherOrder, UmadP3BlackHoleAi.StompSplit stompSplit = UmadP3BlackHoleAi.StompSplit.LightParties, bool yan = false) : IScenarioAi<UmadP3BlackHoleState>
 {
     public enum TetherOrder { DpsSupportAccretion, SupportDpsAccretion }
     public enum StompSplit { LightParties, Roles }
 
     public static UmadP3BlackHoleAi Lpdu => new(TetherOrder.DpsSupportAccretion, StompSplit.Roles);
+    public static UmadP3BlackHoleAi Yan => new(TetherOrder.DpsSupportAccretion, yan: true);
 
-    public string Name => stompSplit == StompSplit.Roles ? "EU · LPDU" : tetherOrder switch
+    public string Name => yan ? "Yan" : stompSplit == StompSplit.Roles ? "EU · LPDU" : tetherOrder switch
     {
         TetherOrder.SupportDpsAccretion => "Black Hole: S>D>A",
         _ => "Black Hole: D>S>A",
     };
-    public string Group => stompSplit == StompSplit.Roles ? "EU" : "NA";
+    public string Group => yan ? "JP" : stompSplit == StompSplit.Roles ? "EU" : "NA";
 
     // The timeline below is written in D>S>A seats. S>D>A is the same choreography with the
     // three support seats and the three DPS seats trading places, line position kept; the two
@@ -45,6 +47,12 @@ public sealed class UmadP3BlackHoleAi(UmadP3BlackHoleAi.TetherOrder tetherOrder,
         implosionChaos = null;
         implosionSpots = null;
         ai = new AiManager(world);
+        if (yan)
+        {
+            state.ScenarioObjects.ChaosTank = PartyRole.OffTank;
+            ai.Automarker(9.5f, MarksByTetherTurn);
+            ai.Automarker(136f, () => new Dictionary<PartyRole, Sign>());
+        }
 
         // Kept here so a peer's debug-bot replay gets it from the same Run.
         world.Events.Add(25.17f, () => state.ScenarioObjects.TetherSortFrom = state.KefkaPosition[0]);
@@ -61,9 +69,9 @@ public sealed class UmadP3BlackHoleAi(UmadP3BlackHoleAi.TetherOrder tetherOrder,
         ai.Move(25f, StackCentre);
         world.Events.Add(26.2f, () => GrabNewTether(tetherIndex: 0, playerIndex: 4, at: 26.2f));
         ScheduleTetherRegrab(26.6f, 28.2f, tetherIndex: 0, playerIndex: 4);
-        world.Events.Add(28.2f, () => PullTether(playerIndex: 4, at: 28.2f));
-        world.Events.Add(32.4f, () => GrabNewTether(tetherIndex: 0, playerIndex: 4, at: 32.4f));
-        world.Events.Add(32.4f, () => GrabNewTether(tetherIndex: 1, playerIndex: 0, at: 32.4f));
+        world.Events.Add(28.2f, () => PullTether(playerIndex: 4, at: 28.2f, clockwise: !yan));
+        world.Events.Add(32.4f, () => GrabNewTether(tetherIndex: NearerOfTheTwoHoles(playerIndex: 4), playerIndex: 4, at: 32.4f));
+        world.Events.Add(32.4f, () => GrabNewTether(tetherIndex: 1 - NearerOfTheTwoHoles(playerIndex: 4), playerIndex: 0, at: 32.4f));
         world.Events.Add(34.4f, () => PullTether(playerIndex: 4, at: 34.4f));
         world.Events.Add(34.4f, () => PullTether(playerIndex: 0, at: 34.4f));
         // Follow self-sustains, so no AiMove. Right after the 39.33 Nothingness: MT's pull spot can
@@ -143,10 +151,24 @@ public sealed class UmadP3BlackHoleAi(UmadP3BlackHoleAi.TetherOrder tetherOrder,
         ai.Move(153.7f, StompSwapEast);
     }
 
-    private static IAiMove StackCentreTanksHoldBossesCentred() =>
+    private Dictionary<PartyRole, Sign> MarksByTetherTurn() => new()
+    {
+        [state.Roles[TetherSeat(4)]] = Sign.Attack1, [state.Roles[TetherSeat(0)]] = Sign.Attack2, [state.Roles[TetherSeat(3)]] = Sign.Attack3,
+        [state.Roles[TetherSeat(5)]] = Sign.Bind1, [state.Roles[TetherSeat(1)]] = Sign.Bind2, [state.Roles[TetherSeat(7)]] = Sign.Bind3,
+        [state.Roles[TetherSeat(6)]] = Sign.Ignore1, [state.Roles[TetherSeat(2)]] = Sign.Ignore2,
+    };
+
+    private int NearerOfTheTwoHoles(int playerIndex)
+    {
+        var tethers = state.ScenarioObjects.Tethers;
+        if (!yan || tethers.Count < 2 || state.Roles.Get(TetherSeat(playerIndex)) is not { } player) return 0;
+        return Vector3.Distance(tethers[1].A!.Position, player.Position) < Vector3.Distance(tethers[0].A!.Position, player.Position) ? 1 : 0;
+    }
+
+    private IAiMove StackCentreTanksHoldBossesCentred() =>
         AiMove.Create(
-            new(6.0f, 0f),
-            new(-3.8f, 0f),
+            yan ? new(-3.8f, 0f) : new(6.0f, 0f),
+            yan ? new(6.0f, 0f) : new(-3.8f, 0f),
             new(0f, 0f),
             new(0f, 0f),
             new(0f, 0f),
@@ -486,7 +508,7 @@ public sealed class UmadP3BlackHoleAi(UmadP3BlackHoleAi.TetherOrder tetherOrder,
     // angle before the implosion cast locks in its cone axis. MT looks at Chaos on arrival.
     private void AnchorMtForImplosion(int kefkaIndex, float at)
     {
-        var mt = world.Party.Get(PartyRole.MainTank);
+        var mt = world.Party.Get(state.ScenarioObjects.ChaosTank);
         if (mt is null) return;
         var spot = state.KefkaPosition[kefkaIndex].Rotate(1).Apply(new Vector3(0f, 0f, -5f));
         ai.Order(mt, spot, at);
@@ -627,7 +649,7 @@ public sealed class UmadP3BlackHoleAi(UmadP3BlackHoleAi.TetherOrder tetherOrder,
     // arrival would otherwise no-op and strand the player.
     private const int PullTetherMaxRetries = 4;
 
-    private void PullTether(int playerIndex, float at, int retriesLeft = PullTetherMaxRetries)
+    private void PullTether(int playerIndex, float at, int retriesLeft = PullTetherMaxRetries, bool clockwise = true)
     {
         var seat = TetherSeat(playerIndex);
         var player = state.Roles.Get(seat);
@@ -639,13 +661,13 @@ public sealed class UmadP3BlackHoleAi(UmadP3BlackHoleAi.TetherOrder tetherOrder,
         {
             AsuMech.Core.DiagnosticLog.Warn($"[UmadP3BlackHoleAi] PullTether: {role} does not hold their assigned tether yet -- pull skipped (still mid-Intercept, grab never happened, or a different hole's random seed briefly gave them someone else's). Current pos ({player?.Position.X:F1},{player?.Position.Z:F1}). Retries left: {retriesLeft}.");
             if (retriesLeft > 0)
-                world.Events.Add(1f, () => PullTether(playerIndex, at, retriesLeft - 1));
+                world.Events.Add(1f, () => PullTether(playerIndex, at, retriesLeft - 1, clockwise));
             return;
         }
         var bhPos = new Vector2(blackHole.Position.X, blackHole.Position.Z);
         var heldPos = new Vector2(held.Position.X, held.Position.Z);
         // Pull spot, then nudged 1.5y farther from the black hole along the bh→player axis.
-        var rawSpot = CardinalClockwise(bhPos) + Vector2.Normalize(heldPos - bhPos) * 1.5f;
+        var rawSpot = CardinalBeside(bhPos, clockwise) + Vector2.Normalize(heldPos - bhPos) * 1.5f;
         // The raw spot can coincide with a passive hole's avoid radius (both ~14y out), where
         // ClampOutside and Steer fight and the bot stalls; push it clear up front.
         var spot = world.Obstacles.ClampOutside(rawSpot, margin: 2f);
@@ -682,11 +704,11 @@ public sealed class UmadP3BlackHoleAi(UmadP3BlackHoleAi.TetherOrder tetherOrder,
     // Nothingness's radius from there; 8y still tagged the stack.
     private const float TetherPullRadius = 14f;
 
-    private static Vector2 CardinalClockwise(Vector2 cardinal)
+    private static Vector2 CardinalBeside(Vector2 cardinal, bool clockwise)
     {
         var dir = Vector2.Normalize(cardinal);
         var c = MathF.Cos(MathF.PI / 3f);
-        var s = MathF.Sin(MathF.PI / 3f);
+        var s = MathF.Sin(clockwise ? MathF.PI / 3f : -MathF.PI / 3f);
         return new Vector2(dir.X * c - dir.Y * s, dir.X * s + dir.Y * c) * TetherPullRadius;
     }
 
@@ -707,7 +729,7 @@ public sealed class UmadP3BlackHoleAi(UmadP3BlackHoleAi.TetherOrder tetherOrder,
 
     // Supports gather north of centre, DPS south, ready for the first spread.
     private IAiMove PrepositionForStomp() =>
-        AiMove.Create(new(0, -5), new (0, -5), new (0, -5), new (0, -5),
+        yan ? StackCentre() : AiMove.Create(new(0, -5), new (0, -5), new (0, -5), new (0, -5),
                     new (0, 5), new(0, 5), new (0, 5), new (0, 5))
               .NaturalOrder()
               .ApplyPositions(state.KefkaPosition[4].Apply);

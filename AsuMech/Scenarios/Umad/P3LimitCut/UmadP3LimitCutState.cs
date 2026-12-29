@@ -15,6 +15,10 @@ public sealed class UmadP3LimitCutScenarioObjects
     public SimEnemy? Kefka { get; set; }
     public SimEnemy? Chaos { get; set; }
     public SimEnemy? Exdeath { get; set; }
+    // Set by a strat that hands Chaos to the off tank; Exdeath goes to the other one.
+    public PartyRole ChaosTank { get; set; } = PartyRole.MainTank;
+    public PartyRole ExdeathTank => ChaosTank == PartyRole.MainTank ? PartyRole.OffTank : PartyRole.MainTank;
+    public PartyRole ChaosHealer => ChaosTank == PartyRole.MainTank ? PartyRole.RegenHealer : PartyRole.ShieldHealer;
     public SimEnemy?[] Clones { get; } = new SimEnemy?[8];
 }
 

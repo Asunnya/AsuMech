@@ -16,12 +16,13 @@ namespace AsuMech.Scenarios.Umad.P1TeleTrouncing;
 // Reads state directly (the truth), not Kefka's orbs.
 public sealed class UmadP1TeleTrouncingAi(UmadP1TeleTrouncingAi.Formation formation = UmadP1TeleTrouncingAi.Formation.Markers) : IScenarioAi<UmadP1TeleTrouncingState>
 {
-    public enum Formation { Markers, ClockwiseShift }
+    public enum Formation { Markers, ClockwiseShift, NumberMarkerBox }
 
     public static UmadP1TeleTrouncingAi Lpdu => new(Formation.ClockwiseShift);
+    public static UmadP1TeleTrouncingAi Yan => new(Formation.NumberMarkerBox);
 
-    public string Name => formation == Formation.ClockwiseShift ? "EU · LPDU" : "Tele-trouncing";
-    public string Group => formation == Formation.ClockwiseShift ? "EU" : "NA";
+    public string Name => formation switch { Formation.ClockwiseShift => "EU · LPDU", Formation.NumberMarkerBox => "Yan", _ => "Tele-trouncing" };
+    public string Group => formation switch { Formation.ClockwiseShift => "EU", Formation.NumberMarkerBox => "JP", _ => "NA" };
 
     private static readonly Vector2 ConfettiStackSupportSpot = new(-6f, -6f);
     private static readonly Vector2 ConfettiSpreadSupportSpot = new(-4f, -4f);
@@ -43,11 +44,11 @@ public sealed class UmadP1TeleTrouncingAi(UmadP1TeleTrouncingAi.Formation format
         ai.Move(17.5f, () => ConfettiSpots(state), jitter: 0.5f);
         // After the 22.78s Confetti knockback lands (23.5s) and finishes sliding (0.75s): an earlier
         // MoveTo cancels the slide, or plans the walk from the spot before it.
-        ai.Move(24.3f, () => TetherSpots(state), jitter: 0.5f, arrivalTime: 27.5f);
+        ai.Move(24.3f, () => TetherSpots(state), jitter: formation == Formation.NumberMarkerBox ? 0.1f : 0.5f, arrivalTime: 27.5f);
 
         // Mystery Magic: lines 41.26s, gaze 41.36s, Flagrant Fire 42.06s. One move, then an
         // in-place turn.
-        ai.Move(formation == Formation.ClockwiseShift ? AfterSleepEnds : 34.6f, () => MysteryFormation(state), jitter: 0.4f, arrivalTime: 39.5f);
+        ai.Move(formation == Formation.Markers ? 34.6f : AfterSleepEnds, () => MysteryFormation(state), jitter: 0.4f, arrivalTime: 39.5f);
         world.Events.Add(40.9f, () => FaceGaze(state, world));
     }
 
@@ -118,8 +119,21 @@ public sealed class UmadP1TeleTrouncingAi(UmadP1TeleTrouncingAi.Formation format
     private IAiMove MysteryFormation(UmadP1TeleTrouncingState state) => formation switch
     {
         Formation.ClockwiseShift => state.FireIsStack ? StackNorthSouth(state) : SpreadFormation(state, ShiftedFarSpread(state), NearBossSpread, keepSharedCardinalsApart: true),
+        Formation.NumberMarkerBox => state.FireIsStack ? StackFormation(state) : SpreadFormation(state, YanFarSpread, YanMarkerSpread, keepSharedCardinalsApart: false),
         _ => state.FireIsStack ? StackFormation(state) : SpreadFormation(state, RangedSpread, MeleeSpread, keepSharedCardinalsApart: false),
     };
+
+    private static readonly (PartyRole Role, Vector2 Spot)[] YanFarSpread =
+    [
+        (PartyRole.PhysRangedDps, WestSpot), (PartyRole.CasterDps, NorthSpot),
+        (PartyRole.RegenHealer, SouthSpot), (PartyRole.ShieldHealer, EastSpot),
+    ];
+    private const float YanMarker = 7.4f;
+    private static readonly (PartyRole Role, Vector2 Marker)[] YanMarkerSpread =
+    [
+        (PartyRole.MeleeDpsA, new(-YanMarker, -YanMarker)), (PartyRole.MeleeDpsB, new(YanMarker, -YanMarker)),
+        (PartyRole.OffTank, new(YanMarker, YanMarker)), (PartyRole.MainTank, new(-YanMarker, YanMarker)),
+    ];
 
     private const float AfterSleepEnds = 35.2f;
     private const float NearBossOffset = 5f;
@@ -334,8 +348,9 @@ public sealed class UmadP1TeleTrouncingAi(UmadP1TeleTrouncingAi.Formation format
     }
 
     // SpotsInExpiryOrder, not Spots: which direction expires at 7s is a coin flip.
-    private static IAiMove Spots(UmadP1TeleTrouncingState state, bool first)
+    private IAiMove Spots(UmadP1TeleTrouncingState state, bool first)
     {
+        if (formation == Formation.NumberMarkerBox) return ArrowsAroundTheNumberMarkers(state, first);
         var coords = new Vector2?[8];
         foreach (var role in state.Debuffs.Keys)
         {
@@ -345,8 +360,68 @@ public sealed class UmadP1TeleTrouncingAi(UmadP1TeleTrouncingAi.Formation format
         return AiMove.Create(coords).NaturalOrder();
     }
 
-    private static IAiMove ConfettiSpots(UmadP1TeleTrouncingState state)
+    private const float BoxInner = 6f;
+    private const float BoxOuter = 12.8f;
+
+    private static (Vector2 First, Vector2 Second) OuterPair(TelePortentDirection direction) => direction switch
     {
+        TelePortentDirection.Down => (new(-BoxOuter, -BoxOuter), new(-BoxOuter, -BoxInner)),
+        TelePortentDirection.Left => (new(BoxOuter, -BoxOuter), new(BoxInner, -BoxOuter)),
+        TelePortentDirection.Up => (new(BoxOuter, BoxOuter), new(BoxOuter, BoxInner)),
+        _ => (new(-BoxOuter, BoxOuter), new(-BoxInner, BoxOuter)),
+    };
+
+    private static Vector2 InnerSpot(TelePortentDirection direction, TelePortentDirection other) => (direction, other) switch
+    {
+        (TelePortentDirection.Left, TelePortentDirection.Up) => new(-BoxInner, -BoxOuter),
+        (TelePortentDirection.Up, TelePortentDirection.Left) => new(-BoxInner, -BoxInner),
+        (TelePortentDirection.Right, TelePortentDirection.Up) => new(BoxInner, -BoxInner),
+        (TelePortentDirection.Up, _) => new(BoxOuter, -BoxInner),
+        (TelePortentDirection.Down, TelePortentDirection.Left) => new(-BoxOuter, BoxInner),
+        (TelePortentDirection.Left, _) => new(-BoxInner, BoxInner),
+        (TelePortentDirection.Down, _) => new(BoxInner, BoxInner),
+        _ => new(BoxInner, BoxOuter),
+    };
+
+    private static IAiMove ArrowsAroundTheNumberMarkers(UmadP1TeleTrouncingState state, bool first)
+    {
+        var coords = new Vector2?[8];
+        foreach (var role in state.Debuffs.Keys)
+        {
+            var (at7, at10) = state.ExpiryDirections(role);
+            coords[(int)role] = at7 == at10
+                ? first ? OuterPair(at7).First : OuterPair(at7).Second
+                : first ? InnerSpot(at7, at10) : InnerSpot(at10, at7);
+        }
+        return AiMove.Create(coords).NaturalOrder();
+    }
+
+    private static readonly Vector2 YanConfettiHolderWest = new(-6.6f, 0f);
+    private static readonly Vector2 YanConfettiStackWest = new(-3.8f, 0f);
+
+    private static IAiMove ConfettiSupportsWestDpsEast(UmadP1TeleTrouncingState state)
+    {
+        var coords = new Vector2?[8];
+        foreach (var role in state.Debuffs.Keys)
+        {
+            var holds = role == state.ConfettiStackDps || role == state.ConfettiStackSupport;
+            var west = holds ? YanConfettiHolderWest : YanConfettiStackWest;
+            coords[(int)role] = UmadP1TeleTrouncingState.IsDps(role) ? -west : west;
+        }
+        return AiMove.Create(coords).NaturalOrder();
+    }
+
+    private const float YanInsideBox = 4.4f;
+    private const float YanOutsideBox = 9.4f;
+    private static readonly Vector2?[] YanTetherSpots =
+    [
+        new(-YanInsideBox, -YanInsideBox), new(YanInsideBox, -YanInsideBox), new(-YanOutsideBox, YanOutsideBox), new(YanOutsideBox, YanOutsideBox),
+        new(-YanInsideBox, YanInsideBox), new(YanInsideBox, YanInsideBox), new(-YanOutsideBox, -YanOutsideBox), new(YanOutsideBox, -YanOutsideBox),
+    ];
+
+    private IAiMove ConfettiSpots(UmadP1TeleTrouncingState state)
+    {
+        if (formation == Formation.NumberMarkerBox) return ConfettiSupportsWestDpsEast(state);
         var coords = new Vector2?[8];
         foreach (var role in state.Debuffs.Keys)
         {
@@ -374,8 +449,9 @@ public sealed class UmadP1TeleTrouncingAi(UmadP1TeleTrouncingAi.Formation format
     private static readonly Vector2 CasterDpsSpot = CardinalVec(TelePortentDirection.Left) * OutsideRadius;
     private static readonly Vector2 OffTankSpot = CardinalVec(TelePortentDirection.Left) * RingRadius;
 
-    private static IAiMove TetherSpots(UmadP1TeleTrouncingState state)
+    private IAiMove TetherSpots(UmadP1TeleTrouncingState state)
     {
+        if (formation == Formation.NumberMarkerBox) return AiMove.Create(YanTetherSpots).NaturalOrder();
         var coords = new Vector2?[8];
         foreach (var role in state.Debuffs.Keys)
         {

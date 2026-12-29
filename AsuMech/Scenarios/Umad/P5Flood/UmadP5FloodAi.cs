@@ -13,6 +13,7 @@ namespace AsuMech.Scenarios.Umad.P5Flood;
 public sealed class UmadP5FloodAi(string name = "Rotate", string group = "NA") : IScenarioAi<UmadP5FloodState>
 {
     public static UmadP5FloodAi Lpdu => new("EU · LPDU", "EU");
+    public static UmadP5FloodAi Yan => new("Yan", "JP");
 
     public string Name => name;
     public string Group => group;

@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Numerics;
+using AsuMech.Core.Game.Party;
 using AsuMech.Core.SimObjects;
 using static AsuMech.Scenarios.Umad.UmadConstants;
 
@@ -20,6 +21,11 @@ public sealed class UmadP3BlackHoleScenarioObjects
 
     public SimEnemy? Chaos { get; set; }
     public SimEnemy? Exdeath { get; set; }
+
+    // Set by a strat that hands Chaos to the off tank; Exdeath goes to the other one.
+    public PartyRole ChaosTank { get; set; } = PartyRole.MainTank;
+    public PartyRole ExdeathTank => ChaosTank == PartyRole.MainTank ? PartyRole.OffTank : PartyRole.MainTank;
+    public PartyRole ChaosHealer => ChaosTank == PartyRole.MainTank ? PartyRole.RegenHealer : PartyRole.ShieldHealer;
 
     // Clockwise reference for ordering Tethers — set per wave to the active black-hole
     // wave's Kefka direction. Defaults to north before the first wave (no tethers yet).

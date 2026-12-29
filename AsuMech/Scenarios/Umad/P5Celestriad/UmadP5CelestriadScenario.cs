@@ -29,7 +29,7 @@ public sealed class UmadP5CelestriadScenario : IMultiplayerReplayable
     public bool SupportsSolo => false;
     public bool SupportsMultiplayer => true;
 
-    public IReadOnlyList<IScenarioAi> AiStrats => [new UmadP5CelestriadAi(), UmadP5CelestriadAi.Lpdu];
+    public IReadOnlyList<IScenarioAi> AiStrats => [new UmadP5CelestriadAi(), UmadP5CelestriadAi.Lpdu, UmadP5CelestriadAi.Yan];
 
     public void DrawSettings() => settingsWindow.Draw();
     public bool HasPerPlayerSettings => true;
