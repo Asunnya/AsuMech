@@ -78,6 +78,7 @@ public static class MitCatalog
         new(185, "Adloquium", ["SCH"], 30f, MitTarget.Ally),
         new(16545, "Summon Seraph", ["SCH"], 22f, MitTarget.Party),
         new(16546, "Consolation", ["SCH"], 30f, MitTarget.Party),
+        new(37014, "Seraphism", ["SCH"], 20f, MitTarget.Party),
         new(189, "Lustrate", ["SCH"], 0f, MitTarget.Ally),
         new(16542, "Recitation", ["SCH"], 15f, MitTarget.Self),
         new(25867, "Protraction", ["SCH"], 10f, MitTarget.Ally),

@@ -325,7 +325,7 @@
               },
               {
                 "accept": [
-                  "Summon Seraph"
+                  "Seraphism"
                 ],
                 "minCount": 1
               }
@@ -379,7 +379,8 @@
             "Scholar": [
               {
                 "accept": [
-                  "Summon Seraph"
+                  "Summon Seraph",
+                  "Consolation"
                 ],
                 "minCount": 1
               },
@@ -853,7 +854,8 @@
             "Scholar": [
               {
                 "accept": [
-                  "Summon Seraph"
+                  "Summon Seraph",
+                  "Consolation"
                 ],
                 "minCount": 1
               },
@@ -885,7 +887,8 @@
             "Scholar": [
               {
                 "accept": [
-                  "Summon Seraph"
+                  "Summon Seraph",
+                  "Consolation"
                 ],
                 "minCount": 1
               }
@@ -994,7 +997,7 @@
             "Scholar": [
               {
                 "accept": [
-                  "Summon Seraph"
+                  "Seraphism"
                 ],
                 "minCount": 1
               }
@@ -1278,7 +1281,8 @@
               },
               {
                 "accept": [
-                  "Summon Seraph"
+                  "Summon Seraph",
+                  "Consolation"
                 ],
                 "minCount": 1
               }
@@ -1651,7 +1655,8 @@
             "Scholar": [
               {
                 "accept": [
-                  "Summon Seraph"
+                  "Summon Seraph",
+                  "Consolation"
                 ],
                 "minCount": 1
               }
@@ -1709,7 +1714,7 @@
               },
               {
                 "accept": [
-                  "Summon Seraph"
+                  "Seraphism"
                 ],
                 "minCount": 1
               }
@@ -2193,7 +2198,8 @@
               },
               {
                 "accept": [
-                  "Summon Seraph"
+                  "Summon Seraph",
+                  "Consolation"
                 ],
                 "minCount": 1
               },
@@ -2254,7 +2260,8 @@
             "Scholar": [
               {
                 "accept": [
-                  "Summon Seraph"
+                  "Summon Seraph",
+                  "Consolation"
                 ],
                 "minCount": 1
               }
@@ -2705,7 +2712,7 @@
             "Scholar": [
               {
                 "accept": [
-                  "Summon Seraph"
+                  "Seraphism"
                 ],
                 "minCount": 1
               },
@@ -2951,7 +2958,8 @@
             "Scholar": [
               {
                 "accept": [
-                  "Summon Seraph"
+                  "Summon Seraph",
+                  "Consolation"
                 ],
                 "minCount": 1
               }
@@ -2992,7 +3000,8 @@
             "Scholar": [
               {
                 "accept": [
-                  "Summon Seraph"
+                  "Summon Seraph",
+                  "Consolation"
                 ],
                 "minCount": 1
               }
@@ -4190,7 +4199,8 @@
             "Scholar": [
               {
                 "accept": [
-                  "Summon Seraph"
+                  "Summon Seraph",
+                  "Consolation"
                 ],
                 "minCount": 1
               }
@@ -4342,7 +4352,7 @@
             "Scholar": [
               {
                 "accept": [
-                  "Summon Seraph"
+                  "Seraphism"
                 ],
                 "minCount": 1
               }
@@ -4357,7 +4367,8 @@
             "Scholar": [
               {
                 "accept": [
-                  "Summon Seraph"
+                  "Summon Seraph",
+                  "Consolation"
                 ],
                 "minCount": 1
               },
@@ -4788,7 +4799,8 @@
             "Scholar": [
               {
                 "accept": [
-                  "Summon Seraph"
+                  "Summon Seraph",
+                  "Consolation"
                 ],
                 "minCount": 1
               }
@@ -5380,7 +5392,8 @@
             "Scholar": [
               {
                 "accept": [
-                  "Summon Seraph"
+                  "Summon Seraph",
+                  "Consolation"
                 ],
                 "minCount": 1
               }
@@ -5532,7 +5545,7 @@
             "Scholar": [
               {
                 "accept": [
-                  "Summon Seraph"
+                  "Seraphism"
                 ],
                 "minCount": 1
               }
@@ -5547,7 +5560,8 @@
             "Scholar": [
               {
                 "accept": [
-                  "Summon Seraph"
+                  "Summon Seraph",
+                  "Consolation"
                 ],
                 "minCount": 1
               },
@@ -6555,7 +6569,8 @@
             "Scholar": [
               {
                 "accept": [
-                  "Summon Seraph"
+                  "Summon Seraph",
+                  "Consolation"
                 ],
                 "minCount": 1
               }
@@ -6707,7 +6722,7 @@
             "Scholar": [
               {
                 "accept": [
-                  "Summon Seraph"
+                  "Seraphism"
                 ],
                 "minCount": 1
               }
@@ -6722,7 +6737,8 @@
             "Scholar": [
               {
                 "accept": [
-                  "Summon Seraph"
+                  "Summon Seraph",
+                  "Consolation"
                 ],
                 "minCount": 1
               },

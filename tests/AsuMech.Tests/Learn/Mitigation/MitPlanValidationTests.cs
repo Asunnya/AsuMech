@@ -70,6 +70,11 @@ public class MitPlanValidationTests
         Assert.That(mechanics.Select(m => m.Anchor), Has.None.Null);
     }
 
+    [TestCase("Seraphism", new[] { "Seraphism" })]
+    [TestCase("Seraph", new[] { "Summon Seraph", "Consolation" })]
+    public void SeraphAndSeraphismAreDifferentPresses(string written, string[] accepted)
+        => Assert.That(MitAliases.Default.Resolve(written), Is.EqualTo(accepted));
+
     [Test]
     public void EveryColumnResolvesToSomethingForItsJobs()
     {
