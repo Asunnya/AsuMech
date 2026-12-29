@@ -46,6 +46,30 @@ public class MitPlanValidationTests
         }
     }
 
+    // The sheet lists a fight's hits in order, so a row that lands before the one above it sits on the wrong cast.
+    [Test]
+    public void DancingMadRowsFollowTheFight()
+    {
+        foreach (var (scenarioType, scenario) in MitTimelines.LoadPlan("umad-ikuya")!.Scenarios)
+        {
+            var timeline = MitTimelines.Load(scenarioType)!;
+            Assert.That(scenario.Mechanics.Where(m => m.Anchor != null).Select(m => timeline.Find(m.Anchor!.Cast, m.Anchor.Occurrence)!.Resolve), Is.Ordered, scenarioType);
+        }
+    }
+
+    [TestCase("UmadP1OpeningScenario", 12)]
+    [TestCase("UmadP1TeleTrouncingScenario", 3)]
+    [TestCase("UmadP2TrinesScenario", 2)]
+    [TestCase("UmadP3DecisiveBattleScenario", 4)]
+    [TestCase("UmadP3LimitCutScenario", 6)]
+    [TestCase("UmadP3BlackHoleScenario", 11)]
+    public void EachDancingMadPartHoldsOnlyItsOwnRows(string scenarioType, int rows)
+    {
+        var mechanics = MitTimelines.LoadPlan("umad-ikuya")!.Scenarios[scenarioType].Mechanics;
+        Assert.That(mechanics, Has.Count.EqualTo(rows));
+        Assert.That(mechanics.Select(m => m.Anchor), Has.None.Null);
+    }
+
     [Test]
     public void EveryColumnResolvesToSomethingForItsJobs()
     {

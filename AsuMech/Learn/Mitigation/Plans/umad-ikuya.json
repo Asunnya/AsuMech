@@ -9,11 +9,15 @@
     "importedAt": "2026-11-05"
   },
   "scenarios": {
-    "UmadP1TeleTrouncingScenario": {
+    "UmadP1OpeningScenario": {
       "mechanics": [
         {
           "id": "revolting-ruin",
           "label": "Revolting Ruin",
+          "anchor": {
+            "cast": "Revolting Ruin III",
+            "occurrence": 1
+          },
           "columns": {
             "MT": [
               {
@@ -37,8 +41,7 @@
                 "minCount": 1
               }
             ]
-          },
-          "unresolved": "no cast named like \u0022Revolting Ruin\u0022"
+          }
         },
         {
           "id": "mystery-magic",
@@ -163,6 +166,10 @@
         {
           "id": "wave-cannon",
           "label": "Wave Cannon",
+          "anchor": {
+            "cast": "Wave Cannon",
+            "occurrence": 1
+          },
           "columns": {
             "MT": [
               {
@@ -195,8 +202,7 @@
                 "minCount": 1
               }
             ]
-          },
-          "unresolved": "no cast named like \u0022Wave Cannon\u0022"
+          }
         },
         {
           "id": "double-trouble-trap",
@@ -227,6 +233,10 @@
         {
           "id": "light-of-judgment",
           "label": "Light of Judgment",
+          "anchor": {
+            "cast": "Light of Judgment",
+            "occurrence": 1
+          },
           "columns": {
             "MT": [
               {
@@ -268,12 +278,15 @@
                 "minCount": 1
               }
             ]
-          },
-          "unresolved": "no cast named like \u0022Light of Judgment\u0022"
+          }
         },
         {
           "id": "hyperdrive-3x",
           "label": "Hyperdrive (3x)",
+          "anchor": {
+            "cast": "Hyperdrive",
+            "occurrence": 1
+          },
           "columns": {
             "MT": [
               {
@@ -293,12 +306,15 @@
                 "minCount": 1
               }
             ]
-          },
-          "unresolved": "no cast named like \u0022Hyperdrive (3x)\u0022"
+          }
         },
         {
           "id": "gravitas-ii-part-i",
           "label": "Gravitas II (Part I)",
+          "anchor": {
+            "cast": "Gravitas",
+            "occurrence": 1
+          },
           "columns": {
             "Scholar": [
               {
@@ -322,12 +338,15 @@
                 "minCount": 1
               }
             ]
-          },
-          "unresolved": "no cast named like \u0022Gravitas II (Part I)\u0022"
+          }
         },
         {
           "id": "revolting-ruin-b",
           "label": "Revolting Ruin",
+          "anchor": {
+            "cast": "Revolting Ruin III",
+            "occurrence": 3
+          },
           "columns": {
             "MT": [
               {
@@ -347,12 +366,15 @@
                 "minCount": 1
               }
             ]
-          },
-          "unresolved": "no cast named like \u0022Revolting Ruin\u0022"
+          }
         },
         {
           "id": "gravitas-ii-part-ii",
           "label": "Gravitas II (Part II)",
+          "anchor": {
+            "cast": "Gravitas",
+            "occurrence": 2
+          },
           "columns": {
             "Scholar": [
               {
@@ -390,12 +412,15 @@
                 "minCount": 1
               }
             ]
-          },
-          "unresolved": "no cast named like \u0022Gravitas II (Part II)\u0022"
+          }
         },
         {
           "id": "double-trouble-trap-b",
           "label": "Double-Trouble Trap",
+          "anchor": {
+            "cast": "Double-trouble Trap",
+            "occurrence": 3
+          },
           "columns": {
             "OT": [
               {
@@ -462,12 +487,15 @@
                 "minCount": 1
               }
             ]
-          },
-          "unresolved": "Double-trouble Trap has no occurrence 2"
+          }
         },
         {
           "id": "light-of-judgment-b",
           "label": "Light of Judgment",
+          "anchor": {
+            "cast": "Light of Judgment",
+            "occurrence": 2
+          },
           "columns": {
             "MT": [
               {
@@ -522,12 +550,15 @@
                 "minCount": 1
               }
             ]
-          },
-          "unresolved": "no cast named like \u0022Light of Judgment\u0022"
+          }
         },
         {
           "id": "hyperdrive-3x-b",
           "label": "Hyperdrive (3x)",
+          "anchor": {
+            "cast": "Hyperdrive",
+            "occurrence": 4
+          },
           "columns": {
             "MT": [
               {
@@ -540,12 +571,19 @@
                 "minCount": 1
               }
             ]
-          },
-          "unresolved": "no cast named like \u0022Hyperdrive (3x)\u0022"
-        },
+          }
+        }
+      ]
+    },
+    "UmadP1TeleTrouncingScenario": {
+      "mechanics": [
         {
           "id": "double-trouble-trap-b-b",
           "label": "Double-Trouble Trap",
+          "anchor": {
+            "cast": "Double-trouble Trap",
+            "occurrence": 1
+          },
           "columns": {
             "Scholar": [
               {
@@ -571,8 +609,7 @@
                 "minCount": 1
               }
             ]
-          },
-          "unresolved": "Double-trouble Trap has no occurrence 3"
+          }
         },
         {
           "id": "indulgent-will",
@@ -619,6 +656,10 @@
         {
           "id": "mystery-magic-b",
           "label": "Mystery Magic",
+          "anchor": {
+            "cast": "Mystery Magic",
+            "occurrence": 1
+          },
           "columns": {
             "OT": [
               {
@@ -628,8 +669,7 @@
                 "minCount": 1
               }
             ]
-          },
-          "unresolved": "Mystery Magic has no occurrence 2"
+          }
         }
       ]
     },
@@ -790,6 +830,10 @@
         {
           "id": "towers-i",
           "label": "Towers I",
+          "anchor": {
+            "cast": "the Path of Light",
+            "occurrence": 1
+          },
           "columns": {
             "OT": [
               {
@@ -828,8 +872,7 @@
                 "minCount": 1
               }
             ]
-          },
-          "unresolved": "no cast named like \u0022Towers I\u0022"
+          }
         },
         {
           "id": "towers-ii-past-future-s-end",
@@ -937,7 +980,7 @@
           "label": "Towers VI (Past/Future\u0027s End)",
           "anchor": {
             "cast": "Future\u0027s End",
-            "occurrence": 2
+            "occurrence": 7
           },
           "columns": {
             "MT": [
@@ -1132,10 +1175,18 @@
               }
             ]
           }
-        },
+        }
+      ]
+    },
+    "UmadP2TrinesScenario": {
+      "mechanics": [
         {
           "id": "wings-of-destruction",
           "label": "Wings of Destruction",
+          "anchor": {
+            "cast": "Wings of Destruction",
+            "occurrence": 1
+          },
           "columns": {
             "MT": [
               {
@@ -1270,12 +1321,15 @@
                 "minCount": 1
               }
             ]
-          },
-          "unresolved": "no cast named like \u0022Wings of Destruction\u0022"
+          }
         },
         {
           "id": "ultimate-embrace-b",
           "label": "Ultimate Embrace",
+          "anchor": {
+            "cast": "Ultimate Embrace",
+            "occurrence": 1
+          },
           "columns": {
             "MT": [
               {
@@ -1305,16 +1359,19 @@
                 "minCount": 1
               }
             ]
-          },
-          "unresolved": "no cast named like \u0022Ultimate Embrace\u0022"
+          }
         }
       ]
     },
-    "UmadP3LimitCutScenario": {
+    "UmadP3DecisiveBattleScenario": {
       "mechanics": [
         {
           "id": "bowels-of-agony-chaos",
           "label": "Bowels of Agony (Chaos)",
+          "anchor": {
+            "cast": "Bowels of Agony",
+            "occurrence": 1
+          },
           "columns": {
             "MT": [
               {
@@ -1365,12 +1422,15 @@
                 "minCount": 1
               }
             ]
-          },
-          "unresolved": "no cast named like \u0022Bowels of Agony (Chaos)\u0022"
+          }
         },
         {
           "id": "stray-flames-tsunami",
           "label": "Stray Flames/Tsunami",
+          "anchor": {
+            "cast": "Stray Flames",
+            "occurrence": 1
+          },
           "columns": {
             "MT": [
               {
@@ -1424,15 +1484,14 @@
                 "minCount": 1
               }
             ]
-          },
-          "unresolved": "no cast named like \u0022Stray Flames/Tsunami\u0022"
+          }
         },
         {
           "id": "thunder-iii-1st-set",
           "label": "Thunder III (1st Set)",
           "anchor": {
             "cast": "Thunder III",
-            "occurrence": 1
+            "occurrence": 2
           },
           "columns": {
             "MT": [
@@ -1569,6 +1628,10 @@
         {
           "id": "stray-flames-tsunami-b",
           "label": "Stray Flames/Tsunami",
+          "anchor": {
+            "cast": "Stray Spray",
+            "occurrence": 1
+          },
           "columns": {
             "OT": [
               {
@@ -1609,9 +1672,12 @@
                 "minCount": 1
               }
             ]
-          },
-          "unresolved": "no cast named like \u0022Stray Flames/Tsunami\u0022"
-        },
+          }
+        }
+      ]
+    },
+    "UmadP3LimitCutScenario": {
+      "mechanics": [
         {
           "id": "ultima-blaster",
           "label": "Ultima Blaster",
@@ -1757,7 +1823,7 @@
           "label": "Thunder III (2nd Set)",
           "anchor": {
             "cast": "Thunder III",
-            "occurrence": 2
+            "occurrence": 1
           },
           "columns": {
             "MT": [
@@ -1827,773 +1893,123 @@
           "label": "Thunder III (3rd Set)",
           "anchor": {
             "cast": "Thunder III",
-            "occurrence": 3
-          },
-          "columns": {
-            "MT": [
-              {
-                "accept": [
-                  "Sentinel",
-                  "Guardian",
-                  "Vengeance",
-                  "Damnation",
-                  "Shadow Wall",
-                  "Shadowed Vigil",
-                  "Nebula",
-                  "Great Nebula"
-                ],
-                "minCount": 1
-              },
-              {
-                "accept": [
-                  "Sheltron",
-                  "Holy Sheltron",
-                  "Raw Intuition",
-                  "Bloodwhetting",
-                  "The Blackest Night",
-                  "Heart of Stone",
-                  "Heart of Corundum"
-                ],
-                "note": "second hit",
-                "minCount": 1
-              },
-              {
-                "accept": [
-                  "Sentinel",
-                  "Guardian",
-                  "Vengeance",
-                  "Damnation",
-                  "Shadow Wall",
-                  "Shadowed Vigil",
-                  "Nebula",
-                  "Great Nebula"
-                ],
-                "minCount": 1
-              },
-              {
-                "accept": [
-                  "Sheltron",
-                  "Holy Sheltron",
-                  "Raw Intuition",
-                  "Bloodwhetting",
-                  "The Blackest Night",
-                  "Heart of Stone",
-                  "Heart of Corundum"
-                ],
-                "note": "first hit",
-                "minCount": 1
-              }
-            ],
-            "OT": [
-              {
-                "accept": [
-                  "Sentinel",
-                  "Guardian",
-                  "Vengeance",
-                  "Damnation",
-                  "Shadow Wall",
-                  "Shadowed Vigil",
-                  "Nebula",
-                  "Great Nebula"
-                ],
-                "minCount": 1
-              },
-              {
-                "accept": [
-                  "Sheltron",
-                  "Holy Sheltron",
-                  "Raw Intuition",
-                  "Bloodwhetting",
-                  "The Blackest Night",
-                  "Heart of Stone",
-                  "Heart of Corundum"
-                ],
-                "note": "second hit",
-                "minCount": 1
-              },
-              {
-                "accept": [
-                  "Sentinel",
-                  "Guardian",
-                  "Vengeance",
-                  "Damnation",
-                  "Shadow Wall",
-                  "Shadowed Vigil",
-                  "Nebula",
-                  "Great Nebula"
-                ],
-                "minCount": 1
-              },
-              {
-                "accept": [
-                  "Sheltron",
-                  "Holy Sheltron",
-                  "Raw Intuition",
-                  "Bloodwhetting",
-                  "The Blackest Night",
-                  "Heart of Stone",
-                  "Heart of Corundum"
-                ],
-                "note": "first hit",
-                "minCount": 1
-              }
-            ]
-          }
-        },
-        {
-          "id": "thunder-iii-4th-set-4",
-          "label": "Thunder III (4th Set)",
-          "anchor": {
-            "cast": "Thunder III",
             "occurrence": 4
           },
           "columns": {
             "MT": [
               {
                 "accept": [
-                  "Hallowed Ground",
-                  "Holmgang",
-                  "Living Dead",
-                  "Superbolide"
+                  "Sentinel",
+                  "Guardian",
+                  "Vengeance",
+                  "Damnation",
+                  "Shadow Wall",
+                  "Shadowed Vigil",
+                  "Nebula",
+                  "Great Nebula"
                 ],
-                "note": "3rd hit",
+                "minCount": 1
+              },
+              {
+                "accept": [
+                  "Sheltron",
+                  "Holy Sheltron",
+                  "Raw Intuition",
+                  "Bloodwhetting",
+                  "The Blackest Night",
+                  "Heart of Stone",
+                  "Heart of Corundum"
+                ],
+                "note": "second hit",
+                "minCount": 1
+              },
+              {
+                "accept": [
+                  "Sentinel",
+                  "Guardian",
+                  "Vengeance",
+                  "Damnation",
+                  "Shadow Wall",
+                  "Shadowed Vigil",
+                  "Nebula",
+                  "Great Nebula"
+                ],
+                "minCount": 1
+              },
+              {
+                "accept": [
+                  "Sheltron",
+                  "Holy Sheltron",
+                  "Raw Intuition",
+                  "Bloodwhetting",
+                  "The Blackest Night",
+                  "Heart of Stone",
+                  "Heart of Corundum"
+                ],
+                "note": "first hit",
                 "minCount": 1
               }
             ],
             "OT": [
               {
                 "accept": [
-                  "Hallowed Ground",
-                  "Holmgang",
-                  "Living Dead",
-                  "Superbolide"
+                  "Sentinel",
+                  "Guardian",
+                  "Vengeance",
+                  "Damnation",
+                  "Shadow Wall",
+                  "Shadowed Vigil",
+                  "Nebula",
+                  "Great Nebula"
                 ],
-                "note": "3rd hit",
+                "minCount": 1
+              },
+              {
+                "accept": [
+                  "Sheltron",
+                  "Holy Sheltron",
+                  "Raw Intuition",
+                  "Bloodwhetting",
+                  "The Blackest Night",
+                  "Heart of Stone",
+                  "Heart of Corundum"
+                ],
+                "note": "second hit",
+                "minCount": 1
+              },
+              {
+                "accept": [
+                  "Sentinel",
+                  "Guardian",
+                  "Vengeance",
+                  "Damnation",
+                  "Shadow Wall",
+                  "Shadowed Vigil",
+                  "Nebula",
+                  "Great Nebula"
+                ],
+                "minCount": 1
+              },
+              {
+                "accept": [
+                  "Sheltron",
+                  "Holy Sheltron",
+                  "Raw Intuition",
+                  "Bloodwhetting",
+                  "The Blackest Night",
+                  "Heart of Stone",
+                  "Heart of Corundum"
+                ],
+                "note": "first hit",
                 "minCount": 1
               }
             ]
           }
-        },
-        {
-          "id": "black-holes-ii-5th-tether-set",
-          "label": "Black Holes II (5th Tether Set)",
-          "columns": {
-            "Scholar": [
-              {
-                "accept": [
-                  "Fey Illumination"
-                ],
-                "minCount": 1
-              }
-            ]
-          },
-          "unresolved": "no cast named like \u0022Black Holes II (5th Tether Set)\u0022"
-        },
-        {
-          "id": "black-holes-iii-6th-tether-set",
-          "label": "Black Holes III (6th Tether Set)",
-          "columns": {
-            "White Mage": [
-              {
-                "accept": [
-                  "Divine Caress"
-                ],
-                "minCount": 1
-              }
-            ],
-            "Astrologian": [
-              {
-                "accept": [
-                  "Sun Sign"
-                ],
-                "minCount": 1
-              }
-            ],
-            "Phys Range": [
-              {
-                "accept": [
-                  "Divine Veil",
-                  "Shake It Off",
-                  "Heart of Light",
-                  "Dark Missionary",
-                  "Troubadour",
-                  "Tactician",
-                  "Shield Samba",
-                  "Magick Barrier"
-                ],
-                "minCount": 1
-              }
-            ]
-          },
-          "unresolved": "no cast named like \u0022Black Holes III (6th Tether Set)\u0022"
-        },
-        {
-          "id": "black-holes-iv-10th-tether-set",
-          "label": "Black Holes IV (10th Tether Set)",
-          "columns": {
-            "MT": [
-              {
-                "accept": [
-                  "Sentinel",
-                  "Guardian",
-                  "Vengeance",
-                  "Damnation",
-                  "Shadow Wall",
-                  "Shadowed Vigil",
-                  "Nebula",
-                  "Great Nebula"
-                ],
-                "minCount": 1
-              },
-              {
-                "accept": [
-                  "Sheltron",
-                  "Holy Sheltron",
-                  "Raw Intuition",
-                  "Bloodwhetting",
-                  "The Blackest Night",
-                  "Heart of Stone",
-                  "Heart of Corundum"
-                ],
-                "minCount": 1
-              },
-              {
-                "accept": [
-                  "Sentinel",
-                  "Guardian",
-                  "Vengeance",
-                  "Damnation",
-                  "Shadow Wall",
-                  "Shadowed Vigil",
-                  "Nebula",
-                  "Great Nebula"
-                ],
-                "minCount": 1
-              },
-              {
-                "accept": [
-                  "Sheltron",
-                  "Holy Sheltron",
-                  "Raw Intuition",
-                  "Bloodwhetting",
-                  "The Blackest Night",
-                  "Heart of Stone",
-                  "Heart of Corundum"
-                ],
-                "minCount": 1
-              }
-            ],
-            "OT": [
-              {
-                "accept": [
-                  "Sentinel",
-                  "Guardian",
-                  "Vengeance",
-                  "Damnation",
-                  "Shadow Wall",
-                  "Shadowed Vigil",
-                  "Nebula",
-                  "Great Nebula"
-                ],
-                "minCount": 1
-              },
-              {
-                "accept": [
-                  "Sheltron",
-                  "Holy Sheltron",
-                  "Raw Intuition",
-                  "Bloodwhetting",
-                  "The Blackest Night",
-                  "Heart of Stone",
-                  "Heart of Corundum"
-                ],
-                "minCount": 1
-              },
-              {
-                "accept": [
-                  "Sentinel",
-                  "Guardian",
-                  "Vengeance",
-                  "Damnation",
-                  "Shadow Wall",
-                  "Shadowed Vigil",
-                  "Nebula",
-                  "Great Nebula"
-                ],
-                "minCount": 1
-              },
-              {
-                "accept": [
-                  "Sheltron",
-                  "Holy Sheltron",
-                  "Raw Intuition",
-                  "Bloodwhetting",
-                  "The Blackest Night",
-                  "Heart of Stone",
-                  "Heart of Corundum"
-                ],
-                "minCount": 1
-              }
-            ]
-          },
-          "unresolved": "no cast named like \u0022Black Holes IV (10th Tether Set)\u0022"
         }
       ]
     },
     "UmadP3BlackHoleScenario": {
       "mechanics": [
-        {
-          "id": "bowels-of-agony-chaos",
-          "label": "Bowels of Agony (Chaos)",
-          "columns": {
-            "MT": [
-              {
-                "accept": [
-                  "Reprisal"
-                ],
-                "minCount": 1
-              }
-            ],
-            "Scholar": [
-              {
-                "accept": [
-                  "Sacred Soil"
-                ],
-                "minCount": 1
-              }
-            ],
-            "Sage": [
-              {
-                "accept": [
-                  "Kerachole"
-                ],
-                "minCount": 1
-              }
-            ],
-            "White Mage": [
-              {
-                "accept": [
-                  "Plenary Indulgence"
-                ],
-                "minCount": 1
-              }
-            ],
-            "Astrologian": [
-              {
-                "accept": [
-                  "Collective Unconscious"
-                ],
-                "minCount": 1
-              }
-            ],
-            "Melee 1": [
-              {
-                "accept": [
-                  "Feint"
-                ],
-                "note": "Chaos",
-                "minCount": 1
-              }
-            ]
-          },
-          "unresolved": "no cast named like \u0022Bowels of Agony (Chaos)\u0022"
-        },
-        {
-          "id": "stray-flames-tsunami",
-          "label": "Stray Flames/Tsunami",
-          "columns": {
-            "MT": [
-              {
-                "accept": [
-                  "Divine Veil",
-                  "Shake It Off",
-                  "Heart of Light",
-                  "Dark Missionary",
-                  "Troubadour",
-                  "Tactician",
-                  "Shield Samba",
-                  "Magick Barrier"
-                ],
-                "minCount": 1
-              }
-            ],
-            "OT": [
-              {
-                "accept": [
-                  "Reprisal"
-                ],
-                "minCount": 1
-              }
-            ],
-            "Scholar": [
-              {
-                "accept": [
-                  "Deployment Tactics"
-                ],
-                "minCount": 1
-              },
-              {
-                "accept": [
-                  "Sacred Soil"
-                ],
-                "minCount": 1
-              }
-            ],
-            "Sage": [
-              {
-                "accept": [
-                  "Zoe",
-                  "Eukrasian Prognosis II"
-                ],
-                "minCount": 1
-              },
-              {
-                "accept": [
-                  "Kerachole"
-                ],
-                "minCount": 1
-              }
-            ]
-          },
-          "unresolved": "no cast named like \u0022Stray Flames/Tsunami\u0022"
-        },
-        {
-          "id": "thunder-iii-1st-set",
-          "label": "Thunder III (1st Set)",
-          "anchor": {
-            "cast": "Thunder III",
-            "occurrence": 1
-          },
-          "columns": {
-            "MT": [
-              {
-                "accept": [
-                  "Rampart"
-                ],
-                "minCount": 1
-              },
-              {
-                "accept": [
-                  "Rampart"
-                ],
-                "minCount": 1
-              },
-              {
-                "accept": [
-                  "Sheltron",
-                  "Holy Sheltron",
-                  "Raw Intuition",
-                  "Bloodwhetting",
-                  "The Blackest Night",
-                  "Heart of Stone",
-                  "Heart of Corundum"
-                ],
-                "note": "first hit",
-                "minCount": 1
-              },
-              {
-                "accept": [
-                  "Rampart"
-                ],
-                "minCount": 1
-              },
-              {
-                "accept": [
-                  "Rampart"
-                ],
-                "minCount": 1
-              },
-              {
-                "accept": [
-                  "Sheltron",
-                  "Holy Sheltron",
-                  "Raw Intuition",
-                  "Bloodwhetting",
-                  "The Blackest Night",
-                  "Heart of Stone",
-                  "Heart of Corundum"
-                ],
-                "note": "second hit",
-                "minCount": 1
-              }
-            ],
-            "OT": [
-              {
-                "accept": [
-                  "Rampart"
-                ],
-                "minCount": 1
-              },
-              {
-                "accept": [
-                  "Rampart"
-                ],
-                "minCount": 1
-              },
-              {
-                "accept": [
-                  "Sheltron",
-                  "Holy Sheltron",
-                  "Raw Intuition",
-                  "Bloodwhetting",
-                  "The Blackest Night",
-                  "Heart of Stone",
-                  "Heart of Corundum"
-                ],
-                "note": "first hit",
-                "minCount": 1
-              },
-              {
-                "accept": [
-                  "Rampart"
-                ],
-                "minCount": 1
-              },
-              {
-                "accept": [
-                  "Rampart"
-                ],
-                "minCount": 1
-              },
-              {
-                "accept": [
-                  "Sheltron",
-                  "Holy Sheltron",
-                  "Raw Intuition",
-                  "Bloodwhetting",
-                  "The Blackest Night",
-                  "Heart of Stone",
-                  "Heart of Corundum"
-                ],
-                "note": "second hit",
-                "minCount": 1
-              }
-            ],
-            "Scholar": [
-              {
-                "accept": [
-                  "Expedient"
-                ],
-                "minCount": 1
-              }
-            ],
-            "Sage": [
-              {
-                "accept": [
-                  "Holos"
-                ],
-                "minCount": 1
-              }
-            ],
-            "Caster": [
-              {
-                "accept": [
-                  "Addle"
-                ],
-                "note": "Exdeath",
-                "minCount": 1
-              }
-            ]
-          }
-        },
-        {
-          "id": "stray-flames-tsunami-b",
-          "label": "Stray Flames/Tsunami",
-          "columns": {
-            "OT": [
-              {
-                "accept": [
-                  "Divine Veil",
-                  "Shake It Off",
-                  "Heart of Light",
-                  "Dark Missionary",
-                  "Troubadour",
-                  "Tactician",
-                  "Shield Samba",
-                  "Magick Barrier"
-                ],
-                "minCount": 1
-              }
-            ],
-            "Scholar": [
-              {
-                "accept": [
-                  "Summon Seraph"
-                ],
-                "minCount": 1
-              }
-            ],
-            "White Mage": [
-              {
-                "accept": [
-                  "Temperance"
-                ],
-                "minCount": 1
-              }
-            ],
-            "Astrologian": [
-              {
-                "accept": [
-                  "Neutral Sect"
-                ],
-                "minCount": 1
-              }
-            ]
-          },
-          "unresolved": "no cast named like \u0022Stray Flames/Tsunami\u0022"
-        },
-        {
-          "id": "thunder-iii-2nd-set-2",
-          "label": "Thunder III (2nd Set)",
-          "anchor": {
-            "cast": "Thunder III",
-            "occurrence": 2
-          },
-          "columns": {
-            "MT": [
-              {
-                "accept": [
-                  "Hallowed Ground",
-                  "Holmgang",
-                  "Living Dead",
-                  "Superbolide"
-                ],
-                "note": "3rd hit",
-                "minCount": 1
-              }
-            ],
-            "OT": [
-              {
-                "accept": [
-                  "Hallowed Ground",
-                  "Holmgang",
-                  "Living Dead",
-                  "Superbolide"
-                ],
-                "note": "3rd hit",
-                "minCount": 1
-              }
-            ]
-          }
-        },
-        {
-          "id": "thunder-iii-3rd-set-3",
-          "label": "Thunder III (3rd Set)",
-          "anchor": {
-            "cast": "Thunder III",
-            "occurrence": 3
-          },
-          "columns": {
-            "MT": [
-              {
-                "accept": [
-                  "Sentinel",
-                  "Guardian",
-                  "Vengeance",
-                  "Damnation",
-                  "Shadow Wall",
-                  "Shadowed Vigil",
-                  "Nebula",
-                  "Great Nebula"
-                ],
-                "minCount": 1
-              },
-              {
-                "accept": [
-                  "Sheltron",
-                  "Holy Sheltron",
-                  "Raw Intuition",
-                  "Bloodwhetting",
-                  "The Blackest Night",
-                  "Heart of Stone",
-                  "Heart of Corundum"
-                ],
-                "note": "second hit",
-                "minCount": 1
-              },
-              {
-                "accept": [
-                  "Sentinel",
-                  "Guardian",
-                  "Vengeance",
-                  "Damnation",
-                  "Shadow Wall",
-                  "Shadowed Vigil",
-                  "Nebula",
-                  "Great Nebula"
-                ],
-                "minCount": 1
-              },
-              {
-                "accept": [
-                  "Sheltron",
-                  "Holy Sheltron",
-                  "Raw Intuition",
-                  "Bloodwhetting",
-                  "The Blackest Night",
-                  "Heart of Stone",
-                  "Heart of Corundum"
-                ],
-                "note": "first hit",
-                "minCount": 1
-              }
-            ],
-            "OT": [
-              {
-                "accept": [
-                  "Sentinel",
-                  "Guardian",
-                  "Vengeance",
-                  "Damnation",
-                  "Shadow Wall",
-                  "Shadowed Vigil",
-                  "Nebula",
-                  "Great Nebula"
-                ],
-                "minCount": 1
-              },
-              {
-                "accept": [
-                  "Sheltron",
-                  "Holy Sheltron",
-                  "Raw Intuition",
-                  "Bloodwhetting",
-                  "The Blackest Night",
-                  "Heart of Stone",
-                  "Heart of Corundum"
-                ],
-                "note": "second hit",
-                "minCount": 1
-              },
-              {
-                "accept": [
-                  "Sentinel",
-                  "Guardian",
-                  "Vengeance",
-                  "Damnation",
-                  "Shadow Wall",
-                  "Shadowed Vigil",
-                  "Nebula",
-                  "Great Nebula"
-                ],
-                "minCount": 1
-              },
-              {
-                "accept": [
-                  "Sheltron",
-                  "Holy Sheltron",
-                  "Raw Intuition",
-                  "Bloodwhetting",
-                  "The Blackest Night",
-                  "Heart of Stone",
-                  "Heart of Corundum"
-                ],
-                "note": "first hit",
-                "minCount": 1
-              }
-            ]
-          }
-        },
         {
           "id": "earthquake",
           "label": "Earthquake",
@@ -2662,7 +2078,7 @@
           "id": "shocking-impact-shockwave",
           "label": "Shocking Impact/Shockwave",
           "anchor": {
-            "cast": "Shocking Impact",
+            "cast": "Shockwave",
             "occurrence": 1
           },
           "columns": {
@@ -2716,7 +2132,7 @@
           "label": "Thunder III (4th Set)",
           "anchor": {
             "cast": "Thunder III",
-            "occurrence": 4
+            "occurrence": 1
           },
           "columns": {
             "MT": [
@@ -2748,6 +2164,10 @@
         {
           "id": "shocking-impact-shockwave-b",
           "label": "Shocking Impact/Shockwave",
+          "anchor": {
+            "cast": "Shockwave",
+            "occurrence": 2
+          },
           "columns": {
             "OT": [
               {
@@ -2806,15 +2226,14 @@
                 "minCount": 1
               }
             ]
-          },
-          "unresolved": "Shocking Impact has no occurrence 2"
+          }
         },
         {
           "id": "black-holes-ii-3rd-tether-set",
           "label": "Black Holes II (3rd Tether Set)",
           "anchor": {
-            "cast": "Black Hole",
-            "occurrence": 1
+            "cast": "Nothingness",
+            "occurrence": 3
           },
           "columns": {
             "OT": [
@@ -2845,6 +2264,10 @@
         {
           "id": "black-holes-ii-5th-tether-set",
           "label": "Black Holes II (5th Tether Set)",
+          "anchor": {
+            "cast": "Nothingness",
+            "occurrence": 5
+          },
           "columns": {
             "Scholar": [
               {
@@ -2854,15 +2277,14 @@
                 "minCount": 1
               }
             ]
-          },
-          "unresolved": "Black Hole has no occurrence 2"
+          }
         },
         {
           "id": "thunder-iii-5th-set-5",
           "label": "Thunder III (5th Set)",
           "anchor": {
             "cast": "Thunder III",
-            "occurrence": 5
+            "occurrence": 4
           },
           "columns": {
             "MT": [
@@ -3049,6 +2471,10 @@
         {
           "id": "black-holes-iii-6th-tether-set",
           "label": "Black Holes III (6th Tether Set)",
+          "anchor": {
+            "cast": "Nothingness",
+            "occurrence": 6
+          },
           "columns": {
             "White Mage": [
               {
@@ -3081,12 +2507,15 @@
                 "minCount": 1
               }
             ]
-          },
-          "unresolved": "Black Hole has no occurrence 3"
+          }
         },
         {
           "id": "shocking-impact-shockwave-b-b",
           "label": "Shocking Impact/Shockwave",
+          "anchor": {
+            "cast": "Shockwave",
+            "occurrence": 3
+          },
           "columns": {
             "Scholar": [
               {
@@ -3120,12 +2549,15 @@
                 "minCount": 1
               }
             ]
-          },
-          "unresolved": "Shocking Impact has no occurrence 3"
+          }
         },
         {
           "id": "black-holes-iv-10th-tether-set",
           "label": "Black Holes IV (10th Tether Set)",
+          "anchor": {
+            "cast": "Nothingness",
+            "occurrence": 10
+          },
           "columns": {
             "MT": [
               {
@@ -3231,12 +2663,11 @@
                 "minCount": 1
               }
             ]
-          },
-          "unresolved": "Black Hole has no occurrence 4"
+          }
         },
         {
           "id": "stomp-a-mole-knock-down",
-          "label": "Stomp-a-Mole \u002B Knock Down",
+          "label": "Stomp-a-Mole + Knock Down",
           "anchor": {
             "cast": "Stomp-a-Mole",
             "occurrence": 1
@@ -3425,7 +2856,7 @@
           "id": "inferno-tsunami",
           "label": "Inferno/Tsunami",
           "anchor": {
-            "cast": "Inferno",
+            "cast": "Tsunami",
             "occurrence": 1
           },
           "columns": {
@@ -3499,7 +2930,7 @@
           "label": "Inferno/Tsunami",
           "anchor": {
             "cast": "Inferno",
-            "occurrence": 2
+            "occurrence": 1
           },
           "columns": {
             "OT": [
@@ -7317,28 +6748,7 @@
     }
   },
   "knownUnresolved": [
-    "Revolting Ruin: no cast named like \u0022Revolting Ruin\u0022",
-    "Wave Cannon: no cast named like \u0022Wave Cannon\u0022",
-    "Light of Judgment: no cast named like \u0022Light of Judgment\u0022",
-    "Hyperdrive (3x): no cast named like \u0022Hyperdrive (3x)\u0022",
-    "Gravitas II (Part I): no cast named like \u0022Gravitas II (Part I)\u0022",
-    "Gravitas II (Part II): no cast named like \u0022Gravitas II (Part II)\u0022",
-    "Double-Trouble Trap: Double-trouble Trap has no occurrence 2",
-    "Double-Trouble Trap: Double-trouble Trap has no occurrence 3",
-    "Mystery Magic: Mystery Magic has no occurrence 2",
     "Ultimate Embrace: no cast named like \u0022Ultimate Embrace\u0022",
-    "Towers I: no cast named like \u0022Towers I\u0022",
-    "Wings of Destruction: no cast named like \u0022Wings of Destruction\u0022",
-    "Bowels of Agony (Chaos): no cast named like \u0022Bowels of Agony (Chaos)\u0022",
-    "Stray Flames/Tsunami: no cast named like \u0022Stray Flames/Tsunami\u0022",
-    "Black Holes II (5th Tether Set): no cast named like \u0022Black Holes II (5th Tether Set)\u0022",
-    "Black Holes III (6th Tether Set): no cast named like \u0022Black Holes III (6th Tether Set)\u0022",
-    "Black Holes IV (10th Tether Set): no cast named like \u0022Black Holes IV (10th Tether Set)\u0022",
-    "Shocking Impact/Shockwave: Shocking Impact has no occurrence 2",
-    "Black Holes II (5th Tether Set): Black Hole has no occurrence 2",
-    "Black Holes III (6th Tether Set): Black Hole has no occurrence 3",
-    "Shocking Impact/Shockwave: Shocking Impact has no occurrence 3",
-    "Black Holes IV (10th Tether Set): Black Hole has no occurrence 4",
     "Autos: no cast named like \u0022Autos\u0022",
     "Ultima Upsurge: Ultima Upsurge has no occurrence 2",
     "Ultima Repeater: no cast named like \u0022Ultima Repeater\u0022",
