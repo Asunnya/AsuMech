@@ -78,6 +78,33 @@ public class ScenarioPickerTests
     }
 
     [Test]
+    public void TheWaymarksComeBackInTheNextSession()
+    {
+        var picks = new PickMemory();
+        var saves = 0;
+        var first = new ScenarioPicker(null, picks, () => saves++);
+        first.Select(MultiWaymark);
+        first.SelectWaymark(1);
+        Assert.That(saves, Is.EqualTo(1));
+
+        var next = new ScenarioPicker(null, System.Text.Json.JsonSerializer.Deserialize<PickMemory>(System.Text.Json.JsonSerializer.Serialize(picks)));
+        next.Select(MultiWaymark);
+        Assert.That(next.Waymark, Is.EqualTo(1));
+    }
+
+    [TestCase(7, 1)]
+    [TestCase(-1, 0)]
+    public void SavedWaymarksAreFoundByNameWhenTheListChanges(int savedIndex, int expected)
+    {
+        var zone = MultiWaymark.Phase.Zone;
+        var picks = new PickMemory();
+        picks.Waymarks[zone.Name] = new WaymarkPick(savedIndex, expected > 0 ? zone.WaymarkPresets[expected].Name : "a preset that was removed");
+        var picker = new ScenarioPicker(null, picks);
+        picker.Select(MultiWaymark);
+        Assert.That(picker.Waymark, Is.EqualTo(expected));
+    }
+
+    [Test]
     public void SessionDropsTheRoleAndGuestDropsTheStratUntilItEnds()
     {
         var picker = new ScenarioPicker();

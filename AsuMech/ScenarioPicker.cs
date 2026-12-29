@@ -15,7 +15,6 @@ public sealed class ScenarioPicker
     private readonly Action<IScenario>? remember;
     private readonly PickMemory picks;
     private readonly Action? savePicks;
-    private readonly Dictionary<IZone, int> waymarkMemory = new();
     private bool roleLocked;
     private bool guest;
 
@@ -52,14 +51,9 @@ public sealed class ScenarioPicker
 
     public void Select(IScenario scenario, bool persist = true)
     {
-        if (Scenario is { } previous)
-            waymarkMemory[previous.Phase.Zone] = Waymark;
-
         Scenario = scenario;
         Solo = false;
-        Waymark = waymarkMemory.GetValueOrDefault(scenario.Phase.Zone);
-        if (Waymark < 0 || Waymark >= ZoneWaymarks.For(scenario.Phase.Zone).Count)
-            Waymark = 0;
+        Waymark = RecallWaymark(scenario.Phase.Zone);
         RecallStrat();
 
         if (persist) remember?.Invoke(scenario);
@@ -158,9 +152,23 @@ public sealed class ScenarioPicker
 
     public void SelectWaymark(int index)
     {
-        if (Scenario is null || index < 0 || index >= ZoneWaymarks.For(Scenario.Phase.Zone).Count) return;
+        if (Scenario is null) return;
+        var zone = Scenario.Phase.Zone;
+        var presets = ZoneWaymarks.For(zone);
+        if (index < 0 || index >= presets.Count) return;
         Waymark = index;
-        waymarkMemory[Scenario.Phase.Zone] = index;
+        picks.Waymarks[zone.Name] = new WaymarkPick(index, presets[index].Name);
+        savePicks?.Invoke();
+    }
+
+    private int RecallWaymark(IZone zone)
+    {
+        if (picks.Waymarks.GetValueOrDefault(zone.Name) is not { } pick) return 0;
+        var presets = ZoneWaymarks.For(zone);
+        if (pick.Index >= 0 && pick.Index < presets.Count && presets[pick.Index].Name == pick.Name) return pick.Index;
+        for (var i = 0; i < presets.Count; i++)
+            if (presets[i].Name == pick.Name) return i;
+        return 0;
     }
 
     public static IReadOnlyList<string> StratGroups(IScenario scenario)
