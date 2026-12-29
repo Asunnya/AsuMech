@@ -1,3 +1,5 @@
+using System.Collections.Generic;
+using AsuMech.Core.Game.Party;
 using System.Linq;
 using System.Numerics;
 using AsuMech.Core.SimObjects;
@@ -144,5 +146,32 @@ public class UltimateAnnihilationScenarioTests
         });
         Assert.That(run.Deaths, Is.Empty);
         Assert.That(sides, Has.Count.EqualTo(2).And.All.LessThan(-4f));
+    }
+
+    [TestCase(0, 2, OffTank)]
+    [TestCase(1, 3, MainTank)]
+    public void TheFirstTwoOrbsAreSoakedByTheStratsNumberAndTheLastTwoByOneTank(int strat, int firstSoakers, PartyRole lastSoaker)
+    {
+        foreach (var seed in Enumerable.Range(0, 10))
+        {
+            var soakers = new List<PartyRole[]>();
+            var unpopped = 0;
+            var run = ScenarioRun.Execute(typeof(UltimateAnnihilationScenario), strat, seed, new ScenarioRunOptions
+            {
+                StopAt = 45f,
+                Probe = probe =>
+                {
+                    var now = ((UltimateAnnihilationScenario)probe.Game.ActiveScenario!).LastState!.UnpoppedOrbs;
+                    // The soaking tank is already waiting on the last one: it pops the frame it appears.
+                    if (now < unpopped || probe.Crossed(39f))
+                        soakers.Add(probe.World.Party.ActiveMembers().Where(m => Vector3.Distance(m.Position, new Vector3(2f, 0f, -4f)) <= 6f)
+                            .Select(m => ((ISimPartyMember)m).Role).Order().ToArray());
+                    unpopped = now;
+                },
+            });
+            Assert.That(run.Deaths, Is.Empty);
+            var together = new[] { MainTank, OffTank, MeleeDpsA }.Take(firstSoakers).Order().ToArray();
+            Assert.That(soakers, Is.EqualTo(new[] { together, together, [lastSoaker], [lastSoaker] }), $"seed {seed}");
+        }
     }
 }

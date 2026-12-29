@@ -8,9 +8,12 @@ using static AsuMech.Scenarios.Uwu.UwuConstants;
 
 namespace AsuMech.Scenarios.Uwu.UltimateSuppression;
 
-public class UltimateSuppressionAi : IScenarioAi<UltimateSuppressionState>
+public class UltimateSuppressionAi(bool lpdu = false) : IScenarioAi<UltimateSuppressionState>
 {
-    public string Name => "NAUR";
+    public static UltimateSuppressionAi Lpdu => new(lpdu: true);
+
+    public string Name => lpdu ? "EU · LPDU" : "NAUR";
+    public string Group => lpdu ? "EU" : "NA";
 
     private static readonly Placement West = new(new(-18.5f, 0, 0), Geometry.LookAtCenterRotation[DirectionEnum.W]);
     private UltimateSuppressionState state = null!;

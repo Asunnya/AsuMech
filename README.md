@@ -185,6 +185,7 @@ All using default NA pf strats unless noted otherwise:
     - P3 Alexander Prime
     - P4 Perfect Alexander
 - The Weapon's Refrain (Ultimate)
+    - EU · LPDU strats for every part _by [Venti](https://github.com/taningereksizisler)_; Predation, Suppression and Primal Roulette run the same way as the default strat
     - P1 Garuda _by [Asunnya](https://github.com/Asunnya)_
     - P2 Ifrit _by [Asunnya](https://github.com/Asunnya)_
     - P3 Titan _by [Asunnya](https://github.com/Asunnya)_

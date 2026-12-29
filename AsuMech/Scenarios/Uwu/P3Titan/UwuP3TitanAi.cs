@@ -10,9 +10,12 @@ using AsuMech.Core.SimObjects;
 
 namespace AsuMech.Scenarios.Uwu.P3Titan;
 
-public sealed class UwuP3TitanAi : IScenarioAi<UwuP3TitanState>
+public sealed class UwuP3TitanAi(bool lpdu = false) : IScenarioAi<UwuP3TitanState>
 {
-    public string Name => "Zeal / The Balance";
+    public static UwuP3TitanAi Lpdu => new(lpdu: true);
+
+    public string Name => lpdu ? "EU · LPDU" : "Zeal / The Balance";
+    string IScenarioAi.Group => lpdu ? "EU" : "NA";
 
     private const float RunSpeed = 6f;
     private const float FastestRun = 6.5f;
@@ -31,6 +34,14 @@ public sealed class UwuP3TitanAi : IScenarioAi<UwuP3TitanState>
     private const float StackedMargin = 0.3f;
     private const float StackedSpread = 0.1f;
     private const float WedgeRunMargin = 0.3f;
+
+    private const float MerryGoRoundRadius = 10.2f;
+    private const float OneStep = 45f;
+    private const float LeastStep = 15f;
+    private const float MostSteps = 100f;
+
+    private static readonly PartyRole[] TitansSide = [PartyRole.MainTank, PartyRole.OffTank, PartyRole.MeleeDpsA, PartyRole.MeleeDpsB];
+    private static readonly PartyRole[] AcrossFromTitan = [PartyRole.RegenHealer, PartyRole.ShieldHealer, PartyRole.PhysRangedDps, PartyRole.CasterDps];
 
     private static readonly Vector2 TitansLeftSide = new(12f, -5.8f);
     private static readonly Vector2 TitansRightSide = new(12f, 5.8f);
@@ -89,11 +100,78 @@ public sealed class UwuP3TitanAi : IScenarioAi<UwuP3TitanState>
         PlanEvery(ai, 104.9f, 109.4f, _ => []);
         ai.Move(109.5f, PartyInFrontHolderBehindTitan, jitter: 0f);
         ai.Move(116.0f, OffTankBehindTitanForTheBuster, jitter: 0f);
-        ai.Move(126.0f, PartyBehindTitanRangedInFront, jitter: 0f);
-        PlanEvery(ai, 128.3f, 141.0f, _ => [], holderJoinsTheGroup: true);
+        if (lpdu) MerryGoRound(ai);
+        else
+        {
+            ai.Move(126.0f, PartyBehindTitanRangedInFront, jitter: 0f);
+            PlanEvery(ai, 128.3f, 141.0f, _ => [], holderJoinsTheGroup: true);
+        }
         PlanEvery(ai, 141.0f, 147.9f, _ => [(int)PartyRole.MainTank]);
         ai.Move(141.0f, () => state.LivePlan.Decide(141.0f, () => TankOppositeTheParty(PartyRole.MainTank)));
         ai.Move(148.1f, () => Group(Vector2.Zero));
+    }
+
+    private void MerryGoRound(AiManager ai)
+    {
+        ai.Move(126.0f, () => HalvesAt(0f), jitter: 0f);
+        ai.Move(128.3f, () => HalvesAt(OneStep), jitter: 0f);
+        ai.Move(131.3f, () => HalvesAt(0f), jitter: 0f);
+        for (var t = 134.5f; t < 141.0f; t += PlanStep)
+        {
+            var at = t;
+            ai.Move(at, () => state.LivePlan.Decide(at, () => HalvesDodgeRightAgain(at)), jitter: 0f);
+        }
+    }
+
+    private IAiMove HalvesAt(float degreesRightOfTitan)
+    {
+        groupTarget = null;
+        var spots = new Vector2?[8];
+        SendHalf(spots, TitansSide, OnTheMerryGoRound(degreesRightOfTitan));
+        SendHalf(spots, AcrossFromTitan, OnTheMerryGoRound(degreesRightOfTitan + 180f));
+        return AiMove.Create(spots).NaturalOrder();
+    }
+
+    private Vector2 OnTheMerryGoRound(float degreesRightOfTitan) =>
+        Flat(UwuP3TitanState.AtBearing(state.SecondJumpBearing - degreesRightOfTitan, MerryGoRoundRadius));
+
+    private static void SendHalf(Vector2?[] spots, PartyRole[] half, Vector2 anchor)
+    {
+        foreach (var role in half) spots[(int)role] = anchor + SpreadOffset((int)role, StackedSpread);
+    }
+
+    private IAiMove HalvesDodgeRightAgain(float now)
+    {
+        var spots = new Vector2?[8];
+        HalfDodgesRight(spots, TitansSide, 0f, now);
+        HalfDodgesRight(spots, AcrossFromTitan, 180f, now);
+        return AiMove.Create(spots).NaturalOrder();
+    }
+
+    private void HalfDodgesRight(Vector2?[] spots, PartyRole[] half, float startedAt, float now)
+    {
+        var members = half.Select(role => world.Party.Get(role)).OfType<SimCharacter>().Where(m => m.IsAlive()).ToList();
+        if (members.Count == 0) return;
+        var from = CentreOfTheBots(members);
+        var all = state.Hazards.Where(h => h.At > now).OrderBy(h => h.At).ToList();
+        var secondLandslideLater = all.Where(h => !h.IsLane || h.At < now + TooCloseToPutOff).ToList();
+        bool ToTheRight(Vector2 spot) => DegreesRightOf(startedAt, spot) is >= LeastStep and <= MostSteps;
+        SendHalf(spots, half,
+            ClearSpot(all, ToTheRight) ?? ClearSpot(secondLandslideLater, ToTheRight) ?? ClearSpot(all) ?? ClearSpot(Imminent(all, now)) ?? from);
+
+        Vector2? ClearSpot(List<UwuP3TitanState.Hazard> hazards, Func<Vector2, bool>? allowed = null) =>
+            NearestClearSpotTowards(OnTheMerryGoRound(startedAt + OneStep), from, now, hazards, allowed);
+    }
+
+    private float DegreesRightOf(float startedAt, Vector2 spot) =>
+        MathF.IEEERemainder(state.SecondJumpBearing - startedAt - UwuP3TitanState.BearingOf(spot), 360f);
+
+    private static Vector2? NearestClearSpotTowards(Vector2 towards, Vector2 from, float now, List<UwuP3TitanState.Hazard> hazards, Func<Vector2, bool>? allowed)
+    {
+        var reach = ArenaRadiusAt(now) - 1f - StackedSpread;
+        return new[] { Margin, StackedMargin }
+            .Select(margin => NearestClearSpot(from, now, hazards, margin, margin, reach, towards: towards, allowed: allowed))
+            .FirstOrDefault(spot => spot != null);
     }
 
     private IAiMove PartyInFrontHolderBehindTitan()
@@ -461,7 +539,7 @@ public sealed class UwuP3TitanAi : IScenarioAi<UwuP3TitanState>
     }
 
     private static Vector2? NearestClearSpot(Vector2 from, float now, List<UwuP3TitanState.Hazard> hazards, float margin, float laneMargin, float reach,
-        float slowest = RunSpeed)
+        float slowest = RunSpeed, Vector2? towards = null, Func<Vector2, bool>? allowed = null)
     {
         Vector2? best = null;
         var bestDistance = float.MaxValue;
@@ -469,8 +547,8 @@ public sealed class UwuP3TitanAi : IScenarioAi<UwuP3TitanState>
             for (var z = -reach; z <= reach; z += SearchStep)
             {
                 var spot = new Vector2(x, z);
-                if (spot.Length() > reach) continue;
-                var distance = Vector2.Distance(from, spot);
+                if (spot.Length() > reach || allowed?.Invoke(spot) == false) continue;
+                var distance = Vector2.Distance(towards ?? from, spot);
                 if (distance >= bestDistance || !ClearOfHazardsOnTheWay(from, spot, now, hazards, margin, laneMargin, slowest: slowest)) continue;
                 best = spot;
                 bestDistance = distance;

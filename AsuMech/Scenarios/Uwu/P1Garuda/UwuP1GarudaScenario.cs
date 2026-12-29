@@ -21,7 +21,7 @@ public sealed class UwuP1GarudaScenario : IMultiplayerReplayable
     public IPhase Phase => UwuZone.Garuda;
     public bool SupportsMultiplayer => true;
 
-    public IReadOnlyList<IScenarioAi> AiStrats => [new UwuP1GarudaAi()];
+    public IReadOnlyList<IScenarioAi> AiStrats => [new UwuP1GarudaAi(), UwuP1GarudaAi.Lpdu];
     public void DrawSettings() => settingsWindow.Draw();
     public object SettingsOverrides => settingsWindow.Overrides;
 
@@ -46,7 +46,6 @@ public sealed class UwuP1GarudaScenario : IMultiplayerReplayable
     private const int ChargesToWake = 4;
     private const uint SatinPlumeMaxHp = 35827;
     private const float SatinPlumeWalkSpeed = 7f;
-    private static readonly Vector3 FirstPlumesGather = new(-7f, 0f, 3f);
     private static readonly Vector3 SecondPlumesGather = new(0f, 0f, 3.5f);
 
     private SimWorld world = null!;
@@ -106,7 +105,7 @@ public sealed class UwuP1GarudaScenario : IMultiplayerReplayable
         world.Events.Add(5.29f, () => CastSelf(garuda, ActionId.Slipstream, 2.2f));
         world.Events.Add(7.78f, () => ResolveCone(garuda, ActionId.Slipstream, garuda?.Rotation ?? MathF.PI, 2.1f));
         world.Events.Add(10.32f, () => ResolveMistralSong(garuda, ActionId.MistralSongBoss, Get(state.MistralSongTarget), GreatWhirlwindSpot.Boss, GarudaSongDamage));
-        world.Events.Add(12.60f, () => garuda?.MoveTo(new Vector3(-6.3f, 0f, -0.5f), 8f, MathF.PI));
+        world.Events.Add(12.60f, () => garuda?.MoveTo(state.GarudaFirstPlumesSpot, 8f, MathF.PI));
         world.Events.Add(13.44f, () => CastGreatWhirlwind(GreatWhirlwindSpot.Boss));
         world.Events.Add(16.43f, () => ResolveGreatWhirlwind(GreatWhirlwindSpot.Boss));
 
@@ -115,7 +114,7 @@ public sealed class UwuP1GarudaScenario : IMultiplayerReplayable
         world.Events.Add(20.52f, FixateSpinyOnOffTank);
         world.Events.Add(20.61f, () => CastSelf(garuda, ActionId.Slipstream, 2.2f));
         world.Events.Add(22.57f, () => ResolveGreatWhirlwind(GreatWhirlwindSpot.Boss));
-        world.Events.Add(23.10f, () => SatinPlumesWalkTo(FirstPlumesGather));
+        world.Events.Add(23.10f, () => SatinPlumesWalkTo(state.FirstPlumesGather));
         world.Events.Add(24.50f, () => SatinPlumesGathered(24.50f, [33.9f, 35.0f, 35.8f, 37.5f]));
         world.Events.Add(23.11f, () => ResolveCone(garuda, ActionId.Slipstream, garuda?.Rotation ?? MathF.PI, 2.1f));
         world.Events.Add(25.73f, () => CastGreatWhirlwind(GreatWhirlwindSpot.Boss));

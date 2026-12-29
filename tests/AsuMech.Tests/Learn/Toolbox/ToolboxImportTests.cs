@@ -65,7 +65,7 @@ public class ToolboxImportTests
     {
         var (plan, report) = ToolboxImport.Convert(Fixture, "x", Naur);
         var dump = RecordGaruda(seed: 1, stopAt: 12f);
-        var lesson = LessonLoader.All.Single(l => l.Scenario == nameof(UwuP1GarudaScenario));
+        var lesson = LessonLoader.All.Single(l => l is { Scenario: nameof(UwuP1GarudaScenario), Strat: "Zeal / The Balance" });
         var refined = ToolboxImport.RefineRoleMap(plan, dump, report.RoleMap, out _);
         var alignment = ToolboxImport.Align(plan, lesson, dump, refined);
         Assert.That(alignment.Select(a => a.StepId), Is.EqualTo(new[] { "UwuP1GarudaAi@0.5", "UwuP1GarudaAi@0.5", "UwuP1GarudaAi@5.4" }));
@@ -75,7 +75,7 @@ public class ToolboxImportTests
     [Test]
     public void TheEmbeddedPlanMatchesTheGarudaLessonsToolboxBlock()
     {
-        var lesson = LessonLoader.All.Single(l => l.Scenario == nameof(UwuP1GarudaScenario));
+        var lesson = LessonLoader.All.Single(l => l is { Scenario: nameof(UwuP1GarudaScenario), Strat: "Zeal / The Balance" });
         Assert.That(lesson.Toolbox, Is.Not.Null);
         var plan = ToolboxPlans.Load(lesson.Toolbox!.PlanId);
         Assert.That(plan, Is.Not.Null);

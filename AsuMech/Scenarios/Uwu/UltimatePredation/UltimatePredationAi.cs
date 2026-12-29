@@ -10,9 +10,12 @@ using static AsuMech.Scenarios.Uwu.UwuConstants;
 
 namespace AsuMech.Scenarios.Uwu.UltimatePredation;
 
-public class UltimatePredationAi : IScenarioAi<UltimatePredationState>
+public class UltimatePredationAi(bool lpdu = false) : IScenarioAi<UltimatePredationState>
 {
-    public string Name => "NAUR";
+    public static UltimatePredationAi Lpdu => new(lpdu: true);
+
+    public string Name => lpdu ? "EU · LPDU" : "NAUR";
+    public string Group => lpdu ? "EU" : "NA";
 
     private UltimatePredationState state = null!;
 

@@ -16,7 +16,7 @@
       "key": {
         "cls": "UltimateAnnihilationAi",
         "time": 4,
-        "line": 66
+        "line": 71
       },
       "title": "Stack on Ultima's south-west side",
       "cue": "Ultimate Annihilation cast",
@@ -28,7 +28,7 @@
       "key": {
         "cls": "UltimateAnnihilationAi",
         "time": 15,
-        "line": 67
+        "line": 72
       },
       "title": "First Weight: step east",
       "cue": "Weight of the Land",
@@ -40,7 +40,7 @@
       "key": {
         "cls": "UltimateAnnihilationAi",
         "time": 17.6,
-        "line": 68
+        "line": 73
       },
       "title": "Second Weight: step back west",
       "cue": "Second Weight puddles, a tether and a stack marker",
@@ -52,7 +52,7 @@
       "key": {
         "cls": "UltimateAnnihilationAi",
         "time": 20.6,
-        "line": 69
+        "line": 74
       },
       "title": "Leave the orb and split up",
       "cue": "The Flaming Crush hits and an orb appears where you stood",
@@ -81,7 +81,7 @@
       "key": {
         "cls": "UltimateAnnihilationAi",
         "time": 23,
-        "line": 71
+        "line": 76
       },
       "title": "Tether player comes back round the west",
       "cue": "The Mesohigh hits",
@@ -93,7 +93,7 @@
       "key": {
         "cls": "UltimateAnnihilationAi",
         "time": 24.5,
-        "line": 74
+        "line": 79
       },
       "title": "Searing Wind: go far south",
       "cue": "Searing Wind on you",
@@ -105,7 +105,7 @@
       "key": {
         "cls": "UltimateAnnihilationAi",
         "time": 24.5,
-        "line": 75
+        "line": 80
       },
       "title": "No Searing Wind: go north",
       "cue": "Searing Wind goes to the other healer",
@@ -117,7 +117,7 @@
       "key": {
         "cls": "UltimateAnnihilationAi",
         "time": 25.65,
-        "line": 76
+        "line": 81
       },
       "title": "Party to the north edge",
       "cue": "Garuda jumps away",
@@ -140,7 +140,7 @@
       "key": {
         "cls": "UltimateAnnihilationAi",
         "time": 26,
-        "line": 78
+        "line": 83
       },
       "title": "Tanks dodge Feather Rain",
       "cue": "Puddles under you",
@@ -152,7 +152,7 @@
       "key": {
         "cls": "UltimateAnnihilationAi",
         "time": 27.3,
-        "line": 79
+        "line": 84
       },
       "title": "Tanks soak the second orb",
       "cue": "The second orb appears",
@@ -175,7 +175,7 @@
       "key": {
         "cls": "UltimateAnnihilationAi",
         "time": 28.8,
-        "line": 80
+        "line": 85
       },
       "title": "Tanks join the north edge",
       "cue": "The second orb is soaked",
@@ -187,7 +187,7 @@
       "key": {
         "cls": "UltimateAnnihilationAi",
         "time": 29.2,
-        "line": 81
+        "line": 86
       },
       "title": "Physical ranged joins the north edge",
       "cue": "The second orb is soaked",
@@ -199,7 +199,7 @@
       "key": {
         "cls": "UltimateAnnihilationAi",
         "time": 31.8,
-        "line": 82
+        "line": 87
       },
       "title": "Move into the first Landslide's lane",
       "cue": "The first Landslide hits",
@@ -219,7 +219,7 @@
       "key": {
         "cls": "UltimateAnnihilationAi",
         "time": 32.2,
-        "line": 83
+        "line": 88
       },
       "title": "Searing Wind: between Titan's lines",
       "cue": "The first Landslide hits",
@@ -231,7 +231,7 @@
       "key": {
         "cls": "UltimateAnnihilationAi",
         "time": 35.3,
-        "line": 84
+        "line": 89
       },
       "title": "Stack west of Ultima",
       "cue": "The dashes hit and Garuda casts Eye of the Storm",
@@ -248,7 +248,7 @@
       "key": {
         "cls": "UltimateAnnihilationAi",
         "time": 40.3,
-        "line": 85
+        "line": 90
       },
       "title": "Main tank steps off the stack",
       "cue": "Tank Purge cast",
@@ -260,7 +260,7 @@
       "key": {
         "cls": "UltimateAnnihilationAi",
         "time": 43.02,
-        "line": 86
+        "line": 91
       },
       "title": "Move for the second Feather Rain",
       "cue": "Garuda jumps away",
@@ -280,7 +280,7 @@
       "key": {
         "cls": "UltimateAnnihilationAi",
         "time": 43.4,
-        "line": 88
+        "line": 93
       },
       "title": "Dodge the puddles",
       "cue": "Puddles under you",
@@ -292,7 +292,7 @@
       "key": {
         "cls": "UltimateAnnihilationAi",
         "time": 46,
-        "line": 89
+        "line": 94
       },
       "title": "Stack north-west for Eye of the Storm",
       "cue": "Ultima returns to the centre",
@@ -312,7 +312,7 @@
       "key": {
         "cls": "UltimateAnnihilationAi",
         "time": 54.6,
-        "line": 90
+        "line": 95
       },
       "title": "Searing Wind healer rejoins",
       "cue": "Your last Searing Wind goes off",
@@ -324,7 +324,7 @@
       "key": {
         "cls": "UltimateAnnihilationAi",
         "time": 66.4,
-        "line": 92
+        "line": 97
       },
       "title": "Move out after Eye of the Storm",
       "cue": "Radiant Plumes in the centre",
@@ -344,7 +344,7 @@
       "key": {
         "cls": "UltimateAnnihilationAi",
         "time": 69.4,
-        "line": 93
+        "line": 98
       },
       "title": "Party west of the Diffractive Laser",
       "cue": "The Radiant Plumes go off",

@@ -26,7 +26,7 @@ public sealed class UwuP2IfritScenario : IMultiplayerReplayable
     public void DrawPerPlayerSettings() => settingsWindow.DrawPerPlayer();
     public IReadOnlyList<string> SettingsConflicts => settingsWindow.Overrides.Validate().Problems;
 
-    public IReadOnlyList<IScenarioAi> AiStrats => [new UwuP2IfritAi()];
+    public IReadOnlyList<IScenarioAi> AiStrats => [new UwuP2IfritAi(), UwuP2IfritAi.Lpdu];
 
     private const int FlamingCrushMinStack = 5;
     private const float IncinerateHalfAngle = MathF.PI / 3f;
@@ -58,6 +58,7 @@ public sealed class UwuP2IfritScenario : IMultiplayerReplayable
     private readonly SimEnemy?[] eruptionCasters = new SimEnemy?[4];
     private readonly Vector3?[] eruptionSpots = new Vector3?[4];
     private IReadOnlyList<SimCharacter> eruptionBaits = [];
+    private PartyRole enmity = PartyRole.MainTank;
     private readonly Dictionary<float, SimEnemy?> dashClones = [];
     private readonly SimEnemy?[] crossCasters = new SimEnemy?[2];
 
@@ -79,6 +80,7 @@ public sealed class UwuP2IfritScenario : IMultiplayerReplayable
         Array.Clear(crossCasters);
         eruptionBaits = [];
         ifritTanked = false;
+        enmity = PartyRole.MainTank;
         followTankAfterMove = false;
 
         if (selectedAi is { } idx && idx < AiStrats.Count)
@@ -226,25 +228,38 @@ public sealed class UwuP2IfritScenario : IMultiplayerReplayable
         world.Events.Add(168.00f, DespawnAll);
     }
 
-    // After a scripted drag Ifrit goes back to the MT.
+    // After a scripted drag Ifrit goes back to his tank.
     public void Tick(float delta, float elapsed)
     {
         var timeline = world.Events.Elapsed;
         if (timeline >= NailDrainFrom && timeline < NailDrainTo) DrainNails(timeline);
         if (!followTankAfterMove || ifrit is not { IsMoving: false } boss) return;
         followTankAfterMove = false;
-        if (ifritTanked) boss.Follow(Get(PartyRole.MainTank));
+        if (ifritTanked) boss.Follow(Tank());
     }
 
     private void TankIfrit(bool tanked)
     {
         ifritTanked = tanked;
         ifrit?.SetTargetable(tanked);
-        if (tanked) ifrit?.Follow(Get(PartyRole.MainTank));
+        if (tanked) ifrit?.Follow(Tank());
         else ifrit?.Follow();
     }
 
     private SimCharacter? Get(PartyRole role) => party.Get(role);
+
+    private SimCharacter? Tank()
+    {
+        if (Get(enmity) is { } holder && holder.IsAlive()) return holder;
+        return Get(enmity == PartyRole.MainTank ? PartyRole.OffTank : PartyRole.MainTank);
+    }
+
+    private void TakeEnmity(SimCharacter by)
+    {
+        if (by is not ISimPartyMember { Role: PartyRole.MainTank or PartyRole.OffTank } tank) return;
+        enmity = tank.Role;
+        if (ifritTanked && !followTankAfterMove) ifrit?.Follow(by);
+    }
 
     private SimEnemy? SpawnEnemy(uint baseId, uint nameId, Placement placement, bool targetable, bool visible, EnemyListMode enemyList) =>
         world.SpawnEnemy(new EnemySpawnConfig(
@@ -267,6 +282,7 @@ public sealed class UwuP2IfritScenario : IMultiplayerReplayable
     {
         var edge = EdgeSpot(state.OpenerBearing);
         ifrit = SpawnEnemy(BNpcBaseId.Ifrit, BNpcNameId.Ifrit, new Placement(edge, FacingCentre(edge)), false, false, EnemyListMode.Always);
+        if (ifrit != null) ifrit.Provoked += TakeEnmity;
         for (var i = 0; i < eruptionCasters.Length; i++) eruptionCasters[i] = SpawnHelper(Vector3.Zero);
     }
 
@@ -299,9 +315,9 @@ public sealed class UwuP2IfritScenario : IMultiplayerReplayable
     private void MoveIfrit(Vector3 to)
     {
         if (ifrit == null) return;
-        var mainTank = Get(PartyRole.MainTank);
+        var tank = Tank();
         ifrit.Follow();
-        ifrit.MoveTo(to, 4f, mainTank == null ? null : Facing(to, mainTank.Position));
+        ifrit.MoveTo(to, 4f, tank == null ? null : Facing(to, tank.Position));
         followTankAfterMove = true;
     }
 
@@ -350,10 +366,10 @@ public sealed class UwuP2IfritScenario : IMultiplayerReplayable
 
     private void Incinerate()
     {
-        if (ifrit == null || Get(PartyRole.MainTank) is not { } mainTank) return;
-        var rotation = Facing(ifrit.Position, mainTank.Position);
+        if (ifrit == null || Tank() is not { } target) return;
+        var rotation = Facing(ifrit.Position, target.Position);
         ifrit.SetPosition(new Placement(ifrit.Position, rotation));
-        PlayEffect(ifrit, ActionId.Incinerate, 1.1f, rotation, mainTank.GameObjectId);
+        PlayEffect(ifrit, ActionId.Incinerate, 1.1f, rotation, target.GameObjectId);
         var hits = damage.Resolve(ifrit, ActionId.Incinerate, [DamageType.TankBuster], [(StatusId.FireResistanceDownII, 5f)],
             size: IncinerateHalfAngle, extraRange: ifrit.HitboxRadius);
         foreach (var tank in hits.Where(h => h.IsAlive()))

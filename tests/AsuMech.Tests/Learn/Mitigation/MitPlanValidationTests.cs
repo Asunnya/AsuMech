@@ -83,4 +83,33 @@ public class MitPlanValidationTests
         foreach (var (column, job) in new[] { ("MT", "WAR"), ("OT", "PLD"), ("Scholar", "SCH"), ("Sage", "SGE"), ("White Mage", "WHM"), ("Astrologian", "AST"), ("Melee 1", "NIN"), ("Caster", "RDM") })
             Assert.That(MitPlanResolver.Resolve(plan.Scenarios["UwuP1GarudaScenario"], timeline, column, job), Is.Not.Empty, column);
     }
+
+    // The LPDU sheets: a Reprisal, Feint, Addle or Dismantle on a raidwide costs limit break gauge.
+    [TestCase("UwuP1GarudaScenario", "aerial-blast")]
+    [TestCase("UwuP2IfritScenario", "hellfire-1")]
+    [TestCase("UwuP2IfritScenario", "hellfire-2")]
+    [TestCase("UwuP3TitanScenario", "earthen-fury")]
+    [TestCase("UltimateAnnihilationScenario", "tank-purge")]
+    [TestCase("UltimateSuppressionScenario", "tank-purge")]
+    [TestCase("PrimalRouletteScenario", "tank-purge")]
+    public void TheLpduPlanKeepsTargetedMitigationOffTheRaidwides(string scenarioType, string mechanic)
+    {
+        var columns = MitTimelines.LoadPlan("uwu-lpdu")!.Scenarios[scenarioType].Mechanics.Single(m => m.Id == mechanic).Columns;
+        foreach (var (column, action) in new[] { ("MT", "Reprisal"), ("OT", "Reprisal"), ("Melee 1", "Feint"), ("Melee 2", "Feint"), ("Phys Range", "Dismantle"), ("Caster", "Addle") })
+        {
+            Assert.That(columns[column].SelectMany(i => i.Forbid ?? []), Does.Contain(action), column);
+            Assert.That(columns[column].SelectMany(i => i.Accept ?? []), Does.Not.Contain(action), column);
+        }
+    }
+
+    [Test]
+    public void TheLpduPlanCoversEveryUwuPhaseForEveryHealerAndTank()
+    {
+        var plan = MitTimelines.LoadPlan("uwu-lpdu")!;
+        Assert.That(plan.Scenarios.Keys, Is.EquivalentTo(MitTimelines.LoadPlan("uwu-ethel-master")!.Scenarios.Keys));
+        Assert.That(plan.UnresolvedTexts(), Is.Empty);
+        foreach (var (scenarioType, scenario) in plan.Scenarios)
+        foreach (var (column, job) in new[] { ("MT", "GNB"), ("OT", "PLD"), ("Scholar", "SCH"), ("Sage", "SGE"), ("White Mage", "WHM"), ("Astrologian", "AST") })
+            Assert.That(MitPlanResolver.Resolve(scenario, MitTimelines.Load(scenarioType)!, column, job), Is.Not.Empty, $"{scenarioType} {column}");
+    }
 }

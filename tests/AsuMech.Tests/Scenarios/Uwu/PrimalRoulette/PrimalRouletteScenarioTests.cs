@@ -1,5 +1,6 @@
 using System.Linq;
 using System.Numerics;
+using AsuMech.Core.Game.Party;
 using AsuMech.Core.SimObjects;
 using AsuMech.Scenarios.Uwu.PrimalRoulette;
 using static AsuMech.Core.Game.Party.PartyRole;
@@ -66,5 +67,28 @@ public class PrimalRouletteScenarioTests
         });
         Assert.That(run.Deaths, Is.Empty);
         Assert.That(orbsLeft, Is.EqualTo(0));
+    }
+
+    // A player on the main tank presses their own.
+    [TestCase(0, MeleeDpsA, 0, 0)]
+    [TestCase(1, MeleeDpsA, 1, 0)]
+    [TestCase(1, MainTank, 1, 1)]
+    public void OnlyLpduHasALimitBreakForTheOrbsAndTheMainTankBotSpendsIt(int strat, PartyRole player, int barsAtTheBoom, int barsAtTheOrbs)
+    {
+        var atTheBoom = -1;
+        var atTheOrbs = -1;
+        var run = ScenarioRun.Execute(typeof(PrimalRouletteScenario), strat, 11, new ScenarioRunOptions
+        {
+            PlayerRole = player,
+            StopAt = 31f,
+            UserActionsEnabled = true,
+            Probe = probe =>
+            {
+                if (probe.Crossed(28.07f)) atTheBoom = probe.World.Party.LimitBreak.FilledBars;
+                if (probe.Crossed(30.06f)) atTheOrbs = probe.World.Party.LimitBreak.FilledBars;
+            },
+        });
+        Assert.That(run.Deaths, Is.Empty);
+        Assert.That((atTheBoom, atTheOrbs), Is.EqualTo((barsAtTheBoom, barsAtTheOrbs)));
     }
 }

@@ -1,4 +1,5 @@
 using System.Globalization;
+using AsuMech.Scenarios;
 using AsuMech.Scenarios.Uwu.PrimalRoulette;
 using NUnit.Framework;
 using static AsuMech.Scenarios.Uwu.UwuConstants;
@@ -40,6 +41,24 @@ public class UwuUltimaWholePhaseTests
         // part open until 13.9 s after it; Roulette can only start once it has ended.
         var tankPurge = trace.Last(Suppression, Cast(ActionId.TankPurge));
         Assert.That(trace.First(Roulette, Cast(ActionId.Ultima)) - tankPurge, Is.InRange(10.38f, 16.5f));
+    }
+
+    [Test]
+    public void EveryUwuPartOffersTheLpduStratOnce()
+    {
+        var parts = ScenarioCatalog.Create().Scenarios.Where(s => s.GetType().Namespace!.StartsWith("AsuMech.Scenarios.Uwu.") && s.AiStrats.Count > 0).ToList();
+        Assert.That(parts, Has.Count.EqualTo(8));
+        foreach (var part in parts)
+            Assert.That(part.AiStrats.Count(a => a is { Name: "EU · LPDU", Group: "EU" }), Is.EqualTo(1), part.Name);
+    }
+
+    [Test]
+    public void TheWholePhaseClearsOnLpdu([Range(0, 9)] int seed)
+    {
+        var trace = Execute(typeof(PrimalRouletteScenario), seed, strat: 1);
+        Assert.That(trace.Run.Passed, trace.Run.ToString());
+        Assert.That(trace.Run.Deaths, Is.Empty);
+        Assert.That(trace.Parts, Has.Count.EqualTo(4));
     }
 
     // The music restarts with each part at its own place on the track. Annihilation's long ending,

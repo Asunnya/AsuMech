@@ -1,0 +1,4090 @@
+{
+  "plan": "uwu-lpdu",
+  "source": {
+    "title": "UWU Mit - LPDU",
+    "url": "https://docs.google.com/spreadsheets/d/1DYusQzBo9zkZfYVRdSA0Xawoi4f9vYTsRgbiKbpN6ys",
+    "credits": [
+      "Zeph Xo",
+      "Maria Dalzer",
+      "Cewes Mizuwiwo"
+    ],
+    "importedAt": "2026-12-27"
+  },
+  "scenarios": {
+    "UwuP1GarudaScenario": {
+      "mechanics": [
+        {
+          "id": "slipstream",
+          "label": "Pull and Slipstream",
+          "anchor": {
+            "cast": "Slipstream",
+            "occurrence": 1
+          },
+          "columns": {
+            "OT": [
+              {
+                "accept": [
+                  "Rampart"
+                ],
+                "note": "At the pull",
+                "minCount": 1
+              },
+              {
+                "accept": [
+                  "Bulwark",
+                  "Thrill of Battle",
+                  "Dark Mind",
+                  "Camouflage"
+                ],
+                "minCount": 1
+              }
+            ],
+            "Scholar": [
+              {
+                "reminder": "Shield before the pull, then eat the fairy (Dissipation)",
+                "minCount": 1
+              }
+            ],
+            "Sage": [
+              {
+                "reminder": "Shield before the pull",
+                "minCount": 1
+              },
+              {
+                "accept": [
+                  "Kerachole"
+                ],
+                "note": "Fine after your DoT",
+                "minCount": 1
+              }
+            ],
+            "White Mage": [
+              {
+                "accept": [
+                  "Divine Benison"
+                ],
+                "target": "MT",
+                "note": "Before the pull",
+                "minCount": 1
+              },
+              {
+                "reminder": "Regen on a tank",
+                "minCount": 1
+              }
+            ],
+            "Astrologian": [
+              {
+                "accept": [
+                  "Earthly Star"
+                ],
+                "note": "Right after your DoT",
+                "minCount": 1
+              }
+            ]
+          }
+        },
+        {
+          "id": "satin-plumes-spiny",
+          "label": "Satin Plumes and Spiny",
+          "anchor": {
+            "cast": "Slipstream",
+            "occurrence": 2
+          },
+          "columns": {
+            "OT": [
+              {
+                "accept": [
+                  "Sentinel",
+                  "Guardian",
+                  "Vengeance",
+                  "Damnation",
+                  "Shadow Wall",
+                  "Shadowed Vigil",
+                  "Nebula",
+                  "Great Nebula"
+                ],
+                "note": "DRK can use Dark Mind on the plumes instead",
+                "minCount": 1
+              },
+              {
+                "accept": [
+                  "Sheltron",
+                  "Holy Sheltron",
+                  "Raw Intuition",
+                  "Bloodwhetting",
+                  "The Blackest Night",
+                  "Heart of Stone",
+                  "Heart of Corundum"
+                ],
+                "minCount": 1
+              }
+            ],
+            "Scholar": [
+              {
+                "accept": [
+                  "Excogitation"
+                ],
+                "target": "OT",
+                "minCount": 1
+              }
+            ],
+            "Sage": [
+              {
+                "accept": [
+                  "Haima"
+                ],
+                "target": "OT",
+                "minCount": 1
+              }
+            ],
+            "White Mage": [
+              {
+                "reminder": "Assize on the plumes, Tetragrammaton on the OT when low",
+                "minCount": 1
+              }
+            ],
+            "Astrologian": [
+              {
+                "reminder": "Essential Dignity on the tank who is low",
+                "minCount": 1
+              }
+            ]
+          }
+        },
+        {
+          "id": "downburst",
+          "label": "Downburst",
+          "anchor": {
+            "cast": "Downburst",
+            "occurrence": 1
+          },
+          "columns": {
+            "MT": [
+              {
+                "accept": [
+                  "Bulwark",
+                  "Thrill of Battle",
+                  "Dark Mind",
+                  "Camouflage"
+                ],
+                "note": "PLD uses everything here",
+                "minCount": 1
+              },
+              {
+                "accept": [
+                  "Sheltron",
+                  "Holy Sheltron",
+                  "Raw Intuition",
+                  "Bloodwhetting",
+                  "The Blackest Night",
+                  "Heart of Stone",
+                  "Heart of Corundum"
+                ],
+                "minCount": 1
+              }
+            ]
+          }
+        },
+        {
+          "id": "mistral-shriek",
+          "label": "Mistral Shriek",
+          "anchor": {
+            "cast": "Mistral Shriek",
+            "occurrence": 1
+          },
+          "columns": {
+            "OT": [
+              {
+                "reminder": "DRK: The Blackest Night on a healer",
+                "minCount": 1
+              }
+            ],
+            "Scholar": [
+              {
+                "accept": [
+                  "Succor",
+                  "Concitation",
+                  "Adloquium"
+                ],
+                "minCount": 1
+              },
+              {
+                "accept": [
+                  "Fey Illumination"
+                ],
+                "minCount": 1
+              }
+            ],
+            "Sage": [
+              {
+                "accept": [
+                  "Eukrasian Prognosis",
+                  "Eukrasian Prognosis II"
+                ],
+                "minCount": 1
+              },
+              {
+                "accept": [
+                  "Physis II"
+                ],
+                "when": "afterCastEnd",
+                "minCount": 1
+              }
+            ],
+            "White Mage": [
+              {
+                "reminder": "Group regen before it, Divine Benison on someone",
+                "minCount": 1
+              },
+              {
+                "accept": [
+                  "Asylum"
+                ],
+                "when": "afterCastEnd",
+                "minCount": 1
+              }
+            ],
+            "Astrologian": [
+              {
+                "reminder": "Group regen before it",
+                "minCount": 1
+              },
+              {
+                "accept": [
+                  "Celestial Opposition"
+                ],
+                "when": "afterCastEnd",
+                "minCount": 1
+              }
+            ],
+            "Phys Range": [
+              {
+                "accept": [
+                  "Dismantle"
+                ],
+                "minCount": 1
+              }
+            ]
+          }
+        },
+        {
+          "id": "friction-1",
+          "label": "Friction #1",
+          "anchor": {
+            "cast": "Friction",
+            "occurrence": 1
+          },
+          "columns": {
+            "MT": [
+              {
+                "accept": [
+                  "Divine Veil",
+                  "Shake It Off",
+                  "Heart of Light",
+                  "Dark Missionary"
+                ],
+                "note": "Shake It Off or Divine Veil has to be back for Vulcan Burst on Ifrit",
+                "minCount": 1
+              }
+            ],
+            "Scholar": [
+              {
+                "accept": [
+                  "Sacred Soil"
+                ],
+                "note": "On the castbar",
+                "minCount": 1
+              },
+              {
+                "accept": [
+                  "Deployment Tactics"
+                ],
+                "when": "afterCastEnd",
+                "minCount": 1
+              }
+            ],
+            "Sage": [
+              {
+                "accept": [
+                  "Kerachole"
+                ],
+                "note": "On the castbar",
+                "minCount": 1
+              },
+              {
+                "accept": [
+                  "Zoe"
+                ],
+                "when": "afterCastEnd",
+                "note": "With a shield",
+                "minCount": 1
+              }
+            ],
+            "White Mage": [
+              {
+                "accept": [
+                  "Plenary Indulgence"
+                ],
+                "minCount": 1
+              },
+              {
+                "reminder": "Refresh the group regen",
+                "minCount": 1
+              }
+            ],
+            "Astrologian": [
+              {
+                "accept": [
+                  "Collective Unconscious"
+                ],
+                "minCount": 1
+              },
+              {
+                "reminder": "Refresh the group regen",
+                "minCount": 1
+              }
+            ],
+            "Melee 1": [
+              {
+                "accept": [
+                  "Feint"
+                ],
+                "note": "At 50 to 75% of the cast",
+                "minCount": 1
+              }
+            ],
+            "Phys Range": [
+              {
+                "accept": [
+                  "Troubadour",
+                  "Tactician",
+                  "Shield Samba"
+                ],
+                "note": "At 50 to 75% of the cast",
+                "minCount": 1
+              }
+            ],
+            "Caster": [
+              {
+                "accept": [
+                  "Addle"
+                ],
+                "note": "At 50 to 75% of the cast",
+                "minCount": 1
+              }
+            ]
+          }
+        },
+        {
+          "id": "friction-2",
+          "label": "Friction #2",
+          "anchor": {
+            "cast": "Friction",
+            "occurrence": 2
+          },
+          "columns": {
+            "OT": [
+              {
+                "accept": [
+                  "Divine Veil",
+                  "Shake It Off",
+                  "Heart of Light",
+                  "Dark Missionary",
+                  "Passage of Arms"
+                ],
+                "note": "Shake It Off or Divine Veil before the melee cleanses",
+                "minCount": 1
+              }
+            ],
+            "Scholar": [
+              {
+                "reminder": "Succor and Indomitability when needed",
+                "minCount": 1
+              }
+            ],
+            "Sage": [
+              {
+                "reminder": "Ixochole and a shield when needed",
+                "minCount": 1
+              }
+            ],
+            "White Mage": [
+              {
+                "reminder": "Cure III",
+                "minCount": 1
+              }
+            ],
+            "Astrologian": [
+              {
+                "reminder": "Aspected Helios",
+                "minCount": 1
+              }
+            ],
+            "Melee 1": [
+              {
+                "reminder": "Bloodbath, Second Wind or a personal",
+                "minCount": 1
+              }
+            ],
+            "Melee 2": [
+              {
+                "reminder": "Bloodbath, Second Wind or a personal",
+                "minCount": 1
+              }
+            ]
+          }
+        },
+        {
+          "id": "aerial-blast",
+          "label": "Aerial Blast",
+          "anchor": {
+            "cast": "Aerial Blast",
+            "occurrence": 1
+          },
+          "columns": {
+            "MT": [
+              {
+                "forbid": [
+                  "Reprisal"
+                ],
+                "note": "Targeted mitigation on a raidwide costs limit break gauge",
+                "minCount": 1
+              }
+            ],
+            "OT": [
+              {
+                "forbid": [
+                  "Reprisal"
+                ],
+                "note": "Targeted mitigation on a raidwide costs limit break gauge",
+                "minCount": 1
+              }
+            ],
+            "Scholar": [
+              {
+                "accept": [
+                  "Succor",
+                  "Concitation",
+                  "Adloquium"
+                ],
+                "minCount": 1
+              }
+            ],
+            "Sage": [
+              {
+                "accept": [
+                  "Eukrasian Prognosis",
+                  "Eukrasian Prognosis II"
+                ],
+                "minCount": 1
+              }
+            ],
+            "White Mage": [
+              {
+                "reminder": "Top the party up, Divine Benison on the squishiest",
+                "minCount": 1
+              }
+            ],
+            "Astrologian": [
+              {
+                "reminder": "Top the party up",
+                "minCount": 1
+              }
+            ],
+            "Melee 1": [
+              {
+                "forbid": [
+                  "Feint"
+                ],
+                "note": "Targeted mitigation on a raidwide costs limit break gauge",
+                "minCount": 1
+              }
+            ],
+            "Melee 2": [
+              {
+                "forbid": [
+                  "Feint"
+                ],
+                "note": "Targeted mitigation on a raidwide costs limit break gauge",
+                "minCount": 1
+              }
+            ],
+            "Phys Range": [
+              {
+                "forbid": [
+                  "Dismantle"
+                ],
+                "note": "Targeted mitigation on a raidwide costs limit break gauge",
+                "minCount": 1
+              }
+            ],
+            "Caster": [
+              {
+                "forbid": [
+                  "Addle"
+                ],
+                "note": "Targeted mitigation on a raidwide costs limit break gauge",
+                "minCount": 1
+              }
+            ]
+          }
+        },
+        {
+          "id": "sister-songs",
+          "label": "Double Mistral Song",
+          "anchor": {
+            "cast": "Mistral Song",
+            "occurrence": 2
+          },
+          "columns": {
+            "MT": [
+              {
+                "accept": [
+                  "Rampart"
+                ],
+                "note": "PLD can use Hallowed Ground",
+                "minCount": 1
+              },
+              {
+                "accept": [
+                  "Sheltron",
+                  "Holy Sheltron",
+                  "Raw Intuition",
+                  "Bloodwhetting",
+                  "The Blackest Night",
+                  "Heart of Stone",
+                  "Heart of Corundum"
+                ],
+                "minCount": 1
+              }
+            ],
+            "OT": [
+              {
+                "accept": [
+                  "Rampart"
+                ],
+                "minCount": 1
+              },
+              {
+                "accept": [
+                  "Bulwark",
+                  "Thrill of Battle",
+                  "Dark Mind",
+                  "Camouflage"
+                ],
+                "minCount": 1
+              },
+              {
+                "accept": [
+                  "Sheltron",
+                  "Holy Sheltron",
+                  "Raw Intuition",
+                  "Bloodwhetting",
+                  "The Blackest Night",
+                  "Heart of Stone",
+                  "Heart of Corundum"
+                ],
+                "note": "DRK or PLD: The Blackest Night or Intervention on the MT",
+                "minCount": 1
+              }
+            ],
+            "Scholar": [
+              {
+                "reminder": "Indomitability before the songs, Excogitation on the MT if needed",
+                "minCount": 1
+              },
+              {
+                "accept": [
+                  "Whispering Dawn"
+                ],
+                "when": "afterCastEnd",
+                "minCount": 1
+              }
+            ],
+            "Sage": [
+              {
+                "reminder": "Ixochole before the songs",
+                "minCount": 1
+              },
+              {
+                "accept": [
+                  "Soteria"
+                ],
+                "note": "For safety",
+                "minCount": 1
+              },
+              {
+                "accept": [
+                  "Physis II"
+                ],
+                "when": "afterCastEnd",
+                "minCount": 1
+              }
+            ],
+            "White Mage": [
+              {
+                "reminder": "Regen on the party, Tetragrammaton on the MT",
+                "minCount": 1
+              }
+            ],
+            "Astrologian": [
+              {
+                "reminder": "Regen on the party, Essential Dignity on the MT, then place the Star",
+                "minCount": 1
+              }
+            ]
+          }
+        },
+        {
+          "id": "mesohigh-tethers",
+          "label": "Mesohigh tethers and Downburst",
+          "anchor": {
+            "cast": "Mesohigh",
+            "occurrence": 1
+          },
+          "columns": {
+            "MT": [
+              {
+                "accept": [
+                  "Sentinel",
+                  "Guardian",
+                  "Vengeance",
+                  "Damnation",
+                  "Shadow Wall",
+                  "Shadowed Vigil",
+                  "Nebula",
+                  "Great Nebula"
+                ],
+                "note": "PLD has Rampart and Bulwark, GNB can invuln with healing after",
+                "minCount": 1
+              },
+              {
+                "accept": [
+                  "Bulwark",
+                  "Thrill of Battle",
+                  "Dark Mind",
+                  "Camouflage"
+                ],
+                "minCount": 1
+              },
+              {
+                "accept": [
+                  "Sheltron",
+                  "Holy Sheltron",
+                  "Raw Intuition",
+                  "Bloodwhetting",
+                  "The Blackest Night",
+                  "Heart of Stone",
+                  "Heart of Corundum"
+                ],
+                "minCount": 1
+              }
+            ],
+            "OT": [
+              {
+                "accept": [
+                  "Intervention",
+                  "Nascent Flash",
+                  "The Blackest Night",
+                  "Heart of Corundum",
+                  "Heart of Stone"
+                ],
+                "target": "MT",
+                "minCount": 1
+              }
+            ],
+            "Scholar": [
+              {
+                "accept": [
+                  "Sacred Soil"
+                ],
+                "note": "Or a shield, or both",
+                "minCount": 1
+              }
+            ],
+            "Sage": [
+              {
+                "accept": [
+                  "Kerachole"
+                ],
+                "note": "Or a shield, or both",
+                "minCount": 1
+              }
+            ],
+            "White Mage": [
+              {
+                "accept": [
+                  "Divine Benison"
+                ],
+                "note": "On the tether DPS or the MT",
+                "minCount": 1
+              }
+            ],
+            "Astrologian": [
+              {
+                "accept": [
+                  "Collective Unconscious"
+                ],
+                "minCount": 1
+              },
+              {
+                "reminder": "Detonate the Star before it",
+                "minCount": 1
+              }
+            ],
+            "Caster": [
+              {
+                "reminder": "Radiant Aegis or Manaward if you cleanse the tether",
+                "minCount": 1
+              }
+            ]
+          }
+        },
+        {
+          "id": "before-ifrit",
+          "label": "Before Ifrit",
+          "anchor": {
+            "cast": "Feather Rain",
+            "occurrence": 5
+          },
+          "columns": {
+            "Scholar": [
+              {
+                "reminder": "Top the party up before Ifrit",
+                "minCount": 1
+              }
+            ],
+            "Sage": [
+              {
+                "reminder": "Top the party up before Ifrit",
+                "minCount": 1
+              }
+            ],
+            "White Mage": [
+              {
+                "reminder": "Top the party up before Ifrit",
+                "minCount": 1
+              }
+            ],
+            "Astrologian": [
+              {
+                "reminder": "Top the MT, then the party before Ifrit",
+                "minCount": 1
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "UwuP2IfritScenario": {
+      "mechanics": [
+        {
+          "id": "hellfire-1",
+          "label": "Hellfire",
+          "anchor": {
+            "cast": "Hellfire",
+            "occurrence": 1
+          },
+          "columns": {
+            "MT": [
+              {
+                "reminder": "One tank only: Shake It Off or Divine Veil helps the shield healer",
+                "minCount": 1
+              },
+              {
+                "forbid": [
+                  "Reprisal"
+                ],
+                "note": "Targeted mitigation on a raidwide costs limit break gauge",
+                "minCount": 1
+              }
+            ],
+            "OT": [
+              {
+                "reminder": "One tank only: keep the other party mitigation for the nails",
+                "minCount": 1
+              },
+              {
+                "forbid": [
+                  "Reprisal"
+                ],
+                "note": "Targeted mitigation on a raidwide costs limit break gauge",
+                "minCount": 1
+              }
+            ],
+            "Scholar": [
+              {
+                "accept": [
+                  "Succor",
+                  "Concitation",
+                  "Adloquium"
+                ],
+                "minCount": 1
+              }
+            ],
+            "Sage": [
+              {
+                "accept": [
+                  "Eukrasian Prognosis",
+                  "Eukrasian Prognosis II"
+                ],
+                "note": "Add Zoe if you have Weakness",
+                "minCount": 1
+              }
+            ],
+            "White Mage": [
+              {
+                "reminder": "Regen, everyone above 90%",
+                "minCount": 1
+              }
+            ],
+            "Astrologian": [
+              {
+                "reminder": "Regen, everyone above 90%",
+                "minCount": 1
+              }
+            ],
+            "Melee 1": [
+              {
+                "forbid": [
+                  "Feint"
+                ],
+                "note": "Targeted mitigation on a raidwide costs limit break gauge",
+                "minCount": 1
+              }
+            ],
+            "Melee 2": [
+              {
+                "forbid": [
+                  "Feint"
+                ],
+                "note": "Targeted mitigation on a raidwide costs limit break gauge",
+                "minCount": 1
+              }
+            ],
+            "Phys Range": [
+              {
+                "forbid": [
+                  "Dismantle"
+                ],
+                "note": "Targeted mitigation on a raidwide costs limit break gauge",
+                "minCount": 1
+              }
+            ],
+            "Caster": [
+              {
+                "forbid": [
+                  "Addle"
+                ],
+                "note": "Targeted mitigation on a raidwide costs limit break gauge",
+                "minCount": 1
+              }
+            ]
+          }
+        },
+        {
+          "id": "vulcan-burst",
+          "label": "Vulcan Burst",
+          "anchor": {
+            "cast": "Vulcan Burst",
+            "occurrence": 1
+          },
+          "columns": {
+            "MT": [
+              {
+                "accept": [
+                  "Shake It Off",
+                  "Divine Veil"
+                ],
+                "minCount": 1
+              }
+            ],
+            "Sage": [
+              {
+                "reminder": "Pepsis after it",
+                "minCount": 1
+              }
+            ]
+          }
+        },
+        {
+          "id": "incinerate-1",
+          "label": "Incinerate 1 to 3",
+          "anchor": {
+            "cast": "Incinerate",
+            "occurrence": 1
+          },
+          "columns": {
+            "OT": [
+              {
+                "accept": [
+                  "Hallowed Ground",
+                  "Holmgang",
+                  "Living Dead",
+                  "Superbolide"
+                ],
+                "note": "Covers all three",
+                "minCount": 1
+              }
+            ],
+            "Astrologian": [
+              {
+                "accept": [
+                  "Earthly Star"
+                ],
+                "minCount": 1
+              }
+            ]
+          }
+        },
+        {
+          "id": "incinerate-3",
+          "label": "Incinerate 3",
+          "anchor": {
+            "cast": "Incinerate",
+            "occurrence": 3
+          },
+          "columns": {
+            "Scholar": [
+              {
+                "accept": [
+                  "Fey Illumination"
+                ],
+                "when": "afterCastEnd",
+                "minCount": 1
+              },
+              {
+                "accept": [
+                  "Whispering Dawn"
+                ],
+                "when": "afterCastEnd",
+                "minCount": 1
+              }
+            ],
+            "White Mage": [
+              {
+                "reminder": "Heal the tank who took it, unless it was a PLD",
+                "minCount": 1
+              }
+            ],
+            "Astrologian": [
+              {
+                "reminder": "Heal the tank who took it, unless it was a PLD",
+                "minCount": 1
+              }
+            ]
+          }
+        },
+        {
+          "id": "infernal-nails",
+          "label": "Infernal Nails and Inferno Howl",
+          "anchor": {
+            "cast": "Inferno Howl",
+            "occurrence": 1
+          },
+          "columns": {
+            "MT": [
+              {
+                "accept": [
+                  "Sheltron",
+                  "Holy Sheltron",
+                  "Raw Intuition",
+                  "Bloodwhetting",
+                  "The Blackest Night",
+                  "Heart of Stone",
+                  "Heart of Corundum"
+                ],
+                "minCount": 1
+              }
+            ],
+            "OT": [
+              {
+                "accept": [
+                  "Intervention",
+                  "Nascent Flash",
+                  "The Blackest Night",
+                  "Heart of Corundum",
+                  "Heart of Stone"
+                ],
+                "target": "MT",
+                "minCount": 1
+              }
+            ],
+            "Scholar": [
+              {
+                "accept": [
+                  "Sacred Soil"
+                ],
+                "minCount": 1
+              },
+              {
+                "accept": [
+                  "Excogitation"
+                ],
+                "target": "healer",
+                "note": "On the healer with Searing Wind",
+                "minCount": 1
+              }
+            ],
+            "Sage": [
+              {
+                "accept": [
+                  "Kerachole"
+                ],
+                "minCount": 1
+              },
+              {
+                "accept": [
+                  "Physis II"
+                ],
+                "minCount": 1
+              },
+              {
+                "accept": [
+                  "Haima"
+                ],
+                "target": "healer",
+                "note": "On the healer with Searing Wind",
+                "minCount": 1
+              }
+            ],
+            "White Mage": [
+              {
+                "accept": [
+                  "Asylum"
+                ],
+                "minCount": 1
+              },
+              {
+                "reminder": "Assize",
+                "minCount": 1
+              }
+            ],
+            "Astrologian": [
+              {
+                "reminder": "Heal the MT, Collective Unconscious comes with the first nail",
+                "minCount": 1
+              }
+            ]
+          }
+        },
+        {
+          "id": "nail-explosions",
+          "label": "First nail explodes",
+          "anchor": {
+            "cast": "Infernal Surge",
+            "occurrence": 1
+          },
+          "columns": {
+            "MT": [
+              {
+                "accept": [
+                  "Heart of Light"
+                ],
+                "minCount": 1
+              }
+            ],
+            "OT": [
+              {
+                "accept": [
+                  "Divine Veil",
+                  "Heart of Light"
+                ],
+                "minCount": 1
+              }
+            ],
+            "Scholar": [
+              {
+                "accept": [
+                  "Adloquium"
+                ],
+                "note": "On yourself, then spread it",
+                "minCount": 1
+              },
+              {
+                "accept": [
+                  "Deployment Tactics"
+                ],
+                "minCount": 1
+              }
+            ],
+            "Sage": [
+              {
+                "accept": [
+                  "Zoe"
+                ],
+                "minCount": 1
+              },
+              {
+                "accept": [
+                  "Eukrasian Prognosis",
+                  "Eukrasian Prognosis II"
+                ],
+                "minCount": 1
+              },
+              {
+                "reminder": "Ixochole where needed",
+                "minCount": 1
+              }
+            ],
+            "White Mage": [
+              {
+                "accept": [
+                  "Plenary Indulgence"
+                ],
+                "minCount": 1
+              },
+              {
+                "accept": [
+                  "Divine Benison"
+                ],
+                "note": "On the ranged or the healer",
+                "minCount": 1
+              }
+            ],
+            "Astrologian": [
+              {
+                "accept": [
+                  "Collective Unconscious"
+                ],
+                "minCount": 1
+              },
+              {
+                "accept": [
+                  "Celestial Opposition"
+                ],
+                "when": "afterCastEnd",
+                "note": "Between the nails",
+                "minCount": 1
+              }
+            ]
+          }
+        },
+        {
+          "id": "eruptions-1",
+          "label": "Last Eruption bait",
+          "anchor": {
+            "cast": "Eruption",
+            "occurrence": 4
+          },
+          "columns": {
+            "White Mage": [
+              {
+                "reminder": "Tetragrammaton on whoever drops low",
+                "minCount": 1
+              }
+            ],
+            "Astrologian": [
+              {
+                "reminder": "Essential Dignity on the Searing Wind healer or the Fetters DPS",
+                "minCount": 1
+              }
+            ],
+            "Phys Range": [
+              {
+                "accept": [
+                  "Troubadour",
+                  "Tactician",
+                  "Shield Samba"
+                ],
+                "when": "afterCastEnd",
+                "note": "Back in the middle, so it reaches the Searing Wind healer too",
+                "minCount": 1
+              }
+            ]
+          }
+        },
+        {
+          "id": "hellfire-2",
+          "label": "Hellfire",
+          "anchor": {
+            "cast": "Hellfire",
+            "occurrence": 2
+          },
+          "columns": {
+            "MT": [
+              {
+                "accept": [
+                  "Sheltron",
+                  "Holy Sheltron",
+                  "Raw Intuition",
+                  "Bloodwhetting",
+                  "The Blackest Night",
+                  "Heart of Stone",
+                  "Heart of Corundum"
+                ],
+                "minCount": 1
+              },
+              {
+                "forbid": [
+                  "Reprisal"
+                ],
+                "note": "Targeted mitigation on a raidwide costs limit break gauge",
+                "minCount": 1
+              }
+            ],
+            "OT": [
+              {
+                "forbid": [
+                  "Reprisal"
+                ],
+                "note": "Targeted mitigation on a raidwide costs limit break gauge",
+                "minCount": 1
+              }
+            ],
+            "Scholar": [
+              {
+                "reminder": "Shield, or whatever is still unused",
+                "minCount": 1
+              }
+            ],
+            "Sage": [
+              {
+                "accept": [
+                  "Eukrasian Prognosis",
+                  "Eukrasian Prognosis II"
+                ],
+                "minCount": 1
+              }
+            ],
+            "White Mage": [
+              {
+                "reminder": "Top the party up, Assize",
+                "minCount": 1
+              }
+            ],
+            "Astrologian": [
+              {
+                "reminder": "Top the party up, Earthly Star on cooldown",
+                "minCount": 1
+              }
+            ],
+            "Melee 1": [
+              {
+                "forbid": [
+                  "Feint"
+                ],
+                "note": "Targeted mitigation on a raidwide costs limit break gauge",
+                "minCount": 1
+              }
+            ],
+            "Melee 2": [
+              {
+                "forbid": [
+                  "Feint"
+                ],
+                "note": "Targeted mitigation on a raidwide costs limit break gauge",
+                "minCount": 1
+              }
+            ],
+            "Phys Range": [
+              {
+                "forbid": [
+                  "Dismantle"
+                ],
+                "note": "Targeted mitigation on a raidwide costs limit break gauge",
+                "minCount": 1
+              }
+            ],
+            "Caster": [
+              {
+                "forbid": [
+                  "Addle"
+                ],
+                "note": "Targeted mitigation on a raidwide costs limit break gauge",
+                "minCount": 1
+              }
+            ]
+          }
+        },
+        {
+          "id": "inferno-howl-2",
+          "label": "Inferno Howl",
+          "anchor": {
+            "cast": "Inferno Howl",
+            "occurrence": 2
+          },
+          "columns": {
+            "MT": [
+              {
+                "reminder": "WAR who will invuln Titan's buster: Rampart for the autos",
+                "minCount": 1
+              }
+            ],
+            "OT": [
+              {
+                "accept": [
+                  "Intervention",
+                  "Nascent Flash",
+                  "The Blackest Night",
+                  "Heart of Corundum",
+                  "Heart of Stone"
+                ],
+                "target": "MT",
+                "note": "The autos hurt",
+                "minCount": 1
+              }
+            ],
+            "White Mage": [
+              {
+                "accept": [
+                  "Divine Benison"
+                ],
+                "note": "On the tank or the Searing Wind healer",
+                "minCount": 1
+              }
+            ],
+            "Astrologian": [
+              {
+                "reminder": "Place the Star for the stack, Essential Dignity on the tank or the Searing Wind healer",
+                "minCount": 1
+              }
+            ]
+          }
+        },
+        {
+          "id": "flaming-crush-1",
+          "label": "Flaming Crush",
+          "anchor": {
+            "cast": "Flaming Crush",
+            "occurrence": 1
+          },
+          "columns": {
+            "Scholar": [
+              {
+                "accept": [
+                  "Sacred Soil"
+                ],
+                "minCount": 1
+              },
+              {
+                "accept": [
+                  "Whispering Dawn"
+                ],
+                "minCount": 1
+              }
+            ],
+            "Sage": [
+              {
+                "accept": [
+                  "Kerachole"
+                ],
+                "minCount": 1
+              },
+              {
+                "accept": [
+                  "Physis II"
+                ],
+                "minCount": 1
+              }
+            ],
+            "White Mage": [
+              {
+                "reminder": "Top the party up",
+                "minCount": 1
+              }
+            ],
+            "Astrologian": [
+              {
+                "reminder": "Top the party up",
+                "minCount": 1
+              }
+            ],
+            "Melee 1": [
+              {
+                "accept": [
+                  "Feint"
+                ],
+                "minCount": 1
+              }
+            ],
+            "Phys Range": [
+              {
+                "accept": [
+                  "Dismantle"
+                ],
+                "minCount": 1
+              }
+            ],
+            "Caster": [
+              {
+                "accept": [
+                  "Addle"
+                ],
+                "minCount": 1
+              }
+            ]
+          }
+        },
+        {
+          "id": "incinerate-4",
+          "label": "Incinerate 4 to 6",
+          "anchor": {
+            "cast": "Incinerate",
+            "occurrence": 4
+          },
+          "columns": {
+            "MT": [
+              {
+                "accept": [
+                  "Rampart"
+                ],
+                "note": "Take the first, Provoke after the second and take the third",
+                "minCount": 1
+              },
+              {
+                "accept": [
+                  "Sentinel",
+                  "Guardian",
+                  "Vengeance",
+                  "Damnation",
+                  "Shadow Wall",
+                  "Shadowed Vigil",
+                  "Nebula",
+                  "Great Nebula"
+                ],
+                "minCount": 1
+              },
+              {
+                "accept": [
+                  "Bulwark",
+                  "Thrill of Battle",
+                  "Dark Mind",
+                  "Camouflage"
+                ],
+                "minCount": 1
+              },
+              {
+                "accept": [
+                  "Sheltron",
+                  "Holy Sheltron",
+                  "Raw Intuition",
+                  "Bloodwhetting",
+                  "The Blackest Night",
+                  "Heart of Stone",
+                  "Heart of Corundum"
+                ],
+                "minCount": 1
+              },
+              {
+                "reminder": "WAR or DRK can invuln all three instead",
+                "minCount": 1
+              }
+            ],
+            "OT": [
+              {
+                "accept": [
+                  "Sentinel",
+                  "Guardian",
+                  "Vengeance",
+                  "Damnation",
+                  "Shadow Wall",
+                  "Shadowed Vigil",
+                  "Nebula",
+                  "Great Nebula"
+                ],
+                "note": "Provoke after the first, take the second",
+                "minCount": 1
+              },
+              {
+                "accept": [
+                  "Sheltron",
+                  "Holy Sheltron",
+                  "Raw Intuition",
+                  "Bloodwhetting",
+                  "The Blackest Night",
+                  "Heart of Stone",
+                  "Heart of Corundum"
+                ],
+                "minCount": 1
+              }
+            ],
+            "Scholar": [
+              {
+                "reminder": "Heal the tanks, use every single target heal",
+                "minCount": 1
+              }
+            ],
+            "Sage": [
+              {
+                "reminder": "Heal the tanks, use every single target heal",
+                "minCount": 1
+              }
+            ],
+            "White Mage": [
+              {
+                "reminder": "Heal the tanks, use every single target heal",
+                "minCount": 1
+              }
+            ],
+            "Astrologian": [
+              {
+                "reminder": "Heal the tanks, use every single target heal",
+                "minCount": 1
+              }
+            ],
+            "Melee 2": [
+              {
+                "accept": [
+                  "Feint"
+                ],
+                "note": "Melee 1's went on Flaming Crush",
+                "minCount": 1
+              }
+            ]
+          }
+        },
+        {
+          "id": "flaming-crush-2",
+          "label": "Flaming Crush",
+          "anchor": {
+            "cast": "Flaming Crush",
+            "occurrence": 2
+          },
+          "columns": {
+            "Scholar": [
+              {
+                "accept": [
+                  "Sacred Soil"
+                ],
+                "minCount": 1
+              }
+            ],
+            "Sage": [
+              {
+                "accept": [
+                  "Kerachole"
+                ],
+                "minCount": 1
+              }
+            ],
+            "White Mage": [
+              {
+                "reminder": "Top the party up",
+                "minCount": 1
+              }
+            ],
+            "Astrologian": [
+              {
+                "reminder": "Top the party up",
+                "minCount": 1
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "UwuP3TitanScenario": {
+      "mechanics": [
+        {
+          "id": "geocrush-1",
+          "label": "Geocrush",
+          "anchor": {
+            "cast": "Geocrush",
+            "occurrence": 1
+          },
+          "columns": {
+            "MT": [
+              {
+                "accept": [
+                  "Divine Veil",
+                  "Shake It Off",
+                  "Heart of Light",
+                  "Dark Missionary"
+                ],
+                "minCount": 1
+              }
+            ],
+            "Scholar": [
+              {
+                "accept": [
+                  "Sacred Soil"
+                ],
+                "minCount": 1
+              },
+              {
+                "accept": [
+                  "Succor",
+                  "Concitation",
+                  "Adloquium"
+                ],
+                "minCount": 1
+              }
+            ],
+            "Sage": [
+              {
+                "accept": [
+                  "Kerachole"
+                ],
+                "minCount": 1
+              },
+              {
+                "accept": [
+                  "Eukrasian Prognosis",
+                  "Eukrasian Prognosis II"
+                ],
+                "minCount": 1
+              }
+            ],
+            "White Mage": [
+              {
+                "reminder": "Regen, top the party up",
+                "minCount": 1
+              }
+            ],
+            "Astrologian": [
+              {
+                "reminder": "Regen, top the party up",
+                "minCount": 1
+              }
+            ]
+          }
+        },
+        {
+          "id": "earthen-fury",
+          "label": "Earthen Fury",
+          "anchor": {
+            "cast": "Earthen Fury",
+            "occurrence": 1
+          },
+          "columns": {
+            "MT": [
+              {
+                "forbid": [
+                  "Reprisal"
+                ],
+                "note": "Targeted mitigation on a raidwide costs limit break gauge",
+                "minCount": 1
+              }
+            ],
+            "OT": [
+              {
+                "forbid": [
+                  "Reprisal"
+                ],
+                "note": "Targeted mitigation on a raidwide costs limit break gauge",
+                "minCount": 1
+              }
+            ],
+            "White Mage": [
+              {
+                "reminder": "Assize on cooldown from here",
+                "minCount": 1
+              }
+            ],
+            "Astrologian": [
+              {
+                "reminder": "Detonate the Star if you have not yet",
+                "minCount": 1
+              }
+            ],
+            "Melee 1": [
+              {
+                "forbid": [
+                  "Feint"
+                ],
+                "note": "Targeted mitigation on a raidwide costs limit break gauge",
+                "minCount": 1
+              }
+            ],
+            "Melee 2": [
+              {
+                "forbid": [
+                  "Feint"
+                ],
+                "note": "Targeted mitigation on a raidwide costs limit break gauge",
+                "minCount": 1
+              }
+            ],
+            "Phys Range": [
+              {
+                "forbid": [
+                  "Dismantle"
+                ],
+                "note": "Targeted mitigation on a raidwide costs limit break gauge",
+                "minCount": 1
+              }
+            ],
+            "Caster": [
+              {
+                "forbid": [
+                  "Addle"
+                ],
+                "note": "Targeted mitigation on a raidwide costs limit break gauge",
+                "minCount": 1
+              }
+            ]
+          }
+        },
+        {
+          "id": "rock-buster-1",
+          "label": "Rock Buster and Mountain Buster",
+          "anchor": {
+            "cast": "Rock Buster",
+            "occurrence": 1
+          },
+          "columns": {
+            "MT": [
+              {
+                "accept": [
+                  "Rampart"
+                ],
+                "note": "WAR can invuln this instead",
+                "minCount": 1
+              },
+              {
+                "accept": [
+                  "Sentinel",
+                  "Guardian",
+                  "Vengeance",
+                  "Damnation",
+                  "Shadow Wall",
+                  "Shadowed Vigil",
+                  "Nebula",
+                  "Great Nebula"
+                ],
+                "minCount": 1
+              },
+              {
+                "accept": [
+                  "Bulwark",
+                  "Thrill of Battle",
+                  "Dark Mind",
+                  "Camouflage"
+                ],
+                "minCount": 1
+              },
+              {
+                "accept": [
+                  "Sheltron",
+                  "Holy Sheltron",
+                  "Raw Intuition",
+                  "Bloodwhetting",
+                  "The Blackest Night",
+                  "Heart of Stone",
+                  "Heart of Corundum"
+                ],
+                "minCount": 1
+              }
+            ],
+            "OT": [
+              {
+                "accept": [
+                  "Intervention",
+                  "Nascent Flash",
+                  "The Blackest Night",
+                  "Heart of Corundum",
+                  "Heart of Stone"
+                ],
+                "target": "MT",
+                "minCount": 1
+              }
+            ],
+            "Scholar": [
+              {
+                "accept": [
+                  "Excogitation"
+                ],
+                "target": "MT",
+                "note": "If the MT is no WAR",
+                "minCount": 1
+              },
+              {
+                "reminder": "Fairy tether on the MT after",
+                "minCount": 1
+              }
+            ],
+            "Sage": [
+              {
+                "accept": [
+                  "Taurochole"
+                ],
+                "target": "MT",
+                "minCount": 1
+              }
+            ],
+            "White Mage": [
+              {
+                "reminder": "Tetragrammaton on the MT unless a WAR used Holmgang",
+                "minCount": 1
+              }
+            ],
+            "Astrologian": [
+              {
+                "reminder": "Essential Dignity on the MT unless a WAR used Holmgang",
+                "minCount": 1
+              }
+            ]
+          }
+        },
+        {
+          "id": "tumult-x8",
+          "label": "Tumult (x8)",
+          "anchor": {
+            "cast": "Tumult",
+            "occurrence": 1
+          },
+          "columns": {
+            "OT": [
+              {
+                "accept": [
+                  "Divine Veil",
+                  "Shake It Off",
+                  "Heart of Light",
+                  "Dark Missionary"
+                ],
+                "minCount": 1
+              }
+            ],
+            "Scholar": [
+              {
+                "accept": [
+                  "Sacred Soil"
+                ],
+                "minCount": 1
+              },
+              {
+                "reminder": "Indomitability",
+                "minCount": 1
+              }
+            ],
+            "Sage": [
+              {
+                "accept": [
+                  "Kerachole"
+                ],
+                "minCount": 1
+              },
+              {
+                "reminder": "Ixochole",
+                "minCount": 1
+              }
+            ],
+            "White Mage": [
+              {
+                "accept": [
+                  "Asylum"
+                ],
+                "minCount": 1
+              },
+              {
+                "accept": [
+                  "Plenary Indulgence"
+                ],
+                "minCount": 1
+              },
+              {
+                "reminder": "Assize",
+                "minCount": 1
+              }
+            ],
+            "Astrologian": [
+              {
+                "reminder": "Star if you kept it for these",
+                "minCount": 1
+              }
+            ],
+            "Melee 1": [
+              {
+                "accept": [
+                  "Feint"
+                ],
+                "note": "If Ifrit lasted long enough to have it back",
+                "minCount": 1
+              }
+            ],
+            "Phys Range": [
+              {
+                "accept": [
+                  "Troubadour",
+                  "Tactician",
+                  "Shield Samba"
+                ],
+                "note": "If Ifrit lasted long enough to have it back",
+                "minCount": 1
+              }
+            ],
+            "Caster": [
+              {
+                "accept": [
+                  "Addle"
+                ],
+                "note": "If Ifrit lasted long enough to have it back",
+                "minCount": 1
+              }
+            ]
+          }
+        },
+        {
+          "id": "last-tumult-1",
+          "label": "Last Tumult",
+          "anchor": {
+            "cast": "Tumult",
+            "occurrence": 8
+          },
+          "columns": {
+            "Scholar": [
+              {
+                "accept": [
+                  "Whispering Dawn"
+                ],
+                "note": "If it is up",
+                "minCount": 1
+              }
+            ],
+            "Sage": [
+              {
+                "accept": [
+                  "Physis II"
+                ],
+                "note": "If it is up",
+                "minCount": 1
+              }
+            ],
+            "Astrologian": [
+              {
+                "accept": [
+                  "Celestial Opposition"
+                ],
+                "minCount": 1
+              }
+            ],
+            "Phys Range": [
+              {
+                "accept": [
+                  "Dismantle"
+                ],
+                "note": "Not when the limit break is barely at two bars",
+                "minCount": 1
+              }
+            ]
+          }
+        },
+        {
+          "id": "weights-1",
+          "label": "Weight of the Land",
+          "anchor": {
+            "cast": "Weight of the Land",
+            "occurrence": 4
+          },
+          "columns": {
+            "OT": [
+              {
+                "reminder": "Provoke, unless the MT is a WAR",
+                "minCount": 1
+              }
+            ]
+          }
+        },
+        {
+          "id": "geocrush-3",
+          "label": "Geocrush",
+          "anchor": {
+            "cast": "Geocrush",
+            "occurrence": 3
+          },
+          "columns": {
+            "MT": [
+              {
+                "accept": [
+                  "Intervention",
+                  "Nascent Flash",
+                  "The Blackest Night",
+                  "Heart of Corundum",
+                  "Heart of Stone"
+                ],
+                "target": "OT",
+                "minCount": 1
+              }
+            ],
+            "OT": [
+              {
+                "accept": [
+                  "Sheltron",
+                  "Holy Sheltron",
+                  "Raw Intuition",
+                  "Bloodwhetting",
+                  "The Blackest Night",
+                  "Heart of Stone",
+                  "Heart of Corundum"
+                ],
+                "minCount": 1
+              }
+            ],
+            "Astrologian": [
+              {
+                "reminder": "Place the Star before the Gaol for the next Tumults",
+                "minCount": 1
+              }
+            ]
+          }
+        },
+        {
+          "id": "healer-gaol",
+          "label": "Healer Gaol",
+          "anchor": {
+            "cast": "Rock Throw",
+            "occurrence": 2
+          },
+          "columns": {
+            "Scholar": [
+              {
+                "reminder": "Fairy tether on the tank with aggro",
+                "minCount": 1
+              }
+            ],
+            "Sage": [
+              {
+                "accept": [
+                  "Haima"
+                ],
+                "target": "tank",
+                "note": "On the tank with aggro",
+                "minCount": 1
+              }
+            ],
+            "White Mage": [
+              {
+                "accept": [
+                  "Divine Benison"
+                ],
+                "target": "tank",
+                "note": "On the tank with aggro",
+                "minCount": 1
+              }
+            ],
+            "Astrologian": [
+              {
+                "reminder": "Regen on the tank with aggro",
+                "minCount": 1
+              }
+            ]
+          }
+        },
+        {
+          "id": "tumult-x6",
+          "label": "Tumult (x6)",
+          "anchor": {
+            "cast": "Tumult",
+            "occurrence": 9
+          },
+          "columns": {
+            "MT": [
+              {
+                "accept": [
+                  "Divine Veil",
+                  "Shake It Off",
+                  "Heart of Light",
+                  "Dark Missionary"
+                ],
+                "minCount": 1
+              }
+            ],
+            "Scholar": [
+              {
+                "accept": [
+                  "Sacred Soil"
+                ],
+                "minCount": 1
+              },
+              {
+                "reminder": "Indomitability after two hits",
+                "minCount": 1
+              }
+            ],
+            "Sage": [
+              {
+                "accept": [
+                  "Kerachole"
+                ],
+                "minCount": 1
+              },
+              {
+                "reminder": "Physis II if it is up, Ixochole after two hits",
+                "minCount": 1
+              }
+            ],
+            "White Mage": [
+              {
+                "reminder": "Assize",
+                "minCount": 1
+              }
+            ],
+            "Astrologian": [
+              {
+                "accept": [
+                  "Collective Unconscious"
+                ],
+                "minCount": 1
+              },
+              {
+                "reminder": "Regen",
+                "minCount": 1
+              }
+            ],
+            "Melee 2": [
+              {
+                "accept": [
+                  "Feint"
+                ],
+                "note": "Melee 1's went on the first Tumults",
+                "minCount": 1
+              }
+            ],
+            "Phys Range": [
+              {
+                "forbid": [
+                  "Troubadour",
+                  "Tactician",
+                  "Shield Samba"
+                ],
+                "note": "It would not be back for the Tank Purge into Ultima, unless a healer is dead",
+                "minCount": 1
+              }
+            ]
+          }
+        },
+        {
+          "id": "rock-buster-2",
+          "label": "Rock Buster and Mountain Buster",
+          "anchor": {
+            "cast": "Rock Buster",
+            "occurrence": 2
+          },
+          "columns": {
+            "MT": [
+              {
+                "reminder": "WAR takes this one with everything",
+                "minCount": 1
+              }
+            ],
+            "OT": [
+              {
+                "accept": [
+                  "Rampart"
+                ],
+                "note": "Unless the MT is a WAR",
+                "minCount": 1
+              },
+              {
+                "accept": [
+                  "Sentinel",
+                  "Guardian",
+                  "Vengeance",
+                  "Damnation",
+                  "Shadow Wall",
+                  "Shadowed Vigil",
+                  "Nebula",
+                  "Great Nebula"
+                ],
+                "minCount": 1
+              },
+              {
+                "accept": [
+                  "Bulwark",
+                  "Thrill of Battle",
+                  "Dark Mind",
+                  "Camouflage"
+                ],
+                "minCount": 1
+              },
+              {
+                "accept": [
+                  "Sheltron",
+                  "Holy Sheltron",
+                  "Raw Intuition",
+                  "Bloodwhetting",
+                  "The Blackest Night",
+                  "Heart of Stone",
+                  "Heart of Corundum"
+                ],
+                "minCount": 1
+              }
+            ],
+            "Scholar": [
+              {
+                "accept": [
+                  "Fey Illumination"
+                ],
+                "note": "On the last Tumult",
+                "minCount": 1
+              },
+              {
+                "accept": [
+                  "Excogitation"
+                ],
+                "target": "tank",
+                "note": "On the tank with the buster",
+                "minCount": 1
+              }
+            ],
+            "Sage": [
+              {
+                "accept": [
+                  "Taurochole"
+                ],
+                "target": "tank",
+                "note": "On the tank with the buster",
+                "minCount": 1
+              }
+            ],
+            "White Mage": [
+              {
+                "accept": [
+                  "Divine Benison"
+                ],
+                "target": "tank",
+                "note": "On the tank with the buster",
+                "minCount": 1
+              }
+            ],
+            "Astrologian": [
+              {
+                "reminder": "Tank above 80% before the second hit, then Essential Dignity",
+                "minCount": 1
+              }
+            ]
+          }
+        },
+        {
+          "id": "weights-2",
+          "label": "Last Weights",
+          "anchor": {
+            "cast": "Weight of the Land",
+            "occurrence": 7
+          },
+          "columns": {
+            "MT": [
+              {
+                "reminder": "Provoke back, unless you are a WAR",
+                "minCount": 1
+              }
+            ],
+            "Scholar": [
+              {
+                "reminder": "Fairy tether on the tank",
+                "minCount": 1
+              }
+            ],
+            "Sage": [
+              {
+                "reminder": "Druochole if the tank is low",
+                "minCount": 1
+              }
+            ],
+            "White Mage": [
+              {
+                "reminder": "Tetragrammaton after the busters if unused",
+                "minCount": 1
+              }
+            ]
+          }
+        },
+        {
+          "id": "rock-buster-3",
+          "label": "Rock Buster",
+          "anchor": {
+            "cast": "Rock Buster",
+            "occurrence": 3
+          },
+          "columns": {
+            "MT": [
+              {
+                "accept": [
+                  "Rampart"
+                ],
+                "note": "If the MT is a WAR, the OT takes it",
+                "minCount": 1
+              },
+              {
+                "accept": [
+                  "Sentinel",
+                  "Guardian",
+                  "Vengeance",
+                  "Damnation",
+                  "Shadow Wall",
+                  "Shadowed Vigil",
+                  "Nebula",
+                  "Great Nebula"
+                ],
+                "minCount": 1
+              },
+              {
+                "accept": [
+                  "Bulwark",
+                  "Thrill of Battle",
+                  "Dark Mind",
+                  "Camouflage"
+                ],
+                "minCount": 1
+              },
+              {
+                "accept": [
+                  "Sheltron",
+                  "Holy Sheltron",
+                  "Raw Intuition",
+                  "Bloodwhetting",
+                  "The Blackest Night",
+                  "Heart of Stone",
+                  "Heart of Corundum"
+                ],
+                "minCount": 1
+              }
+            ],
+            "Scholar": [
+              {
+                "reminder": "Give the tank something",
+                "minCount": 1
+              }
+            ],
+            "Sage": [
+              {
+                "reminder": "Give the tank something",
+                "minCount": 1
+              }
+            ],
+            "White Mage": [
+              {
+                "reminder": "Give the tank something",
+                "minCount": 1
+              }
+            ],
+            "Astrologian": [
+              {
+                "reminder": "Give the tank something",
+                "minCount": 1
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "UltimatePredationScenario": {
+      "mechanics": [
+        {
+          "id": "predation-dashes",
+          "label": "Predation dodges",
+          "anchor": {
+            "cast": "Crimson Cyclone",
+            "occurrence": 1
+          },
+          "columns": {
+            "MT": [
+              {
+                "accept": [
+                  "Sheltron",
+                  "Holy Sheltron",
+                  "Raw Intuition",
+                  "Bloodwhetting",
+                  "The Blackest Night",
+                  "Heart of Stone",
+                  "Heart of Corundum"
+                ],
+                "note": "One dash is survivable with this",
+                "minCount": 1
+              },
+              {
+                "reminder": "Taking both dashes for limit break: add the 30 to 40% cooldown",
+                "minCount": 1
+              }
+            ],
+            "OT": [
+              {
+                "accept": [
+                  "Sheltron",
+                  "Holy Sheltron",
+                  "Raw Intuition",
+                  "Bloodwhetting",
+                  "The Blackest Night",
+                  "Heart of Stone",
+                  "Heart of Corundum"
+                ],
+                "note": "One dash is survivable with this",
+                "minCount": 1
+              },
+              {
+                "reminder": "Taking both dashes for limit break: add the 30 to 40% cooldown",
+                "minCount": 1
+              }
+            ]
+          }
+        },
+        {
+          "id": "infernal-fetters",
+          "label": "Infernal Fetters",
+          "anchor": {
+            "cast": "Infernal Fetters",
+            "occurrence": 1
+          },
+          "columns": {
+            "Scholar": [
+              {
+                "reminder": "Fairy tether on the MT, Excogitation for safety",
+                "minCount": 1
+              }
+            ],
+            "Sage": [
+              {
+                "accept": [
+                  "Taurochole"
+                ],
+                "target": "MT",
+                "minCount": 1
+              },
+              {
+                "accept": [
+                  "Soteria"
+                ],
+                "note": "If the MT is low",
+                "minCount": 1
+              }
+            ],
+            "White Mage": [
+              {
+                "accept": [
+                  "Divine Benison"
+                ],
+                "target": "MT",
+                "minCount": 1
+              },
+              {
+                "reminder": "Tetragrammaton if the MT is low",
+                "minCount": 1
+              }
+            ],
+            "Astrologian": [
+              {
+                "reminder": "Heal the tank, Star down as the plumes appear",
+                "minCount": 1
+              }
+            ]
+          }
+        },
+        {
+          "id": "tumult-x7",
+          "label": "Tumult (x7)",
+          "anchor": {
+            "cast": "Tumult",
+            "occurrence": 1
+          },
+          "columns": {
+            "MT": [
+              {
+                "accept": [
+                  "Sheltron",
+                  "Holy Sheltron",
+                  "Raw Intuition",
+                  "Bloodwhetting",
+                  "The Blackest Night",
+                  "Heart of Stone",
+                  "Heart of Corundum"
+                ],
+                "minCount": 1
+              }
+            ],
+            "OT": [
+              {
+                "accept": [
+                  "Intervention",
+                  "Nascent Flash",
+                  "The Blackest Night",
+                  "Heart of Corundum",
+                  "Heart of Stone"
+                ],
+                "target": "MT",
+                "minCount": 1
+              }
+            ],
+            "Scholar": [
+              {
+                "accept": [
+                  "Sacred Soil"
+                ],
+                "minCount": 1
+              },
+              {
+                "accept": [
+                  "Whispering Dawn"
+                ],
+                "minCount": 1
+              },
+              {
+                "reminder": "Indomitability",
+                "minCount": 1
+              }
+            ],
+            "Sage": [
+              {
+                "accept": [
+                  "Kerachole"
+                ],
+                "minCount": 1
+              },
+              {
+                "accept": [
+                  "Physis II"
+                ],
+                "minCount": 1
+              },
+              {
+                "reminder": "Ixochole",
+                "minCount": 1
+              }
+            ],
+            "White Mage": [
+              {
+                "accept": [
+                  "Asylum"
+                ],
+                "minCount": 1
+              },
+              {
+                "accept": [
+                  "Plenary Indulgence"
+                ],
+                "minCount": 1
+              }
+            ],
+            "Astrologian": [
+              {
+                "accept": [
+                  "Collective Unconscious"
+                ],
+                "note": "Slightly early",
+                "minCount": 1
+              },
+              {
+                "accept": [
+                  "Celestial Opposition"
+                ],
+                "when": "afterCastEnd",
+                "minCount": 1
+              }
+            ]
+          }
+        },
+        {
+          "id": "viscous-aetheroplasm",
+          "label": "Viscous Aetheroplasm",
+          "anchor": {
+            "cast": "Viscous Aetheroplasm",
+            "occurrence": 1
+          },
+          "columns": {
+            "OT": [
+              {
+                "reminder": "Provoke once the MT has the Aetheroplasm debuff, hold until the Homing Lasers cast shows",
+                "minCount": 1
+              }
+            ],
+            "Scholar": [
+              {
+                "reminder": "Keep the party healthy",
+                "minCount": 1
+              }
+            ],
+            "Sage": [
+              {
+                "reminder": "Keep the party healthy",
+                "minCount": 1
+              }
+            ],
+            "White Mage": [
+              {
+                "reminder": "Keep the party healthy",
+                "minCount": 1
+              }
+            ],
+            "Astrologian": [
+              {
+                "reminder": "Keep the party healthy",
+                "minCount": 1
+              }
+            ]
+          }
+        },
+        {
+          "id": "mistral-shriek",
+          "label": "Mistral Shriek",
+          "anchor": {
+            "cast": "Mistral Shriek",
+            "occurrence": 1
+          },
+          "columns": {
+            "Scholar": [
+              {
+                "accept": [
+                  "Succor",
+                  "Concitation",
+                  "Adloquium"
+                ],
+                "note": "Shields build limit break here",
+                "minCount": 1
+              }
+            ],
+            "Sage": [
+              {
+                "accept": [
+                  "Eukrasian Prognosis",
+                  "Eukrasian Prognosis II"
+                ],
+                "note": "Shields build limit break here",
+                "minCount": 1
+              }
+            ]
+          }
+        },
+        {
+          "id": "homing-lasers",
+          "label": "Homing Lasers",
+          "anchor": {
+            "cast": "Homing Lasers",
+            "occurrence": 1
+          },
+          "columns": {
+            "MT": [
+              {
+                "accept": [
+                  "Hallowed Ground",
+                  "Holmgang",
+                  "Living Dead",
+                  "Superbolide"
+                ],
+                "minCount": 1
+              },
+              {
+                "reminder": "Provoke after the hit and keep aggro from here",
+                "minCount": 1
+              }
+            ],
+            "Scholar": [
+              {
+                "reminder": "Watch the MT if the invuln went early",
+                "minCount": 1
+              }
+            ],
+            "Sage": [
+              {
+                "reminder": "Watch the MT if the invuln went early",
+                "minCount": 1
+              }
+            ],
+            "White Mage": [
+              {
+                "reminder": "Watch the MT if the invuln went early",
+                "minCount": 1
+              }
+            ],
+            "Astrologian": [
+              {
+                "reminder": "Watch the MT if the invuln went early",
+                "minCount": 1
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "UltimateAnnihilationScenario": {
+      "mechanics": [
+        {
+          "id": "ultimate-annihilation",
+          "label": "Ultimate Annihilation",
+          "anchor": {
+            "cast": "Ultimate Annihilation",
+            "occurrence": 1
+          },
+          "columns": {
+            "Scholar": [
+              {
+                "accept": [
+                  "Sacred Soil"
+                ],
+                "minCount": 1
+              }
+            ],
+            "Sage": [
+              {
+                "accept": [
+                  "Kerachole"
+                ],
+                "minCount": 1
+              }
+            ],
+            "White Mage": [
+              {
+                "reminder": "Top the party up before Ultima is targetable",
+                "minCount": 1
+              }
+            ],
+            "Astrologian": [
+              {
+                "reminder": "Top the party up before Ultima is targetable",
+                "minCount": 1
+              }
+            ]
+          }
+        },
+        {
+          "id": "flaming-crush",
+          "label": "Flaming Crush",
+          "anchor": {
+            "cast": "Flaming Crush",
+            "occurrence": 1
+          },
+          "columns": {
+            "Scholar": [
+              {
+                "accept": [
+                  "Fey Illumination"
+                ],
+                "note": "Dissipation after it",
+                "minCount": 1
+              }
+            ],
+            "Sage": [
+              {
+                "accept": [
+                  "Zoe"
+                ],
+                "when": "afterCastEnd",
+                "note": "With a shield, after the stack",
+                "minCount": 1
+              }
+            ],
+            "Astrologian": [
+              {
+                "accept": [
+                  "Celestial Opposition"
+                ],
+                "when": "afterCastEnd",
+                "note": "Or Collective Unconscious if unused",
+                "minCount": 1
+              }
+            ]
+          }
+        },
+        {
+          "id": "orbs-1",
+          "label": "First two orbs",
+          "anchor": {
+            "cast": "Aetheroplasm",
+            "occurrence": 1
+          },
+          "columns": {
+            "OT": [
+              {
+                "reminder": "Short cooldown on the melee who takes orbs with you",
+                "minCount": 1
+              }
+            ],
+            "Scholar": [
+              {
+                "reminder": "Excogitation or fairy tether on the melee at the orbs",
+                "minCount": 1
+              }
+            ],
+            "Sage": [
+              {
+                "reminder": "Taurochole on the melee at the orbs",
+                "minCount": 1
+              }
+            ],
+            "White Mage": [
+              {
+                "reminder": "Top the melee at the orbs",
+                "minCount": 1
+              }
+            ],
+            "Astrologian": [
+              {
+                "reminder": "Top the melee at the orbs",
+                "minCount": 1
+              }
+            ],
+            "Melee 1": [
+              {
+                "reminder": "Bloodbath, Second Wind or a personal for the two orbs",
+                "minCount": 1
+              }
+            ]
+          }
+        },
+        {
+          "id": "searing-wind",
+          "label": "Searing Wind",
+          "anchor": {
+            "cast": "Searing Wind",
+            "occurrence": 1
+          },
+          "columns": {
+            "Scholar": [
+              {
+                "reminder": "Fairy tether or Excogitation on the Searing Wind healer",
+                "minCount": 1
+              }
+            ],
+            "Sage": [
+              {
+                "accept": [
+                  "Haima"
+                ],
+                "target": "healer",
+                "note": "On the Searing Wind healer",
+                "minCount": 1
+              }
+            ],
+            "Astrologian": [
+              {
+                "reminder": "Place the Star",
+                "minCount": 1
+              }
+            ]
+          }
+        },
+        {
+          "id": "orbs-2",
+          "label": "Last two orbs",
+          "anchor": {
+            "cast": "Aetheroplasm",
+            "occurrence": 3
+          },
+          "columns": {
+            "MT": [
+              {
+                "accept": [
+                  "Sheltron",
+                  "Holy Sheltron",
+                  "Raw Intuition",
+                  "Bloodwhetting",
+                  "The Blackest Night",
+                  "Heart of Stone",
+                  "Heart of Corundum"
+                ],
+                "note": "You take these alone",
+                "minCount": 1
+              }
+            ],
+            "White Mage": [
+              {
+                "reminder": "Heal through the orbs, Assize on cooldown",
+                "minCount": 1
+              }
+            ],
+            "Astrologian": [
+              {
+                "reminder": "Heal through the orbs",
+                "minCount": 1
+              }
+            ]
+          }
+        },
+        {
+          "id": "tank-purge",
+          "label": "Tank Purge",
+          "anchor": {
+            "cast": "Tank Purge",
+            "occurrence": 1
+          },
+          "columns": {
+            "MT": [
+              {
+                "accept": [
+                  "Divine Veil",
+                  "Shake It Off",
+                  "Heart of Light",
+                  "Dark Missionary"
+                ],
+                "minCount": 1
+              },
+              {
+                "forbid": [
+                  "Reprisal"
+                ],
+                "note": "Targeted mitigation on a raidwide costs limit break gauge",
+                "minCount": 1
+              }
+            ],
+            "OT": [
+              {
+                "forbid": [
+                  "Reprisal"
+                ],
+                "note": "Targeted mitigation on a raidwide costs limit break gauge",
+                "minCount": 1
+              }
+            ],
+            "Scholar": [
+              {
+                "accept": [
+                  "Sacred Soil"
+                ],
+                "minCount": 1
+              },
+              {
+                "accept": [
+                  "Succor",
+                  "Concitation",
+                  "Adloquium"
+                ],
+                "minCount": 1
+              }
+            ],
+            "Sage": [
+              {
+                "accept": [
+                  "Kerachole"
+                ],
+                "minCount": 1
+              },
+              {
+                "accept": [
+                  "Physis II"
+                ],
+                "minCount": 1
+              },
+              {
+                "accept": [
+                  "Eukrasian Prognosis",
+                  "Eukrasian Prognosis II"
+                ],
+                "minCount": 1
+              }
+            ],
+            "White Mage": [
+              {
+                "accept": [
+                  "Divine Benison"
+                ],
+                "target": "healer",
+                "note": "On the Searing Wind healer",
+                "minCount": 1
+              },
+              {
+                "reminder": "Top the party up",
+                "minCount": 1
+              }
+            ],
+            "Astrologian": [
+              {
+                "accept": [
+                  "Collective Unconscious"
+                ],
+                "minCount": 1
+              },
+              {
+                "reminder": "Top the party up",
+                "minCount": 1
+              }
+            ],
+            "Melee 1": [
+              {
+                "forbid": [
+                  "Feint"
+                ],
+                "note": "Targeted mitigation on a raidwide costs limit break gauge",
+                "minCount": 1
+              }
+            ],
+            "Melee 2": [
+              {
+                "forbid": [
+                  "Feint"
+                ],
+                "note": "Targeted mitigation on a raidwide costs limit break gauge",
+                "minCount": 1
+              }
+            ],
+            "Phys Range": [
+              {
+                "accept": [
+                  "Troubadour",
+                  "Tactician",
+                  "Shield Samba"
+                ],
+                "note": "Or on the Flaming Crush if the healers are behind",
+                "minCount": 1
+              },
+              {
+                "forbid": [
+                  "Dismantle"
+                ],
+                "note": "Targeted mitigation on a raidwide costs limit break gauge",
+                "minCount": 1
+              }
+            ],
+            "Caster": [
+              {
+                "forbid": [
+                  "Addle"
+                ],
+                "note": "Targeted mitigation on a raidwide costs limit break gauge",
+                "minCount": 1
+              }
+            ]
+          }
+        },
+        {
+          "id": "homing-lasers",
+          "label": "Homing Lasers",
+          "anchor": {
+            "cast": "Homing Lasers",
+            "occurrence": 1
+          },
+          "columns": {
+            "OT": [
+              {
+                "accept": [
+                  "Hallowed Ground",
+                  "Holmgang",
+                  "Living Dead",
+                  "Superbolide"
+                ],
+                "minCount": 1
+              }
+            ],
+            "Scholar": [
+              {
+                "reminder": "Top the party up",
+                "minCount": 1
+              }
+            ],
+            "Sage": [
+              {
+                "reminder": "Top the party up",
+                "minCount": 1
+              }
+            ],
+            "White Mage": [
+              {
+                "reminder": "Top the party up",
+                "minCount": 1
+              }
+            ],
+            "Astrologian": [
+              {
+                "reminder": "Top the party up",
+                "minCount": 1
+              }
+            ]
+          }
+        },
+        {
+          "id": "vulcan-burst",
+          "label": "Diffractive Laser and Vulcan Burst",
+          "anchor": {
+            "cast": "Vulcan Burst",
+            "occurrence": 1
+          },
+          "columns": {
+            "Scholar": [
+              {
+                "accept": [
+                  "Succor",
+                  "Concitation",
+                  "Adloquium"
+                ],
+                "note": "MT above 70% for the laser, with a new shield before the knockback",
+                "minCount": 1
+              }
+            ],
+            "Sage": [
+              {
+                "accept": [
+                  "Eukrasian Prognosis",
+                  "Eukrasian Prognosis II"
+                ],
+                "note": "MT above 70% for the laser, with a new shield before the knockback",
+                "minCount": 1
+              }
+            ],
+            "White Mage": [
+              {
+                "reminder": "MT above 70% for the laser",
+                "minCount": 1
+              }
+            ],
+            "Astrologian": [
+              {
+                "reminder": "MT above 70% for the laser",
+                "minCount": 1
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "UltimateSuppressionScenario": {
+      "mechanics": [
+        {
+          "id": "ultimate-suppression",
+          "label": "Ultimate Suppression",
+          "anchor": {
+            "cast": "Ultimate Suppression",
+            "occurrence": 1
+          },
+          "columns": {
+            "Scholar": [
+              {
+                "reminder": "Everyone at full HP",
+                "minCount": 1
+              },
+              {
+                "accept": [
+                  "Succor",
+                  "Concitation",
+                  "Adloquium"
+                ],
+                "when": "afterCastEnd",
+                "note": "Before you move out",
+                "minCount": 1
+              }
+            ],
+            "Sage": [
+              {
+                "reminder": "Everyone at full HP",
+                "minCount": 1
+              },
+              {
+                "accept": [
+                  "Eukrasian Prognosis",
+                  "Eukrasian Prognosis II"
+                ],
+                "when": "afterCastEnd",
+                "note": "Before you move out",
+                "minCount": 1
+              }
+            ],
+            "White Mage": [
+              {
+                "reminder": "Everyone at full HP, regen before you move out",
+                "minCount": 1
+              }
+            ],
+            "Astrologian": [
+              {
+                "reminder": "Everyone at full HP",
+                "minCount": 1
+              },
+              {
+                "accept": [
+                  "Earthly Star"
+                ],
+                "when": "afterCastEnd",
+                "minCount": 1
+              }
+            ]
+          }
+        },
+        {
+          "id": "eruptions",
+          "label": "Eruptions",
+          "anchor": {
+            "cast": "Eruption",
+            "occurrence": 1
+          },
+          "columns": {
+            "MT": [
+              {
+                "accept": [
+                  "Sheltron",
+                  "Holy Sheltron",
+                  "Raw Intuition",
+                  "Bloodwhetting",
+                  "The Blackest Night",
+                  "Heart of Stone",
+                  "Heart of Corundum"
+                ],
+                "minCount": 1
+              }
+            ],
+            "OT": [
+              {
+                "accept": [
+                  "Sheltron",
+                  "Holy Sheltron",
+                  "Raw Intuition",
+                  "Bloodwhetting",
+                  "The Blackest Night",
+                  "Heart of Stone",
+                  "Heart of Corundum"
+                ],
+                "note": "PLD can use Intervention on the MT",
+                "minCount": 1
+              }
+            ],
+            "Scholar": [
+              {
+                "accept": [
+                  "Whispering Dawn"
+                ],
+                "minCount": 1
+              },
+              {
+                "accept": [
+                  "Sacred Soil"
+                ],
+                "note": "In the middle",
+                "minCount": 1
+              }
+            ],
+            "Sage": [
+              {
+                "accept": [
+                  "Kerachole"
+                ],
+                "note": "As you move to the middle",
+                "minCount": 1
+              }
+            ],
+            "Astrologian": [
+              {
+                "accept": [
+                  "Collective Unconscious"
+                ],
+                "note": "As you move to the middle",
+                "minCount": 1
+              }
+            ]
+          }
+        },
+        {
+          "id": "aetherochemical-laser",
+          "label": "Aetherochemical Laser",
+          "anchor": {
+            "cast": "Aetherochemical Laser",
+            "occurrence": 2
+          },
+          "columns": {
+            "White Mage": [
+              {
+                "reminder": "Assize for the Gaol or the party",
+                "minCount": 1
+              }
+            ]
+          }
+        },
+        {
+          "id": "tank-purge",
+          "label": "Tank Purge",
+          "anchor": {
+            "cast": "Tank Purge",
+            "occurrence": 1
+          },
+          "columns": {
+            "MT": [
+              {
+                "forbid": [
+                  "Reprisal"
+                ],
+                "note": "Targeted mitigation on a raidwide costs limit break gauge",
+                "minCount": 1
+              }
+            ],
+            "OT": [
+              {
+                "accept": [
+                  "Divine Veil",
+                  "Shake It Off",
+                  "Heart of Light",
+                  "Dark Missionary"
+                ],
+                "minCount": 1
+              },
+              {
+                "forbid": [
+                  "Reprisal"
+                ],
+                "note": "Targeted mitigation on a raidwide costs limit break gauge",
+                "minCount": 1
+              }
+            ],
+            "Scholar": [
+              {
+                "accept": [
+                  "Succor",
+                  "Concitation",
+                  "Adloquium"
+                ],
+                "note": "Before it and again after",
+                "minCount": 1
+              }
+            ],
+            "Sage": [
+              {
+                "accept": [
+                  "Eukrasian Prognosis",
+                  "Eukrasian Prognosis II"
+                ],
+                "note": "Before it and again after",
+                "minCount": 1
+              }
+            ],
+            "White Mage": [
+              {
+                "reminder": "Everyone at full HP",
+                "minCount": 1
+              }
+            ],
+            "Astrologian": [
+              {
+                "reminder": "Everyone at full HP",
+                "minCount": 1
+              }
+            ],
+            "Melee 1": [
+              {
+                "forbid": [
+                  "Feint"
+                ],
+                "note": "Targeted mitigation on a raidwide costs limit break gauge",
+                "minCount": 1
+              }
+            ],
+            "Melee 2": [
+              {
+                "forbid": [
+                  "Feint"
+                ],
+                "note": "Targeted mitigation on a raidwide costs limit break gauge",
+                "minCount": 1
+              }
+            ],
+            "Phys Range": [
+              {
+                "forbid": [
+                  "Dismantle"
+                ],
+                "note": "Targeted mitigation on a raidwide costs limit break gauge",
+                "minCount": 1
+              }
+            ],
+            "Caster": [
+              {
+                "forbid": [
+                  "Addle"
+                ],
+                "note": "Targeted mitigation on a raidwide costs limit break gauge",
+                "minCount": 1
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "PrimalRouletteScenario": {
+      "mechanics": [
+        {
+          "id": "tank-purge",
+          "label": "Tank Purge",
+          "anchor": {
+            "cast": "Tank Purge",
+            "occurrence": 1
+          },
+          "columns": {
+            "MT": [
+              {
+                "forbid": [
+                  "Reprisal"
+                ],
+                "note": "Targeted mitigation on a raidwide costs limit break gauge",
+                "minCount": 1
+              }
+            ],
+            "OT": [
+              {
+                "accept": [
+                  "Divine Veil",
+                  "Shake It Off",
+                  "Heart of Light",
+                  "Dark Missionary"
+                ],
+                "minCount": 1
+              },
+              {
+                "forbid": [
+                  "Reprisal"
+                ],
+                "note": "Targeted mitigation on a raidwide costs limit break gauge",
+                "minCount": 1
+              }
+            ],
+            "Scholar": [
+              {
+                "accept": [
+                  "Succor",
+                  "Concitation",
+                  "Adloquium"
+                ],
+                "minCount": 1
+              }
+            ],
+            "Sage": [
+              {
+                "accept": [
+                  "Eukrasian Prognosis",
+                  "Eukrasian Prognosis II"
+                ],
+                "minCount": 1
+              }
+            ],
+            "White Mage": [
+              {
+                "reminder": "Everyone at full HP",
+                "minCount": 1
+              }
+            ],
+            "Astrologian": [
+              {
+                "reminder": "Everyone at full HP",
+                "minCount": 1
+              }
+            ],
+            "Melee 1": [
+              {
+                "forbid": [
+                  "Feint"
+                ],
+                "note": "Targeted mitigation on a raidwide costs limit break gauge",
+                "minCount": 1
+              }
+            ],
+            "Melee 2": [
+              {
+                "forbid": [
+                  "Feint"
+                ],
+                "note": "Targeted mitigation on a raidwide costs limit break gauge",
+                "minCount": 1
+              }
+            ],
+            "Phys Range": [
+              {
+                "forbid": [
+                  "Dismantle"
+                ],
+                "note": "Targeted mitigation on a raidwide costs limit break gauge",
+                "minCount": 1
+              }
+            ],
+            "Caster": [
+              {
+                "forbid": [
+                  "Addle"
+                ],
+                "note": "Targeted mitigation on a raidwide costs limit break gauge",
+                "minCount": 1
+              }
+            ]
+          }
+        },
+        {
+          "id": "ultima",
+          "label": "Ultima",
+          "anchor": {
+            "cast": "Ultima",
+            "occurrence": 1
+          },
+          "columns": {
+            "MT": [
+              {
+                "accept": [
+                  "Last Bastion",
+                  "Land Waker",
+                  "Dark Force",
+                  "Gunmetal Soul"
+                ],
+                "minCount": 1
+              }
+            ],
+            "OT": [
+              {
+                "reminder": "Tank LB3 if the MT can not",
+                "minCount": 1
+              }
+            ],
+            "Scholar": [
+              {
+                "accept": [
+                  "Succor",
+                  "Concitation",
+                  "Adloquium"
+                ],
+                "minCount": 1
+              },
+              {
+                "reminder": "No raises during the cast",
+                "minCount": 1
+              }
+            ],
+            "Sage": [
+              {
+                "accept": [
+                  "Eukrasian Prognosis",
+                  "Eukrasian Prognosis II"
+                ],
+                "minCount": 1
+              },
+              {
+                "reminder": "No raises during the cast",
+                "minCount": 1
+              }
+            ],
+            "White Mage": [
+              {
+                "reminder": "Regen and full HP, no raises during the cast",
+                "minCount": 1
+              }
+            ],
+            "Astrologian": [
+              {
+                "reminder": "Regen and full HP, no raises during the cast",
+                "minCount": 1
+              }
+            ],
+            "Melee 1": [
+              {
+                "accept": [
+                  "Feint"
+                ],
+                "minCount": 1
+              }
+            ],
+            "Phys Range": [
+              {
+                "accept": [
+                  "Dismantle"
+                ],
+                "minCount": 1
+              }
+            ],
+            "Caster": [
+              {
+                "accept": [
+                  "Addle"
+                ],
+                "minCount": 1
+              }
+            ]
+          }
+        },
+        {
+          "id": "aetheric-boom",
+          "label": "Aetheric Boom",
+          "anchor": {
+            "cast": "Aetheric Boom",
+            "occurrence": 1
+          },
+          "columns": {
+            "MT": [
+              {
+                "accept": [
+                  "Rampart"
+                ],
+                "note": "On the orbs",
+                "minCount": 1
+              },
+              {
+                "accept": [
+                  "Sentinel",
+                  "Guardian",
+                  "Vengeance",
+                  "Damnation",
+                  "Shadow Wall",
+                  "Shadowed Vigil",
+                  "Nebula",
+                  "Great Nebula"
+                ],
+                "minCount": 1
+              },
+              {
+                "accept": [
+                  "Bulwark",
+                  "Thrill of Battle",
+                  "Dark Mind",
+                  "Camouflage"
+                ],
+                "minCount": 1
+              },
+              {
+                "accept": [
+                  "Sheltron",
+                  "Holy Sheltron",
+                  "Raw Intuition",
+                  "Bloodwhetting",
+                  "The Blackest Night",
+                  "Heart of Stone",
+                  "Heart of Corundum"
+                ],
+                "minCount": 1
+              },
+              {
+                "reminder": "Tank LB1 on the orbs",
+                "minCount": 1
+              }
+            ],
+            "OT": [
+              {
+                "accept": [
+                  "Rampart"
+                ],
+                "note": "On the orbs",
+                "minCount": 1
+              },
+              {
+                "accept": [
+                  "Sentinel",
+                  "Guardian",
+                  "Vengeance",
+                  "Damnation",
+                  "Shadow Wall",
+                  "Shadowed Vigil",
+                  "Nebula",
+                  "Great Nebula"
+                ],
+                "minCount": 1
+              },
+              {
+                "accept": [
+                  "Bulwark",
+                  "Thrill of Battle",
+                  "Dark Mind",
+                  "Camouflage"
+                ],
+                "minCount": 1
+              },
+              {
+                "accept": [
+                  "Sheltron",
+                  "Holy Sheltron",
+                  "Raw Intuition",
+                  "Bloodwhetting",
+                  "The Blackest Night",
+                  "Heart of Stone",
+                  "Heart of Corundum"
+                ],
+                "minCount": 1
+              },
+              {
+                "reminder": "Tank LB1 on the orbs",
+                "minCount": 1
+              }
+            ],
+            "Scholar": [
+              {
+                "accept": [
+                  "Sacred Soil"
+                ],
+                "minCount": 1
+              },
+              {
+                "accept": [
+                  "Whispering Dawn"
+                ],
+                "minCount": 1
+              },
+              {
+                "reminder": "Indomitability and a shield",
+                "minCount": 1
+              }
+            ],
+            "Sage": [
+              {
+                "accept": [
+                  "Kerachole"
+                ],
+                "minCount": 1
+              },
+              {
+                "accept": [
+                  "Physis II"
+                ],
+                "minCount": 1
+              },
+              {
+                "reminder": "Ixochole and a shield",
+                "minCount": 1
+              }
+            ],
+            "White Mage": [
+              {
+                "accept": [
+                  "Asylum"
+                ],
+                "minCount": 1
+              },
+              {
+                "accept": [
+                  "Plenary Indulgence"
+                ],
+                "minCount": 1
+              },
+              {
+                "reminder": "Tetragrammaton on a tank",
+                "minCount": 1
+              }
+            ],
+            "Astrologian": [
+              {
+                "reminder": "Detonate the Star after the first orb",
+                "minCount": 1
+              }
+            ]
+          }
+        },
+        {
+          "id": "viscous-aetheroplasm",
+          "label": "Viscous Aetheroplasm (x3)",
+          "anchor": {
+            "cast": "Viscous Aetheroplasm",
+            "occurrence": 1
+          },
+          "columns": {
+            "MT": [
+              {
+                "accept": [
+                  "Sheltron",
+                  "Holy Sheltron",
+                  "Raw Intuition",
+                  "Bloodwhetting",
+                  "The Blackest Night",
+                  "Heart of Stone",
+                  "Heart of Corundum"
+                ],
+                "minCount": 1
+              }
+            ],
+            "OT": [
+              {
+                "accept": [
+                  "Intervention",
+                  "Nascent Flash",
+                  "The Blackest Night",
+                  "Heart of Corundum",
+                  "Heart of Stone"
+                ],
+                "target": "MT",
+                "minCount": 1
+              }
+            ],
+            "Scholar": [
+              {
+                "accept": [
+                  "Excogitation"
+                ],
+                "target": "OT",
+                "minCount": 1
+              },
+              {
+                "reminder": "Fairy tether on the MT",
+                "minCount": 1
+              }
+            ],
+            "Sage": [
+              {
+                "accept": [
+                  "Taurochole"
+                ],
+                "target": "tank",
+                "note": "On the squishiest tank",
+                "minCount": 1
+              }
+            ],
+            "White Mage": [
+              {
+                "reminder": "Assize",
+                "minCount": 1
+              }
+            ],
+            "Astrologian": [
+              {
+                "reminder": "Regen before you move out",
+                "minCount": 1
+              }
+            ]
+          }
+        },
+        {
+          "id": "primal-1",
+          "label": "Primal #1 and Aetheroplasm",
+          "anchor": {
+            "cast": "Viscous Aetheroplasm",
+            "occurrence": 2
+          },
+          "columns": {
+            "MT": [
+              {
+                "reminder": "PLD: Passage of Arms for the raidwide",
+                "minCount": 1
+              }
+            ],
+            "OT": [
+              {
+                "reminder": "PLD: Passage of Arms for the raidwide",
+                "minCount": 1
+              }
+            ],
+            "Scholar": [
+              {
+                "accept": [
+                  "Sacred Soil"
+                ],
+                "minCount": 1
+              },
+              {
+                "accept": [
+                  "Succor",
+                  "Concitation",
+                  "Adloquium"
+                ],
+                "minCount": 1
+              }
+            ],
+            "Sage": [
+              {
+                "accept": [
+                  "Kerachole"
+                ],
+                "minCount": 1
+              },
+              {
+                "accept": [
+                  "Eukrasian Prognosis",
+                  "Eukrasian Prognosis II"
+                ],
+                "minCount": 1
+              }
+            ],
+            "White Mage": [
+              {
+                "reminder": "Heal before the Aetheroplasm and before the raidwide",
+                "minCount": 1
+              }
+            ],
+            "Astrologian": [
+              {
+                "reminder": "Heal before the Aetheroplasm and before the raidwide",
+                "minCount": 1
+              }
+            ]
+          }
+        },
+        {
+          "id": "primal-2",
+          "label": "Primal #2 and Aetheroplasm",
+          "anchor": {
+            "cast": "Viscous Aetheroplasm",
+            "occurrence": 3
+          },
+          "columns": {
+            "MT": [
+              {
+                "accept": [
+                  "Sheltron",
+                  "Holy Sheltron",
+                  "Raw Intuition",
+                  "Bloodwhetting",
+                  "The Blackest Night",
+                  "Heart of Stone",
+                  "Heart of Corundum"
+                ],
+                "minCount": 1
+              },
+              {
+                "accept": [
+                  "Divine Veil",
+                  "Shake It Off",
+                  "Heart of Light",
+                  "Dark Missionary"
+                ],
+                "note": "For the raidwide",
+                "minCount": 1
+              }
+            ],
+            "OT": [
+              {
+                "accept": [
+                  "Intervention",
+                  "Nascent Flash",
+                  "The Blackest Night",
+                  "Heart of Corundum",
+                  "Heart of Stone"
+                ],
+                "target": "MT",
+                "minCount": 1
+              }
+            ],
+            "Scholar": [
+              {
+                "accept": [
+                  "Succor",
+                  "Concitation",
+                  "Adloquium"
+                ],
+                "minCount": 1
+              },
+              {
+                "accept": [
+                  "Fey Illumination"
+                ],
+                "note": "For the raidwide",
+                "minCount": 1
+              }
+            ],
+            "Sage": [
+              {
+                "accept": [
+                  "Eukrasian Prognosis",
+                  "Eukrasian Prognosis II"
+                ],
+                "minCount": 1
+              },
+              {
+                "accept": [
+                  "Physis II"
+                ],
+                "minCount": 1
+              }
+            ],
+            "White Mage": [
+              {
+                "reminder": "Heal before the Aetheroplasm and before the raidwide",
+                "minCount": 1
+              }
+            ],
+            "Astrologian": [
+              {
+                "accept": [
+                  "Collective Unconscious"
+                ],
+                "note": "For the raidwide",
+                "minCount": 1
+              },
+              {
+                "reminder": "Celestial Opposition while you move on Titan",
+                "minCount": 1
+              }
+            ],
+            "Melee 2": [
+              {
+                "accept": [
+                  "Feint"
+                ],
+                "note": "For the autos, it does not lower the raidwide",
+                "minCount": 1
+              }
+            ],
+            "Phys Range": [
+              {
+                "accept": [
+                  "Troubadour",
+                  "Tactician",
+                  "Shield Samba"
+                ],
+                "note": "As the primal starts, so it covers the Aetheroplasm and the raidwide",
+                "minCount": 1
+              }
+            ]
+          }
+        },
+        {
+          "id": "primal-3",
+          "label": "Primal #3 and Aetheroplasm",
+          "anchor": {
+            "cast": "Viscous Aetheroplasm",
+            "occurrence": 4
+          },
+          "columns": {
+            "MT": [
+              {
+                "accept": [
+                  "Sheltron",
+                  "Holy Sheltron",
+                  "Raw Intuition",
+                  "Bloodwhetting",
+                  "The Blackest Night",
+                  "Heart of Stone",
+                  "Heart of Corundum"
+                ],
+                "minCount": 1
+              }
+            ],
+            "OT": [
+              {
+                "accept": [
+                  "Intervention",
+                  "Nascent Flash",
+                  "The Blackest Night",
+                  "Heart of Corundum",
+                  "Heart of Stone"
+                ],
+                "target": "MT",
+                "minCount": 1
+              },
+              {
+                "accept": [
+                  "Divine Veil",
+                  "Shake It Off",
+                  "Heart of Light",
+                  "Dark Missionary"
+                ],
+                "note": "For the raidwide",
+                "minCount": 1
+              }
+            ],
+            "Scholar": [
+              {
+                "accept": [
+                  "Sacred Soil"
+                ],
+                "minCount": 1
+              },
+              {
+                "accept": [
+                  "Succor",
+                  "Concitation",
+                  "Adloquium"
+                ],
+                "minCount": 1
+              }
+            ],
+            "Sage": [
+              {
+                "accept": [
+                  "Kerachole"
+                ],
+                "minCount": 1
+              },
+              {
+                "accept": [
+                  "Eukrasian Prognosis",
+                  "Eukrasian Prognosis II"
+                ],
+                "minCount": 1
+              }
+            ],
+            "White Mage": [
+              {
+                "accept": [
+                  "Plenary Indulgence"
+                ],
+                "note": "When it is up",
+                "minCount": 1
+              },
+              {
+                "reminder": "Heal before the Aetheroplasm and before the raidwide",
+                "minCount": 1
+              }
+            ],
+            "Astrologian": [
+              {
+                "reminder": "Heal before the Aetheroplasm and before the raidwide",
+                "minCount": 1
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}
