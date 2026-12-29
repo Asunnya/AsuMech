@@ -66,7 +66,7 @@ public sealed partial class AsuMainWindow
         {
             bool restart;
             using (failed ? AsuTheme.PushAccentButton() : null)
-                restart = ImGui.Button("↻ Restart##strip-restart", size);
+                restart = ImGui.Button("Restart##strip-restart", size);
             if (restart) StartRun();
             ImGui.SameLine();
         }

@@ -108,12 +108,12 @@ public sealed partial class AsuMainWindow
         var restart = game.ActiveScenario is { } active && active == Selected;
         if (ZoneControl.OpcodeRefusal is { } opcodeRefusal && refusal == $"Cannot start: {opcodeRefusal}." && OpcodeUpdater.Instance is { } opcodes)
         {
-            if (ImGui.Button(OpcodeUpdater.Downloading ? "Fetching...###start" : "↻ Opcodes###start", size)) opcodes.Refresh();
+            if (ImGui.Button(OpcodeUpdater.Downloading ? "Fetching...###start" : "Opcodes###start", size)) opcodes.Refresh();
             if (ImGui.IsItemHovered())
                 ImGui.SetTooltip($"{refusal}\nClick to fetch the firewall opcodes again." + (OpcodeUpdater.LastFailure is { } failed ? $"\nLast try: {failed}." : ""));
             return;
         }
-        var label = plugin.Runs.StartWaitingOn != null ? "Waiting..." : restart ? "↻ Restart" : mode != Mode.Learn ? "▶ Start" : SelectedLesson != null ? "▶ Start lesson" : "▶ Try it";
+        var label = plugin.Runs.StartWaitingOn != null ? "Waiting..." : restart ? "Restart" : mode != Mode.Learn ? "Start" : SelectedLesson != null ? "Start lesson" : "Try it";
         ImGui.BeginDisabled(refusal != null);
         bool clicked;
         using (AsuTheme.PushAccentButton())

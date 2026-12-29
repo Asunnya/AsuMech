@@ -70,7 +70,7 @@ internal sealed class SupportWindow : Window
         using (AsuTheme.PushTextColor(AsuTheme.Muted)) ImGui.TextUnformatted("PayPal or card, from anywhere");
         using (AsuTheme.PushAccentButton())
         using (AsuTheme.PushPill())
-            if (ImGui.Button("Open Ko-fi  ↗##kofi", new Vector2(width, 0f))) Util.OpenLink(KoFi);
+            if (ImGui.Button("Open Ko-fi##kofi", new Vector2(width, 0f))) Util.OpenLink(KoFi);
     }
 
     private void DrawPix(float width)

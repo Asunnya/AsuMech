@@ -79,7 +79,7 @@ public sealed partial class AsuMainWindow
         ImGui.BeginDisabled(why != null);
         bool start;
         using (AsuTheme.PushAccentButton())
-            start = ImGui.Button(LearnSession.Current is { Ended: false } ? "◉ Learning…##learn" : "◉ Start lesson##learn");
+            start = ImGui.Button(LearnSession.Current is { Ended: false } ? "Learning…##learn" : "Start lesson##learn");
         ImGui.EndDisabled();
         if (ImGui.IsItemHovered(ImGuiHoveredFlags.AllowWhenDisabled))
             ImGui.SetTooltip(why ?? (learnLevel == LearnLevel.Exam ? "Counts toward your streak." : "Doesn't count toward your streak."));
@@ -93,7 +93,7 @@ public sealed partial class AsuMainWindow
             var role = LearnRole();
             Muted($"{l.Steps.Count} steps · {Plugin.Mastery.MasteredCount(l, role)} mastered as {ScenarioSetupUi.RoleLabels[(int)role + 1]}{(l.Toolboxes.Any() ? " · toolbox synced" : "")}{(ReplaySeed(l, role, learnLevel) is { } replay ? $" · replays the toolbox's roll (seed {replay})" : "")} · sources:");
             foreach (var source in l.Sources)
-                if (ImGui.SmallButton($"{source.Label} ↗##{source.Url}")) Util.OpenLink(source.Url);
+                if (ImGui.SmallButton($"{source.Label}##{source.Url}")) Util.OpenLink(source.Url);
             if (LearnSession.LastReport is { } report)
             {
                 Muted($"Last run: {report.Summary}");

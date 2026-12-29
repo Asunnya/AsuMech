@@ -93,7 +93,7 @@ internal sealed class TimelinePanel : Window
             var running = item.Running(now);
             var color = item.IsStep ? AsuTheme.Accent : running ? AsuTheme.Text : left <= 3f ? AsuTheme.Text : AsuTheme.Muted;
             var when = running ? "now" : $"{MathF.Max(0f, left):0.0}s";
-            draw.AddText(cursor, AsuTheme.U32(color), $"{when,6}  {(item.IsStep ? "▸ " : "")}{item.Name}");
+            draw.AddText(cursor, AsuTheme.U32(color), $"{when,6}  {(item.IsStep ? "> " : "")}{item.Name}");
             if (running && item.Resolve is { } resolve && resolve > item.At)
             {
                 var frac = Math.Clamp((now - item.At) / (resolve - item.At), 0f, 1f);

@@ -102,7 +102,7 @@ public sealed partial class AsuMainWindow
         Option(FeedbackKind.Scenario, "Request a scenario");
         Option(FeedbackKind.Strat, scenario is null ? "Request a strat" : $"Request a strat for {scenario}");
         Option(FeedbackKind.Bug, scenario is null ? "Report a problem" : $"Report a problem with {scenario}");
-        if (ImGui.Selectable("Talk to us on Discord ↗", false)) Util.OpenLink(FeedbackLinks.Discord);
+        if (ImGui.Selectable("Talk to us on Discord", false)) Util.OpenLink(FeedbackLinks.Discord);
 
         if (pendingFeedback is { } kind && feedbackPreview is { } issue)
         {
@@ -125,7 +125,7 @@ public sealed partial class AsuMainWindow
             ImGui.EndDisabled();
             if (send) SendFeedback(kind);
             ImGui.SameLine();
-            if (ImGui.Button("Open on GitHub ↗")) Util.OpenLink(issue.Url);
+            if (ImGui.Button("Open on GitHub")) Util.OpenLink(issue.Url);
             if (ImGui.IsItemHovered()) ImGui.SetTooltip("A pre-filled GitHub issue instead; needs a GitHub account.");
             if (feedbackStatus is { } status)
                 using (AsuTheme.PushTextColor(status.StartsWith("Sent", System.StringComparison.Ordinal) ? AsuTheme.Ok : AsuTheme.Bad))

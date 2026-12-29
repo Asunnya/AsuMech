@@ -18,7 +18,7 @@ public sealed partial class AsuMainWindow
 
     private void DrawSelector(float width)
     {
-        if (ImGui.Button($"{SelectorLabel()} ▾##selector", new Vector2(width, 0f)))
+        if (ImGui.Button($"{SelectorLabel()} ▼##selector", new Vector2(width, 0f)))
         {
             searchQuery = "";
             highlighted = 0;

@@ -52,7 +52,7 @@ public sealed partial class AsuMainWindow
         using (AsuTheme.PushPill())
         {
             ImGui.BeginDisabled(!choice || guest);
-            clicked = ImGui.Button($"Strat: {name}{(choice ? " ▾" : "")}##strat-pill");
+            clicked = ImGui.Button($"Strat: {name}{(choice ? " ▼" : "")}##strat-pill");
             ImGui.EndDisabled();
         }
         if (guest && ImGui.IsItemHovered(ImGuiHoveredFlags.AllowWhenDisabled))
