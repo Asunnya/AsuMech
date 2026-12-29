@@ -1304,11 +1304,11 @@ public sealed class RelayServer : IAsyncDisposable
         string body;
         try { body = await RelayHttp.ReadBodyAsync(stream, request, RunReportWire.MaxBodyBytes, token); }
         catch (Exception e) { log.Warn($"[reports] from {ip} ({peerId}) failed mid-body: {e.Message}"); return; }
-        var (outcome, name) = reports.Add(peerId, body);
+        var (outcome, name, software) = reports.Add(peerId, body);
         switch (outcome)
         {
             case RunReportStore.Outcome.Stored:
-                log.Info($"[reports] stored {name} from {ip} ({peerId})");
+                log.Info($"[reports] stored {name} for {software} from {ip} ({peerId})");
                 await RelayHttp.WriteJsonAsync(stream, JsonSerializer.Serialize(new { name }, RelayAdmin.Json), token, 201);
                 return;
             case RunReportStore.Outcome.Invalid: await Respond(400); return;

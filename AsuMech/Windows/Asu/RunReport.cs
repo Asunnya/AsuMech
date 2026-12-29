@@ -4,6 +4,7 @@ using System.IO;
 using System.Linq;
 using System.Text.Json;
 using System.Text.Json.Nodes;
+using AsuMech.Core;
 using AsuMech.Core.Game;
 using AsuMech.Core.Native.Interfaces;
 using AsuMech.Core.SimObjects;
@@ -67,10 +68,12 @@ internal static class RunReport
         {
             ["kind"] = kind,
             ["text"] = text.Length <= RunReportWire.MaxTextChars ? text : text[..RunReportWire.MaxTextChars],
+            [RunReportWire.SoftwareField] = RunReportWire.AsuMech,
             ["version"] = PluginBuildInfo.Version,
             ["build"] = PluginBuildInfo.ShortChecksum,
             ["createdUtc"] = DateTime.UtcNow,
         };
+        if (kind == RunReportWire.Bug) report[RunReportWire.LogField] = ReportLog.Tail(DiagnosticLog.Snapshot(), PlayerName());
         if (scenario is null) return report;
         report["scenario"] = new JsonObject
         {
@@ -120,6 +123,18 @@ internal static class RunReport
             };
         }
         return report;
+    }
+
+    private static string? PlayerName() => Plugin.ObjectTable.LocalPlayer?.Name.TextValue;
+
+    // The log is the only part that can grow past what the server takes.
+    public static string ForSending(JsonObject report)
+    {
+        var json = report.ToJsonString();
+        if (System.Text.Encoding.UTF8.GetByteCount(json) <= RunReportWire.MaxBodyBytes) return json;
+        var smaller = (JsonObject)report.DeepClone();
+        smaller.Remove(RunReportWire.LogField);
+        return smaller.ToJsonString();
     }
 
     private static JsonArray Party(SimWorld world)

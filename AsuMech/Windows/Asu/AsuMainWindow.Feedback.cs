@@ -112,7 +112,7 @@ public sealed partial class AsuMainWindow
                 {
                     FeedbackKind.Scenario => "Which fight and mechanic, and why it's worth practicing?",
                     FeedbackKind.Strat => "Which strat? A raidplan, toolbox or guide link helps most.",
-                    _ => "What happened, and what did you expect? The run's details (time, mechanic, rolls, positions) are added for you. No names are sent.",
+                    _ => "What happened, and what did you expect? The run's details (time, mechanic, rolls, positions) and the plugin's log of it are added for you. No names are sent.",
                 });
             if (Plugin.Game.Held)
                 using (AsuTheme.PushTextColor(AsuTheme.Accent))
@@ -146,7 +146,7 @@ public sealed partial class AsuMainWindow
         report["text"] = feedbackText.Trim();
         try { feedbackSaved = RunReport.Save(report); }
         catch (System.Exception e) { feedbackSaved = null; Core.DiagnosticLog.Warn($"[Feedback] saving the report failed: {e.Message}"); }
-        var json = report.ToJsonString();
+        var json = RunReport.ForSending(report);
         var (url, token, credential) = StudyRelayPost.Destination();
         feedbackSending = true;
         feedbackStatus = null;

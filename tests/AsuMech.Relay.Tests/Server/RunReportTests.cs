@@ -45,6 +45,42 @@ public class RunReportTests
         Assert.That((await Get(port, "/reports/..%2Fsecret.json", AdminToken)).Body, Is.EqualTo("null"));
     }
 
+    [TestCase("""{"kind":"log","reportingForSoftware":"Other Tool 2.1","log":"line one\nline two"}""", "log", "Other Tool 2.1")]
+    [TestCase("""{"kind":"bug","text":"x","reportingForSoftware":"AsuMech","log":""}""", "bug", "AsuMech")]
+    [TestCase("""{"kind":"bug","text":"from an older plugin"}""", "bug", "AsuMech")]
+    public async Task AReportSaysWhichSoftwareItIsForAndMayCarryItsLog(string json, string kind, string software)
+    {
+        var log = new KeepingLog();
+        await using var server = new RelayServer(new RelayOptions { BindAddress = IPAddress.Loopback, Port = 0, AdminToken = AdminToken, RecordingsDir = dir }, log);
+        server.Start();
+        var port = server.LocalEndPoint!.Port;
+
+        var (status, body) = await Post(port, RelayWire.NewSecret(), json);
+        Assert.That(status, Is.EqualTo(201));
+        var name = JsonDocument.Parse(body).RootElement.GetProperty("name").GetString()!;
+        Assert.That(name, Does.Contain($"_{kind}_"));
+
+        var stored = JsonNode.Parse((await Get(port, $"/reports/{name}", AdminToken)).Body)!;
+        Assert.That((string?)stored["reportingForSoftware"], Is.EqualTo(software));
+        Assert.That(stored["report"]!.ToJsonString(), Is.EqualTo(JsonNode.Parse(json)!.ToJsonString()));
+        Assert.That(log.Lines, Has.Some.Contains($"stored {name} for {software}"));
+    }
+
+    private sealed class KeepingLog : IRelayLog
+    {
+        public System.Collections.Concurrent.ConcurrentQueue<string> Lines { get; } = new();
+        public void Info(string message) => Lines.Enqueue(message);
+        public void Warn(string message) => Lines.Enqueue(message);
+        public void Detail(string message) => Lines.Enqueue(message);
+    }
+
+    [TestCase("""{"kind":"log","log":"no software named"}""")]
+    [TestCase("""{"kind":"log","reportingForSoftware":"Tool"}""")]
+    [TestCase("""{"kind":"log","reportingForSoftware":"Tool","log":"  "}""")]
+    [TestCase("""{"kind":"log","reportingForSoftware":"Tool","log":7}""")]
+    [TestCase("""{"kind":"log","reportingForSoftware":"Tool\nfake log line","log":"x"}""")]
+    [TestCase("""{"kind":"bug","text":"x","reportingForSoftware":""}""")]
+    [TestCase("""{"kind":"bug","text":"x","reportingForSoftware":5}""")]
     [TestCase("""{"kind":"spam","text":"x"}""")]
     [TestCase("""{"kind":"bug"}""")]
     [TestCase("""["bug"]""")]

@@ -571,10 +571,19 @@ asumech-relay --admin --host https://relay.yourdomain.com --admin-token <admin-t
 The same relay takes the plugin's "Report a problem" and scenario/strat requests (`POST /reports`,
 at most 30 an hour per player): one JSON file each in `reports/` under the recordings folder, with
 the run's context (scenario, strat, role, mode, seed, run time, rolled state, lesson step, party
-positions and orders, recent actions and failures). Fetch the new ones with:
+positions and orders, recent actions and failures) and the end of the plugin's log. Fetch the new
+ones with:
 
 ```
 asumech-relay --admin --host https://relay.yourdomain.com --admin-token <admin-token> --reports --out reports
+```
+
+Every report says which program it is for in `reportingForSoftware` (letters, digits, spaces and
+`.`, `_`, `-`, up to 40 characters); one without it counts as `AsuMech`. Another program can send its
+log through the same endpoint, with the same headers and limits (256 KB a report):
+
+```json
+{ "kind": "log", "reportingForSoftware": "MyTool", "log": "the log text", "text": "an optional note" }
 ```
 
 ### The built-in study server

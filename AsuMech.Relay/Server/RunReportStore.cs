@@ -11,7 +11,8 @@ namespace AsuMech.Relay;
 public sealed record RunReportInfo(string Name, long Bytes, DateTime ModifiedUtc);
 
 // POST /reports lands here, one JSON file each: when, who (the first 8 characters of the relay id)
-// and the report as sent. Like lesson feedback, the per-peer hourly cap is the real limit.
+// which
+// software it is for, and the report as sent. Like lesson feedback, the per-peer hourly cap is the real limit.
 internal sealed class RunReportStore(string? dir, Func<DateTime> now)
 {
     public const int PerPeerPerHour = 30;
@@ -24,19 +25,20 @@ internal sealed class RunReportStore(string? dir, Func<DateTime> now)
 
     public bool Enabled => dir != null;
 
-    public (Outcome Outcome, string? Name) Add(Guid peer, string body)
+    public (Outcome Outcome, string? Name, string? Software) Add(Guid peer, string body)
     {
-        if (dir is null) return (Outcome.Failed, null);
+        if (dir is null) return (Outcome.Failed, null, null);
         JsonObject? report;
         try { report = JsonNode.Parse(body) as JsonObject; }
-        catch (JsonException) { return (Outcome.Invalid, null); }
-        if (report is null || !RunReportWire.IsValid(report)) return (Outcome.Invalid, null);
+        catch (JsonException) { return (Outcome.Invalid, null, null); }
+        if (report is null || !RunReportWire.IsValid(report)) return (Outcome.Invalid, null, null);
+        var software = RunReportWire.SoftwareOf(report);
         var at = now();
         var who = peer.ToString("N")[..8];
         lock (gate)
         {
             var (start, count) = recent.TryGetValue(peer, out var r) && at - r.Start < TimeSpan.FromHours(1) ? r : (at, 0);
-            if (count >= PerPeerPerHour) return (Outcome.TooMany, null);
+            if (count >= PerPeerPerHour) return (Outcome.TooMany, null, software);
             recent[peer] = (start, count + 1);
             try
             {
@@ -44,12 +46,12 @@ internal sealed class RunReportStore(string? dir, Func<DateTime> now)
                 var stem = $"{at:yyyyMMdd-HHmmss}_{(string)report["kind"]!}_{who}";
                 var name = stem + ".json";
                 for (var n = 2; File.Exists(Path.Combine(dir, name)); n++) name = $"{stem}_{n}.json";
-                var stored = new JsonObject { ["at"] = at, ["peer"] = who, ["report"] = report };
+                var stored = new JsonObject { ["at"] = at, ["peer"] = who, [RunReportWire.SoftwareField] = software, ["report"] = report };
                 File.WriteAllText(Path.Combine(dir, name), stored.ToJsonString(new JsonSerializerOptions { WriteIndented = true }));
-                return (Outcome.Stored, name);
+                return (Outcome.Stored, name, software);
             }
-            catch (IOException) { return (Outcome.Failed, null); }
-            catch (UnauthorizedAccessException) { return (Outcome.Failed, null); }
+            catch (IOException) { return (Outcome.Failed, null, software); }
+            catch (UnauthorizedAccessException) { return (Outcome.Failed, null, software); }
         }
     }
 
