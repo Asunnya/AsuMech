@@ -5,6 +5,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using AsuMech.Core;
 using AsuMech.Core.Game;
+using AsuMech.Core.Game.Party;
 using AsuMech.Core.Native.Implementations;
 using AsuMech.Core.Native.Implementations.Interop;
 using AsuMech.Core.Native.Implementations.Pointers;
@@ -66,6 +67,7 @@ public sealed class Plugin : IAsyncDalamudPlugin
     internal RunController Runs { get; private set; } = null!;
     internal ScenarioPicker Picker { get; private set; } = null!;
 
+    private readonly BotModels botModels = new();
     private readonly WindowSystem windowSystem = new("AnoMech"); // rename:keep
 
     // Plugin-lifetime singletons, static like the PluginServices above so sim code reaches them
@@ -395,6 +397,8 @@ public sealed class Plugin : IAsyncDalamudPlugin
         catch (Exception e) { DiagnosticLog.Warn($"[Plugin] Runs.Tick threw: {e}"); }
         try { Game.Tick(fw->FrameDeltaTime); }
         catch (Exception e) { DiagnosticLog.Warn($"[Plugin] Game.Tick threw: {e}"); }
+        try { botModels.Tick(Game.World.Party, Config.HideBots); }
+        catch (Exception e) { DiagnosticLog.Warn($"[Plugin] BotModels.Tick threw: {e}"); }
         try { ReadyCheck.Tick(); }
         catch (Exception e) { DiagnosticLog.Warn($"[Plugin] ReadyCheckNotifier.Tick threw: {e}"); }
         try { PullState.Tick(Game); }

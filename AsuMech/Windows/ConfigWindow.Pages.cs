@@ -155,6 +155,8 @@ public sealed partial class ConfigWindow
         Switch("Show success and failure marks", configuration.EnableMechanicResultMarks, on => configuration.EnableMechanicResultMarks = on);
         Switch("Hide \"Duty Commenced\"", configuration.HideDutyCommenced, on => configuration.HideDutyCommenced = on,
             "The duty timer doesn't show either.");
+        Switch("Hide the bots", configuration.HideBots, on => configuration.HideBots = on,
+            "Only on your screen. They still move, soak and take hits, and other players stay visible.");
         Switch("Show speed control", configuration.ShowSpeedControl, on => configuration.ShowSpeedControl = on,
             "Under God mode in the main window. Bots can die at other speeds, since they still run at normal speed.");
         Switch("Suppress scenario music", configuration.SuppressBgm, on => configuration.SuppressBgm = on);
