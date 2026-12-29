@@ -1,0 +1,129 @@
+{
+  "scenario": "UmadP1TeleTrouncingScenario",
+  "strat": "Yan",
+  "sources": [
+    {
+      "label": "Yan: Dancing Mad guide (Japanese)",
+      "url": "https://yan-flash.com/ultimate/yosei-ranbu"
+    },
+    {
+      "label": "Kitten ERP Guides: DMU, the Yan strat in English",
+      "url": "https://kitten-erp-guides.moe/ultimates/dmu"
+    }
+  ],
+  "steps": [
+    {
+      "key": {
+        "cls": "UmadP1TeleTrouncingAi",
+        "time": 7.5,
+        "line": 40
+      },
+      "title": "Place your first arrow (7s)",
+      "cue": "Tele-portent on you",
+      "rule": "Arrows go around the four number markers. Two matching arrows take a corner of the arena outside a marker: Down at 1, Left at 2, Up at 3, Right at 4, the 7-second arrow right on the corner. Two different arrows stand just inside that ring, one on each side of a marker: Left and Up at 1, Up and Right at 2, Right and Down at 3, Down and Left at 4. Drop your 7-second arrow first.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UmadP1TeleTrouncingAi",
+        "time": 14.4,
+        "line": 41
+      },
+      "title": "Place your second arrow (10s)",
+      "cue": "Your first arrow goes off",
+      "rule": "Move to your 10-second arrow's spot at the same marker: with matching arrows, one step along the wall the way your arrow points; with different arrows, the other side of the marker.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UmadP1TeleTrouncingAi",
+        "time": 17.5,
+        "line": 44
+      },
+      "title": "Trap stacks: supports west, DPS east",
+      "cue": "Your second arrow goes off",
+      "rule": "Supports stack 4m west of the middle, DPS 4m east. Each group's Double-trouble Trap player stands 3m behind it, further out on the same line, so the knockback throws the group through Kefka to the other side.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UmadP1TeleTrouncingAi",
+        "time": 24.3,
+        "line": 47
+      },
+      "title": "Take your fixed tether spot",
+      "cue": "The Trap's knockback lands",
+      "rule": "Everyone has one fixed spot for the statue's tether, whichever tether they hold, on the diagonals through the number markers: tanks and melee inside the box, healers and ranged on the markers behind them. The spacing matters: the confused players run at whoever is nearest.",
+      "roles": {
+        "MainTank": {
+          "rule": "Inside marker 1, north-west."
+        },
+        "OffTank": {
+          "rule": "Inside marker 2, north-east."
+        },
+        "RegenHealer": {
+          "rule": "On marker 4, south-west."
+        },
+        "ShieldHealer": {
+          "rule": "On marker 3, south-east."
+        },
+        "MeleeDpsA": {
+          "rule": "Inside marker 4, south-west."
+        },
+        "MeleeDpsB": {
+          "rule": "Inside marker 3, south-east."
+        },
+        "PhysRangedDps": {
+          "rule": "On marker 1, north-west."
+        },
+        "CasterDps": {
+          "rule": "On marker 2, north-east."
+        }
+      },
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UmadP1TeleTrouncingAi",
+        "time": 35.2,
+        "line": 51
+      },
+      "title": "Mystery Magic: stack or spread, dodge the lines",
+      "cue": "Kefka starts Mystery Magic",
+      "rule": "Flagrant Fire is a stack or a spread; a fake orb on Kefka's cast flips what the marker shows. Stack: DPS by marker 1, north-west, supports by marker 3, south-east. Spread: tanks and melee just inside the number markers, healers and ranged at the wall on the cardinals. Step out of a real lightning lane.",
+      "roles": {
+        "MainTank": {
+          "rule": "Spread by marker 4, south-west; stack south-east."
+        },
+        "OffTank": {
+          "rule": "Spread by marker 3, south-east; stack south-east."
+        },
+        "MeleeDpsA": {
+          "rule": "Spread by marker 1, north-west; stack north-west."
+        },
+        "MeleeDpsB": {
+          "rule": "Spread by marker 2, north-east; stack north-west."
+        },
+        "RegenHealer": {
+          "rule": "Spread at the south wall; stack south-east."
+        },
+        "ShieldHealer": {
+          "rule": "Spread at the east wall; stack south-east."
+        },
+        "PhysRangedDps": {
+          "rule": "Spread at the west wall; stack north-west."
+        },
+        "CasterDps": {
+          "rule": "Spread at the north wall; stack north-west."
+        }
+      },
+      "tolerance": 2.5,
+      "skip": false
+    }
+  ],
+  "draft": true
+}

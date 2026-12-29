@@ -1,0 +1,430 @@
+{
+  "scenario": "UmadP1OpeningScenario",
+  "strat": "Yan",
+  "sources": [
+    {
+      "label": "Yan: Dancing Mad guide (Japanese)",
+      "url": "https://yan-flash.com/ultimate/yosei-ranbu"
+    },
+    {
+      "label": "Kitten ERP Guides: DMU, the Yan strat in English",
+      "url": "https://kitten-erp-guides.moe/ultimates/dmu"
+    }
+  ],
+  "steps": [
+    {
+      "key": {
+        "cls": "UmadP1OpeningAi",
+        "time": 0.3,
+        "line": 70
+      },
+      "title": "Opening positions",
+      "cue": "Kefka appears",
+      "rule": "Stack 5m south of Kefka, behind him, out of Revolting Ruin III's cone.",
+      "roles": {
+        "MainTank": {
+          "rule": "Tank Kefka 5m north of the centre, facing him away from the party."
+        },
+        "OffTank": {
+          "rule": "Wait 4m west of the centre, ready to take over."
+        }
+      },
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UmadP1OpeningAi",
+        "time": 10.6,
+        "line": 71
+      },
+      "title": "Tank swap",
+      "cue": "Revolting Ruin III's second hit",
+      "rule": "The party stays stacked 5m south.",
+      "roles": {
+        "OffTank": {
+          "rule": "Provoke and take Kefka's spot 5m north for the next hits."
+        },
+        "MainTank": {
+          "rule": "Hand Kefka over and drop back to 4m west of the centre."
+        }
+      },
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UmadP1OpeningAi",
+        "time": 22,
+        "line": 72
+      },
+      "title": "Supports west, DPS east",
+      "cue": "Graven Image tethers one role group",
+      "rule": "Supports wait 5m west of Kefka, DPS 5m east. If your group has the Graven Image tethers, wait at the north wall on your side instead: the tether's Pulse Wave will push you back south.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UmadP1OpeningAi",
+        "time": 24.4,
+        "line": 73
+      },
+      "title": "Read fire and ice, pre-position",
+      "cue": "Mystery Magic: fire and ice orbs on Kefka, fire markers",
+      "rule": "Pick the quadrant on your side that the real ice misses (a lie orb on Kefka means the telegraphed cones are the safe ones): supports in the west quadrant, DPS in the east one. Stack: the group gathers in the middle of that quadrant; spread: take your spread spot there. A lie fire orb means do the opposite of the markers. Tethered players stand north of that spot (no further than the wall) so Pulse Wave pushes them toward it, then walk the rest.",
+      "roles": {
+        "MainTank": {
+          "rule": "Spread: 10m from the centre, by the north-south line of your quadrant."
+        },
+        "MeleeDpsA": {
+          "rule": "Spread: 10m from the centre, by the north-south line of your quadrant."
+        },
+        "OffTank": {
+          "rule": "Spread: beside Kefka on your side, about 7m out."
+        },
+        "MeleeDpsB": {
+          "rule": "Spread: beside Kefka on your side, about 7m out."
+        },
+        "RegenHealer": {
+          "rule": "Spread: far out on the diagonal of your quadrant."
+        },
+        "PhysRangedDps": {
+          "rule": "Spread: far out on the diagonal of your quadrant."
+        },
+        "ShieldHealer": {
+          "rule": "Spread: on the wall of your side, near the east-west line."
+        },
+        "CasterDps": {
+          "rule": "Spread: on the wall of your side, near the east-west line."
+        }
+      },
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UmadP1OpeningAi",
+        "time": 28.259998,
+        "line": 74
+      },
+      "title": "Settle for Flagrant Fire III",
+      "cue": "Pulse Wave knocks the tethered group south",
+      "rule": "After the knockback, settle into your stack or spread spot in your group's safe quadrant.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UmadP1OpeningAi",
+        "time": 30.39,
+        "line": 75
+      },
+      "title": "Wave Cannon line",
+      "cue": "Flagrant Fire III resolves",
+      "rule": "Line up 3m south of the centre, west to east: H2, H1, OT, MT, M1, M2, R1, R2. Wave Cannon hits four of you and drops a tower under each.",
+      "roles": {
+        "ShieldHealer": {
+          "rule": "West end of the line, at the wall."
+        },
+        "RegenHealer": {
+          "rule": "Second from the west."
+        },
+        "OffTank": {
+          "rule": "Third from the west."
+        },
+        "MainTank": {
+          "rule": "Just west of the centre."
+        },
+        "MeleeDpsA": {
+          "rule": "Just east of the centre."
+        },
+        "MeleeDpsB": {
+          "rule": "Third from the east."
+        },
+        "PhysRangedDps": {
+          "rule": "Second from the east."
+        },
+        "CasterDps": {
+          "rule": "East end of the line, at the wall."
+        }
+      },
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UmadP1OpeningAi",
+        "time": 35.09,
+        "line": 76
+      },
+      "title": "Soak the towers",
+      "cue": "Explosion towers drop under the lasered players",
+      "rule": "If Wave Cannon hit you, step 6.5m north out of your tower. If not, soak a tower on your half, taking them from the middle of the line outward: MT first for supports, M1 first for DPS.",
+      "tolerance": 1.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UmadP1OpeningAi",
+        "time": 38.1,
+        "line": 77
+      },
+      "title": "First confetti stack",
+      "cue": "Double-trouble Trap on one support and one DPS",
+      "rule": "Supports stack 6m west, DPS 6m east. The Double-trouble Trap player of your group stands 2.5m further out, so the stack's knockback pushes the group in toward the middle.",
+      "tolerance": 1.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UmadP1OpeningAi",
+        "time": 43.05,
+        "line": 78
+      },
+      "title": "Dodge lightning and ice",
+      "cue": "Mystery Magic: ice and lightning orbs on Kefka",
+      "rule": "From where the knockback left you, move to the nearest spot clear of both the real ice quadrants and the real Thrumming Thunder III lanes. A lie orb flips its element: the telegraphed cones or lines are then the safe ones.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UmadP1OpeningAi",
+        "time": 45.97,
+        "line": 79
+      },
+      "title": "Regroup for Light of Judgment",
+      "cue": "Mystery Magic resolves",
+      "rule": "Stack 5m south of Kefka again for Light of Judgment and the Hyperdrive busters.",
+      "roles": {
+        "OffTank": {
+          "rule": "Keep Kefka 5m north of the centre."
+        },
+        "MainTank": {
+          "rule": "Wait 4m west of the centre."
+        }
+      },
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UmadP1OpeningAi",
+        "time": 74.479996,
+        "line": 81
+      },
+      "title": "Stack south for the first puddles",
+      "cue": "Blizzard III Blowout and the gravity and rock tethers",
+      "rule": "Everyone stacks 10m south, on the side the real ice misses: just west of the centre line if the real cones hit north-west and south-east, otherwise just east. Gravitas drops its puddles here.",
+      "tolerance": 1.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UmadP1OpeningAi",
+        "time": 79.61,
+        "line": 82
+      },
+      "title": "First rocks spread",
+      "cue": "Gravitas drops the first puddles",
+      "rule": "The gravity group gathers in the middle. The rock group spreads around the south puddle: two level with the centre, west and east, and two far out south-west and south-east.",
+      "roles": {
+        "OffTank": {
+          "rule": "Keep Kefka 5.5m north of the centre and bait Revolting Ruin III there."
+        },
+        "MainTank": {
+          "rule": "Rocks: 10m west. Gravity: stack in the middle."
+        },
+        "MeleeDpsA": {
+          "rule": "Rocks: 10m west. Gravity: stack in the middle."
+        },
+        "MeleeDpsB": {
+          "rule": "Rocks: 9m east. Gravity: stack in the middle."
+        },
+        "RegenHealer": {
+          "rule": "Rocks: far south-west. Gravity: stack in the middle."
+        },
+        "PhysRangedDps": {
+          "rule": "Rocks: far south-west. Gravity: stack in the middle."
+        },
+        "ShieldHealer": {
+          "rule": "Rocks: far south-east. Gravity: stack in the middle."
+        },
+        "CasterDps": {
+          "rule": "Rocks: far south-east. Gravity: stack in the middle."
+        }
+      },
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UmadP1OpeningAi",
+        "time": 83.7,
+        "line": 83
+      },
+      "title": "Leave Kefka's north cone",
+      "cue": "Vitrophyre's rocks land",
+      "rule": "Gather just south of the centre, out of Revolting Ruin III's cone towards the north.",
+      "roles": {
+        "OffTank": {
+          "rule": "Stay north on Kefka for Revolting Ruin III."
+        }
+      },
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UmadP1OpeningAi",
+        "time": 88.43,
+        "line": 84
+      },
+      "title": "Dodge the first half-room Will",
+      "cue": "A Will statue winds up",
+      "rule": "Stack 6m out on the half away from the Will statue that winds up: the east statue cleaves the east half, the west one the west half.",
+      "roles": {
+        "OffTank": {
+          "rule": "Stay north on Kefka, sliding 4m to the safe side."
+        }
+      },
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UmadP1OpeningAi",
+        "time": 93.5,
+        "line": 85
+      },
+      "title": "Stack north for the second puddles",
+      "cue": "The half-room Will goes off",
+      "rule": "Everyone stacks 10m north, so the second Gravitas puddles drop there.",
+      "tolerance": 1.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UmadP1OpeningAi",
+        "time": 98.07,
+        "line": 86
+      },
+      "title": "Second rocks spread",
+      "cue": "Gravitas drops the second puddles",
+      "rule": "The gravity group gathers in the middle. The rock group spreads around the north puddle the same way: two level with the centre, west and east, and two far out north-west and north-east.",
+      "roles": {
+        "MainTank": {
+          "rule": "Rocks: 10m west. Gravity: stack in the middle."
+        },
+        "MeleeDpsA": {
+          "rule": "Rocks: 10m west. Gravity: stack in the middle."
+        },
+        "OffTank": {
+          "rule": "Rocks: 9m east. Gravity: stack in the middle."
+        },
+        "MeleeDpsB": {
+          "rule": "Rocks: 9m east. Gravity: stack in the middle."
+        },
+        "RegenHealer": {
+          "rule": "Rocks: far north-west. Gravity: stack in the middle."
+        },
+        "PhysRangedDps": {
+          "rule": "Rocks: far north-west. Gravity: stack in the middle."
+        },
+        "ShieldHealer": {
+          "rule": "Rocks: far north-east. Gravity: stack in the middle."
+        },
+        "CasterDps": {
+          "rule": "Rocks: far north-east. Gravity: stack in the middle."
+        }
+      },
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UmadP1OpeningAi",
+        "time": 102.13,
+        "line": 87
+      },
+      "title": "Dodge the second half-room Will",
+      "cue": "Vitrophyre resolves, a Will statue winds up",
+      "rule": "Stack 6m out on the half away from the winding-up Will statue.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UmadP1OpeningAi",
+        "time": 106.63,
+        "line": 95
+      },
+      "title": "Second confetti: beside Kefka, toward your puddle",
+      "cue": "The second Will goes off",
+      "rule": "The Double-trouble Trap players stand right beside Kefka, the support west and the DPS east. The other supports stack on the line from their Trap player to the north puddle, the other DPS on the line to the south puddle, so the knockback throws each group into its puddle.",
+      "roles": {
+        "MainTank": {
+          "rule": "North-west of Kefka, between the west Trap player and the north puddle; with the Trap, 4.7m due west."
+        },
+        "OffTank": {
+          "rule": "North-west of Kefka, between the west Trap player and the north puddle; with the Trap, 4.7m due west."
+        },
+        "RegenHealer": {
+          "rule": "North-west of Kefka, between the west Trap player and the north puddle; with the Trap, 4.7m due west."
+        },
+        "ShieldHealer": {
+          "rule": "North-west of Kefka, between the west Trap player and the north puddle; with the Trap, 4.7m due west."
+        },
+        "MeleeDpsA": {
+          "rule": "South-east of Kefka, between the east Trap player and the south puddle; with the Trap, 4.7m due east."
+        },
+        "MeleeDpsB": {
+          "rule": "South-east of Kefka, between the east Trap player and the south puddle; with the Trap, 4.7m due east."
+        },
+        "PhysRangedDps": {
+          "rule": "South-east of Kefka, between the east Trap player and the south puddle; with the Trap, 4.7m due east."
+        },
+        "CasterDps": {
+          "rule": "South-east of Kefka, between the east Trap player and the south puddle; with the Trap, 4.7m due east."
+        }
+      },
+      "tolerance": 1.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UmadP1OpeningAi",
+        "time": 111.72,
+        "line": 96
+      },
+      "title": "Pop the puddles",
+      "cue": "Double-trouble Trap knocks you into your puddle",
+      "rule": "Supports pop the north puddle and DPS the south one. Each Trap player walks to their own group's puddle to join.",
+      "roles": {},
+      "tolerance": 1.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UmadP1OpeningAi",
+        "time": 113.799995,
+        "line": 103
+      },
+      "title": "Regroup for the second Light of Judgment",
+      "cue": "Gravity III goes off",
+      "rule": "Stack 5m south of Kefka.",
+      "roles": {
+        "MainTank": {
+          "rule": "Tank Kefka 5m north of the centre."
+        },
+        "OffTank": {
+          "rule": "Wait 4m west of the centre."
+        }
+      },
+      "tolerance": 2,
+      "skip": false
+    }
+  ],
+  "draft": true
+}

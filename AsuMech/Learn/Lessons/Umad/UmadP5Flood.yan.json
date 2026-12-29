@@ -1,0 +1,29 @@
+{
+  "scenario": "UmadP5FloodScenario",
+  "strat": "Yan",
+  "sources": [
+    {
+      "label": "Yan: Dancing Mad guide (Japanese)",
+      "url": "https://yan-flash.com/ultimate/yosei-ranbu"
+    },
+    {
+      "label": "Kitten ERP Guides: DMU, the Yan strat in English",
+      "url": "https://kitten-erp-guides.moe/ultimates/dmu"
+    }
+  ],
+  "steps": [
+    {
+      "key": {
+        "cls": "UmadP5FloodAi",
+        "time": 1.1,
+        "line": 42
+      },
+      "title": "Flood: start on the safe side, then rotate",
+      "cue": "Chaotic Flood's first waves appear",
+      "rule": "Stack about 4m from Kefka on the side (north, east, south or west) that the first two pairs of waves both miss, and hold it through both hits. After the second hit, and again after the third, move a quarter round Kefka the same way, into ground the waves have already crossed.",
+      "tolerance": 2,
+      "skip": false
+    }
+  ],
+  "draft": true
+}

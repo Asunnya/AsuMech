@@ -1,0 +1,80 @@
+{
+  "scenario": "UmadP5ExaflaresScenario",
+  "strat": "Yan",
+  "sources": [
+    {
+      "label": "Yan: Dancing Mad guide (Japanese)",
+      "url": "https://yan-flash.com/ultimate/yosei-ranbu"
+    },
+    {
+      "label": "Kitten ERP Guides: DMU, the Yan strat in English",
+      "url": "https://kitten-erp-guides.moe/ultimates/dmu"
+    }
+  ],
+  "steps": [
+    {
+      "key": {
+        "cls": "UmadP5ExaflaresAi",
+        "time": 0.1,
+        "line": 205
+      },
+      "title": "Fan out toward your spread spot",
+      "cue": "Kefka appears",
+      "rule": "Spread around Kefka on the side of your final spread spot, so the dodges keep you close to it.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UmadP5ExaflaresAi",
+        "from": 2,
+        "to": 17.666668,
+        "line": 175
+      },
+      "title": "Dodge each exaflare wave",
+      "cue": "The next lines of exaflares appear",
+      "rule": "Before each wave hits, move straight across its lines into the safe lane nearest your final spread spot, without drifting along them into the wave before it. Melee work around Kefka, everyone else further out.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UmadP5ExaflaresAi",
+        "time": 22.75,
+        "line": 107
+      },
+      "title": "Take your spread spot",
+      "cue": "The last exaflares go off",
+      "rule": "Everyone has a fixed spot for the final spread: the melee on Kefka, everyone else in a ring around them.",
+      "roles": {
+        "MainTank": {
+          "rule": "13m north, just east of the line through Kefka."
+        },
+        "OffTank": {
+          "rule": "13m out, east-south-east."
+        },
+        "RegenHealer": {
+          "rule": "At the west wall."
+        },
+        "ShieldHealer": {
+          "rule": "At the north-west wall."
+        },
+        "MeleeDpsA": {
+          "rule": "On Kefka, west side."
+        },
+        "MeleeDpsB": {
+          "rule": "On Kefka, east side."
+        },
+        "PhysRangedDps": {
+          "rule": "At the south-west wall."
+        },
+        "CasterDps": {
+          "rule": "At the south wall, just east."
+        }
+      },
+      "tolerance": 1.5,
+      "skip": false
+    }
+  ],
+  "draft": true
+}

@@ -16,7 +16,7 @@
       "key": {
         "cls": "UmadP1TeleTrouncingAi",
         "time": 7.5,
-        "line": 39
+        "line": 40
       },
       "title": "Place your first arrow (7s)",
       "cue": "Tele-portent on you",
@@ -28,7 +28,7 @@
       "key": {
         "cls": "UmadP1TeleTrouncingAi",
         "time": 14.4,
-        "line": 40
+        "line": 41
       },
       "title": "Place your second arrow (10s)",
       "cue": "Your first arrow goes off",
@@ -40,7 +40,7 @@
       "key": {
         "cls": "UmadP1TeleTrouncingAi",
         "time": 17.5,
-        "line": 43
+        "line": 44
       },
       "title": "Trap stacks: supports north-west, DPS south-east",
       "cue": "Your second arrow goes off",
@@ -52,7 +52,7 @@
       "key": {
         "cls": "UmadP1TeleTrouncingAi",
         "time": 24.3,
-        "line": 46
+        "line": 47
       },
       "title": "Take your fixed tether spot",
       "cue": "The Trap's knockback lands",
@@ -90,7 +90,7 @@
       "key": {
         "cls": "UmadP1TeleTrouncingAi",
         "time": 34.6,
-        "line": 50
+        "line": 51
       },
       "title": "Mystery Magic: stack or spread, dodge the lines",
       "cue": "Kefka starts Mystery Magic",

@@ -1,0 +1,101 @@
+========================================================================
+Dancing Mad (Ultimate) - UMAD (Kefka)
+Yan (JP) strats
+Source:  Yan Flash's guide, in Japanese (yan-flash.com), and its English write-up by
+         Kitten ERP Guides (kitten-erp-guides.moe), captured 2026-12-29
+         Rules below are summarised from the guides, not copied.
+========================================================================
+@fight: UMAD-JP
+@family: Umad
+@credits: Yan
+
+------------------------------------------------------------------------
+General resources
+------------------------------------------------------------------------
+@scenarios: -
+Yan guide (Japanese)
+  https://yan-flash.com/ultimate/yosei-ranbu
+Kitten ERP Guides: DMU, in English
+  https://kitten-erp-guides.moe/ultimates/dmu
+
+Waymarks: "[JP] Yan" - A/B/C/D on the cardinals, 1-4 on the diagonals (1 NW, 2 NE, 3 SE, 4 SW).
+Role names: H1 = regen healer, H2 = barrier healer, R1 = physical ranged, R2 = magical ranged.
+
+------------------------------------------------------------------------
+P1: Kefka (Graven Images)
+------------------------------------------------------------------------
+@scenarios: UmadP1OpeningScenario
+@strat: Yan
+@layout: [JP] Yan
+@plans: -
+Yan guide (Japanese)
+  https://yan-flash.com/ultimate/yosei-ranbu
+  - Graven 1: supports west, DPS east.
+  - Graven 2: the first puddles drop south, the second ones north; the rock players spread around the puddle, the gravity players stay in the middle.
+  - Confetti 2: the Confetti players stand beside Kefka, support west and DPS east; supports are thrown into the north puddle, DPS into the south one.
+
+@scenarios: UmadP1TeleTrouncingScenario
+@strat: Yan
+@plans: -
+Yan guide (Japanese)
+  https://yan-flash.com/ultimate/yosei-ranbu
+  - Arrows around the number markers: matching arrows on the outer corners, different arrows on either side of a marker.
+  - Confetti 3: supports west, DPS east.
+  - Fixed tether spots on the diagonals: tanks and melee inside the box (MT 1, OT 2, M1 4, M2 3), healers and ranged outside (R1 1, R2 2, H1 4, H2 3).
+  - Spread: M1 1, M2 2, OT 3, MT 4; R1 west, R2 north, H1 south, H2 east. Stack: DPS north-west, supports south-east.
+
+------------------------------------------------------------------------
+P2: Kefka (Forsaken, Trines)
+------------------------------------------------------------------------
+@scenarios: UmadP2TrinesScenario
+@strat: Yan
+@plans: -
+Yan guide (Japanese)
+  https://yan-flash.com/ultimate/yosei-ranbu
+  - Party takes the first trine clockwise from A, tanks the first counter-clockwise from 1.
+  - Both tanks use the same trine: MT on Kefka's side of it, OT at the wall.
+
+------------------------------------------------------------------------
+P3: Chaos and Exdeath
+------------------------------------------------------------------------
+@scenarios: UmadP3DecisiveBattleScenario, UmadP3LimitCutScenario
+@strat: Yan
+@plans: -
+Yan guide (Japanese)
+  https://yan-flash.com/ultimate/yosei-ranbu
+  - OT, H2 and both melee take Chaos; MT, H1 and both ranged take Exdeath.
+  - One spot for both elements: OT and healers toward the wind crystal, melee at the wall behind them, ranged by the water crystal.
+  - MT holds Exdeath straight across from the wind crystal and takes both busters there.
+
+@scenarios: UmadP3BlackHoleScenario
+@strat: Yan
+@plans: -
+Yan guide (Japanese)
+  https://yan-flash.com/ultimate/yosei-ranbu
+  - Head markers give the tether order: Attack 1-3 first, Bind 1-3 second, Ignore 1-2 third (DPS, support, Accretion).
+  - The first tether is stretched counter-clockwise, every later one clockwise.
+  - Stomps: everyone starts in the middle, then partners to the corners.
+
+------------------------------------------------------------------------
+P4: Kefka Says
+------------------------------------------------------------------------
+@scenarios: UmadP4KefkaSaysScenario
+@strat: Yan
+@plans: -
+Yan guide (Japanese)
+  https://yan-flash.com/ultimate/yosei-ranbu
+  - Flood of Naught and the first Lightning and Water are read facing Neo Exdeath: supports on his side, DPS on the far side.
+  - The lone Lightning players stand far out to the right of their half.
+  - Gazes in a north/south line, supports north.
+
+------------------------------------------------------------------------
+P5: Kefka (Flood, Celestriad, Exaflares)
+------------------------------------------------------------------------
+@scenarios: UmadP5FloodScenario, UmadP5CelestriadScenario, UmadP5ExaflaresScenario
+@strat: Yan
+@plans: -
+Yan guide (Japanese)
+  https://yan-flash.com/ultimate/yosei-ranbu
+  - Flood: stay together and rotate into the ground the waves already crossed.
+  - Celestriad: first tower clockwise from your element, then keep going clockwise.
+  - Exaflares: a fixed spread spot for everyone, melee on Kefka and the others in a ring around them.

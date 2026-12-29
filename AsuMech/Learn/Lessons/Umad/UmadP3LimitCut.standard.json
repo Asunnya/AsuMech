@@ -16,7 +16,7 @@
       "key": {
         "cls": "UmadP3LimitCutAi",
         "time": 0.5,
-        "line": 27
+        "line": 29
       },
       "title": "Stack on the bosses by the wind crystal",
       "cue": "Headwind or Tailwind on you",
@@ -33,7 +33,7 @@
       "key": {
         "cls": "UmadP3LimitCutAi",
         "time": 4.5,
-        "line": 28
+        "line": 30
       },
       "title": "Umbra Smash: one player baits it far out",
       "cue": "Chaos is about to cast Umbra Smash",
@@ -45,7 +45,7 @@
       "key": {
         "cls": "UmadP3LimitCutAi",
         "time": 8.3,
-        "line": 29
+        "line": 31
       },
       "title": "Tanks join the stack",
       "cue": "Exdeath casts Vacuum Wave",
@@ -57,7 +57,7 @@
       "key": {
         "cls": "UmadP3LimitCutAi",
         "time": 8.4,
-        "line": 30
+        "line": 32
       },
       "title": "Baiter: run back to the stack",
       "cue": "Umbra Smash starts casting",
@@ -69,7 +69,7 @@
       "key": {
         "cls": "UmadP3LimitCutAi",
         "time": 17.5,
-        "line": 33
+        "line": 35
       },
       "title": "Stack for the Cyclones",
       "cue": "Vacuum Wave has knocked you back",
@@ -81,7 +81,7 @@
       "key": {
         "cls": "UmadP3LimitCutAi",
         "time": 20.6,
-        "line": 34
+        "line": 36
       },
       "title": "Limit Cut: go to your number's spot",
       "cue": "A number over your head",
@@ -93,7 +93,7 @@
       "key": {
         "cls": "UmadP3LimitCutAi",
         "time": 32.7,
-        "line": 35
+        "line": 37
       },
       "title": "Leave Thunder III to the tank",
       "cue": "The last charge goes off",
@@ -110,7 +110,7 @@
       "key": {
         "cls": "UmadP3LimitCutAi",
         "time": 47,
-        "line": 39
+        "line": 41
       },
       "title": "Back to the bosses",
       "cue": "Epic Hero or Fated Hero on you",

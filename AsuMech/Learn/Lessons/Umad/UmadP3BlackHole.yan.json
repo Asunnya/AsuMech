@@ -1,0 +1,701 @@
+{
+  "scenario": "UmadP3BlackHoleScenario",
+  "strat": "Yan",
+  "sources": [
+    {
+      "label": "Yan: Dancing Mad guide (Japanese)",
+      "url": "https://yan-flash.com/ultimate/yosei-ranbu"
+    },
+    {
+      "label": "Kitten ERP Guides: DMU, the Yan strat in English",
+      "url": "https://kitten-erp-guides.moe/ultimates/dmu"
+    }
+  ],
+  "steps": [
+    {
+      "key": {
+        "cls": "UmadP3BlackHoleAi",
+        "time": 7,
+        "line": 63
+      },
+      "title": "Stack in the middle, tanks beside it",
+      "cue": "Epic Hero or Fated Hero on you",
+      "rule": "Everyone stacks in the middle; the tanks keep the bosses there.",
+      "roles": {
+        "OffTank": {
+          "rule": "Hold Chaos 6m east of the middle."
+        },
+        "MainTank": {
+          "rule": "Hold Exdeath 4m west of the middle."
+        }
+      },
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UmadP3BlackHoleAi",
+        "time": 11,
+        "line": 64
+      },
+      "title": "Heal the Accretion players",
+      "cue": "First, Second or Third in Line on you; Accretion on two players",
+      "rule": "Stack in the middle. The two Accretion players have to be healed to full to lose it. The mark over your head is your tether turn: Attack 1, 2, 3 are first in line, Bind 1, 2, 3 second and Ignore 1, 2 third; in each set 1 is the DPS, 2 the support and 3 the Accretion player.",
+      "tolerance": 1.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UmadP3BlackHoleAi",
+        "time": 18,
+        "line": 67
+      },
+      "title": "First Slap Happy: run to the safe side",
+      "cue": "Kefka casts Slap Happy",
+      "rule": "Slap Happy: go to the side of the arena away from Kefka's slap circles, 9m out; a left slap is one shared cone for everyone, a right slap splits tanks, healers and DPS into three spots along that side.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UmadP3BlackHoleAi",
+        "time": 25,
+        "line": 69
+      },
+      "title": "Back to the middle for set 1",
+      "cue": "Slap Happy ends",
+      "rule": "Stack in the middle, so whoever takes a tether starts close to every black hole.",
+      "tolerance": 1.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UmadP3BlackHoleAi",
+        "time": 26.2,
+        "line": 643
+      },
+      "title": "Set 1, first hit: one tether",
+      "cue": "A black hole tethers a player",
+      "rule": "Attack 1 (first-in-line DPS) takes it: walk into the beam between the black hole and its holder, and it jumps to you. Everyone else stays in the middle.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UmadP3BlackHoleAi",
+        "from": 26.6,
+        "to": 28.2,
+        "line": 643
+      },
+      "title": "Lost the tether? Take it back",
+      "cue": "The beam is on someone else",
+      "rule": "Someone walked through the beam and took it: walk back into the line between the black hole and its holder.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UmadP3BlackHoleAi",
+        "time": 28.2,
+        "line": 675
+      },
+      "title": "Stretch the tether counter-clockwise",
+      "cue": "The tether is on you",
+      "rule": "Hold the tether and run about 14m out, a sixth of a turn counter-clockwise from your black hole, so Nothingness lands on you far from the party in the middle. Only this first tether goes counter-clockwise.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UmadP3BlackHoleAi",
+        "time": 32.4,
+        "line": 643
+      },
+      "title": "Set 1, second hit: two tethers",
+      "cue": "Two black holes tether players",
+      "rule": "Attack 1 takes the tether of the nearer black hole; Attack 2 (first-in-line support) takes the other.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UmadP3BlackHoleAi",
+        "time": 34.4,
+        "line": 675
+      },
+      "title": "Stretch the tether clockwise",
+      "cue": "The tether is on you",
+      "rule": "Hold the tether and run about 14m out, a sixth of a turn clockwise from your black hole, so Nothingness lands on you far from the party in the middle.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UmadP3BlackHoleAi",
+        "from": 39.5,
+        "to": 43.19,
+        "line": 312
+      },
+      "title": "Keep clear of Exdeath",
+      "cue": "Exdeath casts Thunder III",
+      "rule": "Stay at least 10m from Exdeath while the tanks take Thunder III; step straight away from him if he closes in.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UmadP3BlackHoleAi",
+        "from": 39.5,
+        "to": 43.19,
+        "line": 290
+      },
+      "title": "Second tank: wait beside the first",
+      "cue": "Exdeath casts Thunder III",
+      "rule": "Second tank: wait 10m to the side of the first, out of Thunder III, until the swap.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UmadP3BlackHoleAi",
+        "from": 43.5,
+        "to": 46.2,
+        "line": 312
+      },
+      "title": "Keep clear of Exdeath",
+      "cue": "The first Thunder III hit",
+      "rule": "Stay at least 10m from Exdeath while the tanks take Thunder III; step straight away from him if he closes in.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UmadP3BlackHoleAi",
+        "time": 46.5,
+        "line": 87
+      },
+      "title": "Damning Edict: get behind Chaos",
+      "cue": "Chaos turns to a player and casts Damning Edict",
+      "rule": "Tuck just behind Chaos, as close to the centre as his Damning Edict allows, so the slap dodge after it is short.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UmadP3BlackHoleAi",
+        "time": 50.6,
+        "line": 90
+      },
+      "title": "Second Slap Happy: run to the safe side",
+      "cue": "Kefka casts Slap Happy",
+      "rule": "Slap Happy: go to the side of the arena away from Kefka's slap circles, 9m out; a left slap is one shared cone for everyone, a right slap splits tanks, healers and DPS into three spots along that side. Sprint: it can be far.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UmadP3BlackHoleAi",
+        "time": 56,
+        "line": 91
+      },
+      "title": "Back to the middle for set 2",
+      "cue": "Slap Happy ends",
+      "rule": "Stack in the middle before the next tethers appear.",
+      "tolerance": 1.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UmadP3BlackHoleAi",
+        "time": 58.1,
+        "line": 643
+      },
+      "title": "Set 2, first hit: three tethers",
+      "cue": "Three black holes tether players",
+      "rule": "Count the tethers clockwise from Kefka. First tether: the first-in-line DPS. Second: the first-in-line support. Third: the Accretion player who is first in line. By mark: Attack 1 takes the first tether, Attack 2 the second, Attack 3 the third.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UmadP3BlackHoleAi",
+        "time": 60.1,
+        "line": 675
+      },
+      "title": "Stretch the tether clockwise",
+      "cue": "The tether is on you",
+      "rule": "Hold the tether and run about 14m out, a sixth of a turn clockwise from your black hole, so Nothingness lands on you far from the party in the middle.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UmadP3BlackHoleAi",
+        "time": 64,
+        "line": 643
+      },
+      "title": "Set 2, second hit: hand over the first tether",
+      "cue": "Nothingness goes off",
+      "rule": "The second-in-line DPS (no Accretion) walks through the beam of the first tether and takes it. By mark: Bind 1 takes over from Attack 1.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UmadP3BlackHoleAi",
+        "time": 66,
+        "line": 521
+      },
+      "title": "First tether handed over: back to the middle",
+      "cue": "The second in line takes your tether",
+      "rule": "First-in-line DPS: return to the stack in the middle.",
+      "tolerance": 1.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UmadP3BlackHoleAi",
+        "time": 69,
+        "line": 643
+      },
+      "title": "Set 2, third hit: hand over the second tether",
+      "cue": "Nothingness goes off again",
+      "rule": "The second-in-line support (no Accretion) walks through the beam of the second tether and takes it. By mark: Bind 2 takes over from Attack 2.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UmadP3BlackHoleAi",
+        "time": 71,
+        "line": 521
+      },
+      "title": "Second tether handed over: back to the middle",
+      "cue": "The second in line takes your tether",
+      "rule": "First-in-line support: return to the stack in the middle.",
+      "tolerance": 1.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UmadP3BlackHoleAi",
+        "time": 73.1,
+        "line": 102
+      },
+      "title": "Edict and Look Upon Me: behind Chaos, off Kefka's line",
+      "cue": "Chaos casts Damning Edict and Kefka gets ready",
+      "rule": "Edict and Look Upon Me land together: stand behind Chaos and at least 11m to the side of Look Upon Me's line through Kefka.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UmadP3BlackHoleAi",
+        "time": 80,
+        "line": 103
+      },
+      "title": "Back to the middle",
+      "cue": "Look Upon Me and Despair goes off",
+      "rule": "Stack in the middle; only the tanks go on to Exdeath for Thunder III.",
+      "tolerance": 1.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UmadP3BlackHoleAi",
+        "from": 80.5,
+        "to": 84.5,
+        "line": 312
+      },
+      "title": "Keep clear of Exdeath",
+      "cue": "Exdeath casts Thunder III",
+      "rule": "Stay at least 10m from Exdeath while the tanks take Thunder III; step straight away from him if he closes in.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UmadP3BlackHoleAi",
+        "from": 80.5,
+        "to": 84.5,
+        "line": 290
+      },
+      "title": "Second tank: wait beside the first",
+      "cue": "Exdeath casts Thunder III",
+      "rule": "Second tank: wait 10m to the side of the first, out of Thunder III, until the swap.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UmadP3BlackHoleAi",
+        "time": 84.5,
+        "line": 106
+      },
+      "title": "Thunder III: tanks swap",
+      "cue": "The first Thunder III hit",
+      "rule": "After the first hit the tanks trade places: the one who took it leaves Exdeath and the other takes the second hit. Everyone else holds their spot.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UmadP3BlackHoleAi",
+        "from": 84.9,
+        "to": 87.5,
+        "line": 312
+      },
+      "title": "Keep clear of Exdeath",
+      "cue": "The tanks have swapped",
+      "rule": "Stay at least 10m from Exdeath while the tanks take Thunder III; step straight away from him if he closes in.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UmadP3BlackHoleAi",
+        "time": 88,
+        "line": 112
+      },
+      "title": "Back to the middle for set 3",
+      "cue": "The second Thunder III hit",
+      "rule": "Stack in the middle before the next tethers appear.",
+      "tolerance": 1.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UmadP3BlackHoleAi",
+        "time": 92.3,
+        "line": 643
+      },
+      "title": "Set 3, first hit: three tethers",
+      "cue": "Three black holes tether players",
+      "rule": "Count the tethers clockwise from Kefka. First tether: the second-in-line DPS. Second: the second-in-line support. Third: the Accretion player who is second in line. By mark: Bind 1 takes the first tether, Bind 2 the second, Bind 3 the third.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UmadP3BlackHoleAi",
+        "time": 94.3,
+        "line": 675
+      },
+      "title": "Stretch the tether clockwise",
+      "cue": "The tether is on you",
+      "rule": "Hold the tether and run about 14m out, a sixth of a turn clockwise from your black hole, so Nothingness lands on you far from the party in the middle.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UmadP3BlackHoleAi",
+        "time": 98,
+        "line": 643
+      },
+      "title": "Set 3, second hit: hand over the first tether",
+      "cue": "Nothingness goes off",
+      "rule": "The third-in-line DPS walks through the beam of the first tether and takes it. By mark: Ignore 1 takes over from Bind 1.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UmadP3BlackHoleAi",
+        "time": 100,
+        "line": 521
+      },
+      "title": "First tether handed over: back to the middle",
+      "cue": "The third in line takes your tether",
+      "rule": "Second-in-line DPS: return to the stack in the middle.",
+      "tolerance": 1.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UmadP3BlackHoleAi",
+        "time": 103,
+        "line": 643
+      },
+      "title": "Set 3, third hit: hand over the second tether",
+      "cue": "Nothingness goes off again",
+      "rule": "The third-in-line support walks through the beam of the second tether and takes it. By mark: Ignore 2 takes over from Bind 2.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UmadP3BlackHoleAi",
+        "time": 105,
+        "line": 521
+      },
+      "title": "Second tether handed over: back to the middle",
+      "cue": "The third in line takes your tether",
+      "rule": "Second-in-line support: return to the stack in the middle.",
+      "tolerance": 1.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UmadP3BlackHoleAi",
+        "time": 109.5,
+        "line": 521
+      },
+      "title": "Set 3 is over: back to the middle",
+      "cue": "Your black hole is gone",
+      "rule": "Keep your tether out until its black hole disappears, then return to the middle.",
+      "tolerance": 1.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UmadP3BlackHoleAi",
+        "time": 110,
+        "line": 514
+      },
+      "title": "Off tank: place Chaos for Implosion",
+      "cue": "Kefka appears on a new side",
+      "rule": "Stand 5m from the middle, one eighth of a turn clockwise from Kefka's side, so Chaos follows you there before he casts Implosion.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UmadP3BlackHoleAi",
+        "time": 110.5,
+        "line": 521
+      },
+      "title": "Set 3 is over: back to the middle",
+      "cue": "Your black hole is gone",
+      "rule": "Keep your tether out until its black hole disappears, then return to the middle.",
+      "tolerance": 1.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UmadP3BlackHoleAi",
+        "time": 111.5,
+        "line": 521
+      },
+      "title": "Set 3 is over: back to the middle",
+      "cue": "Your black hole is gone",
+      "rule": "Keep your tether out until its black hole disappears, then return to the middle.",
+      "tolerance": 1.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UmadP3BlackHoleAi",
+        "time": 117,
+        "line": 132
+      },
+      "title": "Implosion: stand on a diagonal",
+      "cue": "Chaos casts Implosion",
+      "rule": "Implosion: go to the diagonal between Chaos's two shockwave cones that is nearest your coming Slap Happy spot and clear of the slap circles.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UmadP3BlackHoleAi",
+        "time": 119.2,
+        "line": 133
+      },
+      "title": "Implosion, second hit: hold your diagonal",
+      "cue": "The first Shockwave goes off",
+      "rule": "The second shockwave turns 90°: stay on your diagonal, leaning a little away from the new cone's edge.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UmadP3BlackHoleAi",
+        "time": 121.3,
+        "line": 134
+      },
+      "title": "Third Slap Happy: run to the safe side",
+      "cue": "The second Shockwave goes off",
+      "rule": "Slap Happy: go to the side of the arena away from Kefka's slap circles, 9m out; a left slap is one shared cone for everyone, a right slap splits tanks, healers and DPS into three spots along that side.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UmadP3BlackHoleAi",
+        "time": 124,
+        "line": 135
+      },
+      "title": "Back to the middle for set 4",
+      "cue": "Slap Happy ends",
+      "rule": "Stack in the middle before the last tethers appear.",
+      "tolerance": 1.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UmadP3BlackHoleAi",
+        "time": 125.9,
+        "line": 643
+      },
+      "title": "Set 4, first hit: two tethers",
+      "cue": "Two black holes tether players",
+      "rule": "Count the tethers clockwise from Kefka. First tether: the third-in-line DPS. Second tether: the third-in-line support. By mark: Ignore 1 takes the first tether, Ignore 2 the second.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UmadP3BlackHoleAi",
+        "time": 127.9,
+        "line": 675
+      },
+      "title": "Stretch the tether clockwise",
+      "cue": "The tether is on you",
+      "rule": "Hold the tether and run about 14m out, a sixth of a turn clockwise from your black hole, so Nothingness lands on you far from the party in the middle.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UmadP3BlackHoleAi",
+        "time": 130.8,
+        "line": 643
+      },
+      "title": "Set 4, second hit: the last tether",
+      "cue": "A single black hole tethers a player",
+      "rule": "The third-in-line support takes it: walk into the beam between the black hole and its holder. By mark: Ignore 2 takes it.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UmadP3BlackHoleAi",
+        "time": 130.8,
+        "line": 521
+      },
+      "title": "Your last tether is done: back to the middle",
+      "cue": "Nothingness goes off",
+      "rule": "Third-in-line DPS: return to the middle, then go with the party.",
+      "tolerance": 1.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UmadP3BlackHoleAi",
+        "from": 131.2,
+        "to": 134,
+        "line": 643
+      },
+      "title": "Lost the tether? Take it back",
+      "cue": "The beam is on someone else",
+      "rule": "Someone walked through the beam and took it: walk back into the line between the black hole and its holder.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UmadP3BlackHoleAi",
+        "time": 134,
+        "line": 143
+      },
+      "title": "Last tether: ride it out to the wall",
+      "cue": "Kefka casts Look Upon Me and Despair",
+      "rule": "Third-in-line support: sprint to the wall one eighth of a turn from your black hole, on the side further from Kefka's line through the middle.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UmadP3BlackHoleAi",
+        "time": 134,
+        "line": 144
+      },
+      "title": "Look Upon Me: wall opposite the last tether",
+      "cue": "Kefka casts Look Upon Me and Despair",
+      "rule": "Sprint to the wall straight across from the player with the last tether. That is clear of both their Nothingness and Kefka's line through the middle.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UmadP3BlackHoleAi",
+        "time": 134.5,
+        "line": 145
+      },
+      "title": "Last tether: ride it out to the wall",
+      "tolerance": 2.5,
+      "skip": true
+    },
+    {
+      "key": {
+        "cls": "UmadP3BlackHoleAi",
+        "time": 135,
+        "line": 146
+      },
+      "title": "Last tether: ride it out to the wall",
+      "tolerance": 2.5,
+      "skip": true
+    },
+    {
+      "key": {
+        "cls": "UmadP3BlackHoleAi",
+        "time": 139,
+        "line": 147
+      },
+      "title": "Line up for the stomps",
+      "cue": "The last Nothingness goes off",
+      "rule": "Kefka's side is north from here on. Everyone stacks in the middle and drops the first Blizzard III puddles there.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UmadP3BlackHoleAi",
+        "time": 147,
+        "line": 148
+      },
+      "title": "Partners spread to the corners",
+      "cue": "The first Blizzard III puddles drop",
+      "rule": "With Kefka's side as north, two players per corner: MT+H1 north-west, OT+H2 north-east, M1+R1 south-west, M2+R2 south-east. Leave the middle and the towers free of puddles.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UmadP3BlackHoleAi",
+        "time": 149.8,
+        "line": 149
+      },
+      "title": "Stack in the middle or soak a tower",
+      "cue": "The second puddles drop, a stack marker is up",
+      "rule": "If a support has the first stack marker, supports stack in the middle and DPS take the towers; if a DPS has it, the other way round. Keep your side: MT, H1, M1 and R1 west, OT, H2, M2 and R2 east.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UmadP3BlackHoleAi",
+        "time": 152.4,
+        "line": 150
+      },
+      "title": "Swap on the west side",
+      "cue": "The west tower and the stack go off",
+      "rule": "MT and H1 trade places with M1 and R1: the old stackers take the west tower, the old soakers stack in the middle.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UmadP3BlackHoleAi",
+        "time": 153.7,
+        "line": 151
+      },
+      "title": "Swap on the east side",
+      "cue": "The second west tower goes off",
+      "rule": "OT and H2 trade places with M2 and R2 the same way.",
+      "tolerance": 2.5,
+      "skip": false
+    }
+  ],
+  "draft": true
+}

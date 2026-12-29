@@ -90,6 +90,7 @@ As this feature is still in beta, some edge cases and less common interactions m
 All using default NA pf strats unless noted otherwise:
 - Dancing Mad (Ultimate)
     - EU · LPDU strats for every phase ([LPDU raidplans](https://raidplan.io/plan/_5FyPYATLhNYkq8S)); P2 Trines, P3 Limit Cut, P4 and P5 run the same way as the default strat
+    - JP · Yan strats for every phase ([guide](https://yan-flash.com/ultimate/yosei-ranbu), [in English](https://kitten-erp-guides.moe/ultimates/dmu))
     - P1 Opening _merry-go-round_
     - P1 Tele-trouncing _by [Evernow](https://github.com/Evernow)_
     - P2 Forsaken
