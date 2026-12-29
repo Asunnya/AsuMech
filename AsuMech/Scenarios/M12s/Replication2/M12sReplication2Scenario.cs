@@ -62,8 +62,6 @@ public sealed class M12sReplication2Scenario : IScenario
     // UNVERIFIED for the replays' stacks.
     private const float UnsoakedStackPunishedAfter = 4.05f;
     private const float ReplayCloneLingers = 3f;
-    // UNVERIFIED: how close to a clone, or to the boss, a player must stand to take its tether.
-    public const float TetherReach = 3f;
 
     private SimWorld world = null!;
     private M12sReplication2State state = null!;
@@ -233,12 +231,12 @@ public sealed class M12sReplication2Scenario : IScenario
         {
             if (bossClones[i] is not { } clone) continue;
             var mechanic = state.CloneMechanics[i];
-            var tether = world.Tether(clone, new TakenByWhoeverStandsOnIt(world.Party.Get(state.FirstHolders[i]), TetherReach), TetherOf(mechanic));
+            var tether = world.Tether(clone, End.Passable(world.Party.Get(state.FirstHolders[i]), stacks: true), TetherOf(mechanic));
             cloneTethers.Add((clone, mechanic, tether));
         }
         if (boss is { } lindwurm)
             cloneTethers.Add((lindwurm, null,
-                world.Tether(lindwurm, new TakenByWhoeverStandsOnIt(world.Party.Get(state.FirstHolders[^1]), TetherReach), TetherId.BossJump)));
+                world.Tether(lindwurm, End.Passable(world.Party.Get(state.FirstHolders[^1]), stacks: true), TetherId.BossJump)));
     }
 
     private void LockTethers()
@@ -389,21 +387,5 @@ public sealed class M12sReplication2Scenario : IScenario
     {
         if (Replayed(spot).Mechanic != CloneMechanic.Stack) return;
         Fire(Actions.HeavySlamReplay, FacingCenter(spot));
-    }
-
-    // UNVERIFIED: retail passes these tethers by touch; here the one standing closest to the clone
-    // (or the boss), within reach of it, takes its tether.
-    private sealed class TakenByWhoeverStandsOnIt(SimCharacter? first, float reach) : DynamicEnd
-    {
-        public override SimCharacter? Resolve(SimCharacter? self, SimCharacter? other, TetherContext ctx)
-        {
-            if (self is null) return first ?? ctx.Party.RandomMember(ctx.Rng);
-            if (other is null) return self;
-            var closest = ctx.Party.Closest(other.Position);
-            if (closest is null || closest == self) return self;
-            var dx = closest.Position.X - other.Position.X;
-            var dz = closest.Position.Z - other.Position.Z;
-            return dx * dx + dz * dz <= reach * reach ? closest : self;
-        }
     }
 }

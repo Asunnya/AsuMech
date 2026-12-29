@@ -20,10 +20,9 @@ public sealed class M12sReplication2BananaCodexAi : IScenarioAi<M12sReplication2
 
     private static readonly int[] ClockwiseFromD = [5, 0, 1, 2, 3, 4];
     private static readonly int[] CounterClockwiseFromD = [4, 3, 2, 1, 0, 5];
-    private const float PickupRadius = 8.5f;
 
     private static readonly Vector2 WaitSouthOfTheBoss = new(0f, 4f);
-    private static readonly Vector2 BossTetherWestOfTheBoss = new(-1.5f, 0f);
+    private static readonly Vector2 BossTetherOnTheBoss = new(0f, 0f);
     public static readonly Vector2 BossLandsOnD = new(-10f, 0f);
     private static readonly Vector2 NothingOnTheEastWall = new(16.9f, 0f);
     private static readonly Vector2 DefamationOutPastANorth = new(0f, -18.8f);
@@ -86,12 +85,12 @@ public sealed class M12sReplication2BananaCodexAi : IScenarioAi<M12sReplication2
     private Vector2? TakeYourTether(PartyRole role)
     {
         var job = JobOf(role);
-        if (job == Job.Boss) return BossTetherWestOfTheBoss;
+        if (job == Job.Boss) return BossTetherOnTheBoss;
         if (job == Job.Nothing) return NothingOnTheEastWall;
         var mechanic = MechanicOf(job)!.Value;
         var search = GrabsClockwise(job) ? ClockwiseFromD : CounterClockwiseFromD;
         var clone = search.First(i => state.CloneMechanics[i] == mechanic);
-        var at = M12sReplication2State.BossClonePosition(clone) * (PickupRadius / M12sReplication2State.BossCloneRadius);
+        var at = M12sReplication2State.BossClonePosition(clone);
         return new Vector2(at.X, at.Z);
     }
 

@@ -16,7 +16,7 @@
       "key": {
         "cls": "M12sReplication2Ai",
         "time": 0.3,
-        "line": 51
+        "line": 50
       },
       "title": "Stack south of the boss",
       "cue": "Lindwurm appears",
@@ -28,7 +28,7 @@
       "key": {
         "cls": "M12sReplication2Ai",
         "time": 29.37,
-        "line": 52
+        "line": 51
       },
       "title": "Take your clone's tether",
       "cue": "Six lindschrat appear around the boss",
@@ -40,7 +40,7 @@
       "key": {
         "cls": "M12sReplication2Ai",
         "time": 39.59,
-        "line": 53
+        "line": 52
       },
       "title": "Line up for Firefall Splash",
       "cue": "Firefall Splash cast starts",
@@ -52,7 +52,7 @@
       "key": {
         "cls": "M12sReplication2Ai",
         "time": 47.7,
-        "line": 54
+        "line": 53
       },
       "title": "Light party stacks",
       "cue": "Mana Burst resolves",
@@ -64,7 +64,7 @@
       "key": {
         "cls": "M12sReplication2Ai",
         "time": 54.960003,
-        "line": 56
+        "line": 55
       },
       "title": "Behind the boss",
       "cue": "Hemorrhagic Projection resolves",
@@ -76,7 +76,7 @@
       "key": {
         "cls": "M12sReplication2Ai",
         "time": 58.82,
-        "line": 57
+        "line": 56
       },
       "title": "Back to your clone spot",
       "cue": "Snaking Kick resolves",
@@ -88,7 +88,7 @@
       "key": {
         "cls": "M12sReplication2Ai",
         "time": 72.09,
-        "line": 58
+        "line": 57
       },
       "title": "Bait Netherwrath",
       "cue": "Netherwrath Near or Netherwrath Far cast starts",
@@ -100,7 +100,7 @@
       "key": {
         "cls": "M12sReplication2Ai",
         "time": 78.47,
-        "line": 59
+        "line": 58
       },
       "title": "Melee NE, ranged NW",
       "cue": "Timeless Spite resolves",
@@ -126,7 +126,7 @@
       "key": {
         "cls": "M12sReplication2Ai",
         "time": 82.73,
-        "line": 60
+        "line": 59
       },
       "title": "Stack on the replayed stacks",
       "cue": "The north-east clone's Hemorrhagic Projection resolves",
@@ -152,7 +152,7 @@
       "key": {
         "cls": "M12sReplication2Ai",
         "time": 86.47,
-        "line": 61
+        "line": 60
       },
       "title": "Melee dodge north-east",
       "cue": "Heavy Slam replay resolves",
@@ -164,7 +164,7 @@
       "key": {
         "cls": "M12sReplication2Ai",
         "time": 91.14,
-        "line": 62
+        "line": 61
       },
       "title": "Regroup south of the boss",
       "cue": "The last Hemorrhagic Projection replay resolves",

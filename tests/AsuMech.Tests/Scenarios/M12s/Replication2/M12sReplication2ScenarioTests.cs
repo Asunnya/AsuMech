@@ -1,4 +1,5 @@
 using System.Numerics;
+using AsuMech.Core.Game;
 using AsuMech.Core.Game.Party;
 using AsuMech.Core.SimObjects;
 using AsuMech.Scenarios;
@@ -59,6 +60,31 @@ public class M12sReplication2ScenarioTests
             .Overrides<M12sReplication2StateOverrides>(o => o.PlayerSpot = 3)
             .TeleportAt(Scenario.ReplayAt[1] + Scenario.ReplayDefamationAfter + 0.1f, to: new Vector2(0f, 0f))
             .ShouldKill(ActionId.HemorrhagicProjectionReplay, PhysRangedDps);
+
+    // A tether is taken anywhere along its line, and by nobody standing beside it.
+    [TestCase(0f, true)]
+    [TestCase(1.5f, false)]
+    public void ATetherIsTakenByCrossingItsLine(float beside, bool taken)
+    {
+        SimTether? tether = null;
+        SimCharacter? before = null, after = null;
+        Negative<Scenario>(MeleeDpsA)
+            .Seed(3)
+            .At(Scenario.TethersAt + 0.2f, p =>
+            {
+                var player = p.Member(MeleeDpsA)!;
+                tether = p.World.Children.OfType<SimTether>().First(t => t.IsActive && t.B is not null && t.B != player && t.A!.Position.Length() > 5f);
+                before = tether.B;
+                var clone = tether.A!.Position;
+                var across = Vector3.Normalize(new Vector3(-clone.Z, 0f, clone.X));
+                before!.SetPosition(new Placement(clone * 0.1f, 0f));
+                player.SetPosition(new Placement(clone * 0.3f + across * beside, 0f));
+            })
+            .At(Scenario.TethersAt + 0.3f, p => after = tether!.B)
+            .Play();
+        Assert.That(before, Is.Not.Null);
+        Assert.That(ReferenceEquals(after, before), Is.EqualTo(!taken));
+    }
 
     private static IEnumerable<int> Spots() => Enumerable.Range(0, M12sReplication2State.PlayerClones);
 

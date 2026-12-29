@@ -16,10 +16,9 @@ public sealed class M12sReplication2Ai : IScenarioAi<M12sReplication2State>
 
     private static readonly int[] WestPartySearch = [5, 4, 3, 2, 1, 0];
     private static readonly int[] EastPartySearch = [0, 1, 2, 3, 4, 5];
-    private const float PickupRadius = 8.5f;
 
     private static readonly Vector2 WaitSouthOfTheBoss = new(0f, 4f);
-    private static readonly Vector2 BossTetherOnTheBoss = new(0f, -1.5f);
+    private static readonly Vector2 BossTetherOnTheBoss = new(0f, 0f);
     private static readonly Vector2 BossLandsNorth = new(0f, -11f);
     private static readonly Vector2 InnerCleaveWest = new(-2.5f, -19.3f);
     private static readonly Vector2 OuterCleaveWest = new(-6f, -17.5f);
@@ -86,7 +85,7 @@ public sealed class M12sReplication2Ai : IScenarioAi<M12sReplication2State>
         var mechanic = MechanicOf(job)!.Value;
         var search = InTheWestLightParty(job) ? WestPartySearch : EastPartySearch;
         var clone = search.First(i => state.CloneMechanics[i] == mechanic);
-        var at = M12sReplication2State.BossClonePosition(clone) * (PickupRadius / M12sReplication2State.BossCloneRadius);
+        var at = M12sReplication2State.BossClonePosition(clone);
         return new Vector2(at.X, at.Z);
     }
 

@@ -1,4 +1,5 @@
 using System;
+using System.Numerics;
 using AsuMech.Core.Game;
 using AsuMech.Scenarios;
 
@@ -64,7 +65,8 @@ public abstract class DynamicEnd : ITetherEnd
 // Skipping members who already host this id lets parallel passable tethers of the
 // same id coordinate without an external shared set. A member at the far end of one
 // can still take another, as UMAD's Black Hole lets a player do; with skipsHolders,
-// anyone at either end of a tether of this id is skipped, as TEA's Drainage does.
+// anyone at either end of a tether of this id is skipped, as TEA's Drainage does. With stacks,
+// nobody is: a player can end up with several, as in M12S's Replication 2.
 //
 // The initial holder is the seed passed to End.Passable(member); with no seed
 // (End.Passable()) a random alive party member is chosen on the first resolve.
@@ -82,12 +84,14 @@ public sealed class PassableEnd : DynamicEnd
     private readonly SimCharacter? initial;
     private readonly float halfWidth;
     private readonly bool skipsHolders;
+    private readonly bool stacks;
 
-    internal PassableEnd(SimCharacter? initial, float halfWidth, bool skipsHolders)
+    internal PassableEnd(SimCharacter? initial, float halfWidth, bool skipsHolders, bool stacks)
     {
         this.initial = initial;
         this.halfWidth = halfWidth;
         this.skipsHolders = skipsHolders;
+        this.stacks = stacks;
     }
 
     public override SimCharacter? Resolve(SimCharacter? self, SimCharacter? other, TetherContext ctx)
@@ -112,13 +116,16 @@ public sealed class PassableEnd : DynamicEnd
         var placement = new Placement(holderPos, MathF.Atan2(dx, dz));
         SimCharacter? best = null;
         var bestDistSq = float.MaxValue;
-        foreach (var c in ctx.Party.InsideRect(placement, halfWidth, len))
+        foreach (var c in ctx.Party.InsideRect(placement, halfWidth, len + halfWidth))
         {
             if (ReferenceEquals(c, holder)) continue;
-            if (c.HasTetherInSlot0(ctx.TetherId) || skipsHolders && ctx.Tethered(c, ctx.TetherId)) continue;
+            if (!stacks && c.HasTetherInSlot0(ctx.TetherId) || skipsHolders && ctx.Tethered(c, ctx.TetherId)) continue;
             var ddx = c.Position.X - holderPos.X;
             var ddz = c.Position.Z - holderPos.Z;
-            if (ddx * fwdX + ddz * fwdZ < MinInterceptForward) continue;  // stacked on holder → not intercepting
+            var forward = ddx * fwdX + ddz * fwdZ;
+            if (forward < MinInterceptForward) continue;  // stacked on holder → not intercepting
+            // Right behind the anchor still counts, but only from nearer than the holder, or two players trade it every tick.
+            if (forward > len && Vector3.DistanceSquared(c.Position, anchorPos) >= len * len) continue;
             var d = ddx * ddx + ddz * ddz;
             if (d < bestDistSq) { bestDistSq = d; best = c; }
         }
@@ -153,7 +160,7 @@ public static class End
 {
     internal static FixedEnd Fixed(SimCharacter? character) => new(character);
     // initial = null → a random alive party member is chosen on the first resolve.
-    public static PassableEnd Passable(SimCharacter? initial = null, float halfWidth = 0.5f, bool skipsHolders = false) => new(initial, halfWidth, skipsHolders);
+    public static PassableEnd Passable(SimCharacter? initial = null, float halfWidth = 0.5f, bool skipsHolders = false, bool stacks = false) => new(initial, halfWidth, skipsHolders, stacks);
     public static FarthestPlayerEnd FarthestPlayer() => new();
     public static ClosestPlayerEnd ClosestPlayer() => new();
 }
