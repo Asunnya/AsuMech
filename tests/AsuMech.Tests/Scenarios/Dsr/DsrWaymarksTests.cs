@@ -35,8 +35,10 @@ public class DsrWaymarksTests
         ];
         foreach (var phase in phases)
         {
-            var lpdu = phase.AiStrats.Select((s, i) => (s, i)).Single(p => p.s.Name.StartsWith("LPDU")).i;
-            Assert.That(DsrWaymarks.Of(phase.AiStrats, lpdu), Is.SameAs(DsrWaymarks.Lpdu), phase.Name);
+            var lpdu = phase.AiStrats.Select((s, i) => (s, i)).Where(p => p.s.Name.StartsWith("LPDU")).ToList();
+            Assert.That(lpdu, Is.Not.Empty, phase.Name);
+            foreach (var (strat, i) in lpdu)
+                Assert.That(DsrWaymarks.Of(phase.AiStrats, i), Is.SameAs(DsrWaymarks.Lpdu), $"{phase.Name}, {strat.Name}");
         }
         Assert.That(DsrWaymarks.Lpdu.Knights, Is.EqualTo(DsrConstants.Phase1Waymarks));
     }
