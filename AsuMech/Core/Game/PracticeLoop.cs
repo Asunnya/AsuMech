@@ -73,6 +73,16 @@ public sealed class PracticeLoop
         return first;
     }
 
+    // Waymarks changed mid-run hold for the runs that follow it.
+    public void UseWaymarks(IZone zone, int waymark)
+    {
+        lastRun = WithWaymarks(lastRun, zone, waymark);
+        firstRun = WithWaymarks(firstRun, zone, waymark);
+    }
+
+    internal static RunScenarioParams? WithWaymarks(RunScenarioParams? run, IZone zone, int waymark)
+        => run is not null && run.Scenario.Phase.Zone == zone ? run with { SelectedWaymark = waymark } : run;
+
     private static void Whole(IScenario scenario)
     {
         if (scenario is ISectionedScenario sectioned) sectioned.SelectedSection = 0;

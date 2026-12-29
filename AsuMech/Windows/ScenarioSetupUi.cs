@@ -117,7 +117,9 @@ internal static class ScenarioSetupUi
     private static void Choose(ScenarioPicker picker, int index)
     {
         picker.SelectWaymark(index);
-        var presets = ZoneWaymarks.For(picker.Scenario!.Phase.Zone);
+        var zone = picker.Scenario!.Phase.Zone;
+        Plugin.Practice.UseWaymarks(zone, index);
+        var presets = ZoneWaymarks.For(zone);
         if (Plugin.Game.World.Map.IsInInstance && index >= 0 && index < presets.Count)
             Plugin.Game.World.PlacePlayerWaymarks(presets[index].Markers, picked: index > 0);
     }

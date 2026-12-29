@@ -136,6 +136,19 @@ public class FightChainTests
     }
 
     [Test]
+    public void WaymarksChangedMidRunHoldForTheNextRunOfThatFightOnly()
+    {
+        var run = Params(Of<TopP5OmegaScenario>(), 0);
+        var other = Catalog.Zones.First(z => z != run.Scenario.Phase.Zone);
+        Assert.Multiple(() =>
+        {
+            Assert.That(PracticeLoop.WithWaymarks(run, run.Scenario.Phase.Zone, 1), Is.EqualTo(run with { SelectedWaymark = 1 }));
+            Assert.That(PracticeLoop.WithWaymarks(run, other, 1), Is.EqualTo(run));
+            Assert.That(PracticeLoop.WithWaymarks(null, other, 1), Is.Null);
+        });
+    }
+
+    [Test]
     public void WholePhaseExcludesLoopAndRunToEnd()
     {
         var loop = new PracticeLoop(new AsuMech.Core.Game.Game()) { RunToEnd = true };
