@@ -160,6 +160,7 @@ public sealed class Game : IDisposable
         if (zoneLoad is not null) return $"{instance.Zone.Name} is still loading";
         if (ScenarioSession.Create(World, instance, p, out var refusal) is not { } next) return refusal;
 
+        if (ActiveScenario is not null) instance.ReturnPlayerIfOutsideArena();
         EndRun();
         run = next;
         run.Finished += OnRunFinished;
