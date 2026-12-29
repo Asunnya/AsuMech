@@ -34,7 +34,7 @@ public static class MitStatuses
         new("Adloquium", 297, "Galvanize", 30f),
         new("Succor", 297, "Galvanize", 30f),
         new("Concitation", 297, "Galvanize", 30f),
-        new("Consolation", 3098, "Consolation", 30f),
+        new("Consolation", 1917, "Seraphic Veil", 30f),
         new("Collective Unconscious", 849, "Collective Unconscious", 18f),
         new("Exaltation", 2717, "Exaltation", 8f),
         new("Sun Sign", 3896, "Sun Sign", 15f),

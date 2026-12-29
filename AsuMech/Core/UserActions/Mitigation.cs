@@ -84,7 +84,8 @@ public readonly record struct Mitigation(
         [2711] = new(Damage: 0.10f),   // Desperate Measures (Expedient)
         [317]  = new(Magic: 0.05f),    // Fey Illumination
         [297]  = new(ShieldPotency: 540f),   // Galvanize
-        [3098] = new(ShieldPotency: 250f),   // Consolation
+        [1875] = new(Magic: 0.05f),    // Seraphic Illumination
+        [1917] = new(ShieldPotency: 250f),   // Seraphic Veil (Consolation)
         [849]  = new(Damage: 0.10f),   // Collective Unconscious
         [2717] = new(Damage: 0.10f),   // Exaltation
         [3896] = new(Damage: 0.10f),   // Sun Sign

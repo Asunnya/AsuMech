@@ -182,6 +182,13 @@ internal static unsafe class JobActions
         Max = 3,
     };
 
+    internal static readonly ResourceGauge SchFairy = new()
+    {
+        Read = jgm => jgm->Scholar.FairyGauge,
+        Write = (jgm, v) => jgm->Scholar.FairyGauge = (byte)v,
+        Max = 100,
+    };
+
     private static readonly ResourceGauge VprRattlingCoil = new()
     {
         Read = jgm => jgm->Viper.RattlingCoilStacks,
@@ -471,9 +478,15 @@ internal static unsafe class JobActions
         [7530] = [Gauge(RdmManaStacks, 1)], [37002] = [Gauge(RdmManaStacks, 1)], [37003] = [Gauge(RdmManaStacks, 1)], // Enchanted Moulinet/Deux/Trois
         // TODO: unbalanced mana
 
-        // SCH — Aetherflow only; the fairy gauge fills passively (not modelled)
+        // SCH — the fairy's gauge and what needs her out are ScholarStateHandler's
         [166]  = [Gauge(SchAetherflow, 3)],   // Aetherflow
-        [3587] = [Gauge(SchAetherflow, 3)],   // Dissipation
+        [3587] = [Gauge(SchAetherflow, 3), Status(791, 30f)],   // Dissipation
+        [3586] = [Status(792, 15f)], [37037] = [Status(792, 15f)],   // Emergency Tactics
+        [25867] = [TargetStatus(2710, 10f)],                         // Protraction
+        [25868] = [TargetStatus(2711, 20f), TargetStatus(2712, 10f)],   // Expedient → Desperate Measures + Expedience
+        [16537] = [PetOrder(1.3f, 803, 16550, TargetStatus(315, 21f), TargetStatus(1874, 21f))],   // Whispering Dawn, or Angel's Whisper from Seraph
+        [16538] = [PetOrder(1.3f, 805, 16551, TargetStatus(317, 20f), TargetStatus(1875, 20f))],   // Fey Illumination, or Seraphic Illumination
+        [16546] = [PetOrder(0.1f, 16547, 16547, TargetStatus(1917, 30f), TargetStatus(1917, 30f))],   // Consolation → Seraphic Veil
         [7436]  = [Status(3882, 30f)],        // Chain Stratagem → Impact Imminent
         [16542] = [Status(1896, 15f)],        // Recitation
         [37014] = [Status(3884, 20f), Status(4327, 20f)],   // Seraphism → self-status (Manifestation/Accession/Seraphic Halo swaps)
@@ -828,6 +841,7 @@ internal static unsafe class JobActions
     private static readonly Dictionary<uint, ushort> FreeUnder = new()
     {
         [34626] = 3671,   // Reawaken under Ready to Reawaken
+        [3583] = 1896, [7434] = 1896,   // Indomitability / Excogitation under Recitation
         // Enchanted melee under Magicked Swordplay, which spends a stack instead of the mana:
         [7527] = 3875, [7528] = 3875, [7529] = 3875, [45960] = 3875, [45961] = 3875, [45962] = 3875,
         [7530] = 3875, [37002] = 3875, [37003] = 3875,
@@ -857,6 +871,8 @@ internal static unsafe class JobActions
     private static IActionEffect TargetStatus(ushort statusId, float duration, int stacks = 0) => new TargetStatusEffect(statusId, duration, stacks);
     private static IActionEffect LimitBreakStatus(ushort statusId, float duration) => new LimitBreakStatusEffect(statusId, duration);
     private static IActionEffect EnemyStatus(ushort statusId, float duration, int stacks = 0) => new EnemyStatusEffect(statusId, duration, stacks);
+    private static IActionEffect PetOrder(float delay, uint fairyAction, uint seraphAction, IActionEffect fairy, IActionEffect seraph)
+        => new PetOrderEffect(delay, (fairyAction, fairy), (seraphAction, seraph));
     private static IActionEffect Dispel() => new DispelEffect();
     private static IActionEffect Provoke() => new ProvokeEffect();
     private static IActionEffect Combo(params IActionEffect[] inner) => new ComboEffect(inner);

@@ -3,6 +3,7 @@ using System.Linq;
 using AsuMech.Core.Native.Implementations;
 using AsuMech.Core.Native.Interfaces;
 using AsuMech.Core.SimObjects;
+using AsuMech.Core.UserActions.Jobs;
 
 namespace AsuMech.Core.UserActions;
 
@@ -101,6 +102,19 @@ internal sealed class TargetStatusEffect(ushort statusId, float duration, int st
             member.RemoveStatus(statusId);
             member.AddStatusParam(statusId, stacks, duration);
         }
+    }
+}
+
+// Wrapper: an order the Scholar's pet carries out a moment later. No pet is spawned, so it reaches
+// from the caster, with the pet action's own range.
+internal sealed unsafe class PetOrderEffect(float delay, (uint ActionId, IActionEffect Effect) fairy, (uint ActionId, IActionEffect Effect) seraph) : IActionEffect
+{
+    public void Apply(ActionContext ctx)
+    {
+        var (actionId, effect) = ctx.CasterIsPlayer && ScholarStateHandler.SeraphOut ? seraph : fairy;
+        void Land() => effect.Apply(new ActionContext(actionId, ctx.TargetId, ctx.Caster, ctx.Rng));
+        if (Plugin.Game is { } game) game.Events.Add(delay, Land);
+        else Land();
     }
 }
 
