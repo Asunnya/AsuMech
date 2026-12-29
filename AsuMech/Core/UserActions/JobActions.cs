@@ -657,6 +657,7 @@ internal static unsafe class JobActions
     private static readonly Dictionary<JobId, IActionEffect[]> StartingResources = new()
     {
         [JobId.Paladin] = [SetGauge(PldOath, 100)],
+        [JobId.Sage] = [SetGauge(SgeAddersgall, 3), SetGauge(SgeAddersting, 3)],
     };
 
     // status → predicates that clear it. OR-semantics: any match removes the status. The
