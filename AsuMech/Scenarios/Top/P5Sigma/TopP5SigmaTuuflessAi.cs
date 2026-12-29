@@ -34,25 +34,28 @@ public sealed class TopP5SigmaTuuflessAi : TopP5SigmaAi
             new(-2, armsLineZ - 4), new(2, armsLineZ - 4),
             new(-2, armsLineZ), new(2, armsLineZ)
         )
-        .Assignments(state.Order.List)
+        .Assignments(PairsLeftToRight())
         .ApplyPositions(state.NewNorthA.Apply);
     }
 
+    protected override IReadOnlyList<PartyRole> CongaOrder => Priority;
+
     protected override IReadOnlyList<PartyRole> WaveCannonAssignments()
     {
+        var lineup = PairsLeftToRight();
         var fullPairs = LineupPairs.Where(p => p != state.FirstMissing / 2 && p != state.SecondMissing / 2).ToList();
         var halfMissing = new[] { state.FirstMissing, state.SecondMissing }
             .OrderBy(m => Array.IndexOf(LineupPairs, m / 2)).ToList();
         PartyRole Partner(int slot) => state.Order[slot % 2 == 0 ? slot + 1 : slot - 1];
         return
         [
-            state.Order[2 * fullPairs[0]],
+            lineup[2 * fullPairs[0]],
             state.Order[halfMissing[1]],
-            state.Order[2 * fullPairs[1] + 1],
+            lineup[2 * fullPairs[1] + 1],
             Partner(halfMissing[0]),
-            state.Order[2 * fullPairs[0] + 1],
+            lineup[2 * fullPairs[0] + 1],
             Partner(halfMissing[1]),
-            state.Order[2 * fullPairs[1]],
+            lineup[2 * fullPairs[1]],
             state.Order[halfMissing[0]],
         ];
     }

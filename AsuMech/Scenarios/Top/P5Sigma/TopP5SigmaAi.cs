@@ -87,9 +87,21 @@ public class TopP5SigmaAi : IScenarioAi<TopP5SigmaState>
             new(-2, -13), new(2, -13),
             new(-2, -11), new(2, -11)
         )
-        .Assignments(state.Order.List)
+        .Assignments(PairsLeftToRight())
         .ApplyPositions(state.NewNorthA.Apply);
     }
+
+    protected virtual IReadOnlyList<PartyRole> CongaOrder { get; } =
+    [
+        PartyRole.RegenHealer, PartyRole.CasterDps, PartyRole.MeleeDpsA, PartyRole.MainTank,
+        PartyRole.OffTank, PartyRole.MeleeDpsB, PartyRole.PhysRangedDps, PartyRole.ShieldHealer,
+    ];
+
+    protected (PartyRole left, PartyRole right) LeftAndRight((PartyRole, PartyRole) pair)
+        => CongaOrder.TakeWhile(r => r != pair.Item1).Contains(pair.Item2) ? (pair.Item2, pair.Item1) : pair;
+
+    protected IReadOnlyList<PartyRole> PairsLeftToRight()
+        => state.Order.List.Chunk(2).Select(p => LeftAndRight((p[0], p[1]))).SelectMany(p => new[] { p.left, p.right }).ToArray();
 
     private IAiMove WaveCannonSpread()
     {
@@ -109,14 +121,16 @@ public class TopP5SigmaAi : IScenarioAi<TopP5SigmaState>
     
     protected virtual IReadOnlyList<PartyRole> WaveCannonAssignments()
     {
+        var first = LeftAndRight(state.FullPair(0));
+        var second = LeftAndRight(state.FullPair(1));
         return [
-            state.FullPair(0).left,
+            first.left,
             state.HalfPair(1).baiting,
-            state.FullPair(1).right,
+            second.right,
             state.HalfPair(0).marked,
-            state.FullPair(0).right,
+            first.right,
             state.HalfPair(1).marked,
-            state.FullPair(1).left,
+            second.left,
             state.HalfPair(0).baiting,
         ];
     }

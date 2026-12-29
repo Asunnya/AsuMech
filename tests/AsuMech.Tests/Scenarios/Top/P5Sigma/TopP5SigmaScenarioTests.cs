@@ -15,9 +15,9 @@ namespace AsuMech.Tests;
 // baited by MT and RH, the jumps taken by M1 M2 R C.
 //
 //   30.93 arms at (-7.07,7.07) and (7.07,7.07) pulse RH (8.8,-8.8) and MT (-8.8,-8.8) through the centre.
-//   31.15 Wave Cannon cones from the centre at M1 N, C E, OT SE, M2 S, SH SW, R W, all 12.5 out.
+//   31.15 Wave Cannon cones from the centre at M1 N, R E, OT SE, M2 S, SH SW, C W, all 12.5 out.
 //   40.18 Discharger knocks everyone 13 out from the centre, into their towers.
-//   43.69 towers: M1+SH (-15.7,6.5), R+MT (15.7,6.5), RH (-6.5,-15.7), OT (6.5,-15.7), C (-6.5,15.7), M2 (6.5,15.7).
+//   43.69 towers: M1+SH (-15.7,6.5), C+MT (15.7,6.5), RH (-6.5,-15.7), OT (6.5,-15.7), R (-6.5,15.7), M2 (6.5,15.7).
 //   58.0  Rear Lasers fire north-south through the centre, then sweep clockwise.
 //   60.82 Optimized Blizzard III from Omega F at (0,-10), facing south.
 //   67.9  Near World on OT (-10,0) -> M2 (-19.5,0) -> R (-18.9,5); Distant on SH (0,10) -> M1 (0,-19.5) -> C (0,19.5).
@@ -51,6 +51,55 @@ public class TopP5SigmaScenarioTests
     {
         var p = north.Apply(new Vector3(at.X, 0, at.Y));
         return new(p.X, p.Z);
+    }
+
+    // Who is left and who is right in a tether pair comes from the conga line, however the pair was rolled.
+    [TestCase(0, false)]
+    [TestCase(0, true)]
+    [TestCase(1, false)]
+    [TestCase(1, true)]
+    public void TetherPairsSplitLeftAndRightByCongaOrder(int strat, bool swapped)
+    {
+        PartyRole[] order = [MainTank, MeleeDpsB, CasterDps, OffTank, RegenHealer, ShieldHealer, MeleeDpsA, PhysRangedDps];
+        if (swapped) order = order.Chunk(2).SelectMany(pair => pair.Reverse()).ToArray();
+        Negative<TopP5SigmaScenario>(CasterDps, strat)
+            .Overrides<TopP5SigmaStateOverrides>(o =>
+            {
+                o.NewNorthA = Direction.N;
+                o.CloseFarTether = GlitchType.Mid;
+                o.Order = order;
+            })
+            .At(19.5f, p =>
+            {
+                foreach (var (left, right) in new[] { (RegenHealer, ShieldHealer), (MainTank, MeleeDpsB), (MeleeDpsA, PhysRangedDps) })
+                    Assert.That(p.Member(left)!.Position.X, Is.LessThan(p.Member(right)!.Position.X), $"{left} left of {right}");
+            })
+            .Play();
+    }
+
+    // Both marked pairs, first in line north and south, the other west and east: left player north, or west.
+    [TestCase(false)]
+    [TestCase(true)]
+    public void MarkedPairsTakeTheCardinalsByCongaOrder(bool swapped)
+    {
+        PartyRole[] order = [MainTank, MeleeDpsB, CasterDps, OffTank, RegenHealer, ShieldHealer, MeleeDpsA, PhysRangedDps];
+        if (swapped) order = order.Chunk(2).SelectMany(pair => pair.Reverse()).ToArray();
+        Negative<TopP5SigmaScenario>(CasterDps)
+            .Overrides<TopP5SigmaStateOverrides>(o =>
+            {
+                o.NewNorthA = Direction.N;
+                o.CloseFarTether = GlitchType.Mid;
+                o.Order = order;
+                o.WaveCannonSkips = (0, 2);
+            })
+            .At(30f, p =>
+            {
+                Assert.That(p.Member(RegenHealer)!.Position.Z, Is.LessThan(-11f), "RegenHealer north");
+                Assert.That(p.Member(ShieldHealer)!.Position.Z, Is.GreaterThan(11f), "ShieldHealer south");
+                Assert.That(p.Member(MeleeDpsA)!.Position.X, Is.LessThan(-11f), "MeleeDpsA west");
+                Assert.That(p.Member(PhysRangedDps)!.Position.X, Is.GreaterThan(11f), "PhysRangedDps east");
+            })
+            .Play();
     }
 
     [Test]
@@ -109,9 +158,9 @@ public class TopP5SigmaScenarioTests
     public void OverlappingWaveCannonTargetsKillEachOther(int northA)
     {
         var north = Direction.All[northA];
-        Sigma(CasterDps, o => o.NewNorthA = north)
+        Sigma(PhysRangedDps, o => o.NewNorthA = north)
             .TeleportAt(30.5f, to: Rotated(north, new(10, 5)))
-            .ShouldKill(ActionId.WaveCannonAoe, CasterDps, OffTank);
+            .ShouldKill(ActionId.WaveCannonAoe, PhysRangedDps, OffTank);
     }
 
     [Test]
@@ -127,13 +176,13 @@ public class TopP5SigmaScenarioTests
             .TeleportAt(42f, to: new(0, -8))
             .ShouldKill(ActionId.StorageViolationObliteration, PerRole.All);
 
-    // 23.7 from C, so the tether stays clean and MT is left alone in the pair tower.
+    // 23.7 from R, so the tether stays clean and MT is left alone in the pair tower.
     [TestCase(false)]
     [TestCase(true)]
     public void PairTowerWithOneWipes(bool towerNorthFlip)
     {
         var north = towerNorthFlip ? Direction.S : Direction.N;
-        Sigma(PhysRangedDps, o => o.TowerNorthFlip = towerNorthFlip)
+        Sigma(CasterDps, o => o.TowerNorthFlip = towerNorthFlip)
             .TeleportAt(42f, to: Rotated(north, new(5, -5)))
             .ShouldKill(ActionId.StorageViolationObliteration, PerRole.All);
     }
