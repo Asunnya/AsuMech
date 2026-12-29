@@ -1286,7 +1286,24 @@ public class TeaP3AlexanderPrimeScenarioTests
         Assert.That(run.Elapsed, Is.LessThan(96.67f), run.ToString);
     }
 
-    // Wormhole picks up at the regroup for the second Chastening Heat: Alexander Prime up in the centre
+    // The tankbusters before each mechanic belong to the whole phase.
+    [TestCase(P3Practice.WholePhase, true)]
+    [TestCase(P3Practice.Inception, false)]
+    [TestCase(P3Practice.Wormhole, false)]
+    public void OnlyTheWholePhaseOpensWithTankbusters(P3Practice practice, bool busters)
+    {
+        var hits = 0;
+        var run = ScenarioRun.Execute(typeof(TeaP3AlexanderPrimeScenario), 0, 5, new ScenarioRunOptions
+        {
+            Overrides = o => ((TeaP3AlexanderPrimeStateOverrides)o).Practice = practice,
+            Finished = fake => hits = fake.Timeline.Rows.Count(r => r["kind"] == "ability"
+                && (r["id"] == ActionId.ChasteningHeat.ToString() || r["id"] == ActionId.DivineSpear.ToString())),
+        });
+        Assert.That(run.Passed, run.ToString);
+        Assert.That(hits > 0, Is.EqualTo(busters), $"{hits} tankbusters");
+    }
+
+    // Wormhole picks up after the second Divine Spear: Alexander Prime up in the centre
     // at full HP, nothing of Inception left, and the robots back for Wormhole.
     [Test]
     public void WormholePracticeStartsUnderAlexanderPrime()
@@ -1298,7 +1315,7 @@ public class TeaP3AlexanderPrimeScenarioTests
         var run = Practise(P3Practice.Wormhole, 3, stopAt: 128f, probe: p =>
         {
             var enemies = p.World.Children.OfType<SimEnemy>().Where(e => e.IsActive).ToList();
-            if (p.Crossed(95f))
+            if (p.Crossed(114f))
             {
                 var prime = enemies.Single(e => e.BNpcBaseId == BNpcBaseId.AlexanderPrime);
                 targetable = prime.Targetable;
@@ -1311,7 +1328,7 @@ public class TeaP3AlexanderPrimeScenarioTests
         Assert.That(run.Passed, run.ToString);
         Assert.Multiple(() =>
         {
-            Assert.That(targetable, Is.True, "Alexander Prime targetable at 95s");
+            Assert.That(targetable, Is.True, "Alexander Prime targetable at 114s");
             Assert.That(hp, Is.EqualTo(1f), "Alexander Prime's HP");
             Assert.That(leftovers, Is.Zero, "Inception's orbs, crystals or heart");
             Assert.That(robotsUp, Is.True, "Brute Justice and Cruise Chaser for Wormhole");

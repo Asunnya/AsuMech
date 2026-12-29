@@ -97,8 +97,8 @@ public sealed class TeaP3AlexanderPrimeAi(bool tuufless = false, bool lpdu = fal
         heartLaunch = Vector2.Zero;
         sacramentSpotSeen = SpotToward(InceptionSide(AlexanderPrimeSouth));
 
-        if (state.Practice == P3Practice.Wormhole)
-            world.Events.Add(TeaP3AlexanderPrimePractice.Of(P3Practice.Wormhole).Start, () => PlaceBotsOn(SecondSetSpot));
+        if (state.Practice != P3Practice.WholePhase)
+            world.Events.Add(TeaP3AlexanderPrimePractice.Of(state.Practice).Start, () => PlaceBotsOn(state.Practice == P3Practice.Wormhole ? SecondSetSpot : OpenerSpot));
         At(0.3f, () => GoAll(OpenerSpot));
         Use(3.3f, OffTank, Enmity.ProvokeActionId, () => state.Objects.AlexanderPrime);
         Use(20.9f, MainTank, Enmity.ProvokeActionId, () => state.Objects.AlexanderPrime);
