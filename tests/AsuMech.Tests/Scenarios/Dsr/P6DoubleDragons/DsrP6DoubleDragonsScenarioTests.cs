@@ -19,6 +19,7 @@ public class DsrP6DoubleDragonsScenarioTests
 {
     private const int NaPf = 0;
     private const int NaPfAutomarkers = 1;
+    private const int LpduAutomarkers = 4;
     private const int Lpdu = 2;
     private const int Oce = 3;
 
@@ -393,11 +394,11 @@ public class DsrP6DoubleDragonsScenarioTests
 
     // Every seat is the player's once in each eight seeds.
     [Test]
-    public void AutomarkersFollowTheDebuffsAndEveryoneTakesTheSpotOfTheirMark([Range(0, 23)] int seed)
+    public void AutomarkersFollowTheDebuffsAndEveryoneTakesTheSpotOfTheirMark([Range(0, 23)] int seed, [Values(NaPfAutomarkers, LpduAutomarkers)] int strat)
     {
         var debuffs = new Dictionary<PartyRole, ushort>();
         var atResolve = new Dictionary<PartyRole, float>();
-        var (run, marks) = RunReadingMarks(NaPfAutomarkers, seed, (PartyRole)(seed % 8), p =>
+        var (run, marks) = RunReadingMarks(strat, seed, (PartyRole)(seed % 8), p =>
         {
             if (p.Crossed(72f))
                 foreach (var role in PerRole.All)
@@ -429,15 +430,16 @@ public class DsrP6DoubleDragonsScenarioTests
         Assert.That(marks.Where(m => m.Role != null), Is.Empty);
     }
 
-    // Nothing is marked in the second half, so it goes on with the plain NA strat.
-    [Test]
-    public void TheSecondHalfCarriesOnWithThePlainStrat()
+    // Nothing is marked in the second half, so it goes on with the plain strat.
+    [TestCase(NaPfAutomarkers, NaPf)]
+    [TestCase(LpduAutomarkers, Lpdu)]
+    public void TheSecondHalfCarriesOnWithThePlainStrat(int automarkers, int plain)
     {
         var firstHalf = new DsrP6DoubleDragonsScenario();
         var next = new DsrP6CauterizeScenario();
-        Assert.That(firstHalf.AiStrats[NaPfAutomarkers].Name, Is.EqualTo(firstHalf.AiStrats[NaPf].Name + " (automarkers)"));
-        var strat = FightChain.StratFor(next, firstHalf.AiStrats[NaPfAutomarkers]);
-        Assert.That(next.AiStrats[strat!.Value].Name, Is.EqualTo(firstHalf.AiStrats[NaPf].Name));
+        Assert.That(firstHalf.AiStrats[automarkers].Name, Is.EqualTo(firstHalf.AiStrats[plain].Name + " (automarkers)"));
+        var strat = FightChain.StratFor(next, firstHalf.AiStrats[automarkers]);
+        Assert.That(next.AiStrats[strat!.Value].Name, Is.EqualTo(firstHalf.AiStrats[plain].Name));
     }
 
     [Test]

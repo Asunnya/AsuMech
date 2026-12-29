@@ -37,11 +37,12 @@ public sealed class DsrP6DoubleDragonsScenario : IMultiplayerReplayable
     public bool SupportsMultiplayer => true;
 
     // Only Wroth Flames gets marked, so the second half has nothing to mark.
-    public IReadOnlyList<IScenarioAi> AiStrats => secondHalf ? [NaPf, Lpdu, Oce] : [NaPf, NaPfAutomarkers, Lpdu, Oce];
+    public IReadOnlyList<IScenarioAi> AiStrats => secondHalf ? [NaPf, Lpdu, Oce] : [NaPf, NaPfAutomarkers, Lpdu, Oce, LpduAutomarkers];
 
     private static DsrP6DoubleDragonsAi NaPf => new(DsrP6DoubleDragonsAi.Layout.NaPf);
     private static DsrP6DoubleDragonsAi NaPfAutomarkers => new(DsrP6DoubleDragonsAi.Layout.NaPf, automarkers: true);
     private static DsrP6DoubleDragonsAi Lpdu => new(DsrP6DoubleDragonsAi.Layout.Lpdu);
+    private static DsrP6DoubleDragonsAi LpduAutomarkers => new(DsrP6DoubleDragonsAi.Layout.Lpdu, automarkers: true);
     private static DsrP6DoubleDragonsAi Oce => new(DsrP6DoubleDragonsAi.Layout.Oce);
 
     private readonly DsrP6DoubleDragonsStateOverrides overrides = new();

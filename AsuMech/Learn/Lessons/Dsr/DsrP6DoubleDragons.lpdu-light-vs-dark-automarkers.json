@@ -1,0 +1,257 @@
+{
+  "scenario": "DsrP6DoubleDragonsScenario",
+  "strat": "LPDU (Light vs Dark) (automarkers)",
+  "sources": [
+    {
+      "label": "LPDU - Toolbox: P6 - Light vs Dark LPDU Edit",
+      "url": "https://ff14.toolboxgaming.space/?id=375681351422861&preview=1"
+    },
+    {
+      "label": "Ultimate Uncoiled - DSR PUG strats (EU Light)",
+      "url": "https://ultimateuncoiled.com/dsr-pug-strats/"
+    }
+  ],
+  "steps": [
+    {
+      "key": {
+        "cls": "DsrP6DoubleDragonsAi",
+        "time": 0.3,
+        "line": 80
+      },
+      "title": "Wait in the triangle south",
+      "cue": "Nidhogg appears",
+      "rule": "Tanks just north of the centre, melee a few steps south of it, healers south-west and ranged south-east, ready for the tethers.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "DsrP6DoubleDragonsAi",
+        "time": 15.049999,
+        "line": 81
+      },
+      "title": "Pair up so each spot holds fire and ice",
+      "cue": "Dread Wyrmsbreath cast starts",
+      "rule": "Melee take the front spot, healers the south-west spot, ranged the south-east spot. Group 1 holds still; group 2 trades spots so every pair has one Nidhogg and one Hraesvelgr tether, the Nidhogg tether on the east side of the pair.",
+      "roles": {
+        "MainTank": {
+          "rule": "Take your breath buster in the north-west corner, or stack with the other tank just north of the centre when both dragons glow."
+        },
+        "OffTank": {
+          "rule": "Take your breath buster in the north-east corner, or stack with the other tank just north of the centre when both dragons glow."
+        }
+      },
+      "tolerance": 1.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "DsrP6DoubleDragonsAi",
+        "time": 22.33,
+        "line": 82
+      },
+      "title": "DPS out for Mortal Vow",
+      "cue": "The breaths land",
+      "rule": "Mortal Vow goes on a random DPS and hits everyone near them. DPS spread out: M1 west, M2 east, R1 south-west, R2 south-east. Tanks and healers stay in the middle, tanks north and healers south.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "DsrP6DoubleDragonsAi",
+        "time": 29.4,
+        "line": 83
+      },
+      "title": "Light parties north and south",
+      "cue": "Wyrmclaw hits you",
+      "rule": "Light party 1 stacks 6m north of the centre, light party 2 6m south, so each healer's stack has four players.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "DsrP6DoubleDragonsAi",
+        "time": 40.96,
+        "line": 84
+      },
+      "title": "Regroup in the middle",
+      "cue": "Akh Afah hits you",
+      "rule": "Stack at the centre.",
+      "tolerance": 1.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "DsrP6DoubleDragonsAi",
+        "time": 46.38,
+        "line": 85
+      },
+      "title": "Stack on the side Hallowed Wings leaves safe",
+      "cue": "Hallowed Wings cast starts",
+      "rule": "Everyone stacks 6m from the centre on the half Hraesvelgr's wing does not cover: south when it cleaves the north, north when it cleaves the south.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "DsrP6DoubleDragonsAi",
+        "time": 49.829998,
+        "line": 86
+      },
+      "title": "Find the open square for Hallowed Wings",
+      "cue": "Cauterize cast starts",
+      "rule": "Nidhogg's dive closes one half east or west and the wing closes one half north or south; go to the square left open. Head down: tanks take the edge of the square nearest Hraesvelgr and the party the far edge. Head up: tanks take the far edge and the party the edge nearest him.",
+      "roles": {
+        "MainTank": {
+          "rule": "Stand on the tanks' edge of the square next to the middle line."
+        },
+        "OffTank": {
+          "rule": "Stand on the tanks' edge of the square against the north or south wall."
+        }
+      },
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "DsrP6DoubleDragonsAi",
+        "time": 55.059998,
+        "line": 87
+      },
+      "title": "Pass Mortal Vow to the main tank",
+      "cue": "Hallowed Plume hits you",
+      "rule": "If you have Mortal Vow, meet the main tank in the centre and pass it. Everyone else waits 9m south.",
+      "roles": {
+        "MainTank": {
+          "rule": "Meet the Mortal Vow holder in the centre and take it."
+        }
+      },
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "DsrP6DoubleDragonsAi",
+        "time": 63.370003,
+        "line": 88
+      },
+      "title": "Regroup in the middle",
+      "cue": "Mortal Vow hits you",
+      "rule": "Stack at the centre.",
+      "tolerance": 1.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "DsrP6DoubleDragonsAi",
+        "time": 74.71,
+        "line": 89
+      },
+      "title": "Start the J for Akh Morn",
+      "cue": "Akh Morn cast starts",
+      "rule": "Facing Nidhogg, start on the north or south wall opposite the second orb set, on Nidhogg's side; if Hraesvelgr dives through Nidhogg, start on the east side instead.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "DsrP6DoubleDragonsAi",
+        "from": 79.41,
+        "to": 84.18,
+        "line": 93
+      },
+      "title": "Walk the J",
+      "cue": "Akh Morn hits you",
+      "rule": "After each Akh Morn hit, step along your wall toward the middle, just outside the orb that just went off, then curve into the centre. Your mark is already up: remember it for the lineup.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "DsrP6DoubleDragonsAi",
+        "time": 87.74,
+        "line": 95
+      },
+      "title": "Wroth Flames: go to your mark's spot",
+      "cue": "Nidhogg casts Hot Wing or Hot Tail",
+      "rule": "Hot Wing: line up on the middle line. Hot Tail: line up out on the south side. From west to east the marks read Attack 1, 2, 3, 4, Ignore, Bind. Attack marks are the spreads: 1 at the west wall, 4 just west of the middle. The two Ignore marks stack 7.5m east of the centre and the two Bind marks stack at the east wall; each of those pairs is one Entangled Flames and one player without a debuff.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "DsrP6DoubleDragonsAi",
+        "time": 93.310005,
+        "line": 96
+      },
+      "title": "Pass Mortal Vow to the off tank",
+      "cue": "Spreading Flames hits you",
+      "rule": "The tanks pass Mortal Vow 6m north of the centre. Everyone else stays 6m south, away from them.",
+      "roles": {
+        "MainTank": {
+          "rule": "Meet the off tank 6m north of the centre and pass Mortal Vow."
+        },
+        "OffTank": {
+          "rule": "Meet the main tank 6m north of the centre and take Mortal Vow."
+        }
+      },
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "DsrP6DoubleDragonsAi",
+        "time": 97.43,
+        "line": 97
+      },
+      "title": "Regroup in the middle",
+      "cue": "Mortal Atonement on you",
+      "rule": "Stack at the centre.",
+      "tolerance": 1.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "DsrP6DoubleDragonsAi",
+        "time": 99.3,
+        "line": 99
+      },
+      "title": "After Wyrmclaw hits you",
+      "tolerance": 1.5,
+      "skip": true
+    }
+  ],
+  "toolbox": {
+    "planId": "375681351422861",
+    "roleMap": {
+      "OffTank": "tank1",
+      "MainTank": "tank2",
+      "RegenHealer": "healer1",
+      "ShieldHealer": "healer2",
+      "PhysRangedDps": "dps1",
+      "MeleeDpsA": "dps2",
+      "MeleeDpsB": "dps3",
+      "CasterDps": "dps4"
+    },
+    "steps": {
+      "DsrP6DoubleDragonsAi@0.3": 0,
+      "DsrP6DoubleDragonsAi@15.05": 1,
+      "DsrP6DoubleDragonsAi@22.33": 7,
+      "DsrP6DoubleDragonsAi@29.4": 8,
+      "DsrP6DoubleDragonsAi@40.96": 9,
+      "DsrP6DoubleDragonsAi@46.38": 9,
+      "DsrP6DoubleDragonsAi@49.83": 10,
+      "DsrP6DoubleDragonsAi@55.06": 12,
+      "DsrP6DoubleDragonsAi@63.37": 12,
+      "DsrP6DoubleDragonsAi@74.71": 14,
+      "DsrP6DoubleDragonsAi@79.41-84.18": 16,
+      "DsrP6DoubleDragonsAi@87.74": 20,
+      "DsrP6DoubleDragonsAi@93.31": 23,
+      "DsrP6DoubleDragonsAi@97.43": 23
+    },
+    "exampleSeed": 6,
+    "residual": 8.7,
+    "pages": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23]
+  },
+  "draft": true
+}
