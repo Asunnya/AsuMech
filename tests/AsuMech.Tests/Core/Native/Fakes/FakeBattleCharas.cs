@@ -169,6 +169,8 @@ internal sealed class FakeBattleCharas : IBattleCharas
             HitboxRadius = DoppelHitboxRadius,
             MaxHealth = DoppelMaxHealth,
             Health = DoppelMaxHealth,
+            HasDrawObject = true,
+            IsDrawObjectVisible = true,
             TargetableStatus = IsTargetable,
         });
         return new FakeBattleChara(this, slot);
