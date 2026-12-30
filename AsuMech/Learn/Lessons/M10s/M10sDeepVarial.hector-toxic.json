@@ -16,7 +16,7 @@
       "key": {
         "cls": "M10sDeepVarialAi",
         "time": 0.3,
-        "line": 39
+        "line": 57
       },
       "title": "Deep Varial: fire east, water west",
       "cue": "The wave rises opposite Deep Blue's wall",
@@ -54,7 +54,7 @@
       "key": {
         "cls": "M10sDeepVarialAi",
         "time": 4.68,
-        "line": 40
+        "line": 58
       },
       "title": "Four balls: water spreads",
       "cue": "Deep Varial, 1 or 4 balls on the wave",
@@ -92,7 +92,7 @@
       "key": {
         "cls": "M10sDeepVarialAi",
         "time": 14.77,
-        "line": 41
+        "line": 59
       },
       "title": "Fire tank to the corner, water out",
       "cue": "The puddles drop",
@@ -112,7 +112,7 @@
       "key": {
         "cls": "M10sDeepVarialAi",
         "time": 15.85,
-        "line": 42
+        "line": 60
       },
       "title": "Hot Aerial: line up on the east wall",
       "cue": "The steam has burst",
@@ -150,7 +150,7 @@
       "key": {
         "cls": "M10sDeepVarialAi",
         "time": 23.65,
-        "line": 43
+        "line": 61
       },
       "title": "Healer baits jump 2",
       "cue": "The first jump starts",
@@ -162,7 +162,7 @@
       "key": {
         "cls": "M10sDeepVarialAi",
         "time": 25.009998,
-        "line": 44
+        "line": 62
       },
       "title": "Melee baits jump 3",
       "cue": "The first jump lands",
@@ -174,7 +174,7 @@
       "key": {
         "cls": "M10sDeepVarialAi",
         "time": 27.15,
-        "line": 50
+        "line": 68
       },
       "title": "Ranged baits jump 4",
       "cue": "The second jump lands",
@@ -186,7 +186,7 @@
       "key": {
         "cls": "M10sDeepVarialAi",
         "time": 29.230001,
-        "line": 56
+        "line": 74
       },
       "title": "Sickest Take-off: line up west",
       "cue": "Deep Blue takes a lane, 2 or 8 orbs",
@@ -198,7 +198,7 @@
       "key": {
         "cls": "M10sDeepVarialAi",
         "time": 31.289999,
-        "line": 57
+        "line": 75
       },
       "title": "Ranged joins the fire stack",
       "cue": "The last jump lands",
@@ -210,7 +210,7 @@
       "key": {
         "cls": "M10sDeepVarialAi",
         "time": 36.93,
-        "line": 58
+        "line": 76
       },
       "title": "Hold your spot after the push",
       "cue": "The wave carries you 10m",
@@ -222,7 +222,7 @@
       "key": {
         "cls": "M10sDeepVarialAi",
         "time": 38.91,
-        "line": 59
+        "line": 77
       },
       "title": "Cutback Blaze: stack to bait",
       "cue": "The orbs have hit",
@@ -234,7 +234,7 @@
       "key": {
         "cls": "M10sDeepVarialAi",
         "time": 42.88,
-        "line": 60
+        "line": 78
       },
       "title": "Cross behind Red Hot",
       "cue": "Cutback Blaze hits",
@@ -254,7 +254,7 @@
       "key": {
         "cls": "M10sDeepVarialAi",
         "time": 49.3,
-        "line": 61
+        "line": 79
       },
       "title": "Stay in the clear slice",
       "cue": "Deep Impact hits the water tank",

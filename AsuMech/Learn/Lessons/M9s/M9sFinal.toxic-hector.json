@@ -16,7 +16,7 @@
       "key": {
         "cls": "M9sFinalAi",
         "time": 0.5,
-        "line": 27
+        "line": 29
       },
       "title": "Spread around the boss",
       "cue": "Vamp Fatale appears",
@@ -54,7 +54,7 @@
       "key": {
         "cls": "M9sFinalAi",
         "time": 1.72,
-        "line": 28
+        "line": 30
       },
       "title": "Vamp Stomp: go to your marker",
       "cue": "Vamp Stomp is next",
@@ -92,7 +92,7 @@
       "key": {
         "cls": "M9sBatStompDodge",
         "time": 11.72,
-        "line": 63
+        "line": 58
       },
       "title": "Bats 1: dodge the two inner bats",
       "cue": "Bats circle the arena, a ring grows from the centre",
@@ -104,7 +104,7 @@
       "key": {
         "cls": "M9sBatStompDodge",
         "time": 16.02,
-        "line": 63
+        "line": 58
       },
       "title": "Bats 2: dodge the three middle bats",
       "cue": "The two inner bats explode",
@@ -116,7 +116,7 @@
       "key": {
         "cls": "M9sBatStompDodge",
         "time": 19.52,
-        "line": 63
+        "line": 58
       },
       "title": "Bats 3: dodge the five outer bats",
       "cue": "The three middle bats explode",
@@ -128,7 +128,7 @@
       "key": {
         "cls": "M9sFinalAi",
         "time": 23.02,
-        "line": 33
+        "line": 35
       },
       "title": "Half Moon: side that is safe first",
       "cue": "Half Moon, one half of the arena lights up",
@@ -140,7 +140,7 @@
       "key": {
         "cls": "M9sFinalAi",
         "time": 28.02,
-        "line": 34
+        "line": 36
       },
       "title": "Half Moon: cross over",
       "cue": "The first cleave lands",
@@ -152,7 +152,7 @@
       "key": {
         "cls": "M9sFinalAi",
         "time": 31,
-        "line": 36
+        "line": 38
       },
       "title": "Hardcore: tanks north, party south",
       "cue": "The second cleave lands",
@@ -172,7 +172,7 @@
       "key": {
         "cls": "M9sFinalAi",
         "time": 38.2,
-        "line": 37
+        "line": 39
       },
       "title": "Dodge the pulses",
       "cue": "Pulping Pulse puddles appear",
@@ -184,7 +184,7 @@
       "key": {
         "cls": "M9sFinalAi",
         "time": 47.5,
-        "line": 39
+        "line": 41
       },
       "title": "Sanguine Scratch: start south",
       "cue": "Sanguine Scratch, eight cones light up",
@@ -196,30 +196,6 @@
       "key": {
         "cls": "M9sFinalAi",
         "time": 50.46,
-        "line": 40
-      },
-      "title": "Sanguine Scratch: next gap",
-      "cue": "A wave of cones lands",
-      "rule": "The cones shift by half a step every wave, so the next safe gap is where a cone just hit. Step sideways into the closest one, 8m out.",
-      "tolerance": 1.5,
-      "skip": false
-    },
-    {
-      "key": {
-        "cls": "M9sFinalAi",
-        "time": 52.88,
-        "line": 41
-      },
-      "title": "Sanguine Scratch: next gap",
-      "cue": "A wave of cones lands",
-      "rule": "The cones shift by half a step every wave, so the next safe gap is where a cone just hit. Step sideways into the closest one, 8m out.",
-      "tolerance": 1.5,
-      "skip": false
-    },
-    {
-      "key": {
-        "cls": "M9sFinalAi",
-        "time": 55.28,
         "line": 42
       },
       "title": "Sanguine Scratch: next gap",
@@ -231,8 +207,32 @@
     {
       "key": {
         "cls": "M9sFinalAi",
-        "time": 57.66,
+        "time": 52.88,
         "line": 43
+      },
+      "title": "Sanguine Scratch: next gap",
+      "cue": "A wave of cones lands",
+      "rule": "The cones shift by half a step every wave, so the next safe gap is where a cone just hit. Step sideways into the closest one, 8m out.",
+      "tolerance": 1.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "M9sFinalAi",
+        "time": 55.28,
+        "line": 44
+      },
+      "title": "Sanguine Scratch: next gap",
+      "cue": "A wave of cones lands",
+      "rule": "The cones shift by half a step every wave, so the next safe gap is where a cone just hit. Step sideways into the closest one, 8m out.",
+      "tolerance": 1.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "M9sFinalAi",
+        "time": 57.66,
+        "line": 45
       },
       "title": "Sanguine Scratch: last gap",
       "cue": "A wave of cones lands",
@@ -244,7 +244,7 @@
       "key": {
         "cls": "M9sFinalAi",
         "time": 60.1,
-        "line": 44
+        "line": 46
       },
       "title": "Back to the middle",
       "cue": "The last cones land",

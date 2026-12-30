@@ -16,7 +16,7 @@
       "key": {
         "cls": "M10sInsaneAirAi",
         "time": 0.3,
-        "line": 30
+        "line": 33
       },
       "title": "Wait in the middle",
       "cue": "The brothers are about to appear",
@@ -28,7 +28,7 @@
       "key": {
         "cls": "M10sInsaneAirAi",
         "time": 11.42,
-        "line": 31
+        "line": 34
       },
       "title": "Xtreme Spectacular: north wall",
       "cue": "Xtreme Spectacular",
@@ -40,7 +40,7 @@
       "key": {
         "cls": "M10sInsaneAirAi",
         "time": 42.88,
-        "line": 32
+        "line": 35
       },
       "title": "Insane Air: first stop",
       "cue": "Insane Air, arrows appear at the two boards",
@@ -79,7 +79,7 @@
         "cls": "M10sInsaneAirAi",
         "from": 52.1,
         "to": 66.8,
-        "line": 36
+        "line": 39
       },
       "title": "Insane Air: next stop",
       "cue": "The boards have hit, new arrows appear",
@@ -117,7 +117,7 @@
       "key": {
         "cls": "M10sInsaneAirAi",
         "time": 74.36,
-        "line": 38
+        "line": 41
       },
       "title": "Back to the middle",
       "cue": "The last stop has hit",

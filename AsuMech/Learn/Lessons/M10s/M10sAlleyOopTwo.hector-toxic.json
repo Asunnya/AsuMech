@@ -16,7 +16,7 @@
       "key": {
         "cls": "M10sAlleyOopTwoAi",
         "time": 0.3,
-        "line": 34
+        "line": 45
       },
       "title": "Clock spots on your marker",
       "cue": "Alley-oop comes with Inferno",
@@ -54,7 +54,7 @@
       "key": {
         "cls": "M10sAlleyOopTwoAi",
         "time": 13.7,
-        "line": 35
+        "line": 46
       },
       "title": "Double-dip: step clockwise",
       "cue": "Double-dip only, the first cones hit",
@@ -66,7 +66,7 @@
       "key": {
         "cls": "M10sAlleyOopTwoAi",
         "time": 16.230001,
-        "line": 36
+        "line": 47
       },
       "title": "Stack under Deep Blue",
       "cue": "The second cones hit, your puddle drops",
@@ -78,7 +78,7 @@
       "key": {
         "cls": "M10sAlleyOopTwoAi",
         "time": 21.2,
-        "line": 37
+        "line": 48
       },
       "title": "Deep Impact: off tank runs far",
       "cue": "The steam has burst",
@@ -96,7 +96,7 @@
         "cls": "M10sAlleyOopTwoAi",
         "from": 24.94,
         "to": 26.95,
-        "line": 41
+        "line": 52
       },
       "title": "Pyrotation: move around Red Hot",
       "cue": "A Pyrotation hit lands",
@@ -113,7 +113,7 @@
       "key": {
         "cls": "M10sAlleyOopTwoAi",
         "time": 26.56,
-        "line": 44
+        "line": 55
       },
       "title": "After Deep Impact hits you",
       "tolerance": 2,
@@ -123,7 +123,7 @@
       "key": {
         "cls": "M10sAlleyOopTwoAi",
         "time": 29.36,
-        "line": 43
+        "line": 54
       },
       "title": "Leave the puddles",
       "cue": "The last Pyrotation hit lands",

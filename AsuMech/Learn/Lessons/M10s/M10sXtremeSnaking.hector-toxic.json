@@ -20,7 +20,7 @@
       "key": {
         "cls": "M10sXtremeSnakingAi",
         "time": 0.3,
-        "line": 31
+        "line": 33
       },
       "title": "Xtreme snaking: groups on each side",
       "cue": "Xtreme Firesnaking and Watersnaking",
@@ -58,7 +58,7 @@
       "key": {
         "cls": "M10sXtremeSnakingAi",
         "time": 8.57,
-        "line": 32
+        "line": 34
       },
       "title": "Go to a board, healers swap at once",
       "cue": "A snake appears on you, Insane Air is next",
@@ -97,7 +97,7 @@
         "cls": "M10sXtremeSnakingAi",
         "from": 26.47,
         "to": 47.14,
-        "line": 36
+        "line": 38
       },
       "title": "Next stop, next swap",
       "cue": "The boards have hit, new arrows appear",
@@ -135,7 +135,7 @@
       "key": {
         "cls": "M10sXtremeSnakingAi",
         "time": 57.68,
-        "line": 38
+        "line": 40
       },
       "title": "Back to the middle",
       "cue": "The last stop has hit",

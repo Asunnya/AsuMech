@@ -16,7 +16,7 @@
       "key": {
         "cls": "M10sSickestTakeoffAi",
         "time": 0.3,
-        "line": 32
+        "line": 39
       },
       "title": "Wait in the middle",
       "cue": "Deep Blue appears",
@@ -33,7 +33,7 @@
       "key": {
         "cls": "M10sSickestTakeoffAi",
         "time": 18.52,
-        "line": 33
+        "line": 40
       },
       "title": "Sickest Take-off: groups in the free lanes",
       "cue": "The wave shows a wall, then the orbs on Deep Blue",
@@ -71,7 +71,7 @@
       "key": {
         "cls": "M10sSickestTakeoffAi",
         "time": 32.27,
-        "line": 34
+        "line": 41
       },
       "title": "Hold your spot after the push",
       "cue": "The wave carries you 10m",
@@ -83,7 +83,7 @@
       "key": {
         "cls": "M10sSickestTakeoffAi",
         "time": 34.16,
-        "line": 35
+        "line": 42
       },
       "title": "Alley-oop: protean clock",
       "cue": "Deep Blue lands back in the middle: see where it faces",
@@ -121,7 +121,7 @@
       "key": {
         "cls": "M10sSickestTakeoffAi",
         "time": 42.12,
-        "line": 36
+        "line": 43
       },
       "title": "Alley-oop Double-dip: step aside",
       "cue": "Double-dip only, the first cones hit",
@@ -133,7 +133,7 @@
       "key": {
         "cls": "M10sSickestTakeoffAi",
         "time": 44.95,
-        "line": 37
+        "line": 44
       },
       "title": "Deep Impact: main tank far in front",
       "cue": "The second cones hit",
@@ -150,7 +150,7 @@
       "key": {
         "cls": "M10sSickestTakeoffAi",
         "time": 54.65,
-        "line": 38
+        "line": 45
       },
       "title": "Back to the middle",
       "cue": "Deep Impact has hit, Divers' Dare is cast",

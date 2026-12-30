@@ -16,7 +16,7 @@
       "key": {
         "cls": "M9sCoffinmakerAi",
         "time": 7,
-        "line": 25
+        "line": 26
       },
       "title": "Leave the north strip",
       "cue": "Sadistic Screech, the saw appears north",
@@ -28,7 +28,7 @@
       "key": {
         "cls": "M9sCoffinmakerAi",
         "time": 17,
-        "line": 27
+        "line": 28
       },
       "title": "Saws 1: lane that fires second",
       "cue": "Half Moon, two of the four saw lanes light up",
@@ -40,7 +40,7 @@
       "key": {
         "cls": "M9sCoffinmakerAi",
         "time": 21.2,
-        "line": 28
+        "line": 29
       },
       "title": "Saws 1: slide into the lit lanes",
       "cue": "The first saws and the first cleave land",
@@ -52,7 +52,7 @@
       "key": {
         "cls": "M9sCoffinmakerAi",
         "time": 24.6,
-        "line": 29
+        "line": 30
       },
       "title": "Regroup south of the centre",
       "cue": "The second cleave lands",
@@ -64,7 +64,7 @@
       "key": {
         "cls": "M9sCoffinmakerAi",
         "time": 34.4,
-        "line": 31
+        "line": 32
       },
       "title": "Saws 2: lane that fires second",
       "cue": "Half Moon, two of the four saw lanes light up",
@@ -76,7 +76,7 @@
       "key": {
         "cls": "M9sCoffinmakerAi",
         "time": 38.6,
-        "line": 32
+        "line": 33
       },
       "title": "Saws 2: slide into the lit lanes",
       "cue": "The first saws and the first cleave land",
@@ -88,7 +88,7 @@
       "key": {
         "cls": "M9sCoffinmakerAi",
         "time": 42,
-        "line": 33
+        "line": 34
       },
       "title": "Go to the south end",
       "cue": "The second cleave lands",
@@ -100,7 +100,7 @@
       "key": {
         "cls": "M9sCoffinmakerAi",
         "time": 51.8,
-        "line": 35
+        "line": 36
       },
       "title": "Saws 3: lane that fires second",
       "cue": "Half Moon, two of the four saw lanes light up",
@@ -112,7 +112,7 @@
       "key": {
         "cls": "M9sCoffinmakerAi",
         "time": 56,
-        "line": 36
+        "line": 37
       },
       "title": "Saws 3: slide into the lit lanes",
       "cue": "The first saws and the first cleave land",
@@ -124,7 +124,7 @@
       "key": {
         "cls": "M9sCoffinmakerAi",
         "time": 62,
-        "line": 37
+        "line": 38
       },
       "title": "Saws 4: lane that fires second",
       "cue": "Half Moon, two of the four saw lanes light up",
@@ -136,7 +136,7 @@
       "key": {
         "cls": "M9sCoffinmakerAi",
         "time": 66.2,
-        "line": 38
+        "line": 39
       },
       "title": "Saws 4: slide into the lit lanes",
       "cue": "The first saws and the first cleave land",
@@ -148,7 +148,7 @@
       "key": {
         "cls": "M9sCoffinmakerAi",
         "time": 70,
-        "line": 39
+        "line": 40
       },
       "title": "Regroup at the south end",
       "cue": "The last cleave lands",

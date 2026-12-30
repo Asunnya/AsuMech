@@ -16,7 +16,7 @@
       "key": {
         "cls": "M9sAetherlettingAi",
         "time": 0.5,
-        "line": 28
+        "line": 29
       },
       "title": "Wait under the boss",
       "cue": "Crowd Kill and Finale Fatale come first",
@@ -28,7 +28,7 @@
       "key": {
         "cls": "M9sAetherlettingAi",
         "time": 32.6,
-        "line": 29
+        "line": 30
       },
       "title": "Dodge the pulses near your spot",
       "cue": "Pulping Pulse puddles appear",
@@ -66,7 +66,7 @@
       "key": {
         "cls": "M9sAetherlettingAi",
         "time": 36.6,
-        "line": 30
+        "line": 31
       },
       "title": "Aetherletting: edge, on your line",
       "cue": "The puddles go off, Aetherletting starts",
@@ -105,7 +105,7 @@
         "cls": "M9sAetherlettingAi",
         "from": 50.78,
         "to": 54.78,
-        "line": 37
+        "line": 38
       },
       "title": "Step into the fired sector",
       "cue": "A cone next to you lands",
@@ -118,7 +118,7 @@
         "cls": "M9sAetherlettingAi",
         "from": 56.8,
         "to": 58.78,
-        "line": 40
+        "line": 41
       },
       "title": "Back to the middle, dodge crosses",
       "cue": "The last cones land and your puddle is down",
@@ -131,7 +131,7 @@
         "cls": "M9sAetherlettingAi",
         "from": 57.3,
         "to": 59.3,
-        "line": 43
+        "line": 44
       },
       "title": "After Aetherletting hits you",
       "tolerance": 1.5,
