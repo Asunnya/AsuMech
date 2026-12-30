@@ -33,6 +33,18 @@ public class UwuConstants
         new(WaymarkSlot.Four, new Vector3(-13, 0, -13)),
     ];
 
+    public static IReadOnlyList<Waymark> KrWaymarks =>
+    [
+        new(WaymarkSlot.A, new Vector3(0, 0, -8.5f)),
+        new(WaymarkSlot.B, new Vector3(9.2f, 0, 0)),
+        new(WaymarkSlot.C, new Vector3(0, 0, 8.8f)),
+        new(WaymarkSlot.D, new Vector3(-8.4f, 0, 0)),
+        new(WaymarkSlot.One, new Vector3(0, 0, 0)),
+        new(WaymarkSlot.Two, new Vector3(14, 0, -14)),
+        new(WaymarkSlot.Three, new Vector3(-7.5f, 0, -7.2f)),
+        new(WaymarkSlot.Four, new Vector3(-14, 0, -14)),
+    ];
+
     public class BNpcBaseId
     {
         public const uint Garuda = 8722;

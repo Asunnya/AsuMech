@@ -27,7 +27,8 @@ public sealed class UwuZone : IZone
     public Vector3 Origin => new(100f, 0f, 100f);
 
     public IReadOnlyList<WaymarkLayout> WaymarkPresets { get; } =
-        [new WaymarkLayout("Standard", UwuConstants.StandardWaymarks), new WaymarkLayout("Naur", UwuConstants.NaurWaymarks)];
+        [new WaymarkLayout("Standard", UwuConstants.StandardWaymarks), new WaymarkLayout("Naur", UwuConstants.NaurWaymarks),
+            new WaymarkLayout("KR", UwuConstants.KrWaymarks)];
 
     public DutyInitData DutyInitData => UwuReplayData.DutyInitData;
 
