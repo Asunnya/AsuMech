@@ -24,7 +24,7 @@ public sealed class M9sFlailsScenario : IScenario
     public IPhase Phase => M9sZone.Fight;
     public bool SupportsSolo => true;
 
-    public IReadOnlyList<IScenarioAi> AiStrats => [new M9sFlailsAi()];
+    public IReadOnlyList<IScenarioAi> AiStrats => [new M9sFlailsAi(), new M9sFlailsAi(kr: true)];
 
     public void DrawSettings() => settingsWindow.Draw();
     private readonly M9sFlailsSettingsWindow settingsWindow = new();
@@ -109,7 +109,7 @@ public sealed class M9sFlailsScenario : IScenario
         world.Events.Add(29.65f, () => MapEffect(0x01000020, 0x0D, 0x0E));
         world.Events.Add(33.27f, () => M9sUtils.Raidwide(world.Party, damage, ActionId.KillerVoice, 0.45f));
         world.Events.Add(35.43f, () => CastRound(1));
-        world.Events.Add(39.60f, () => KillFlails(0));
+        world.Events.Add(M9sFlailsState.FlailsDieAt[0], () => KillFlails(0));
         world.Events.Add(39.60f, () => FlailCellEffect(0, 0x00080004));
         world.Events.Add(41.26f, () => FlailCellEffect(1, 0x00020001));
         world.Events.Add(42.27f, () => MapEffect(0x02000001, 0x0D, 0x0E));
@@ -128,7 +128,7 @@ public sealed class M9sFlailsScenario : IScenario
         world.Events.Add(53.58f, () => CastRound(2));
         world.Events.Add(55.89f, () => MapEffect(0x04000800, 0x0D, 0x0E));
         world.Events.Add(56.91f, () => MapEffect(0x01000020, 0x0D, 0x0E));
-        world.Events.Add(57.76f, () => KillFlails(1));
+        world.Events.Add(M9sFlailsState.FlailsDieAt[1], () => KillFlails(1));
         world.Events.Add(57.76f, () => FlailCellEffect(1, 0x00080004));
         world.Events.Add(59.39f, () => FlailCellEffect(2, 0x00020001));
         world.Events.Add(60.46f, () => DoornailCellEffect(2, 0x00020001));
@@ -142,7 +142,7 @@ public sealed class M9sFlailsScenario : IScenario
         world.Events.Add(64.51f, () => AnimatePuddle(2, 0x10, 0x20));
         world.Events.Add(69.51f, () => MapEffect(0x02000001, 0x0D, 0x0E));
         world.Events.Add(70.53f, () => MapEffect(0x00800040, 0x0D, 0x0E));
-        world.Events.Add(75.91f, () => KillFlails(2));
+        world.Events.Add(M9sFlailsState.FlailsDieAt[2], () => KillFlails(2));
         world.Events.Add(75.91f, () => FlailCellEffect(2, 0x00080004));
         world.Events.Add(78.61f, () => WipeIfDoornailSurvived(2));
         world.Events.Add(78.61f, () => vamp?.LegacyCast(ActionId.SadisticScreechCast, castSeconds: 4.7f));

@@ -3,13 +3,15 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Numerics;
 using AsuMech.Core.Game.Ai;
+using AsuMech.Core.Game.Party;
 using AsuMech.Core.SimObjects;
 
 namespace AsuMech.Scenarios.M9s.Flails;
 
-public sealed class M9sFlailsAi : IScenarioAi<M9sFlailsState>
+public sealed class M9sFlailsAi(bool kr = false) : IScenarioAi<M9sFlailsState>
 {
-    public string Name => "Toxic / Hector";
+    public string Name => kr ? "KR · 09STOP" : "Toxic / Hector";
+    public string Group => kr ? "KR" : "NA";
 
     private const float PlanFrom = 12f;
     private const float PlanUntil = 84f;
@@ -92,14 +94,23 @@ public sealed class M9sFlailsAi : IScenarioAi<M9sFlailsState>
                 return new Vector3(0f, 0f, slot == 0 ? -4f : 4f);
             return slot == 0 ? state.Rounds[round].NorthTower : state.Rounds[round].SouthTower;
         }
+        if (kr && FlailOfTheirHalf(slot, now) is { } flail) return flail;
         for (var round = 0; round < 3; round++)
-            if (state.PuddleRadius(round, now) is { } radius)
+            if (!(kr && IsMelee(slot)) && state.PuddleRadius(round, now) is { } radius)
             {
                 var nail = state.Rounds[round].Doornail;
                 var towardCentre = nail.X > 0 ? -1f : 1f;
                 return nail with { X = nail.X + towardCentre * (radius + DoornailStandoff) };
             }
         return Vector3.Zero;
+    }
+
+    private static bool IsMelee(int slot) => (PartyRole)slot is PartyRole.MeleeDpsA or PartyRole.MeleeDpsB;
+
+    private Vector3? FlailOfTheirHalf(int slot, float now)
+    {
+        if (!IsMelee(slot) || M9sFlailsState.RoundWithLiveFlails(now) is not { } round) return null;
+        return (PartyRole)slot == PartyRole.MeleeDpsA ? state.Rounds[round].NorthTower : state.Rounds[round].SouthTower;
     }
 
     private Vector3? TowerToHold(int slot, float now)
