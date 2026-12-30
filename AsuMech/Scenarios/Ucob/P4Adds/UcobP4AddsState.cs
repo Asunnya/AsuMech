@@ -29,8 +29,10 @@ public sealed class UcobP4AddsState
 
     private static readonly PartyRole[] Dps = [MeleeDpsA, MeleeDpsB, PhysRangedDps, CasterDps];
 
+    private bool twintaniaTankPinned;
+
     // Holds her until the swap after Death Sentence; the other tank holds Nael.
-    public PartyRole TwintaniaTank { get; }
+    public PartyRole TwintaniaTank { get; private set; } = MainTank;
     public IReadOnlyList<NaelTripleQuote> NaelQuotes { get; }
     public IReadOnlyList<IReadOnlyList<PartyRole>> HatchTargets { get; }
     public IReadOnlyList<IReadOnlyList<PartyRole>> TwisterTargets { get; }
@@ -42,7 +44,7 @@ public sealed class UcobP4AddsState
     {
         overrides ??= new UcobP4AddsStateOverrides();
         var roles = Enum.GetValues<PartyRole>();
-        TwintaniaTank = overrides.TwintaniaTank == OffTank ? OffTank : MainTank;
+        if (overrides.TwintaniaTank is { } picked) PinTwintaniaTank(picked == OffTank ? OffTank : MainTank);
         LunarDynamoKillsOutside = overrides.LunarDynamoKillsOutside;
         var rolledFirst = rng.NextObj(QuoteChoices);
         var first = overrides.FirstQuote is { } pick and >= 0 and < 4 ? QuoteChoices[pick] : rolledFirst;
@@ -59,7 +61,7 @@ public sealed class UcobP4AddsState
 
     private UcobP4AddsState(PartyRole twintaniaTank, IReadOnlyList<NaelTripleQuote> naelQuotes, IReadOnlyList<IReadOnlyList<PartyRole>> hatchTargets)
     {
-        TwintaniaTank = twintaniaTank;
+        PinTwintaniaTank(twintaniaTank);
         NaelQuotes = naelQuotes;
         HatchTargets = hatchTargets;
         TwisterTargets = [];
@@ -72,6 +74,18 @@ public sealed class UcobP4AddsState
         if (!twintaniaTank.IsTank() || quotes is not { Length: Quotes } || quotes.Any(q => q < 0 || q >= QuoteChoices.Length)) return null;
         if (hatchTargets is not { Length: Generates } || hatchTargets.Any(t => !UcobReplay.AreDistinct(t, HatchCount) || !t!.All(Dps.Contains))) return null;
         return new(twintaniaTank, quotes.Select(q => QuoteChoices[q]).ToList(), hatchTargets!);
+    }
+
+    // The strat's own choice; the user's pick, or the host's on a peer, stands.
+    public void StratPutsOnTwintania(PartyRole tank)
+    {
+        if (!twintaniaTankPinned) TwintaniaTank = tank;
+    }
+
+    private void PinTwintaniaTank(PartyRole tank)
+    {
+        TwintaniaTank = tank;
+        twintaniaTankPinned = true;
     }
 
     public PartyRole NaelTank => TwintaniaTank == MainTank ? OffTank : MainTank;
