@@ -8,6 +8,8 @@ namespace AsuMech.Scenarios.Umad.P1TeleTrouncing;
 
 public enum TelePortentDirection { Up, Down, Left, Right }
 
+public enum KrLastMysteryMagic { Flexible, FixedSpots }
+
 // One role category (supports or DPS, PartyRole's own 0-3/4-7 split) gets two matching
 // Tele-portent stacks and the other two different ones, one coin flip.
 // The matching category gets a random 1-to-1 assignment of the 4 directions. The different
@@ -56,6 +58,9 @@ public sealed class UmadP1TeleTrouncingState
     public bool ThunderIsLie { get; }
     // +1 / -1 multiplier for Placement.MulX/MulRot and the Ai's LineClearance.
     public float ThunderOrientation => ThunderOrientationFlipped ? -1f : 1f;
+
+    // Named apart from its override so the roll history doesn't count the choice as a roll.
+    public KrLastMysteryMagic ChosenLastMysteryMagic { get; }
 
     // Confetti passes a stack marker across 3 waves starting well before Tele-trouncing; the
     // earlier waves' scenarios don't exist yet, so simplified to one Support and one DPS holder
@@ -119,6 +124,7 @@ public sealed class UmadP1TeleTrouncingState
         ThunderRealOffset = overrides.ThunderRealOffset ?? rng.NextInt(2);
         ThunderOrientationFlipped = overrides.ThunderOrientationFlipped ?? rng.NextBool();
         ThunderIsLie = overrides.ThunderIsLie ?? rng.NextBool();
+        ChosenLastMysteryMagic = overrides.LastMysteryMagic;
         var matchingRoles = DpsGetsDifferent ? SupportRoles : DpsRoles;
         var differentRoles = DpsGetsDifferent ? DpsRoles : SupportRoles;
 
@@ -146,7 +152,7 @@ public sealed class UmadP1TeleTrouncingState
         Dictionary<PartyRole, (TelePortentDirection First, TelePortentDirection Second)> debuffs, Dictionary<PartyRole, bool> polarity,
         PartyRole confettiStackSupport, PartyRole confettiStackDps,
         bool gazeInverted, bool fireIsStack, bool fireIsLie, PartyRole fireStackSupport, PartyRole fireStackDps,
-        int thunderRealOffset, bool thunderOrientationFlipped, bool thunderIsLie)
+        int thunderRealOffset, bool thunderOrientationFlipped, bool thunderIsLie, KrLastMysteryMagic lastMysteryMagic)
     {
         DpsGetsDifferent = dpsGetsDifferent;
         DpsGetsConfused = dpsGetsConfused;
@@ -163,6 +169,7 @@ public sealed class UmadP1TeleTrouncingState
         ThunderRealOffset = thunderRealOffset;
         ThunderOrientationFlipped = thunderOrientationFlipped;
         ThunderIsLie = thunderIsLie;
+        ChosenLastMysteryMagic = lastMysteryMagic;
     }
 
     public static UmadP1TeleTrouncingState? FromNetworkReplay(
@@ -170,13 +177,13 @@ public sealed class UmadP1TeleTrouncingState
         IReadOnlyList<PartyRole> roles, IReadOnlyList<TelePortentDirection> firstDirections, IReadOnlyList<TelePortentDirection> secondDirections, IReadOnlyList<bool> polarity,
         PartyRole confettiStackSupport, PartyRole confettiStackDps,
         bool gazeInverted, bool fireIsStack, bool fireIsLie, PartyRole fireStackSupport, PartyRole fireStackDps,
-        int thunderRealOffset, bool thunderOrientationFlipped, bool thunderIsLie)
+        int thunderRealOffset, bool thunderOrientationFlipped, bool thunderIsLie, KrLastMysteryMagic lastMysteryMagic = KrLastMysteryMagic.Flexible)
     {
         if (roles.Count != 8 || firstDirections.Count != 8 || secondDirections.Count != 8 || polarity.Count != 8) return null;
         if (roles.Distinct().Count() != 8 || roles.Any(r => !Enum.IsDefined(r))) return null;
         if (firstDirections.Any(d => !Enum.IsDefined(d)) || secondDirections.Any(d => !Enum.IsDefined(d))) return null;
         if (!Enum.IsDefined(confettiStackSupport) || !Enum.IsDefined(confettiStackDps) || !Enum.IsDefined(fireStackSupport) || !Enum.IsDefined(fireStackDps)) return null;
-        if (thunderRealOffset is < 0 or > 1) return null;
+        if (thunderRealOffset is < 0 or > 1 || !Enum.IsDefined(lastMysteryMagic)) return null;
         var debuffs = new Dictionary<PartyRole, (TelePortentDirection, TelePortentDirection)>();
         var polarityByRole = new Dictionary<PartyRole, bool>();
         for (var i = 0; i < 8; i++)
@@ -185,7 +192,7 @@ public sealed class UmadP1TeleTrouncingState
             polarityByRole[roles[i]] = polarity[i];
         }
         return new(dpsGetsDifferent, dpsGetsConfused, debuffs, polarityByRole, confettiStackSupport, confettiStackDps,
-            gazeInverted, fireIsStack, fireIsLie, fireStackSupport, fireStackDps, thunderRealOffset, thunderOrientationFlipped, thunderIsLie);
+            gazeInverted, fireIsStack, fireIsLie, fireStackSupport, fireStackDps, thunderRealOffset, thunderOrientationFlipped, thunderIsLie, lastMysteryMagic);
     }
 
     // Each person's two teleporters land next to each other: a different role's pair are two

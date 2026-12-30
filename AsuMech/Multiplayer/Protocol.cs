@@ -338,7 +338,7 @@ public sealed record UmadP1TeleTrouncingAiReplayStateMessage(
     PartyRole[] Roles, TelePortentDirection[] FirstDirections, TelePortentDirection[] SecondDirections, bool[] Polarity,
     PartyRole ConfettiStackSupport, PartyRole ConfettiStackDps,
     bool GazeInverted, bool FireIsStack, bool FireIsLie, PartyRole FireStackSupport, PartyRole FireStackDps,
-    int ThunderRealOffset, bool ThunderOrientationFlipped, bool ThunderIsLie) : MpMessage, IScenarioReplayStateMessage;
+    int ThunderRealOffset, bool ThunderOrientationFlipped, bool ThunderIsLie, KrLastMysteryMagic LastMysteryMagic) : MpMessage, IScenarioReplayStateMessage;
 
 // The subset UmadP1OpeningAi reads. RealIce: whether each Blizzard set really hits NW and SE;
 // Confetti: support and DPS of the first two pairs, flattened.

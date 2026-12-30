@@ -24,6 +24,7 @@ public sealed class UmadP1TeleTrouncingSettingsWindow
             TriStateRow("Thunder orb:", "thunlie", "Lie", "Truth", Overrides.ThunderIsLie, v => Overrides.ThunderIsLie = v);
             TriStateRow("Thunder flip:", "thunflip", "Flipped", "Normal", Overrides.ThunderOrientationFlipped, v => Overrides.ThunderOrientationFlipped = v);
             DrawThunderOffset();
+            DrawKrLastMysteryMagic();
 #if DEBUG
             DrawPropKnobs();
             DrawPropBeatRow(fireAppear, fireWindUp);
@@ -54,6 +55,7 @@ public sealed class UmadP1TeleTrouncingSettingsWindow
         Overrides.ThunderIsLie = null;
         Overrides.ThunderOrientationFlipped = null;
         Overrides.ThunderRealOffset = null;
+        Overrides.LastMysteryMagic = KrLastMysteryMagic.Flexible;
         Overrides.PropsBindDirector = true;
     }
 
@@ -65,6 +67,15 @@ public sealed class UmadP1TeleTrouncingSettingsWindow
         if (ImGui.Checkbox("Bind to director##propbind", ref bind)) Overrides.PropsBindDirector = bind;
     }
 #endif
+
+    private void DrawKrLastMysteryMagic()
+    {
+        SettingsGrid.Row("KR last magic:");
+        if (ImGui.RadioButton("Flexible##krmagic", Overrides.LastMysteryMagic == KrLastMysteryMagic.Flexible)) Overrides.LastMysteryMagic = KrLastMysteryMagic.Flexible;
+        ImGui.SameLine();
+        if (ImGui.RadioButton("Fixed spots##krmagic", Overrides.LastMysteryMagic == KrLastMysteryMagic.FixedSpots)) Overrides.LastMysteryMagic = KrLastMysteryMagic.FixedSpots;
+        if (ImGui.IsItemHovered()) ImGui.SetTooltip("Only the KR strat has both. The spots depend on each other, so one choice counts for everyone.");
+    }
 
     private void DrawDifferentArrows()
     {

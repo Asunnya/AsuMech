@@ -36,6 +36,9 @@ public sealed class UmadP1TeleTrouncingStateOverrides
     // 0 = real lines at diagonal slots {0,2}; 1 = slots {1,3}.
     public int? ThunderRealOffset { get; set; }
 
+    // The KR strat's two versions; every other strat ignores it.
+    public KrLastMysteryMagic LastMysteryMagic { get; set; }
+
     // Debug knob for the statue props: bind them to the instance content director (the real
     // packets' EventId).
     public bool PropsBindDirector { get; set; } = true;

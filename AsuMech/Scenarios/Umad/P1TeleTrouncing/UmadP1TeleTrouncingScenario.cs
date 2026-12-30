@@ -30,7 +30,7 @@ public sealed class UmadP1TeleTrouncingScenario : IMultiplayerReplayable
     public float BgmSecondsAtStart => 17.73f;
     public bool SupportsSolo => true;
     public bool SupportsMultiplayer => true;
-    public IReadOnlyList<IScenarioAi> AiStrats => [new UmadP1TeleTrouncingAi(), UmadP1TeleTrouncingAi.Lpdu, UmadP1TeleTrouncingAi.Yan];
+    public IReadOnlyList<IScenarioAi> AiStrats => [new UmadP1TeleTrouncingAi(), UmadP1TeleTrouncingAi.Lpdu, UmadP1TeleTrouncingAi.Yan, UmadP1TeleTrouncingAi.Kr];
     public object SettingsOverrides => settingsWindow.Overrides;
 
     private SimWorld world = null!;
@@ -394,7 +394,7 @@ public sealed class UmadP1TeleTrouncingScenario : IMultiplayerReplayable
             roles.Select(r => s.DifferentPolarity.GetValueOrDefault(r)).ToArray(),
             s.ConfettiStackSupport, s.ConfettiStackDps,
             s.GazeInverted, s.FireIsStack, s.FireIsLie, s.FireStackSupport, s.FireStackDps,
-            s.ThunderRealOffset, s.ThunderOrientationFlipped, s.ThunderIsLie);
+            s.ThunderRealOffset, s.ThunderOrientationFlipped, s.ThunderIsLie, s.ChosenLastMysteryMagic);
     }
 
     public object? StartReplay(MpMessage message, int aiIndex, PartyRole myRole, SimWorld replayWorld)
@@ -404,7 +404,7 @@ public sealed class UmadP1TeleTrouncingScenario : IMultiplayerReplayable
             msg.DpsGetsDifferent, msg.DpsGetsConfused, msg.Roles, msg.FirstDirections, msg.SecondDirections, msg.Polarity,
             msg.ConfettiStackSupport, msg.ConfettiStackDps,
             msg.GazeInverted, msg.FireIsStack, msg.FireIsLie, msg.FireStackSupport, msg.FireStackDps,
-            msg.ThunderRealOffset, msg.ThunderOrientationFlipped, msg.ThunderIsLie);
+            msg.ThunderRealOffset, msg.ThunderOrientationFlipped, msg.ThunderIsLie, msg.LastMysteryMagic);
         if (shadowState == null) return null;
         ((IScenarioAi<UmadP1TeleTrouncingState>)AiStrats[aiIndex]).Run(shadowState, replayWorld);
         return shadowState;
