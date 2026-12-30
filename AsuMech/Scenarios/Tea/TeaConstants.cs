@@ -40,6 +40,18 @@ public static class TeaConstants
         new(WaymarkSlot.Four,  new Vector3(  7.8f, 0f,   0f)),
     ];
 
+    public static IReadOnlyList<Waymark> KrWaymarks =>
+    [
+        new(WaymarkSlot.A,     new Vector3(    0f, 0f,   -12f)),
+        new(WaymarkSlot.B,     new Vector3(  9.5f, 0f,     0f)),
+        new(WaymarkSlot.C,     new Vector3(    0f, 0f,    12f)),
+        new(WaymarkSlot.D,     new Vector3(-13.6f, 0f,     0f)),
+        new(WaymarkSlot.One,   new Vector3( -6.6f, 0f, -16.9f)),
+        new(WaymarkSlot.Two,   new Vector3( 13.9f, 0f,     0f)),
+        new(WaymarkSlot.Three, new Vector3(    0f, 0f,   8.2f)),
+        new(WaymarkSlot.Four,  new Vector3(  8.6f, 0f,   8.2f)),
+    ];
+
     public static class BNpcBaseId
     {
         public const uint LivingLiquid = 11335;
