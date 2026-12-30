@@ -1,0 +1,684 @@
+{
+  "scenario": "TopP6AlphaOmegaScenario",
+  "strat": "KR · 09STOP",
+  "sources": [
+    {
+      "label": "Korean TOP strategy sheet",
+      "url": "https://docs.google.com/spreadsheets/d/1lzaCorDOUwYglSXbMnEtoOcbRQdiIpVijhMh12r8N-Q"
+    }
+  ],
+  "steps": [
+    {
+      "key": {
+        "cls": "TopP6AlphaOmegaAi",
+        "time": 0.8,
+        "line": 195
+      },
+      "title": "Main tank takes Alpha Omega north",
+      "cue": "Alpha Omega appears",
+      "rule": "Main tank picks up the boss and holds it about 7m north of the centre.",
+      "tolerance": 2.0,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TopP6AlphaOmegaAi",
+        "time": 0.8,
+        "line": 196
+      },
+      "title": "Off tank waits west",
+      "cue": "Alpha Omega appears",
+      "rule": "Off tank waits on the west side, on the line of waymark D, away from the party.",
+      "roles": {},
+      "tolerance": 2.0,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TopP6AlphaOmegaAi",
+        "time": 0.8,
+        "line": 200
+      },
+      "title": "Party gathers south-west",
+      "cue": "Alpha Omega appears",
+      "rule": "Everyone but the tanks lines up together south-west of the boss, between the centre and waymark 3.",
+      "roles": {},
+      "tolerance": 2.0,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TopP6AlphaOmegaAi",
+        "time": 16.3,
+        "line": 209
+      },
+      "title": "Off tank holds west",
+      "cue": "Cosmo Memory resolves",
+      "rule": "Off tank stays out by waymark D to keep the autos away while Cosmo Arrow starts.",
+      "roles": {},
+      "tolerance": 2.0,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TopP6AlphaOmegaAi",
+        "time": 22.869999,
+        "line": 727
+      },
+      "title": "In first: 9m out in your corner",
+      "cue": "Cosmo Arrow, the cross fires in the middle first",
+      "rule": "MT goes north-west, OT north-east, everyone else south-west. Stand about 9m out on the diagonal, outside the centre cross.",
+      "roles": {},
+      "tolerance": 1.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TopP6AlphaOmegaAi",
+        "time": 22.869999,
+        "line": 739
+      },
+      "title": "Out first: 12m out in your corner",
+      "cue": "Cosmo Arrow, the outer pinwheel fires first",
+      "rule": "MT goes north-west, OT north-east, everyone else south-west. Stand about 12m out on the diagonal, between the pinwheel and the centre cross.",
+      "roles": {},
+      "tolerance": 1.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TopP6AlphaOmegaAi",
+        "time": 29.939999,
+        "line": 728
+      },
+      "title": "In first: step in behind the cross",
+      "cue": "First Exasquares fire",
+      "rule": "Step in to about 5m on your diagonal, onto the cells the cross just cleared.",
+      "roles": {},
+      "tolerance": 1.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TopP6AlphaOmegaAi",
+        "time": 29.939999,
+        "line": 740
+      },
+      "title": "Out first: out to the wall",
+      "cue": "First Exasquares fire",
+      "rule": "Move out to the wall on your diagonal, onto the cells the outer lines already cleared.",
+      "roles": {},
+      "tolerance": 1.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TopP6AlphaOmegaAi",
+        "time": 33.989998,
+        "line": 729
+      },
+      "title": "In first: out and off the diagonal",
+      "cue": "Third pulse of Exasquares",
+      "rule": "Run out to about 13m and start to split toward your own cardinal line. MT stands just west of north, OT just north of east, the healers just south of west, the DPS just west of south.",
+      "roles": {},
+      "tolerance": 1.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TopP6AlphaOmegaAi",
+        "time": 34.039997,
+        "line": 741
+      },
+      "title": "Out first: off the diagonal",
+      "cue": "Third pulse of Exasquares",
+      "rule": "Come back in to about 11m and start to split toward your own cardinal line. MT stands just west of north, OT just north of east, the healers just south of west, the DPS just west of south.",
+      "roles": {},
+      "tolerance": 1.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TopP6AlphaOmegaAi",
+        "time": 36.039997,
+        "line": 742
+      },
+      "title": "Out first: out beside the line",
+      "cue": "Fourth pulse of Exasquares",
+      "rule": "Go out to 12m, 4m beside the cardinal line. MT stands just west of north, OT just north of east, the healers just south of west, the DPS just west of south.",
+      "roles": {},
+      "tolerance": 1.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TopP6AlphaOmegaAi",
+        "time": 38.05,
+        "line": 730
+      },
+      "title": "In first: tuck in beside the line",
+      "cue": "Fifth pulse of Exasquares",
+      "rule": "Slide to 4m beside the cardinal line, 12m out. MT stands just west of north, OT just north of east, the healers just south of west, the DPS just west of south.",
+      "roles": {},
+      "tolerance": 1.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TopP6AlphaOmegaAi",
+        "from": 38.350002,
+        "to": 40.350002,
+        "line": 226
+      },
+      "title": "Party stacks south-west",
+      "cue": "Cosmo Dive cast",
+      "rule": "Everyone but the tanks stacks 12m out by waymark 3 for Cosmo Dive.",
+      "roles": {},
+      "tolerance": 1.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TopP6AlphaOmegaAi",
+        "time": 39.059998,
+        "line": 744
+      },
+      "title": "Out first: step in",
+      "cue": "Fifth pulse of Exasquares",
+      "rule": "Step in to about 8.5m, just off your diagonal.",
+      "roles": {},
+      "tolerance": 1.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TopP6AlphaOmegaAi",
+        "from": 39.25,
+        "to": 41.25,
+        "line": 227
+      },
+      "title": "Left dive tank goes north-west",
+      "cue": "Cosmo Dive cast",
+      "rule": "The left dive tank moves 7m north-west of the boss, about 11 on a clock, to take one Cosmo Dive buster; the party stays south-west for the stack.",
+      "roles": {},
+      "tolerance": 1.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TopP6AlphaOmegaAi",
+        "from": 39.25,
+        "to": 41.25,
+        "line": 228
+      },
+      "title": "Right dive tank goes north-east",
+      "cue": "Cosmo Dive cast",
+      "rule": "The right dive tank moves 7m north-east of the boss, about 1 on a clock, to take the other Cosmo Dive buster; the party stays south-west for the stack.",
+      "roles": {},
+      "tolerance": 1.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TopP6AlphaOmegaAi",
+        "time": 40.05,
+        "line": 732
+      },
+      "title": "In first: step in",
+      "cue": "Last Exasquares fire",
+      "rule": "Step in to about 8.5m, just off your diagonal.",
+      "roles": {},
+      "tolerance": 1.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TopP6AlphaOmegaAi",
+        "time": 45.8,
+        "line": 254
+      },
+      "title": "Main tank back north",
+      "cue": "Cosmo Dive resolves",
+      "rule": "Main tank returns to the boss's north side to hold autos.",
+      "roles": {},
+      "tolerance": 2.0,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TopP6AlphaOmegaAi",
+        "time": 45.8,
+        "line": 255
+      },
+      "title": "Off tank baits by the wall",
+      "cue": "Cosmo Dive resolves",
+      "rule": "Off tank goes out to the wall on its dive side, a little past it, to keep autos off the party.",
+      "roles": {},
+      "tolerance": 2.0,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TopP6AlphaOmegaAi",
+        "from": 57.202778,
+        "to": 135.49423,
+        "line": 267
+      },
+      "title": "Gather in the middle",
+      "cue": "Unlimited Wave Cannon cast",
+      "rule": "Everyone huddles tight in the centre: the first puddle drops under the whole group there.",
+      "tolerance": 2.0,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TopP6AlphaOmegaAi",
+        "from": 66.08301,
+        "to": 150.77301,
+        "line": 279
+      },
+      "title": "Run the puddles along the wall",
+      "cue": "Your puddle lands",
+      "rule": "Each time a puddle lands, move on together before the next drops. First about 5m out toward the free octant (just behind where the exaflares start, against their turn), then out to the wall in that octant, then along the wall behind the exaflares in their direction, about 25, 55 and 90 degrees past where you reached it.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TopP6AlphaOmegaAi",
+        "time": 76.10801,
+        "line": 301
+      },
+      "title": "Head for your clock spot",
+      "cue": "Last puddle drops",
+      "rule": "After the last puddle, walk to your clock spot about 8m out: R1 north, R2 north-east, H2 east, M2 south-east, OT south, M1 south-west, H1 west, MT north-west.",
+      "roles": {},
+      "tolerance": 2.0,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TopP6AlphaOmegaAi",
+        "time": 79.158005,
+        "line": 416
+      },
+      "title": "Protean on your clock spot",
+      "cue": "Wave Cannon cast",
+      "rule": "Move out to about 11.5m on your clock spot so the proteans don't overlap: R1 north, R2 north-east, H2 east, M2 south-east, OT south, M1 south-west, H1 west, MT north-west.",
+      "roles": {},
+      "tolerance": 1.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TopP6AlphaOmegaAi",
+        "from": 84.600006,
+        "to": 119.100006,
+        "line": 655
+      },
+      "title": "Wild Charge: second tank behind",
+      "cue": "Wave Cannon resolves",
+      "rule": "The tank without invuln stands right behind the first one, 7m south of the boss.",
+      "tolerance": 2.0,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TopP6AlphaOmegaAi",
+        "from": 84.600006,
+        "to": 119.100006,
+        "line": 654
+      },
+      "title": "Wild Charge: invuln tank in front",
+      "cue": "Wave Cannon resolves",
+      "rule": "Line up south of the boss for Wild Charge. The tank using invuln stands first, about 5m out.",
+      "tolerance": 2.0,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TopP6AlphaOmegaAi",
+        "from": 84.600006,
+        "to": 119.100006,
+        "line": 659
+      },
+      "title": "Wild Charge: party in the line",
+      "cue": "Wave Cannon resolves",
+      "rule": "Non-tanks stack in a tight line behind the tanks, 9-11m south of the boss.",
+      "tolerance": 1.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TopP6AlphaOmegaAi",
+        "from": 91.3,
+        "to": 125.3,
+        "line": 664
+      },
+      "title": "Main tank back north",
+      "cue": "Wild Charge resolves",
+      "rule": "Main tank returns to the boss's north side.",
+      "tolerance": 2.0,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TopP6AlphaOmegaAi",
+        "time": 91.8,
+        "line": 665
+      },
+      "title": "Off tank baits south-east",
+      "cue": "Wild Charge resolves",
+      "rule": "Off tank goes out toward the south-east wall to bait autos away from the party.",
+      "roles": {},
+      "tolerance": 2.0,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TopP6AlphaOmegaAi",
+        "time": 99.87,
+        "line": 727
+      },
+      "title": "In first: 9m out in your corner",
+      "cue": "Cosmo Arrow, the cross fires in the middle first",
+      "rule": "Pairs share a quadrant: MT and R1 north-west, OT and R2 north-east, H2 and M2 south-east, H1 and M1 south-west. Stand about 9m out on the diagonal, outside the centre cross.",
+      "roles": {},
+      "tolerance": 1.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TopP6AlphaOmegaAi",
+        "time": 99.87,
+        "line": 739
+      },
+      "title": "Out first: 12m out in your corner",
+      "cue": "Cosmo Arrow, the outer pinwheel fires first",
+      "rule": "Pairs share a quadrant: MT and R1 north-west, OT and R2 north-east, H2 and M2 south-east, H1 and M1 south-west. Stand about 12m out on the diagonal, between the pinwheel and the centre cross.",
+      "roles": {},
+      "tolerance": 1.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TopP6AlphaOmegaAi",
+        "time": 106.94,
+        "line": 728
+      },
+      "title": "In first: step in behind the cross",
+      "cue": "First Exasquares fire",
+      "rule": "Step in to about 5m on your diagonal, onto the cells the cross just cleared.",
+      "roles": {},
+      "tolerance": 1.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TopP6AlphaOmegaAi",
+        "time": 106.94,
+        "line": 740
+      },
+      "title": "Out first: out to the wall",
+      "cue": "First Exasquares fire",
+      "rule": "Move out to the wall on your diagonal, onto the cells the outer lines already cleared.",
+      "roles": {},
+      "tolerance": 1.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TopP6AlphaOmegaAi",
+        "time": 110.990005,
+        "line": 729
+      },
+      "title": "In first: out and off the diagonal",
+      "cue": "Third pulse of Exasquares",
+      "rule": "Run out to about 13m and start to split toward your own cardinal line. MT just west of north, R2 just east of north, OT just north of east, M2 just south of east, H2 just east of south, M1 just west of south, H1 just south of west, R1 just north of west.",
+      "roles": {},
+      "tolerance": 1.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TopP6AlphaOmegaAi",
+        "time": 111.04,
+        "line": 741
+      },
+      "title": "Out first: off the diagonal",
+      "cue": "Third pulse of Exasquares",
+      "rule": "Come back in to about 11m and start to split toward your own cardinal line. MT just west of north, R2 just east of north, OT just north of east, M2 just south of east, H2 just east of south, M1 just west of south, H1 just south of west, R1 just north of west.",
+      "roles": {},
+      "tolerance": 1.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TopP6AlphaOmegaAi",
+        "time": 113.04,
+        "line": 742
+      },
+      "title": "Out first: out beside the line",
+      "cue": "Fourth pulse of Exasquares",
+      "rule": "Go out to 12m, 4m beside the cardinal line. MT just west of north, R2 just east of north, OT just north of east, M2 just south of east, H2 just east of south, M1 just west of south, H1 just south of west, R1 just north of west.",
+      "roles": {},
+      "tolerance": 1.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TopP6AlphaOmegaAi",
+        "time": 115.05,
+        "line": 730
+      },
+      "title": "In first: tuck in beside the line",
+      "cue": "Fifth pulse of Exasquares",
+      "rule": "Slide to 4m beside the cardinal line, 12m out. MT just west of north, R2 just east of north, OT just north of east, M2 just south of east, H2 just east of south, M1 just west of south, H1 just south of west, R1 just north of west.",
+      "roles": {},
+      "tolerance": 1.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TopP6AlphaOmegaAi",
+        "time": 116.060005,
+        "line": 744
+      },
+      "title": "Out first: step in",
+      "cue": "Wave Cannon resolves",
+      "rule": "Step in to about 8.5m for the first protean.",
+      "roles": {},
+      "tolerance": 1.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TopP6AlphaOmegaAi",
+        "time": 117.05,
+        "line": 732
+      },
+      "title": "In first: step in",
+      "cue": "Last Exasquares fire",
+      "rule": "Step in to about 8.5m for the first protean.",
+      "roles": {},
+      "tolerance": 1.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TopP6AlphaOmegaAi",
+        "time": 125.8,
+        "line": 665
+      },
+      "title": "Off tank baits south-west",
+      "cue": "Wild Charge resolves",
+      "rule": "Off tank goes out toward waymark 3, about 7 on a clock, to bait autos before the puddles.",
+      "roles": {},
+      "tolerance": 2.0,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TopP6AlphaOmegaAi",
+        "time": 152.798,
+        "line": 430
+      },
+      "title": "Party to the second Cosmo Dive spot",
+      "cue": "Last puddle drops",
+      "rule": "After the last puddle, keep going around the wall in the exaflares' direction and stack 12m out there for Cosmo Dive.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TopP6AlphaOmegaAi",
+        "time": 153.728,
+        "line": 432
+      },
+      "title": "Dive tanks to their sides",
+      "cue": "Last puddle drops",
+      "rule": "Tanks go 7m from the boss on the side away from the party, one to each side, so the dive busters land clear of the stack.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TopP6AlphaOmegaAi",
+        "time": 159.6,
+        "line": 454
+      },
+      "title": "Main tank opposite the party",
+      "cue": "Cosmo Dive resolves",
+      "rule": "Main tank takes the boss 6.5m on the side opposite the party.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TopP6AlphaOmegaAi",
+        "from": 160.02571,
+        "to": 161.36568,
+        "line": 462
+      },
+      "title": "Healers step in toward the party",
+      "cue": "Cosmo Dive resolves",
+      "rule": "Healers drift in to about 8m on the party's side to heal up.",
+      "tolerance": 2.0,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TopP6AlphaOmegaAi",
+        "time": 160.1,
+        "line": 455
+      },
+      "title": "Off tank baits by the wall",
+      "cue": "Cosmo Dive resolves",
+      "rule": "Off tank goes out to the wall on its dive side, a little past it, to bait autos.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TopP6AlphaOmegaAi",
+        "from": 171.53098,
+        "to": 172.28209,
+        "line": 468
+      },
+      "title": "Healers gather in the middle",
+      "cue": "Cosmo Meteor is coming",
+      "rule": "Healers move to the centre first to start healing for Cosmo Meteor.",
+      "tolerance": 2.0,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TopP6AlphaOmegaAi",
+        "from": 173.30508,
+        "to": 174.49582,
+        "line": 474
+      },
+      "title": "Everyone gathers in the middle",
+      "cue": "Cosmo Meteor cast",
+      "rule": "Everyone else joins the healers in the centre.",
+      "tolerance": 2.0,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TopP6AlphaOmegaAi",
+        "from": 178.1,
+        "to": 178.59947,
+        "line": 476
+      },
+      "title": "Spread for Cosmo Meteor",
+      "cue": "Cosmo Meteor cast",
+      "rule": "Spread at the wall on the same clock spots as Wave Cannon: R1 north, R2 north-east, H2 east, M2 south-east, OT south, M1 south-west, H1 west, MT north-west.",
+      "roles": {},
+      "tolerance": 2.0,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TopP6AlphaOmegaAi",
+        "time": 184.5,
+        "line": 477
+      },
+      "title": "Middle healer steps in",
+      "cue": "Cosmo Meteor hits",
+      "rule": "The middle healer steps in to about 6m from the centre on their side.",
+      "tolerance": 2.0,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TopP6AlphaOmegaAi",
+        "time": 191.1,
+        "line": 479
+      },
+      "title": "Other healer steps in",
+      "cue": "Cosmo Meteor hits",
+      "rule": "The other healer steps in to 7m on their side.",
+      "tolerance": 2.0,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TopP6AlphaOmegaAi",
+        "time": 193.8,
+        "line": 509
+      },
+      "title": "Stack north, or south if R1 is a flare",
+      "cue": "Flare markers land",
+      "rule": "Everyone without a flare stacks at the north wall with R1. If R1 has a flare, R1 stays north and the stack moves to the south wall instead.",
+      "tolerance": 2.0,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TopP6AlphaOmegaAi",
+        "time": 193.8,
+        "line": 504
+      },
+      "title": "Flares to a free cardinal",
+      "cue": "Flare marker on you",
+      "rule": "With a flare marker, run to the nearest free cardinal at the wall, 18m out, on a side the stack doesn't use.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TopP6AlphaOmegaAi",
+        "from": 201.80267,
+        "to": 204.27199,
+        "line": 569
+      },
+      "title": "Clump under Alpha Omega",
+      "cue": "Cosmo Meteor ends",
+      "rule": "Everyone clumps tight under the boss.",
+      "tolerance": 2.0,
+      "skip": false
+    }
+  ],
+  "draft": true
+}

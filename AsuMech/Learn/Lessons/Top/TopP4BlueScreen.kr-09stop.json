@@ -1,0 +1,150 @@
+{
+  "scenario": "TopP4BlueScreenScenario",
+  "strat": "KR · 09STOP",
+  "sources": [
+    {
+      "label": "Korean TOP strategy sheet",
+      "url": "https://docs.google.com/spreadsheets/d/1lzaCorDOUwYglSXbMnEtoOcbRQdiIpVijhMh12r8N-Q"
+    }
+  ],
+  "steps": [
+    {
+      "key": {
+        "cls": "TopP4BlueScreenAi",
+        "time": 0.8,
+        "line": 70
+      },
+      "title": "Spread to your spot on the ring",
+      "cue": "Phase 4 starts: Omega stops casting Ion Efflux",
+      "rule": "Spread on the ring in two halves, north to south: west MT, R1, H1, M1 and east OT, R2, H2, M2. Each half stays on its own side for the whole mechanic.",
+      "roles": {
+        "MainTank": {
+          "rule": "Stand on the west side of the ring, just north of waymark D."
+        },
+        "OffTank": {
+          "rule": "Stand on the east side of the ring, just north of waymark B."
+        },
+        "RegenHealer": {
+          "rule": "Stand on the ring between waymarks D and 3."
+        },
+        "ShieldHealer": {
+          "rule": "Stand on the ring between waymarks B and 2."
+        },
+        "MeleeDpsA": {
+          "rule": "Stand on waymark 3."
+        },
+        "MeleeDpsB": {
+          "rule": "Stand on waymark 2."
+        },
+        "PhysRangedDps": {
+          "rule": "Stand on waymark D."
+        },
+        "CasterDps": {
+          "rule": "Stand on waymark B."
+        }
+      },
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TopP4BlueScreenAi",
+        "time": 24.699999,
+        "line": 71
+      },
+      "title": "Move south for the first stacks",
+      "cue": "The Wave Cannon lasers fire; two players have a stack marker",
+      "rule": "Walk south along your side and stand in your half's stack: west half on the west stack, east half on the east one, about 5m either side of C. If both stack markers are on the same half, the lower of the two in the lineup swaps sides and the melee from the other half swaps with them.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TopP4BlueScreenAi",
+        "time": 29.75,
+        "line": 72
+      },
+      "title": "Walk back along the ring",
+      "cue": "The stacks go off",
+      "rule": "Walk back to your spot along the outer ring, not through the middle where the Wave Repeater rings land.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TopP4BlueScreenAi",
+        "from": 34.75,
+        "to": 36.2,
+        "line": 73
+      },
+      "title": "Step inside the ring, then stack",
+      "cue": "Wave Repeater's outer ring is next, right as the lasers fire",
+      "rule": "Cut in to about 9-10m, halfway between your spot and your stack, while the ring behind you goes off. Then step out onto your half's stack. The same swap applies if both markers are on one half.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TopP4BlueScreenAi",
+        "time": 39.899998,
+        "line": 74
+      },
+      "title": "Back to your spot on the ring",
+      "cue": "The stacks go off",
+      "rule": "Spread on the ring in two halves, north to south: west MT, R1, H1, M1 and east OT, R2, H2, M2. Get there before the next lasers aim.",
+      "roles": {
+        "MainTank": {
+          "rule": "Stand on the west side of the ring, just north of waymark D."
+        },
+        "OffTank": {
+          "rule": "Stand on the east side of the ring, just north of waymark B."
+        },
+        "RegenHealer": {
+          "rule": "Stand on the ring between waymarks D and 3."
+        },
+        "ShieldHealer": {
+          "rule": "Stand on the ring between waymarks B and 2."
+        },
+        "MeleeDpsA": {
+          "rule": "Stand on waymark 3."
+        },
+        "MeleeDpsB": {
+          "rule": "Stand on waymark 2."
+        },
+        "PhysRangedDps": {
+          "rule": "Stand on waymark D."
+        },
+        "CasterDps": {
+          "rule": "Stand on waymark B."
+        }
+      },
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TopP4BlueScreenAi",
+        "time": 45.1,
+        "line": 75
+      },
+      "title": "South again for the last stacks",
+      "cue": "The Wave Cannon lasers fire; two players have a stack marker",
+      "rule": "Walk south to your half's stack while staying on the outer ring until the exa-rings resolve. Same swap rule if both markers are on one half.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TopP4BlueScreenAi",
+        "time": 51.55,
+        "line": 76
+      },
+      "title": "Clump south for Blue Screen",
+      "cue": "The Wave Repeater ring inside your spot goes off",
+      "rule": "Move in onto the ground that ring just hit and stack just south of the middle, 7-9m out. The outer rings pass behind you while Omega casts Blue Screen.",
+      "tolerance": 2,
+      "skip": false
+    }
+  ],
+  "draft": true
+}

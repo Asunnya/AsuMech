@@ -8,9 +8,9 @@ using AsuMech.Core.Native.Interfaces;
 
 namespace AsuMech.Scenarios.Top.P5Omega;
 
-public class TopP5OmegaAi : IScenarioAi<TopP5OmegaState>
+public class TopP5OmegaAi(string name = "Standard") : IScenarioAi<TopP5OmegaState>
 {
-    public string Name => "Standard";
+    public string Name => name;
 
     private TopP5OmegaState state = null!;
 

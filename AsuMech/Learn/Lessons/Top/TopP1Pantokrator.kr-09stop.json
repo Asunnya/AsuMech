@@ -1,0 +1,98 @@
+{
+  "scenario": "TopP1PantokratorScenario",
+  "strat": "KR · 09STOP",
+  "sources": [
+    {
+      "label": "Korean TOP strategy sheet",
+      "url": "https://docs.google.com/spreadsheets/d/1lzaCorDOUwYglSXbMnEtoOcbRQdiIpVijhMh12r8N-Q"
+    }
+  ],
+  "steps": [
+    {
+      "key": {
+        "cls": "TopP1PantokratorLpduAi",
+        "time": 0.5,
+        "line": 50
+      },
+      "title": "Two groups north and south",
+      "cue": "Omega appears",
+      "rule": "Before the numbers come, H1, MT, OT and M1 wait north of Omega; M2, R1, R2 and H2 wait south.",
+      "roles": {
+        "MeleeDpsB": {
+          "rule": "You are in the south group: wait south of Omega."
+        },
+        "PhysRangedDps": {
+          "rule": "You are in the south group: wait south of Omega."
+        },
+        "CasterDps": {
+          "rule": "You are in the south group: wait south of Omega."
+        },
+        "ShieldHealer": {
+          "rule": "You are in the south group: wait south of Omega."
+        }
+      },
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TopP1PantokratorLpduAi",
+        "time": 10.7,
+        "line": 51
+      },
+      "title": "One of every number in each group",
+      "cue": "In Line numbers land",
+      "rule": "Compare yourself with the other holder of your number. Whoever comes first in H1, MT, OT, M1, M2, R1, R2, H2 joins the H1 group, the other one the H2 group.",
+      "roles": {},
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TopP1PantokratorLpduAi",
+        "from": 12.8,
+        "to": 42.3,
+        "line": 55
+      },
+      "title": "Dodge the spinning Flame Throwers",
+      "cue": "First Flame Thrower pair appears",
+      "rule": "Stand beside the first pair of cones, 10m out: the H1 group takes the side on the north half (west when the cones point north-south), the H2 group the opposite side. The two #1s wait about 50 degrees further round in the spin direction and keep turning ahead of the group. Once the cones turn, follow them about 45 degrees ahead and keep moving. When your missile is next, cut close past Omega, run out ahead of your group and come back around the outside, so three are left to take the line.",
+      "roles": {},
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TopP1PantokratorLpduAi",
+        "time": 42.4,
+        "line": 57
+      },
+      "title": "Static spread for the wave cannons",
+      "cue": "Last Flame Thrower resolves",
+      "rule": "Both tanks stand together at the north edge of Omega's hitbox and take the two cones. Everyone else spreads around the rest of it and stays still for both rounds of lasers.",
+      "roles": {
+        "PhysRangedDps": {
+          "rule": "West, just north of the middle."
+        },
+        "CasterDps": {
+          "rule": "East, just north of the middle."
+        },
+        "MeleeDpsA": {
+          "rule": "West-south-west."
+        },
+        "MeleeDpsB": {
+          "rule": "East-south-east."
+        },
+        "RegenHealer": {
+          "rule": "South, on the west side."
+        },
+        "ShieldHealer": {
+          "rule": "South, on the east side."
+        }
+      },
+      "tolerance": 2.0,
+      "skip": false
+    }
+  ],
+  "draft": true
+}

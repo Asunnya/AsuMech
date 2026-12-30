@@ -26,7 +26,7 @@ public sealed class TopP6WaveCannon2Scenario : IMultiplayerReplayable
     public object SettingsOverrides => settingsWindow.Overrides;
     private readonly TopP6WaveCannon2SettingsWindow settingsWindow = new();
 
-    public IReadOnlyList<IScenarioAi> AiStrats => [new TopP6WaveCannon2Ai()];
+    public IReadOnlyList<IScenarioAi> AiStrats => [new TopP6WaveCannon2Ai(), new TopP6WaveCannon2KrAi()];
 
 
     private TopP6WaveCannon2State state = null!;

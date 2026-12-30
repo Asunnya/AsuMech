@@ -31,7 +31,9 @@ public sealed class TopP6AlphaOmegaAi(TopP6AlphaOmegaAi.Layout layout) : IScenar
         PartyRole[] WaveCannonOneClockwiseFromNorth,
         bool QuadrantPartnersSplitForWaveCannonTwo,
         QuadrantSeat[] ArrowTwoSeats,
-        PartyRole[] MeteorsClockwiseFromNorth)
+        PartyRole[] MeteorsClockwiseFromNorth,
+        QuadrantSeat[]? ArrowOneSeats = null,
+        float OffTankBeforeSecondPuddles = 138f)
     {
         public static readonly Layout Naur = new(
             Name: "NAUR",
@@ -88,6 +90,34 @@ public sealed class TopP6AlphaOmegaAi(TopP6AlphaOmegaAi.Layout layout) : IScenar
                 PartyRole.PhysRangedDps, PartyRole.CasterDps, PartyRole.ShieldHealer, PartyRole.MeleeDpsB,
                 PartyRole.OffTank, PartyRole.MeleeDpsA, PartyRole.RegenHealer, PartyRole.MainTank,
             ]);
+
+        public static readonly Layout Kr = new(
+            Name: TopKr.Name,
+            OpeningCornerBearing: 225f,
+            OffTankOpening: new Vector2(-15.5f, 0f),
+            OffTankBeforeCosmoArrowOne: new Vector2(-15.5f, 0f),
+            LeftTankFirstDiveTurn: 95f,
+            RightTankFirstDiveTurn: 177f,
+            MainTankReturnsNorthAfterFirstDive: true,
+            OffTankTurnPastItsFirstDive: 20f,
+            WaveCannonOneClockwiseFromNorth: Lpdu.MeteorsClockwiseFromNorth,
+            QuadrantPartnersSplitForWaveCannonTwo: true,
+            ArrowTwoSeats:
+            [
+                new(PartyRole.MainTank, -1, -1, ArrowTwoLane.BesideNorthSouthLine), new(PartyRole.PhysRangedDps, -1, -1, ArrowTwoLane.BesideEastWestLine),
+                new(PartyRole.CasterDps, 1, -1, ArrowTwoLane.BesideNorthSouthLine), new(PartyRole.OffTank, 1, -1, ArrowTwoLane.BesideEastWestLine),
+                new(PartyRole.ShieldHealer, 1, 1, ArrowTwoLane.BesideNorthSouthLine), new(PartyRole.MeleeDpsB, 1, 1, ArrowTwoLane.BesideEastWestLine),
+                new(PartyRole.MeleeDpsA, -1, 1, ArrowTwoLane.BesideNorthSouthLine), new(PartyRole.RegenHealer, -1, 1, ArrowTwoLane.BesideEastWestLine),
+            ],
+            MeteorsClockwiseFromNorth: Lpdu.MeteorsClockwiseFromNorth,
+            ArrowOneSeats:
+            [
+                new(PartyRole.MainTank, -1, -1, ArrowTwoLane.BesideNorthSouthLine), new(PartyRole.OffTank, 1, -1, ArrowTwoLane.BesideEastWestLine),
+                new(PartyRole.RegenHealer, -1, 1, ArrowTwoLane.BesideEastWestLine), new(PartyRole.ShieldHealer, -1, 1, ArrowTwoLane.BesideEastWestLine),
+                new(PartyRole.MeleeDpsA, -1, 1, ArrowTwoLane.BesideNorthSouthLine), new(PartyRole.MeleeDpsB, -1, 1, ArrowTwoLane.BesideNorthSouthLine),
+                new(PartyRole.PhysRangedDps, -1, 1, ArrowTwoLane.BesideNorthSouthLine), new(PartyRole.CasterDps, -1, 1, ArrowTwoLane.BesideNorthSouthLine),
+            ],
+            OffTankBeforeSecondPuddles: 210f);
     }
 
     private static readonly float[] PuddleBearings = [0f, 0f, 0f, 23f, 55f, 88f];
@@ -102,8 +132,8 @@ public sealed class TopP6AlphaOmegaAi(TopP6AlphaOmegaAi.Layout layout) : IScenar
     private const float ClumpRadius = 2.5f;
     private const float OnTheSpot = 0.5f;
     private const float PairGap = 0.6f;
-    private const float SplitBesideLine = 4f;
-    private const float SplitAlongLine = 12f;
+    internal const float SplitBesideLine = 4f;
+    internal const float SplitAlongLine = 12f;
     private const float SecondProteanRing = 8.5f;
     private const float SecondProteanOffDiagonal = 22.5f;
 
@@ -134,13 +164,13 @@ public sealed class TopP6AlphaOmegaAi(TopP6AlphaOmegaAi.Layout layout) : IScenar
 
         Section(P6Practice.WaveCannonOne);
         TakeWaveCannonOne(afterFirstPuddles);
-        BaitAutosAfterWildCharge(91.0f);
+        BaitAutosAfterWildCharge(91.0f, 138f);
 
         Section(P6Practice.CosmoArrowTwo);
         DodgeCosmoArrowTwo(98.57f, state.Arrows[1].InFirst);
         Invuln(117.67f, secondInvuln);
         LineUpForWildCharge(118.8f, secondInvuln);
-        BaitAutosAfterWildCharge(125.0f);
+        BaitAutosAfterWildCharge(125.0f, layout.OffTankBeforeSecondPuddles);
 
         Section(P6Practice.UnlimitedWaveCannonTwo);
         var afterSecondPuddles = RunPuddlesAlongTheWall(132.37f, state.Exaflares[1], 133.4f, SecondDiveSpot);
@@ -183,10 +213,17 @@ public sealed class TopP6AlphaOmegaAi(TopP6AlphaOmegaAi.Layout layout) : IScenar
         PartyRole[] corner = [state.LeftDiveTank, .. NonTanks, state.RightDiveTank];
         var (sx, sz) = OpeningCorner();
         var spread = SpreadAcross(corner.Length, 0.14f);
-        for (var i = 0; i < corner.Length; i++)
-            DodgeExasquaresInCorner(cast, inFirst, corner[i], sx, sz, spread[i]);
+        if (layout.ArrowOneSeats is null)
+            for (var i = 0; i < corner.Length; i++)
+                DodgeExasquaresInCorner(cast, inFirst, corner[i], sx, sz, spread[i]);
+        else
+            foreach (var seat in layout.ArrowOneSeats)
+                DodgeExasquaresOffTheDiagonal(cast, inFirst, seat, stepsInAfterwards: TankSeats.Contains(seat.Role));
 
         var diveAt = cast + ArrowPulses[inFirst ? 5 : 4] + 1.3f;
+        if (layout.ArrowOneSeats is not null)
+            foreach (var role in NonTanks)
+                Go(cast + ArrowPulses[inFirst ? 5 : 4] + 0.4f, role, Huddle(role, TopCompass.Point(DivePartyRing, layout.OpeningCornerBearing), 0.7f));
         Go(diveAt, state.LeftDiveTank, TopCompass.Point(DiveTankRing, FirstDiveTankBearing(state.LeftDiveTank)));
         Go(diveAt, state.RightDiveTank, TopCompass.Point(DiveTankRing, FirstDiveTankBearing(state.RightDiveTank)));
     }
@@ -583,7 +620,7 @@ public sealed class TopP6AlphaOmegaAi(TopP6AlphaOmegaAi.Layout layout) : IScenar
         PartyRole.RegenHealer, PartyRole.ShieldHealer, PartyRole.MeleeDpsA, PartyRole.MeleeDpsB, PartyRole.PhysRangedDps, PartyRole.CasterDps,
     ];
 
-    private static readonly float[] ArrowPulses = [7.97f, 10.06f, 12.07f, 14.07f, 16.08f, 18.08f, 20.09f, 22.10f];
+    internal static readonly float[] ArrowPulses = [7.97f, 10.06f, 12.07f, 14.07f, 16.08f, 18.08f, 20.09f, 22.10f];
     private const int PuddleWaves = 6;
     private const float FirstPuddle = 10.033f;
     private const float PuddleEvery = 2.005f;
@@ -622,10 +659,10 @@ public sealed class TopP6AlphaOmegaAi(TopP6AlphaOmegaAi.Layout layout) : IScenar
             Go(time, role, slots[i++]);
     }
 
-    private void BaitAutosAfterWildCharge(float time)
+    private void BaitAutosAfterWildCharge(float time, float offTankBearing)
     {
         Go(time, PartyRole.MainTank, new Vector2(0f, -6.5f));
-        Go(time + 0.5f, PartyRole.OffTank, TopCompass.Point(AutoBaitRing, 138f));
+        Go(time + 0.5f, PartyRole.OffTank, TopCompass.Point(AutoBaitRing, offTankBearing));
     }
 
     private void DodgeCosmoArrowTwo(float cast, bool inFirst)
@@ -635,9 +672,15 @@ public sealed class TopP6AlphaOmegaAi(TopP6AlphaOmegaAi.Layout layout) : IScenar
             var besideNorthSouthLine = lane == ArrowTwoLane.BesideNorthSouthLine;
             if (lane == ArrowTwoLane.Diagonal) DodgeExasquaresAlongTheDiagonal(cast, inFirst, role, sx, sz);
             else if (!layout.QuadrantPartnersSplitForWaveCannonTwo) DodgeExasquaresOutToTheCardinal(cast, inFirst, role, sx, sz, besideNorthSouthLine);
-            else if (inFirst) DodgeCrossFirstThenSplitFromPartner(cast, role, sx, sz, besideNorthSouthLine);
-            else DodgePinwheelFirstThenSplitFromPartner(cast, role, sx, sz, besideNorthSouthLine);
+            else DodgeExasquaresOffTheDiagonal(cast, inFirst, new(role, sx, sz, lane));
         }
+    }
+
+    private void DodgeExasquaresOffTheDiagonal(float cast, bool inFirst, QuadrantSeat seat, bool stepsInAfterwards = true)
+    {
+        var besideNorthSouthLine = seat.Lane == ArrowTwoLane.BesideNorthSouthLine;
+        if (inFirst) DodgeCrossFirstThenSplitFromPartner(cast, seat.Role, seat.Sx, seat.Sz, besideNorthSouthLine, stepsInAfterwards);
+        else DodgePinwheelFirstThenSplitFromPartner(cast, seat.Role, seat.Sx, seat.Sz, besideNorthSouthLine, stepsInAfterwards);
     }
 
     private void DodgeExasquaresAlongTheDiagonal(float cast, bool inFirst, PartyRole role, int sx, int sz)
@@ -678,17 +721,18 @@ public sealed class TopP6AlphaOmegaAi(TopP6AlphaOmegaAi.Layout layout) : IScenar
         Go(proteanOne + 0.05f, role, TopCompass.Point(8f, cardinal));
     }
 
-    private void DodgeCrossFirstThenSplitFromPartner(float cast, PartyRole role, int sx, int sz, bool besideNorthSouthLine)
+    private void DodgeCrossFirstThenSplitFromPartner(float cast, PartyRole role, int sx, int sz, bool besideNorthSouthLine, bool stepsInAfterwards)
     {
         var gap = GapFromPartner(sx, sz, besideNorthSouthLine);
         Go(cast + 1.0f, role, Diagonal(sx, sz, 6.5f, gap));
         Go(cast + ArrowPulses[0] + 0.1f, role, Diagonal(sx, sz, 3.5f, gap * 0.5f));
         Go(cast + ArrowPulses[2] + 0.05f, role, SplitSpot(sx, sz, besideNorthSouthLine, 6.5f, SplitAlongLine));
         Go(cast + ArrowPulses[4] + 0.1f, role, SplitSpot(sx, sz, besideNorthSouthLine, SplitBesideLine, SplitAlongLine));
-        Go(cast + ArrowPulses[5] + 0.1f, role, SecondProteanSpot(sx, sz, besideNorthSouthLine));
+        if (stepsInAfterwards)
+            Go(cast + ArrowPulses[5] + 0.1f, role, SecondProteanSpot(sx, sz, besideNorthSouthLine));
     }
 
-    private void DodgePinwheelFirstThenSplitFromPartner(float cast, PartyRole role, int sx, int sz, bool besideNorthSouthLine)
+    private void DodgePinwheelFirstThenSplitFromPartner(float cast, PartyRole role, int sx, int sz, bool besideNorthSouthLine, bool stepsInAfterwards)
     {
         var proteanOne = cast + 17.14f;
         var gap = GapFromPartner(sx, sz, besideNorthSouthLine);
@@ -696,23 +740,24 @@ public sealed class TopP6AlphaOmegaAi(TopP6AlphaOmegaAi.Layout layout) : IScenar
         Go(cast + ArrowPulses[0] + 0.1f, role, Diagonal(sx, sz, 11.5f, gap));
         Go(cast + ArrowPulses[2] + 0.1f, role, SplitSpot(sx, sz, besideNorthSouthLine, 6f, 9f));
         Go(cast + ArrowPulses[3] + 0.1f, role, SplitSpot(sx, sz, besideNorthSouthLine, SplitBesideLine, SplitAlongLine));
-        Go(proteanOne + 0.05f, role, SecondProteanSpot(sx, sz, besideNorthSouthLine));
+        if (stepsInAfterwards)
+            Go(proteanOne + 0.05f, role, SecondProteanSpot(sx, sz, besideNorthSouthLine));
     }
 
-    private static float GapFromPartner(int sx, int sz, bool besideNorthSouthLine)
+    internal static float GapFromPartner(int sx, int sz, bool besideNorthSouthLine)
         => (besideNorthSouthLine ? -1 : 1) * sx * sz * PairGap;
 
-    private static Vector2 SplitSpot(int sx, int sz, bool besideNorthSouthLine, float besideLine, float alongLine)
+    internal static Vector2 SplitSpot(int sx, int sz, bool besideNorthSouthLine, float besideLine, float alongLine)
         => besideNorthSouthLine ? new Vector2(sx * besideLine, sz * alongLine) : new Vector2(sx * alongLine, sz * besideLine);
 
-    private static Vector2 SecondProteanSpot(int sx, int sz, bool besideNorthSouthLine)
+    internal static Vector2 SecondProteanSpot(int sx, int sz, bool besideNorthSouthLine)
     {
         var diagonal = TopCompass.Bearing(new Vector2(sx, sz));
         var towardsNorthSouthLine = sx * sz * SecondProteanOffDiagonal;
         return TopCompass.Point(SecondProteanRing, diagonal + (besideNorthSouthLine ? towardsNorthSouthLine : -towardsNorthSouthLine));
     }
 
-    private static Vector2 Diagonal(int sx, int sz, float a, float spread)
+    internal static Vector2 Diagonal(int sx, int sz, float a, float spread)
         => new(sx * a + spread * sz / MathF.Sqrt(2f), sz * a - spread * sx / MathF.Sqrt(2f));
 
     private static Vector2 Huddle(PartyRole role, Vector2 centre, float radius)

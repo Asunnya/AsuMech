@@ -38,7 +38,7 @@ public sealed class TopP5OmegaScenario : IMultiplayerReplayable
     public IReadOnlyList<string> SettingsConflicts => settingsWindow.Overrides.Validate().Problems;
     private readonly TopP5OmegaSettingsWindow settingsWindow = new();
 
-    public IReadOnlyList<IScenarioAi> AiStrats => [new TopP5OmegaAi()];
+    public IReadOnlyList<IScenarioAi> AiStrats => [new TopP5OmegaAi(), new TopP5OmegaAi(TopKr.Name)];
 
     // Exposed so MultiplayerManager can read the AI-relevant subset after a host Start and
     // broadcast it -- see UmadP3BlackHoleScenario.LastState for the pattern.

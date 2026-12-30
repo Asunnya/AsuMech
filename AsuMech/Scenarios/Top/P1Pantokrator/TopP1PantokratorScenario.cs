@@ -28,7 +28,7 @@ public sealed class TopP1PantokratorScenario : IMultiplayerReplayable
     public IReadOnlyList<string> SettingsConflicts => settingsWindow.Overrides.Validate().Problems;
     private readonly TopP1PantokratorSettingsWindow settingsWindow = new();
 
-    public IReadOnlyList<IScenarioAi> AiStrats => [new TopP1PantokratorAi(), new TopP1PantokratorLpduAi()];
+    public IReadOnlyList<IScenarioAi> AiStrats => [new TopP1PantokratorAi(), new TopP1PantokratorLpduAi(TopP1PantokratorLpduAi.Lpdu), new TopP1PantokratorLpduAi(TopP1PantokratorLpduAi.Kr)];
 
     public const float FirstFlameThrowerAt = 12.30f;
     public const float FlameThrowerResolvesAfter = 4f;

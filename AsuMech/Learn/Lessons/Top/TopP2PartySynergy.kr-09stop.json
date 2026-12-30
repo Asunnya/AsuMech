@@ -1,0 +1,76 @@
+{
+  "scenario": "TopP2PartySynergyScenario",
+  "strat": "KR · 09STOP",
+  "sources": [
+    {
+      "label": "Korean TOP strategy sheet",
+      "url": "https://docs.google.com/spreadsheets/d/1lzaCorDOUwYglSXbMnEtoOcbRQdiIpVijhMh12r8N-Q"
+    }
+  ],
+  "steps": [
+    {
+      "key": {
+        "cls": "TopP2PartySynergyLpduAi",
+        "time": 1,
+        "line": 25
+      },
+      "title": "One row under the bosses",
+      "cue": "Omega-M and Omega-F start Party Synergy",
+      "rule": "Stand in one row just south of the middle, west to east: H1, MT, OT, M1, M2, R1, R2, H2. Of each symbol pair, whoever stands further west is in group 1 (west), the other in group 2 (east).",
+      "roles": {},
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TopP2PartySynergyLpduAi",
+        "time": 11,
+        "line": 26
+      },
+      "title": "First dodge: read both weapons",
+      "cue": "The Omega clones appear and draw their weapons",
+      "rule": "Read both clones and stack in the gap on the diagonal between them. Omega-F with legs: 2.5m from the middle, on her side if Omega-M has the sword, on his side if he has the shield. Omega-F with the staff: always on Omega-M's side, 10m out if he has the shield, 17m out if he has the sword.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TopP2PartySynergyLpduAi",
+        "time": 16,
+        "line": 27
+      },
+      "title": "Spread by symbol, the eye is north",
+      "cue": "The first attack goes off",
+      "rule": "Treat the eye as north and make four rows by symbol, Circle nearest the eye, then Triangle, Square, Cross, 11m out on each side of the eye's beam: group 1 west, group 2 east. With the far glitch group 2 stands in the opposite order (Cross nearest the eye), and the two middle rows go out to the wall.",
+      "roles": {},
+      "tolerance": 2.0,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TopP2PartySynergyLpduAi",
+        "time": 23,
+        "line": 28
+      },
+      "title": "Set up the knockback",
+      "cue": "Optimized Fire III hits; two stack markers appear",
+      "rule": "Omega-F is in the middle: treat the side with the three Omega-Ms standing side by side as north. Group 1 stands 2m west of the centre. Group 2 stands 2m south with the mid glitch, or 2.5m east with the far glitch. If both stack markers are in one group, the one nearer the eye swaps sides with their tether partner.",
+      "roles": {},
+      "tolerance": 1.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TopP2PartySynergyLpduAi",
+        "time": 30,
+        "line": 29
+      },
+      "title": "Stack where you were knocked",
+      "cue": "Discharger knocks you back",
+      "rule": "Stay with your group for the stack. Mid glitch: the west side ends 15m west, the east side 15m south. Far glitch: both sides end at the wall, west and east.",
+      "tolerance": 2.5,
+      "skip": false
+    }
+  ],
+  "draft": true
+}
