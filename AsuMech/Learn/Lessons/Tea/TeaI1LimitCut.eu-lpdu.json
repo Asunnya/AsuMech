@@ -12,7 +12,7 @@
       "key": {
         "cls": "TeaI1LimitCutAi",
         "time": 0.3,
-        "line": 105
+        "line": 121
       },
       "title": "Stack, then follow your blast",
       "cue": "The numbers appear",
@@ -25,7 +25,7 @@
         "cls": "TeaI1LimitCutAi",
         "from": 11.8,
         "to": 25.75,
-        "line": 114
+        "line": 130
       },
       "title": "After Hawk Blaster resolves",
       "tolerance": 2.5,
