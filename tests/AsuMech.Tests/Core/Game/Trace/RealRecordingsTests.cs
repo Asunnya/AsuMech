@@ -130,6 +130,7 @@ public class RealRecordingsTests
         ("777_20261217_232030", 19, "the client stalled for 3 s during Ifrit's first Eruptions and caught up in a burst: 4.8 s between volleys instead of 2"),
         ("777_20261215_002357", 6, "wiped at Ultima right after Primal Roulette's Tank Purge; its Ultimate Predation absorbs and Eruptions pass for the roulette's"),
         ("777_20261215_060413", 5, "wiped in Ultimate Annihilation, before Primal Roulette; its Ultimate Predation absorbs and Eruptions pass for the roulette's"),
+        ("777_20261209_183539", 14, "wiping from the gaols on: six players are dead when Titan casts Weight of the Land, and no puddle comes"),
         ("1238_20261209_000952", 8, "a duty recording played back with seeks: a whole P1 rotation lands in 2 s and Crystallize Time repeats every few seconds"),
         ("1238_20261122_160924", 16, "the tank dies to Quadruple Slap's first hit and the second never comes, though it does with a dead tank in another pull of the file"),
     ];

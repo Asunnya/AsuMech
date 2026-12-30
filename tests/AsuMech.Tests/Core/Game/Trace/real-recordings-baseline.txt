@@ -7,3 +7,5 @@ TeaP2BjCcScenario	-> Final Sentence	Final Sentence is the robots' death cast, so
 TeaP3AlexanderPrimeScenario	Divine Judgment -> 	What follows Divine Judgment comes when Alexander Prime reaches 1 HP: 41.0 and 42.6 s in the clear logs, up to 66.5 s in relay pulls.
 TopP4BlueScreenScenario	Wave Cannon (31617) the recording never had	P3 dies anywhere in Ion Efflux's cast and Wave Cannon follows the kill: 18.93 s in the clear log, 23.9-24.4 s in relay pulls.
 UmadP2ForsakenScenario	/All Things Ending [+-]0\.[0-5]\d off the casts it comes with/	The four All Things Endings of a set start up to 0.56 s apart: any one lands up to 0.56 s before or 0.48 s after the set's median.
+FruP4UsurperAndOracleScenario	Absolute Zero (40245) the recording never had	A pull that downs one of the two before their enrage has only the other's cast; where both live, both start 9.2 s after Morn Afah, as here.
+FruP4UsurperAndOracleScenario	Memory's End (40305) the recording never had	A pull that downs one of the two before their enrage has only the other's cast; where both live, both start 9.2 s after Morn Afah, as here.
