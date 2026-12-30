@@ -48,6 +48,7 @@ public sealed class UmadP2ForsakenScenario : IMultiplayerReplayable
         new UmadP2ForsakenP3ZBuddyMeowAi(),
         new UmadP2ForsakenZP6SouthAdjustAi(),
         new UmadP2ForsakenYanAi(),
+        new UmadP2ForsakenKrAi(),
     ];
 
     // NA holds the existing strats; EU holds this branch's new strats — isolated copies
