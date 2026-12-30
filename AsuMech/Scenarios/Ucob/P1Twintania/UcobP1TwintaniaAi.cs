@@ -16,10 +16,13 @@ public sealed class UcobP1TwintaniaAi : IScenarioAi<UcobP1TwintaniaState>, IUcob
 {
     public static UcobP1TwintaniaAi NeurolinksAt123 => new("Neurolinks at 1, 2 and 3, ranged baits Liquid Hell", UcobMarkers.Aether, [PhysRangedDps, CasterDps, MeleeDpsB], [ShieldHealer, RegenHealer], NeurolinksBaitPaths, dragsStraightToTheSecondMarker: false);
     public static UcobP1TwintaniaAi Tuufless => new("Tuufless (Elemental)", UcobMarkers.Elemental, [PhysRangedDps, ShieldHealer], [PhysRangedDps, CasterDps], TuuflessBaitPaths, dragsStraightToTheSecondMarker: true);
+    public static UcobP1TwintaniaAi Korean => new("KR", UcobMarkers.Korean, [PhysRangedDps, CasterDps, ShieldHealer], [ShieldHealer, RegenHealer], KoreanBaitPaths, dragsStraightToTheSecondMarker: true) { MeleeKeepTheirOwnNeurolinks = true, FreeTankFillsInForTheLiquidHellTarget = true };
 
     public string Name { get; }
     public UcobMarkers Markers { get; }
     public bool DragsStraightToTheSecondMarker { get; }
+    private bool MeleeKeepTheirOwnNeurolinks { get; init; }
+    private bool FreeTankFillsInForTheLiquidHellTarget { get; init; }
     private readonly PartyRole[] baitOrder;
     private readonly PartyRole[] firstFireballSitOutOrder;
     private readonly Vector2[][] baitPaths;
@@ -52,6 +55,14 @@ public sealed class UcobP1TwintaniaAi : IScenarioAi<UcobP1TwintaniaState>, IUcob
         [],
         [new(-18.6f, -4.9f), new(-19.5f, 1.5f), new(-18.2f, 7.8f), new(-15f, 13.5f), new(-10f, 17.5f), new(-4f, 19.3f)],
     ];
+    private static readonly Vector2[][] KoreanBaitPaths =
+    [
+        KoreanRim(300f, 290f, 280f, 270f, 260f, 235f),
+        [.. KoreanRim(235f, 222f, 209f, 196f, 183f), KoreanSpot(110f, 14f)],
+        KoreanRim(15f, 0f, 345f, 330f, 315f, 300f),
+        [],
+        TuuflessBaitPaths[4],
+    ];
     private static readonly float[] BaitStarts = [Scenario.ToFirstWestCamp, 44f, Scenario.ToEastCamp + 0.1f, 0f, 118.5f];
     private static readonly Vector2 FifthBaitTwisterSpot = new(-18f, -8f);
     private static readonly Vector2 EastStackOffTheOviformPaths = new(5.3f, 9.5f);
@@ -60,6 +71,7 @@ public sealed class UcobP1TwintaniaAi : IScenarioAi<UcobP1TwintaniaState>, IUcob
     private static readonly Vector2[] TargetedLiquidHellFromTheWestNeurolink = [new(-8.5f, -0.5f), new(-6f, -7f), new(-1f, -12.5f), new(5f, -14.5f)];
     private const float NeurolinkEdgeTowardsTheOviform = 1.4f;
     private const float LeaveTheNeurolinkAfterTheFirstDrop = 0.45f;
+    private const float KoreanBaitRadius = 19f;
     private const float RingRadius = 6.5f;
     private const float OutOfTheFireballRadius = 9f;
     private const float StepOff = 0.08f;
@@ -106,6 +118,8 @@ public sealed class UcobP1TwintaniaAi : IScenarioAi<UcobP1TwintaniaState>, IUcob
         ai.Move(Scenario.GenerateCasts[2], () => OnMarkers(StackAwayFromTheTargetedLiquidHell()).NaturalOrder(), jitter: 0f, sprint: true);
         RunTheTargetedLiquidHellLoop(ai);
         ai.Move(HatchResolvesBy(2) + LeaveNeurolinkAfterHatch, () => OnMarkers(Cluster(East.Stack, NonTanks.Where(r => r != state.LiquidHellTarget))).NaturalOrder(), jitter: 0f);
+        if (FreeTankFillsInForTheLiquidHellTarget && NonTanks.Contains(state.LiquidHellTarget))
+            ai.Move(HatchResolvesBy(2) + LeaveNeurolinkAfterHatch, () => OnMarkers(Only(FreeTankAt(Scenario.FireballHits[1]), East.Stack)).NaturalOrder(), jitter: 0f, sprint: true);
         ai.Move(TankSpotsFreeOfPuddles, () => OnMarkers(CampSpots(EastClearOfTheLoop, TankSpotsFreeOfPuddles)).NaturalOrder(), jitter: 0f);
         ai.Move(Scenario.AggroSwaps[2] - 1.4f, () => OnMarkers(Tanking(East, Scenario.AggroSwaps[2])).NaturalOrder(), jitter: 0f);
 
@@ -167,16 +181,32 @@ public sealed class UcobP1TwintaniaAi : IScenarioAi<UcobP1TwintaniaState>, IUcob
     private Vector2?[] Neurolinks(int set)
     {
         var spots = new Vector2?[8];
-        var targets = state.HatchTargets[set];
+        var targets = NorthThenWestNeurolinkHolders(set);
         spots[(int)targets[0]] = State.NorthNeurolink;
         if (targets.Count > 1) spots[(int)targets[1]] = State.WestNeurolink;
         return spots;
     }
 
+    private IReadOnlyList<PartyRole> NorthThenWestNeurolinkHolders(int set)
+    {
+        var targets = state.HatchTargets[set];
+        if (!MeleeKeepTheirOwnNeurolinks || targets.Count < 2) return targets;
+        var west = targets.Contains(MeleeDpsA) ? MeleeDpsA : targets.First(r => r != MeleeDpsB);
+        return [targets.First(r => r != west), west];
+    }
+
+    private static Vector2[] KoreanRim(params float[] bearings) => bearings.Select(b => KoreanSpot(b, KoreanBaitRadius)).ToArray();
+
+    private static Vector2 KoreanSpot(float bearing, float radius)
+    {
+        var radians = bearing * MathF.PI / 180f;
+        return UcobMarkers.Korean.Place(new Vector2(MathF.Sin(radians), -MathF.Cos(radians)) * radius);
+    }
+
     private Vector2?[] HatchTargetsWaitBesideTheirNeurolinks(int set)
     {
         var spots = new Vector2?[8];
-        var targets = state.HatchTargets[set];
+        var targets = NorthThenWestNeurolinkHolders(set);
         spots[(int)targets[0]] = FarSideOfNeurolink(State.NorthNeurolink, East.Boss);
         if (targets.Count > 1) spots[(int)targets[1]] = FarSideOfNeurolink(State.WestNeurolink, East.Boss);
         return spots;
@@ -191,6 +221,8 @@ public sealed class UcobP1TwintaniaAi : IScenarioAi<UcobP1TwintaniaState>, IUcob
         Place(spots, Tanking(camp, at));
         return spots;
     }
+
+    private static PartyRole FreeTankAt(float at) => Scenario.AggroTank(at) == MainTank ? OffTank : MainTank;
 
     private static Vector2?[] Tanking(Camp camp, float at)
     {
