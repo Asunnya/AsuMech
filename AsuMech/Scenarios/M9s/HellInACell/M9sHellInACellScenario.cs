@@ -19,7 +19,7 @@ public sealed class M9sHellInACellScenario : IScenario
     public IPhase Phase => M9sZone.Fight;
     public bool SupportsSolo => true;
 
-    public IReadOnlyList<IScenarioAi> AiStrats => [new M9sHellInACellAi()];
+    public IReadOnlyList<IScenarioAi> AiStrats => [new M9sHellInACellAi(), new M9sHellInACellAi(kr: true)];
 
     public void DrawSettings() => settingsWindow.Draw();
     private readonly M9sHellInACellSettingsWindow settingsWindow = new();

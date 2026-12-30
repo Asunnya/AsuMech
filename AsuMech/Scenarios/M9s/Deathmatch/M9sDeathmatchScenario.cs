@@ -22,7 +22,7 @@ public sealed class M9sDeathmatchScenario : IScenario
     public IPhase Phase => M9sZone.Fight;
     public bool SupportsSolo => true;
 
-    public IReadOnlyList<IScenarioAi> AiStrats => [new M9sDeathmatchAi()];
+    public IReadOnlyList<IScenarioAi> AiStrats => [new M9sDeathmatchAi(), new M9sDeathmatchAi(kr: true)];
 
     public void DrawSettings() => settingsWindow.Draw();
     private readonly M9sDeathmatchSettingsWindow settingsWindow = new();
