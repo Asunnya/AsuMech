@@ -50,6 +50,10 @@ public class UcobP3TenstrikeAi : IScenarioAi<UcobP3TenstrikeState>
     protected virtual float FirstShakerRadius => 13f;
     protected virtual float SecondShakerRadius => 8.5f;
     protected virtual Vector2 WaitingSpot => One;
+    protected virtual float[] SecondShakerBearings => ShakerBearings;
+    protected virtual float SecondShakerArcStart => ShakerArcStart;
+    protected virtual float SecondShakerArcEnd => ShakerArcEnd;
+    protected virtual Vector2 SecondWaitingSpot => WaitingSpot;
 
     protected State state = null!;
     protected SimWorld world = null!;
@@ -93,7 +97,7 @@ public class UcobP3TenstrikeAi : IScenarioAi<UcobP3TenstrikeState>
     {
         var spots = new Vector2?[8];
         for (var i = 0; i < hatchByNeurolink.Count; i++) spots[(int)hatchByNeurolink[i]] = Neurolinks[i];
-        for (var i = 0; i < waitingAtEdge.Count; i++) spots[(int)waitingAtEdge[i]] = AtBearing(EdgeBearings[i], EdgeRadius);
+        for (var i = 0; i < waitingAtEdge.Count; i++) spots[(int)waitingAtEdge[i]] = WaitsThroughTheFirstHatches(i);
         return spots;
     }
 
@@ -103,10 +107,14 @@ public class UcobP3TenstrikeAi : IScenarioAi<UcobP3TenstrikeState>
         for (var i = 0; i < hatchByNeurolink.Count; i++)
         {
             spots[(int)hatchByNeurolink[i]] = OutBehind(Neurolinks[i]);
-            spots[(int)waitingAtEdge[EdgeCuttingIntoNeurolink[i]]] = Neurolinks[i];
+            spots[(int)CutsIntoNeurolink(i)] = Neurolinks[i];
         }
         return spots;
     }
+
+    protected virtual Vector2 WaitsThroughTheFirstHatches(int edge) => AtBearing(EdgeBearings[edge], EdgeRadius);
+
+    protected virtual PartyRole CutsIntoNeurolink(int neurolink) => waitingAtEdge[EdgeCuttingIntoNeurolink[neurolink]];
 
     protected virtual Vector2 OutBehind(Vector2 neurolink) => Vector2.Normalize(neurolink) * WallRadius;
 
@@ -127,7 +135,7 @@ public class UcobP3TenstrikeAi : IScenarioAi<UcobP3TenstrikeState>
 
     private Vector2?[] SecondShakersOutFirstBackToWait()
     {
-        var spots = Cluster(WaitingSpot, state.FirstEarthShakers);
+        var spots = Cluster(SecondWaitingSpot, state.FirstEarthShakers);
         Place(spots, ShakerSpots(state.SecondEarthShakers, SecondShakerRadius));
         return spots;
     }
@@ -152,24 +160,24 @@ public class UcobP3TenstrikeAi : IScenarioAi<UcobP3TenstrikeState>
         var bots = shakers.Where(IsBot).OrderBy(r => defaults[r]).ToList();
         var people = PeopleBearings();
         var wanted = bots.Select(r => defaults[r]).ToArray();
-        var bearings = ShakerBearingsClearOf(people, wanted, radius) ?? wanted;
+        var bearings = ShakerBearingsClearOf(people, wanted, radius, ArcOf(shakers)) ?? wanted;
         var spots = new Vector2?[8];
         for (var i = 0; i < bots.Count; i++) spots[(int)bots[i]] = AtBearing(bearings[i], radius);
         return spots;
     }
 
-    private float[]? ShakerBearingsClearOf(IReadOnlyList<float> people, float[] wanted, float radius)
+    private float[]? ShakerBearingsClearOf(IReadOnlyList<float> people, float[] wanted, float radius, (float Start, float End) arc)
     {
         if (wanted.All(b => Fits(b, people, radius, ConeClearances[0]))) return wanted;
         foreach (var clearance in ConeClearances)
-            if (ClosestSpreadBearings(people, wanted, radius, clearance) is { } found)
+            if (ClosestSpreadBearings(people, wanted, radius, clearance, arc) is { } found)
                 return found;
         return null;
     }
 
-    private float[]? ClosestSpreadBearings(IReadOnlyList<float> people, float[] wanted, float radius, float clearance)
+    private float[]? ClosestSpreadBearings(IReadOnlyList<float> people, float[] wanted, float radius, float clearance, (float Start, float End) arc)
     {
-        var candidates = Enumerable.Range((int)ShakerArcStart, (int)(ShakerArcEnd - ShakerArcStart) + 1)
+        var candidates = Enumerable.Range((int)arc.Start, (int)(arc.End - arc.Start) + 1)
             .Select(b => (float)b)
             .Where(b => Fits(b, people, radius, clearance))
             .ToArray();
@@ -214,9 +222,17 @@ public class UcobP3TenstrikeAi : IScenarioAi<UcobP3TenstrikeState>
 
     private Dictionary<PartyRole, float> DefaultShakerBearings(IReadOnlyList<PartyRole> shakers)
     {
-        var assigned = ClosestAssignment(shakers, ShakerBearings);
-        return assigned.Select((role, i) => (role, i)).ToDictionary(x => x.role, x => ShakerBearings[x.i]);
+        var bearings = BearingsOf(shakers);
+        var assigned = ClosestAssignment(shakers, bearings);
+        return assigned.Select((role, i) => (role, i)).ToDictionary(x => x.role, x => bearings[x.i]);
     }
+
+    private bool AreTheSecondSet(IReadOnlyList<PartyRole> shakers) => ReferenceEquals(shakers, state.SecondEarthShakers);
+
+    private float[] BearingsOf(IReadOnlyList<PartyRole> shakers) => AreTheSecondSet(shakers) ? SecondShakerBearings : ShakerBearings;
+
+    private (float Start, float End) ArcOf(IReadOnlyList<PartyRole> shakers)
+        => AreTheSecondSet(shakers) ? (SecondShakerArcStart, SecondShakerArcEnd) : (ShakerArcStart, ShakerArcEnd);
 
     private bool IsBot(PartyRole role) => world.Party.Get(role) is { } member && world.Party.IsBotDriven(member);
 
@@ -230,13 +246,12 @@ public class UcobP3TenstrikeAi : IScenarioAi<UcobP3TenstrikeState>
 
     private static Vector2 Flat(Vector3 at) => new(at.X, at.Z);
 
-    private Vector2?[] EveryoneOnTheWaitingSpot() => Cluster(WaitingSpot, Enum.GetValues<PartyRole>());
+    private Vector2?[] EveryoneOnTheWaitingSpot() => Cluster(SecondWaitingSpot, Enum.GetValues<PartyRole>());
 
     private Vector2?[] ShakerSpots(IReadOnlyList<PartyRole> shakers, float radius)
     {
         var spots = new Vector2?[8];
-        var assigned = ClosestAssignment(shakers, ShakerBearings);
-        for (var i = 0; i < assigned.Count; i++) spots[(int)assigned[i]] = AtBearing(ShakerBearings[i], radius);
+        foreach (var (role, bearing) in DefaultShakerBearings(shakers)) spots[(int)role] = AtBearing(bearing, radius);
         return spots;
     }
 

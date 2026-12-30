@@ -20,7 +20,7 @@ public sealed class UcobP3TenstrikeScenario : IMultiplayerReplayable
     public IPhase Phase => UcobZone.P3;
     public bool SupportsMultiplayer => true;
 
-    public IReadOnlyList<IScenarioAi> AiStrats => [new UcobP3TenstrikeAi(), new UcobP3TenstrikeTuuflessAi()];
+    public IReadOnlyList<IScenarioAi> AiStrats => [new UcobP3TenstrikeAi(), new UcobP3TenstrikeTuuflessAi(), new UcobP3TenstrikeKrAi()];
 
     private readonly UcobP3TenstrikeSettingsWindow settingsWindow = new();
     public void DrawSettings() => settingsWindow.Draw();
