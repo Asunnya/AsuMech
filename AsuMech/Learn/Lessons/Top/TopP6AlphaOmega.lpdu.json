@@ -345,7 +345,7 @@
       "key": {
         "cls": "TopP6AlphaOmegaAi",
         "time": 99.87,
-        "line": 738
+        "line": 739
       },
       "title": "Out first: 12m out with your partner",
       "cue": "Cosmo Arrow, the outer pinwheel fires first",
@@ -369,7 +369,7 @@
       "key": {
         "cls": "TopP6AlphaOmegaAi",
         "time": 106.94,
-        "line": 739
+        "line": 740
       },
       "title": "Out first: out to the wall",
       "cue": "First Exasquares fire",
@@ -393,7 +393,7 @@
       "key": {
         "cls": "TopP6AlphaOmegaAi",
         "time": 111.04,
-        "line": 740
+        "line": 741
       },
       "title": "Out first: split from your partner",
       "cue": "Third pulse of Exasquares",
@@ -405,7 +405,7 @@
       "key": {
         "cls": "TopP6AlphaOmegaAi",
         "time": 113.04,
-        "line": 741
+        "line": 742
       },
       "title": "Out first: out beside the line",
       "cue": "Fourth pulse of Exasquares",
@@ -429,7 +429,7 @@
       "key": {
         "cls": "TopP6AlphaOmegaAi",
         "time": 116.060005,
-        "line": 742
+        "line": 744
       },
       "title": "Out first: in for the protean",
       "cue": "Wave Cannon resolves",
@@ -441,7 +441,7 @@
       "key": {
         "cls": "TopP6AlphaOmegaAi",
         "time": 117.05,
-        "line": 731
+        "line": 732
       },
       "title": "In first: in for the protean",
       "cue": "Last Exasquares fire",

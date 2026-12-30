@@ -728,7 +728,8 @@ public sealed class TopP6AlphaOmegaAi(TopP6AlphaOmegaAi.Layout layout) : IScenar
         Go(cast + ArrowPulses[0] + 0.1f, role, Diagonal(sx, sz, 3.5f, gap * 0.5f));
         Go(cast + ArrowPulses[2] + 0.05f, role, SplitSpot(sx, sz, besideNorthSouthLine, 6.5f, SplitAlongLine));
         Go(cast + ArrowPulses[4] + 0.1f, role, SplitSpot(sx, sz, besideNorthSouthLine, SplitBesideLine, SplitAlongLine));
-        if (stepsInAfterwards) Go(cast + ArrowPulses[5] + 0.1f, role, SecondProteanSpot(sx, sz, besideNorthSouthLine));
+        if (stepsInAfterwards)
+            Go(cast + ArrowPulses[5] + 0.1f, role, SecondProteanSpot(sx, sz, besideNorthSouthLine));
     }
 
     private void DodgePinwheelFirstThenSplitFromPartner(float cast, PartyRole role, int sx, int sz, bool besideNorthSouthLine, bool stepsInAfterwards)
@@ -739,7 +740,8 @@ public sealed class TopP6AlphaOmegaAi(TopP6AlphaOmegaAi.Layout layout) : IScenar
         Go(cast + ArrowPulses[0] + 0.1f, role, Diagonal(sx, sz, 11.5f, gap));
         Go(cast + ArrowPulses[2] + 0.1f, role, SplitSpot(sx, sz, besideNorthSouthLine, 6f, 9f));
         Go(cast + ArrowPulses[3] + 0.1f, role, SplitSpot(sx, sz, besideNorthSouthLine, SplitBesideLine, SplitAlongLine));
-        if (stepsInAfterwards) Go(proteanOne + 0.05f, role, SecondProteanSpot(sx, sz, besideNorthSouthLine));
+        if (stepsInAfterwards)
+            Go(proteanOne + 0.05f, role, SecondProteanSpot(sx, sz, besideNorthSouthLine));
     }
 
     internal static float GapFromPartner(int sx, int sz, bool besideNorthSouthLine)

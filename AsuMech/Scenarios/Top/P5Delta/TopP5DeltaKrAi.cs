@@ -43,7 +43,9 @@ public sealed class TopP5DeltaKrAi() : TopP5DeltaAi(Kr)
             s.ByPosition(4, 5);
     }
 
-    protected override IAiMove RescueUnsafe()
+    protected override void ScheduleTetherBreak(AiManager ai) => ai.Move(50f, BreakTheOuterGreenTether);
+
+    private IAiMove BreakTheOuterGreenTether()
         => AiMove.Single(7, new(10f, 16.4f))
         .Assignments(state.TetherOrder)
         .ApplySwaps(FixTheFarFists, SwivelSwaps)
