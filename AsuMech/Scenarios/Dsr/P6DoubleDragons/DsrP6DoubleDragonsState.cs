@@ -13,6 +13,10 @@ public enum BreathGlow
     Hraesvelgr,
 }
 
+public enum KrAkhMornRoute { Diagonal, Cross }
+
+public enum KrSecondWyrmsbreath { FixedSpots, SouthThreeAndThree }
+
 public sealed class DsrP6DoubleDragonsState
 {
     public const float DiveLaneOffset = 11f;
@@ -48,12 +52,17 @@ public sealed class DsrP6DoubleDragonsState
     public bool SecondWingsNorth { get; }
     public bool SecondPlumesNear { get; }
     public bool SecondHotWing { get; }
+    // Named apart from their overrides so the roll history doesn't count the choices as rolls.
+    public KrAkhMornRoute ChosenAkhMornRoute { get; }
+    public KrSecondWyrmsbreath ChosenSecondWyrmsbreath { get; }
     // Nidhogg takes the west half of the north wall for the closing Cauterize, Hraesvelgr the east.
     public bool NidhoggCauterizesWest { get; }
 
     public DsrP6DoubleDragonsState(Rng rng, DsrP6DoubleDragonsStateOverrides? overrides = null)
     {
         overrides ??= new DsrP6DoubleDragonsStateOverrides();
+        ChosenAkhMornRoute = overrides.AkhMornRoute;
+        ChosenSecondWyrmsbreath = overrides.SecondWyrmsbreathSpots;
         var nonTanks = Enum.GetValues<PartyRole>().Where(r => !r.IsTank()).ToList();
         var nidhoggTethers = rng.Shuffle(nonTanks).Take(3).ToList();
         NidhoggTethers = overrides.NidhoggTethers ?? nidhoggTethers;
@@ -107,8 +116,10 @@ public sealed class DsrP6DoubleDragonsState
     private DsrP6DoubleDragonsState(PartyRole[] nidhoggTethers, BreathGlow glow, PartyRole vowTarget, bool wingsNorth, bool plumesNear,
         bool nidhoggDivesEast, PartyRole[] spreads, PartyRole[] stacks, int hraesvelgrLane, (int X, int Z) secondSetCorner, bool hotWing,
         PartyRole[] secondNidhoggTethers, BreathGlow secondGlow, bool secondWingsNorth, bool secondPlumesNear, bool secondHotWing,
-        bool nidhoggCauterizesWest)
+        bool nidhoggCauterizesWest, KrAkhMornRoute akhMornRoute, KrSecondWyrmsbreath secondWyrmsbreath)
     {
+        ChosenAkhMornRoute = akhMornRoute;
+        ChosenSecondWyrmsbreath = secondWyrmsbreath;
         NidhoggTethers = nidhoggTethers;
         Glow = glow;
         VowTarget = vowTarget;
@@ -133,8 +144,9 @@ public sealed class DsrP6DoubleDragonsState
     public static DsrP6DoubleDragonsState? FromNetworkReplay(PartyRole[]? nidhoggTethers, BreathGlow glow, PartyRole vowTarget, bool wingsNorth,
         bool plumesNear, bool nidhoggDivesEast, PartyRole[]? spreads, PartyRole[]? stacks, int hraesvelgrLane, int secondSetCornerX,
         int secondSetCornerZ, bool hotWing, PartyRole[]? secondNidhoggTethers, BreathGlow secondGlow, bool secondWingsNorth,
-        bool secondPlumesNear, bool secondHotWing, bool nidhoggCauterizesWest)
+        bool secondPlumesNear, bool secondHotWing, bool nidhoggCauterizesWest, KrAkhMornRoute akhMornRoute, KrSecondWyrmsbreath secondWyrmsbreath)
     {
+        if (!Enum.IsDefined(akhMornRoute) || !Enum.IsDefined(secondWyrmsbreath)) return null;
         if (!DsrReplayData.AreRoles(nidhoggTethers, 3) || !DsrReplayData.AreRoles(secondNidhoggTethers, 3)) return null;
         if (nidhoggTethers.Concat(secondNidhoggTethers).Any(r => r.IsTank())) return null;
         if (!DsrReplayData.AreRoles(spreads, 4) || !DsrReplayData.AreRoles(stacks, 2) || spreads.Intersect(stacks).Any()) return null;
@@ -142,7 +154,7 @@ public sealed class DsrP6DoubleDragonsState
         if (hraesvelgrLane is < -1 or > 1 || secondSetCornerX is not (1 or -1) || secondSetCornerZ is not (1 or -1)) return null;
         return new(nidhoggTethers, glow, vowTarget, wingsNorth, plumesNear, nidhoggDivesEast, spreads, stacks, hraesvelgrLane,
             (secondSetCornerX, secondSetCornerZ), hotWing, secondNidhoggTethers, secondGlow, secondWingsNorth, secondPlumesNear, secondHotWing,
-            nidhoggCauterizesWest);
+            nidhoggCauterizesWest, akhMornRoute, secondWyrmsbreath);
     }
 
     public IReadOnlyCollection<PartyRole> NidhoggTethersAt(int wyrmsbreath) => wyrmsbreath == 0 ? NidhoggTethers : SecondNidhoggTethers;

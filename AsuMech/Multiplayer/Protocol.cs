@@ -512,7 +512,7 @@ public sealed record DsrP6DoubleDragonsAiReplayStateMessage(
     PartyRole[] NidhoggTethers, BreathGlow Glow, PartyRole VowTarget, bool WingsNorth, bool PlumesNear, bool NidhoggDivesEast,
     PartyRole[] Spreads, PartyRole[] Stacks, int HraesvelgrLane, int SecondSetCornerX, int SecondSetCornerZ, bool HotWing,
     PartyRole[] SecondNidhoggTethers, BreathGlow SecondGlow, bool SecondWingsNorth, bool SecondPlumesNear, bool SecondHotWing,
-    bool NidhoggCauterizesWest) : MpMessage, IScenarioReplayStateMessage;
+    bool NidhoggCauterizesWest, KrAkhMornRoute AkhMornRoute, KrSecondWyrmsbreath SecondWyrmsbreath) : MpMessage, IScenarioReplayStateMessage;
 
 // The subset DsrP7DragonKingAi reads. Every spot turns with the way he faces as an Edge cast begins,
 // which follows; the steps right after a cast follow in LivePlanUpdateMessage.

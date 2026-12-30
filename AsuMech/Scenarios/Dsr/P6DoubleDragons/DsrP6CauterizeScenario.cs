@@ -17,6 +17,7 @@ public sealed class DsrP6CauterizeScenario : IMultiplayerReplayable
     public IReadOnlyList<IScenarioAi> AiStrats => dragons.AiStrats;
     public float BgmSecondsAtStart => dragons.BgmSecondsAtStart;
     public object SettingsOverrides => dragons.SettingsOverrides;
+    public void DrawSettings() => dragons.DrawSettings();
 
     public void Run(SimWorld world, int? selectedAi) => dragons.Run(world, selectedAi);
     public void Tick(float delta, float elapsed) => dragons.Tick(delta, elapsed);

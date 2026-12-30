@@ -78,7 +78,8 @@ public class DsrReplayStateTests
     private static DsrP6DoubleDragonsState? DoubleDragons(DsrP6DoubleDragonsState s, PartyRole vow, PartyRole[]? stacks)
         => DsrP6DoubleDragonsState.FromNetworkReplay(s.NidhoggTethers.ToArray(), s.Glow, vow, s.WingsNorth, s.PlumesNear, s.NidhoggDivesEast,
             s.Spreads.ToArray(), stacks, s.HraesvelgrLane, s.SecondSetCorner.X, s.SecondSetCorner.Z, s.HotWing, s.SecondNidhoggTethers.ToArray(),
-            s.SecondGlow, s.SecondWingsNorth, s.SecondPlumesNear, s.SecondHotWing, s.NidhoggCauterizesWest);
+            s.SecondGlow, s.SecondWingsNorth, s.SecondPlumesNear, s.SecondHotWing, s.NidhoggCauterizesWest,
+            s.ChosenAkhMornRoute, s.ChosenSecondWyrmsbreath);
 
     private static readonly int[] NoSlots = Enumerable.Repeat(-1, 8).ToArray();
 

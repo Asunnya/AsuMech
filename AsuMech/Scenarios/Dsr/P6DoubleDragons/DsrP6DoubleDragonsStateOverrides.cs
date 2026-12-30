@@ -28,4 +28,7 @@ public sealed class DsrP6DoubleDragonsStateOverrides
     public bool? SecondPlumesNear { get; set; }
     public bool? SecondHotWing { get; set; }
     public bool? NidhoggCauterizesWest { get; set; }
+    // The KR strat's two options; every other strat ignores them.
+    public KrAkhMornRoute AkhMornRoute { get; set; }
+    public KrSecondWyrmsbreath SecondWyrmsbreathSpots { get; set; }
 }

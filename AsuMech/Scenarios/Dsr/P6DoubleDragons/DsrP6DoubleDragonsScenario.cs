@@ -27,6 +27,7 @@ public sealed class DsrP6DoubleDragonsScenario : IMultiplayerReplayable
     internal DsrP6DoubleDragonsScenario(bool secondHalf)
     {
         this.secondHalf = secondHalf;
+        settingsWindow = new DsrP6DoubleDragonsSettingsWindow(secondHalf);
         // Read by a peer too, which never runs Run.
         startsAt = secondHalf ? SecondHalfStart : 0f;
     }
@@ -37,16 +38,18 @@ public sealed class DsrP6DoubleDragonsScenario : IMultiplayerReplayable
     public bool SupportsMultiplayer => true;
 
     // Only Wroth Flames gets marked, so the second half has nothing to mark.
-    public IReadOnlyList<IScenarioAi> AiStrats => secondHalf ? [NaPf, Lpdu, Oce] : [NaPf, NaPfAutomarkers, Lpdu, Oce, LpduAutomarkers];
+    public IReadOnlyList<IScenarioAi> AiStrats => secondHalf ? [NaPf, Lpdu, Oce, Kr] : [NaPf, NaPfAutomarkers, Lpdu, Oce, LpduAutomarkers, Kr];
 
     private static DsrP6DoubleDragonsAi NaPf => new(DsrP6DoubleDragonsAi.Layout.NaPf);
     private static DsrP6DoubleDragonsAi NaPfAutomarkers => new(DsrP6DoubleDragonsAi.Layout.NaPf, automarkers: true);
     private static DsrP6DoubleDragonsAi Lpdu => new(DsrP6DoubleDragonsAi.Layout.Lpdu);
     private static DsrP6DoubleDragonsAi LpduAutomarkers => new(DsrP6DoubleDragonsAi.Layout.Lpdu, automarkers: true);
     private static DsrP6DoubleDragonsAi Oce => new(DsrP6DoubleDragonsAi.Layout.Oce);
+    private static DsrP6DoubleDragonsAi Kr => new(DsrP6DoubleDragonsAi.Layout.Kr);
 
-    private readonly DsrP6DoubleDragonsStateOverrides overrides = new();
-    public object SettingsOverrides => overrides;
+    private readonly DsrP6DoubleDragonsSettingsWindow settingsWindow;
+    public object SettingsOverrides => settingsWindow.Overrides;
+    public void DrawSettings() => settingsWindow.Draw();
 
     public const float TethersOut = 14.65f;
     public const float BreathsLand = 21.83f;
@@ -189,7 +192,7 @@ public sealed class DsrP6DoubleDragonsScenario : IMultiplayerReplayable
         waymarks = DsrWaymarks.Of(AiStrats, selectedAi);
         party = world.Party;
         damage = new DamageSolver(party);
-        state = new DsrP6DoubleDragonsState(world.Rng, overrides);
+        state = new DsrP6DoubleDragonsState(world.Rng, settingsWindow.Overrides);
         breathTethers.Clear();
         foreach (var set in orbSets) set.Clear();
         hotWingCasters.Clear();
@@ -200,8 +203,13 @@ public sealed class DsrP6DoubleDragonsScenario : IMultiplayerReplayable
         hpLink = null;
         vowHolder = null;
 
+        var secondVowHolder = PartyRole.OffTank;
         if (selectedAi is { } idx && idx < AiStrats.Count)
-            ((IScenarioAi<DsrP6DoubleDragonsState>)AiStrats[idx]).Run(state, world);
+        {
+            var strat = (DsrP6DoubleDragonsAi)AiStrats[idx];
+            secondVowHolder = strat.VowHolderAfterWrothFlames;
+            strat.Run(state, world);
+        }
 
         world.Events.Add(0f, () => world.EnforceArenaBoundary(new SquareArena(Geometry.ArenaHalfWidth), "Touched the arena wall"));
         world.Events.Add(0f, () => world.PlaceWaymarks(waymarks.Arena));
@@ -296,7 +304,7 @@ public sealed class DsrP6DoubleDragonsScenario : IMultiplayerReplayable
         world.Events.Add(RevengeOfTheHorde, () => { CastSelf(nidhogg, ActionId.DragonsRevengeOfTheHorde, 24.7f); CastSelf(hraesvelgr, ActionId.DragonsRevengeOfTheHorde, 24.7f); });
         world.Events.Add(SecondHalfEnd, DespawnAll);
 
-        if (secondHalf) StartAtTheSecondAkhAfah();
+        if (secondHalf) StartAtTheSecondAkhAfah(secondVowHolder);
         else EndAfterWrothFlames();
     }
 
@@ -308,8 +316,8 @@ public sealed class DsrP6DoubleDragonsScenario : IMultiplayerReplayable
 
     private static float StartOfTheSecondHalf(SimWorld world) => world.Continued ? ContinuedHalfStart : SecondHalfStart;
 
-    // The Vow sits on the off tank as the second half opens; the main tank and the first holder are atoned.
-    private void StartAtTheSecondAkhAfah()
+    // The Vow sits on one tank as the second half opens; the other tank and the first holder are atoned.
+    private void StartAtTheSecondAkhAfah(PartyRole secondVowHolder)
     {
         startsAt = StartOfTheSecondHalf(world);
         world.Events.KeepWindow(startsAt, SecondHalfEnd);
@@ -323,12 +331,12 @@ public sealed class DsrP6DoubleDragonsScenario : IMultiplayerReplayable
             SpawnDragons();
             nidhogg?.SetTargetable(true);
             hraesvelgr?.SetTargetable(true);
-            if (party.Get(PartyRole.OffTank) is { } offTank)
+            if (party.Get(secondVowHolder) is { } holder)
             {
-                offTank.AddStatus(StatusId.MortalVow, VowPasses[2] - startsAt + 0.2f);
-                vowHolder = offTank;
+                holder.AddStatus(StatusId.MortalVow, VowPasses[2] - startsAt + 0.2f);
+                vowHolder = holder;
             }
-            party.Get(PartyRole.MainTank)?.AddStatus(StatusId.MortalAtonement, VowPasses[1] + MortalAtonementSeconds - startsAt);
+            party.Get(secondVowHolder == PartyRole.OffTank ? PartyRole.MainTank : PartyRole.OffTank)?.AddStatus(StatusId.MortalAtonement, VowPasses[1] + MortalAtonementSeconds - startsAt);
             party.Get(state.VowTarget)?.AddStatus(StatusId.MortalAtonement, VowPasses[0] + MortalAtonementSeconds - startsAt);
         });
     }
@@ -958,7 +966,8 @@ public sealed class DsrP6DoubleDragonsScenario : IMultiplayerReplayable
         => state is { } s
             ? new DsrP6DoubleDragonsAiReplayStateMessage(s.NidhoggTethers.ToArray(), s.Glow, s.VowTarget, s.WingsNorth, s.PlumesNear, s.NidhoggDivesEast,
                 s.Spreads.ToArray(), s.Stacks.ToArray(), s.HraesvelgrLane, s.SecondSetCorner.X, s.SecondSetCorner.Z, s.HotWing,
-                s.SecondNidhoggTethers.ToArray(), s.SecondGlow, s.SecondWingsNorth, s.SecondPlumesNear, s.SecondHotWing, s.NidhoggCauterizesWest)
+                s.SecondNidhoggTethers.ToArray(), s.SecondGlow, s.SecondWingsNorth, s.SecondPlumesNear, s.SecondHotWing, s.NidhoggCauterizesWest,
+                s.ChosenAkhMornRoute, s.ChosenSecondWyrmsbreath)
             : null;
 
     public byte[]? BuildSpawnTemplate(uint baseId, uint nameId, uint maxHp) => DsrNpcSpawn.Build(baseId, nameId, maxHp);
@@ -968,7 +977,8 @@ public sealed class DsrP6DoubleDragonsScenario : IMultiplayerReplayable
         if (message is not DsrP6DoubleDragonsAiReplayStateMessage msg || aiIndex < 0 || aiIndex >= AiStrats.Count) return null;
         if (DsrP6DoubleDragonsState.FromNetworkReplay(msg.NidhoggTethers, msg.Glow, msg.VowTarget, msg.WingsNorth, msg.PlumesNear, msg.NidhoggDivesEast,
                 msg.Spreads, msg.Stacks, msg.HraesvelgrLane, msg.SecondSetCornerX, msg.SecondSetCornerZ, msg.HotWing, msg.SecondNidhoggTethers,
-                msg.SecondGlow, msg.SecondWingsNorth, msg.SecondPlumesNear, msg.SecondHotWing, msg.NidhoggCauterizesWest) is not { } shadowState) return null;
+                msg.SecondGlow, msg.SecondWingsNorth, msg.SecondPlumesNear, msg.SecondHotWing, msg.NidhoggCauterizesWest,
+                msg.AkhMornRoute, msg.SecondWyrmsbreath) is not { } shadowState) return null;
         ((IScenarioAi<DsrP6DoubleDragonsState>)AiStrats[aiIndex]).Run(shadowState, replayWorld);
         if (secondHalf) replayWorld.Events.KeepWindow(StartOfTheSecondHalf(replayWorld), SecondHalfEnd);
         else replayWorld.Events.KeepWindow(0f, FirstHalfEnd);

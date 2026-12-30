@@ -13,17 +13,29 @@ namespace AsuMech.Scenarios.Dsr.P6DoubleDragons;
 
 public sealed class DsrP6DoubleDragonsAi(DsrP6DoubleDragonsAi.Layout layout = DsrP6DoubleDragonsAi.Layout.NaPf, bool automarkers = false) : IScenarioAi<DsrP6DoubleDragonsState>, IDsrStrat
 {
-    public enum Layout { NaPf, Lpdu, Oce }
+    public enum Layout { NaPf, Lpdu, Oce, Kr }
 
     public string Name => LayoutName + (automarkers ? " (automarkers)" : "");
     private string LayoutName => layout switch
     {
         Layout.NaPf => "NA PF (Light vs Dark)",
         Layout.Lpdu => "LPDU (Light vs Dark)",
+        Layout.Kr => "KR · 09STOP",
         _ => "OCE (MUR)",
     };
 
-    public DsrWaymarks Waymarks => layout switch { Layout.Oce => DsrWaymarks.Oce, Layout.Lpdu => DsrWaymarks.Lpdu, _ => DsrWaymarks.Naur };
+    public DsrWaymarks Waymarks => layout switch { Layout.Oce => DsrWaymarks.Oce, Layout.Lpdu => DsrWaymarks.Lpdu, Layout.Kr => DsrWaymarks.Kr, _ => DsrWaymarks.Naur };
+
+    private bool Kr => layout == Layout.Kr;
+    public PartyRole VowHolderAfterWrothFlames => Kr ? MainTank : OffTank;
+    private PartyRole FirstVowTaker => Kr ? OffTank : MainTank;
+    private Vector2 FirstVowPassSpot => Kr ? new(NumberMark * SafeDiveSide, NumberMark * SafeWingSide) : Vector2.Zero;
+    private Vector2 FirstVowRestSpot => Kr ? Vector2.Zero : new(0f, 9f);
+    private Vector2 SecondVowPassSpot => Kr ? new(0f, 3f * AkhMornTravel.Z) : new(2f, -6f);
+    private Vector2 SecondVowRestSpot => Kr ? new(0f, 12f * AkhMornTravel.Z) : new(-2f, 6f);
+    private Vector2 ThirdVowPassSpot => Kr ? SecondWingsPartySpot : Vector2.Zero;
+    private Vector2 ThirdVowRestSpot => Kr ? Vector2.Zero : new(0f, 9f);
+    private Vector2 LastVowRestSpot => Kr ? new(0f, 6f) : new(0f, -5f);
 
     private static readonly PartyRole[] GroupOne = [MainTank, RegenHealer, MeleeDpsA, PhysRangedDps];
     private static readonly PartyRole[] GroupTwo = [OffTank, ShieldHealer, MeleeDpsB, CasterDps];
@@ -31,6 +43,11 @@ public sealed class DsrP6DoubleDragonsAi(DsrP6DoubleDragonsAi.Layout layout = Ds
     private static readonly Vector2 FrontPairSpot = new(0f, 7.7f);
     private static readonly Vector2 WestPairSpot = new(-5.5f, 18.3f);
     private static readonly Vector2 EastPairSpot = new(5f, 18.3f);
+    private static readonly float[] KrPairColumnZ = [8.8f, 14.2f, 19.4f];
+    private static readonly PartyRole[] KrLineTopToBottom = [MeleeDpsA, MeleeDpsB, PhysRangedDps, CasterDps, RegenHealer, ShieldHealer];
+    private static readonly PartyRole[] KrSouthOutsideFirst = [MeleeDpsA, MeleeDpsB, CasterDps, PhysRangedDps, RegenHealer, ShieldHealer];
+    private static readonly Vector2[] KrSouthEdgeSpots = [new(14.4f, 12f), new(10.6f, 15.8f), new(4.6f, 18.3f)];
+    private const float NumberMark = 14.2f;
     private const float PairOffset = 0.4f;
     private static readonly Vector2 MainTankCornerSpot = new(-12.5f, -14.5f);
     private static readonly Vector2 OffTankCornerSpot = new(12.5f, -14.5f);
@@ -84,7 +101,7 @@ public sealed class DsrP6DoubleDragonsAi(DsrP6DoubleDragonsAi.Layout layout = Ds
         ai.Move(DsrP6DoubleDragonsScenario.AkhAfahLands + 0.6f, () => AiMove.Create(Cluster(Vector2.Zero, Enum.GetValues<PartyRole>())).NaturalOrder(), jitter: 0f);
         ai.Move(DsrP6DoubleDragonsScenario.HallowedWingsCast + 0.4f, () => AiMove.Create(Cluster(new Vector2(0f, 6f * SafeWingSide), Enum.GetValues<PartyRole>())).NaturalOrder(), jitter: 0f);
         ai.Move(DsrP6DoubleDragonsScenario.NidhoggCauterizeCast + 0.3f, () => AiMove.Create(HallowedWingsSpots()).NaturalOrder(), jitter: 0f, sprint: true);
-        ai.Move(DsrP6DoubleDragonsScenario.HallowedWingsLands + 0.8f, () => AiMove.Create(VowHolderMeetsTank(state.VowTarget, MainTank, new Vector2(0f, 0f), new Vector2(0f, 9f))).NaturalOrder(), jitter: 0f);
+        ai.Move(DsrP6DoubleDragonsScenario.HallowedWingsLands + 0.8f, () => AiMove.Create(VowHolderMeetsTank(state.VowTarget, FirstVowTaker, FirstVowPassSpot, FirstVowRestSpot)).NaturalOrder(), jitter: 0f);
         ai.Move(DsrP6DoubleDragonsScenario.VowPasses[0] + 0.4f, () => AiMove.Create(Cluster(Vector2.Zero, Enum.GetValues<PartyRole>())).NaturalOrder(), jitter: 0f);
         ai.Move(DsrP6DoubleDragonsScenario.HraesvelgrCauterizeCast + 0.25f, () => AiMove.Create(Cluster(AkhMornPath()[0], Enum.GetValues<PartyRole>())).NaturalOrder(), jitter: 0f, sprint: true);
         for (var i = 0; i < DsrP6DoubleDragonsScenario.AkhMornHits.Length; i++)
@@ -93,40 +110,50 @@ public sealed class DsrP6DoubleDragonsAi(DsrP6DoubleDragonsAi.Layout layout = Ds
             ai.Move(DsrP6DoubleDragonsScenario.AkhMornHits[i] + 0.05f, () => AiMove.Create(Cluster(AkhMornPath()[next], Enum.GetValues<PartyRole>())).NaturalOrder(), jitter: 0f, sprint: true);
         }
         ai.Move(DsrP6DoubleDragonsScenario.FlameBlastCasts[2] + DsrP6DoubleDragonsScenario.FlameBlastDelay + 0.07f, () => AiMove.Create(LineUpForWrothFlames()).NaturalOrder(), jitter: 0f, sprint: true);
-        ai.Move(DsrP6DoubleDragonsScenario.FlamesResolve + 0.15f, () => AiMove.Create(VowHolderMeetsTank(MainTank, OffTank, new Vector2(2f, -6f), new Vector2(-2f, 6f))).NaturalOrder(), jitter: 0f, sprint: true);
+        ai.Move(DsrP6DoubleDragonsScenario.FlamesResolve + 0.15f, () => AiMove.Create(VowHolderMeetsTank(FirstVowTaker, VowHolderAfterWrothFlames, SecondVowPassSpot, SecondVowRestSpot)).NaturalOrder(), jitter: 0f, sprint: true);
         ai.Move(DsrP6DoubleDragonsScenario.VowPasses[1] + 0.4f, () => AiMove.Create(Cluster(Vector2.Zero, Enum.GetValues<PartyRole>())).NaturalOrder(), jitter: 0f);
 
         ai.Move(DsrP6DoubleDragonsScenario.SecondHalfStart + 0.3f, () => AiMove.Create(Cluster(Vector2.Zero, Enum.GetValues<PartyRole>())).NaturalOrder(), jitter: 0f);
         ai.Move(DsrP6DoubleDragonsScenario.SecondAkhAfahCast + 0.4f, () => AiMove.Create(LightPartiesNorthAndSouth()).NaturalOrder(), jitter: 0f);
         ai.Move(DsrP6DoubleDragonsScenario.SecondAkhAfahLands + 0.6f, () => AiMove.Create(Cluster(Vector2.Zero, Enum.GetValues<PartyRole>())).NaturalOrder(), jitter: 0f);
         ai.Move(DsrP6DoubleDragonsScenario.SecondHotWingCast + 0.35f, () => AiMove.Create(SecondHallowedWingsSpots()).NaturalOrder(), jitter: 0f, sprint: true);
-        ai.Move(DsrP6DoubleDragonsScenario.SecondHotWingLands + 0.6f, () => AiMove.Create(VowHolderMeetsTank(OffTank, ThirdVowHolder, Vector2.Zero, new Vector2(0f, 9f))).NaturalOrder(), jitter: 0f, sprint: true);
+        ai.Move(DsrP6DoubleDragonsScenario.SecondHotWingLands + 0.6f, () => AiMove.Create(VowHolderMeetsTank(VowHolderAfterWrothFlames, ThirdVowHolder, ThirdVowPassSpot, ThirdVowRestSpot)).NaturalOrder(), jitter: 0f, sprint: true);
         ai.Move(DsrP6DoubleDragonsScenario.VowPasses[2] + 0.4f, () => AiMove.Create(Cluster(new Vector2(0f, -3f), Enum.GetValues<PartyRole>())).NaturalOrder(), jitter: 0f);
-        ai.Move(DsrP6DoubleDragonsScenario.SecondTethersOut + 0.4f, () => AiMove.Create(layout switch { Layout.NaPf => StaticSecondWyrmsbreathSpots(), Layout.Oce => OceStaticSecondWyrmsbreathSpots(), _ => FiveNorthOneSouthSpots() }).NaturalOrder(), jitter: 0f, sprint: true);
+        ai.Move(DsrP6DoubleDragonsScenario.SecondTethersOut + 0.4f, () => AiMove.Create(layout switch { Layout.NaPf => StaticSecondWyrmsbreathSpots(), Layout.Oce => OceStaticSecondWyrmsbreathSpots(), Layout.Kr => KrSecondWyrmsbreathSpots(), _ => FiveNorthOneSouthSpots() }).NaturalOrder(), jitter: 0f, sprint: true);
         ai.Move(DsrP6DoubleDragonsScenario.SecondBreathsLand + 0.5f, () => AiMove.Create(WaitNorthForTheDives()).NaturalOrder(), jitter: 0f);
         ai.Move(DsrP6DoubleDragonsScenario.CauterizeCast + 0.1f, () => AiMove.Create(IntoTheOppositeElementsLane()).NaturalOrder(), jitter: 0f, sprint: true);
-        if (layout == Layout.Oce) world.Events.Add(DsrP6DoubleDragonsScenario.CauterizeLands - 1.5f, InvulnBothTanksForCauterize);
+        if (layout == Layout.Oce || Kr) world.Events.Add(DsrP6DoubleDragonsScenario.CauterizeLands - 1.5f, InvulnBothTanksForCauterize);
         ai.Move(DsrP6DoubleDragonsScenario.CauterizeLands + 0.4f, () => AiMove.Create(Cluster(NorthWallSpot, Enum.GetValues<PartyRole>())).NaturalOrder(), jitter: 0f, sprint: true);
-        ai.Move(DsrP6DoubleDragonsScenario.RevengeOfTheHorde - 0.6f, () => AiMove.Create(VowHolderMeetsTank(ThirdVowHolder, LastVowTaker, new Vector2(0f, -18f), new Vector2(0f, -5f))).NaturalOrder(), jitter: 0f);
-        ai.Move(DsrP6DoubleDragonsScenario.VowPasses[3] + 0.4f, () => AiMove.Create(Cluster(new Vector2(0f, -5f), Enum.GetValues<PartyRole>())).NaturalOrder(), jitter: 0f);
+        ai.Move(DsrP6DoubleDragonsScenario.RevengeOfTheHorde - 0.6f, () => AiMove.Create(VowHolderMeetsTank(ThirdVowHolder, LastVowTaker, new Vector2(0f, -18f), LastVowRestSpot)).NaturalOrder(), jitter: 0f);
+        ai.Move(DsrP6DoubleDragonsScenario.VowPasses[3] + 0.4f, () => AiMove.Create(Cluster(LastVowRestSpot, Enum.GetValues<PartyRole>())).NaturalOrder(), jitter: 0f);
 
         if (!automarkers) return;
         ai.Automarker(72.1f, WrothFlamesMarkers);
         ai.Automarker(93.4f, () => new Dictionary<PartyRole, Sign>());
     }
 
-    private PartyRole LastVowTaker => layout == Layout.Oce ? PhysRangedDps : CasterDps;
+    private PartyRole LastVowTaker => layout switch
+    {
+        Layout.Oce => PhysRangedDps,
+        Layout.Kr => ThirdVowHolder == PhysRangedDps ? CasterDps : PhysRangedDps,
+        _ => CasterDps,
+    };
 
-    private PartyRole ThirdVowHolder => state.VowTarget == MeleeDpsA ? MeleeDpsB : MeleeDpsA;
+    private PartyRole ThirdVowHolder => Kr ? RangedFreeForTheVow : state.VowTarget == MeleeDpsA ? MeleeDpsB : MeleeDpsA;
+
+    private PartyRole RangedFreeForTheVow => state.VowTarget == PhysRangedDps ? CasterDps : PhysRangedDps;
+
+    private float SecondWingsZ => (state.SecondWingsNorth ? 1f : -1f) * (state.SecondHotWing ? HotWingStripZ : HotTailLineZ);
+
+    private Vector2 SecondWingsPartySpot => new(state.SecondPlumesNear ? -18f : 19f, SecondWingsZ);
 
     private Vector2?[] SecondHallowedWingsSpots()
     {
-        var sz = state.SecondWingsNorth ? 1f : -1f;
-        var z = sz * (state.SecondHotWing ? HotWingStripZ : HotTailLineZ);
-        var (wallTank, middleTank, party) = state.SecondPlumesNear ? (19.5f, 1.8f, -18f) : (-19.5f, 0.5f, 19f);
-        var spots = Cluster(new Vector2(party, z), [RegenHealer, ShieldHealer, MeleeDpsA, MeleeDpsB, PhysRangedDps, CasterDps]);
-        spots[(int)MainTank] = new Vector2(wallTank, z);
-        spots[(int)OffTank] = new Vector2(middleTank, z);
+        var z = SecondWingsZ;
+        var (wallTank, middleTank) = state.SecondPlumesNear ? (19.5f, 1.8f) : (-19.5f, 0.5f);
+        var spots = Cluster(SecondWingsPartySpot, [RegenHealer, ShieldHealer, MeleeDpsA, MeleeDpsB, PhysRangedDps, CasterDps]);
+        spots[(int)MainTank] = new Vector2(Kr ? middleTank : wallTank, z);
+        spots[(int)OffTank] = new Vector2(Kr ? wallTank : middleTank, z);
         return spots;
     }
 
@@ -172,6 +199,36 @@ public sealed class DsrP6DoubleDragonsAi(DsrP6DoubleDragonsAi.Layout layout = Ds
         (spots[(int)RegenHealer], spots[(int)ShieldHealer]) = (spots[(int)ShieldHealer], spots[(int)RegenHealer]);
         (spots[(int)MeleeDpsA], spots[(int)MeleeDpsB]) = (spots[(int)MeleeDpsB], spots[(int)MeleeDpsA]);
         return spots;
+    }
+
+    private Vector2?[] KrSecondWyrmsbreathSpots() =>
+        state.ChosenSecondWyrmsbreath == KrSecondWyrmsbreath.SouthThreeAndThree ? SouthThreeAndThreeTanksNorth() : KrStaticSecondWyrmsbreathSpots();
+
+    private Vector2?[] KrStaticSecondWyrmsbreathSpots()
+    {
+        var spots = StaticSecondWyrmsbreathSpots();
+        (spots[(int)CasterDps], spots[(int)ShieldHealer]) = (spots[(int)ShieldHealer], spots[(int)CasterDps]);
+        (spots[(int)MeleeDpsA], spots[(int)MeleeDpsB]) = (spots[(int)MeleeDpsB], spots[(int)MeleeDpsA]);
+        spots[(int)OffTank] = SecondWyrmsbreathOffTankSpot;
+        if (state.SecondGlow == BreathGlow.Both) spots[(int)MainTank] = SecondWyrmsbreathOffTankSpot + new Vector2(-0.8f, -0.6f);
+        return spots;
+    }
+
+    private Vector2?[] SouthThreeAndThreeTanksNorth()
+    {
+        var spots = new Vector2?[8];
+        var east = KrSouthOutsideFirst.Where(state.SecondNidhoggTethers.Contains).ToArray();
+        var west = KrSouthOutsideFirst.Except(east).ToArray();
+        for (var i = 0; i < east.Length; i++) spots[(int)east[i]] = KrSouthEdgeSpots[i];
+        for (var i = 0; i < west.Length; i++) spots[(int)west[i]] = KrSouthEdgeSpots[i] with { X = -KrSouthEdgeSpots[i].X };
+        TanksNorthOffTankFixed(spots, state.SecondGlow);
+        return spots;
+    }
+
+    private static void TanksNorthOffTankFixed(Vector2?[] spots, BreathGlow glow)
+    {
+        spots[(int)OffTank] = OffTankCornerSpot;
+        spots[(int)MainTank] = glow == BreathGlow.Both ? OffTankCornerSpot + new Vector2(-0.8f, 0.6f) : MainTankCornerSpot;
     }
 
     private void InvulnBothTanksForCauterize()
@@ -239,6 +296,11 @@ public sealed class DsrP6DoubleDragonsAi(DsrP6DoubleDragonsAi.Layout layout = Ds
         var spots = new Vector2?[8];
         spots[(int)MainTank] = new Vector2(-2f, -3f);
         spots[(int)OffTank] = new Vector2(2f, -3f);
+        if (Kr)
+        {
+            for (var i = 0; i < KrLineTopToBottom.Length; i++) spots[(int)KrLineTopToBottom[i]] = new Vector2(0f, 2.2f + 2.3f * i);
+            return spots;
+        }
         Place(spots, new Vector2(0f, 5f), MeleeDpsA, MeleeDpsB);
         if (layout != Layout.Lpdu)
         {
@@ -253,8 +315,25 @@ public sealed class DsrP6DoubleDragonsAi(DsrP6DoubleDragonsAi.Layout layout = Ds
         return spots;
     }
 
+    private Vector2?[] PairsInAColumnTanksNorth()
+    {
+        bool Fire(PartyRole role) => state.NidhoggTethers.Contains(role);
+        var flexes = KrLineTopToBottom.Where(r => r is not (MeleeDpsA or ShieldHealer)).ToList();
+        var top = flexes.First(r => Fire(r) != Fire(MeleeDpsA));
+        var bottom = flexes.Last(r => r != top && Fire(r) != Fire(ShieldHealer));
+        var middle = flexes.Where(r => r != top && r != bottom).ToArray();
+        PartyRole[][] pairs = [[MeleeDpsA, top], middle, [ShieldHealer, bottom]];
+        var spots = new Vector2?[8];
+        for (var i = 0; i < pairs.Length; i++)
+            foreach (var role in pairs[i])
+                spots[(int)role] = new Vector2(StandAwayFromYourDragon(role), KrPairColumnZ[i]);
+        TanksNorthOffTankFixed(spots, state.Glow);
+        return spots;
+    }
+
     private Vector2?[] PairUpWithOppositeTethers()
     {
+        if (Kr) return PairsInAColumnTanksNorth();
         var anchors = layout switch
         {
             Layout.NaPf => new[] { MeleeDpsA, RegenHealer, ShieldHealer },
@@ -337,19 +416,67 @@ public sealed class DsrP6DoubleDragonsAi(DsrP6DoubleDragonsAi.Layout layout = Ds
         return spots;
     }
 
-    private (int X, int Z) StartCorner() => (HraesvelgrDivesThroughNidhogg ? 1 : -1, -state.SecondSetCorner.Z);
+    private bool CrossRoute => Kr && state.ChosenAkhMornRoute == KrAkhMornRoute.Cross;
+
+    private (int X, int Z) AkhMornTravel => CrossRoute ? state.SecondSetCorner : (-StartCorner().X, -StartCorner().Z);
+
+    private List<Vector2> DiagonalRoute()
+    {
+        var (cx, cz) = StartCorner();
+        Vector2 At(float x, float z) => new(cx * x, cz * z);
+        return [At(19.3f, 19f), At(11.5f, 19f), At(11.5f, 19f), At(3.2f, 17f), Vector2.Zero];
+    }
+
+    private List<Vector2> CrossingRoute()
+    {
+        var (tx, tz) = state.ThirdSetCorner;
+        var start = state.HraesvelgrLane == 0 ? new Vector2(20f * tx, 0f) : new Vector2(-2f * state.HraesvelgrLane, 20f * tz);
+        var besideTheFirstOrbs = state.HraesvelgrLane == 0 ? new Vector2(20f * tx, 10.8f * tz) : new Vector2(10.8f * tx, 19.5f * tz);
+        return [start, besideTheFirstOrbs, new(10.8f * tx, 10.8f * tz), new(2.5f * tx, 2.5f * tz), Vector2.Zero];
+    }
+
+    private (int X, int Z) StartCorner() => Kr && state.HraesvelgrLane == 0 ? state.ThirdSetCorner : (HraesvelgrDivesThroughNidhogg ? 1 : -1, -state.SecondSetCorner.Z);
 
     private bool HraesvelgrDivesThroughNidhogg => state.HraesvelgrLane < 0;
 
     private List<Vector2> AkhMornPath()
     {
+        if (Kr) return CrossRoute ? CrossingRoute() : DiagonalRoute();
         var (cx, cz) = StartCorner();
         Vector2 At(float x, float z) => new(cx * x, cz * z);
         return [At(19.5f, 14f), At(17f, 14f), At(11.5f, 14f), At(3f, 12.5f), Vector2.Zero];
     }
 
+    private Vector2?[] SpreadsLeftStacksRightOfTheTravel()
+    {
+        var spots = new Vector2?[8];
+        var z = state.HotWing ? 0f : HotTailLineZ * AkhMornTravel.Z;
+        foreach (var (role, sign) in WrothFlamesMarkers()) spots[(int)role] = new Vector2(-AkhMornTravel.Z * LineupXOf(sign), z);
+        return spots;
+    }
+
+    private Vector2?[] SpreadsInTheFarCornerStacksBehindThem()
+    {
+        var (sx, sz) = AkhMornTravel;
+        var spots = new Vector2?[8];
+        foreach (var (role, sign) in WrothFlamesMarkers())
+        {
+            var fromTheWall = sign switch
+            {
+                Sign.Attack1 or Sign.Attack2 => 20f,
+                Sign.Attack3 or Sign.Attack4 => 13.7f,
+                Sign.Bind1 or Sign.Bind2 => 7.2f,
+                _ => 0.5f,
+            };
+            var row = sign switch { Sign.Attack1 or Sign.Attack3 => 2.8f, Sign.Attack2 or Sign.Attack4 => -2.8f, _ => 0f };
+            spots[(int)role] = new Vector2(sx * fromTheWall, state.HotWing ? row : sz * (16f + row));
+        }
+        return spots;
+    }
+
     private Vector2?[] LineUpForWrothFlames()
     {
+        if (Kr) return CrossRoute ? SpreadsInTheFarCornerStacksBehindThem() : SpreadsLeftStacksRightOfTheTravel();
         var z = state.HotWing ? 0f : HotTailLineZ;
         var spots = new Vector2?[8];
         foreach (var (role, sign) in WrothFlamesMarkers()) spots[(int)role] = new Vector2(LineupXOf(sign), z);
@@ -360,8 +487,8 @@ public sealed class DsrP6DoubleDragonsAi(DsrP6DoubleDragonsAi.Layout layout = Ds
     {
         var markers = new Dictionary<PartyRole, Sign>();
         HandOut(LineupPriority.Where(state.Spreads.Contains), Sign.Attack1, Sign.Attack2, Sign.Attack3, Sign.Attack4);
-        HandOut(LineupPriority.Where(state.Stacks.Contains), Sign.Ignore1, Sign.Bind1);
-        HandOut(LineupPriority.Where(r => !state.Spreads.Contains(r) && !state.Stacks.Contains(r)), Sign.Ignore2, Sign.Bind2);
+        HandOut(LineupPriority.Where(state.Stacks.Contains), Kr ? [Sign.Bind1, Sign.Ignore1] : [Sign.Ignore1, Sign.Bind1]);
+        HandOut(LineupPriority.Where(r => !state.Spreads.Contains(r) && !state.Stacks.Contains(r)), Kr ? [Sign.Bind2, Sign.Ignore2] : [Sign.Ignore2, Sign.Bind2]);
         return markers;
 
         void HandOut(IEnumerable<PartyRole> roles, params Sign[] signs)
