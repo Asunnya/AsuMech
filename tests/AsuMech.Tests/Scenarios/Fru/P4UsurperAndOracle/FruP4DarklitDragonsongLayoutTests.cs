@@ -67,6 +67,7 @@ public class FruP4DarklitDragonsongLayoutTests
             ("JP · Mana", "JP"),
             ("EU · LPDU", "EU"),
             ("EU · LPDU · you take Somber Dance", "EU"),
+            ("KR · 09STOP", "KR"),
         }));
 
     // Both Dark Waters north: on the chained healer at the north-west tower and on the free healer.

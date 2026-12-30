@@ -34,13 +34,18 @@ public sealed class FruP1FatebreakerAi : IScenarioAi<FruP1FatebreakerState>
 
     public static FruP1FatebreakerAi Na() => new("NA · LesBin", "NA",
         new UtopianSky([PartyRole.MainTank, PartyRole.OffTank]).Run,
-        new TurnOfTheHeavens(TurnOfTheHeavens.SupportsNorthWithTetherSwaps).Run,
+        new TurnOfTheHeavens(TurnOfTheHeavens.SupportsNorthWithTetherSwaps, TurnOfTheHeavens.NearestAfterCyclonic).Run,
         new FallOfFaith(FallOfFaith.Layout.WestEast, FallOfFaith.FlexFillsTowersNorthToSouth).Run);
 
     public static FruP1FatebreakerAi EuLpdu() => new("EU · LPDU", "EU",
         new UtopianSky([PartyRole.RegenHealer, PartyRole.ShieldHealer]).Run,
-        new TurnOfTheHeavens(TurnOfTheHeavens.LightPartyOneNorthWithPrioritySwap).Run,
+        new TurnOfTheHeavens(TurnOfTheHeavens.LightPartyOneNorthWithPrioritySwap, TurnOfTheHeavens.NearestAfterCyclonic).Run,
         new FallOfFaith(FallOfFaith.Layout.NorthSouth, FallOfFaith.FlexLeavesALoneHomeTowerForTheBiggest).Run);
+
+    public static FruP1FatebreakerAi Kr() => new("KR · 09STOP", "KR",
+        new UtopianSky([PartyRole.RegenHealer, PartyRole.ShieldHealer]).Run,
+        new TurnOfTheHeavens(TurnOfTheHeavens.SupportsNorthWithTheTetherNearestTheMiddleCrossing, TurnOfTheHeavens.TanksAndRanged, gathersAtTheEndsFirst: true).Run,
+        new FallOfFaith(FallOfFaith.Layout.HealersOnTheEnds, FallOfFaith.FlexFillsTowersNorthToSouth).Run);
 
     public void Run(FruP1FatebreakerState state, SimWorld world)
     {
@@ -116,10 +121,17 @@ public sealed class FruP1FatebreakerAi : IScenarioAi<FruP1FatebreakerState>
         }
     }
 
-    internal sealed class TurnOfTheHeavens(Func<PartyRole, IReadOnlyList<PartyRole>, bool> stacksNorth)
+    internal sealed class TurnOfTheHeavens(Func<PartyRole, IReadOnlyList<PartyRole>, bool> stacksNorth, PartyRole[] northOfTheFirstStrike, bool gathersAtTheEndsFirst = false)
     {
-        private static readonly PartyRole[] NorthOfWestStrikeAfterCyclonic =
+        public static readonly PartyRole[] NearestAfterCyclonic =
             [PartyRole.MainTank, PartyRole.CasterDps, PartyRole.RegenHealer, PartyRole.PhysRangedDps];
+        public static readonly PartyRole[] TanksAndRanged =
+            [PartyRole.MainTank, PartyRole.OffTank, PartyRole.PhysRangedDps, PartyRole.CasterDps];
+        private static readonly PartyRole[] NorthToSouth =
+        [
+            PartyRole.RegenHealer, PartyRole.ShieldHealer, PartyRole.MainTank, PartyRole.OffTank,
+            PartyRole.MeleeDpsA, PartyRole.MeleeDpsB, PartyRole.PhysRangedDps, PartyRole.CasterDps,
+        ];
 
         private TurnOfTheHeavensRolls state = null!;
 
@@ -128,7 +140,8 @@ public sealed class FruP1FatebreakerAi : IScenarioAi<FruP1FatebreakerState>
             state = stateParam;
             var ai = new AiManager(world);
             DanceLeavingTheSafeLineAt(ai, afterUtopianSky ? SinboundAt + 0.06f : ImageCyclonicBaitAt - 10f);
-            ai.Move(58.31f, () => ByRole(role => OutsideBothStrikes(NorthOfWestStrikeAfterCyclonic.Contains(role))), sprint: true);
+            ai.Move(58.31f, () => ByRole(role => gathersAtTheEndsFirst ? AtTheEnd(northOfTheFirstStrike.Contains(role)) : OutsideBothStrikes(northOfTheFirstStrike.Contains(role))), sprint: true);
+            if (gathersAtTheEndsFirst) ai.Move(60.9f, () => ByRole(role => OutsideBothStrikes(northOfTheFirstStrike.Contains(role))));
             ai.Move(62.36f, () => ByRole(role => OutsideBothStrikes(StacksNorth(role))), arrivalTime: 66.36f);
             ai.Move(66.31f, () => ByRole(role => IntoTheNorthStrike(StacksNorth(role))), arrivalTime: 67.96f);
             ai.Move(70.71f, () => ByRole(role => SinsmokeStack(StacksNorth(role))), arrivalTime: 74.16f);
@@ -144,6 +157,8 @@ public sealed class FruP1FatebreakerAi : IScenarioAi<FruP1FatebreakerState>
         }
 
         private float SafeSide => state.SmallHalosWest ? -1f : 1f;
+
+        private static Vector3 AtTheEnd(bool north) => new(0, 0, north ? -11f : 11f);
 
         private Vector3 OutsideBothStrikes(bool north) => new(SafeSide * 7f, 0, north ? -13f : 13f);
 
@@ -169,6 +184,16 @@ public sealed class FruP1FatebreakerAi : IScenarioAi<FruP1FatebreakerState>
             return IsSupport(role);
         }
 
+        public static bool SupportsNorthWithTheTetherNearestTheMiddleCrossing(PartyRole role, IReadOnlyList<PartyRole> tethered)
+        {
+            if (IsSupport(tethered[0]) != IsSupport(tethered[1])) return IsSupport(role);
+            var bothNorth = IsSupport(tethered[0]);
+            var tetheredNorthToSouth = tethered.OrderBy(r => Array.IndexOf(NorthToSouth, r));
+            var crossing = bothNorth ? tetheredNorthToSouth.Last() : tetheredNorthToSouth.First();
+            var tradingWith = bothNorth ? PartyRole.MeleeDpsA : PartyRole.MainTank;
+            return IsSupport(role) != (role == crossing || role == tradingWith);
+        }
+
         public static bool LightPartyOneNorthWithPrioritySwap(PartyRole role, IReadOnlyList<PartyRole> tethered)
         {
             var groupOne = InLightPartyOne(role);
@@ -191,7 +216,6 @@ public sealed class FruP1FatebreakerAi : IScenarioAi<FruP1FatebreakerState>
 
     internal sealed class FallOfFaith(FallOfFaith.Layout layout, Func<PartyRole, IReadOnlyList<int>, int?> flexSoakerTower)
     {
-        private static readonly PartyRole[] TowerAnchors = [PartyRole.RegenHealer, PartyRole.CasterDps, PartyRole.ShieldHealer];
         private static readonly PartyRole[] FlexFillOrder = [PartyRole.MeleeDpsA, PartyRole.MeleeDpsB, PartyRole.PhysRangedDps];
         private static readonly PartyRole[] FlexHomeTowers = [PartyRole.MeleeDpsA, PartyRole.PhysRangedDps, PartyRole.MeleeDpsB];
         private static readonly float[] TowerZ = [-9.18f, 0f, 9.18f];
@@ -247,7 +271,7 @@ public sealed class FruP1FatebreakerAi : IScenarioAi<FruP1FatebreakerState>
 
         private int? TowerOf(PartyRole role)
         {
-            var anchored = Array.IndexOf(TowerAnchors, role);
+            var anchored = Array.IndexOf(layout.TowerAnchors, role);
             if (anchored >= 0) return anchored;
             return IsTank(role) ? null : flexSoakerTower(role, state.TowerSoakers);
         }
@@ -290,6 +314,7 @@ public sealed class FruP1FatebreakerAi : IScenarioAi<FruP1FatebreakerState>
 
         public sealed record Layout(
             PartyRole[] CongaOrder,
+            PartyRole[] TowerAnchors,
             float CongaSpacing,
             float CongaAcross,
             Func<float, float, Vector3> Spot,
@@ -302,11 +327,22 @@ public sealed class FruP1FatebreakerAi : IScenarioAi<FruP1FatebreakerState>
                     PartyRole.PhysRangedDps, PartyRole.RegenHealer, PartyRole.MeleeDpsA, PartyRole.MainTank,
                     PartyRole.OffTank, PartyRole.MeleeDpsB, PartyRole.ShieldHealer, PartyRole.CasterDps,
                 ],
+                TowerAnchors: [PartyRole.RegenHealer, PartyRole.CasterDps, PartyRole.ShieldHealer],
                 CongaSpacing: 1.5f,
                 CongaAcross: 1.5f,
                 Spot: (along, across) => new(along, 0, across),
                 FireSpread: [[-0.8f, 0.8f], [0.8f, -0.8f]],
                 LightningSpread: [[-2.5f, 2f], [2f, -2.5f]]);
+
+            public static readonly Layout HealersOnTheEnds = WestEast with
+            {
+                CongaOrder =
+                [
+                    PartyRole.RegenHealer, PartyRole.MainTank, PartyRole.OffTank, PartyRole.MeleeDpsA,
+                    PartyRole.MeleeDpsB, PartyRole.PhysRangedDps, PartyRole.CasterDps, PartyRole.ShieldHealer,
+                ],
+                TowerAnchors = [PartyRole.RegenHealer, PartyRole.ShieldHealer, PartyRole.CasterDps],
+            };
 
             public static readonly Layout NorthSouth = new(
                 CongaOrder:
@@ -314,6 +350,7 @@ public sealed class FruP1FatebreakerAi : IScenarioAi<FruP1FatebreakerState>
                     PartyRole.RegenHealer, PartyRole.ShieldHealer, PartyRole.MainTank, PartyRole.OffTank,
                     PartyRole.MeleeDpsA, PartyRole.MeleeDpsB, PartyRole.PhysRangedDps, PartyRole.CasterDps,
                 ],
+                TowerAnchors: [PartyRole.RegenHealer, PartyRole.CasterDps, PartyRole.ShieldHealer],
                 CongaSpacing: 2f,
                 CongaAcross: -5f,
                 Spot: (along, across) => new(across, 0, along),

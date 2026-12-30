@@ -43,10 +43,10 @@ public class FruP3UltimateRelativityLpduPriorityTests
     }
 
     [Test]
-    public void LpduIsTheLastStratAndKeepsItsMenuName()
+    public void LpduKeepsItsPlaceAndMenuName()
     {
-        var last = new FruP3OracleOfDarknessScenario().AiStrats[^1];
-        Assert.That((last.Name, last.Group), Is.EqualTo(("EU · LPDU", "EU")));
+        var lpdu = new FruP3OracleOfDarknessScenario().AiStrats[EuLpdu];
+        Assert.That((lpdu.Name, lpdu.Group), Is.EqualTo(("EU · LPDU", "EU")));
     }
 
     private static int Clock(Vector3 p) => ((int)MathF.Round(MathF.Atan2(p.X, -p.Z) / (MathF.PI / 4)) % 8 + 8) % 8;

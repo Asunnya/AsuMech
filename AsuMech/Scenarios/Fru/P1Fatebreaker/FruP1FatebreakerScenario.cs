@@ -28,7 +28,7 @@ public sealed class FruP1FatebreakerScenario : ISectionedScenario, IMultiplayerR
     public IPhase Phase => FruZone.P1;
     public bool SupportsMultiplayer => true;
 
-    public IReadOnlyList<IScenarioAi> AiStrats { get; } = [FruP1FatebreakerAi.Na(), FruP1FatebreakerAi.EuLpdu()];
+    public IReadOnlyList<IScenarioAi> AiStrats { get; } = [FruP1FatebreakerAi.Na(), FruP1FatebreakerAi.EuLpdu(), FruP1FatebreakerAi.Kr()];
 
     public void DrawSettings() => settingsWindow.Draw();
     public bool HasPerPlayerSettings => Plays(P1Practice.TurnOfTheHeavens) || Plays(P1Practice.FallOfFaith);

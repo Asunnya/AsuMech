@@ -31,7 +31,7 @@ public sealed class FruP2UsurperOfFrostScenario : ISectionedScenario, IMultiplay
     public bool MirrorsHostStatuses => true;
 
     public IReadOnlyList<IScenarioAi> AiStrats { get; } =
-        [FruP2UsurperOfFrostAi.Na(), FruP2UsurperOfFrostAi.JpMana(), FruP2UsurperOfFrostAi.EuLpdu()];
+        [FruP2UsurperOfFrostAi.Na(), FruP2UsurperOfFrostAi.JpMana(), FruP2UsurperOfFrostAi.EuLpdu(), FruP2UsurperOfFrostAi.Kr()];
 
     public void DrawSettings() => settingsWindow.Draw();
     public bool HasPerPlayerSettings => Plays(P2Practice.LightRampant);

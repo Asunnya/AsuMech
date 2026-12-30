@@ -37,7 +37,7 @@ public class FruP4AkhMornTests
                     var west = PerRole.All.Count(r => p.Member(r)!.Position.X < -3f);
                     var east = PerRole.All.Count(r => p.Member(r)!.Position.X > 3f);
                     if (lightParties) Assert.That((west, east), Is.EqualTo((4, 4)));
-                    else Assert.That(west + east, Is.EqualTo(1));
+                    else Assert.That(PerRole.All.Count(r => p.Member(r)!.Position.Length() > 3f), Is.EqualTo(1), "one tank stands apart from the seven");
                 },
             });
             Assert.That(run.Passed, Is.True, run.ToString);

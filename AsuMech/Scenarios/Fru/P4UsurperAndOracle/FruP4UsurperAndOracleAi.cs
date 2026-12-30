@@ -5,7 +5,9 @@ using System.Numerics;
 using System.Runtime.CompilerServices;
 using AsuMech.Core.Game.Ai;
 using AsuMech.Core.Game.Party;
+using AsuMech.Core.Native.Interfaces;
 using AsuMech.Core.SimObjects;
+using AsuMech.Core.UserActions;
 using static AsuMech.Scenarios.Fru.FruConstants;
 using static AsuMech.Scenarios.Fru.P4UsurperAndOracle.FruP4CrystallizeTimeRoutes;
 using static AsuMech.Scenarios.Fru.P4UsurperAndOracle.FruP4UsurperAndOracleAi.DarklitDragonsong.Layout;
@@ -22,28 +24,34 @@ public sealed class FruP4UsurperAndOracleAi : IScenarioAi<FruP4UsurperAndOracleS
     public string Name { get; }
     public string Group { get; }
 
+    private readonly IScenarioAi<FruP4UsurperAndOracleState> materialization;
     private readonly IScenarioAi<DarklitDragonsongRolls> darklitDragonsong;
     private readonly IScenarioAi<CrystallizeTimeRolls> crystallizeTime;
 
-    private FruP4UsurperAndOracleAi(string name, string group, IScenarioAi<DarklitDragonsongRolls> darklitDragonsong, IScenarioAi<CrystallizeTimeRolls> crystallizeTime)
+    private FruP4UsurperAndOracleAi(string name, string group, IScenarioAi<DarklitDragonsongRolls> darklitDragonsong, IScenarioAi<CrystallizeTimeRolls> crystallizeTime,
+        IScenarioAi<FruP4UsurperAndOracleState>? materialization = null)
     {
         Name = name;
         Group = group;
         this.darklitDragonsong = darklitDragonsong;
         this.crystallizeTime = crystallizeTime;
+        this.materialization = materialization ?? new Materialization();
     }
 
     public static FruP4UsurperAndOracleAi Na(bool playerBaitsSomberDance) => new(playerBaitsSomberDance ? "NA · you take Somber Dance" : "NA", "NA",
         new DarklitDragonsong(DarklitDragonsong.Layout.Na, playerBaitsSomberDance), new CrystallizeTime());
 
-    public static FruP4UsurperAndOracleAi Jp() => new("JP · Mana", "JP", new DarklitDragonsongJp(), new CrystallizeTimeJp());
+    public static FruP4UsurperAndOracleAi Jp() => new("JP · Mana", "JP", new DarklitDragonsongJp(DarklitDragonsongJp.Layout.Mana), new CrystallizeTimeJp(CrystallizeTimeJp.Layout.Mana));
 
     public static FruP4UsurperAndOracleAi EuLpdu(bool playerBaitsSomberDance) => new(playerBaitsSomberDance ? "EU · LPDU · you take Somber Dance" : "EU · LPDU", "EU",
         new DarklitDragonsong(DarklitDragonsong.Layout.Lpdu, playerBaitsSomberDance), CrystallizeTime.Lpdu);
 
+    public static FruP4UsurperAndOracleAi Kr() => new("KR · 09STOP", "KR",
+        new DarklitDragonsongJp(DarklitDragonsongJp.Layout.SupportsWest), new CrystallizeTimeJp(CrystallizeTimeJp.Layout.PuddlesByMark), new MaterializationOnTheMarks());
+
     public void Run(FruP4UsurperAndOracleState state, SimWorld world)
     {
-        if (state.Plays(FruP4Practice.Materialization)) new Materialization().Run(state, world);
+        if (state.Plays(FruP4Practice.Materialization)) materialization.Run(state, world);
         if (state.DarklitDragonsong is { } darklitDragonsongRolls) darklitDragonsong.Run(darklitDragonsongRolls, world);
         if (state.CrystallizeTime is { } crystallizeTimeRolls) crystallizeTime.Run(crystallizeTimeRolls, world);
     }
@@ -62,6 +70,31 @@ public sealed class FruP4UsurperAndOracleAi : IScenarioAi<FruP4UsurperAndOracleS
 
     private static Vector3 OneTankAloneAndThePartyInTheMiddle(PartyRole role, PartyRole soloTank)
         => role == soloTank ? new Vector3(soloTank == PartyRole.MainTank ? -9.3f : 9.3f, 0, 0) : Vector3.Zero;
+
+    private static Vector3 MainTankSouthOrLightParties(PartyRole role, bool lightParties)
+        => lightParties ? LightPartiesWestAndEast(role) : role == PartyRole.MainTank ? new Vector3(0, 0, 6.5f) : Vector3.Zero;
+
+    public sealed class MaterializationOnTheMarks : IScenarioAi<FruP4UsurperAndOracleState>
+    {
+        private const float MarkOffset = 7.07f;
+
+        public string Name => "KR · 09STOP";
+        public string Group => "KR";
+
+        public void Run(FruP4UsurperAndOracleState state, SimWorld world)
+        {
+            var ai = new AiManager(world);
+            ai.Move(0.5f, () => ByRole(role => MainTankAloneAndTheRestAcross(role, state.UsurperNorth)), arrivalTime: TargetableAt);
+        }
+
+        public static Vector3 MainTankAloneAndTheRestAcross(PartyRole role, bool usurperNorth)
+            => (role == PartyRole.MainTank) == usurperNorth ? OnMark(-1, usurperNorth) : OnMark(1, usurperNorth);
+
+        private static Vector3 OnMark(int east, bool north) => new(east * MarkOffset, 0, north ? -MarkOffset : MarkOffset);
+
+        private static IAiMove ByRole(Func<PartyRole, Vector3> at)
+            => AiMove.Create(Enum.GetValues<PartyRole>().Select(role => (Vector2?)new Vector2(at(role).X, at(role).Z)).ToArray()).NaturalOrder();
+    }
 
     public sealed class Materialization(string name = "NA", string group = "NA") : IScenarioAi<FruP4UsurperAndOracleState>
     {
@@ -306,15 +339,13 @@ public sealed class FruP4UsurperAndOracleAi : IScenarioAi<FruP4UsurperAndOracleS
         }
     }
 
-    public sealed class DarklitDragonsongJp : IScenarioAi<DarklitDragonsongRolls>
+    public sealed class DarklitDragonsongJp(DarklitDragonsongJp.Layout layout) : IScenarioAi<DarklitDragonsongRolls>
     {
-        public string Name => "JP · Mana";
-        public string Group => "JP";
+        public string Name => layout.Name;
+        public string Group => layout.Group;
 
         private const float S = 1f / 2.358f;
         private const float IntercardMarkerRadius = 10f;
-
-        private static readonly PartyRole[] DpsWestToEast = [PartyRole.MeleeDpsA, PartyRole.MeleeDpsB, PartyRole.PhysRangedDps, PartyRole.CasterDps];
 
         private DarklitDragonsongRolls state = null!;
         private SimWorld world = null!;
@@ -326,33 +357,23 @@ public sealed class FruP4UsurperAndOracleAi : IScenarioAi<FruP4UsurperAndOracleS
         {
             state = stateParam;
             world = worldParam;
-            state.SomberTank ??= PartyRole.MainTank;
-            seats = SeatFreePlayersBetweenTheTowers();
+            state.SomberTank ??= layout.SomberTank;
+            seats = layout.Seats(state.LineupOrder);
             afterWaterSwap = SwapFreeWaterWithItsPartnerWhenWatersShareASide();
             var ai = new AiManager(world);
             ai.Move(19.46f, () => ByRole(StackBesideTheUsurper), arrivalTime: 24.06f);
             ai.Move(24.11f, () => ByRole(Middle), arrivalTime: 26.26f);
-            ai.Move(31.96f, () => ByRole(TankHealerNorthDpsSouthLineup), arrivalTime: 41.66f);
+            ai.Move(31.96f, () => ByRole(role => layout.Lineup(role)), arrivalTime: 41.66f);
             ai.Move(41.66f, () => ByRole(role => Formation(role, seats)), arrivalTime: 45.66f);
             ai.Move(45.66f, () => ByRole(role => Formation(role, afterWaterSwap)), arrivalTime: TowersAt);
             ai.Move(50.56f, () => ByRole(SpiritTakerSpread), arrivalTime: 53.06f);
             ai.Move(53.11f, () => ByRole(IntercardMarkerOnTheSafeHalf), arrivalTime: 57.46f);
             world.Events.Add(57.96f, BaitSomberDanceAwayFromOracle);
-            ai.Move(58.06f, () => ByRole(role => role == PartyRole.MainTank ? FromSim(0, baitEast ? 43 : -43) : null), arrivalTime: 61.26f);
-            ai.Move(59.86f, () => ByRole(role => role == PartyRole.MainTank ? null : AwayFromTheSecondHit(role)), arrivalTime: 61.26f);
-            ai.Move(62.46f, () => ByRole(role => role == PartyRole.MainTank ? JustPastOracleFromCenter() : null), jitter: 0f, arrivalTime: 64.46f);
-            ai.Move(67.61f, () => ByRole(role => AkhMornSpot(role, state.LightPartyAkhMorn)), arrivalTime: 75.16f);
+            ai.Move(58.06f, () => ByRole(role => role == layout.SomberTank ? FromSim(0, baitEast ? 43 : -43) : null), arrivalTime: 61.26f);
+            ai.Move(59.86f, () => ByRole(role => role == layout.SomberTank ? null : AwayFromTheSecondHit(role)), arrivalTime: 61.26f);
+            ai.Move(62.46f, () => ByRole(role => role == layout.SomberTank ? JustPastOracleFromCenter() : null), jitter: 0f, arrivalTime: 64.46f);
+            ai.Move(67.61f, () => ByRole(role => layout.AkhMorn(role, state.LightPartyAkhMorn)), arrivalTime: 75.16f);
             ai.Move(78.56f, () => ByRole(MornAfahStack), arrivalTime: 83.46f);
-        }
-
-        private PartyRole[] SeatFreePlayersBetweenTheTowers()
-        {
-            var chained = state.LineupOrder.Take(4).ToArray();
-            var free = state.LineupOrder.Skip(4).ToArray();
-            var freeDps = DpsWestToEast.Where(free.Contains).ToArray();
-            var freeHealer = free.First(r => r is PartyRole.RegenHealer or PartyRole.ShieldHealer);
-            var freeTank = free.First(r => r.IsTank());
-            return [.. chained, freeHealer, freeTank, freeDps[1], freeDps[0]];
         }
 
         private PartyRole[] SwapFreeWaterWithItsPartnerWhenWatersShareASide()
@@ -391,21 +412,7 @@ public sealed class FruP4UsurperAndOracleAi : IScenarioAi<FruP4UsurperAndOracleS
 
         private static Vector3? Middle(PartyRole role) => FromSim((int)role % 2 * 0.3f, (int)role * 0.08f);
 
-        private Vector3? StackBesideTheUsurper(PartyRole role) => SouthWestOrNorthEastOnHerSide() + Middle(role)!.Value;
-
-        private Vector3 SouthWestOrNorthEastOnHerSide() => state.UsurperNorth ? new(6.9f, 0, -6.9f) : new(-6.9f, 0, 6.9f);
-
-        private static Vector3? TankHealerNorthDpsSouthLineup(PartyRole role) => role switch
-        {
-            PartyRole.RegenHealer => new(-7.4f, 0, 0.6f),
-            PartyRole.ShieldHealer => new(-2.2f, 0, -1.4f),
-            PartyRole.MainTank => new(2.4f, 0, -1.4f),
-            PartyRole.OffTank => new(7f, 0, 0.6f),
-            PartyRole.MeleeDpsA => new(-7.4f, 0, 8.9f),
-            PartyRole.MeleeDpsB => new(-2.2f, 0, 12.2f),
-            PartyRole.PhysRangedDps => new(2.4f, 0, 12.2f),
-            _ => new(7f, 0, 8.9f),
-        };
+        private Vector3? StackBesideTheUsurper(PartyRole role) => layout.AkhRhaiStack(role, state.UsurperNorth) + Middle(role)!.Value;
 
         private static Vector3 Quadrant(int seat, float north, float east)
             => FromSim(seat % 4 < 2 ? north : -north, seat % 4 is 1 or 2 ? east : -east);
@@ -416,13 +423,7 @@ public sealed class FruP4UsurperAndOracleAi : IScenarioAi<FruP4UsurperAndOracleS
             return seat < 4 ? Quadrant(seat, 19, 5.2f) : Quadrant(seat, 5.9f, 8.2f);
         }
 
-        private Vector3? SpiritTakerSpread(PartyRole role)
-        {
-            var seat = Seat(role);
-            if (seat < 4) return Quadrant(seat, 19, 17.2f);
-            var west = seat is 4 or 7;
-            return FromSim(0, west ? ((int)role < 4 ? -38 : -19) : ((int)role < 4 ? 19 : 0));
-        }
+        private Vector3? SpiritTakerSpread(PartyRole role) => layout.SpiritTaker(role, Seat(role));
 
         private Vector3? IntercardMarkerOnTheSafeHalf(PartyRole role)
         {
@@ -438,6 +439,98 @@ public sealed class FruP4UsurperAndOracleAi : IScenarioAi<FruP4UsurperAndOracleS
 
         private static IAiMove ByRole(Func<PartyRole, Vector3?> at)
             => AiMove.Create(Enum.GetValues<PartyRole>().Select(role => at(role) is { } p ? new Vector2(p.X, p.Z) : (Vector2?)null).ToArray()).NaturalOrder();
+
+        public sealed record Layout(
+            string Name,
+            string Group,
+            PartyRole SomberTank,
+            Func<PartyRole, bool, Vector3> AkhRhaiStack,
+            Func<PartyRole, Vector3> Lineup,
+            Func<IReadOnlyList<PartyRole>, PartyRole[]> Seats,
+            Func<PartyRole, int, Vector3> SpiritTaker,
+            Func<PartyRole, bool, Vector3> AkhMorn)
+        {
+            private static readonly PartyRole[] DpsInOrder = [PartyRole.MeleeDpsA, PartyRole.MeleeDpsB, PartyRole.PhysRangedDps, PartyRole.CasterDps];
+
+            public static readonly Layout Mana = new("JP · Mana", "JP", PartyRole.MainTank,
+                SouthWestOrNorthEastOnHerSide,
+                TankHealerNorthDpsSouthLineup,
+                FreeSupportsNorthOfFreeDps,
+                TowersWideAndTheFreeAcrossTheMiddle,
+                (role, lightParties) => AkhMornSpot(role, lightParties));
+
+            public static readonly Layout SupportsWest = new("KR · 09STOP", "KR", PartyRole.OffTank,
+                MaterializationOnTheMarks.MainTankAloneAndTheRestAcross,
+                SupportsWestAndDpsEastSouthToNorth,
+                FreeSupportsWestOfFreeDps,
+                (_, seat) => StepOutOfTheTowerOrTheMiddle(seat),
+                MainTankSouthOrLightParties);
+
+            private static Vector3 SouthWestOrNorthEastOnHerSide(PartyRole role, bool usurperNorth) => usurperNorth ? new(6.9f, 0, -6.9f) : new(-6.9f, 0, 6.9f);
+
+            private static Vector3 TankHealerNorthDpsSouthLineup(PartyRole role) => role switch
+            {
+                PartyRole.RegenHealer => new(-7.4f, 0, 0.6f),
+                PartyRole.ShieldHealer => new(-2.2f, 0, -1.4f),
+                PartyRole.MainTank => new(2.4f, 0, -1.4f),
+                PartyRole.OffTank => new(7f, 0, 0.6f),
+                PartyRole.MeleeDpsA => new(-7.4f, 0, 8.9f),
+                PartyRole.MeleeDpsB => new(-2.2f, 0, 12.2f),
+                PartyRole.PhysRangedDps => new(2.4f, 0, 12.2f),
+                _ => new(7f, 0, 8.9f),
+            };
+
+            private static Vector3 SupportsWestAndDpsEastSouthToNorth(PartyRole role) => role switch
+            {
+                PartyRole.MainTank => new(-7f, 0, 5f),
+                PartyRole.OffTank => new(-7f, 0, 2f),
+                PartyRole.RegenHealer => new(-7f, 0, -1f),
+                PartyRole.ShieldHealer => new(-7f, 0, -4f),
+                PartyRole.MeleeDpsA => new(7f, 0, 5f),
+                PartyRole.MeleeDpsB => new(7f, 0, 2f),
+                PartyRole.PhysRangedDps => new(7f, 0, -1f),
+                _ => new(7f, 0, -4f),
+            };
+
+            private static PartyRole[] FreeSupportsNorthOfFreeDps(IReadOnlyList<PartyRole> lineup)
+            {
+                var (healer, tank, dps) = Free(lineup);
+                return [.. lineup.Take(4), healer, tank, dps[1], dps[0]];
+            }
+
+            private static PartyRole[] FreeSupportsWestOfFreeDps(IReadOnlyList<PartyRole> lineup)
+            {
+                var southWest = lineup.Skip(2).Take(2).OrderByDescending(r => r.IsTank()).ThenByDescending(r => Array.IndexOf(DpsInOrder, r)).First();
+                var southEast = lineup.Skip(2).Take(2).Single(r => r != southWest);
+                var (healer, tank, dps) = Free(lineup);
+                return [lineup[0], lineup[1], southEast, southWest, healer, dps[1], dps[0], tank];
+            }
+
+            private static (PartyRole Healer, PartyRole Tank, PartyRole[] Dps) Free(IReadOnlyList<PartyRole> lineup)
+            {
+                var free = lineup.Skip(4).ToArray();
+                return (free.First(r => r is PartyRole.RegenHealer or PartyRole.ShieldHealer), free.First(r => r.IsTank()), DpsInOrder.Where(free.Contains).ToArray());
+            }
+
+            private static Vector3 TowersWideAndTheFreeAcrossTheMiddle(PartyRole role, int seat)
+            {
+                if (seat < 4) return Quadrant(seat, 19, 17.2f);
+                var west = seat is 4 or 7;
+                return FromSim(0, west ? ((int)role < 4 ? -38 : -19) : ((int)role < 4 ? 19 : 0));
+            }
+
+            private static Vector3 StepOutOfTheTowerOrTheMiddle(int seat)
+            {
+                var (x, z) = seat switch
+                {
+                    0 or 1 => (4f, -6.9f),
+                    2 or 3 => (4f, 9.5f),
+                    4 or 5 => (7.8f, -2.7f),
+                    _ => (7.8f, 3.7f),
+                };
+                return new Vector3(seat % 4 is 1 or 2 ? x : -x, 0, z);
+            }
+        }
     }
 
     public sealed class CrystallizeTime(string name = "NA priority / 7-1 Akh Morn (MT solo)", string group = "NA", bool lpdu = false) : IScenarioAi<CrystallizeTimeRolls>
@@ -726,10 +819,10 @@ public sealed class FruP4UsurperAndOracleAi : IScenarioAi<FruP4UsurperAndOracleS
         }
     }
 
-    public sealed class CrystallizeTimeJp : IScenarioAi<CrystallizeTimeRolls>
+    public sealed class CrystallizeTimeJp(CrystallizeTimeJp.Layout layout) : IScenarioAi<CrystallizeTimeRolls>
     {
-        public string Name => "JP · Mana";
-        public string Group => "JP";
+        public string Name => layout.Name;
+        public string Group => layout.Group;
 
         private const float RunSpeed = 6f;
         private const float ReferenceScale = 10f / 23.74f;
@@ -738,11 +831,22 @@ public sealed class FruP4UsurperAndOracleAi : IScenarioAi<FruP4UsurperAndOracleS
         private const float ArrivalMargin = 0.25f;
         private const float SpiritTakerSpreadAt = 133.97f;
         private const float SpiritTakerLandsAt = 137.37f;
-        private const float MarkerRadius = 10f;
+        private const float AllHourglassDebuffsGone = 118.6f;
+        private const float OneSecondLeftOnReturn = StunAt - 1f;
+        private const float FirstPressEarliest = 1f;
+        private const float FirstPressLatest = 2f;
+        private const float GapBetweenPressesShortest = 0.3f;
+        private const float GapBetweenPressesLongest = 1f;
 
         private static readonly PartyRole[] WestToEast =
             [PartyRole.RegenHealer, PartyRole.MainTank, PartyRole.OffTank, PartyRole.MeleeDpsA,
              PartyRole.MeleeDpsB, PartyRole.PhysRangedDps, PartyRole.CasterDps, PartyRole.ShieldHealer];
+
+        private static readonly (Sign Sign, CrystallizeTimeAssignment Path)[] PuddlesClockwiseFromEast =
+        [
+            (Sign.Attack1, CrystallizeTimeAssignment.Darkness), (Sign.Attack2, CrystallizeTimeAssignment.Water),
+            (Sign.Attack3, CrystallizeTimeAssignment.Ice), (Sign.Attack4, CrystallizeTimeAssignment.Eruption),
+        ];
 
         private CrystallizeTimeRolls state = null!;
         private SimWorld world = null!;
@@ -765,6 +869,8 @@ public sealed class FruP4UsurperAndOracleAi : IScenarioAi<FruP4UsurperAndOracleS
             holdingFang.Clear();
             moveOrders.Clear();
             AssignSidesByPriority();
+            if (layout.BluesTakePuddlesByMark) BluesMarkThemselvesForAPuddle();
+            if (layout.ResistsTheFirstWing) EveryoneResistsTheFirstWing();
 
             world.Events.Add(104.57f, () => FollowRoute(state.SlowNorthwest ? PRE_HG_1_NW : PRE_HG_1_NE, arriveBy: 111.77f));
             world.Events.Add(112.37f, () => FollowRoute(state.SlowNorthwest ? POST_HG_1_NW : POST_HG_1_NE, arriveBy: 114.97f));
@@ -790,9 +896,9 @@ public sealed class FruP4UsurperAndOracleAi : IScenarioAi<FruP4UsurperAndOracleS
                 CrystallizeCorner.SE => POST_EXA_4_SE,
                 _ => POST_EXA_4_SW,
             }, arriveBy: 129.57f));
-            world.Events.Add(StopCleansingAt, () => MoveEveryBot(RewindSpot, arriveBy: 131.57f));
-            world.Events.Add(SpiritTakerSpreadAt, () => MoveEveryBot(SpiritTakerMarkerSpread, arriveBy: SpiritTakerLandsAt));
-            world.Events.Add(150.77f, () => MoveEveryBot(role => AkhMornSpot(role, state.LightPartyAkhMorn, soloTank: PartyRole.OffTank), arriveBy: 157.97f));
+            world.Events.Add(StopCleansingAt, () => MoveEveryBot(role => layout.Rewind(state, role), arriveBy: 131.57f));
+            world.Events.Add(SpiritTakerSpreadAt, () => MoveEveryBot(role => layout.SpiritTaker(state, role), arriveBy: SpiritTakerLandsAt));
+            world.Events.Add(150.77f, () => MoveEveryBot(role => layout.AkhMorn(role, state.LightPartyAkhMorn), arriveBy: 157.97f));
             world.Events.Add(161.47f, () => MoveEveryBot(MornAfahStack, arriveBy: 167.57f));
         }
 
@@ -821,6 +927,34 @@ public sealed class FruP4UsurperAndOracleAi : IScenarioAi<FruP4UsurperAndOracleS
                     CrystallizeDebuff.BlueDarkness => CrystallizeTimeAssignment.Darkness,
                     _ => CrystallizeTimeAssignment.Water,
                 };
+        }
+
+        private void BluesMarkThemselvesForAPuddle()
+        {
+            var reactions = new Rng(PressOrderSeed());
+            var pressedAfter = Between(reactions, FirstPressEarliest, FirstPressLatest);
+            var blues = reactions.Shuffle(Enum.GetValues<PartyRole>().Where(r => !IsRed(state.Debuff(r))).ToArray());
+            foreach (var (role, (sign, path)) in blues.Zip(PuddlesClockwiseFromEast))
+            {
+                world.Events.Add(DebuffsAt + pressedAfter, () =>
+                {
+                    if (world.Party.Get(role) is { } member && member.IsAlive() && world.Party.IsBotDriven(member))
+                        world.Party.Mark(sign, member);
+                });
+                world.Events.Add(AllHourglassDebuffsGone, () => assignments[role] = path);
+                pressedAfter += Between(reactions, GapBetweenPressesShortest, GapBetweenPressesLongest);
+            }
+            world.Events.Add(StopCleansingAt, world.Party.ClearMarks);
+        }
+
+        private int PressOrderSeed() => Enum.GetValues<PartyRole>().Aggregate((int)state.Corner * 2 + (state.SlowNorthwest ? 1 : 0), (seed, role) => seed * 7 + (int)state.Debuff(role));
+
+        private static float Between(Rng rng, float shortest, float longest) => shortest + rng.NextSingle() * (longest - shortest);
+
+        private void EveryoneResistsTheFirstWing()
+        {
+            var ai = new AiManager(world);
+            foreach (var role in Enum.GetValues<PartyRole>()) ai.UseAction(OneSecondLeftOnReturn, role, KnockbackImmunity.ActionId);
         }
 
         private bool IsWestOfPair(PartyRole role) => WestToEast.First(r => state.Debuff(r) == state.Debuff(role)) == role;
@@ -927,35 +1061,83 @@ public sealed class FruP4UsurperAndOracleAi : IScenarioAi<FruP4UsurperAndOracleS
                     bot.MoveTo(puddle, RunSpeed);
         }
 
-        private Vector3 RewindSpot(PartyRole role)
+        public sealed record Layout(
+            string Name,
+            string Group,
+            Func<CrystallizeTimeRolls, PartyRole, Vector3> Rewind,
+            Func<CrystallizeTimeRolls, PartyRole, Vector3> SpiritTaker,
+            Func<PartyRole, bool, Vector3> AkhMorn)
         {
-            var groupOne = role is PartyRole.MainTank or PartyRole.RegenHealer or PartyRole.MeleeDpsA or PartyRole.PhysRangedDps;
-            var tank = role.IsTank();
-            var leadEast = state.Corner is CrystallizeCorner.NW or CrystallizeCorner.SE ? groupOne : !groupOne;
-            var front = tank ? 22.7f : 20.5f;
-            var back = tank ? 18.2f : 15.4f;
-            var north = (state.North ? 1 : -1) * (leadEast ? back : front);
-            var east = (state.East ? 1 : -1) * (leadEast ? front : back);
-            return new Vector3(east * ReferenceScale, 0, -north * ReferenceScale);
-        }
+            private const float MarkerRadius = 10f;
 
-        private Vector3 SpiritTakerMarkerSpread(PartyRole role)
-        {
-            var relativeNorthOctant = role switch
+            public bool BluesTakePuddlesByMark { get; init; }
+            public bool ResistsTheFirstWing { get; init; }
+
+            public static readonly Layout Mana = new("JP · Mana", "JP",
+                StackInTheSafeCorner,
+                MarkersTurnedToTheCorner,
+                (role, lightParties) => AkhMornSpot(role, lightParties, soloTank: PartyRole.OffTank));
+
+            public static readonly Layout PuddlesByMark = new("KR · 09STOP", "KR",
+                TanksLeadTheSecondWing,
+                MarkersWithTheTanksStayingPut,
+                MainTankSouthOrLightParties) { BluesTakePuddlesByMark = true, ResistsTheFirstWing = true };
+
+            private static Vector3 StackInTheSafeCorner(CrystallizeTimeRolls state, PartyRole role)
             {
-                PartyRole.MainTank => -0.7f,
-                PartyRole.OffTank => 0.7f,
-                PartyRole.PhysRangedDps => -1f,
-                PartyRole.CasterDps => 1f,
-                PartyRole.RegenHealer => -2f,
-                PartyRole.ShieldHealer => 2f,
-                PartyRole.MeleeDpsA => -3f,
-                _ => 3f,
+                var groupOne = role is PartyRole.MainTank or PartyRole.RegenHealer or PartyRole.MeleeDpsA or PartyRole.PhysRangedDps;
+                var tank = role.IsTank();
+                var leadEast = state.Corner is CrystallizeCorner.NW or CrystallizeCorner.SE ? groupOne : !groupOne;
+                var front = tank ? 22.7f : 20.5f;
+                var back = tank ? 18.2f : 15.4f;
+                var north = (state.North ? 1 : -1) * (leadEast ? back : front);
+                var east = (state.East ? 1 : -1) * (leadEast ? front : back);
+                return new Vector3(east * ReferenceScale, 0, -north * ReferenceScale);
+            }
+
+            private static Vector3 MarkersTurnedToTheCorner(CrystallizeTimeRolls state, PartyRole role)
+            {
+                var relativeNorthOctant = role switch
+                {
+                    PartyRole.MainTank => -0.7f,
+                    PartyRole.OffTank => 0.7f,
+                    PartyRole.PhysRangedDps => -1f,
+                    PartyRole.CasterDps => 1f,
+                    PartyRole.RegenHealer => -2f,
+                    PartyRole.ShieldHealer => 2f,
+                    PartyRole.MeleeDpsA => -3f,
+                    _ => 3f,
+                };
+                var radius = role.IsTank() ? 17.6f : MarkerRadius;
+                var octant = relativeNorthOctant + (state.North ? 0 : 4);
+                var angle = octant * MathF.PI / 4;
+                return new Vector3(MathF.Sin(angle), 0, -MathF.Cos(angle)) * radius;
+            }
+
+            private static Vector3 TanksLeadTheSecondWing(CrystallizeTimeRolls state, PartyRole role)
+            {
+                var secondWingEdge = state.North ? -1 : 1;
+                var leftFacingTheEdge = role is PartyRole.MainTank or PartyRole.RegenHealer or PartyRole.MeleeDpsA or PartyRole.PhysRangedDps;
+                var east = leftFacingTheEdge ? secondWingEdge : -secondWingEdge;
+                var hitByTheFirstWing = east > 0 == state.East;
+                return role.IsTank()
+                    ? new Vector3(east * 12.5f, 0, secondWingEdge * (hitByTheFirstWing ? 13.8f : 13f))
+                    : new Vector3(east * 1.5f, 0, secondWingEdge * (hitByTheFirstWing ? 3f : 5f));
+            }
+
+            private static Vector3 MarkersWithTheTanksStayingPut(CrystallizeTimeRolls state, PartyRole role) => role switch
+            {
+                PartyRole.MainTank or PartyRole.OffTank => TanksLeadTheSecondWing(state, role),
+                PartyRole.ShieldHealer => Vector3.Zero,
+                PartyRole.CasterDps => AtOctant(1),
+                PartyRole.MeleeDpsB => AtOctant(3),
+                PartyRole.MeleeDpsA => AtOctant(5),
+                PartyRole.RegenHealer => AtOctant(6),
+                _ => AtOctant(7),
             };
-            var radius = role.IsTank() ? 17.6f : MarkerRadius;
-            var octant = relativeNorthOctant + (state.North ? 0 : 4);
-            var angle = octant * MathF.PI / 4;
-            return new Vector3(MathF.Sin(angle), 0, -MathF.Cos(angle)) * radius;
+
+            private static Vector3 AtOctant(int octant)
+                => new Vector3(MathF.Sin(octant * MathF.PI / 4), 0, -MathF.Cos(octant * MathF.PI / 4)) * MarkerRadius;
         }
     }
 }

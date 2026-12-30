@@ -25,16 +25,19 @@ public sealed class FruP2UsurperOfFrostAi : IScenarioAi<FruP2UsurperOfFrostState
     private readonly Action<DiamondDustRolls, SimWorld> diamondDust;
     private readonly Action<MirrorMirrorRolls, SimWorld, bool> mirrorMirror;
     private readonly Action<LightRampantRolls, SimWorld> lightRampant;
+    private readonly Action<IceVeilRolls, SimWorld> iceVeil;
 
     private FruP2UsurperOfFrostAi(string name, string group, Action<DiamondDustRolls, SimWorld> diamondDust,
-        Action<MirrorMirrorRolls, SimWorld, bool> mirrorMirror, Action<LightRampantRolls, SimWorld> lightRampant, IReadOnlyList<PartyRole>? lightRampantChainRing = null)
+        Action<MirrorMirrorRolls, SimWorld, bool> mirrorMirror, Action<LightRampantRolls, SimWorld> lightRampant, IReadOnlyList<PartyRole>? lightRampantChainRing = null,
+        PartyRole takesBothSlaps = PartyRole.MainTank, IceVeil.Layout? crystals = null)
     {
         Name = name;
         Group = group;
-        quadrupleSlap = new QuadrupleSlap().Run;
+        quadrupleSlap = new QuadrupleSlap(takesBothSlaps).Run;
         this.diamondDust = diamondDust;
         this.mirrorMirror = mirrorMirror;
         this.lightRampant = lightRampant;
+        iceVeil = new IceVeil(crystals ?? IceVeil.Layout.TanksNorthAndEast).Run;
         LightRampantChainRing = lightRampantChainRing;
     }
 
@@ -42,10 +45,15 @@ public sealed class FruP2UsurperOfFrostAi : IScenarioAi<FruP2UsurperOfFrostState
         new DiamondDust(DiamondDust.Layout.PartnerSwap).Run, new MirrorMirror(MirrorMirror.Layout.LesBin).Run, new LightRampant(LightRampant.Layout.Conga).Run);
 
     public static FruP2UsurperOfFrostAi JpMana() => new("JP · Mana", "JP",
-        new DiamondDustJp().Run, new MirrorMirror(MirrorMirror.Layout.LesBin).Run, new LightRampantJp().Run, LightRampantJp.ClockwiseRing);
+        new DiamondDustJp().Run, new MirrorMirror(MirrorMirror.Layout.LesBin).Run, new LightRampantJp(LightRampantJp.FirstOfTheRingStartsSouthwest).Run, LightRampantJp.ClockwiseRing);
 
     public static FruP2UsurperOfFrostAi EuLpdu() => new("EU · LPDU", "EU",
         new DiamondDust(DiamondDust.Layout.Lpdu).Run, new MirrorMirror(MirrorMirror.Layout.Lpdu).Run, new LightRampant(LightRampant.Layout.Lpdu).Run);
+
+    public static FruP2UsurperOfFrostAi Kr() => new("KR · 09STOP", "KR",
+        new DiamondDust(DiamondDust.Layout.ClockPartnerSwap).Run, new MirrorMirror(MirrorMirror.Layout.TanksOnTheOutside).Run,
+        new LightRampantJp(LightRampantJp.FartherFromNortheastStartsSouthwest).Run, LightRampantJp.ClockwiseRing,
+        takesBothSlaps: PartyRole.OffTank, crystals: IceVeil.Layout.TanksNorthAndSouth);
 
     public void Run(FruP2UsurperOfFrostState state, SimWorld world)
     {
@@ -53,10 +61,10 @@ public sealed class FruP2UsurperOfFrostAi : IScenarioAi<FruP2UsurperOfFrostState
         if (state.DiamondDust is { } diamondDustRolls) diamondDust(diamondDustRolls, world);
         if (state.MirrorMirror is { } mirrorMirrorRolls) mirrorMirror(mirrorMirrorRolls, world, state.Plays(P2Practice.DiamondDust));
         if (state.LightRampant is { } lightRampantRolls) lightRampant(lightRampantRolls, world);
-        if (state.IceVeil is { } iceVeilRolls) new IceVeil().Run(iceVeilRolls, world);
+        if (state.IceVeil is { } iceVeilRolls) iceVeil(iceVeilRolls, world);
     }
 
-    internal sealed class IceVeil
+    internal sealed class IceVeil(IceVeil.Layout crystals)
     {
         private const float MeleeRadius = 17f;
         private const float StormSidestep = 4f;
@@ -88,24 +96,11 @@ public sealed class FruP2UsurperOfFrostAi : IScenarioAi<FruP2UsurperOfFrostState
 
         private static Vector3 PastTheCentre(int light) => Point(light * 2 + 4, 1);
 
-        private static int? Light(PartyRole role) => role switch
-        {
-            PartyRole.MainTank => 0,
-            PartyRole.OffTank => 1,
-            PartyRole.MeleeDpsB => 2,
-            PartyRole.MeleeDpsA => 3,
-            _ => null,
-        };
+        private int? Light(PartyRole role) => Array.IndexOf(crystals.Lights, role) is >= 0 and var light ? light : null;
 
-        private static int Dark(PartyRole role) => role switch
-        {
-            PartyRole.CasterDps => 0,
-            PartyRole.ShieldHealer => 1,
-            PartyRole.RegenHealer => 2,
-            _ => 3,
-        };
+        private int Dark(PartyRole role) => Array.IndexOf(crystals.Darks, role);
 
-        private static float Octant(PartyRole role) => Light(role) is { } light ? light * 2 : Dark(role) * 2 + 1;
+        private float Octant(PartyRole role) => Light(role) is { } light ? light * 2 : Dark(role) * 2 + 1;
 
         private static Vector3 BesideLight(int light, int side)
         {
@@ -113,14 +108,27 @@ public sealed class FruP2UsurperOfFrostAi : IScenarioAi<FruP2UsurperOfFrostState
             return Point(light * 2, MeleeRadius) + side * StormSidestep * tangent;
         }
 
-        private static Vector3 BehindDark(PartyRole role) => Point(Dark(role) * 2 + 1, BehindDarkRadius);
+        private Vector3 BehindDark(PartyRole role) => Point(Dark(role) * 2 + 1, BehindDarkRadius);
 
         private static IAiMove ByRole(Func<PartyRole, Vector3?> at)
             => AiMove.Create(Enum.GetValues<PartyRole>().Select(role => at(role) is { } p ? new Vector2(p.X, p.Z) : (Vector2?)null).ToArray()).NaturalOrder();
+
+        public sealed record Layout(PartyRole[] Lights, PartyRole[] Darks)
+        {
+            public static Layout TanksNorthAndEast { get; } = new(
+                Lights: [PartyRole.MainTank, PartyRole.OffTank, PartyRole.MeleeDpsB, PartyRole.MeleeDpsA],
+                Darks: [PartyRole.CasterDps, PartyRole.ShieldHealer, PartyRole.RegenHealer, PartyRole.PhysRangedDps]);
+
+            public static Layout TanksNorthAndSouth { get; } = new(
+                Lights: [PartyRole.MainTank, PartyRole.MeleeDpsB, PartyRole.OffTank, PartyRole.MeleeDpsA],
+                Darks: [PartyRole.ShieldHealer, PartyRole.CasterDps, PartyRole.RegenHealer, PartyRole.PhysRangedDps]);
+        }
     }
 
-    internal sealed class QuadrupleSlap
+    internal sealed class QuadrupleSlap(PartyRole takesBoth)
     {
+        private readonly PartyRole coTank = takesBoth == PartyRole.MainTank ? PartyRole.OffTank : PartyRole.MainTank;
+
         private SimWorld world = null!;
 
         public void Run(SimWorld worldParam)
@@ -128,26 +136,27 @@ public sealed class FruP2UsurperOfFrostAi : IScenarioAi<FruP2UsurperOfFrostState
             world = worldParam;
             var ai = new AiManager(world);
             ai.Move(0.5f, () => ByRole(AroundTheUsurper), arrivalTime: TargetableAt);
-            world.Events.Add(FirstSlapAt + 2.9f, MainTankInvulnsBothSlaps);
-            world.Events.Add(SecondSlapHits + 0.7f, OffTankProvokesOffTheVuln);
+            if (takesBoth != PartyRole.MainTank) world.Events.Add(TargetableAt + 0.7f, () => Provoke(takesBoth));
+            world.Events.Add(FirstSlapAt + 2.9f, InvulnBothSlaps);
+            world.Events.Add(SecondSlapHits + 0.7f, () => Provoke(coTank));
         }
 
-        private void MainTankInvulnsBothSlaps()
+        private void InvulnBothSlaps()
         {
-            if (world.Party.Get(PartyRole.MainTank) is { } tank && tank.IsAlive() && world.Party.IsBotDriven(tank))
+            if (world.Party.Get(takesBoth) is { } tank && tank.IsAlive() && world.Party.IsBotDriven(tank))
                 DamageSolver.GiveBotInvuln(tank, 10f);
         }
 
-        private void OffTankProvokesOffTheVuln()
+        private void Provoke(PartyRole provoker)
         {
-            if (world.Party.Get(PartyRole.OffTank) is not { } tank || !tank.IsAlive() || !world.Party.IsBotDriven(tank)) return;
+            if (world.Party.Get(provoker) is not { } tank || !tank.IsAlive() || !world.Party.IsBotDriven(tank)) return;
             world.Children.OfType<SimEnemy>().FirstOrDefault(e => e.BNpcBaseId == BNpcBaseId.UsurperP2)?.Provoke(tank);
         }
 
-        private static Vector3? AroundTheUsurper(PartyRole role) => role switch
+        private Vector3? AroundTheUsurper(PartyRole role) => role switch
         {
-            PartyRole.MainTank => new Vector3(0, 0, -4),
-            PartyRole.OffTank => new Vector3(2.5f, 0, -3.5f),
+            _ when role == takesBoth => new Vector3(0, 0, -4),
+            _ when role == coTank => new Vector3(2.5f, 0, -3.5f),
             PartyRole.MeleeDpsA => new Vector3(-3, 0, 1),
             PartyRole.MeleeDpsB => new Vector3(3, 0, 1),
             PartyRole.RegenHealer => new Vector3(-3, 0, 8),
@@ -162,7 +171,6 @@ public sealed class FruP2UsurperOfFrostAi : IScenarioAi<FruP2UsurperOfFrostState
 
     internal sealed class DiamondDust(DiamondDust.Layout rim)
     {
-        private static readonly int[] Clocks = [0, 2, 6, 4, 5, 3, 7, 1];
         private const float SlideDistance = 32f;
         private const float SlideSeconds = 1f;
         private const float PuddleRadius = 6f;
@@ -207,7 +215,7 @@ public sealed class FruP2UsurperOfFrostAi : IScenarioAi<FruP2UsurperOfFrostState
 
         private int Clock(PartyRole role)
         {
-            var original = Clocks[(int)role];
+            var original = rim.Clocks[(int)role];
             var requiredParity = (state.FirstIcicle + (state.Marked(role) ? 1 : 0)) & 1;
             return (original + ((original & 1) == requiredParity ? 0 : (int)role < 4 ? 7 : 1)) % 8;
         }
@@ -360,6 +368,8 @@ public sealed class FruP2UsurperOfFrostAi : IScenarioAi<FruP2UsurperOfFrostState
             Func<float, Vector3> PreIceSpotAtOctant,
             bool SlidesBackOnceTheEarlyPuddlesFade)
         {
+            public int[] Clocks { get; init; } = [0, 2, 6, 4, 5, 3, 7, 1];
+
             private const float WidestOctantsBetweenPuddles = 0.625f;
             private const float HolyRimRadius = 18f;
             private const float PreIceRadius = 17f;
@@ -369,6 +379,8 @@ public sealed class FruP2UsurperOfFrostAi : IScenarioAi<FruP2UsurperOfFrostState
 
             public static Layout Lpdu { get; } = new("EU · LPDU", "EU", ClockwiseUnlessShivaIsNext,
                 octant => Point(octant, PreIceRadius), SlidesBackOnceTheEarlyPuddlesFade: true);
+
+            public static Layout ClockPartnerSwap { get; } = Lpdu with { Name = "KR · 09STOP", Group = "KR", Clocks = [0, 4, 6, 2, 5, 3, 7, 1] };
 
             private static RimSteps AwayFromShiva(int octantsClockwiseToShiva) => octantsClockwiseToShiva switch
             {
@@ -619,13 +631,7 @@ public sealed class FruP2UsurperOfFrostAi : IScenarioAi<FruP2UsurperOfFrostState
             => world.Party.Get(state.RayTarget) is { } target && !world.Party.IsBotDriven(target) ? target.Position : RayStackSpot;
 
         private Vector3? KickBait(PartyRole role) => BaitsWithBoss(role)
-            ? Around(state.BossSpot, Vector3.Normalize(state.BossSpot), role switch
-            {
-                PartyRole.MainTank => -35,
-                PartyRole.OffTank => 35,
-                PartyRole.MeleeDpsA => -100,
-                _ => 100,
-            })
+            ? Around(state.BossSpot, Vector3.Normalize(state.BossSpot), layout.BossKickBaitDegrees(role))
             : Around(state.Blue, -Vector3.Normalize(state.Blue), layout.BlueMirrorKickBaitDegrees(role));
 
         private int RangedRed()
@@ -671,6 +677,14 @@ public sealed class FruP2UsurperOfFrostAi : IScenarioAi<FruP2UsurperOfFrostState
             Func<PartyRole, int, float> RedMirrorBaitDegrees,
             SpotForBanish BanishSpot)
         {
+            public Func<PartyRole, float> BossKickBaitDegrees { get; init; } = role => role switch
+            {
+                PartyRole.MainTank => -35,
+                PartyRole.OffTank => 35,
+                PartyRole.MeleeDpsA => -100,
+                _ => 100,
+            };
+
             public static Layout LesBin { get; } = new("NA · LesBin", "NA",
                 role => role switch
                 {
@@ -694,6 +708,51 @@ public sealed class FruP2UsurperOfFrostAi : IScenarioAi<FruP2UsurperOfFrostState
                     ? MeleeFanTowardsTheRanged(role, towardsTheOtherRed)
                     : RangedFanAwayFromTheMelee(role, meleeOnGroupTwoSide: towardsTheOtherRed > 0),
                 (role, pairs, meleeRed, rangedRed) => pairs ? PairBetweenTheReds(role, meleeRed, rangedRed) : SpreadBetweenTheReds(role, meleeRed, rangedRed));
+
+            public static Layout TanksOnTheOutside { get; } = new("KR · 09STOP", "KR",
+                Lpdu.BlueMirrorKickBaitDegrees,
+                TanksAndRangedOutsideWithOneMovingOffTheOtherRed,
+                (role, pairs, meleeRed, rangedRed) => pairs ? OnePairOfEachGroupStepsIn(role, meleeRed, rangedRed) : SpreadFromTheReds(role, meleeRed, rangedRed))
+            {
+                BossKickBaitDegrees = role => role switch
+                {
+                    PartyRole.MainTank => -95,
+                    PartyRole.OffTank => 95,
+                    PartyRole.MeleeDpsA => -30,
+                    _ => 30,
+                },
+            };
+
+            private static float TanksAndRangedOutsideWithOneMovingOffTheOtherRed(PartyRole role, int towardsTheOtherRed) => role switch
+            {
+                PartyRole.MainTank or PartyRole.PhysRangedDps => -85,
+                PartyRole.OffTank or PartyRole.CasterDps => 85,
+                PartyRole.MeleeDpsB or PartyRole.RegenHealer => 0,
+                _ => -towardsTheOtherRed * 45,
+            };
+
+            private static Vector3 OnePairOfEachGroupStepsIn(PartyRole role, Vector3 meleeRed, Vector3 rangedRed) => BetweenTheReds(role switch
+            {
+                PartyRole.MainTank or PartyRole.MeleeDpsA => (12f, 13.4f),
+                PartyRole.OffTank or PartyRole.MeleeDpsB => (4.2f, 9.9f),
+                PartyRole.RegenHealer or PartyRole.PhysRangedDps => (3.2f, -2.5f),
+                _ => (11.3f, -14.1f),
+            }, meleeRed, rangedRed);
+
+            private static Vector3 SpreadFromTheReds(PartyRole role, Vector3 meleeRed, Vector3 rangedRed) => BetweenTheReds(role switch
+            {
+                PartyRole.MainTank => (11.6f, 14.4f),
+                PartyRole.OffTank => (8.5f, 4.2f),
+                PartyRole.MeleeDpsA => (14.8f, 7.8f),
+                PartyRole.MeleeDpsB => (3.5f, 10.6f),
+                PartyRole.RegenHealer => (2.8f, -2.8f),
+                PartyRole.ShieldHealer => (1.6f, -12f),
+                PartyRole.PhysRangedDps => (17.7f, -4.9f),
+                _ => (11.7f, -14.5f),
+            }, meleeRed, rangedRed);
+
+            private static Vector3 BetweenTheReds((float Outward, float TowardsMelee) spot, Vector3 meleeRed, Vector3 rangedRed)
+                => spot.Outward * Vector3.Normalize(meleeRed + rangedRed) + spot.TowardsMelee * Vector3.Normalize(meleeRed - rangedRed);
 
             private static float MiddlePairShiftedAwayFromTheOtherRed(PartyRole role, int towardsTheOtherRed)
             {
@@ -1014,7 +1073,7 @@ public sealed class FruP2UsurperOfFrostAi : IScenarioAi<FruP2UsurperOfFrostState
         }
     }
 
-    internal sealed class LightRampantJp
+    internal sealed class LightRampantJp(Func<LightRampantRolls, PartyRole, bool> baitsStartingSouthwest)
     {
         public static IReadOnlyList<PartyRole> ClockwiseRing { get; } =
         [
@@ -1026,6 +1085,7 @@ public sealed class FruP2UsurperOfFrostAi : IScenarioAi<FruP2UsurperOfFrostState
 
         private const float S = 1f / 2.358f;
         private const float RingRadius = 8f;
+        private const float NortheastOctant = 1f;
         private const float ClockRadius = 8.5f;
         private const float PairRadius = 10.5f;
         private const float TowerEdgeRadius = 18f;
@@ -1061,6 +1121,15 @@ public sealed class FruP2UsurperOfFrostAi : IScenarioAi<FruP2UsurperOfFrostState
             ai.Move(161.99f, () => ByRole(ClockSpot), arrivalTime: 170.74f);
         }
 
+        public static bool FirstOfTheRingStartsSouthwest(LightRampantRolls state, PartyRole role) => state.Index(role) == 6;
+
+        public static bool FartherFromNortheastStartsSouthwest(LightRampantRolls state, PartyRole role)
+            => role == state.HammerBaiters.OrderBy(OctantsToNortheast).ThenBy(OctantsClockwiseToNortheast).Last();
+
+        private static float OctantsToNortheast(PartyRole role) => MathF.Min(OctantsClockwiseToNortheast(role), 8 - OctantsClockwiseToNortheast(role));
+
+        private static float OctantsClockwiseToNortheast(PartyRole role) => (NortheastOctant - RingOctant(role) + 8) % 8;
+
         private static float HammerSnapshotAt(int wave) => HammerAt(wave) - FruPuddles.SnapshotBeforeHit;
 
         private int Stacks(PartyRole role) => world.Party.Get(role)?.FindStatus(StatusId.Lightsteeped)?.Stacks ?? 0;
@@ -1070,7 +1139,9 @@ public sealed class FruP2UsurperOfFrostAi : IScenarioAi<FruP2UsurperOfFrostState
 
         private static Vector3 FromSim(float north, float east) => new(east * S, 0, -north * S);
 
-        private static Vector3? RingAroundTheBoss(PartyRole role) => AtOctant(role switch
+        private static Vector3? RingAroundTheBoss(PartyRole role) => AtOctant(RingOctant(role), RingRadius);
+
+        private static float RingOctant(PartyRole role) => role switch
         {
             PartyRole.MainTank => 0.5f,
             PartyRole.OffTank => 1.5f,
@@ -1080,20 +1151,22 @@ public sealed class FruP2UsurperOfFrostAi : IScenarioAi<FruP2UsurperOfFrostState
             PartyRole.MeleeDpsA => 5.5f,
             PartyRole.RegenHealer => 6.5f,
             _ => 7.5f,
-        }, RingRadius);
+        };
 
         private Vector3? TowerAtTheArenaEdge(PartyRole role)
             => Vector3.Normalize(Tower(state.Index(role))) * TowerEdgeRadius;
 
         private Vector3? PuddleDrop(PartyRole role, int drop)
-            => ClockwisePuddlesFromNortheast[drop] * (state.Index(role) == 6 ? -1 : 1);
+            => ClockwisePuddlesFromNortheast[drop] * (baitsStartingSouthwest(state, role) ? -1 : 1);
 
-        private Vector3? NorthNortheastOrSouthSouthwest(PartyRole role) => FromSim(43, 10.8f) * (state.NorthGroup(role) ? 1 : -1);
+        private bool InTheNorthParty(PartyRole role) => state.BaitsHammer(role) ? baitsStartingSouthwest(state, role) : state.NorthGroup(role);
+
+        private Vector3? NorthNortheastOrSouthSouthwest(PartyRole role) => FromSim(43, 10.8f) * (InTheNorthParty(role) ? 1 : -1);
 
         private Vector3? OrbSafeSpot(PartyRole role, bool first)
         {
             var wideNorth = first == state.NorthOrbsFirst;
-            return state.NorthGroup(role)
+            return InTheNorthParty(role)
                 ? FromSim(wideNorth ? 36.2f : 42, wideNorth ? 26.6f : 16.7f)
                 : FromSim(wideNorth ? -42 : -36.2f, wideNorth ? -16.7f : -26.6f);
         }
