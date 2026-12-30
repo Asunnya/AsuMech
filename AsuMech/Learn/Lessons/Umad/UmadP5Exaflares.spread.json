@@ -20,7 +20,7 @@
       "key": {
         "cls": "UmadP5ExaflaresAi",
         "time": 0.1,
-        "line": 205
+        "line": 219
       },
       "title": "Fan out around Kefka",
       "cue": "Kefka appears",
@@ -33,7 +33,7 @@
         "cls": "UmadP5ExaflaresAi",
         "from": 2,
         "to": 17.666668,
-        "line": 175
+        "line": 189
       },
       "title": "Dodge each exaflare wave",
       "cue": "The next lines of exaflares appear",

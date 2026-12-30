@@ -16,7 +16,7 @@
       "key": {
         "cls": "UmadP3DecisiveBattleAi",
         "time": 0.3,
-        "line": 43
+        "line": 47
       },
       "title": "Split for the Decisive Battle",
       "cue": "Kefka appears",
@@ -42,7 +42,7 @@
       "key": {
         "cls": "UmadP3DecisiveBattleAi",
         "time": 13.63,
-        "line": 44
+        "line": 48
       },
       "title": "Stack for Bowels of Agony",
       "cue": "Epic Hero or Fated Hero on you",
@@ -54,7 +54,7 @@
       "key": {
         "cls": "UmadP3DecisiveBattleAi",
         "time": 32.39,
-        "line": 45
+        "line": 49
       },
       "title": "Take your crystal",
       "cue": "Bowels of Agony: Entropy or Dynamic Fluid, Headwind or Tailwind",
@@ -83,7 +83,7 @@
       "key": {
         "cls": "UmadP3DecisiveBattleAi",
         "time": 44.5,
-        "line": 46
+        "line": 50
       },
       "title": "Out of Thunder III",
       "cue": "Thunder III cast starts",
@@ -112,7 +112,7 @@
       "key": {
         "cls": "UmadP3DecisiveBattleAi",
         "time": 52.5,
-        "line": 47
+        "line": 51
       },
       "title": "Set up for the long element",
       "cue": "The short debuffs and their crystal go off",
@@ -129,7 +129,7 @@
       "key": {
         "cls": "UmadP3DecisiveBattleAi",
         "time": 68.4,
-        "line": 48
+        "line": 52
       },
       "title": "Dodge the first Implosion",
       "cue": "Latitudinal or Longitudinal Implosion cast starts",
@@ -146,7 +146,7 @@
       "key": {
         "cls": "UmadP3DecisiveBattleAi",
         "time": 74.1,
-        "line": 49
+        "line": 53
       },
       "title": "Dodge the second Implosion",
       "cue": "The first Shockwave goes off",
@@ -163,7 +163,7 @@
       "key": {
         "cls": "UmadP3DecisiveBattleAi",
         "time": 76.11,
-        "line": 50
+        "line": 54
       },
       "title": "Long debuffs and crystal",
       "cue": "The second Shockwave goes off",

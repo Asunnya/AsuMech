@@ -16,7 +16,7 @@
       "key": {
         "cls": "UmadP4KefkaSaysAi",
         "time": 2,
-        "line": 57
+        "line": 58
       },
       "title": "Gather in the middle",
       "cue": "Kefka Says cast starts",
@@ -28,7 +28,7 @@
       "key": {
         "cls": "UmadP4KefkaSaysAi",
         "time": 11.6,
-        "line": 58
+        "line": 59
       },
       "title": "First Mystery Magic: stack in the safe gap",
       "cue": "Kefka casts Mystery Magic",
@@ -40,7 +40,7 @@
       "key": {
         "cls": "UmadP4KefkaSaysAi",
         "time": 26.4,
-        "line": 59
+        "line": 60
       },
       "title": "Second Mystery Magic: stack in the safe gap",
       "cue": "Kefka casts Mystery Magic",
@@ -52,7 +52,7 @@
       "key": {
         "cls": "UmadP4KefkaSaysAi",
         "time": 41.5,
-        "line": 60
+        "line": 61
       },
       "title": "Third Mystery Magic: stack in the safe gap",
       "cue": "Kefka casts Mystery Magic",
@@ -64,7 +64,7 @@
       "key": {
         "cls": "UmadP4KefkaSaysAi",
         "time": 57.6,
-        "line": 62
+        "line": 63
       },
       "title": "Flood of Naught: pick your colour",
       "cue": "Flood of Naught cast starts",
@@ -76,7 +76,7 @@
       "key": {
         "cls": "UmadP4KefkaSaysAi",
         "time": 63,
-        "line": 63
+        "line": 64
       },
       "title": "First Lightning and Water",
       "cue": "Edge of Death resolves",
@@ -88,7 +88,7 @@
       "key": {
         "cls": "UmadP4KefkaSaysAi",
         "time": 72,
-        "line": 134
+        "line": 135
       },
       "title": "First Death Shriek: supports north, DPS south",
       "cue": "Mana Charge on Kefka",
@@ -100,7 +100,7 @@
       "key": {
         "cls": "UmadP4KefkaSaysAi",
         "time": 78.5,
-        "line": 135
+        "line": 136
       },
       "title": "First Death Shriek: set your facing",
       "tolerance": 2.5,
@@ -110,7 +110,7 @@
       "key": {
         "cls": "UmadP4KefkaSaysAi",
         "time": 81,
-        "line": 68
+        "line": 69
       },
       "title": "Bait Stray Flames in the middle",
       "cue": "Death Shriek resolves",
@@ -122,7 +122,7 @@
       "key": {
         "cls": "UmadP4KefkaSaysAi",
         "time": 88,
-        "line": 69
+        "line": 70
       },
       "title": "Stray Flames: out or in",
       "cue": "Stray Flames cast starts",
@@ -134,7 +134,7 @@
       "key": {
         "cls": "UmadP4KefkaSaysAi",
         "time": 92.5,
-        "line": 73
+        "line": 74
       },
       "title": "Second Lightning and Water under Blizzard",
       "cue": "Blizzard III Blowout cast starts",
@@ -146,7 +146,7 @@
       "key": {
         "cls": "UmadP4KefkaSaysAi",
         "time": 98,
-        "line": 146
+        "line": 147
       },
       "title": "Second Death Shriek: supports north, DPS south",
       "cue": "Blizzard III Blowout resolves",
@@ -158,7 +158,7 @@
       "key": {
         "cls": "UmadP4KefkaSaysAi",
         "time": 102.5,
-        "line": 147
+        "line": 148
       },
       "title": "Second Death Shriek: set your facing",
       "tolerance": 2.5,
@@ -168,7 +168,7 @@
       "key": {
         "cls": "UmadP4KefkaSaysAi",
         "time": 106,
-        "line": 82
+        "line": 83
       },
       "title": "Bait Stray Spray in the middle",
       "cue": "Death Shriek resolves",
@@ -180,7 +180,7 @@
       "key": {
         "cls": "UmadP4KefkaSaysAi",
         "time": 111,
-        "line": 83
+        "line": 84
       },
       "title": "Stray Spray and the last Mystery Magic",
       "cue": "Thrumming Thunder III cast starts",
