@@ -4,6 +4,8 @@ using AsuMech.Scenarios;
 using AsuMech.Scenarios.Top;
 using AsuMech.Scenarios.Top.P1Pantokrator;
 using static AsuMech.Core.Game.Party.PartyRole;
+using static AsuMech.Scenarios.Top.TopConstants;
+using static AsuMech.Tests.NegativeRun;
 
 namespace AsuMech.Tests.Scenarios.Top.P1Pantokrator;
 
@@ -18,16 +20,18 @@ public class TopP1PantokratorLpduAiTests
 
     private static readonly int Lpdu = new TopP1PantokratorScenario().AiStrats
         .Select((ai, index) => (ai, index))
-        .Single(s => s.ai is TopP1PantokratorLpduAi)
+        .Single(s => s.ai.Name == "LPDU")
         .index;
+
+    private static readonly int Kr = TopKrTests.StratOf<TopP1PantokratorScenario>();
 
     private sealed record Snapshot(TopP1PantokratorState State, IReadOnlyDictionary<PartyRole, Vector2> At);
 
-    private static Snapshot Take(float time, int seed, PartyRole player = MainTank, Action<TopP1PantokratorStateOverrides>? set = null)
+    private static Snapshot Take(float time, int seed, PartyRole player = MainTank, Action<TopP1PantokratorStateOverrides>? set = null, int? strat = null)
     {
         TopP1PantokratorState? state = null;
         var at = new Dictionary<PartyRole, Vector2>();
-        var run = ScenarioRun.Execute(typeof(TopP1PantokratorScenario), Lpdu, seed, new ScenarioRunOptions
+        var run = ScenarioRun.Execute(typeof(TopP1PantokratorScenario), strat ?? Lpdu, seed, new ScenarioRunOptions
         {
             PlayerRole = player,
             StopAt = time + 0.1f,
@@ -135,4 +139,64 @@ public class TopP1PantokratorLpduAiTests
         ExpectBearing(shot.At[MeleeDpsB], 130f, 10f, "M2");
         ExpectBearing(shot.At[ShieldHealer], 90f, 10f, "H2");
     }
+
+    private static void ConesNorthSouth(TopP1PantokratorStateOverrides o)
+    {
+        o.FirstFlameThrower = 0f;
+        o.Spin = PantokratorSpin.Clockwise;
+    }
+
+    [Test]
+    public void KrEarlierOfEachNumberStartsNorthAndGoesWestWhenTheConesPointNorth([Values(1, 2, 3)] int seed)
+    {
+        var early = Take(BeforeTheNumbers, seed, strat: Kr);
+        foreach (var role in PerRole.All)
+            ExpectBearing(early.At[role], TopKr.IsEarlyHalf(role) ? 0f : 180f, 20f, $"{role}");
+
+        var shot = Take(BeforeTheFirstFlameThrowerResolves, seed, set: ConesNorthSouth, strat: Kr);
+        var later = TopKr.SplitByInLine(shot.State.WithNumber);
+        foreach (var role in PerRole.All.Where(role => shot.State.NumberOf(role) != 1))
+            ExpectBearing(shot.At[role], later[role] ? 90f : 270f, 15f, $"{role}");
+    }
+
+    [Test]
+    public void KrFirstMissilesWalkAheadOfTheirGroupInTheSpinDirection(
+        [Values(PantokratorSpin.Clockwise, PantokratorSpin.CounterClockwise)] PantokratorSpin spin)
+    {
+        var shot = Take(18.3f, 3, set: o => { o.FirstFlameThrower = 30f; o.Spin = spin; }, strat: Kr);
+        var later = TopKr.SplitByInLine(shot.State.WithNumber);
+        foreach (var holder in shot.State.WithNumber(1))
+        {
+            var mates = PerRole.All.Where(role => later[role] == later[holder] && role != holder).ToList();
+            var group = BearingOf(mates.Aggregate(Vector2.Zero, (sum, role) => sum + shot.At[role]));
+            Assert.That((int)spin * TopCompass.Turn(group, BearingOf(shot.At[holder])), Is.InRange(35f, 60f), $"{holder} ahead of its group");
+        }
+    }
+
+    [Test]
+    public void KrWaveCannonsSpreadRangedOutsideMeleeInTheMiddleHealersSouth()
+    {
+        var shot = Take(WaveCannonSpreads, 4, strat: Kr);
+        ExpectBearing(shot.At[MainTank], 0f, 10f, "MT");
+        ExpectBearing(shot.At[OffTank], 0f, 10f, "OT");
+        ExpectBearing(shot.At[PhysRangedDps], 283f, 10f, "R1");
+        ExpectBearing(shot.At[CasterDps], 77f, 10f, "R2");
+        ExpectBearing(shot.At[MeleeDpsA], 241f, 10f, "M1");
+        ExpectBearing(shot.At[MeleeDpsB], 113f, 10f, "M2");
+        ExpectBearing(shot.At[RegenHealer], 204f, 10f, "H1");
+        ExpectBearing(shot.At[ShieldHealer], 158f, 10f, "H2");
+    }
+
+    [Test]
+    public void KrPlayerTakingTheOtherSideLeavesItsLineStackShort()
+        => Negative<TopP1PantokratorScenario>(CasterDps, Kr)
+            .Seed(1)
+            .Overrides<TopP1PantokratorStateOverrides>(o =>
+            {
+                ConesNorthSouth(o);
+                o.Number[CasterDps] = 2;
+            })
+            .At(22f, p => p.Member(CasterDps)!.SetPosition(TopP1PantokratorScenario.OmegaSpot * 2f - p.Member(CasterDps)!.Position))
+            .TeleportAt(21.9f, to: Omega + TopCompass.Point(10f, 180f))
+            .ShouldKillSomeone(ActionId.CondensedWaveCannonKyrios);
 }
