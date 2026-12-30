@@ -151,4 +151,67 @@ public class UwuP3TitanScenarioTests
         Assert.That(sides.Take(3).Select(s => MathF.Abs(s.Across)), Is.EqualTo(new[] { 180f, 135f, 180f }).Within(5f));
         Assert.That(sides[1].Across, Is.EqualTo(-135f).Within(5f), "the far side turns the same way");
     }
+
+    private const int Kr = 2;
+
+    [Test]
+    public void KrMainTankCirclesCounterclockwiseAndTheOtherSevenClockwise([Range(0, 15)] int seed)
+    {
+        float[] settled = [128.1f, 131.0f, 134.1f];
+        var sides = new List<(float MainTank, float Party)>();
+        var run = ScenarioRun.Execute(typeof(UwuP3TitanScenario), Kr, seed, new ScenarioRunOptions
+        {
+            Probe = probe =>
+            {
+                if (!settled.Any(probe.Crossed)) return;
+                var state = ((UwuP3TitanScenario)probe.Game.ActiveScenario!).LastState!;
+                sides.Add((ClockwiseOfTitan(MainTank), ClockwiseOfTitan(OffTank)));
+
+                float ClockwiseOfTitan(PartyRole role)
+                {
+                    var at = probe.Member(role)!.Position;
+                    return MathF.IEEERemainder(UwuP3TitanState.BearingOf(new Vector2(at.X, at.Z)) - state.SecondJumpBearing, 360f);
+                }
+            },
+        });
+
+        Assert.That(run.Deaths, Is.Empty);
+        Assert.That(sides.Select(s => s.MainTank), Is.EqualTo(new[] { 0f, -45f, -90f }).Within(5f));
+        Assert.That(sides.Select(s => s.Party), Is.EqualTo(new[] { 0f, 45f, 90f }).Within(5f));
+    }
+
+    [Test]
+    public void KrStandingStillAtTitansFrontDiesToTheSecondWeights()
+    {
+        var run = ScenarioRun.Execute(typeof(UwuP3TitanScenario), Kr, 3, new ScenarioRunOptions
+        {
+            PlayerRole = MeleeDpsA,
+            StopAt = 133f,
+            WriteArtifactsOnFailure = false,
+            Takeovers = [new Takeover(128.0f, null)],
+        });
+        Assert.That(run.Deaths.Select(d => (d.Role, d.ActionId)), Does.Contain((MeleeDpsA, (uint?)ActionId.WeightOfTheLand)));
+    }
+
+    [Test]
+    public void EveryStratJailsTheSameThreeAndOnlyKrPutsTheHealersLast([Range(0, 11)] int seed)
+    {
+        var zeal = Gaols(0);
+        var kr = Gaols(Kr);
+        Assert.That(Gaols(Lpdu), Is.EqualTo(zeal));
+        Assert.That(zeal, Is.EqualTo(zeal.Order()));
+        Assert.That(kr, Is.EquivalentTo(zeal));
+        Assert.That(kr, Is.EqualTo(kr.OrderBy(r => r is RegenHealer or ShieldHealer).ThenBy(r => r)));
+
+        List<PartyRole> Gaols(int strat)
+        {
+            List<PartyRole> targets = [];
+            ScenarioRun.Execute(typeof(UwuP3TitanScenario), strat, seed, new ScenarioRunOptions
+            {
+                StopAt = 1f,
+                Probe = probe => targets = ((UwuP3TitanScenario)probe.Game.ActiveScenario!).LastState!.GaolTargets.ToList(),
+            });
+            return targets;
+        }
+    }
 }

@@ -12,7 +12,7 @@
       "key": {
         "cls": "UwuP3TitanAi",
         "time": 0.5,
-        "line": 67
+        "line": 79
       },
       "title": "Pull spot",
       "rule": "Stack at the south edge before Titan lands: Geocrush hurts less the farther you are.",
@@ -24,7 +24,7 @@
       "key": {
         "cls": "UwuP3TitanAi",
         "time": 6,
-        "line": 68
+        "line": 80
       },
       "title": "Tank south, party north",
       "rule": "Party stacks just north of Titan; the main tank takes him south.",
@@ -41,7 +41,7 @@
       "key": {
         "cls": "UwuP3TitanAi",
         "time": 24.5,
-        "line": 69
+        "line": 81
       },
       "title": "Swap sides for the Weights",
       "rule": "Party swings to Titan's east side; the main tank goes west. Splitting the party over both sides, as the plan draws it, works too.",
@@ -58,7 +58,7 @@
       "key": {
         "cls": "UwuP3TitanAi",
         "time": 27.5,
-        "line": 70
+        "line": 82
       },
       "title": "Back to tank south, party north",
       "rule": "Return: party north, main tank south.",
@@ -75,7 +75,7 @@
       "key": {
         "cls": "UwuP3TitanAi",
         "time": 30.8,
-        "line": 72
+        "line": 84
       },
       "title": "Run opposite the jump",
       "cue": "Titan turns to face his jump",
@@ -87,7 +87,7 @@
       "key": {
         "cls": "UwuP3TitanAi",
         "time": 36,
-        "line": 73
+        "line": 85
       },
       "title": "Run in front of Titan",
       "cue": "Geocrush lands and the floor shrinks",
@@ -99,7 +99,7 @@
       "key": {
         "cls": "UwuP3TitanAi",
         "time": 40.1,
-        "line": 74
+        "line": 86
       },
       "title": "Upheaval: line up with the gap in the bombs",
       "cue": "Upheaval cast and five bombs on the far side",
@@ -111,7 +111,7 @@
       "key": {
         "cls": "UwuP3TitanAi",
         "time": 46.8,
-        "line": 80
+        "line": 92
       },
       "title": "Bait the Landslide through the middle",
       "cue": "The bombs explode and three players get gaol markers",
@@ -123,7 +123,7 @@
       "key": {
         "cls": "UwuP3TitanAi",
         "time": 46.8,
-        "line": 79
+        "line": 91
       },
       "title": "Gaol markers: wait beside your gaol spot",
       "cue": "A gaol marker on you",
@@ -135,7 +135,7 @@
       "key": {
         "cls": "UwuP3TitanAi",
         "time": 48.6,
-        "line": 82
+        "line": 94
       },
       "title": "Main tank to the far edge",
       "cue": "Landslide cast starts",
@@ -147,7 +147,7 @@
       "key": {
         "cls": "UwuP3TitanAi",
         "time": 48.6,
-        "line": 81
+        "line": 93
       },
       "title": "No marker: dodge left",
       "cue": "Landslide cast starts",
@@ -159,7 +159,7 @@
       "key": {
         "cls": "UwuP3TitanAi",
         "time": 50.7,
-        "line": 83
+        "line": 95
       },
       "title": "Gaol markers: step into the line",
       "cue": "The first Landslide resolves",
@@ -171,7 +171,7 @@
       "key": {
         "cls": "UwuP3TitanAi",
         "time": 50.75,
-        "line": 84
+        "line": 96
       },
       "title": "No marker: move up on Titan's left",
       "cue": "The first Landslide resolves",
@@ -183,7 +183,7 @@
       "key": {
         "cls": "UwuP3TitanAi",
         "time": 50.8,
-        "line": 85
+        "line": 97
       },
       "title": "Main tank stays at the far edge",
       "cue": "The first Landslide resolves",
@@ -195,7 +195,7 @@
       "key": {
         "cls": "UwuP3TitanAi",
         "time": 53.05,
-        "line": 86
+        "line": 98
       },
       "title": "Main tank dodges the second Landslide",
       "cue": "Second Landslide cast starts",
@@ -207,7 +207,7 @@
       "key": {
         "cls": "UwuP3TitanAi",
         "time": 57,
-        "line": 87
+        "line": 99
       },
       "title": "Main tank runs to Titan",
       "cue": "The gaols explode",
@@ -219,7 +219,7 @@
       "key": {
         "cls": "UwuP3TitanAi",
         "time": 57.8,
-        "line": 89
+        "line": 101
       },
       "title": "Everyone on Titan's left for the Tumults",
       "cue": "The gaols are gone and the Tumults start",
@@ -231,7 +231,7 @@
       "key": {
         "cls": "UwuP3TitanAi",
         "time": 66.6,
-        "line": 88
+        "line": 100
       },
       "title": "Main tank leads Titan off the wall",
       "cue": "The last Tumult lands",
@@ -243,7 +243,7 @@
       "key": {
         "cls": "UwuP3TitanAi",
         "time": 70.3,
-        "line": 92
+        "line": 104
       },
       "title": "Main tank to the centre",
       "cue": "Weight of the Land puddles",
@@ -255,7 +255,7 @@
       "key": {
         "cls": "UwuP3TitanAi",
         "time": 70.3,
-        "line": 91
+        "line": 103
       },
       "title": "Cross to Titan's right",
       "cue": "Weight of the Land puddles under the party",
@@ -267,7 +267,7 @@
       "key": {
         "cls": "UwuP3TitanAi",
         "time": 73.3,
-        "line": 94
+        "line": 106
       },
       "title": "Main tank steps back toward Titan",
       "cue": "The first Weight resolves",
@@ -279,7 +279,7 @@
       "key": {
         "cls": "UwuP3TitanAi",
         "time": 73.3,
-        "line": 93
+        "line": 105
       },
       "title": "Leave the second puddles",
       "cue": "The first Weight resolves and new puddles appear",
@@ -292,7 +292,7 @@
         "cls": "UwuP3TitanAi",
         "from": 76.1,
         "to": 147.60007,
-        "line": 214
+        "line": 256
       },
       "title": "Awakened Landslide: dodge twice",
       "cue": "Awakened Landslide lines, then a second set with no marker",
@@ -304,7 +304,7 @@
       "key": {
         "cls": "UwuP3TitanAi",
         "time": 84.9,
-        "line": 97
+        "line": 109
       },
       "title": "Second jump: run across from it",
       "cue": "Titan turns to face his second jump",
@@ -316,7 +316,7 @@
       "key": {
         "cls": "UwuP3TitanAi",
         "time": 90.1,
-        "line": 98
+        "line": 110
       },
       "title": "Stay inside the smaller floor",
       "cue": "Geocrush lands and the floor shrinks again",
@@ -328,7 +328,7 @@
       "key": {
         "cls": "UwuP3TitanAi",
         "time": 92.5,
-        "line": 99
+        "line": 111
       },
       "title": "Healer gaol: party in the middle",
       "cue": "A gaol marker on one healer",
@@ -348,7 +348,7 @@
       "key": {
         "cls": "UwuP3TitanAi",
         "time": 109.5,
-        "line": 101
+        "line": 113
       },
       "title": "Back to the same spots for the Tumults",
       "cue": "The awakened Landslide's second hit resolves",
@@ -368,7 +368,7 @@
       "key": {
         "cls": "UwuP3TitanAi",
         "time": 116,
-        "line": 102
+        "line": 114
       },
       "title": "Off tank takes the tankbusters",
       "cue": "The Tumults end",
@@ -388,7 +388,7 @@
       "key": {
         "cls": "UwuP3TitanAi",
         "time": 126,
-        "line": 116
+        "line": 129
       },
       "title": "Split around the boulders",
       "cue": "Mountain Buster resolves",
@@ -400,7 +400,7 @@
       "key": {
         "cls": "UwuP3TitanAi",
         "time": 128.3,
-        "line": 117
+        "line": 130
       },
       "title": "First Weight: go right",
       "cue": "Weight of the Land puddles under you",
@@ -412,7 +412,7 @@
       "key": {
         "cls": "UwuP3TitanAi",
         "time": 131.3,
-        "line": 118
+        "line": 131
       },
       "title": "Second Weight: back left",
       "cue": "The first puddles go off and new ones appear",
@@ -425,7 +425,7 @@
         "cls": "UwuP3TitanAi",
         "from": 134.5,
         "to": 140.8,
-        "line": 122
+        "line": 135
       },
       "title": "Third Weight: right again, then both Landslides",
       "cue": "New puddles, and Titan casts Landslide",
@@ -437,7 +437,7 @@
       "key": {
         "cls": "UwuP3TitanAi",
         "time": 141,
-        "line": 110
+        "line": 123
       },
       "title": "Main tank faces Titan away for the Rock Buster",
       "cue": "The last bombs explode",
@@ -449,7 +449,7 @@
       "key": {
         "cls": "UwuP3TitanAi",
         "time": 148.1,
-        "line": 111
+        "line": 124
       },
       "title": "Stack in the centre for the transition",
       "cue": "Titan leaves",

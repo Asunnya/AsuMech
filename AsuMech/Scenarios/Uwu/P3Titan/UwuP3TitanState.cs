@@ -31,7 +31,7 @@ public sealed class UwuP3TitanState
     public float FirstJumpBearing { get; }
     public float SecondJumpBearing { get; }
     public int SafeSide { get; }
-    public IReadOnlyList<PartyRole> GaolTargets { get; }
+    public IReadOnlyList<PartyRole> GaolTargets { get; private set; }
     public PartyRole JailedHealer { get; }
     public IReadOnlyList<IReadOnlyList<PartyRole>> WeightTargets { get; }
     public int LateBombStart { get; }
@@ -66,6 +66,10 @@ public sealed class UwuP3TitanState
         GaolWindowLandslideTarget = notJailed[rng.Next(notJailed.Length)];
         AwakenedLandslideTargets = [everyone[rng.Next(everyone.Length)], everyone[rng.Next(everyone.Length)]];
     }
+
+    // The first jailed is the one nearest Titan.
+    public void JailInOrder(PartyRole[] priority) =>
+        GaolTargets = GaolTargets.OrderBy(role => Array.IndexOf(priority, role)).ToList();
 
     private UwuP3TitanState(int firstJumpCardinal, int secondJumpCardinal, bool safeSideRight, IReadOnlyList<PartyRole> gaolTargets, PartyRole jailedHealer)
     {

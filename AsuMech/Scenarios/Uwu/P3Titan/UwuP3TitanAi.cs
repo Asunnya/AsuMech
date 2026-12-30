@@ -10,12 +10,13 @@ using AsuMech.Core.SimObjects;
 
 namespace AsuMech.Scenarios.Uwu.P3Titan;
 
-public sealed class UwuP3TitanAi(bool lpdu = false) : IScenarioAi<UwuP3TitanState>
+public sealed class UwuP3TitanAi(bool lpdu = false, bool kr = false) : IScenarioAi<UwuP3TitanState>
 {
     public static UwuP3TitanAi Lpdu => new(lpdu: true);
+    public static UwuP3TitanAi Kr => new(kr: true);
 
-    public string Name => lpdu ? "EU · LPDU" : "Zeal / The Balance";
-    string IScenarioAi.Group => lpdu ? "EU" : "NA";
+    public string Name => kr ? "KR" : lpdu ? "EU · LPDU" : "Zeal / The Balance";
+    string IScenarioAi.Group => kr ? "KR" : lpdu ? "EU" : "NA";
 
     private const float RunSpeed = 6f;
     private const float FastestRun = 6.5f;
@@ -39,9 +40,19 @@ public sealed class UwuP3TitanAi(bool lpdu = false) : IScenarioAi<UwuP3TitanStat
     private const float OneStep = 45f;
     private const float LeastStep = 15f;
     private const float MostSteps = 100f;
+    private const float Counterclockwise = 1f;
+    private const float Clockwise = -1f;
 
     private static readonly PartyRole[] TitansSide = [PartyRole.MainTank, PartyRole.OffTank, PartyRole.MeleeDpsA, PartyRole.MeleeDpsB];
     private static readonly PartyRole[] AcrossFromTitan = [PartyRole.RegenHealer, PartyRole.ShieldHealer, PartyRole.PhysRangedDps, PartyRole.CasterDps];
+
+    private static readonly PartyRole[] MainTankAlone = [PartyRole.MainTank];
+    private static readonly PartyRole[] EveryoneElse =
+    [
+        PartyRole.OffTank, PartyRole.MeleeDpsA, PartyRole.MeleeDpsB, PartyRole.PhysRangedDps,
+        PartyRole.CasterDps, PartyRole.RegenHealer, PartyRole.ShieldHealer,
+    ];
+    private static readonly PartyRole[] GaolsFromTitanHealersLast = EveryoneElse;
 
     private static readonly Vector2 TitansLeftSide = new(12f, -5.8f);
     private static readonly Vector2 TitansRightSide = new(12f, 5.8f);
@@ -62,6 +73,7 @@ public sealed class UwuP3TitanAi(bool lpdu = false) : IScenarioAi<UwuP3TitanStat
         wedgePlan = null;
         world = worldParam;
         ForgetWhereBotsAreHeading();
+        if (kr) state.JailInOrder(GaolsFromTitanHealersLast);
         var ai = new AiManager(world);
 
         ai.Move(0.5f, () => Group(new Vector2(0f, 16.5f)));
@@ -100,7 +112,8 @@ public sealed class UwuP3TitanAi(bool lpdu = false) : IScenarioAi<UwuP3TitanStat
         PlanEvery(ai, 104.9f, 109.4f, _ => []);
         ai.Move(109.5f, PartyInFrontHolderBehindTitan, jitter: 0f);
         ai.Move(116.0f, OffTankBehindTitanForTheBuster, jitter: 0f);
-        if (lpdu) MerryGoRound(ai);
+        if (kr) MainTankCirclesOneWayEveryoneElseTheOther(ai);
+        else if (lpdu) MerryGoRound(ai);
         else
         {
             ai.Move(126.0f, PartyBehindTitanRangedInFront, jitter: 0f);
@@ -123,6 +136,35 @@ public sealed class UwuP3TitanAi(bool lpdu = false) : IScenarioAi<UwuP3TitanStat
         }
     }
 
+    private void MainTankCirclesOneWayEveryoneElseTheOther(AiManager ai)
+    {
+        ai.Move(126.0f, () => ApartFromTitansFront(0f), jitter: 0f);
+        ai.Move(128.3f, () => ApartFromTitansFront(OneStep), jitter: 0f);
+        ai.Move(131.3f, () => ApartFromTitansFront(2f * OneStep), jitter: 0f);
+        for (var t = 134.5f; t < 141.0f; t += PlanStep)
+        {
+            var at = t;
+            ai.Move(at, () => state.LivePlan.Decide(at, () => BothKeepCirclingIntoTheClear(at)), jitter: 0f);
+        }
+    }
+
+    private IAiMove ApartFromTitansFront(float degrees)
+    {
+        groupTarget = null;
+        var spots = new Vector2?[8];
+        SendHalf(spots, MainTankAlone, OnTheMerryGoRound(degrees));
+        SendHalf(spots, EveryoneElse, OnTheMerryGoRound(-degrees));
+        return AiMove.Create(spots).NaturalOrder();
+    }
+
+    private IAiMove BothKeepCirclingIntoTheClear(float now)
+    {
+        var spots = new Vector2?[8];
+        HalfDodgesOnwards(spots, MainTankAlone, 2f * OneStep, now, Counterclockwise);
+        HalfDodgesOnwards(spots, EveryoneElse, -2f * OneStep, now, Clockwise);
+        return AiMove.Create(spots).NaturalOrder();
+    }
+
     private IAiMove HalvesAt(float degreesRightOfTitan)
     {
         groupTarget = null;
@@ -143,24 +185,24 @@ public sealed class UwuP3TitanAi(bool lpdu = false) : IScenarioAi<UwuP3TitanStat
     private IAiMove HalvesDodgeRightAgain(float now)
     {
         var spots = new Vector2?[8];
-        HalfDodgesRight(spots, TitansSide, 0f, now);
-        HalfDodgesRight(spots, AcrossFromTitan, 180f, now);
+        HalfDodgesOnwards(spots, TitansSide, 0f, now, Counterclockwise);
+        HalfDodgesOnwards(spots, AcrossFromTitan, 180f, now, Counterclockwise);
         return AiMove.Create(spots).NaturalOrder();
     }
 
-    private void HalfDodgesRight(Vector2?[] spots, PartyRole[] half, float startedAt, float now)
+    private void HalfDodgesOnwards(Vector2?[] spots, PartyRole[] half, float startedAt, float now, float direction)
     {
         var members = half.Select(role => world.Party.Get(role)).OfType<SimCharacter>().Where(m => m.IsAlive()).ToList();
         if (members.Count == 0) return;
         var from = CentreOfTheBots(members);
         var all = state.Hazards.Where(h => h.At > now).OrderBy(h => h.At).ToList();
         var secondLandslideLater = all.Where(h => !h.IsLane || h.At < now + TooCloseToPutOff).ToList();
-        bool ToTheRight(Vector2 spot) => DegreesRightOf(startedAt, spot) is >= LeastStep and <= MostSteps;
+        bool Onwards(Vector2 spot) => direction * DegreesRightOf(startedAt, spot) is >= LeastStep and <= MostSteps;
         SendHalf(spots, half,
-            ClearSpot(all, ToTheRight) ?? ClearSpot(secondLandslideLater, ToTheRight) ?? ClearSpot(all) ?? ClearSpot(Imminent(all, now)) ?? from);
+            ClearSpot(all, Onwards) ?? ClearSpot(secondLandslideLater, Onwards) ?? ClearSpot(all) ?? ClearSpot(Imminent(all, now)) ?? from);
 
         Vector2? ClearSpot(List<UwuP3TitanState.Hazard> hazards, Func<Vector2, bool>? allowed = null) =>
-            NearestClearSpotTowards(OnTheMerryGoRound(startedAt + OneStep), from, now, hazards, allowed);
+            NearestClearSpotTowards(OnTheMerryGoRound(startedAt + direction * OneStep), from, now, hazards, allowed);
     }
 
     private float DegreesRightOf(float startedAt, Vector2 spot) =>
