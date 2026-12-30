@@ -9,16 +9,11 @@ using static AsuMech.Scenarios.M9s.M9sConstants;
 
 namespace AsuMech.Scenarios.M9s;
 
-public sealed class M9sBatStompDodge(SimWorld world, M9sBatPattern pattern, Func<Vector3, bool> isInsideArena, IReadOnlyList<float> radii)
+public sealed class M9sBatStompDodge(SimWorld world, M9sBatPattern pattern, Func<Vector3, bool> isInsideArena, M9sStompHomes homes)
 {
     private readonly AiManager ai = new(world);
 
-    public static readonly float[] ToxicMarkerBearings = [0f, 180f, 225f, 135f, 270f, 90f, 315f, 45f];
-
-    public const float MarkerRadius = 12f;
-
     private static readonly float[] BearingOffsets = BuildBearingOffsets();
-    private const float BlastClearance = M9sBatPattern.BlastRadius + 1.5f;
     private const float PopHitReach = M9sBatPattern.BlastRadius + 0.75f;
     private const float VulnSeconds = 1.96f;
     private const float VulnMargin = 0.3f;
@@ -33,7 +28,7 @@ public sealed class M9sBatStompDodge(SimWorld world, M9sBatPattern pattern, Func
         var spots = new Vector2?[8];
         for (var slot = 0; slot < 8; slot++)
         {
-            var p = M9sBatPattern.AtBearing(ToxicMarkerBearings[slot], MarkerRadius);
+            var p = M9sBatPattern.AtBearing(homes.Bearings[slot], homes.StompRadii[slot]);
             spots[slot] = new Vector2(p.X, p.Z);
         }
         return spots;
@@ -57,8 +52,8 @@ public sealed class M9sBatStompDodge(SimWorld world, M9sBatPattern pattern, Func
             if (world.Party.Get(slot) is not { } member || !member.IsAlive()) continue;
             var from = Flat(member.Position);
             var cursed = IsCursed(member);
-            var choice = SafestSpotNearMarker(slot, HomeRadius(slot, ringIndex), from, cursed, blasts, blastAt, decidedAt, steps, planned, vulnUntil, playerSlot);
-            var spot = choice?.Spot ?? WidestBerthNearMarker(ToxicMarkerBearings[slot], blasts);
+            var choice = SafestSpotNearMarker(slot, homes.RadiusAfterStomp(slot, ringIndex), from, cursed, blasts, blastAt, decidedAt, steps, planned, vulnUntil, playerSlot);
+            var spot = choice?.Spot ?? WidestBerthNearMarker(slot, blasts);
             planned[slot] = choice?.Path ?? new Trajectory(pattern, decidedAt, from, Flat(spot), cursed, steps);
             ai.Order(member, spot, decidedAt);
             if (world.Party.IsBotDriven(member)) member.MoveTo(spot);
@@ -72,12 +67,12 @@ public sealed class M9sBatStompDodge(SimWorld world, M9sBatPattern pattern, Func
         (Vector3, Trajectory)? best = null;
         var bestScore = (Bots: int.MaxValue, Player: int.MaxValue, Cost: float.MaxValue);
         foreach (var offset in BearingOffsets)
-            foreach (var radius in radii)
+            foreach (var radius in homes.Radii)
             {
                 var cost = MathF.Abs(offset) / 12f + MathF.Abs(radius - homeRadius) / 2.5f;
                 if (bestScore is { Bots: 0, Player: 0 } && cost >= bestScore.Cost) continue;
-                var spot = M9sBatPattern.AtBearing(ToxicMarkerBearings[slot] + offset, radius);
-                if (!isInsideArena(spot) || NearestDistance(spot, blasts) < BlastClearance) continue;
+                var spot = M9sBatPattern.AtBearing(homes.Bearings[slot] + offset, radius);
+                if (!isInsideArena(spot) || NearestDistance(spot, blasts) < M9sBatPattern.BlastRadius + homes.BlastMargin) continue;
                 if (Vector2.Distance(from, Flat(spot)) / RunSpeed > blastAt - decidedAt - ArrivalMargin) continue;
                 var path = new Trajectory(pattern, decidedAt, from, Flat(spot), cursed, steps);
                 planned[slot] = path;
@@ -139,14 +134,14 @@ public sealed class M9sBatStompDodge(SimWorld world, M9sBatPattern pattern, Func
         }
     }
 
-    private Vector3 WidestBerthNearMarker(float markerBearing, IReadOnlyList<Vector3> blasts)
+    private Vector3 WidestBerthNearMarker(int slot, IReadOnlyList<Vector3> blasts)
     {
-        var best = M9sBatPattern.AtBearing(markerBearing, MarkerRadius);
+        var best = M9sBatPattern.AtBearing(homes.Bearings[slot], homes.StompRadii[slot]);
         var bestClearance = float.MinValue;
         foreach (var offset in BearingOffsets)
-            foreach (var radius in radii)
+            foreach (var radius in homes.Radii)
             {
-                var spot = M9sBatPattern.AtBearing(markerBearing + offset, radius);
+                var spot = M9sBatPattern.AtBearing(homes.Bearings[slot] + offset, radius);
                 if (!isInsideArena(spot)) continue;
                 var clearance = NearestDistance(spot, blasts);
                 if (clearance <= bestClearance) continue;
@@ -166,17 +161,6 @@ public sealed class M9sBatStompDodge(SimWorld world, M9sBatPattern pattern, Func
         }
         return offsets.ToArray();
     }
-
-    private static float HomeRadius(int slot, int ringIndex)
-        => RunsToTheMiddleAfterTheRing((PartyRole)slot)
-            ? ringIndex > 0 ? MiddleRadius : MarkerRadius
-            : ringIndex < 2 ? ByTheWallRadius : MarkerRadius;
-
-    private static bool RunsToTheMiddleAfterTheRing(PartyRole role)
-        => role is PartyRole.MainTank or PartyRole.OffTank or PartyRole.MeleeDpsA or PartyRole.MeleeDpsB;
-
-    private const float MiddleRadius = 2f;
-    private const float ByTheWallRadius = 17f;
 
     private static Vector2 Flat(Vector3 p) => new(p.X, p.Z);
 

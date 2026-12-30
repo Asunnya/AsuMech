@@ -5,16 +5,18 @@ using AsuMech.Core.SimObjects;
 
 namespace AsuMech.Scenarios.M9s.VampStomp;
 
-public sealed class M9sVampStompAi : IScenarioAi<M9sVampStompState>
+public sealed class M9sVampStompAi(bool kr = false) : IScenarioAi<M9sVampStompState>
 {
-    public string Name => "Toxic / Hector";
+    public string Name => kr ? "KR · 09STOP" : "Toxic / Hector";
+    public string Group => kr ? "KR" : "NA";
 
     private static readonly float[] SquareArenaRadii = [2f, 3.5f, 5f, 8.5f, 10f, 11f, 12f, 14.5f, 17f, 19.5f, 22f, 24.5f, 26.5f];
+    private const float CornerRadius = 21.6f;
     private const float ArenaReach = M9sConstants.Geometry.ArenaHalfWidth - 1f;
 
     public void Run(M9sVampStompState state, SimWorld world)
     {
-        var dodge = new M9sBatStompDodge(world, state.Bats, IsInsideSquareArena, SquareArenaRadii);
+        var dodge = new M9sBatStompDodge(world, state.Bats, IsInsideSquareArena, Homes(state.Bats));
         var ai = new AiManager(world);
         ai.Move(0.5f, Uptime);
         ai.Move(12.5f, TanksSplitForHardcore);
@@ -24,6 +26,8 @@ public sealed class M9sVampStompAi : IScenarioAi<M9sVampStompState>
         world.Events.Add(38.1f, () => dodge.DodgeBatRing(2, 38.1f, 41.6f));
         ai.Move(41.6f, StackForBrutalRain);
     }
+
+    private M9sStompHomes Homes(M9sBatPattern bats) => kr ? M9sStompHomes.Kr(bats, CornerRadius) : M9sStompHomes.Toxic(SquareArenaRadii);
 
     private static IAiMove Uptime() => AiMove.Create(
         new(0f, -5f),
