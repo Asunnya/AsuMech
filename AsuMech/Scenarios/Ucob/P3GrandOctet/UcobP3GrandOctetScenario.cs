@@ -27,6 +27,8 @@ public sealed class UcobP3GrandOctetScenario : IMultiplayerReplayable
         new UcobP3GrandOctetAi(tankLimitBreak: false),
         new UcobP3GrandOctetTuuflessAi(tankLimitBreak: true),
         new UcobP3GrandOctetTuuflessAi(tankLimitBreak: false),
+        new UcobP3GrandOctetKrAi(tankLimitBreak: false),
+        new UcobP3GrandOctetKrAi(tankLimitBreak: true),
     ];
 
     private readonly UcobP3GrandOctetSettingsWindow settingsWindow = new();
