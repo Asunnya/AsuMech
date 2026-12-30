@@ -150,6 +150,7 @@ public class UltimateAnnihilationScenarioTests
 
     [TestCase(0, 2, OffTank)]
     [TestCase(1, 3, MainTank)]
+    [TestCase(2, 1, MainTank)]
     public void TheFirstTwoOrbsAreSoakedByTheStratsNumberAndTheLastTwoByOneTank(int strat, int firstSoakers, PartyRole lastSoaker)
     {
         foreach (var seed in Enumerable.Range(0, 10))
@@ -173,5 +174,20 @@ public class UltimateAnnihilationScenarioTests
             var together = new[] { MainTank, OffTank, MeleeDpsA }.Take(firstSoakers).Order().ToArray();
             Assert.That(soakers, Is.EqualTo(new[] { together, together, [lastSoaker], [lastSoaker] }), $"seed {seed}");
         }
+    }
+
+    [Test]
+    public void KrOffTankWhoStaysOnTheOrbsIsHitWithTheMainTankAndStillLives()
+    {
+        var hit = false;
+        ScenarioRun.Execute(typeof(UltimateAnnihilationScenario), 2, 4, new ScenarioRunOptions
+        {
+            PlayerRole = OffTank,
+            StopAt = 30f,
+            WriteArtifactsOnFailure = false,
+            Takeovers = [new Takeover(23f, new Vector2(2.6f, -4.4f))],
+            Probe = probe => hit |= probe.Time > 23.2f && probe.Member(OffTank)!.Health < probe.Member(OffTank)!.MaxHealth,
+        });
+        Assert.That(hit, Is.True);
     }
 }

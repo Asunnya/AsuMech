@@ -9,12 +9,13 @@ using AsuMech.Core.UserActions;
 
 namespace AsuMech.Scenarios.Uwu.UltimateAnnihilation;
 
-public class UltimateAnnihilationAi(bool lpdu = false) : IScenarioAi<UltimateAnnihilationState>
+public class UltimateAnnihilationAi(bool lpdu = false, bool kr = false) : IScenarioAi<UltimateAnnihilationState>
 {
     public static UltimateAnnihilationAi Lpdu => new(lpdu: true);
+    public static UltimateAnnihilationAi Kr => new(kr: true);
 
-    public string Name => lpdu ? "EU · LPDU" : "NAUR";
-    string IScenarioAi.Group => lpdu ? "EU" : "NA";
+    public string Name => kr ? "KR" : lpdu ? "EU · LPDU" : "NAUR";
+    string IScenarioAi.Group => kr ? "KR" : lpdu ? "EU" : "NA";
 
     private const float RunSpeed = 6.5f;
     private const float PlanSpeed = 6f;
@@ -72,16 +73,16 @@ public class UltimateAnnihilationAi(bool lpdu = false) : IScenarioAi<UltimateAnn
         ai.Move(15f, () => Live(15f, () => Plan(Dodging(15f, Everyone(EastOfStack)))));
         ai.Move(17.6f, () => Live(17.6f, () => Plan(Dodging(17.6f, Everyone(WestStack), InsideTheEye))));
         ai.Move(20.6f, () => Live(20.6f, () => ClearOfTheFirstMesohigh(20.6f,
-            WithTheMeleeWhoSoaks(MeleeOrb, BothHealersWest(Group(NorthWestOfStack, MainTankOrb, OffTankOrb, searingWind: HealersWest, firstMesohigh: new(-1f, 6.5f)))))));
+            WithTheMeleeWhoSoaks(MeleeOrb, BothHealersWest(Group(NorthWestOfStack, MainTankOrb, OffTankOnTheOrbOrWithTheParty(OffTankOrb, NorthWestOfStack), searingWind: HealersWest, firstMesohigh: new(-1f, 6.5f)))))));
         ai.Move(23f, () => Live(23f, () => Plan(Dodging(23f, Only(state.FirstMesohighTaker, new(-8.5f, -3f))))));
         foreach (var at in new[] { 23.1f, 23.6f, 24.1f, 24.6f, 25.1f, 25.6f })
             ai.Move(at, () => Live(at, () => TanksPopTheOrbOnceThePartyIsClear(at)));
         ai.Move(24.5f, () => Live(24.5f, () => Plan(Dodging(24.5f, Only(state.SearingWindTarget, new(-3f, 14f))))));
         ai.Move(24.5f, () => Live(24.5f, () => Plan(Dodging(24.5f, Only(OtherHealer, NorthEdge)))));
         ai.Move(25.65f, () => Live(25.65f, () => AheadOfFeatherRain(25.65f, 26.81f,
-            WithTheMeleeWhoSoaks(new(6.5f, -8.8f), Group(NorthEdge, new(4.5f, -8f), new(6f, -7f), searingWind: new(0f, 17.5f), firstMesohigh: new(-10.5f, -8f))))));
+            WithTheMeleeWhoSoaks(new(6.5f, -8.8f), Group(NorthEdge, new(4.5f, -8f), OffTankOnTheOrbOrWithTheParty(new(6f, -7f), NorthEdge), searingWind: new(0f, 17.5f), firstMesohigh: new(-10.5f, -8f))))));
         ai.Move(26f, () => Live(26f, () => OutOfThePuddles(26f)));
-        ai.Move(27.3f, () => Plan(WithTheMeleeWhoSoaks(MeleeOrb, Group(NorthEdge, MainTankOrb, OffTankOrb, searingWind: new(0f, 17.5f), firstMesohigh: new(-10.5f, -8f)))));
+        ai.Move(27.3f, () => Plan(WithTheMeleeWhoSoaks(MeleeOrb, Group(NorthEdge, MainTankOrb, OffTankOnTheOrbOrWithTheParty(OffTankOrb, NorthEdge), searingWind: new(0f, 17.5f), firstMesohigh: new(-10.5f, -8f)))));
         ai.Move(28.8f, () => Plan(WithTheMeleeWhoSoaks(NorthEdge, OneTankOnTheLastOrbs(null, resting: new(-1.5f, -15.5f), soaking: new(1f, -16.5f)))));
         ai.Move(29.2f, () => Plan(Only(state.FirstMesohighTaker, NorthEdge)));
         ai.Move(31.8f, () => Plan(SearingWindHoldsStill(OneTankOnTheLastOrbs(NorthWestOutOfLines, resting: new(-8.5f, -10f), soaking: new(7.5f, -11f)))));
@@ -176,7 +177,7 @@ public class UltimateAnnihilationAi(bool lpdu = false) : IScenarioAi<UltimateAnn
     private IAiMove TanksPopTheOrbOnceThePartyIsClear(float now)
     {
         var spots = new Vector2?[8];
-        var tanks = new[] { PartyRole.MainTank, PartyRole.OffTank }
+        var tanks = (kr ? new[] { PartyRole.MainTank } : [PartyRole.MainTank, PartyRole.OffTank])
             .Select(role => world.Party.Get(role))
             .Where(tank => tank != null && tank.IsAlive())
             .ToList();
@@ -187,7 +188,7 @@ public class UltimateAnnihilationAi(bool lpdu = false) : IScenarioAi<UltimateAnn
             .Any(slot => IsBot(slot) && !Soaks(slot, now) && Vector2.Distance(Projected(slot, arrival, now), Orb) <= OrbBlastClearance);
         if (partyInTheBlast && !lastChance) return Plan(spots);
         spots[(int)PartyRole.MainTank] = MainTankOrb;
-        spots[(int)PartyRole.OffTank] = OffTankOrb;
+        if (!kr) spots[(int)PartyRole.OffTank] = OffTankOrb;
         return Plan(WithTheMeleeWhoSoaks(MeleeOrb, spots));
     }
 
@@ -197,7 +198,7 @@ public class UltimateAnnihilationAi(bool lpdu = false) : IScenarioAi<UltimateAnn
         return spots;
     }
 
-    private bool Soaks(int slot, float now) => IsTank(slot) || lpdu && slot == (int)PartyRole.MeleeDpsA && now < SecondOrbPopped;
+    private bool Soaks(int slot, float now) => (kr ? slot == (int)PartyRole.MainTank : IsTank(slot)) || lpdu && slot == (int)PartyRole.MeleeDpsA && now < SecondOrbPopped;
 
     private Vector2?[] Dodging(float now, Vector2?[] spots, float reach = ArenaReach)
     {
@@ -308,14 +309,16 @@ public class UltimateAnnihilationAi(bool lpdu = false) : IScenarioAi<UltimateAnn
     }
 
     private Vector2?[] OneTankOnTheLastOrbs(Vector2? group, Vector2 resting, Vector2 soaking, Vector2? searingWind = null) =>
-        lpdu ? Group(group, soaking, resting, searingWind) : Group(group, resting, soaking, searingWind);
+        kr ? Group(group, soaking, group, searingWind) : lpdu ? Group(group, soaking, resting, searingWind) : Group(group, resting, soaking, searingWind);
 
     private Vector2?[] TanksBackToTheirSides()
     {
         var spots = Only(PartyRole.MainTank, new(-2.5f, -6f));
-        if (lpdu) spots[(int)PartyRole.OffTank] = OffTankOrb;
+        if (lpdu || kr) spots[(int)PartyRole.OffTank] = OffTankOrb;
         return spots;
     }
+
+    private Vector2 OffTankOnTheOrbOrWithTheParty(Vector2 orb, Vector2 party) => kr ? party : orb;
 
     private Vector2?[] Group(Vector2? group, Vector2? mainTank, Vector2? offTank, Vector2? searingWind = null, Vector2? firstMesohigh = null)
     {

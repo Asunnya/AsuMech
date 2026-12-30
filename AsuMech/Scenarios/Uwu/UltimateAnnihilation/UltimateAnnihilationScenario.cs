@@ -19,7 +19,7 @@ public sealed class UltimateAnnihilationScenario : IMultiplayerReplayable
     public string Name => "Ultimate Annihilation";
     public IPhase Phase => UwuZone.Ultima;
     public bool SupportsMultiplayer => true;
-    public IReadOnlyList<IScenarioAi> AiStrats => [new UltimateAnnihilationAi(), UltimateAnnihilationAi.Lpdu];
+    public IReadOnlyList<IScenarioAi> AiStrats => [new UltimateAnnihilationAi(), UltimateAnnihilationAi.Lpdu, UltimateAnnihilationAi.Kr];
     public void DrawSettings() => settingsWindow.Draw();
     public object SettingsOverrides => settingsWindow.Overrides;
     public bool HasPerPlayerSettings => true;
