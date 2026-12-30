@@ -120,4 +120,9 @@ public sealed class TopP3MonitorsAi(TopP3MonitorsAi.Layout layout, bool automark
         for (var i = 0; i < others.Count; i++) marks[others[i]] = attacks[i];
         return marks;
     }
+
+    public static readonly Layout Kr = new(TopKr.Name, Lpdu.Conga,
+        [new(-8.3f, -12.2f), new(-13f, -5.9f), new(-13f, 5.9f)],
+        [new(-1f, -17.5f), new(4f, 0f), new(14.4f, 0f), new(-0.6f, 10.4f), new(-0.7f, 18.5f)],
+        [270f, 0f, 180f]);
 }

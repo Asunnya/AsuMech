@@ -35,6 +35,7 @@ public sealed class TopP3MonitorsScenario : IMultiplayerReplayable
     [
         new TopP3MonitorsAi(TopP3MonitorsAi.Na, automarkers: true), new TopP3MonitorsAi(TopP3MonitorsAi.Na, automarkers: false),
         new TopP3MonitorsAi(TopP3MonitorsAi.Lpdu, automarkers: true), new TopP3MonitorsAi(TopP3MonitorsAi.Lpdu, automarkers: false),
+        new TopP3MonitorsAi(TopP3MonitorsAi.Kr, automarkers: false),
     ];
 
     private static readonly (ushort Id, string Key)[] GimmickTimelines = [(6738, "mon_sp/gimmick/z3of_boss_gimmick06")];
