@@ -215,10 +215,12 @@ public abstract class TeaP2NisiWalkingAi : IScenarioAi<TeaP2BjCcState>
         return mine is not null && theirs is not null || seats[(int)role].Partner != other;
     }
 
+    protected virtual bool TakesAPassersByJudgment => true;
+
     protected virtual bool AboutToTakeDifferentNisi(PartyRole role, PartyRole other) => false;
 
     private bool CopyLastsToGavel(PartyRole taker, NisiLetter? held, NisiLetter? offered)
-        => world.Events.Elapsed > JudgmentCopiesLastFrom && held is null && offered == state.Judgment[taker];
+        => TakesAPassersByJudgment && world.Events.Elapsed > JudgmentCopiesLastFrom && held is null && offered == state.Judgment[taker];
 
     private void Head(PartyRole role, SimCharacter member, Vector2 to)
     {

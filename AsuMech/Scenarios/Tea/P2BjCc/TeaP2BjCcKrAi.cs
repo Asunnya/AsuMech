@@ -62,8 +62,8 @@ public sealed class TeaP2BjCcKrAi : TeaP2NisiWalkingAi
         Go(72.3f + offTankLate, 74.4f + offTankLate, () => [(OffTank, new(6.8f, 5.8f)), (MeleeDpsA, new(1.4f, 0.2f))]);
         Go(74.4f + offTankLate, 76.2f + offTankLate, () => [(OffTank, new(2.2f, 0.2f))]);
         Meet(72.3f + offTankLate, MeleeDpsA, OffTank);
-        Go(74.6f, 80f, () => [(LightningHealer, new(-16.4f, 5.4f))]);
-        Go(75.4f, 81f, SecondWater);
+        Go(73.9f, 80f, () => [(LightningHealer, new(-16.4f, 5.4f))]);
+        Go(74.7f, 81f, SecondWater);
         Go(76.8f + offTankLate, 80f + offTankLate, () => [(OffTank, state.IceTank == OffTank ? new(3f, 0.8f) : new(6.5f, -1.7f))]);
         Go(80f, 82.7f, () => [(MeleeDpsA, new(12.6f, 3.4f))]);
         Go(83.3f, 85.6f, () => [(LightningHealer, new(-12f, -4f))]);
@@ -212,8 +212,8 @@ public sealed class TeaP2BjCcKrAi : TeaP2NisiWalkingAi
     {
         if (state.Objects.CruiseChaser is not { } cruiseChaser) yield break;
         var ahead = new Vector2(MathF.Sin(cruiseChaser.Rotation), MathF.Cos(cruiseChaser.Rotation));
-        yield return (OffTank, Flat(cruiseChaser.Position) + ahead * 7f);
-        yield return (MeleeDpsA, Flat(cruiseChaser.Position) + ahead * 9f + Rotate(ahead, -90f) * 1.6f);
+        yield return (OffTank, Flat(cruiseChaser.Position) + ahead * 6.2f);
+        yield return (MeleeDpsA, Flat(cruiseChaser.Position) + ahead * 9.4f + Rotate(ahead, 90f) * 2.6f);
     }
 
     private static Vector2 DiagonalSpot(PartyRole support) => support switch
@@ -256,7 +256,7 @@ public sealed class TeaP2BjCcKrAi : TeaP2NisiWalkingAi
         var around = new[] { MeleeDpsA, MeleeDpsB, PhysRangedDps, CasterDps, WaterHealer }.Where(r => r != holder && r != SecondWaterHolder).ToList();
         return around.IndexOf(role) switch
         {
-            0 => new(3.3f, 8.8f),
+            0 => new(5.1f, 10.4f),
             1 => new(-3.4f, 15.4f),
             _ => new(3.4f, 15.4f),
         };
@@ -274,6 +274,8 @@ public sealed class TeaP2BjCcKrAi : TeaP2NisiWalkingAi
         > -11f => new(-9.4f, -15.9f),
         _ => new(-10.6f, -15.4f),
     };
+
+    protected override bool TakesAPassersByJudgment => false;
 
     protected override bool AboutToTakeDifferentNisi(PartyRole role, PartyRole other)
         => world.Events.Elapsed > JudgmentCopiesLastFrom && state.Judgment[role] != state.Judgment[other];
