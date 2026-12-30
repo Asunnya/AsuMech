@@ -1,0 +1,661 @@
+{
+  "scenario": "TeaP2BjCcScenario",
+  "strat": "KR",
+  "sources": [
+    {
+      "label": "KR party finder sheet - TEA",
+      "url": "https://docs.google.com/spreadsheets/d/1E99tRdITLzM1J0sTHIvrsy3LwKHUDLPL1QiUq3pZOnc/edit?gid=497696159#gid=497696159"
+    }
+  ],
+  "steps": [
+    {
+      "key": {
+        "cls": "TeaP2BjCcKrAi",
+        "time": 1,
+        "line": 42
+      },
+      "title": "Clock around the middle",
+      "cue": "J Kick",
+      "rule": "Make a small circle, never touching. Clockwise from north: H2, D4, ST, D1, H1, D3, MT, D2. MT holds Brute Justice on the west, ST holds Cruise Chaser on the east.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TeaP2BjCcKrAi",
+        "time": 25.4,
+        "line": 43
+      },
+      "title": "Out of the chakrams",
+      "cue": "Two Steam Chakrams appear on opposite walls",
+      "rule": "Run straight out to the wall on your own side of the circle, clear of both chakram paths. Keep the order you stood in, so nobody crosses another Nisi.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TeaP2BjCcKrAi",
+        "time": 32.4,
+        "line": 44
+      },
+      "title": "Back to the circle",
+      "cue": "The chakrams have gone past",
+      "rule": "Everyone returns to the same place in the circle.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TeaP2BjCcKrAi",
+        "time": 39.6,
+        "line": 46
+      },
+      "title": "ST baits Spin Crusher",
+      "cue": "Photon hits",
+      "rule": "ST steps outside on the east so Cruise Chaser cleaves away from the party. D1 waits south-east of the middle. The other pairs pass now.",
+      "tolerance": 2,
+      "skip": false,
+      "roles": {
+        "OffTank": {
+          "rule": "Go out east and point Spin Crusher away from everyone."
+        },
+        "MeleeDpsA": {
+          "rule": "Wait south-east for ST; your pass comes after the cleave."
+        }
+      }
+    },
+    {
+      "key": {
+        "cls": "TeaP2BjCcKrAi",
+        "time": 39.6,
+        "line": 45
+      },
+      "title": "First Nisi pass",
+      "cue": "Photon has gone off",
+      "rule": "D2 touches MT, D3 touches H1 and D4 touches H2. Go straight to your partner and come near nobody else.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TeaP2BjCcKrAi",
+        "time": 46.2,
+        "line": 47
+      },
+      "title": "ST and D1 pass",
+      "cue": "Spin Crusher goes off",
+      "rule": "ST comes back in and touches D1.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TeaP2BjCcKrAi",
+        "time": 46.3,
+        "line": 50
+      },
+      "title": "First Water at A, Lightning by the MT",
+      "cue": "The first Nisi pass is done",
+      "rule": "The healer with Water stands on A with the other healer and the DPS around it. The DPS with Lightning goes next to MT on the west. Nobody else may stand near that pair.",
+      "tolerance": 2,
+      "skip": false,
+      "roles": {
+        "MainTank": {
+          "rule": "Stay west and share Lightning with whoever has it."
+        },
+        "RegenHealer": {
+          "rule": "North, at A: on the marker if Water is yours, beside it if not."
+        },
+        "ShieldHealer": {
+          "rule": "North, at A: on the marker if Water is yours, beside it if not."
+        }
+      }
+    },
+    {
+      "key": {
+        "cls": "TeaP2BjCcKrAi",
+        "from": 49.8,
+        "to": 106.5,
+        "line": 119
+      },
+      "title": "From the pass to the stacks",
+      "cue": "You have touched your partner",
+      "rule": "First pass: ST returns east; D1 joins MT if Lightning is on D1, and stays out south-east if not. Third pass: Water stacks at C with D1 and whoever had no part in the second Water; Lightning stacks beside ST on the east with the healer who took the last one. MT goes west, and whoever carried the second Water stays out of both.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TeaP2BjCcKrAi",
+        "from": 49.8,
+        "to": 106.5,
+        "line": 118
+      },
+      "title": "First lightning or aside",
+      "tolerance": 2,
+      "skip": true
+    },
+    {
+      "key": {
+        "cls": "TeaP2BjCcKrAi",
+        "time": 53.7,
+        "line": 51
+      },
+      "title": "Leave the tornado",
+      "cue": "Water and Lightning have gone off",
+      "rule": "Get away from the tornado at A. The healers run round the edge to the east, H1 on the inside and H2 at the wall. D4 goes to C, D3 round the west side, D1 and D2 stay near the middle.",
+      "tolerance": 2,
+      "skip": false,
+      "roles": {
+        "RegenHealer": {
+          "rule": "East, on the inside."
+        },
+        "ShieldHealer": {
+          "rule": "East, at the wall."
+        }
+      }
+    },
+    {
+      "key": {
+        "cls": "TeaP2BjCcKrAi",
+        "time": 55.4,
+        "line": 52
+      },
+      "title": "MT steps back west",
+      "cue": "The party has left",
+      "rule": "MT settles Brute Justice on the west side again.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TeaP2BjCcKrAi",
+        "time": 58.4,
+        "line": 53
+      },
+      "title": "D3 to the south",
+      "cue": "Missile Command starts casting",
+      "rule": "D3 comes round to just north of C.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TeaP2BjCcKrAi",
+        "time": 61.72,
+        "line": 54
+      },
+      "title": "Healers move on for the mines",
+      "cue": "The fire puddles land under you",
+      "rule": "H1 and H2 step south out of the fire and wait there, H1 inside and H2 outside: the two minefields land under them.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TeaP2BjCcKrAi",
+        "time": 63.8,
+        "line": 56
+      },
+      "title": "Ice and Enumerations",
+      "cue": "Marks appear on two DPS and a tank",
+      "rule": "The tank with the ice mark goes next to the tornado at A, just outside it, to freeze it. By order D1, D2, D3, D4, the first marked DPS takes the middle and the second takes C. The two unmarked DPS fill the middle, the two healers fill C.",
+      "tolerance": 2.5,
+      "skip": false,
+      "roles": {
+        "RegenHealer": {
+          "rule": "Fill the Enumeration at C."
+        },
+        "ShieldHealer": {
+          "rule": "Fill the Enumeration at C."
+        }
+      }
+    },
+    {
+      "key": {
+        "cls": "TeaP2BjCcKrAi",
+        "from": 66.2,
+        "to": 68.95,
+        "line": 59
+      },
+      "title": "ST gets ready for the mines",
+      "cue": "The minefields are down",
+      "rule": "ST goes to the south-east of the middle, between the fire and the mines. With the ice mark, wait for the ice to land first.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TeaP2BjCcKrAi",
+        "time": 68.95,
+        "line": 57
+      },
+      "title": "MT back to D",
+      "cue": "The Enumerations go off",
+      "rule": "MT goes back west to D, away from the ice.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TeaP2BjCcKrAi",
+        "from": 69,
+        "to": 71.7,
+        "line": 60
+      },
+      "title": "First mine",
+      "cue": "The mine circles are armed",
+      "rule": "ST steps into the inner mine.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TeaP2BjCcKrAi",
+        "time": 69.2,
+        "line": 58
+      },
+      "title": "Second Nisi pass",
+      "cue": "The Enumerations go off",
+      "rule": "Same partners as the first time: D2 with MT at D, D3 with H1 and D4 with H2 at C. D1 and ST pass later, after the mines.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TeaP2BjCcKrAi",
+        "from": 70.7,
+        "to": 73.399994,
+        "line": 61
+      },
+      "title": "Second mine",
+      "cue": "The first mine has gone off",
+      "rule": "ST steps into the outer mine.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TeaP2BjCcKrAi",
+        "from": 72.3,
+        "to": 75,
+        "line": 62
+      },
+      "title": "Round the fire",
+      "cue": "Both mines are gone",
+      "rule": "ST comes back round the south of the fire puddle. D1 waits in the middle for the second pass.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TeaP2BjCcKrAi",
+        "from": 74.4,
+        "to": 77.1,
+        "line": 63
+      },
+      "title": "ST and D1 pass again",
+      "cue": "ST is clear of the fire",
+      "rule": "ST comes to the middle and touches D1.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TeaP2BjCcKrAi",
+        "time": 74.6,
+        "line": 65
+      },
+      "title": "Lightning healer goes west",
+      "cue": "The second pass is done",
+      "rule": "The healer who had the first Water runs to the west wall, next to MT.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TeaP2BjCcKrAi",
+        "time": 75.4,
+        "line": 66
+      },
+      "title": "Second Water at C",
+      "cue": "Water and Lightning are next",
+      "rule": "D2, D3, D4 and the healer who has not had Water yet stack around C, with the holder on the marker. The other healer goes to the west wall and shares Lightning with MT.",
+      "tolerance": 2.5,
+      "skip": false,
+      "roles": {
+        "RegenHealer": {
+          "rule": "If you had the first Water, go west beside MT for Lightning. Otherwise stack at C."
+        },
+        "ShieldHealer": {
+          "rule": "If you had the first Water, go west beside MT for Lightning. Otherwise stack at C."
+        }
+      }
+    },
+    {
+      "key": {
+        "cls": "TeaP2BjCcKrAi",
+        "from": 76.8,
+        "to": 79.5,
+        "line": 67
+      },
+      "title": "ST back on Cruise Chaser",
+      "cue": "You have passed Nisi with D1",
+      "rule": "ST returns to the east side. If the ice is on that side, stay just short of it until it melts.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TeaP2BjCcKrAi",
+        "time": 80,
+        "line": 68
+      },
+      "title": "D1 steps out",
+      "cue": "The second Water is about to go off",
+      "rule": "D1 goes out east, away from both stacks.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TeaP2BjCcKrAi",
+        "time": 83.3,
+        "line": 69
+      },
+      "title": "Lightning healer loops north",
+      "cue": "Lightning has gone off",
+      "rule": "The healer beside MT leaves round the north side.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TeaP2BjCcKrAi",
+        "time": 83.4,
+        "line": 70
+      },
+      "title": "Into place for the shield",
+      "cue": "The second Water has gone off",
+      "rule": "Leave the tornado at C. The healer from C comes up to the middle, D2 stands behind Brute Justice, D3 goes round the east edge and D4 round the west edge.",
+      "tolerance": 2,
+      "skip": false,
+      "roles": {
+        "PhysRangedDps": {
+          "rule": "East edge, then north-east."
+        },
+        "CasterDps": {
+          "rule": "West edge, then north-west."
+        },
+        "MeleeDpsB": {
+          "rule": "Behind Brute Justice."
+        }
+      }
+    },
+    {
+      "key": {
+        "cls": "TeaP2BjCcKrAi",
+        "time": 83.6,
+        "line": 71
+      },
+      "title": "ST turns Cruise Chaser",
+      "cue": "Limit Cut is coming",
+      "rule": "ST stands north of Cruise Chaser so its shield faces away from the party.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TeaP2BjCcKrAi",
+        "time": 85.6,
+        "line": 72
+      },
+      "title": "Lightning healer to the middle",
+      "cue": "The way is clear",
+      "rule": "The second healer comes to the middle too. H2 is the left one, H1 the right one.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TeaP2BjCcKrAi",
+        "time": 86.2,
+        "line": 73
+      },
+      "title": "D3 and D4 wait north",
+      "cue": "Final Judgment is on everyone",
+      "rule": "D3 waits north-east and D4 north-west, far from everybody.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TeaP2BjCcKrAi",
+        "time": 87.9,
+        "line": 74
+      },
+      "title": "Aim the Flarethrower at C",
+      "cue": "Flarethrower starts casting",
+      "rule": "MT stands just off Brute Justice toward C, so the fire burns the tornado there.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TeaP2BjCcKrAi",
+        "time": 88.4,
+        "line": 75
+      },
+      "title": "Break the shield",
+      "cue": "Cruise Chaser raises its shield",
+      "rule": "ST and D1 stand in front of the shield; it only takes damage from there.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TeaP2BjCcKrAi",
+        "time": 92.9,
+        "line": 76
+      },
+      "title": "Supports on the diagonal",
+      "cue": "Flarethrower has gone off",
+      "rule": "MT, H2, H1 and ST make a line from south-west to north-east, in that order.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TeaP2BjCcKrAi",
+        "time": 97.5,
+        "line": 230
+      },
+      "title": "ST closes the diagonal",
+      "cue": "The shield is down",
+      "rule": "ST takes the north-east end of the line.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TeaP2BjCcKrAi",
+        "time": 97.5,
+        "line": 231
+      },
+      "title": "Third pass: melee first",
+      "cue": "Whirlwind starts casting",
+      "rule": "Match Final Judgment, not your old partner. D1 and D2 come in from the north and touch the tank or healer whose Nisi and judgment fit theirs.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TeaP2BjCcKrAi",
+        "time": 99,
+        "line": 232
+      },
+      "title": "Third pass: ranged next",
+      "cue": "The melee have passed",
+      "rule": "D3 and D4 come in from the north and touch the tank or healer whose Nisi and judgment fit theirs.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TeaP2BjCcKrAi",
+        "time": 113.3,
+        "line": 78
+      },
+      "title": "MT opens the last line",
+      "cue": "The third stacks have gone off",
+      "rule": "MT goes to the line west of the ice at A. From the ice outward the places are alpha, beta, gamma, delta; stand on your own judgment.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TeaP2BjCcKrAi",
+        "time": 113.4,
+        "line": 79
+      },
+      "title": "First healer into the line",
+      "cue": "The third Lightning has gone off",
+      "rule": "The healer from the Lightning stack goes to the place of their judgment.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TeaP2BjCcKrAi",
+        "time": 114,
+        "line": 80
+      },
+      "title": "Second healer into the line",
+      "cue": "The third Water has gone off",
+      "rule": "The other healer goes to the place of their judgment.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TeaP2BjCcKrAi",
+        "time": 114.2,
+        "line": 81
+      },
+      "title": "DPS south of their place",
+      "cue": "The third Water has gone off",
+      "rule": "Each DPS waits a few steps south of the place that matches their judgment.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TeaP2BjCcKrAi",
+        "time": 114.6,
+        "line": 82
+      },
+      "title": "ST parks Cruise Chaser",
+      "cue": "The line is forming",
+      "rule": "ST takes Cruise Chaser to the other side of the ice, so the ice covers the whole line.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TeaP2BjCcKrAi",
+        "time": 120.8,
+        "line": 83
+      },
+      "title": "Fourth pass",
+      "cue": "Everyone is on their place",
+      "rule": "DPS step in and touch the tank or healer with the same judgment. ST's partner waits.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TeaP2BjCcKrAi",
+        "time": 125.5,
+        "line": 84
+      },
+      "title": "ST behind the ice",
+      "cue": "Propeller Wind starts casting",
+      "rule": "ST leaves Cruise Chaser and goes behind the ice.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TeaP2BjCcKrAi",
+        "time": 126.9,
+        "line": 85
+      },
+      "title": "ST behind the line",
+      "cue": "Propeller Wind is still casting",
+      "rule": "ST runs north of the line without touching anyone.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TeaP2BjCcKrAi",
+        "time": 129.3,
+        "line": 86
+      },
+      "title": "ST into the line",
+      "cue": "Gavel starts casting",
+      "rule": "ST steps into the last place and touches the DPS waiting there.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TeaP2BjCcKrAi",
+        "time": 135.6,
+        "line": 87
+      },
+      "title": "Tanks to A",
+      "cue": "Gavel is over",
+      "rule": "MT and ST stack at A for Double Rocket Punch. Everyone else stays where they are.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TeaP2BjCcKrAi",
+        "time": 148,
+        "line": 88
+      },
+      "title": "D3 baits Super Jump",
+      "cue": "Double Rocket Punch starts casting",
+      "rule": "D3 goes to the wall at 5 o'clock.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TeaP2BjCcKrAi",
+        "time": 159.2,
+        "line": 89
+      },
+      "title": "D3 sidesteps the ray",
+      "cue": "Brute Justice lands on you",
+      "rule": "D3 slides along the wall, out of the ray.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TeaP2BjCcKrAi",
+        "time": 168.4,
+        "line": 90
+      },
+      "title": "D3 rejoins",
+      "cue": "The ray is over",
+      "rule": "D3 comes back to the party.",
+      "tolerance": 2,
+      "skip": false
+    }
+  ],
+  "draft": true
+}

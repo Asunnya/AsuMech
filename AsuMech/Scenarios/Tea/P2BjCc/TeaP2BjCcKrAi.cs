@@ -64,7 +64,7 @@ public sealed class TeaP2BjCcKrAi : TeaP2NisiWalkingAi
         Meet(72.3f + offTankLate, MeleeDpsA, OffTank);
         Go(74.6f, 80f, () => [(LightningHealer, new(-16.4f, 5.4f))]);
         Go(75.4f, 81f, SecondWater);
-        if (state.IceTank == MainTank) Go(76.8f, 80f, () => [(OffTank, new(6.5f, -1.7f))]);
+        Go(76.8f + offTankLate, 80f + offTankLate, () => [(OffTank, state.IceTank == OffTank ? new(3f, 0.8f) : new(6.5f, -1.7f))]);
         Go(80f, 82.7f, () => [(MeleeDpsA, new(12.6f, 3.4f))]);
         Go(83.3f, 85.6f, () => [(LightningHealer, new(-12f, -4f))]);
         Go(83.4f, 87.3f, () => [(WaterHealer, HealerInTheCentre(WaterHealer)), (MeleeDpsB, new(-6.2f, -2.2f)), (PhysRangedDps, new(16.6f, 4f)), (CasterDps, new(-17f, 6f))]);
