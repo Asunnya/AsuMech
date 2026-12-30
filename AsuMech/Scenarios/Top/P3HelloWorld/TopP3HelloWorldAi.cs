@@ -14,11 +14,14 @@ public sealed class TopP3HelloWorldAi(TopP3HelloWorldAi.Layout layout) : IScenar
 {
     public sealed record LastSpread(float Radius, float OffStackSide, float AfterResolve, float Jitter);
 
-    public sealed record Layout(string Name, LastSpread Remotes, LastSpread? Locals, LastSpread? Stacks);
+    public sealed record Layout(string Name, LastSpread Remotes, LastSpread? Locals, LastSpread? Stacks,
+        float RemoteClearRadius = DefamationSpot, float RemoteClearAngle = 50f);
 
     public static readonly Layout Na = new("NA", new(8f, 70f, 1.2f, 0f), new(3f, 20f, 1.2f, 0.2f), new(14.5f, 45f, 2f, 0.2f));
 
     public static readonly Layout Lpdu = new("LPDU", new(13.5f, 30f, 2.4f, 0f), null, new(14.5f, 60f, 1.2f, 0.2f));
+
+    public static readonly Layout Kr = Na with { Name = TopKr.Name, RemoteClearRadius = 6.9f, RemoteClearAngle = 58.6f };
 
     public string Name => layout.Name;
 
@@ -137,7 +140,7 @@ public sealed class TopP3HelloWorldAi(TopP3HelloWorldAi.Layout layout) : IScenar
 
         Meet(resolve - MeetFrom, resolve - MeetUntil, HelloWorldRole.Local, HelloWorldRole.Defamation, patch, BesideDefamation);
         TakeTheRots(float.MaxValue, resolve + PickUpAfter, patch, HelloWorldRole.Remote, HelloWorldRole.Stack, state.StackColor,
-            remote => StepClearOfTheRots(remote, patch, Either(stackSide, 50f), resolve + PickUpAfter));
+            remote => StepClearOfTheRots(remote, patch, Either(stackSide, layout.RemoteClearAngle), resolve + PickUpAfter));
         TakeTheRots(resolve + WalkUpAfter, resolve + PickUpAfter, patch, HelloWorldRole.Local, HelloWorldRole.Defamation, state.DefamationColor,
             local => ComeTogetherOnceTheBlueTetherBreaks(local, patch, Either(defamationSide, 15f), resolve + PickUpAfter));
         WaitUnderOmega(patch + 1, resolve + 9.3f);
@@ -353,7 +356,7 @@ public sealed class TopP3HelloWorldAi(TopP3HelloWorldAi.Layout layout) : IScenar
     {
         var oldRots = Members(HelloWorldRole.Stack, patch).Concat(Members(HelloWorldRole.Defamation, patch)).Where(IsAlive).Select(Live).ToList();
         var here = Live(remote);
-        var spots = new[] { TopCompass.Point(DefamationSpot, markers.First), TopCompass.Point(DefamationSpot, markers.Second) };
+        var spots = new[] { TopCompass.Point(layout.RemoteClearRadius, markers.First), TopCompass.Point(layout.RemoteClearRadius, markers.Second) };
         var spot = OwnSpotOfTheTwo(remote, Members(HelloWorldRole.Remote, patch), spots)
                    ?? spots.OrderBy(candidate => oldRots.Sum(rot => Under(Vector2.Distance(candidate, rot), RotClear)))
                        .ThenBy(candidate => Vector2.Distance(candidate, here)).First();
