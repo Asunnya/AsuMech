@@ -87,7 +87,7 @@ internal static unsafe class JobActions
         Max = 100,
     };
 
-    private static readonly ResourceGauge DrkBlood = new()
+    internal static readonly ResourceGauge DrkBlood = new()
     {
         Read = jgm => jgm->DarkKnight.Blood,
         Write = (jgm, v) => jgm->DarkKnight.Blood = (byte)v,
@@ -340,7 +340,6 @@ internal static unsafe class JobActions
         [3632]  = [Combo(Gauge(DrkBlood, 20))],   // Souleater
         [16468] = [Combo(Gauge(DrkBlood, 20))],   // Stalwart Soul
         [7390]  = [Status(3836, 15f, 3), Status(742, 15f, 3)], // Delirium (3 stk) + Blood Weapon (3 stk)
-        [16470] = [Status(751, 30f)], [16469] = [Status(751, 30f)], [16467] = [Status(751, 30f)], [16466] = [Status(751, 30f)], // Edge/Flood → Darkside
         [16472] = [Status(3837, 30f)],            // Living Shadow → Scorn
         [7393]  = [TargetStatus(1178, 7f), Status(752, 0f)],   // The Blackest Night (+ Dark Arts, no-expiry)
         // mitigation:
@@ -430,11 +429,15 @@ internal static unsafe class JobActions
         [7484]  = [Combo(Gauge(SamKenki, 10), Status(1298, 40f))],  // Mangetsu (+ Fugetsu)
         [7485]  = [Combo(Gauge(SamKenki, 10), Status(1299, 40f))],  // Oka (+ Fuka)
         [7486]  = [Gauge(SamKenki, 10)],         // Enpi
-        [16482] = [Gauge(SamKenki, 50), Status(2959, 30f), Status(3855, 30f)], // Ikishoten (+ Ogi Namikiri Ready + Zanshin Ready)
+        [16482] = [Gauge(SamKenki, 50), Unlocks(25781, Status(2959, 30f)), Unlocks(36964, Status(3855, 30f))], // Ikishoten (+ Ogi Namikiri Ready + Zanshin Ready)
         [7493]  = [Status(1236, 15f)],           // Hissatsu: Yaten → Enhanced Enpi
-        [7499]  = [Status(1233, 20f, 3), Status(3856, 30f)], // Meikyo Shisui (3 stk) + Tendo
-        [7488]  = [Status(3852, 30f), Gauge(SamMeditation, 1)], [7487] = [Status(3852, 30f), Gauge(SamMeditation, 1)], [36965] = [Status(3852, 30f), Gauge(SamMeditation, 1)], [36966] = [Status(3852, 30f), Gauge(SamMeditation, 1)], // iaijutsu → Tsubame-gaeshi Ready + Meditation
-        [7489]  = [Gauge(SamMeditation, 1)], [25781] = [Gauge(SamMeditation, 1)], // Higanbana / Ogi Namikiri → +1 Meditation
+        [7499]  = [Status(1233, 20f, 3), Unlocks(36966, Status(3856, 30f))], // Meikyo Shisui (3 stk) + Tendo
+        // iaijutsu → the Tsubame-gaeshi status its own Kaeshi needs + Meditation
+        [7488]  = [Unlocks(16485, Status(3852, 30f)), Unlocks(16487, Gauge(SamMeditation, 1))],
+        [7487]  = [Unlocks(16486, Status(4216, 30f)), Unlocks(16487, Gauge(SamMeditation, 1))],
+        [36965] = [Status(4217, 30f), Gauge(SamMeditation, 1)],
+        [36966] = [Status(4218, 30f), Gauge(SamMeditation, 1)],
+        [7489]  = [Unlocks(16487, Gauge(SamMeditation, 1))], [25781] = [Gauge(SamMeditation, 1)], // Higanbana / Ogi Namikiri → +1 Meditation
 
         // MCH — max-level (Heated) ids; combo prereqs upgrade, resolved via PlayerCombo
         [7411]  = [Gauge(MchHeat, 5)],                                 // Heated Split Shot
@@ -680,7 +683,7 @@ internal static unsafe class JobActions
         [2624] = [ActionId(25753)], [3834] = [ActionId(36925)],
         [87] = [ActionId(7388)], [3832] = [ActionId(7388)], [2678] = [ActionId(7388)],   // Shake It Off dispels Thrill of Battle / Damnation / Bloodwhetting
         // DRK
-        [3836] = [ActionId(36928), ActionId(36929), ActionId(36930), ActionId(36931)], [742] = [AnyGcd()],
+        [3836] = [ActionId(36928), ActionId(36929), ActionId(36930), ActionId(36931)],
         [3837] = [ActionId(36932)], [752] = [ActionId(16470), ActionId(16469), ActionId(16467), ActionId(16466)],
         // DRG
         [116] = [AnyWeaponskill()], [1863] = [ActionId(16479), ActionId(25770)], [1243] = [ActionId(7399)],
@@ -693,7 +696,7 @@ internal static unsafe class JobActions
         [2723] = [ActionId(25774)], [3850] = [ActionId(36959), ActionId(36960)], [3848] = [ActionId(36958), ActionId(2258), ActionId(16489)],
         // SAM
         [1236] = [ActionId(7486)], [2959] = [ActionId(25781)], [3855] = [ActionId(36964)], [3856] = [ActionId(36966), ActionId(36965)],
-        [1233] = [AnyWeaponskill()], [3852] = [ActionId(16483)],
+        [3852] = [ActionId(16485)], [4216] = [ActionId(16486)], [4217] = [ActionId(36967)], [4218] = [ActionId(36968)],
         // RPR
         [2587] = [ActionId(24382), ActionId(24383), ActionId(24384)], [2588] = [ActionId(24382), ActionId(36970)],
         [2589] = [ActionId(24383), ActionId(36971)], [2590] = [ActionId(24395)], [2591] = [ActionId(24396)],

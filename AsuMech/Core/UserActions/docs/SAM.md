@@ -22,7 +22,7 @@ _✅ works · ⚠️ partial · ❌ not simulated · ➖ nothing to simulate (pu
 | Kasha | 7482 | ✅ | Combo: +10 Kenki + Ka. |
 | Oka | 7485 | ✅ | Combo: +10 Kenki + Fuka + Ka. |
 | Yukikaze | 7480 | ✅ | Combo: +15 Kenki + Setsu. |
-| Meikyo Shisui | 7499 | ✅ | Meikyo (3 stk) + Tendo; combo-unlock caveat below. |
+| Meikyo Shisui | 7499 | ✅ | Meikyo (3 stk) + Tendo at Lv100; combo weaponskills get their bonus and spend a stack. |
 | Hissatsu: Shinten | 7490 | ✅ | −25 Kenki (native cost). |
 | Hissatsu: Gyoten | 7492 | ✅ | −10 Kenki. |
 | Hissatsu: Yaten | 7493 | ✅ | −10 Kenki + Enhanced Enpi. |
@@ -32,11 +32,11 @@ _✅ works · ⚠️ partial · ❌ not simulated · ➖ nothing to simulate (pu
 | Ikishoten | 16482 | ✅ | +50 Kenki + Ogi Namikiri Ready + Zanshin Ready. |
 | Hissatsu: Guren | 7496 | ✅ | −25 Kenki. |
 | Hissatsu: Senei | 16481 | ✅ | −25 Kenki. |
-| Tsubame-gaeshi | 16483 | ✅ | Consumes Tsubame Ready; repeat resolved via Kaeshi gauge. |
-| Kaeshi: Goken | 16485 | ➖ | Damage follow-up; Kaeshi-gauge-driven. |
-| Kaeshi: Setsugekka | 16486 | ➖ | Damage follow-up; Kaeshi-gauge-driven. |
-| Tendo Kaeshi Goken | 36967 | ➖ | Damage follow-up; Kaeshi-gauge-driven. |
-| Tendo Kaeshi Setsugekka | 36968 | ➖ | Damage follow-up; Kaeshi-gauge-driven. |
+| Tsubame-gaeshi | 16483 | ✅ | Swapped to the Kaeshi whose status is up (3852 / 4216 / 4217 / 4218). |
+| Kaeshi: Goken | 16485 | ✅ | Spends its own Tsubame-gaeshi status. |
+| Kaeshi: Setsugekka | 16486 | ✅ | Spends its own Tsubame-gaeshi status. |
+| Tendo Kaeshi Goken | 36967 | ✅ | Spends its own Tsubame-gaeshi status. |
+| Tendo Kaeshi Setsugekka | 36968 | ✅ | Spends its own Tsubame-gaeshi status. |
 | Shoha | 16487 | ✅ | Spends 3 Meditation (CostGauges); gate fills from Iaijutsu/Ogi. |
 | Tengentsu | 36962 | ➖ | Mitigation/regen; Kenki-on-hit reactive. |
 | Fuko | 25780 | ✅ | +10 Kenki. |
@@ -54,5 +54,3 @@ Second Wind, Leg Sweep, Bloodbath, Feint, Arm's Length, True North — all ➖.
 ## Not simulated
 - **Meditate (7497)** — its channeled Meditation-stack build and gradual Kenki gain aren't ticked. (Every Iaijutsu + Ogi Namikiri now grant their Meditation stack, so Shoha's 3-stack gate fills.)
 - **Hagakure Sen→Kenki** — clears Sen but doesn't add the +10 Kenki per Sen converted.
-- **Meikyo Shisui** — the combo model reads live combo state (`PlayerCombo`) and ignores the Meikyo status, so a Meikyo'd weaponskill used out of combo grants no Kenki/Fugetsu/Fuka/Sen. Its stack consumer (`StatusClearedOnAction[1233]=AnyWeaponskill`) also over-broadly decrements on Enpi/Iaijutsu/Ogi, which don't consume Meikyo in-game.
-- **Sen-count / Kaeshi swap unconfirmed** — the Sen bitfield and Kaeshi gauge are written directly, but the in-game `GetAdjustedActionId` swap read (Iaijutsu→Higanbana/Tenka/Midare by Sen count; Tsubame-gaeshi→Kaeshi mirror) is not yet confirmed in-game.

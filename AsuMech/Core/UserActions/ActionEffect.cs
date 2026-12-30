@@ -162,12 +162,12 @@ internal sealed class EnemyStatusEffect(ushort statusId, float duration, int sta
     }
 }
 
-// Wrapper: apply the inner effects only when the action lands as a valid combo continuation.
+// Wrapper: apply the inner effects only when the action gets its combo bonus.
 internal sealed class ComboEffect(IActionEffect[] inner) : IActionEffect
 {
     public void Apply(ActionContext ctx)
     {
-        if (!ctx.CasterIsPlayer || !PlayerCombo.IsActiveContinuation(ctx.ActionId)) return;
+        if (!ctx.CasterIsPlayer || !PlayerCombo.GetsBonus(ctx.ActionId)) return;
         foreach (var e in inner) e.Apply(ctx);
     }
 }

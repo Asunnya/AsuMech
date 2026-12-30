@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using AsuMech.Core.Native.Interfaces;
+using AsuMech.Core.UserActions.Jobs;
 
 namespace AsuMech.Core.UserActions;
 
@@ -79,6 +80,10 @@ internal static class PlayerCombo
     // True while using `actionId` correctly continues the active combo (gets its bonus).
     public static bool IsActiveContinuation(uint actionId)
         => Natives.PlayerActionState.ComboTimer > 0f && RoleOf(actionId) == ComboRole.Continuation;
+
+    // True when `actionId` gets its combo bonus, from the combo or from Meikyo Shisui standing in for it.
+    public static bool GetsBonus(uint actionId)
+        => SamuraiStateHandler.MeikyoCompletes(actionId) || IsActiveContinuation(actionId);
 
     // Whether two action ids denote the same action once level upgrades are applied.
     private static bool Same(IPlayerActionState player, uint a, uint b)

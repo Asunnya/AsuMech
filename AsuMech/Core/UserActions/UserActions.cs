@@ -43,6 +43,7 @@ public sealed unsafe class UserActions : IUserActions
         new NinjaStateHandler(),
         new BardStateHandler(),
         new GunbreakerStateHandler(),
+        new DarkKnightStateHandler(),
         new ActionEffectHandler(),
         new TimedGaugeHandler(),
         new CastInterruptHandler(),
