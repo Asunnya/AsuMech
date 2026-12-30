@@ -89,7 +89,7 @@ public class TopP5SigmaKrTests
         TopKrTests.ExpectAt(spots, PhysRangedDps, new(13.4f, -13f));
         TopKrTests.ExpectAt(spots, ShieldHealer, new(0f, -9.2f));
         TopKrTests.ExpectAt(spots, MeleeDpsA, new(0f, 19.6f));
-        TopKrTests.ExpectAt(spots, MeleeDpsB, new(toTheSpin * 16.9f, 10f));
+        TopKrTests.ExpectAt(spots, MeleeDpsB, new(toTheSpin * 16.5f, 10.4f));
         TopKrTests.ExpectAt(spots, CasterDps, new(toTheSpin * 10.2f, 16.7f));
         TopKrTests.ExpectAt(spots, OffTank, new(toTheSpin * 19.3f, 0f));
     }

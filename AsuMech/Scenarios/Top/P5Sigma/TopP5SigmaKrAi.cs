@@ -104,7 +104,7 @@ public sealed class TopP5SigmaKrAi : TopP5SigmaAi
             new(0f, -18f),
             new(13.4f, -13f),
             new(0f, 19.6f),
-            new(16.9f, 10f),
+            new(16.5f, 10.4f),
             new(10.2f, 16.7f),
             new(19.3f, 0f),
             new(0f, -9.2f)
