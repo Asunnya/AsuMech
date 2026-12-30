@@ -1,0 +1,213 @@
+{
+  "scenario": "DsrP6DoubleDragonsScenario",
+  "strat": "KR · 09STOP",
+  "sources": [
+    {
+      "label": "09STOP Phase 6 sheet (Korean)",
+      "url": "https://docs.google.com/spreadsheets/d/1QksBfGo5Z7D-0Ziw5z9GYczgpWUOe4NPE9lFCM7OS5k/edit?gid=1144042736#gid=1144042736"
+    }
+  ],
+  "steps": [
+    {
+      "key": {
+        "cls": "DsrP6DoubleDragonsAi",
+        "time": 0.3,
+        "line": 97
+      },
+      "skip": false,
+      "title": "Line up south",
+      "cue": "Nidhogg appears",
+      "rule": "Wait in one line running south from the centre: M1 closest, then M2, R1, R2, H1 and H2. Tanks stay just north of the centre, main tank on the west side and off tank on the east.",
+      "tolerance": 2.0
+    },
+    {
+      "key": {
+        "cls": "DsrP6DoubleDragonsAi",
+        "time": 15.049999,
+        "line": 98
+      },
+      "skip": false,
+      "title": "Three pairs in a column",
+      "cue": "Wyrmsbreath tethers appear",
+      "rule": "Make three pairs, each with one Nidhogg and one Hraesvelgr tether, one behind the other at 9, 14 and 19m south. M1 always takes the front and H2 the back: the first player in the line with the other colour joins M1, the last one joins H2, and the two left over take the middle. Stand on the side away from your own dragon.",
+      "tolerance": 2.0,
+      "roles": {
+        "MainTank": {
+          "rule": "If both dragons glow, join the off tank in the north-east corner to share the buster; otherwise take the north-west corner."
+        },
+        "OffTank": {
+          "rule": "Take the north-east corner. If both dragons glow, the main tank joins you to share the buster."
+        }
+      }
+    },
+    {
+      "key": {
+        "cls": "DsrP6DoubleDragonsAi",
+        "time": 22.33,
+        "line": 99
+      },
+      "skip": false,
+      "title": "DPS out for Mortal Vow",
+      "cue": "The breaths land",
+      "rule": "Mortal Vow goes on a random DPS and hits everyone near them. DPS spread out: M1 west, M2 east, R1 south-west, R2 south-east. Tanks and healers stay in the middle, tanks north and healers south.",
+      "tolerance": 2
+    },
+    {
+      "key": {
+        "cls": "DsrP6DoubleDragonsAi",
+        "time": 29.4,
+        "line": 100
+      },
+      "skip": false,
+      "title": "Light parties north and south",
+      "cue": "Wyrmclaw hits you",
+      "rule": "Light party 1 stacks 6m north of the centre, light party 2 6m south, so each healer's stack has four players.",
+      "tolerance": 2
+    },
+    {
+      "key": {
+        "cls": "DsrP6DoubleDragonsAi",
+        "time": 40.96,
+        "line": 101
+      },
+      "skip": false,
+      "title": "Regroup in the middle",
+      "cue": "Akh Afah hits you",
+      "rule": "Stack at the centre.",
+      "tolerance": 1.5
+    },
+    {
+      "key": {
+        "cls": "DsrP6DoubleDragonsAi",
+        "time": 46.38,
+        "line": 102
+      },
+      "skip": false,
+      "title": "Stack on the side Hallowed Wings leaves safe",
+      "cue": "Hallowed Wings cast starts",
+      "rule": "Everyone stacks 6m from the centre on the half Hraesvelgr's wing does not cover: south when it cleaves the north, north when it cleaves the south.",
+      "tolerance": 2
+    },
+    {
+      "key": {
+        "cls": "DsrP6DoubleDragonsAi",
+        "time": 49.829998,
+        "line": 103
+      },
+      "skip": false,
+      "title": "Hallowed Wings: tanks take the plumes",
+      "cue": "Cauterize cast starts",
+      "rule": "Go to the half Nidhogg's dive leaves safe, inside the half the wing leaves safe. The tanks take the plumes: with Hraesvelgr's head down they stand nearest to him (east) and the party farther west; with his head up they stand farthest from him and the party nearer. One tank stays near the middle line, the other goes out toward the edge.",
+      "tolerance": 2.5
+    },
+    {
+      "key": {
+        "cls": "DsrP6DoubleDragonsAi",
+        "time": 55.059998,
+        "line": 104
+      },
+      "skip": false,
+      "title": "Pass Mortal Vow to the off tank",
+      "cue": "Hallowed Plume hits you",
+      "rule": "If you have Mortal Vow, meet the off tank in the safe quarter, on its number waymark. Everyone else goes to the centre.",
+      "tolerance": 2.0,
+      "roles": {
+        "OffTank": {
+          "rule": "Meet the Mortal Vow holder on the number waymark of the safe quarter and take it."
+        }
+      }
+    },
+    {
+      "key": {
+        "cls": "DsrP6DoubleDragonsAi",
+        "time": 63.370003,
+        "line": 105
+      },
+      "skip": false,
+      "title": "Regroup in the middle",
+      "cue": "Mortal Vow hits you",
+      "rule": "Stack at the centre.",
+      "tolerance": 1.5
+    },
+    {
+      "key": {
+        "cls": "DsrP6DoubleDragonsAi",
+        "time": 74.71,
+        "line": 106
+      },
+      "skip": false,
+      "title": "Akh Morn: go to the start of the route",
+      "cue": "Hraesvelgr's Cauterize cast starts",
+      "rule": "Diagonal (default): start in a corner. When Hraesvelgr dives down a side lane, take the corner away from his lane, on the side of the third orb set; when he dives down the middle, take the corner of the third orb set. Cross (setting): start at the edge instead, east or west when he dives down the middle, north or south when he dives down a side, on the side of the third orb set.",
+      "tolerance": 2.5
+    },
+    {
+      "key": {
+        "cls": "DsrP6DoubleDragonsAi",
+        "from": 79.41,
+        "to": 84.18,
+        "line": 110
+      },
+      "skip": false,
+      "title": "Walk the Akh Morn stacks in",
+      "cue": "Akh Morn hits you",
+      "rule": "Move together after every hit, out of the puddle it left. Diagonal: along the edge until the first orbs have gone off, then towards the centre. Cross: beside the first orbs, into the space they leave, then the centre.",
+      "tolerance": 2.5
+    },
+    {
+      "key": {
+        "cls": "DsrP6DoubleDragonsAi",
+        "time": 87.74,
+        "line": 112
+      },
+      "skip": false,
+      "title": "Wroth Flames: line up for spreads and stacks",
+      "cue": "Nidhogg casts Hot Wing or Hot Tail",
+      "rule": "Line up across the arena: through the middle for Hot Wing, along the side you were walking towards for Hot Tail. Facing the way you walked, spreads go to the left half and stacks to the right. Spreads line up from the wall inward in the order M1, M2, R1, R2, H1, H2, MT, OT. In that same order the first stack marker takes the wall and the second the inner spot, and the unmarked players join them the same way. With the cross route, spreads take the far corner and the stacks wait behind them.",
+      "tolerance": 2.5
+    },
+    {
+      "key": {
+        "cls": "DsrP6DoubleDragonsAi",
+        "time": 93.310005,
+        "line": 113
+      },
+      "skip": false,
+      "title": "Pass Mortal Vow to the main tank",
+      "cue": "Spreading Flames hits you",
+      "rule": "The tanks pass Mortal Vow 3m from the centre, on the side you walked towards. Everyone else stays 12m out on that side, away from them.",
+      "tolerance": 2.0,
+      "roles": {
+        "MainTank": {
+          "rule": "Meet the off tank near the centre and take Mortal Vow."
+        },
+        "OffTank": {
+          "rule": "Meet the main tank near the centre and pass Mortal Vow."
+        }
+      }
+    },
+    {
+      "key": {
+        "cls": "DsrP6DoubleDragonsAi",
+        "time": 97.43,
+        "line": 114
+      },
+      "skip": false,
+      "title": "Regroup in the middle",
+      "cue": "Mortal Atonement on you",
+      "rule": "Stack at the centre.",
+      "tolerance": 1.5
+    },
+    {
+      "key": {
+        "cls": "DsrP6DoubleDragonsAi",
+        "time": 99.3,
+        "line": 116
+      },
+      "skip": true,
+      "title": "After Wyrmclaw hits you",
+      "tolerance": 1.5
+    }
+  ],
+  "draft": true
+}

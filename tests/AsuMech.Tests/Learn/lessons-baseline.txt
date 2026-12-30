@@ -1,13 +1,22 @@
 # scenario<TAB>strat of every embedded lesson; LessonQualityTests fails when one disappears. Refresh with: status --write-baseline
 DsrP1KnightsScenario	Toolbox (PF)
+DsrP1KnightsScenario	KR · 09STOP
 DsrP2ThordanScenario	NAUR (PF)
+DsrP2ThordanScenario	KR · 09STOP
 DsrP3NidhoggScenario	NAUR (PF)
+DsrP3NidhoggScenario	KR · 09STOP
 DsrP4EyesScenario	NA PF (snake swaps)
+DsrP4EyesScenario	KR · 09STOP
 DsrP5DeathScenario	NAUR (conga, dooms anchor)
+DsrP5DeathScenario	KR · 09STOP
 DsrP5WrathScenario	NA PF
+DsrP5WrathScenario	KR · 09STOP
 DsrP6CauterizeScenario	NA PF (Light vs Dark)
+DsrP6CauterizeScenario	KR · 09STOP
 DsrP6DoubleDragonsScenario	NA PF (Light vs Dark)
+DsrP6DoubleDragonsScenario	KR · 09STOP
 DsrP7DragonKingScenario	Static south exaflare, 3/3/2 then 6/1/1
+DsrP7DragonKingScenario	KR · 09STOP
 FruP1FatebreakerScenario	NA · LesBin
 FruP2UsurperOfFrostScenario	NA
 FruP3OracleOfDarknessScenario	NA

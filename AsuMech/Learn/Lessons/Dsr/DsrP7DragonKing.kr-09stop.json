@@ -1,0 +1,288 @@
+{
+  "scenario": "DsrP7DragonKingScenario",
+  "strat": "KR · 09STOP",
+  "sources": [
+    {
+      "label": "09STOP Phase 7 sheet (Korean)",
+      "url": "https://docs.google.com/spreadsheets/d/1QksBfGo5Z7D-0Ziw5z9GYczgpWUOe4NPE9lFCM7OS5k/edit?gid=1439794100#gid=1439794100"
+    }
+  ],
+  "steps": [
+    {
+      "key": {
+        "cls": "DsrP7DragonKingAi",
+        "time": 34.5,
+        "line": 66
+      },
+      "skip": false,
+      "title": "Pick up the Dragon-king facing north",
+      "cue": "Dragon-king Thordan appears",
+      "rule": "Stack 10m south of the centre, behind where he will face.",
+      "tolerance": 1.5,
+      "roles": {
+        "MainTank": {
+          "rule": "Pick him up from 6m north of the centre so he faces north."
+        }
+      }
+    },
+    {
+      "key": {
+        "cls": "DsrP7DragonKingAi",
+        "from": 41.53,
+        "to": 199.25,
+        "line": 78
+      },
+      "skip": false,
+      "title": "Exaflare's Edge: wait at the rear-left exaflare",
+      "cue": "Exaflare's Edge cast starts",
+      "rule": "Stack at the start of his rear-left exaflare (south-west of him): just inside it for Ice of Ascalon, a little farther out for Flames of Ascalon.",
+      "tolerance": 1.5
+    },
+    {
+      "key": {
+        "cls": "DsrP7DragonKingAi",
+        "from": 47.37,
+        "to": 206.16,
+        "line": 79
+      },
+      "skip": false,
+      "title": "Step into the rear exaflare",
+      "cue": "Ice or Flames of Ascalon resolves",
+      "rule": "As the first exaflares and the sword hit go off, step into the middle of the rear exaflare's start, 8m behind him.",
+      "tolerance": 1.5
+    },
+    {
+      "key": {
+        "cls": "DsrP7DragonKingAi",
+        "from": 49.139996,
+        "to": 207.93001,
+        "line": 80
+      },
+      "skip": false,
+      "title": "Step back out of every exaflare",
+      "cue": "The second row of exaflares explodes",
+      "rule": "As soon as the next row explodes around you, move straight back to about 13.5m behind him. No exaflare reaches there.",
+      "tolerance": 1.5
+    },
+    {
+      "key": {
+        "cls": "DsrP7DragonKingAi",
+        "from": 52.87,
+        "to": 211.66,
+        "line": 81
+      },
+      "skip": false,
+      "title": "First Trinity: melee 1",
+      "cue": "Exaflare's Edge resolves",
+      "rule": "Stay behind the Dragon-king, 13m from the centre, while one player takes Trinity inside him. The tank with enmity goes west so he turns that way for Akh Morn; the other tank goes east.",
+      "tolerance": 2.0,
+      "roles": {
+        "MainTank": {
+          "rule": "With enmity stand 8m west of the centre, otherwise 8m east."
+        },
+        "OffTank": {
+          "rule": "With enmity stand 8m west of the centre, otherwise 8m east."
+        },
+        "MeleeDpsA": {
+          "rule": "Take this Trinity: stand in the middle of the Dragon-king."
+        }
+      }
+    },
+    {
+      "key": {
+        "cls": "DsrP7DragonKingAi",
+        "from": 56.71,
+        "to": 215.5,
+        "line": 82
+      },
+      "skip": false,
+      "title": "Second Trinity: melee 2",
+      "cue": "Trinity hits",
+      "rule": "Stay behind the Dragon-king while the next player takes Trinity inside him.",
+      "tolerance": 2.0,
+      "roles": {
+        "MainTank": {
+          "rule": "Stay on your side, west with enmity, east without."
+        },
+        "OffTank": {
+          "rule": "Stay on your side, west with enmity, east without."
+        },
+        "MeleeDpsB": {
+          "rule": "Take this Trinity: stand in the middle of the Dragon-king."
+        }
+      }
+    },
+    {
+      "key": {
+        "cls": "DsrP7DragonKingAi",
+        "from": 61.61,
+        "to": 220.42,
+        "line": 85
+      },
+      "skip": false,
+      "title": "Akh Morn's Edge: towers 3/3/2 every time",
+      "cue": "Akh Morn's Edge cast starts",
+      "rule": "Three towers sit at his front-left, front-right and rear. Every Akh Morn is split the same way: H1, M1 and R1 take the front-left tower, H2, M2 and R2 the front-right one, and both tanks share the rear one. Stand a little closer for Ice of Ascalon, a little farther out for Flames.",
+      "tolerance": 1.5
+    },
+    {
+      "key": {
+        "cls": "DsrP7DragonKingAi",
+        "from": 73.79,
+        "to": 234.73,
+        "line": 87
+      },
+      "skip": false,
+      "title": "First Trinity: ranged 1",
+      "cue": "Akh Morn's Edge resolves",
+      "rule": "Keep the two groups of the towers, a step farther out, one on each side in front of him. One player takes Trinity inside him.",
+      "tolerance": 2.0,
+      "roles": {
+        "MainTank": {
+          "rule": "With enmity stand straight behind him, 9m out; otherwise about 10m out, behind him and to his right."
+        },
+        "OffTank": {
+          "rule": "With enmity stand straight behind him, 9m out; otherwise about 10m out, behind him and to his right."
+        },
+        "PhysRangedDps": {
+          "rule": "Take this Trinity: stand in the middle of the Dragon-king."
+        }
+      }
+    },
+    {
+      "key": {
+        "cls": "DsrP7DragonKingAi",
+        "from": 80.15,
+        "to": 241.2,
+        "line": 88
+      },
+      "skip": false,
+      "title": "Second Trinity: ranged 2",
+      "cue": "Trinity hits",
+      "rule": "Keep your group's side while the next player takes Trinity inside him.",
+      "tolerance": 2.0,
+      "roles": {
+        "MainTank": {
+          "rule": "Hold the same spot behind him."
+        },
+        "OffTank": {
+          "rule": "Hold the same spot behind him."
+        },
+        "CasterDps": {
+          "rule": "Take this Trinity: stand in the middle of the Dragon-king."
+        }
+      }
+    },
+    {
+      "key": {
+        "cls": "DsrP7DragonKingAi",
+        "from": 88.36,
+        "to": 168.31,
+        "line": 92
+      },
+      "skip": false,
+      "title": "Gigaflare's Edge: opposite the first marker",
+      "cue": "Gigaflare's Edge markers appear",
+      "rule": "Watch which of the three markers came first and stack on the opposite side of him: inside his hitbox for Ice of Ascalon, just outside it for Flames of Ascalon.",
+      "tolerance": 2.5
+    },
+    {
+      "key": {
+        "cls": "DsrP7DragonKingAi",
+        "from": 95.07,
+        "to": 175.06,
+        "line": 93
+      },
+      "skip": false,
+      "title": "Gigaflare's Edge: opposite the second marker",
+      "cue": "The first Gigaflare goes off",
+      "rule": "Move round to the side opposite the second marker, about 10m from him.",
+      "tolerance": 2.5
+    },
+    {
+      "key": {
+        "cls": "DsrP7DragonKingAi",
+        "from": 99.08,
+        "to": 179.02,
+        "line": 94
+      },
+      "skip": false,
+      "title": "Gigaflare's Edge: opposite the third marker",
+      "cue": "The second Gigaflare goes off",
+      "rule": "Move round to the side opposite the third marker, about 10m from him.",
+      "tolerance": 2.5
+    },
+    {
+      "key": {
+        "cls": "DsrP7DragonKingAi",
+        "from": 103.14,
+        "to": 183.08,
+        "line": 95
+      },
+      "skip": false,
+      "title": "First Trinity: healer 1",
+      "cue": "Gigaflare's Edge resolves",
+      "rule": "The tank with enmity walks on in the direction you were circling to the next of north or south, so he faces that way for Exaflare. Everyone else goes to the opposite side, behind him. One player takes Trinity inside him.",
+      "tolerance": 2.5,
+      "roles": {
+        "MainTank": {
+          "rule": "With enmity go to the next of north or south in your walking direction, 9m out; otherwise go a sixth of the circle past that spot."
+        },
+        "OffTank": {
+          "rule": "With enmity go to the next of north or south in your walking direction, 9m out; otherwise go a sixth of the circle past that spot."
+        },
+        "RegenHealer": {
+          "rule": "Take this Trinity: stand in the middle of the Dragon-king."
+        }
+      }
+    },
+    {
+      "key": {
+        "cls": "DsrP7DragonKingAi",
+        "from": 113.39,
+        "to": 193.33,
+        "line": 96
+      },
+      "skip": false,
+      "title": "Second Trinity: healer 2",
+      "cue": "Trinity hits",
+      "rule": "Stay behind the Dragon-king while the next player takes Trinity inside him.",
+      "tolerance": 2.5,
+      "roles": {
+        "MainTank": {
+          "rule": "Hold your spot."
+        },
+        "OffTank": {
+          "rule": "Hold your spot."
+        },
+        "ShieldHealer": {
+          "rule": "Take this Trinity: stand in the middle of the Dragon-king."
+        }
+      }
+    },
+    {
+      "key": {
+        "cls": "DsrP7DragonKingAi",
+        "time": 247.41,
+        "line": 100
+      },
+      "skip": false,
+      "title": "Morn Afah's Edge: first towers",
+      "cue": "Morn Afah's Edge cast starts",
+      "rule": "Wait in the middle, out of every tower.",
+      "tolerance": 2.0,
+      "roles": {
+        "RegenHealer": {
+          "rule": "Take the tower at his front-left."
+        },
+        "ShieldHealer": {
+          "rule": "Take the tower at his front-right."
+        },
+        "OffTank": {
+          "rule": "Take the tower behind him."
+        }
+      }
+    }
+  ],
+  "draft": true
+}

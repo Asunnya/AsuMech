@@ -1,0 +1,278 @@
+{
+  "scenario": "DsrP1KnightsScenario",
+  "strat": "KR · 09STOP",
+  "sources": [
+    {
+      "label": "09STOP Phase 1 sheet (Korean)",
+      "url": "https://docs.google.com/spreadsheets/d/1QksBfGo5Z7D-0Ziw5z9GYczgpWUOe4NPE9lFCM7OS5k/edit?gid=501994254#gid=501994254"
+    }
+  ],
+  "steps": [
+    {
+      "key": {
+        "cls": "DsrP1KnightsAi",
+        "time": 0.3,
+        "line": 75
+      },
+      "skip": false,
+      "title": "Tanks north, party south",
+      "cue": "Ser Grinnaux appears",
+      "rule": "Tanks on the north side, everyone else on the south side, a few metres from the centre.",
+      "tolerance": 2,
+      "roles": {
+        "MainTank": {
+          "rule": "Hold Adelphel north-west of the centre."
+        },
+        "OffTank": {
+          "rule": "Hold Grinnaux north-east of the centre."
+        }
+      }
+    },
+    {
+      "key": {
+        "cls": "DsrP1KnightsAi",
+        "time": 16.4,
+        "line": 77
+      },
+      "skip": false,
+      "title": "Stack south for Heavensblaze",
+      "cue": "Empty Dimension resolves",
+      "rule": "Stack just south of the centre to share Heavensblaze.",
+      "tolerance": 2,
+      "roles": {
+        "OffTank": {
+          "rule": "Walk through the Holy Shield Bash tether to take it, then hold it north of the centre."
+        },
+        "MainTank": {
+          "rule": "Keep Adelphel north-west, off the stack and off the off tank."
+        }
+      }
+    },
+    {
+      "key": {
+        "cls": "DsrP1KnightsAi",
+        "time": 25,
+        "line": 78
+      },
+      "skip": false,
+      "title": "Back to your spots",
+      "cue": "Holy Bladedance ends",
+      "rule": "Tanks on the north side, everyone else on the south side, a few metres from the centre.",
+      "tolerance": 2
+    },
+    {
+      "key": {
+        "cls": "DsrP1KnightsAi",
+        "time": 35,
+        "line": 80
+      },
+      "skip": false,
+      "title": "First Slash: markers take the letters",
+      "cue": "Hyperdimensional Slash markers appear",
+      "rule": "If you are marked, go north to a letter waymark, one player each: in party order (tanks, healers, melee, ranged) B, C, A, D, or simply the nearest free one. Everyone without a marker stacks just south of the centre.",
+      "tolerance": 2.5
+    },
+    {
+      "key": {
+        "cls": "DsrP1KnightsAi",
+        "time": 41.2,
+        "line": 81
+      },
+      "skip": false,
+      "title": "Second Slash: markers take the numbers",
+      "cue": "Hyperdimensional Slash resolves and the other four are marked",
+      "rule": "The four who were not marked before are marked now and go south to the numbers, one each: in party order 2, 3, 1, 4. The first four stack just north of the centre.",
+      "tolerance": 2.5
+    },
+    {
+      "key": {
+        "cls": "DsrP1KnightsAi",
+        "time": 48.6,
+        "line": 82
+      },
+      "skip": false,
+      "title": "Regroup for the knockback",
+      "cue": "The second Hyperdimensional Slash resolves",
+      "rule": "Tanks on the north side, everyone else on the south side, a few metres from the centre.",
+      "tolerance": 2
+    },
+    {
+      "key": {
+        "cls": "DsrP1KnightsAi",
+        "time": 50.9,
+        "line": 83
+      },
+      "skip": false,
+      "title": "Stack opposite Adelphel",
+      "cue": "Adelphel lands at the edge",
+      "rule": "Everyone stacks 5m from the centre on the side opposite where Adelphel landed.",
+      "tolerance": 2
+    },
+    {
+      "key": {
+        "cls": "DsrP1KnightsAi",
+        "time": 59.2,
+        "line": 84
+      },
+      "skip": false,
+      "title": "Hide in the quadrant Adelphel never crosses",
+      "cue": "Shining Blade dashes start",
+      "rule": "Adelphel dashes in an hourglass: group in the quarter between his first dash and the side opposite his landing, about 16m out. The main tank waits there with everyone.",
+      "tolerance": 2.0
+    },
+    {
+      "key": {
+        "cls": "DsrP1KnightsAi",
+        "time": 62.7,
+        "line": 85
+      },
+      "skip": false,
+      "title": "Main tank walks on for Execution",
+      "cue": "The last Bright Flare goes off",
+      "rule": "Once the spheres are gone the main tank leaves the group along the circle, to where Adelphel first dashed, and takes Execution there with an invuln. Everyone else stays put.",
+      "tolerance": 2.0,
+      "roles": {
+        "MainTank": {
+          "rule": "Follow the circle to the spot of the first dash, about 17m out, and invuln Execution."
+        }
+      }
+    },
+    {
+      "key": {
+        "cls": "DsrP1KnightsAi",
+        "time": 66,
+        "line": 87
+      },
+      "skip": false,
+      "title": "Interrupt Holiest Hallowing",
+      "cue": "Execution resolves",
+      "rule": "Tanks on the north side, everyone else on the south side, a few metres from the centre.",
+      "tolerance": 2,
+      "roles": {
+        "MainTank": {
+          "rule": "Bring Adelphel back north and interrupt his Holiest Hallowing."
+        }
+      }
+    },
+    {
+      "key": {
+        "cls": "DsrP1KnightsAi",
+        "time": 77.2,
+        "line": 89
+      },
+      "skip": false,
+      "title": "Chain starts by symbol",
+      "cue": "A playstation symbol lands on you",
+      "rule": "Line up around Grinnaux on the side the knockback should throw you. Crosses go north and south, squares north-east and south-west, triangles south-east and north-west; tanks take the north and north-east ends, healers the south and south-east ones. Circles go west and east: of the two, the one earlier in the order M1, M2, R1, R2 goes west.",
+      "tolerance": 1.5
+    },
+    {
+      "key": {
+        "cls": "DsrP1KnightsAi",
+        "time": 85.6,
+        "line": 90
+      },
+      "skip": false,
+      "title": "Regroup after the chains",
+      "cue": "Holy Chain breaks",
+      "rule": "Tanks on the north side, everyone else on the south side, a few metres from the centre.",
+      "tolerance": 2
+    },
+    {
+      "key": {
+        "cls": "DsrP1KnightsAi",
+        "time": 95.4,
+        "line": 91
+      },
+      "skip": false,
+      "title": "Empty or Full Dimension",
+      "cue": "Grinnaux casts Empty or Full Dimension",
+      "rule": "Empty Dimension is a donut: stay close in at the usual spots, tanks north and party south. Full Dimension hits around Grinnaux: get out to about 9m, tanks on the north side, everyone else on the south side.",
+      "tolerance": 2
+    },
+    {
+      "key": {
+        "cls": "DsrP1KnightsAi",
+        "time": 100.4,
+        "line": 92
+      },
+      "skip": false,
+      "title": "Back to your spots",
+      "cue": "Holiest of Holy resolves",
+      "rule": "Tanks on the north side, everyone else on the south side, a few metres from the centre.",
+      "tolerance": 2
+    },
+    {
+      "key": {
+        "cls": "DsrP1KnightsAi",
+        "time": 109.5,
+        "line": 94
+      },
+      "skip": false,
+      "title": "Stack beside Charibert",
+      "cue": "Pure of Heart begins",
+      "rule": "The prison closes on the west side: stack at its west edge, behind Charibert, and wait for your pair to be called.",
+      "tolerance": 1.5
+    },
+    {
+      "key": {
+        "cls": "DsrP1KnightsAi",
+        "from": 125.16,
+        "to": 140.27,
+        "line": 100
+      },
+      "skip": false,
+      "title": "Bait Brightwing with your pair",
+      "cue": "Shockwave resolves",
+      "rule": "The two players closest to Charibert take the cones: healers first, then melee, ranged and tanks. On your turn one of you stands east of him and the other south: H1, M1, R1 and MT take the east, H2, M2, R2 and OT the south.",
+      "tolerance": 2.0
+    },
+    {
+      "key": {
+        "cls": "DsrP1KnightsAi",
+        "from": 128.56,
+        "to": 143.67,
+        "line": 101
+      },
+      "skip": false,
+      "title": "Carry Skyblind out",
+      "cue": "Skyblind on you",
+      "rule": "Drop your puddle in line with Charibert, away from the stack: healers and ranged at the north end of the prison, melee about 7m north of him, tanks just south of him.",
+      "tolerance": 2.0
+    },
+    {
+      "key": {
+        "cls": "DsrP1KnightsAi",
+        "from": 133.86,
+        "to": 148.97,
+        "line": 102
+      },
+      "skip": false,
+      "title": "Return to the stack",
+      "cue": "Skyblind runs out",
+      "rule": "Once your puddle is down, walk back to the west edge behind Charibert.",
+      "tolerance": 2.0
+    },
+    {
+      "key": {
+        "cls": "DsrP1KnightsAi",
+        "time": 149,
+        "line": 104
+      },
+      "skip": false,
+      "title": "Get ready for Thordan",
+      "cue": "Charibert falls",
+      "rule": "Stack south of the centre as King Thordan arrives.",
+      "tolerance": 2,
+      "roles": {
+        "MainTank": {
+          "rule": "Wait north of the centre to pick up Thordan."
+        },
+        "OffTank": {
+          "rule": "Wait just beside the main tank."
+        }
+      }
+    }
+  ],
+  "draft": true
+}

@@ -1,0 +1,104 @@
+{
+  "scenario": "DsrP4EyesScenario",
+  "strat": "KR · 09STOP",
+  "sources": [
+    {
+      "label": "09STOP Phase 4 sheet (Korean)",
+      "url": "https://docs.google.com/spreadsheets/d/1QksBfGo5Z7D-0Ziw5z9GYczgpWUOe4NPE9lFCM7OS5k/edit?gid=821777198#gid=821777198"
+    }
+  ],
+  "steps": [
+    {
+      "key": {
+        "cls": "DsrP4EyesAi",
+        "time": 0.3,
+        "line": 182
+      },
+      "skip": false,
+      "title": "Stack on Alphinaud",
+      "cue": "Nidhogg appears",
+      "rule": "Stack 9m south of the centre on Alphinaud so the souls reach everyone.",
+      "tolerance": 1.5
+    },
+    {
+      "key": {
+        "cls": "DsrP4EyesAi",
+        "time": 18,
+        "line": 183
+      },
+      "skip": false,
+      "title": "Tanks and melee to the blue eye, healers and ranged to the red",
+      "cue": "Soul of Friendship on you",
+      "rule": "Tanks and melee spread on the west side by the blue eye, healers and ranged on the east side by the red eye: MT, M1, H1 and R1 on the north half, OT, M2, H2 and R2 on the south half.",
+      "tolerance": 2.0
+    },
+    {
+      "key": {
+        "cls": "DsrP4EyesAi",
+        "time": 18,
+        "line": 191
+      },
+      "skip": false,
+      "title": "Main tank picks up the red eye",
+      "rule": "The off tank already holds the blue eye; the main tank crosses to the red one.",
+      "tolerance": 2.0,
+      "roles": {
+        "MainTank": {
+          "rule": "Stand 5m east of the centre and hold the red eye."
+        }
+      }
+    },
+    {
+      "key": {
+        "cls": "DsrP4EyesAi",
+        "time": 18,
+        "line": 186
+      },
+      "skip": false,
+      "title": "Off tank picks up the blue eye",
+      "rule": "Everyone else holds their spot.",
+      "tolerance": 2.0,
+      "roles": {
+        "OffTank": {
+          "rule": "Stand 5m west of the centre and hold the blue eye."
+        }
+      }
+    },
+    {
+      "key": {
+        "cls": "DsrP4EyesAi",
+        "time": 26,
+        "line": 192
+      },
+      "skip": false,
+      "title": "Main tank back to the west",
+      "rule": "Be back at your own spot before Hatebound.",
+      "tolerance": 2.0
+    },
+    {
+      "key": {
+        "cls": "DsrP4EyesAi",
+        "time": 26,
+        "line": 187
+      },
+      "skip": false,
+      "title": "Off tank back to the west",
+      "rule": "Be back at your own spot before Hatebound.",
+      "tolerance": 2.0
+    },
+    {
+      "key": {
+        "cls": "DsrP4EyesAi",
+        "from": 35.5,
+        "to": 74.93,
+        "line": 209
+      },
+      "skip": false,
+      "title": "Trade colours, pass red, snake into the dived corners",
+      "cue": "Clawbound or Fangbound on you",
+      "rule": "Tanks and healers want red (Clawbound), DPS blue: trade a wrong colour on Estinien in the middle. The tanks pop the west yellow orb and the healers the east one, then hand red to their partner (MT to M1, OT to M2, H1 to R1, H2 to R2). The DPS pop a blue orb and take the corner next to it: M1 NW, M2 SW, R1 NE, R2 SE. Without red, huddle at the blue eye. Each dive hits two corners and the next pair takes them over: tanks, then healers, then the two DPS hit by the first dive. MT, H1 and the DPS earlier in the order M1, M2, R1, R2 look for a dived corner counter-clockwise from north, the other one clockwise.",
+      "tolerance": 2.0
+    }
+  ],
+  "draft": true
+}
