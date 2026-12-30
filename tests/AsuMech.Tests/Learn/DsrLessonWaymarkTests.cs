@@ -34,7 +34,7 @@ public class DsrLessonWaymarkTests
     }
 
     private static IReadOnlyList<Waymark> Marks(string strat) => DsrWaymarks.For(
-        strat.Contains("OCE") ? DsrStrat.Oce : strat.Contains("LPDU") ? DsrStrat.Lpdu : DsrStrat.Naur).Arena;
+        strat.StartsWith("KR") ? DsrStrat.Kr : strat.Contains("OCE") ? DsrStrat.Oce : strat.Contains("LPDU") ? DsrStrat.Lpdu : DsrStrat.Naur).Arena;
 
     private static WaymarkSlot Slot(string name) => name switch
     {

@@ -78,6 +78,30 @@ public class DsrConstants
         new(WaymarkSlot.Four, new Vector3(-13.501f, 0f, -13.179f)),
     ];
 
+    public static IReadOnlyList<Waymark> KrP1Waymarks =>
+    [
+        new(WaymarkSlot.A, new Vector3(-9.1f, 0f, -4.7f)),
+        new(WaymarkSlot.B, new Vector3(-5f, 0f, -8.1f)),
+        new(WaymarkSlot.C, new Vector3(5f, 0f, -8.1f)),
+        new(WaymarkSlot.D, new Vector3(9.2f, 0f, -4.7f)),
+        new(WaymarkSlot.One, new Vector3(-9.1f, 0f, 5.1f)),
+        new(WaymarkSlot.Two, new Vector3(-5f, 0f, 8.6f)),
+        new(WaymarkSlot.Three, new Vector3(5f, 0f, 8.6f)),
+        new(WaymarkSlot.Four, new Vector3(9.2f, 0f, 5.1f)),
+    ];
+
+    public static IReadOnlyList<Waymark> KrWaymarks =>
+    [
+        new(WaymarkSlot.A, new Vector3(0f, 0f, -14.2f)),
+        new(WaymarkSlot.B, new Vector3(14.2f, 0f, 0f)),
+        new(WaymarkSlot.C, new Vector3(0f, 0f, 14.2f)),
+        new(WaymarkSlot.D, new Vector3(-14.2f, 0f, 0f)),
+        new(WaymarkSlot.One, new Vector3(14.2f, 0f, -14.2f)),
+        new(WaymarkSlot.Two, new Vector3(14.2f, 0f, 14.2f)),
+        new(WaymarkSlot.Three, new Vector3(-14.2f, 0f, 14.2f)),
+        new(WaymarkSlot.Four, new Vector3(-14.2f, 0f, -14.2f)),
+    ];
+
     // Compass degrees: 0 = north (-Z), 90 = east (+X).
     public static Vector3 AtBearing(float bearingDegrees, float radius)
     {

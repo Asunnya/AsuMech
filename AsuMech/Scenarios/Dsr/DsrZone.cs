@@ -47,5 +47,6 @@ public sealed class DsrZone : IZone
             new WaymarkLayout("DSR Phase 1", DsrConstants.Phase1Waymarks), new WaymarkLayout("NAUR", DsrConstants.NaurWaymarks),
             new WaymarkLayout("OCE P1", DsrConstants.OceP1Waymarks), new WaymarkLayout("OCE", DsrConstants.OceWaymarks),
             new WaymarkLayout("LPDU", DsrConstants.LpduWaymarks),
+            new WaymarkLayout("KR P1", DsrConstants.KrP1Waymarks), new WaymarkLayout("KR", DsrConstants.KrWaymarks),
         ];
 }

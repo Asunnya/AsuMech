@@ -4,7 +4,7 @@ using AsuMech.Core.Game.Ai;
 
 namespace AsuMech.Scenarios.Dsr;
 
-public enum DsrStrat { Naur, Oce, Lpdu }
+public enum DsrStrat { Naur, Oce, Lpdu, Kr }
 
 // The preset the scenario puts down is the strat's: P1 has its own, Thordan's arrival swaps to the arena one.
 public sealed record DsrWaymarks(IReadOnlyList<Waymark> Knights, IReadOnlyList<Waymark> Arena)
@@ -14,10 +14,13 @@ public sealed record DsrWaymarks(IReadOnlyList<Waymark> Knights, IReadOnlyList<W
 
     public static readonly DsrWaymarks Lpdu = new(DsrConstants.Phase1Waymarks, DsrConstants.LpduWaymarks);
 
+    public static readonly DsrWaymarks Kr = new(DsrConstants.KrP1Waymarks, DsrConstants.KrWaymarks);
+
     public static DsrWaymarks For(DsrStrat strat) => strat switch
     {
         DsrStrat.Oce => Oce,
         DsrStrat.Lpdu => Lpdu,
+        DsrStrat.Kr => Kr,
         _ => Naur,
     };
 
