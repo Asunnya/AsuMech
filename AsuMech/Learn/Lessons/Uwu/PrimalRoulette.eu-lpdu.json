@@ -24,7 +24,7 @@
       "key": {
         "cls": "PrimalRouletteAi",
         "time": 0.5,
-        "line": 36
+        "line": 45
       },
       "title": "Tanks west, party east of Ultima",
       "cue": "Tank Purge cast",
@@ -44,7 +44,7 @@
       "key": {
         "cls": "PrimalRouletteAi",
         "time": 30.15,
-        "line": 42
+        "line": 54
       },
       "title": "South orbs",
       "cue": "Aetheric Boom knocks everyone back",
@@ -64,7 +64,7 @@
       "key": {
         "cls": "PrimalRouletteAi",
         "time": 32.2,
-        "line": 43
+        "line": 55
       },
       "title": "North orbs",
       "cue": "The south orbs are gone",
@@ -84,7 +84,7 @@
       "key": {
         "cls": "PrimalRouletteAi",
         "time": 35.3,
-        "line": 44
+        "line": 57
       },
       "title": "Stack at the north marker",
       "cue": "All orbs are soaked",
@@ -97,7 +97,7 @@
         "cls": "PrimalRouletteAi",
         "from": 40.0,
         "to": 115.0,
-        "line": 81
+        "line": 107
       },
       "title": "Ifrit: sprint north-west",
       "cue": "Ifrit's Eruptions appear under the stack",
@@ -110,7 +110,7 @@
         "cls": "PrimalRouletteAi",
         "from": 40.0,
         "to": 115.0,
-        "line": 85
+        "line": 111
       },
       "title": "Garuda: edge of Wicked Wheel",
       "cue": "Garuda appears in the centre",
@@ -123,7 +123,7 @@
         "cls": "PrimalRouletteAi",
         "from": 40.0,
         "to": 115.0,
-        "line": 74
+        "line": 100
       },
       "title": "Titan: first dodge",
       "cue": "Weight of the Land under the stack",
@@ -136,7 +136,7 @@
         "cls": "PrimalRouletteAi",
         "from": 40.0,
         "to": 115.0,
-        "line": 75
+        "line": 101
       },
       "title": "Titan: second dodge",
       "cue": "The first Weight resolves",
@@ -149,7 +149,7 @@
         "cls": "PrimalRouletteAi",
         "from": 40.0,
         "to": 115.0,
-        "line": 86
+        "line": 112
       },
       "title": "Garuda: run into the tornado",
       "cue": "Wicked Wheel hits",
@@ -162,7 +162,7 @@
         "cls": "PrimalRouletteAi",
         "from": 40.0,
         "to": 115.0,
-        "line": 76
+        "line": 102
       },
       "title": "Titan: third dodge",
       "cue": "The second Weight resolves",
@@ -175,7 +175,7 @@
         "cls": "PrimalRouletteAi",
         "from": 40.0,
         "to": 115.0,
-        "line": 77
+        "line": 103
       },
       "title": "Titan: back to the north marker",
       "cue": "Earthen Fury",
@@ -188,7 +188,7 @@
         "cls": "PrimalRouletteAi",
         "from": 40.0,
         "to": 115.0,
-        "line": 87
+        "line": 113
       },
       "title": "Garuda: back to the north marker",
       "cue": "Garuda jumps away",
@@ -200,7 +200,7 @@
       "key": {
         "cls": "PrimalRouletteAi",
         "time": 115.5,
-        "line": 58
+        "line": 71
       },
       "title": "Stay north for the burn",
       "cue": "Ultima returns",

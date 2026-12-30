@@ -31,13 +31,13 @@ public class PrimalRouletteStateTests
         for (var segment = 0; segment < 3; segment++)
         {
             var afterIfrit = segment > 0 && state.Order[segment - 1] == Primal.Ifrit;
-            Assert.That(state.StartAnchor(segment), Is.EqualTo(afterIfrit ? PrimalRouletteState.NorthWest : PrimalRouletteState.North));
+            Assert.That(new PrimalRouletteAi().StartAnchor(state, segment), Is.EqualTo(afterIfrit ? PrimalRouletteAi.NorthWest : PrimalRouletteAi.North));
         }
     }
 
     [Test]
     public void TitansTwoMarkersAreFarEnoughApartToDodgeAWeight()
-        => Assert.That(Vector2.Distance(PrimalRouletteState.North, PrimalRouletteState.NorthWest), Is.GreaterThan(6f + 2f));
+        => Assert.That(Vector2.Distance(PrimalRouletteAi.North, PrimalRouletteAi.NorthWest), Is.GreaterThan(6f + 2f));
 
     [Test]
     public void ThreeDifferentPlayersCarryViscousAetheroplasm()
@@ -59,4 +59,8 @@ public class PrimalRouletteStateTests
             Assert.That(state.ViscousTargets.Distinct().Count(), Is.EqualTo(3));
         }
     }
+
+    [Test]
+    public void KrTwoSpotsAreFarEnoughApartToDodgeAWeight()
+        => Assert.That(Vector2.Distance(PrimalRouletteAi.JustInsideWaymarkThree, PrimalRouletteAi.JustInsideWaymarkFour), Is.GreaterThan(6f + 2f));
 }

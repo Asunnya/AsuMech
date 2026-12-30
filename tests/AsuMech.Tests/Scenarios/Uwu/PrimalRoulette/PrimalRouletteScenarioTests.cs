@@ -2,6 +2,7 @@ using System.Linq;
 using System.Numerics;
 using AsuMech.Core.Game.Party;
 using AsuMech.Core.SimObjects;
+using AsuMech.Scenarios;
 using AsuMech.Scenarios.Uwu.PrimalRoulette;
 using static AsuMech.Core.Game.Party.PartyRole;
 using static AsuMech.Scenarios.Uwu.UwuConstants;
@@ -21,14 +22,14 @@ public class PrimalRouletteScenarioTests
     public void StayingOnTwoDiesToIfritsDash()
         => Negative<PrimalRouletteScenario>(MeleeDpsA)
             .Overrides<PrimalRouletteStateOverrides>(o => o.Order = IfritTitanGaruda)
-            .TeleportAt(FirstRoulette + 6.5f, to: PrimalRouletteState.North)
+            .TeleportAt(FirstRoulette + 6.5f, to: PrimalRouletteAi.North)
             .ShouldKill(ActionId.CrimsonCyclone, MeleeDpsA);
 
     [Test]
     public void StayingInTheStackDiesToTheFirstWeights()
         => Negative<PrimalRouletteScenario>(RegenHealer)
             .Overrides<PrimalRouletteStateOverrides>(o => o.Order = TitanIfritGaruda)
-            .TeleportAt(FirstRoulette + 4.2f, to: PrimalRouletteState.North)
+            .TeleportAt(FirstRoulette + 4.2f, to: PrimalRouletteAi.North)
             .ShouldKill(ActionId.WeightOfTheLand, RegenHealer);
 
     [Test]
@@ -73,6 +74,7 @@ public class PrimalRouletteScenarioTests
     [TestCase(0, MeleeDpsA, 0, 0)]
     [TestCase(1, MeleeDpsA, 1, 0)]
     [TestCase(1, MainTank, 1, 1)]
+    [TestCase(2, MeleeDpsA, 1, 0)]
     public void OnlyLpduHasALimitBreakForTheOrbsAndTheMainTankBotSpendsIt(int strat, PartyRole player, int barsAtTheBoom, int barsAtTheOrbs)
     {
         var atTheBoom = -1;
@@ -90,5 +92,48 @@ public class PrimalRouletteScenarioTests
         });
         Assert.That(run.Deaths, Is.Empty);
         Assert.That((atTheBoom, atTheOrbs), Is.EqualTo((barsAtTheBoom, barsAtTheOrbs)));
+    }
+
+    private const int Kr = 2;
+
+    [Test]
+    public void KrBurstsTheOrbsFromFourCorners()
+    {
+        var corners = new Dictionary<PartyRole, (int X, int Z)>();
+        var orbsLeft = -1;
+        var run = ScenarioRun.Execute(typeof(PrimalRouletteScenario), Kr, 11, new ScenarioRunOptions
+        {
+            StopAt = 38f,
+            Probe = probe =>
+            {
+                if (probe.Crossed(29.5f))
+                    foreach (var role in PerRole.All)
+                        corners[role] = (System.MathF.Sign(probe.Member(role)!.Position.X), System.MathF.Sign(probe.Member(role)!.Position.Z));
+                if (probe.Crossed(36.6f))
+                    orbsLeft = probe.World.Children.OfType<SimEnemy>().Count(e => e.IsActive && e.SpawnConfig.BNpcBaseId == BNpcBaseId.Ultimaplasm);
+            },
+        });
+        Assert.That(run.Deaths, Is.Empty);
+        Assert.That(orbsLeft, Is.EqualTo(0));
+        Assert.That(new[] { MainTank, OffTank }.Select(r => corners[r]), Is.EqualTo(new[] { (-1, -1), (1, -1) }));
+        Assert.That(new[] { MeleeDpsA, MeleeDpsB, ShieldHealer }.Select(r => corners[r]), Is.All.EqualTo((-1, 1)));
+        Assert.That(new[] { PhysRangedDps, CasterDps, RegenHealer }.Select(r => corners[r]), Is.All.EqualTo((1, 1)));
+    }
+
+    [Test]
+    public void KrStayingOnThreeDiesToIfritsDash()
+        => Negative<PrimalRouletteScenario>(MeleeDpsA, Kr)
+            .Overrides<PrimalRouletteStateOverrides>(o => o.Order = IfritTitanGaruda)
+            .TeleportAt(FirstRoulette + 6.5f, to: PrimalRouletteAi.JustInsideWaymarkThree)
+            .ShouldKill(ActionId.CrimsonCyclone, MeleeDpsA);
+
+    [Test]
+    public void KrClearsEveryOrder([Range(0, 3)] int order)
+    {
+        var run = ScenarioRun.Execute(typeof(PrimalRouletteScenario), Kr, 5, new ScenarioRunOptions
+        {
+            Overrides = o => ((PrimalRouletteStateOverrides)o).Order = order,
+        });
+        Assert.That(run.Passed, run.ToString);
     }
 }
