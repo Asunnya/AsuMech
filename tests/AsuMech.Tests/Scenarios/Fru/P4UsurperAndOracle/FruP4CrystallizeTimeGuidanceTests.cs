@@ -15,10 +15,10 @@ public class FruP4CrystallizeTimeGuidanceTests
     // The strat places each seat as the fight unfolds and still tells the player's seat where to
     // go, keyed like a timeline order, so a lesson can guide it.
     [Test]
-    public void ThePlayerSeatIsGuided()
+    public void ThePlayerSeatIsGuided([Values(Na, JpMana, Kr)] int strat)
     {
         var sink = new Collect();
-        var run = ScenarioRun.Execute(typeof(FruP4UsurperAndOracleScenario), Na, 1, new ScenarioRunOptions
+        var run = ScenarioRun.Execute(typeof(FruP4UsurperAndOracleScenario), strat, 1, new ScenarioRunOptions
         {
             WriteArtifactsOnFailure = false,
             Overrides = o => TabCrystallizeTime(o),

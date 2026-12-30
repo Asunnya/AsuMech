@@ -850,6 +850,7 @@ public sealed class FruP4UsurperAndOracleAi : IScenarioAi<FruP4UsurperAndOracleS
 
         private CrystallizeTimeRolls state = null!;
         private SimWorld world = null!;
+        private AiManager ai = null!;
         private readonly Dictionary<PartyRole, CrystallizeTimeAssignment> assignments = new();
         private readonly Dictionary<PartyRole, CrystallizeTimeAssignment> puddleTargets = new();
         private readonly HashSet<PartyRole> knockedByAero = [];
@@ -862,6 +863,7 @@ public sealed class FruP4UsurperAndOracleAi : IScenarioAi<FruP4UsurperAndOracleS
         {
             state = stateParam;
             world = worldParam;
+            ai = new AiManager(world);
             elapsed = 0f;
             puddleTargets.Clear();
             knockedByAero.Clear();
@@ -872,40 +874,40 @@ public sealed class FruP4UsurperAndOracleAi : IScenarioAi<FruP4UsurperAndOracleS
             if (layout.BluesTakePuddlesByMark) BluesMarkThemselvesForAPuddle();
             if (layout.ResistsTheFirstWing) EveryoneResistsTheFirstWing();
 
-            world.Events.Add(104.57f, () => FollowRoute(state.SlowNorthwest ? PRE_HG_1_NW : PRE_HG_1_NE, arriveBy: 111.77f));
-            world.Events.Add(112.37f, () => FollowRoute(state.SlowNorthwest ? POST_HG_1_NW : POST_HG_1_NE, arriveBy: 114.97f));
+            world.Events.Add(104.57f, () => FollowRoute(state.SlowNorthwest ? PRE_HG_1_NW : PRE_HG_1_NE, at: 104.57f, arriveBy: 111.77f));
+            world.Events.Add(112.37f, () => FollowRoute(state.SlowNorthwest ? POST_HG_1_NW : POST_HG_1_NE, at: 112.37f, arriveBy: 114.97f));
             world.Events.Add(114.97f, RememberWhoAeroKnocksBack);
-            world.Events.Add(115.07f, () => FollowRoute(PUDDLE_DODGE));
-            world.Events.Add(115.77f, () => FollowRoute(state.SlowNorthwest ? POST_KB_NW : POST_KB_NE, arriveBy: 117.27f));
-            world.Events.Add(117.57f, () => FollowRoute(state.SlowNorthwest ? POST_HG_2_NW : POST_HG_2_NE, arriveBy: 117.87f));
-            world.Events.Add(118.87f, () => FollowRoute(state.East ? POST_UD_E : POST_UD_W, arriveBy: 120.57f));
-            world.Events.Add(120.57f, () => FollowRoute(state.East ? POST_EARLY_SOAK_E : POST_EARLY_SOAK_W, arriveBy: 121.07f));
-            world.Events.Add(122.67f, () => FollowRoute(state.East ? POST_HG_3_E : POST_HG_3_W, arriveBy: 123.17f));
-            world.Events.Add(123.67f, () => FollowRoute(state.East ? POST_EXA_2_E : POST_EXA_2_W, arriveBy: 125.17f));
+            world.Events.Add(115.07f, () => FollowRoute(PUDDLE_DODGE, at: 115.07f));
+            world.Events.Add(115.77f, () => FollowRoute(state.SlowNorthwest ? POST_KB_NW : POST_KB_NE, at: 115.77f, arriveBy: 117.27f));
+            world.Events.Add(117.57f, () => FollowRoute(state.SlowNorthwest ? POST_HG_2_NW : POST_HG_2_NE, at: 117.57f, arriveBy: 117.87f));
+            world.Events.Add(118.87f, () => FollowRoute(state.East ? POST_UD_E : POST_UD_W, at: 118.87f, arriveBy: 120.57f));
+            world.Events.Add(120.57f, () => FollowRoute(state.East ? POST_EARLY_SOAK_E : POST_EARLY_SOAK_W, at: 120.57f, arriveBy: 121.07f));
+            world.Events.Add(122.67f, () => FollowRoute(state.East ? POST_HG_3_E : POST_HG_3_W, at: 122.67f, arriveBy: 123.17f));
+            world.Events.Add(123.67f, () => FollowRoute(state.East ? POST_EXA_2_E : POST_EXA_2_W, at: 123.67f, arriveBy: 125.17f));
             world.Events.Add(125.57f, () => FollowRoute(state.Corner switch
             {
                 CrystallizeCorner.NW => POST_EXA_3_NW,
                 CrystallizeCorner.NE => POST_EXA_3_NE,
                 CrystallizeCorner.SE => POST_EXA_3_SE,
                 _ => POST_EXA_3_SW,
-            }, arriveBy: 127.17f));
+            }, at: 125.57f, arriveBy: 127.17f));
             world.Events.Add(127.97f, () => FollowRoute(state.Corner switch
             {
                 CrystallizeCorner.NW => POST_EXA_4_NW,
                 CrystallizeCorner.NE => POST_EXA_4_NE,
                 CrystallizeCorner.SE => POST_EXA_4_SE,
                 _ => POST_EXA_4_SW,
-            }, arriveBy: 129.57f));
-            world.Events.Add(StopCleansingAt, () => MoveEveryBot(role => layout.Rewind(state, role), arriveBy: 131.57f));
-            world.Events.Add(SpiritTakerSpreadAt, () => MoveEveryBot(role => layout.SpiritTaker(state, role), arriveBy: SpiritTakerLandsAt));
-            world.Events.Add(150.77f, () => MoveEveryBot(role => layout.AkhMorn(role, state.LightPartyAkhMorn), arriveBy: 157.97f));
-            world.Events.Add(161.47f, () => MoveEveryBot(MornAfahStack, arriveBy: 167.57f));
+            }, at: 127.97f, arriveBy: 129.57f));
+            world.Events.Add(StopCleansingAt, () => SendEveryone(role => layout.Rewind(state, role), at: StopCleansingAt, arriveBy: 131.57f));
+            world.Events.Add(SpiritTakerSpreadAt, () => SendEveryone(role => layout.SpiritTaker(state, role), at: SpiritTakerSpreadAt, arriveBy: SpiritTakerLandsAt));
+            world.Events.Add(150.77f, () => SendEveryone(role => layout.AkhMorn(role, state.LightPartyAkhMorn), at: 150.77f, arriveBy: 157.97f));
+            world.Events.Add(161.47f, () => SendEveryone(MornAfahStack, at: 161.47f, arriveBy: 167.57f));
         }
 
         public void Tick(CrystallizeTimeRolls stateParam, SimWorld worldParam, float delta)
         {
             elapsed = world.Events.Elapsed;
-            foreach (var bot in Bots())
+            foreach (var bot in world.Party.ActiveMembers().ToList())
             {
                 var role = ((ISimPartyMember)bot).Role;
                 ReactToClawCaught(bot, role);
@@ -953,7 +955,6 @@ public sealed class FruP4UsurperAndOracleAi : IScenarioAi<FruP4UsurperAndOracleS
 
         private void EveryoneResistsTheFirstWing()
         {
-            var ai = new AiManager(world);
             foreach (var role in Enum.GetValues<PartyRole>()) ai.UseAction(OneSecondLeftOnReturn, role, KnockbackImmunity.ActionId);
         }
 
@@ -961,15 +962,16 @@ public sealed class FruP4UsurperAndOracleAi : IScenarioAi<FruP4UsurperAndOracleS
 
         private PartyRole RoleOf(CrystallizeTimeAssignment assignment) => assignments.First(a => a.Value == assignment).Key;
 
-        private IEnumerable<SimCharacter> Bots() => world.Party.ActiveMembers().Where(world.Party.IsBotDriven).ToList();
-
-        private void FollowRoute(IReadOnlyDictionary<CrystallizeTimeAssignment, CrystallizeTimeDestination> route, float? arriveBy = null)
+        private void FollowRoute(IReadOnlyDictionary<CrystallizeTimeAssignment, CrystallizeTimeDestination> route, float at, float? arriveBy = null, [CallerLineNumber] int line = 0)
         {
             foreach (var (assignment, destination) in route)
             {
                 var role = RoleOf(assignment);
                 puddleTargets.Remove(role);
-                if (world.Party.Get(role) is not { } bot || !bot.IsAlive() || !world.Party.IsBotDriven(bot)) continue;
+                if (world.Party.Get(role) is not { } bot || !bot.IsAlive()) continue;
+                var target = destination.Puddle is { } puddleOf && state.DragonPuddles.TryGetValue(RoleOf(puddleOf), out var puddle) ? puddle : destination.Position;
+                ai.Order(bot, target, at, arriveBy, line: line);
+                if (!world.Party.IsBotDriven(bot)) continue;
                 if (destination.Puddle is { } source)
                 {
                     CancelPendingMove(role);
@@ -985,13 +987,14 @@ public sealed class FruP4UsurperAndOracleAi : IScenarioAi<FruP4UsurperAndOracleS
 
         private static Vector3 MornAfahStack(PartyRole role) => Vector3.Zero;
 
-        private void MoveEveryBot(Func<PartyRole, Vector3> spot, float arriveBy)
+        private void SendEveryone(Func<PartyRole, Vector3> spot, float at, float arriveBy, [CallerLineNumber] int line = 0)
         {
             puddleTargets.Clear();
-            foreach (var bot in Bots())
+            foreach (var member in world.Party.ActiveMembers().ToList())
             {
-                var role = ((ISimPartyMember)bot).Role;
-                MoveLeavingAsLateAsPossible(bot, role, spot(role), arriveBy);
+                var role = ((ISimPartyMember)member).Role;
+                ai.Order(member, spot(role), at, arriveBy, line: line);
+                if (world.Party.IsBotDriven(member)) MoveLeavingAsLateAsPossible(member, role, spot(role), arriveBy);
             }
         }
 
@@ -1011,10 +1014,10 @@ public sealed class FruP4UsurperAndOracleAi : IScenarioAi<FruP4UsurperAndOracleS
             });
         }
 
-        private void MoveNow(SimCharacter bot, PartyRole role, Vector3 destination)
+        private void MoveNow(SimCharacter member, PartyRole role, Vector3 destination, [CallerLineNumber] int line = 0)
         {
             CancelPendingMove(role);
-            bot.MoveTo(destination, RunSpeed);
+            ai.MoveNow(member, destination, RunSpeed, line: line);
         }
 
         private int CancelPendingMove(PartyRole role) => moveOrders[role] = moveOrders.GetValueOrDefault(role) + 1;
