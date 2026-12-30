@@ -22,7 +22,7 @@ public sealed class M10sDeepVarialScenario : IScenario
     public string Name => "Deep Varial to Deep Impact";
     public IPhase Phase => M10sZone.Fight;
 
-    public IReadOnlyList<IScenarioAi> AiStrats => [new M10sDeepVarialAi()];
+    public IReadOnlyList<IScenarioAi> AiStrats => [new M10sDeepVarialAi(), new M10sDeepVarialAi(kr: true)];
 
     public void DrawSettings() => settingsWindow.Draw();
     public object SettingsOverrides => settingsWindow.Overrides;
@@ -91,7 +91,7 @@ public sealed class M10sDeepVarialScenario : IScenario
             ((IScenarioAi<M10sDeepVarialState>)AiStrats[idx]).Run(state, world);
 
         world.Events.Add(0f, () => world.EnforceArenaBoundary(new SquareArena(Geometry.ArenaHalfWidth), "Walked off the arena"));
-        world.Events.Add(0f, () => world.PlaceWaymarks(ToxicWaymarks));
+        world.Events.Add(0f, () => world.PlaceWaymarks(WaymarksOf(AiStrats, selectedAi)));
         world.Events.Add(0f, SpawnActors);
         world.Events.Add(0.1f, SplitFireAndWater);
         world.Events.Add(DeepVarialAt - 0.05f, () =>
