@@ -21,6 +21,7 @@ public sealed class TeaI1LimitCutSettingsWindow
         if (ImGui.Button("Auto"))
         {
             Overrides.FirstBlasterAxis = null;
+            Overrides.SixOnTheLamp = false;
             if (solo) Overrides.Number.Mine = null;
         }
 
@@ -31,6 +32,11 @@ public sealed class TeaI1LimitCutSettingsWindow
             SettingsGrid.ItemWidth(140);
             if (ImGui.Combo("##tealcaxis", ref axis, AxisLabels, AxisLabels.Length))
                 Overrides.FirstBlasterAxis = axis == 0 ? null : axis - 1;
+
+            SettingsGrid.Row("Number 6 (KR):");
+            if (ImGui.RadioButton("Steps over the line##tealcsix", !Overrides.SixOnTheLamp)) Overrides.SixOnTheLamp = false;
+            ImGui.SameLine();
+            if (ImGui.RadioButton("Stays on the lamp##tealcsix", Overrides.SixOnTheLamp)) Overrides.SixOnTheLamp = true;
 
             if (solo) DrawPlayerRows();
             SettingsGrid.End();

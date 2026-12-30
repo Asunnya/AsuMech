@@ -9,6 +9,8 @@ public sealed class TeaP1LivingLiquidStateOverrides
     public int? FirstTornadoesOpenSide { get; set; } = null;
     public int? SecondTornadoesOpenSide { get; set; } = null;
 
+    public bool OffTankStaysAtEleven { get; set; }
+
     // The tornado (0..2 = the T's relative W, E, S) that sits out each Pressurize; null = random.
     internal int? FirstCalmTornado { get; set; }
     internal int? SecondCalmTornado { get; set; }

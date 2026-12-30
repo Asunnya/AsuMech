@@ -14,12 +14,17 @@ public sealed class TeaP1LivingLiquidSettingsWindow
         {
             Overrides.FirstTornadoesOpenSide = null;
             Overrides.SecondTornadoesOpenSide = null;
+            Overrides.OffTankStaysAtEleven = false;
         }
 
         if (SettingsGrid.Begin("##tealivingliquid"))
         {
             Overrides.FirstTornadoesOpenSide = DrawOpenSide("First tornadoes open to:", "##teallfirst", Overrides.FirstTornadoesOpenSide);
             Overrides.SecondTornadoesOpenSide = DrawOpenSide("Second tornadoes open to:", "##teallsecond", Overrides.SecondTornadoesOpenSide);
+            SettingsGrid.Row("Last Hand (KR):");
+            if (ImGui.RadioButton("Off tank takes it to 6##teallhand", !Overrides.OffTankStaysAtEleven)) Overrides.OffTankStaysAtEleven = false;
+            ImGui.SameLine();
+            if (ImGui.RadioButton("Off tank stays at 11##teallhand", Overrides.OffTankStaysAtEleven)) Overrides.OffTankStaysAtEleven = true;
             SettingsGrid.End();
         }
     }

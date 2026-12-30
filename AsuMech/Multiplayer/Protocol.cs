@@ -447,10 +447,10 @@ public sealed record PrimalRouletteAiReplayStateMessage(int Order) : MpMessage, 
 public sealed record TeaP1LivingLiquidAiReplayStateMessage(
     int FirstOpenSide, int SecondOpenSide, int FirstCalmTornado, int SecondCalmTornado,
     bool FirstHandOrbFromEarlier, bool SecondHandOrbFromEarlier, int UntetheredTornado, bool MainTankHoldsEarlierTether,
-    PartyRole[] Throttled) : MpMessage, IScenarioReplayStateMessage;
+    PartyRole[] Throttled, bool OffTankStaysAtEleven = false) : MpMessage, IScenarioReplayStateMessage;
 
 // The numbers and the first Hawk Blaster axis; a dead number's retarget is the host's alone.
-public sealed record TeaI1LimitCutAiReplayStateMessage(PartyRole[] Numbers, int FirstBlasterAxis) : MpMessage, IScenarioReplayStateMessage;
+public sealed record TeaI1LimitCutAiReplayStateMessage(PartyRole[] Numbers, int FirstBlasterAxis, bool SixOnTheLamp = false) : MpMessage, IScenarioReplayStateMessage;
 
 // Every roll; water's later holders are picked live and the peer reads them off its own screen.
 // Nisi and Judgment: a letter per role in PartyRole order, -1 for none.
