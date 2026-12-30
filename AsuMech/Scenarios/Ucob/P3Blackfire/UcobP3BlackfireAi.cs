@@ -11,11 +11,13 @@ using State = AsuMech.Scenarios.Ucob.P3Blackfire.UcobP3BlackfireState;
 
 namespace AsuMech.Scenarios.Ucob.P3Blackfire;
 
-public sealed class UcobP3BlackfireAi(bool tuufless = false) : IScenarioAi<UcobP3BlackfireState>, IUcobStrat
+public sealed class UcobP3BlackfireAi(bool tuufless = false, bool kr = false) : IScenarioAi<UcobP3BlackfireState>, IUcobStrat
 {
-    public string Name => tuufless ? "Tuufless (Elemental)" : "Party toward Nael, DPS counterclockwise, supports clockwise";
+    private readonly bool supportsTurnCounterclockwise = tuufless || kr;
 
-    public UcobMarkers Markers => tuufless ? UcobMarkers.Elemental : UcobMarkers.Aether;
+    public string Name => kr ? "KR" : tuufless ? "Tuufless (Elemental)" : "Party toward Nael, DPS counterclockwise, supports clockwise";
+
+    public UcobMarkers Markers => kr ? UcobMarkers.Korean : tuufless ? UcobMarkers.Elemental : UcobMarkers.Aether;
 
     private static readonly PartyRole[] Roles = Enum.GetValues<PartyRole>();
 
@@ -57,7 +59,7 @@ public sealed class UcobP3BlackfireAi(bool tuufless = false) : IScenarioAi<UcobP
         ai.Move(LeadTheLiquidHellsTowardNael, () => Spots(r => AroundNael(0f, r == state.LiquidHellTarget ? LiquidHellLeadTowardNael : PackTowardNael)), jitter: 0f);
         ai.Move(SplitAlongTheRim, () => Spots(r => r == state.LiquidHellTarget ? AroundNael(0f, LiquidHellLeadTowardNael) : RimTurn(r)), jitter: 0f, sprint: true);
         ai.Move(Scenario.LiquidHells[^1] + LeaveTheLastLiquidHell, () => Spots(RimTurn), jitter: 0f, sprint: true);
-        if (tuufless)
+        if (supportsTurnCounterclockwise)
         {
             ai.Move(TakeTowersOrDetourToTheStack, () => Spots(r => TowerOrStackDetour(r, BesideTheTowerDistance)), jitter: 0f, sprint: true);
             ai.Move(StackOppositeNael, () => Spots(r => StackTargeted(r) ? AroundNael(StackBearing, StackDistance) : TowerOrStackDetour(r, BesideTheTowerDistance)), jitter: 0f, sprint: true);
@@ -75,7 +77,7 @@ public sealed class UcobP3BlackfireAi(bool tuufless = false) : IScenarioAi<UcobP
 
     private float Side(PartyRole role) => State.Supports.Contains(role) == SupportsTurnClockwise ? 1f : -1f;
 
-    private bool SupportsTurnClockwise => !tuufless;
+    private bool SupportsTurnClockwise => !supportsTurnCounterclockwise;
 
     private bool StackTargeted(PartyRole role) => state.StackTargets.Contains(role);
 
