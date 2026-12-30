@@ -41,6 +41,7 @@ public sealed class UmadP3BlackHoleScenario : IMultiplayerReplayable
         new UmadP3BlackHoleAi(UmadP3BlackHoleAi.TetherOrder.SupportDpsAccretion),
         UmadP3BlackHoleAi.Lpdu,
         UmadP3BlackHoleAi.Yan,
+        UmadP3BlackHoleAi.Kr,
     ];
 
     // HP isn't simulated: Chaos and Exdeath fall when the clear's did, Exdeath midway through his Meteor.

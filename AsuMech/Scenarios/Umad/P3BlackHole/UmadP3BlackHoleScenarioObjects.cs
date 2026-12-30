@@ -25,7 +25,13 @@ public sealed class UmadP3BlackHoleScenarioObjects
     // Set by a strat that hands Chaos to the off tank; Exdeath goes to the other one.
     public PartyRole ChaosTank { get; set; } = PartyRole.MainTank;
     public PartyRole ExdeathTank => ChaosTank == PartyRole.MainTank ? PartyRole.OffTank : PartyRole.MainTank;
-    public PartyRole ChaosHealer => ChaosTank == PartyRole.MainTank ? PartyRole.RegenHealer : PartyRole.ShieldHealer;
+    // Goes with the tank unless the strat names one.
+    public PartyRole ChaosHealer
+    {
+        get => chaosHealer ?? (ChaosTank == PartyRole.MainTank ? PartyRole.RegenHealer : PartyRole.ShieldHealer);
+        set => chaosHealer = value;
+    }
+    private PartyRole? chaosHealer;
 
     // Clockwise reference for ordering Tethers — set per wave to the active black-hole
     // wave's Kefka direction. Defaults to north before the first wave (no tethers yet).
