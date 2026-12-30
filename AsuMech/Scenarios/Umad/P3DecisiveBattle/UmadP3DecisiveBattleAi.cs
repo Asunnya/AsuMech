@@ -23,7 +23,7 @@ public sealed class UmadP3DecisiveBattleAi(UmadP3DecisiveBattleAi.Layout layout 
 
     private static readonly PartyRole[] ChaosGroup = [PartyRole.MainTank, PartyRole.RegenHealer, PartyRole.MeleeDpsA, PartyRole.MeleeDpsB];
     private static readonly PartyRole[] YanChaosGroup = [PartyRole.OffTank, PartyRole.ShieldHealer, PartyRole.MeleeDpsA, PartyRole.MeleeDpsB];
-    private const float YanExdeathAcrossFromWind = 15f;
+    private const float YanExdeathAcrossFromWind = 18.5f, YanInPlaceAt = 38f;
     private static readonly PartyRole[] CrystalBaiters = [PartyRole.PhysRangedDps, PartyRole.CasterDps];
     private static readonly PartyRole[] WaterBaiters = [PartyRole.RegenHealer, PartyRole.ShieldHealer];
     private const float FireBaitersApart = 0.5f;
@@ -42,7 +42,7 @@ public sealed class UmadP3DecisiveBattleAi(UmadP3DecisiveBattleAi.Layout layout 
 
         ai.Move(0.3f, () => ByRole(StandByYourHeroBoss), jitter: 0f);
         ai.Move(DecisiveBattleAt + 1f, () => ByRole(role => Cluster(new Vector2(0f, 2.5f), role)), jitter: 0f, arrivalTime: BowelsCastAt);
-        ai.Move(BowelsAt + 0.3f, () => ByRole(role => ElementSpot(role, state.FireShort, holdExdeath: true)), jitter: 0f, arrivalTime: PbaoeCastAt);
+        ai.Move(BowelsAt + 0.3f, () => ByRole(role => ElementSpot(role, state.FireShort, holdExdeath: true)), jitter: 0f, arrivalTime: layout == Layout.Yan ? YanInPlaceAt : PbaoeCastAt);
         ai.Move(PbaoeCastAt + 0.2f, () => ByRole(role => ElementSpot(role, state.FireShort, holdExdeath: false)), jitter: 0f, arrivalTime: ShortDebuffsAt - 0.6f);
         ai.Move(ShortCrystalAt + 0.3f, () => ByRole(TakeTheBusterOrSwapCrystals), jitter: 0f, arrivalTime: BusterAt[0] - 0.8f);
         ai.Move(ImplosionCastAt + 0.1f, () => ByRole(role => DodgeImplosion(role, firstHit: true)), jitter: 0f, arrivalTime: ShockwaveAt[0] - 0.5f);

@@ -92,6 +92,28 @@ public class UmadYanStratTests
         }
     }
 
+    // Thunder III reaches 11m past his hitbox, and he stops wherever his walk after the tank ended.
+    [Test]
+    public void ExdeathIsHeldWellAwayFromTheWindGroupForThunder([Values(1, 2, 3, 4, 5, 6)] int seed)
+    {
+        const float reach = 11f, spare = 1.5f;
+        var gaps = new Dictionary<PartyRole, float>();
+        ScenarioRun.Execute(typeof(UmadP3DecisiveBattleScenario), Yan<UmadP3DecisiveBattleScenario>(), seed, new ScenarioRunOptions
+        {
+            StopAt = UmadP3DecisiveBattleScenario.PbaoeAt + 0.5f,
+            WriteArtifactsOnFailure = false,
+            Probe = p =>
+            {
+                if (!p.Crossed(UmadP3DecisiveBattleScenario.PbaoeAt - 0.05f)) return;
+                var exdeath = p.World.Children.OfType<SimEnemy>().Single(e => e.IsActive && e.SpawnConfig.BNpcBaseId == BNpcBaseId.Exdeath);
+                foreach (var role in PerRole.All)
+                    gaps[role] = Vector3.Distance(p.Member(role)!.Position, exdeath.Position) - exdeath.HitboxRadius;
+            },
+        });
+        Assert.That(gaps, Has.Count.EqualTo(8));
+        foreach (var (role, gap) in gaps) Assert.That(gap, Is.GreaterThan(reach + spare), role.ToString());
+    }
+
     [Test]
     public void NobodyChangesPlaceBetweenTheTwoElements([Values(1, 2, 3, 4)] int seed)
     {
