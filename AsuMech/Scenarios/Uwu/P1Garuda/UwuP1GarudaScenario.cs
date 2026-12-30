@@ -159,7 +159,11 @@ public sealed class UwuP1GarudaScenario : IMultiplayerReplayable
         world.Events.Add(73.18f, () => CastSelf(garuda, ActionId.AerialBlast, 2.7f));
         world.Events.Add(76.17f, () => Raidwide(garuda, ActionId.AerialBlast, AerialBlastDamage, 2.3f));
 
-        world.Events.Add(80.50f, () => MoveGarudaForTheSistersSongs(state.GarudaSistersSongsSpot));
+        if (state.GarudaSistersSongsSpot is { } awayFromTheCentre)
+        {
+            world.Events.Add(80.50f, () => garuda?.MoveTo(awayFromTheCentre, 6f, MathF.PI));
+            world.Events.Add(106.40f, () => garuda?.MoveTo(Vector3.Zero, 6f, MathF.PI));
+        }
         world.Events.Add(87.62f, SpawnSisters);
         world.Events.Add(87.71f, () => PlaySisters(ActionTimelineId.WarpEnd2));
         world.Events.Add(89.52f, () => ShowSisters(true));
@@ -183,7 +187,6 @@ public sealed class UwuP1GarudaScenario : IMultiplayerReplayable
         world.Events.Add(105.31f, () => ResolveGreatWhirlwind(GreatWhirlwindSpot.Suparna));
         world.Events.Add(105.31f, () => ResolveGreatWhirlwind(GreatWhirlwindSpot.Chirada));
 
-        world.Events.Add(106.40f, () => MoveGarudaForTheSistersSongs(state.GarudaSistersSongsSpot is null ? null : Vector3.Zero));
         world.Events.Add(110.84f, () => SpawnPlumes(state.SatinPlumesSecond, withSpiny: false));
         world.Events.Add(113.00f, () => SatinPlumesWalkTo(SecondPlumesGather));
         world.Events.Add(114.50f, () => SatinPlumesGathered(114.50f, [123.1f, 124.3f, 125.3f, 126.3f]));
@@ -509,11 +512,6 @@ public sealed class UwuP1GarudaScenario : IMultiplayerReplayable
         PlayEffect(eyeOfTheStorm, ActionId.EyeOfTheStorm, 2.1f);
         // The sheet only has the circle; the safe eye is cut out here.
         UwuUtils.KillSnapshot(damage, party.Find.InsideRing(Vector3.Zero, EyeOfTheStormInner, EyeOfTheStormOuter), ActionId.EyeOfTheStorm, "outside the eye");
-    }
-
-    private void MoveGarudaForTheSistersSongs(Vector3? spot)
-    {
-        if (spot is { } at) garuda?.MoveTo(at, 6f, MathF.PI);
     }
 
     private void ResolveWickedWheel()
