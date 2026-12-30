@@ -20,7 +20,7 @@
       "key": {
         "cls": "UltimatePredationAi",
         "time": 0.5,
-        "line": 43
+        "line": 44
       },
       "title": "Start in the middle",
       "cue": "The Ultima Weapon is in the middle",
@@ -32,7 +32,7 @@
       "key": {
         "cls": "UltimatePredationAi",
         "time": 15,
-        "line": 44
+        "line": 45
       },
       "title": "Run to a safe cardinal",
       "cue": "Ultima, Garuda, Ifrit and Titan take their places",
@@ -44,7 +44,7 @@
       "key": {
         "cls": "UltimatePredationAi",
         "time": 19,
-        "line": 45
+        "line": 46
       },
       "title": "First dodge",
       "cue": "Wicked Wheel, Crimson Cyclone and Landslide",
@@ -56,7 +56,7 @@
       "key": {
         "cls": "UltimatePredationAi",
         "time": 20.5,
-        "line": 46
+        "line": 47
       },
       "title": "Second dodge",
       "cue": "The first set hits",
@@ -68,7 +68,7 @@
       "key": {
         "cls": "UltimatePredationAi",
         "time": 26,
-        "line": 47
+        "line": 53
       },
       "title": "Party north, baiters south",
       "cue": "Ultima comes back to the centre",
@@ -91,7 +91,7 @@
       "key": {
         "cls": "UltimatePredationAi",
         "time": 37.5,
-        "line": 48
+        "line": 54
       },
       "title": "Baiters to the south edge",
       "cue": "Ifrit lands at the north",
@@ -103,7 +103,7 @@
       "key": {
         "cls": "UltimatePredationAi",
         "time": 39.25,
-        "line": 49
+        "line": 55
       },
       "title": "First Eruption: move out and up",
       "cue": "Eruption cast starts",
@@ -115,7 +115,7 @@
       "key": {
         "cls": "UltimatePredationAi",
         "time": 41.45,
-        "line": 50
+        "line": 56
       },
       "title": "Keep moving along the edge",
       "cue": "The next puddle appears under you",
@@ -127,7 +127,7 @@
       "key": {
         "cls": "UltimatePredationAi",
         "time": 43.25,
-        "line": 51
+        "line": 57
       },
       "title": "Last Eruption: north-west and north-east",
       "cue": "The next puddle appears under you",
@@ -139,7 +139,7 @@
       "key": {
         "cls": "UltimatePredationAi",
         "time": 45.35,
-        "line": 52
+        "line": 58
       },
       "title": "Baiters rejoin the party north",
       "cue": "The last Eruption drops",
@@ -151,7 +151,7 @@
       "key": {
         "cls": "UltimatePredationAi",
         "time": 54,
-        "line": 53
+        "line": 59
       },
       "title": "Move out to the north edge",
       "cue": "The Radiant Plumes on the edge go off",
@@ -163,7 +163,7 @@
       "key": {
         "cls": "UltimatePredationAi",
         "time": 55.75,
-        "line": 54
+        "line": 60
       },
       "title": "Sidestep Titan's Landslide",
       "cue": "Landslide lines from Titan in the south",
@@ -175,7 +175,7 @@
       "key": {
         "cls": "UltimatePredationAi",
         "time": 58,
-        "line": 55
+        "line": 61
       },
       "title": "Step back for the second Landslide",
       "cue": "The first Landslide hits",
@@ -187,7 +187,7 @@
       "key": {
         "cls": "UltimatePredationAi",
         "time": 60,
-        "line": 56
+        "line": 62
       },
       "title": "Split left and right of Ultima",
       "cue": "Titan starts his Tumults",
@@ -204,7 +204,7 @@
       "key": {
         "cls": "UltimatePredationAi",
         "time": 73.5,
-        "line": 57
+        "line": 63
       },
       "title": "Dodge Feather Rain inward",
       "cue": "Garuda's sisters jump away",
@@ -216,7 +216,7 @@
       "key": {
         "cls": "UltimatePredationAi",
         "time": 77,
-        "line": 58
+        "line": 64
       },
       "title": "Dodge Feather Rain outward",
       "cue": "Garuda jumps away",

@@ -9,12 +9,13 @@ using static AsuMech.Scenarios.Uwu.UwuConstants;
 
 namespace AsuMech.Scenarios.Uwu.UltimatePredation;
 
-public class UltimatePredationAi(bool lpdu = false) : IScenarioAi<UltimatePredationState>
+public class UltimatePredationAi(bool lpdu = false, bool kr = false) : IScenarioAi<UltimatePredationState>
 {
     public static UltimatePredationAi Lpdu => new(lpdu: true);
+    public static UltimatePredationAi Kr => new(kr: true);
 
-    public string Name => lpdu ? "EU · LPDU" : "NAUR";
-    public string Group => lpdu ? "EU" : "NA";
+    public string Name => kr ? "KR" : lpdu ? "EU · LPDU" : "NAUR";
+    public string Group => kr ? "KR" : lpdu ? "EU" : "NA";
 
     private UltimatePredationState state = null!;
 
@@ -44,6 +45,11 @@ public class UltimatePredationAi(bool lpdu = false) : IScenarioAi<UltimatePredat
         ai.Move(15f, () => AiMove.All(safeCardinal.Position2), jitter: 0.25f);
         ai.Move(19f, () => AiMove.All(safeFirstSet.Position2), jitter: 0.125f);
         ai.Move(20.5f, () => AiMove.All(safeSecondSet.Position2), jitter: 0);
+        if (kr)
+        {
+            SpendTheAftermathSouth(ai);
+            return;
+        }
         ai.Move(26f, PostDodges, jitter: 0.25f);
         ai.Move(37.5f, EruptionBaits1, jitter: 0.25f);
         ai.Move(39.25f, EruptionBaits2, jitter: 0.25f);
@@ -57,6 +63,53 @@ public class UltimatePredationAi(bool lpdu = false) : IScenarioAi<UltimatePredat
         ai.Move(73.5f, PartySplitFeatherRain, jitter: 0.5f);
         ai.Move(77f, PartySplit, jitter: 0.25f);
     }
+
+    private void SpendTheAftermathSouth(AiManager ai)
+    {
+        ai.Move(26f, PartySouthOfUltimaRangedFurtherOut, jitter: 0.25f);
+        ai.Move(37.5f, () => RangedBaitTogether(new(0f, 16.5f)), jitter: 0.25f);
+        ai.Move(39.25f, () => RangedBaitTogether(new(-9f, 12f)), jitter: 0.25f);
+        ai.Move(41.45f, () => RangedBaitTogether(new(-14.5f, 4f)), jitter: 0.25f);
+        ai.Move(43.25f, () => RangedBaitTogether(new(-14f, -5f)), jitter: 0.25f);
+        ai.Move(45.35f, PartyDueSouthRangedBackThroughTheCentre, jitter: 0.25f);
+        ai.Move(47.4f, () => AiMove.All(new(0f, 8.9f)), jitter: 0.25f);
+        ai.Move(54f, () => AiMove.All(new(0f, 18f)), jitter: 0.25f);
+        ai.Move(55.75f, DodgeTheLandslideSouthOnTitansSide, jitter: 0.125f);
+        ai.Move(58f, () => AiMove.All(new(0f, 18f)), jitter: 0.25f);
+        ai.Move(60f, () => PartySouthWestMainTankSouthEast(new(-5f, 14f), new(5f, 12f)), jitter: 0.25f);
+        ai.Move(73.5f, () => PartySouthWestMainTankSouthEast(new(-5f, 7.5f), new(5f, 7.5f)), jitter: 0.5f);
+        ai.Move(77f, () => PartySouthWestMainTankSouthEast(new(-5f, 14f), new(5f, 12f)), jitter: 0.25f);
+    }
+
+    private static IAiMove PartySouthOfUltimaRangedFurtherOut() => AiMove.Create(
+        new(1.5f, 7.8f),
+        new(0f, 6f),
+        new(0f, 6f),
+        new(0f, 6f),
+        new(0f, 6f),
+        new(0f, 6f),
+        new(0f, 14f),
+        new(0f, 14f)
+    ).NaturalOrder();
+
+    private static IAiMove PartyDueSouthRangedBackThroughTheCentre()
+    {
+        Vector2 party = new(0f, 8.9f), centre = new(-2f, -2f);
+        return AiMove.Create(party, party, party, party, party, party, centre, centre).NaturalOrder();
+    }
+
+    private static IAiMove RangedBaitTogether(Vector2 spot) => AiMove.Create(
+        null, null, null, null, null, null,
+        spot + new Vector2(-0.4f, 0f),
+        spot + new Vector2(0.4f, 0f)
+    ).NaturalOrder();
+
+    private IAiMove DodgeTheLandslideSouthOnTitansSide() =>
+        AiMove.All(new(state.ScenarioObjects.Titan!.Position.X < 0f ? -3.75f : 3.75f, 17.5f));
+
+    private static IAiMove PartySouthWestMainTankSouthEast(Vector2 party, Vector2 mainTank) => AiMove.Create(
+        mainTank, party, party, party, party, party, party, party
+    ).NaturalOrder();
 
     // Resolved once on the real run and cached on `state`; a peer's replayed Run reads the
     // cached value instead of rolling, landing on the same spot as the host's real bots.

@@ -19,7 +19,7 @@ public class UltimatePredationScenario : IMultiplayerReplayable
     public string Name => "Ultimate Predation";
     public IPhase Phase => UwuZone.Ultima;
     public bool SupportsMultiplayer => true;
-    public IReadOnlyList<IScenarioAi> AiStrats => [new UltimatePredationAi(), UltimatePredationAi.Lpdu];
+    public IReadOnlyList<IScenarioAi> AiStrats => [new UltimatePredationAi(), UltimatePredationAi.Lpdu, UltimatePredationAi.Kr];
     public void DrawSettings() => settingsWindow.Draw();
     public object SettingsOverrides => settingsWindow.Overrides;
     public float BgmSecondsAtStart => 67.9f;

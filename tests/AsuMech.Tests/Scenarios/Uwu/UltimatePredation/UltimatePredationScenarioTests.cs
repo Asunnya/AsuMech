@@ -260,4 +260,45 @@ public class UltimatePredationScenarioTests
         var spots = BotSpots.At<UltimatePredationScenario>(seed, [14.9f], strat)[14.9f];
         foreach (var (role, spot) in spots) Assert.That(spot.Length(), Is.LessThan(2.5f), role.ToString());
     }
+
+    private const int Kr = 2;
+
+    [Test]
+    public void KrSpendsTheAftermathSouthWithTheRangedBaitingTogetherFromSouthToWest([Range(0, 7)] int seed)
+    {
+        var ranged = new List<(Vector2 R1, Vector2 R2)>();
+        Vector2 stack = default, dodge = default, titan = default, tank = default, party = default;
+        var run = ScenarioRun.Execute(typeof(UltimatePredationScenario), Kr, seed, new ScenarioRunOptions
+        {
+            Probe = probe =>
+            {
+                Vector2 At(PartyRole role) => new(probe.Member(role)!.Position.X, probe.Member(role)!.Position.Z);
+                if (probe.Crossed(39f) || probe.Crossed(41.1f) || probe.Crossed(43f)) ranged.Add((At(PhysRangedDps), At(CasterDps)));
+                if (probe.Crossed(38f)) stack = At(RegenHealer);
+                if (probe.Crossed(57.5f))
+                {
+                    dodge = At(RegenHealer);
+                    var boss = probe.World.Children.OfType<AsuMech.Core.SimObjects.SimEnemy>().First(e => e.SpawnConfig.BNpcBaseId == BNpcBaseId.Titan).Position;
+                    titan = new(boss.X, boss.Z);
+                }
+                if (probe.Crossed(65f)) (tank, party) = (At(MainTank), At(OffTank));
+            },
+        });
+
+        Assert.That(run.Passed, run.ToString);
+        Assert.That(ranged.Select(r => Vector2.Distance(r.R1, r.R2)), Is.All.LessThan(1.5f));
+        Assert.That(ranged[0].R1.Y, Is.GreaterThan(14f));
+        Assert.That(ranged[2].R1.X, Is.LessThan(-12f));
+        Assert.That(stack.Y, Is.InRange(4f, 8f));
+        Assert.That(titan.Y, Is.LessThan(-10f), "Titan takes a northern corner");
+        Assert.That(dodge.X * titan.X, Is.GreaterThan(0f), "dodged to Titan's side");
+        Assert.That((tank.X > 3f, party.X < -3f), Is.EqualTo((true, true)));
+    }
+
+    [Test]
+    public void KrStandingOnTheSouthPlumeBeforeItLandsDies()
+        => Negative<UltimatePredationScenario>(MeleeDpsB, Kr)
+            .Overrides<UltimatePredationStateOverrides>(Pin)
+            .TeleportAt(49.5f, to: new(0, 18))
+            .ShouldKill(ActionId.RadiantPlumePuddle, MeleeDpsB);
 }
