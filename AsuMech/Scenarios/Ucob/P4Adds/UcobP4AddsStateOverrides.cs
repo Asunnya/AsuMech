@@ -6,7 +6,8 @@ namespace AsuMech.Scenarios.Ucob.P4Adds;
 // Pins the random rolls; null keeps the roll.
 public sealed class UcobP4AddsStateOverrides
 {
-    public PartyRole TwintaniaTank { get; set; } = PartyRole.MainTank;
+    // Null leaves it to the strat.
+    public PartyRole? TwintaniaTank { get; set; }
     // Off: a player outside Nael's melee range lives through Lunar Dynamo.
     public bool LunarDynamoKillsOutside { get; set; } = true;
     // Index into UcobP4AddsState.QuoteChoices.

@@ -26,7 +26,7 @@ public sealed class UcobP5GoldenBahamutSettingsWindow
                 if (ImGui.RadioButton($"{SettingsGrid.RoleLabel(tank)} 2nd, {SettingsGrid.RoleLabel(other)} 3rd##akhmorn{tank}", Overrides.FirstInvulnTank == tank))
                     Overrides.FirstInvulnTank = tank;
             }
-            if (ImGui.IsItemHovered()) ImGui.SetTooltip("Akh Morn 1 and 4 are shared by both tanks; 2 and 3 are taken alone under an invuln.");
+            if (ImGui.IsItemHovered()) ImGui.SetTooltip("Akh Morn 1 and 4 are shared by both tanks; 2 and 3 are taken alone under an invuln. On KR 1 and 3 are the ones taken alone, in the same tank order.");
 
             for (var set = 0; set < UcobP5GoldenBahamutState.ExaflareSets; set++)
             {

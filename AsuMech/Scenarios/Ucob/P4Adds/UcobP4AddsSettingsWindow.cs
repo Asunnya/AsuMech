@@ -19,7 +19,7 @@ public sealed class UcobP4AddsSettingsWindow
     {
         if (ImGui.Button("Auto"))
         {
-            Overrides.TwintaniaTank = MainTank;
+            Overrides.TwintaniaTank = null;
             Overrides.FirstQuote = null;
             Overrides.SecondQuote = null;
             Array.Clear(Overrides.HatchIncludes);
@@ -29,11 +29,11 @@ public sealed class UcobP4AddsSettingsWindow
 
         if (!SettingsGrid.Begin("##ucobp4")) return;
         SettingsGrid.Row("Twintania tank:");
-        var tank = Array.IndexOf(Tanks, Overrides.TwintaniaTank);
-        var tankLabels = Tanks.Select(SettingsGrid.RoleLabel).ToArray();
+        var tank = Overrides.TwintaniaTank is { } pickedTank ? Array.IndexOf(Tanks, pickedTank) + 1 : 0;
+        var tankLabels = new[] { "Strat's own" }.Concat(Tanks.Select(SettingsGrid.RoleLabel)).ToArray();
         SettingsGrid.ItemWidth(140);
         ImGui.Combo("##ucobp4twintank", ref tank, tankLabels, tankLabels.Length);
-        Overrides.TwintaniaTank = Tanks[Math.Clamp(tank, 0, 1)];
+        Overrides.TwintaniaTank = tank <= 0 ? null : Tanks[Math.Clamp(tank - 1, 0, 1)];
 
         SettingsGrid.Row("Lunar Dynamo:");
         var kills = Overrides.LunarDynamoKillsOutside;

@@ -28,7 +28,7 @@ public sealed class UcobP2NaelScenario : ISectionedScenario, IMultiplayerReplaya
     // The strat reads who still holds Doom, and for how long.
     public bool MirrorsHostStatuses => true;
 
-    public IReadOnlyList<IScenarioAi> AiStrats => [new UcobP2NaelAi(), new UcobP2NaelTuuflessAi()];
+    public IReadOnlyList<IScenarioAi> AiStrats => [new UcobP2NaelAi(), new UcobP2NaelTuuflessAi(), new UcobP2NaelKrAi()];
 
     private readonly UcobP2NaelSettingsWindow settingsWindow = new();
     public void DrawSettings() => settingsWindow.Draw();
@@ -63,7 +63,7 @@ public sealed class UcobP2NaelScenario : ISectionedScenario, IMultiplayerReplaya
     public static readonly float[] ClawStarts = [22.10f, 58.68f, 94.96f];
     private const float ClawInterval = 0.805f;
     public const float DragonsArrive = 28.33f;
-    private const float BahamutsFavor = 28.18f;
+    public const float BahamutsFavor = 28.18f;
     public static readonly float[] ThunderMarks = [38.18f, 63.33f, 82.48f, 109.62f];
     public const float ThunderstruckAfterMark = 1.03f;
     public const float ThunderstruckSeconds = 5.09f;
@@ -185,11 +185,12 @@ public sealed class UcobP2NaelScenario : ISectionedScenario, IMultiplayerReplaya
             var targets = state.MeteorOrder.Skip(4 * i).Take(4).ToList();
             world.Events.Add(MeteorStreams[i], () => MeteorStream(targets));
         }
-        world.Events.Add(DalamudDive, () => DalamudDiveHit(party.Get(PartyRole.MainTank)));
+        world.Events.Add(DalamudDive, () => DalamudDiveHit(party.Get(state.OpeningTank)));
         foreach (var start in ClawStarts)
             for (var hit = 0; hit < 5; hit++)
-                world.Events.Add(start + hit * ClawInterval, () => BahamutsClaw(PartyRole.MainTank));
+                world.Events.Add(start + hit * ClawInterval, () => BahamutsClaw(TankNaelHolds(world.Events.Elapsed)));
         world.Events.Add(DragonsArrive, SpawnDragons);
+        if (state.OpeningTank != PartyRole.MainTank) world.Events.Add(BahamutsFavor, () => chase.Chase());
         world.Events.Add(BahamutsFavor, () => CastSelf(nael, ActionId.BahamutsFavor, 2.7f));
 
         for (var i = 0; i < ThunderMarks.Length; i++)
@@ -603,7 +604,8 @@ public sealed class UcobP2NaelScenario : ISectionedScenario, IMultiplayerReplaya
     }
 
     private PartyRole TankNaelHolds(float elapsed)
-        => state.HasDivebombs && elapsed >= NaelGone ? PartyRole.OffTank : PartyRole.MainTank;
+        => elapsed < BahamutsFavor ? state.OpeningTank
+            : state.HasDivebombs && elapsed >= NaelGone ? PartyRole.OffTank : PartyRole.MainTank;
 
     private static readonly uint[] CauterizeIds =
     [

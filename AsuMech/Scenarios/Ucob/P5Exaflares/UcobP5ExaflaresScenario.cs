@@ -24,7 +24,7 @@ public sealed class UcobP5ExaflaresScenario : IMultiplayerReplayable
     public bool InWholeRun => false;
     public bool SupportsMultiplayer => true;
 
-    public IReadOnlyList<IScenarioAi> AiStrats => [new UcobP5ExaflaresAi()];
+    public IReadOnlyList<IScenarioAi> AiStrats => [new UcobP5ExaflaresAi(), new UcobP5ExaflaresAi(kr: true)];
 
     public void DrawSettings() => settingsWindow.Draw();
     public object SettingsOverrides => settingsWindow.Overrides;

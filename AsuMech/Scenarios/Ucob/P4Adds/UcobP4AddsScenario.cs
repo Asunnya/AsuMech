@@ -24,7 +24,7 @@ public sealed class UcobP4AddsScenario : IMultiplayerReplayable
     public IPhase Phase => UcobZone.P4;
     public bool SupportsMultiplayer => true;
 
-    public IReadOnlyList<IScenarioAi> AiStrats => [new UcobP4AddsAi(), new UcobP4AddsTuuflessAi()];
+    public IReadOnlyList<IScenarioAi> AiStrats => [new UcobP4AddsAi(), new UcobP4AddsTuuflessAi(), new UcobP4AddsKrAi()];
 
     private readonly UcobP4AddsSettingsWindow settingsWindow = new();
     public void DrawSettings() => settingsWindow.Draw();

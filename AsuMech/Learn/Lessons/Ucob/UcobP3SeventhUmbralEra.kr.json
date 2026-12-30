@@ -1,0 +1,54 @@
+{
+  "scenario": "UcobP3SeventhUmbralEraScenario",
+  "strat": "KR",
+  "sources": [
+    {
+      "label": "Korean video guide: Bahamut Prime",
+      "url": "https://www.youtube.com/watch?v=iHgO7e39Uqs"
+    }
+  ],
+  "steps": [
+    {
+      "key": {
+        "cls": "UcobP3SeventhUmbralEraAi",
+        "time": 0.3,
+        "line": 38
+      },
+      "title": "Stack on marker 4",
+      "cue": "Seventh Umbral Era cast starts",
+      "rule": "Stack tight on marker 4, the south Neurolink, so the knockback sends everyone the same way.",
+      "tolerance": 1.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UcobP3SeventhUmbralEraAi",
+        "time": 3.6,
+        "line": 39
+      },
+      "title": "Walk back after the knockback",
+      "cue": "Seventh Umbral Era knocks you back",
+      "rule": "Walk straight back onto marker 4 and stay stacked for the Calamitous Flame raidwides.",
+      "tolerance": 1.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UcobP3SeventhUmbralEraAi",
+        "time": 11,
+        "line": 40
+      },
+      "title": "Pick up Bahamut Prime",
+      "cue": "Calamitous Blaze goes off",
+      "rule": "Bahamut Prime turns to the main tank north of him. Stack just south of him, behind his back, so Flare Breath misses you.",
+      "tolerance": 2,
+      "skip": false,
+      "roles": {
+        "MainTank": {
+          "rule": "Stand just north of the middle and take Flare Breath and Flatten facing away from the party."
+        }
+      }
+    }
+  ],
+  "draft": true
+}

@@ -46,6 +46,7 @@ public sealed class UcobZone : IZone
         [
             new WaymarkLayout("Aether Markers", UcobConstants.AetherWaymarks),
             new WaymarkLayout("Elemental", UcobConstants.ElementalWaymarks),
+            new WaymarkLayout("KR", UcobConstants.KoreanWaymarks),
         ];
 
     public DutyInitData DutyInitData => UcobReplayData.DutyInitData;

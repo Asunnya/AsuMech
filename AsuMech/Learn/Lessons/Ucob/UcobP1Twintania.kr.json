@@ -1,0 +1,465 @@
+{
+  "scenario": "UcobP1TwintaniaScenario",
+  "strat": "KR",
+  "sources": [
+    {
+      "label": "Korean video guide: Twintania",
+      "url": "https://www.youtube.com/watch?v=lOh_pBUR8xQ"
+    }
+  ],
+  "steps": [
+    {
+      "key": {
+        "cls": "UcobP1TwintaniaAi",
+        "time": 0.5,
+        "line": 96
+      },
+      "title": "Stack behind Twintania",
+      "cue": "Twintania appears",
+      "rule": "Twintania is held on marker 1. The party stacks behind her, toward the middle.",
+      "tolerance": 2,
+      "skip": false,
+      "roles": {
+        "MainTank": {
+          "rule": "Hold her at the north-west, facing away from the party."
+        },
+        "OffTank": {
+          "rule": "Stand at her side."
+        }
+      }
+    },
+    {
+      "key": {
+        "cls": "UcobP1TwintaniaAi",
+        "time": 9,
+        "line": 97
+      },
+      "title": "Spread for the Twisters",
+      "cue": "Plummet, then the Twister cast",
+      "rule": "Each player takes their own spot on a half circle around the stack and gets ready to move: a Twister drops under everyone marked at the end of the cast.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UcobP1TwintaniaAi",
+        "time": 12.72,
+        "line": 98
+      },
+      "title": "Step off the Twister and stack for Fireball",
+      "cue": "The Twisters drop and a stack marker appears",
+      "rule": "Move the moment the Twisters drop, then five players share the Fireball behind Twintania. The shield healer stays out; if the marker is on them, the regen healer stays out instead.",
+      "tolerance": 2,
+      "skip": false,
+      "roles": {
+        "MainTank": {
+          "rule": "Sidestep and stay with Twintania."
+        },
+        "OffTank": {
+          "rule": "Sidestep and stay out of the stack."
+        }
+      }
+    },
+    {
+      "key": {
+        "cls": "UcobP1TwintaniaAi",
+        "time": 24.53,
+        "line": 99
+      },
+      "title": "Tank swap after Death Sentence",
+      "cue": "Death Sentence hits the main tank",
+      "rule": "The off tank provokes and holds Twintania at the north-west. The party stays behind her.",
+      "tolerance": 2,
+      "skip": false,
+      "roles": {
+        "MainTank": {
+          "rule": "Move to her side."
+        },
+        "OffTank": {
+          "rule": "Take her and stand in front of her."
+        }
+      }
+    },
+    {
+      "key": {
+        "cls": "UcobP1TwintaniaAi",
+        "time": 30.6,
+        "line": 101
+      },
+      "title": "Twintania to marker 2, baiter to the wall",
+      "cue": "The first Neurolink drops on marker 1",
+      "rule": "The off tank drags Twintania straight to marker 2. The party stacks beside her, toward the middle.",
+      "tolerance": 2,
+      "skip": false,
+      "roles": {
+        "MainTank": {
+          "rule": "Stay beside her."
+        },
+        "OffTank": {
+          "rule": "Drag her to marker 2 and face her outward."
+        },
+        "PhysRangedDps": {
+          "rule": "Go to the west-north-west wall to bait Liquid Hell."
+        }
+      }
+    },
+    {
+      "key": {
+        "cls": "UcobP1TwintaniaAi",
+        "from": 35.4,
+        "to": 134.37001,
+        "line": 174
+      },
+      "title": "Liquid Hell baiter: along the wall",
+      "cue": "A Liquid Hell drops on you",
+      "rule": "Liquid Hell drops on the farthest player. The baiter hugs the wall and runs one step counter-clockwise along it after each of the five drops, never back toward the party. The physical ranged baits, the caster if they have a Hatch, and the shield healer if both do.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UcobP1TwintaniaAi",
+        "from": 41.24,
+        "to": 135.56,
+        "line": 179
+      },
+      "title": "Hatch: stand in a Neurolink",
+      "cue": "A Hatch marker on you",
+      "rule": "Stand inside the Neurolink before the orb reaches you. With two Hatches the first melee takes marker 2 and the second melee marker 1; a ranged takes whichever is left.",
+      "tolerance": 1.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UcobP1TwintaniaAi",
+        "time": 44,
+        "line": 104
+      },
+      "title": "Second bait goes on from where the first ended",
+      "cue": "Hatch is being cast",
+      "rule": "The baiter starts at the south-west wall, past the first puddles, and keeps running the same way toward the south, one step per drop.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UcobP1TwintaniaAi",
+        "time": 48.6,
+        "line": 106
+      },
+      "title": "Hatch player returns to the stack",
+      "cue": "The Hatch hits the Neurolink",
+      "rule": "Leave the Neurolink and rejoin the party beside Twintania.",
+      "tolerance": 1.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UcobP1TwintaniaAi",
+        "time": 54.03,
+        "line": 108
+      },
+      "title": "Set up on marker 2 again",
+      "cue": "The second set of Liquid Hells ends",
+      "rule": "Twintania stays on marker 2 and the party stacks beside her, toward the middle.",
+      "tolerance": 2,
+      "skip": false,
+      "roles": {
+        "MainTank": {
+          "rule": "Stand at her side."
+        },
+        "OffTank": {
+          "rule": "Hold her, facing outward."
+        }
+      }
+    },
+    {
+      "key": {
+        "cls": "UcobP1TwintaniaAi",
+        "time": 60.54,
+        "line": 109
+      },
+      "title": "Tank swap after Death Sentence",
+      "cue": "Death Sentence hits the off tank",
+      "rule": "The main tank provokes and holds Twintania. The party does not move.",
+      "tolerance": 2,
+      "skip": false,
+      "roles": {
+        "MainTank": {
+          "rule": "Take her and stand in front of her."
+        },
+        "OffTank": {
+          "rule": "Move to her side."
+        }
+      }
+    },
+    {
+      "key": {
+        "cls": "UcobP1TwintaniaAi",
+        "time": 63.86,
+        "line": 110
+      },
+      "title": "Hatch: wait behind marker 1",
+      "cue": "A Hatch marker on you",
+      "rule": "Twisters come first. Wait just outside the Neurolink on marker 1, on the side away from Twintania, so your Twister drops outside it.",
+      "tolerance": 1.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UcobP1TwintaniaAi",
+        "time": 66,
+        "line": 111
+      },
+      "title": "Spread for the second Twisters",
+      "cue": "Twister cast starts",
+      "rule": "Everyone without a Hatch takes a spot on a half circle around the stack. If a player before you has the Hatch, close up one spot.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UcobP1TwintaniaAi",
+        "time": 70.060005,
+        "line": 112
+      },
+      "title": "Second Twisters: Hatch into the Neurolink",
+      "cue": "The Twisters drop",
+      "rule": "Step off your Twister as it drops. The Hatch target walks into the Neurolink on marker 1; everyone else regroups beside Twintania.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UcobP1TwintaniaAi",
+        "time": 75.64,
+        "line": 113
+      },
+      "title": "Hatch player returns to the stack",
+      "cue": "The Twisters are gone",
+      "rule": "Leave the Neurolink and rejoin the party beside Twintania.",
+      "tolerance": 1.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UcobP1TwintaniaAi",
+        "time": 76.61,
+        "line": 115
+      },
+      "title": "Twintania to the south, baiter to the north",
+      "cue": "The second Neurolink drops on marker 2",
+      "rule": "The main tank drags Twintania to marker 4. The party stacks on her side toward the middle.",
+      "tolerance": 2,
+      "skip": false,
+      "roles": {
+        "MainTank": {
+          "rule": "Hold her at the south, facing outward."
+        },
+        "OffTank": {
+          "rule": "Stand at her side."
+        },
+        "PhysRangedDps": {
+          "rule": "Go to the north wall and bait Liquid Hell counter-clockwise along it."
+        }
+      }
+    },
+    {
+      "key": {
+        "cls": "UcobP1TwintaniaAi",
+        "time": 85.229996,
+        "line": 117
+      },
+      "title": "Baiter returns to the stack",
+      "cue": "The fifth Liquid Hell drops",
+      "rule": "The physical ranged rejoins the party beside Twintania.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UcobP1TwintaniaAi",
+        "time": 86.42,
+        "line": 118
+      },
+      "title": "Two Hatches and the Liquid Hell chase",
+      "cue": "A marker lands on you",
+      "rule": "Both Hatch targets go straight into their Neurolinks: the first melee takes marker 2, the second melee marker 1, a ranged the one left. The Liquid Hell target takes the puddles away from the party along the edge; with a Hatch as well, they wait beside their Neurolink and leave after the first puddle. Everyone else stacks off the Hatch paths.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UcobP1TwintaniaAi",
+        "from": 92.78,
+        "to": 97.43,
+        "line": 321
+      },
+      "title": "Chased by Liquid Hell: keep running",
+      "cue": "A Liquid Hell drops on you",
+      "rule": "This set follows one player instead of the farthest one. Run one step along the edge after each drop, away from the party and the Neurolinks.",
+      "tolerance": 1.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UcobP1TwintaniaAi",
+        "time": 93.21,
+        "line": 330
+      },
+      "title": "After Mana Hypersensitivity on you",
+      "tolerance": 2,
+      "skip": true
+    },
+    {
+      "key": {
+        "cls": "UcobP1TwintaniaAi",
+        "from": 93.939995,
+        "to": 97.43,
+        "line": 334
+      },
+      "title": "Hatch and Liquid Hell together: run on from the Neurolink",
+      "cue": "A Liquid Hell drops on you",
+      "rule": "With both markers, leave the Neurolink once the first puddle has dropped and your Hatch is gone, then keep running one step per drop, away from the party.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UcobP1TwintaniaAi",
+        "time": 95.600006,
+        "line": 122
+      },
+      "title": "Free tank fills in for the Fireball",
+      "cue": "A stack marker appears during the chase",
+      "rule": "If the Liquid Hell target is not a tank, the tank who isn't holding Twintania takes their place, so five players still share the second Fireball.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UcobP1TwintaniaAi",
+        "time": 95.600006,
+        "line": 120
+      },
+      "title": "Stack for the second Fireball",
+      "cue": "The Hatches resolve and a stack marker appears",
+      "rule": "Everyone but the Liquid Hell target stacks beside Twintania and shares the Fireball.",
+      "tolerance": 1.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UcobP1TwintaniaAi",
+        "time": 106,
+        "line": 123
+      },
+      "title": "Set up at the south again",
+      "cue": "Death Sentence cast starts",
+      "rule": "Twintania stays at the south and the party stacks beside her.",
+      "tolerance": 2,
+      "skip": false,
+      "roles": {
+        "MainTank": {
+          "rule": "Hold her, facing outward."
+        },
+        "OffTank": {
+          "rule": "Stand at her side."
+        }
+      }
+    },
+    {
+      "key": {
+        "cls": "UcobP1TwintaniaAi",
+        "time": 110.47,
+        "line": 124
+      },
+      "title": "Tank swap after Death Sentence",
+      "cue": "Death Sentence hits the main tank",
+      "rule": "The off tank provokes and holds Twintania. The party does not move.",
+      "tolerance": 2,
+      "skip": false,
+      "roles": {
+        "MainTank": {
+          "rule": "Move to her side."
+        },
+        "OffTank": {
+          "rule": "Take her and stand in front of her."
+        }
+      }
+    },
+    {
+      "key": {
+        "cls": "UcobP1TwintaniaAi",
+        "time": 116.16,
+        "line": 126
+      },
+      "title": "Last Hatches wait beside their Neurolinks",
+      "cue": "A marker lands on you",
+      "rule": "The two Hatch targets wait just outside their Neurolink, on the side away from Twintania (first melee marker 2, second melee marker 1, a ranged the one left), and step in after the Twisters.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UcobP1TwintaniaAi",
+        "time": 118.5,
+        "line": 127
+      },
+      "title": "Spread for the last Twisters",
+      "cue": "Twister cast starts",
+      "rule": "Everyone without a Hatch takes a spot on a half circle near the stack; if a player before you has a Hatch, close up one spot. The Liquid Hell baiter waits near the wall instead.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UcobP1TwintaniaAi",
+        "time": 122.35,
+        "line": 128
+      },
+      "title": "Last Twisters: Hatches in, baiter out",
+      "cue": "The Twisters drop",
+      "rule": "Step off your Twister as it drops. The Hatch targets step into their Neurolinks, the Liquid Hell baiter (physical ranged, then caster, then shield healer) starts the last bait, and everyone else stacks off the Hatch paths.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UcobP1TwintaniaAi",
+        "time": 127.92999,
+        "line": 129
+      },
+      "title": "Hatch players return to the stack",
+      "cue": "The Twisters are gone",
+      "rule": "Leave the Neurolinks and rejoin the party beside Twintania.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UcobP1TwintaniaAi",
+        "time": 134.37001,
+        "line": 131
+      },
+      "title": "Baiter returns to the stack",
+      "cue": "The fifth Liquid Hell drops",
+      "rule": "The baiter rejoins the party beside Twintania.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UcobP1TwintaniaAi",
+        "time": 135.56,
+        "line": 133
+      },
+      "title": "Last Generate: stack off the Hatch paths",
+      "cue": "Generate cast starts",
+      "rule": "Everyone without a Hatch stacks beside Twintania, clear of the lines from her to the two Neurolinks.",
+      "tolerance": 1.5,
+      "skip": false
+    }
+  ],
+  "draft": true
+}

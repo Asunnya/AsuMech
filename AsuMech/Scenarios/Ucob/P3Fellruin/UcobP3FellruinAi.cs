@@ -10,11 +10,13 @@ using Scenario = AsuMech.Scenarios.Ucob.P3Fellruin.UcobP3FellruinScenario;
 
 namespace AsuMech.Scenarios.Ucob.P3Fellruin;
 
-public sealed class UcobP3FellruinAi(bool tuufless = false) : IScenarioAi<UcobP3FellruinState>, IUcobStrat
+public sealed class UcobP3FellruinAi(bool tuufless = false, bool kr = false) : IScenarioAi<UcobP3FellruinState>, IUcobStrat
 {
-    public string Name => tuufless ? "Tuufless (Elemental)" : "Tanks take the tethers to their own neurolinks, party in the one opposite Bahamut";
+    private readonly bool ownNeurolinksUnderTheBosses = tuufless || kr;
 
-    public UcobMarkers Markers => tuufless ? UcobMarkers.Elemental : UcobMarkers.Aether;
+    public string Name => kr ? "KR" : tuufless ? "Tuufless (Elemental)" : "Tanks take the tethers to their own neurolinks, party in the one opposite Bahamut";
+
+    public UcobMarkers Markers => kr ? UcobMarkers.Korean : tuufless ? UcobMarkers.Elemental : UcobMarkers.Aether;
 
     private static readonly PartyRole[] Party = [RegenHealer, ShieldHealer, MeleeDpsA, MeleeDpsB, PhysRangedDps, CasterDps];
     private const float TankStepTowardBahamut = 4.5f;
@@ -33,7 +35,11 @@ public sealed class UcobP3FellruinAi(bool tuufless = false) : IScenarioAi<UcobP3
     private const float SpreadMiddleRowForward = 1f;
     private const float SpreadBackRowAside = 4.5f;
     private const float SpreadBackRow = 6f;
-    private const float OffTankLeanTowardBahamut = 1.2f;
+    private const float CloseSpreadFrontRow = 4.9f;
+    private const float CloseSpreadTankAside = 3f;
+    private const float CloseSpreadAside = 6.2f;
+    private const float CloseSpreadBackRow = 5.9f;
+    private const float TankOnTwintaniaLeanTowardBahamut = 1.2f;
     private const float PartyLeanAwayFromBahamut = 1f;
     private const float MeteorShieldHealerTowardTheCentre = 8f;
     private const float MeteorMiddleRowAside = 8f;
@@ -59,7 +65,41 @@ public sealed class UcobP3FellruinAi(bool tuufless = false) : IScenarioAi<UcobP3
 
     private Vector2?[] SecondMoveSpots() => NaelMoveSpots(state.Quote.Second);
 
-    private Vector2?[] NaelMoveSpots(NaelMove move) => (move == NaelMove.LunarDynamo, tuufless) switch
+    private bool DynamoComesFirst => state.Quote.First == NaelMove.LunarDynamo;
+
+    private Vector2?[] KoreanNaelMoveSpots(NaelMove move)
+    {
+        if (move != NaelMove.LunarDynamo) return SpreadCloseAroundNael(tanksKeepTheirTethers: DynamoComesFirst);
+        var spots = StackOnNaelTanksTowardTheCentre();
+        var bahamutSide = NaelTowardBahamutSide;
+        spots[(int)OffTank] = state.Nael + NaelTowardTheCentre * TankStepTowardTheCentre + bahamutSide * TankStepAside;
+        spots[(int)MainTank] = DynamoComesFirst
+            ? state.Nael + NaelTowardTheCentre * (TankStepTowardTheCentre + TankStepAside) + bahamutSide * TankStepAside
+            : state.Nael + NaelTowardTheCentre * TankStepTowardTheCentre - bahamutSide * TankStepAside;
+        return spots;
+    }
+
+    private Vector2?[] SpreadCloseAroundNael(bool tanksKeepTheirTethers)
+    {
+        var forward = NaelTowardTheCentre;
+        var left = NaelLeftFacingTheCentre;
+        var spots = new Vector2?[8];
+        spots[(int)MainTank] = state.Nael + forward * CloseSpreadFrontRow - NaelTowardBahamutSide * CloseSpreadTankAside;
+        spots[(int)OffTank] = state.Nael + forward * CloseSpreadFrontRow + NaelTowardBahamutSide * CloseSpreadTankAside;
+        spots[(int)RegenHealer] = state.Nael;
+        spots[(int)ShieldHealer] = state.Nael - forward * CloseSpreadBackRow;
+        spots[(int)MeleeDpsA] = state.Nael + left * CloseSpreadAside;
+        spots[(int)MeleeDpsB] = state.Nael - left * CloseSpreadAside;
+        spots[(int)PhysRangedDps] = state.Nael - forward * CloseSpreadBackRow + left * CloseSpreadAside;
+        spots[(int)CasterDps] = state.Nael - forward * CloseSpreadBackRow - left * CloseSpreadAside;
+        if (!tanksKeepTheirTethers) return spots;
+        var neurolinks = NeurolinkSpots();
+        spots[(int)MainTank] = neurolinks[(int)MainTank];
+        spots[(int)OffTank] = neurolinks[(int)OffTank];
+        return spots;
+    }
+
+    private Vector2?[] NaelMoveSpots(NaelMove move) => kr ? KoreanNaelMoveSpots(move) : (move == NaelMove.LunarDynamo, ownNeurolinksUnderTheBosses) switch
     {
         (true, false) => StackUnderNael(),
         (false, false) => RingAroundNaelSpots(),
@@ -120,30 +160,32 @@ public sealed class UcobP3FellruinAi(bool tuufless = false) : IScenarioAi<UcobP3
         return spots;
     }
 
-    private Vector2 MainTankNeurolink => tuufless ? NeurolinkUnder(state.BahamutBearing) : State.NeurolinkNearest(state.BahamutBearing + 60f);
-    private Vector2 OffTankNeurolink => tuufless ? NeurolinkUnder(state.TwintaniaBearing) : State.NeurolinkNearest(state.BahamutBearing - 60f);
-    private Vector2 PartyNeurolink => tuufless ? NeurolinkUnder(state.NaelBearing) : State.NeurolinkNearest(state.BahamutBearing + 180f);
+    private Vector2 MainTankNeurolink => kr ? NeurolinkUnder(state.TwintaniaBearing) : tuufless ? NeurolinkUnder(state.BahamutBearing) : State.NeurolinkNearest(state.BahamutBearing + 60f);
+    private Vector2 OffTankNeurolink => kr ? NeurolinkUnder(state.BahamutBearing) : tuufless ? NeurolinkUnder(state.TwintaniaBearing) : State.NeurolinkNearest(state.BahamutBearing - 60f);
+    private Vector2 PartyNeurolink => ownNeurolinksUnderTheBosses ? NeurolinkUnder(state.NaelBearing) : State.NeurolinkNearest(state.BahamutBearing + 180f);
 
     private Vector2 NeurolinkUnder(float bossBearing) => State.NeurolinkNearest(bossBearing, Markers);
 
     private Vector2?[] NeurolinkSpots()
     {
-        if (tuufless) return NeurolinkSpotsOffTankNearerBahamutThanTheParty();
+        if (ownNeurolinksUnderTheBosses) return NeurolinkSpotsTanksNearerBahamutThanTheParty();
         var spots = StackAt(PartyNeurolink);
         spots[(int)MainTank] = MainTankNeurolink;
         spots[(int)OffTank] = OffTankNeurolink;
         return spots;
     }
 
-    private Vector2?[] NeurolinkSpotsOffTankNearerBahamutThanTheParty()
+    private Vector2?[] NeurolinkSpotsTanksNearerBahamutThanTheParty()
     {
         var spots = StackAt(PartyNeurolink + Vector2.Normalize(PartyNeurolink - state.Bahamut) * PartyLeanAwayFromBahamut);
-        spots[(int)MainTank] = MainTankNeurolink;
-        spots[(int)OffTank] = OffTankNeurolink + Vector2.Normalize(state.Bahamut - OffTankNeurolink) * OffTankLeanTowardBahamut;
+        var (onBahamut, onTwintania) = kr ? (OffTank, MainTank) : (MainTank, OffTank);
+        var twintaniaNeurolink = NeurolinkUnder(state.TwintaniaBearing);
+        spots[(int)onBahamut] = NeurolinkUnder(state.BahamutBearing);
+        spots[(int)onTwintania] = twintaniaNeurolink + Vector2.Normalize(state.Bahamut - twintaniaNeurolink) * TankOnTwintaniaLeanTowardBahamut;
         return spots;
     }
 
-    private Vector2?[] MeteorSpreadSpots() => tuufless ? MeteorSpreadAroundNaelsNeurolink() : MeteorSpreadInARingAroundTheNeurolink();
+    private Vector2?[] MeteorSpreadSpots() => ownNeurolinksUnderTheBosses ? MeteorSpreadAroundNaelsNeurolink() : MeteorSpreadInARingAroundTheNeurolink();
 
     private Vector2?[] MeteorSpreadAroundNaelsNeurolink()
     {

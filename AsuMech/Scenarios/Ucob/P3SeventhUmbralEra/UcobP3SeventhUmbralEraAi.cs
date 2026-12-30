@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Linq;
 using System.Numerics;
 using AsuMech.Core.Game;
 using AsuMech.Core.Game.Ai;
@@ -11,11 +10,11 @@ using Scenario = AsuMech.Scenarios.Ucob.P3SeventhUmbralEra.UcobP3SeventhUmbralEr
 
 namespace AsuMech.Scenarios.Ucob.P3SeventhUmbralEra;
 
-public sealed class UcobP3SeventhUmbralEraAi(bool tuufless = false) : IScenarioAi<UcobMarkers>, IUcobStrat
+public sealed class UcobP3SeventhUmbralEraAi(bool tuufless = false, bool kr = false) : IScenarioAi<UcobMarkers>, IUcobStrat
 {
-    public string Name => tuufless ? "Tuufless (Elemental)" : "Stack on marker 3 for the knockback";
+    public string Name => kr ? "KR" : tuufless ? "Tuufless (Elemental)" : "Stack on marker 3 for the knockback";
 
-    public UcobMarkers Markers => tuufless ? UcobMarkers.Elemental : UcobMarkers.Aether;
+    public UcobMarkers Markers => kr ? UcobMarkers.Korean : tuufless ? UcobMarkers.Elemental : UcobMarkers.Aether;
 
     private static readonly PartyRole[] Roles = Enum.GetValues<PartyRole>();
 
@@ -27,24 +26,18 @@ public sealed class UcobP3SeventhUmbralEraAi(bool tuufless = false) : IScenarioA
         [MeleeDpsA] = new(-1f, 3f), [MeleeDpsB] = new(1f, 3f), [PhysRangedDps] = new(-1f, 5.5f), [CasterDps] = new(1f, 5.5f),
     };
 
-    private const float StackOnMarkerThree = 0.3f;
+    private const float StackForTheKnockback = 0.3f;
     private const float WalkBackAfterTheKnockback = Scenario.SeventhUmbralEra + 0.9f;
     private const float PickUpBahamut = 11f;
 
     public void Run(UcobMarkers markers, SimWorld world)
     {
         var ai = new AiManager(world);
-        var markerThree = MarkerThree(markers);
+        var stack = markers.Of(kr ? WaymarkSlot.Four : WaymarkSlot.Three);
 
-        ai.Move(StackOnMarkerThree, () => StackOn(markerThree), jitter: 0f, sprint: true);
-        ai.Move(WalkBackAfterTheKnockback, () => StackOn(markerThree), jitter: 0f, sprint: true);
+        ai.Move(StackForTheKnockback, () => StackOn(stack), jitter: 0f, sprint: true);
+        ai.Move(WalkBackAfterTheKnockback, () => StackOn(stack), jitter: 0f, sprint: true);
         ai.Move(PickUpBahamut, () => Spots(r => PickUpSpots[r]), jitter: 0f, sprint: true);
-    }
-
-    private static Vector2 MarkerThree(UcobMarkers markers)
-    {
-        var offset = markers.Waymarks.First(w => w.Slot == WaymarkSlot.Three).Offset;
-        return new Vector2(offset.X, offset.Z);
     }
 
     private static IAiMove StackOn(Vector2 marker)

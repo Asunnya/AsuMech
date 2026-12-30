@@ -12,10 +12,10 @@ using Scenario = AsuMech.Scenarios.Ucob.P4Adds.UcobP4AddsScenario;
 
 namespace AsuMech.Scenarios.Ucob.P4Adds;
 
-public sealed class UcobP4AddsTuuflessAi : IScenarioAi<State>, IUcobStrat
+public class UcobP4AddsTuuflessAi : IScenarioAi<State>, IUcobStrat
 {
-    public string Name => "Tuufless (Elemental)";
-    public UcobMarkers Markers => UcobMarkers.Elemental;
+    public virtual string Name => "Tuufless (Elemental)";
+    public virtual UcobMarkers Markers => UcobMarkers.Elemental;
 
     public static readonly Vector2 TopLeftNeurolink = UcobMarkers.Elemental.Place(AddsNeurolinks.North);
     public static readonly Vector2 TopRightNeurolink = UcobMarkers.Elemental.Place(AddsNeurolinks.West);
@@ -62,24 +62,31 @@ public sealed class UcobP4AddsTuuflessAi : IScenarioAi<State>, IUcobStrat
     private const float AfterQuote = 0.2f;
     private const float BackHatchResolved = 2f;
 
-    private State state = null!;
-    private SimWorld world = null!;
+    protected virtual Dictionary<PartyRole, Vector2> UptimeAround => UptimeSpots;
+    protected virtual Dictionary<PartyRole, Vector2> HealersAtTheHatches => HealerEdgeSpots;
+    protected virtual Dictionary<PartyRole, Vector2> UnmarkedDpsAtTheHatches => UnmarkedDpsEdgeSpots;
+    protected virtual Vector2[] LiquidHellPath => LiquidHellBaitPath;
+    protected virtual Vector2 WaitBesideTheBottomNeurolink => BottomNeurolinkWait;
 
-    public void Run(State stateParam, SimWorld worldParam)
+    protected State state = null!;
+    protected SimWorld world = null!;
+    protected AiManager ai = null!;
+
+    public virtual void Run(State stateParam, SimWorld worldParam)
     {
         state = stateParam;
         world = worldParam;
-        var ai = new AiManager(world);
+        ai = new AiManager(world);
 
         ai.Move(0.3f, () => AiMove.Create(Uptime(0.3f)).NaturalOrder(), jitter: 0f);
         for (var set = 0; set < Scenario.GenerateCasts.Length; set++)
         {
             var s = set;
             var drops = Scenario.LiquidHellDrops[s];
-            ai.Move(drops[0] - BaitLead, () => AiMove.Create(Only(PhysRangedDps, LiquidHellBaitPath[0])).NaturalOrder(), jitter: 0f, sprint: true);
+            ai.Move(drops[0] - BaitLead, () => AiMove.Create(Only(PhysRangedDps, LiquidHellPath[0])).NaturalOrder(), jitter: 0f, sprint: true);
             for (var i = 0; i < drops.Length; i++)
             {
-                var next = LiquidHellBaitPath[i + 1];
+                var next = LiquidHellPath[i + 1];
                 ai.Move(drops[i] + AfterDrop, () => AiMove.Create(Only(PhysRangedDps, next)).NaturalOrder(), jitter: 0f, sprint: true);
             }
             ai.Move(Scenario.GenerateCasts[s], () => AiMove.Create(HatchSpots(s)).NaturalOrder(), jitter: 0f, sprint: true);
@@ -97,7 +104,7 @@ public sealed class UcobP4AddsTuuflessAi : IScenarioAi<State>, IUcobStrat
                 ai.Move(moves[k - 1] + AfterMove, () => AiMove.Create(QuoteSpots(move)).NaturalOrder(), jitter: 0f, sprint: true);
             }
             var quoteTwister = Scenario.TwisterSnapshots[2 * s + 1];
-            ai.Move(quoteTwister + StepOff, () => AiMove.Create(Spread(TwisterSpreadRadius)).NaturalOrder(), jitter: 0f, sprint: true);
+            ai.Move(quoteTwister + StepOff, () => AiMove.Create(StepOffTheQuoteTwisters()).NaturalOrder(), jitter: 0f, sprint: true);
             ai.Move(TwistersGone(quoteTwister), () => AiMove.Create(Uptime(world.Events.Elapsed)).NaturalOrder(), jitter: 0f, sprint: true);
         }
         ai.Move(Scenario.AggroSwap + AfterMove, () => AiMove.Create(Uptime(world.Events.Elapsed)).NaturalOrder(), jitter: 0f, sprint: true);
@@ -111,12 +118,12 @@ public sealed class UcobP4AddsTuuflessAi : IScenarioAi<State>, IUcobStrat
 
     private static float TwistersGone(float snapshot) => snapshot + AddsTwisters.Fades + AfterMove;
 
-    private Vector2 TankSpot(PartyRole tank, float at) => tank == Scenario.TwintaniaHolder(state, at) ? TwintaniaTankSpot : NaelTankSpot;
+    protected virtual Vector2 TankSpot(PartyRole tank, float at) => tank == Scenario.TwintaniaHolder(state, at) ? TwintaniaTankSpot : NaelTankSpot;
 
     private Vector2?[] Uptime(float at)
     {
         var spots = new Vector2?[8];
-        foreach (var (role, spot) in UptimeSpots) spots[(int)role] = spot;
+        foreach (var (role, spot) in UptimeAround) spots[(int)role] = spot;
         spots[(int)MainTank] = TankSpot(MainTank, at);
         spots[(int)OffTank] = TankSpot(OffTank, at);
         return spots;
@@ -165,10 +172,10 @@ public sealed class UcobP4AddsTuuflessAi : IScenarioAi<State>, IUcobStrat
         var spots = new Vector2?[8];
         spots[(int)MainTank] = TankSpot(MainTank, at);
         spots[(int)OffTank] = TankSpot(OffTank, at);
-        foreach (var (role, spot) in HealerEdgeSpots) spots[(int)role] = spot;
-        foreach (var (role, spot) in UnmarkedDpsEdgeSpots) spots[(int)role] = spot;
+        foreach (var (role, spot) in HealersAtTheHatches) spots[(int)role] = spot;
+        foreach (var (role, spot) in UnmarkedDpsAtTheHatches) spots[(int)role] = spot;
         foreach (var (role, neurolink) in HatchNeurolinks(state.HatchTargets[set]))
-            spots[(int)role] = neurolink == BottomNeurolink ? BottomNeurolinkWait : neurolink;
+            spots[(int)role] = neurolink == BottomNeurolink ? WaitBesideTheBottomNeurolink : neurolink;
         return spots;
     }
 
@@ -177,13 +184,15 @@ public sealed class UcobP4AddsTuuflessAi : IScenarioAi<State>, IUcobStrat
         var spots = new Vector2?[8];
         foreach (var role in Enum.GetValues<PartyRole>())
             if (world.Party.Get(role) is { } member)
-                spots[(int)role] = UcobSim.Flat(member.Position) + TwisterStep;
+                spots[(int)role] = StepOffTheHatchTwister(UcobSim.Flat(member.Position));
         spots[(int)BottomNeurolinkHolder(set)] = BottomNeurolink;
         return spots;
     }
 
+    protected virtual Vector2 StepOffTheHatchTwister(Vector2 at) => at + TwisterStep;
+
     private Vector2 NaelPosition()
-        => world.Children.OfType<SimEnemy>().FirstOrDefault(e => e.IsActive && e.BNpcBaseId == BNpcBaseId.NaelDeusDarnus) is { } nael
+        => UcobSim.FindEnemy(world, BNpcBaseId.NaelDeusDarnus) is { } nael
             ? UcobSim.Flat(nael.Position)
             : NaelTankSpot;
 
@@ -192,15 +201,21 @@ public sealed class UcobP4AddsTuuflessAi : IScenarioAi<State>, IUcobStrat
         NaelMove.LunarDynamo => RingAroundNael(DynamoRingRadius),
         NaelMove.IronChariot => RingAroundNael(ChariotRingRadius),
         NaelMove.ThermionicBeam => StackInTheMiddle(),
-        _ => Spread(RavenDiveSpreadRadius),
+        _ => SpreadForRavenDive(),
     };
+
+    protected virtual Vector2?[] SpreadForRavenDive() => Spread(RavenDiveSpreadRadius);
+
+    protected virtual Vector2?[] StepOffTheQuoteTwisters() => Spread(TwisterSpreadRadius);
+
+    protected virtual Dictionary<PartyRole, float> DegreesFromInwardAroundNael() => QuoteRingDegrees;
 
     private Vector2?[] RingAroundNael(float radius)
     {
         var nael = NaelPosition();
         var inward = MathF.Atan2(-nael.X, -nael.Y);
         var spots = new Vector2?[8];
-        foreach (var (role, degrees) in QuoteRingDegrees)
+        foreach (var (role, degrees) in DegreesFromInwardAroundNael())
         {
             var angle = inward + degrees * MathF.PI / 180f;
             spots[(int)role] = nael + radius * new Vector2(MathF.Sin(angle), MathF.Cos(angle));

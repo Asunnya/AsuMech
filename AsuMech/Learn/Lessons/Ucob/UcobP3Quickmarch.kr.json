@@ -1,0 +1,135 @@
+{
+  "scenario": "UcobP3QuickmarchScenario",
+  "strat": "KR",
+  "sources": [
+    {
+      "label": "Korean video guide: Bahamut Prime",
+      "url": "https://www.youtube.com/watch?v=iHgO7e39Uqs"
+    }
+  ],
+  "steps": [
+    {
+      "key": {
+        "cls": "UcobP3QuickmarchAi",
+        "time": 0.3,
+        "line": 96
+      },
+      "title": "Stack behind Bahamut Prime",
+      "cue": "Bahamut Prime appears",
+      "rule": "Stack just south of him in the middle.",
+      "tolerance": 2,
+      "skip": false,
+      "roles": {
+        "MainTank": {
+          "rule": "Hold him from the north, facing away from the party."
+        }
+      }
+    },
+    {
+      "key": {
+        "cls": "UcobP3QuickmarchAi",
+        "time": 10.8,
+        "line": 97
+      },
+      "title": "Supports left, damage dealers right",
+      "cue": "The three dragons appear on one side",
+      "rule": "Face the dragons. Supports line up at the left edge, damage dealers at the right, both clear of the dives. From the dragons outward: regen healer, main tank, off tank, shield healer on the left; first melee, second melee, physical ranged, caster on the right.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UcobP3QuickmarchAi",
+        "time": 16.5,
+        "line": 98
+      },
+      "title": "Step off the Twisters into the spread",
+      "cue": "The dives land and the Twisters drop",
+      "rule": "Move at once off your Twister and spread in a ring, keeping the same order on each side.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UcobP3QuickmarchAi",
+        "time": 19.85,
+        "line": 99
+      },
+      "title": "Inside the puddles",
+      "cue": "Megaflare spreads go off",
+      "rule": "Run in next to Bahamut Prime, inside the ring of puddles.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UcobP3QuickmarchAi",
+        "time": 22.1,
+        "line": 102
+      },
+      "title": "Earth Shakers, stack and tethers",
+      "cue": "Earth Shaker, stack and tether markers",
+      "rule": "With the dragons as twelve o'clock: the three marked damage dealers stack at four o'clock, the healers and the damage dealer with an Earth Shaker aim theirs outward away from everyone, and the tanks stand close to him with the tethers.",
+      "tolerance": 2.5,
+      "skip": false,
+      "roles": {
+        "RegenHealer": {
+          "rule": "Take your Earth Shaker out at half past ten."
+        },
+        "ShieldHealer": {
+          "rule": "Take your Earth Shaker out at seven o'clock."
+        },
+        "MainTank": {
+          "rule": "Take a tether and stand close in at half past ten."
+        },
+        "OffTank": {
+          "rule": "Take a tether and stand close in between seven and eight o'clock."
+        }
+      }
+    },
+    {
+      "key": {
+        "cls": "UcobP3QuickmarchAi",
+        "time": 27,
+        "line": 103
+      },
+      "title": "Leave the Earth Shaker puddles",
+      "cue": "The Earth Shakers go off",
+      "rule": "Walk off your puddle around the tanks, not between them: Tempest Wing hits everyone near a tethered tank.",
+      "tolerance": 2.5,
+      "skip": false,
+      "roles": {
+        "MainTank": {
+          "rule": "Stay where you are, away from the others."
+        },
+        "OffTank": {
+          "rule": "Stay where you are, away from the others."
+        },
+        "RegenHealer": {
+          "rule": "Go round past the dragons' side."
+        },
+        "ShieldHealer": {
+          "rule": "Go round the side opposite the dragons."
+        }
+      }
+    },
+    {
+      "key": {
+        "cls": "UcobP3QuickmarchAi",
+        "time": 29.6,
+        "line": 115
+      },
+      "title": "Gather for Flare Breath",
+      "cue": "Tempest Wing goes off",
+      "rule": "The party gathers behind Bahamut Prime, across from the main tank.",
+      "tolerance": 2.5,
+      "skip": false,
+      "roles": {
+        "MainTank": {
+          "rule": "Hold him from ten o'clock, facing away from the party."
+        }
+      }
+    }
+  ],
+  "draft": true
+}

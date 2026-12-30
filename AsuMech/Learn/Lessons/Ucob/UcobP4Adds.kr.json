@@ -1,0 +1,189 @@
+{
+  "scenario": "UcobP4AddsScenario",
+  "strat": "KR",
+  "sources": [
+    {
+      "label": "Korean video guide: Adds and Golden Bahamut",
+      "url": "https://www.youtube.com/watch?v=jDZDn_9qsgA"
+    }
+  ],
+  "steps": [
+    {
+      "key": {
+        "cls": "UcobP4AddsTuuflessAi",
+        "time": 0.3,
+        "line": 81
+      },
+      "title": "Both bosses at the north",
+      "cue": "Twintania and Nael appear",
+      "rule": "The bosses are held side by side at the north and the party stands just inside, between markers 1 and 2.",
+      "tolerance": 2,
+      "skip": false,
+      "roles": {
+        "OffTank": {
+          "rule": "Hold Twintania on the west side."
+        },
+        "MainTank": {
+          "rule": "Hold Nael on the east side."
+        }
+      }
+    },
+    {
+      "key": {
+        "cls": "UcobP4AddsTuuflessAi",
+        "from": 19.36,
+        "to": 81.91,
+        "line": 86
+      },
+      "title": "Physical ranged goes out to bait",
+      "cue": "Liquid Hell is about to start",
+      "rule": "The physical ranged goes to the west, between marker 1 and marker C, to be the farthest player.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UcobP4AddsTuuflessAi",
+        "from": 22.380001,
+        "to": 89.649994,
+        "line": 90
+      },
+      "title": "Bait Liquid Hell in a diagonal",
+      "cue": "A Liquid Hell drops on you",
+      "rule": "Run one step after each drop, in a straight line from there toward marker 4, and leave to the east after the fifth. Keep the puddles off both Neurolinks.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UcobP4AddsTuuflessAi",
+        "from": 28.2,
+        "to": 90.84,
+        "line": 92
+      },
+      "title": "Hatches: three damage dealers to the Neurolinks",
+      "cue": "Hatch markers on three damage dealers",
+      "rule": "First melee takes the north-west Neurolink, second melee the north-east, physical ranged the south; the caster takes the one whose owner has no marker. The south one is taken after the Twisters: wait beside it. Healers go to the upper edge, an unmarked melee stands between tank and healer, an unmarked ranged waits in the east.",
+      "tolerance": 2.5,
+      "skip": false,
+      "roles": {
+        "MainTank": {
+          "rule": "Hold your boss."
+        },
+        "OffTank": {
+          "rule": "Hold your boss."
+        }
+      }
+    },
+    {
+      "key": {
+        "cls": "UcobP4AddsTuuflessAi",
+        "from": 35.410004,
+        "to": 98.05,
+        "line": 94
+      },
+      "title": "Step off the Twisters",
+      "cue": "The Twisters drop",
+      "rule": "Step off your spot at once. The player with the south Neurolink walks into it now.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UcobP4AddsTuuflessAi",
+        "from": 37.14,
+        "to": 100.14,
+        "line": 99
+      },
+      "title": "Answer Nael's quote",
+      "cue": "Nael's quote",
+      "rule": "Nael's quote has three moves. Under her for Lunar Dynamo, out for Iron Chariot, together in the middle for Thermionic Beam, apart for Raven Dive.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UcobP4AddsTuuflessAi",
+        "from": 38.94,
+        "to": 101.94,
+        "line": 100
+      },
+      "title": "South Neurolink joins the party",
+      "cue": "The Hatch hits the south Neurolink",
+      "rule": "Join the others for the first move of the quote.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UcobP4AddsTuuflessAi",
+        "from": 43.219997,
+        "to": 109.090004,
+        "line": 104
+      },
+      "title": "Next move of the quote",
+      "cue": "A move of the quote goes off",
+      "rule": "Go on to the next move.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UcobP4AddsKrAi",
+        "from": 49.469997,
+        "to": 112.340004,
+        "line": 76
+      },
+      "title": "Spread around the middle",
+      "cue": "The last move of the quote goes off",
+      "rule": "The tank on Twintania takes the middle and the tank on Nael stands north. First melee north-west, second melee north-east, regen healer west, shield healer east, physical ranged south-west, caster south-east.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UcobP4AddsTuuflessAi",
+        "from": 52.530003,
+        "to": 115.18,
+        "line": 107
+      },
+      "title": "Step off the Twisters toward the north",
+      "cue": "The Twisters drop",
+      "rule": "Walk round the outside toward the bosses, never through the middle.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UcobP4AddsTuuflessAi",
+        "from": 58.06,
+        "to": 120.71,
+        "line": 108
+      },
+      "title": "Back to the bosses",
+      "cue": "The Twisters are gone",
+      "rule": "Return to your spot inside the bosses. After the first set the tanks provoke each other's boss for the busters and stay where they stand.",
+      "tolerance": 2,
+      "skip": false,
+      "roles": {
+        "MainTank": {
+          "rule": "Stay on your side; after the swap you hold Twintania from there."
+        },
+        "OffTank": {
+          "rule": "Stay on your side; after the swap you hold Nael from there."
+        }
+      }
+    },
+    {
+      "key": {
+        "cls": "UcobP4AddsTuuflessAi",
+        "time": 72.450005,
+        "line": 110
+      },
+      "title": "After Ravensbeak hits you",
+      "tolerance": 2,
+      "skip": true
+    }
+  ],
+  "draft": true
+}

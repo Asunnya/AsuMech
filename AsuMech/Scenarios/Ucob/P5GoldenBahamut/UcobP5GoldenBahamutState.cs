@@ -5,6 +5,10 @@ using Scenario = AsuMech.Scenarios.Ucob.P5GoldenBahamut.UcobP5GoldenBahamutScena
 
 namespace AsuMech.Scenarios.Ucob.P5GoldenBahamut;
 
+// Holders: per Akh Morn. TakenOverAt: when the next holder takes him, for an Akh Morn whose holder
+// doesn't provoke right after the one before.
+public sealed record AkhMornPlan(IReadOnlyList<PartyRole> Holders, IReadOnlyList<int> TakenAlone, IReadOnlyDictionary<int, float>? TakenOverAt = null);
+
 public sealed class UcobP5GoldenBahamutState
 {
     public const int ExaflareSets = 4;
@@ -19,9 +23,17 @@ public sealed class UcobP5GoldenBahamutState
     public PartyRole FirstInvulnTank { get; }
     public float StartsAt { get; }
 
-    // Akh Morn goes to whoever holds him: shared, one tank's invuln, the other's, shared again. The
-    // tank who invulns the third keeps him to the end.
-    public IReadOnlyList<PartyRole> AkhMornTargets => [PartyRole.MainTank, FirstInvulnTank, OtherTank(FirstInvulnTank), OtherTank(FirstInvulnTank)];
+    // Who holds him for each Akh Morn and which ones they take alone is the strat's to change.
+    public AkhMornPlan AkhMorns { get; set; }
+
+    public IReadOnlyList<PartyRole> AkhMornTargets => AkhMorns.Holders;
+
+    public bool IsTakenAlone(int akhMorn) => AkhMorns.TakenAlone.Contains(akhMorn);
+
+    // Shared, one tank's invuln, the other's, shared again. The tank who invulns the third keeps him
+    // to the end.
+    private static AkhMornPlan InvulnTheMiddleTwo(PartyRole first)
+        => new([PartyRole.MainTank, first, OtherTank(first), OtherTank(first)], [.. Enumerable.Range(0, 4).Where(IsInvulnAkhMorn)]);
 
     public static bool IsInvulnAkhMorn(int akhMorn) => akhMorn is 1 or 2;
 
@@ -34,6 +46,7 @@ public sealed class UcobP5GoldenBahamutState
         var targets = Enumerable.Range(0, MornAfahs).Select(_ => NonTanks[rng.Next(NonTanks.Length)]).ToList();
         MornAfahTargets = overrides.MornAfahTargets ?? targets;
         FirstInvulnTank = overrides.FirstInvulnTank.IsTank() ? overrides.FirstInvulnTank : PartyRole.MainTank;
+        AkhMorns = InvulnTheMiddleTwo(FirstInvulnTank);
         StartsAt = Scenario.StartsAt;
     }
 
@@ -42,6 +55,7 @@ public sealed class UcobP5GoldenBahamutState
         Exaflares = exaflares;
         MornAfahTargets = [];
         FirstInvulnTank = firstInvulnTank;
+        AkhMorns = InvulnTheMiddleTwo(firstInvulnTank);
         StartsAt = Scenario.StartsAt;
     }
 

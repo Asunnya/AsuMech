@@ -23,7 +23,7 @@ public sealed class UcobP5GoldenBahamutScenario : IMultiplayerReplayable
     public IPhase Phase => UcobZone.P5;
     public bool SupportsMultiplayer => true;
 
-    public IReadOnlyList<IScenarioAi> AiStrats => [new UcobP5GoldenBahamutAi(), new UcobP5GoldenBahamutTuuflessAi()];
+    public IReadOnlyList<IScenarioAi> AiStrats => [new UcobP5GoldenBahamutAi(), new UcobP5GoldenBahamutTuuflessAi(), new UcobP5GoldenBahamutKrAi()];
 
     private readonly UcobP5GoldenBahamutSettingsWindow settingsWindow = new();
     public void DrawSettings() => settingsWindow.Draw();
@@ -69,7 +69,7 @@ public sealed class UcobP5GoldenBahamutScenario : IMultiplayerReplayable
         world.Events.Add(InnerRage, () => world.Announce("Bahamut Prime unleashes his inner rage!"));
         world.Events.Add(InnerRageAnimation, () => bahamut?.PlayActionTimeline(TimelineId.BahamutInnerRage));
         world.Events.Add(Targetable, () => bahamut?.SetTargetable(true));
-        world.Events.Add(Targetable, () => FaceTheHolder(PartyRole.MainTank));
+        world.Events.Add(Targetable, () => FaceTheHolder(state.AkhMornTargets[0]));
 
         for (var i = 0; i < MornAfahCasts.Length; i++)
         {
@@ -82,7 +82,7 @@ public sealed class UcobP5GoldenBahamutScenario : IMultiplayerReplayable
         {
             var tank = targets[k];
             if (k > 0 && tank != targets[k - 1])
-                world.Events.Add(AkhMornLastHit(k - 1) + HolderSwapAfterAkhMorn, () => FaceTheHolder(tank));
+                world.Events.Add(TakenOverAt(state, k), () => FaceTheHolder(tank));
             world.Events.Add(AkhMornCasts[k], () => AkhMorn(Actions.AkhMorn, tank));
             for (var hit = 0; hit < AkhMornFollowUps[k]; hit++)
                 world.Events.Add(AkhMornFollowUpAt(k, hit), () => AkhMorn(Actions.AkhMornFollowUp, tank));
@@ -110,6 +110,10 @@ public sealed class UcobP5GoldenBahamutScenario : IMultiplayerReplayable
     }
 
     public static float AkhMornFollowUpAt(int akhMorn, int hit) => AkhMornCasts[akhMorn] + AkhMornFollowUpDelay + hit * AkhMornFollowUpInterval;
+
+    // When the holder of this Akh Morn takes him from the one before.
+    public static float TakenOverAt(State state, int akhMorn)
+        => state.AkhMorns.TakenOverAt is { } times && times.TryGetValue(akhMorn, out var at) ? at : AkhMornLastHit(akhMorn - 1) + HolderSwapAfterAkhMorn;
 
     public static float AkhMornLastHit(int akhMorn) => AkhMornFollowUpAt(akhMorn, AkhMornFollowUps[akhMorn] - 1);
 

@@ -22,7 +22,7 @@ public sealed class UcobP3SeventhUmbralEraScenario : IMultiplayerReplayable
     public IPhase Phase => UcobZone.P3;
     public bool SupportsMultiplayer => true;
 
-    public IReadOnlyList<IScenarioAi> AiStrats => [new UcobP3SeventhUmbralEraAi(), new UcobP3SeventhUmbralEraAi(tuufless: true)];
+    public IReadOnlyList<IScenarioAi> AiStrats => [new UcobP3SeventhUmbralEraAi(), new UcobP3SeventhUmbralEraAi(tuufless: true), new UcobP3SeventhUmbralEraAi(kr: true)];
 
     private readonly UcobP3SeventhUmbralEraSettingsWindow settingsWindow = new();
     public void DrawSettings() => settingsWindow.Draw();

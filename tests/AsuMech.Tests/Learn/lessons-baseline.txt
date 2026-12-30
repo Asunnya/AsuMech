@@ -68,10 +68,22 @@ TopP6AlphaOmegaScenario	KR · 09STOP
 TopP6WaveCannon2Scenario	KR · 09STOP
 TopP6WaveCannon2Scenario	Standard
 UcobP1TwintaniaScenario	Neurolinks at 1, 2 and 3, ranged baits Liquid Hell
+UcobP1TwintaniaScenario	KR
 UcobP2NaelScenario	Stack north of Nael, rotate clockwise, fire in-out-in-in
+UcobP2NaelScenario	KR
+UcobP3BlackfireScenario	KR
+UcobP3FellruinScenario	KR
+UcobP3GrandOctetScenario	KR
+UcobP3HeavensfallScenario	KR
+UcobP3QuickmarchScenario	KR
 UcobP3SeventhUmbralEraScenario	Stack on marker 3 for the knockback
 UcobP3SeventhUmbralEraScenario	Tuufless (Elemental)
+UcobP3SeventhUmbralEraScenario	KR
+UcobP3TenstrikeScenario	KR
+UcobP4AddsScenario	KR
 UcobP5ExaflaresScenario	Dodge
+UcobP5ExaflaresScenario	KR
+UcobP5GoldenBahamutScenario	KR
 UltimateAnnihilationScenario	EU · LPDU
 UltimateAnnihilationScenario	KR
 UltimateAnnihilationScenario	NAUR

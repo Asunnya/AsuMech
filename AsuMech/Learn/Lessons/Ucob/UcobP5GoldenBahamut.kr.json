@@ -1,0 +1,83 @@
+{
+  "scenario": "UcobP5GoldenBahamutScenario",
+  "strat": "KR",
+  "sources": [
+    {
+      "label": "Korean video guide: Adds and Golden Bahamut",
+      "url": "https://www.youtube.com/watch?v=jDZDn_9qsgA"
+    }
+  ],
+  "steps": [
+    {
+      "key": {
+        "cls": "UcobP5GoldenBahamutAi",
+        "time": 27.3,
+        "line": 35
+      },
+      "title": "Stack in the middle",
+      "cue": "Bahamut Prime is up",
+      "rule": "Stack under him in the middle for Morn Afah.",
+      "tolerance": 1.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UcobP5GoldenBahamutAi",
+        "from": 41.34,
+        "to": 179.95999,
+        "line": 39
+      },
+      "title": "Akh Morn",
+      "cue": "Morn Afah goes off",
+      "rule": "The tank holding him stands north and the party goes behind him. The first and third are taken alone under an invulnerability, the second and fourth are shared by both tanks under a tank limit break.",
+      "tolerance": 2,
+      "skip": false,
+      "roles": {
+        "MainTank": {
+          "rule": "Take the first alone under your invulnerability. Share the second and the fourth with the off tank."
+        },
+        "OffTank": {
+          "rule": "Stay with the party for the first. Share the second and the fourth and use the limit break in both. Provoke during the third Morn Afah and take the third Akh Morn alone under your invulnerability."
+        }
+      }
+    },
+    {
+      "key": {
+        "cls": "UcobP5GoldenBahamutAi",
+        "from": 57.92,
+        "to": 223.11,
+        "line": 86
+      },
+      "title": "Dodge the exaflares",
+      "cue": "Exaflare cast starts",
+      "rule": "Move into a lane the exaflares don't reach and stay there until the next ones are drawn.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UcobP5GoldenBahamutAi",
+        "from": 57.92,
+        "to": 220.86,
+        "line": 84
+      },
+      "title": "Move to the safest lane spot",
+      "tolerance": 2.5,
+      "skip": true
+    },
+    {
+      "key": {
+        "cls": "UcobP5GoldenBahamutAi",
+        "from": 83.42999,
+        "to": 224.94402,
+        "line": 44
+      },
+      "title": "Back to the middle for Morn Afah",
+      "cue": "The last hit of Akh Morn or the last exaflare",
+      "rule": "Stack in the middle to share Morn Afah.",
+      "tolerance": 1.5,
+      "skip": false
+    }
+  ],
+  "draft": true
+}

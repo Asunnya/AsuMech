@@ -23,7 +23,7 @@ public sealed class UcobP1TwintaniaScenario : IMultiplayerReplayable
     public IPhase Phase => UcobZone.P1;
     public bool SupportsMultiplayer => true;
 
-    public IReadOnlyList<IScenarioAi> AiStrats => [UcobP1TwintaniaAi.NeurolinksAt123, UcobP1TwintaniaAi.Tuufless];
+    public IReadOnlyList<IScenarioAi> AiStrats => [UcobP1TwintaniaAi.NeurolinksAt123, UcobP1TwintaniaAi.Tuufless, UcobP1TwintaniaAi.Korean];
 
     private readonly UcobP1TwintaniaSettingsWindow settingsWindow = new();
     public void DrawSettings() => settingsWindow.Draw();
