@@ -6,9 +6,9 @@ using AsuMech.Core.SimObjects;
 
 namespace AsuMech.Scenarios.Ucob.P5Exaflares;
 
-public sealed class UcobP5ExaflaresAi : IScenarioAi<UcobP5ExaflaresState>
+public sealed class UcobP5ExaflaresAi(bool kr = false) : IScenarioAi<UcobP5ExaflaresState>
 {
-    public string Name => "Dodge";
+    public string Name => kr ? "KR" : "Dodge";
 
     private const float BossHitbox = 4.2f;
     private static readonly float[] TankBearings = [-8f, 8f];

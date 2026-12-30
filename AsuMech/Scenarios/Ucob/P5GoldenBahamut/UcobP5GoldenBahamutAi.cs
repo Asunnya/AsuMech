@@ -22,11 +22,11 @@ public class UcobP5GoldenBahamutAi : IScenarioAi<State>
     private const float AfterTheLastEruption = 0.1f;
     private const float InvulnBeforeTheFirstHit = 1f;
 
-    private State state = null!;
-    private SimWorld world = null!;
-    private AiManager ai = null!;
+    protected State state = null!;
+    protected SimWorld world = null!;
+    protected AiManager ai = null!;
 
-    public void Run(State stateParam, SimWorld worldParam)
+    public virtual void Run(State stateParam, SimWorld worldParam)
     {
         state = stateParam;
         world = worldParam;
@@ -37,7 +37,7 @@ public class UcobP5GoldenBahamutAi : IScenarioAi<State>
         {
             var akhMorn = k;
             ai.Move(TimeToLeaveForAkhMorn(k), () => AiMove.Create(AkhMornSpots(akhMorn)).NaturalOrder(), sprint: true);
-            if (State.IsInvulnAkhMorn(k))
+            if (state.IsTakenAlone(k))
                 world.Events.Add(Scenario.AkhMornCasts[k] + Scenario.AkhMornResolve - InvulnBeforeTheFirstHit, () => InvulnTheLoneTank(akhMorn));
         }
         for (var i = 1; i < Scenario.MornAfahCasts.Length; i++)
@@ -66,7 +66,7 @@ public class UcobP5GoldenBahamutAi : IScenarioAi<State>
         var spots = Enumerable.Repeat<Vector2?>(AkhMornPartySpot(akhMorn), 8).ToArray();
         var holder = state.AkhMornTargets[akhMorn];
         spots[(int)holder] = AkhMornTankSpot(akhMorn);
-        if (!State.IsInvulnAkhMorn(akhMorn)) spots[(int)State.OtherTank(holder)] = AkhMornTankSpot(akhMorn);
+        if (!state.IsTakenAlone(akhMorn)) spots[(int)State.OtherTank(holder)] = AkhMornTankSpot(akhMorn);
         return spots;
     }
 
