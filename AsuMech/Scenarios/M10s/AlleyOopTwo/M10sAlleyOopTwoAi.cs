@@ -10,13 +10,19 @@ using static AsuMech.Scenarios.M10s.AlleyOopTwo.M10sAlleyOopTwoScenario;
 
 namespace AsuMech.Scenarios.M10s.AlleyOopTwo;
 
-public sealed class M10sAlleyOopTwoAi : IScenarioAi<M10sAlleyOopTwoState>
+public sealed class M10sAlleyOopTwoAi(bool kr = false) : IScenarioAi<M10sAlleyOopTwoState>
 {
-    public string Name => "Hector (Toxic)";
+    public string Name => kr ? "KR · 09STOP" : "Hector (Toxic)";
+    public string Group => kr ? "KR" : "NA";
 
     private static readonly Vector2 UnderDeepBlue = new(3f, -1.5f);
     private static readonly Vector2[] AroundRedHot = [new(-1.5f, -3.5f), new(-1f, -9f)];
     private static readonly Vector2 ClearOfThePuddles = new(-4f, 2f);
+    private const float KrWall = 18.5f;
+    private static readonly Vector2 KrStackInTheMiddle = new(-0.5f, 0f);
+    private static readonly Vector2[] KrAroundRedHot = [new(0f, -8f), new(7.5f, -3.5f)];
+    private static readonly Vector2 KrByMarkThree = new(7f, 4f);
+    private static readonly Vector2 KrDeepImpactBait = new(-6.5f, 5.2f);
     private const float DodgeTurn = MathF.PI / 8f;
     private const float FarFromDeepBlue = 18f;
     private const float PushedBy = 6f;
@@ -30,6 +36,11 @@ public sealed class M10sAlleyOopTwoAi : IScenarioAi<M10sAlleyOopTwoState>
     {
         state = stateParam;
         var ai = new AiManager(world);
+        if (kr)
+        {
+            FromTheWalls(ai);
+            return;
+        }
 
         ai.Move(0.3f, () => ByRole(role => OnYourMarker(role)));
         ai.Move(FirstConesAt + 0.25f, () => ByRole(role => state.DoubleDip ? Turned(OnYourMarker(role), DodgeTurn) : null), jitter: 0f, sprint: true);
@@ -42,6 +53,37 @@ public sealed class M10sAlleyOopTwoAi : IScenarioAi<M10sAlleyOopTwoState>
         }
         ai.Move(PyrotationHitAt[^1] + 0.5f, () => ByRole(role => role == PartyRole.OffTank ? null : ClearOfThePuddles + StackOffset(role)), jitter: 0f, sprint: true);
         ai.Move(DeepImpactHitAt + 1.5f, () => ByRole(role => role == PartyRole.OffTank ? ClearOfThePuddles + StackOffset(role) : null), jitter: 0f, sprint: true);
+    }
+
+    private void FromTheWalls(AiManager ai)
+    {
+        ai.Move(0.3f, () => ByRole(role => OnTheWall(ClockBearing(role))));
+        ai.Move(FirstConesAt + 0.25f, () => ByRole(role => state.DoubleDip ? OnTheWall(ClockBearing(role) + DodgeTurn) : null), jitter: 0f, sprint: true);
+        ai.Move(SecondConesAt + 0.2f, () => ByRole(role => role == PartyRole.OffTank ? KrDeepImpactBait : KrStackInTheMiddle + StackOffset(role)), jitter: 0f, sprint: true);
+        for (var i = 0; i < KrAroundRedHot.Length; i++)
+        {
+            var spot = KrAroundRedHot[i];
+            ai.Move(PyrotationHitAt[i] + 0.1f, () => ByRole(role => role == PartyRole.OffTank ? null : spot + StackOffset(role)), jitter: 0f, sprint: true);
+        }
+        ai.Move(PyrotationHitAt[^1] + 0.5f, () => ByRole(role => KrByMarkThree + StackOffset(role)), jitter: 0f, sprint: true);
+    }
+
+    private static float ClockBearing(PartyRole role) => role switch
+    {
+        PartyRole.MainTank => 0f,
+        PartyRole.CasterDps => 1f,
+        PartyRole.ShieldHealer => 2f,
+        PartyRole.MeleeDpsB => 3f,
+        PartyRole.OffTank => 4f,
+        PartyRole.MeleeDpsA => 5f,
+        PartyRole.RegenHealer => 6f,
+        _ => 7f,
+    } * MathF.PI / 4f;
+
+    private static Vector2 OnTheWall(float bearing)
+    {
+        var direction = new Vector2(MathF.Sin(bearing), -MathF.Cos(bearing));
+        return direction * KrWall / MathF.Max(MathF.Abs(direction.X), MathF.Abs(direction.Y));
     }
 
     private static Vector2 OnYourMarker(PartyRole role)
