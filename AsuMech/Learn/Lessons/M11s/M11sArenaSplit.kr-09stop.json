@@ -1,0 +1,195 @@
+{
+  "scenario": "M11sArenaSplitScenario",
+  "strat": "KR · 09STOP",
+  "sources": [
+    {
+      "label": "09STOP AAC Heavyweight sheet (Korean)",
+      "url": "https://docs.google.com/spreadsheets/d/1iRbFEhAa6TlohwM4mXOJN00Bw-fJy6-PET21VBegYyo"
+    }
+  ],
+  "steps": [
+    {
+      "key": {
+        "cls": "M11sArenaSplitAi",
+        "time": 0.5,
+        "line": 41
+      },
+      "title": "Pick your side",
+      "cue": "Flatliner is next",
+      "rule": "Flatliner throws everyone away from the boss and the middle falls. Group 1 (MT, H1, M1, R1) stands west of the boss, group 2 (OT, H2, M2, R2) east, close to the boss.",
+      "roles": {
+        "MainTank": {
+          "rule": "Flatliner throws you away from the boss and the middle falls. Stand close to the boss on the west side, so you land on the west platform."
+        },
+        "OffTank": {
+          "rule": "Flatliner throws you away from the boss and the middle falls. Stand close to the boss on the east side, so you land on the east platform."
+        },
+        "RegenHealer": {
+          "rule": "Flatliner throws you away from the boss and the middle falls. Stand close to the boss on the west side, so you land on the west platform."
+        },
+        "ShieldHealer": {
+          "rule": "Flatliner throws you away from the boss and the middle falls. Stand close to the boss on the east side, so you land on the east platform."
+        },
+        "MeleeDpsA": {
+          "rule": "Flatliner throws you away from the boss and the middle falls. Stand close to the boss on the west side, so you land on the west platform."
+        },
+        "MeleeDpsB": {
+          "rule": "Flatliner throws you away from the boss and the middle falls. Stand close to the boss on the east side, so you land on the east platform."
+        },
+        "PhysRangedDps": {
+          "rule": "Flatliner throws you away from the boss and the middle falls. Stand close to the boss on the west side, so you land on the west platform."
+        },
+        "CasterDps": {
+          "rule": "Flatliner throws you away from the boss and the middle falls. Stand close to the boss on the east side, so you land on the east platform."
+        }
+      },
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "M11sArenaSplitAi",
+        "time": 13.31,
+        "line": 58
+      },
+      "title": "Line up on your platform",
+      "cue": "The middle has fallen",
+      "rule": "Line up north to south on your platform: tank, melee, healer, ranged.",
+      "roles": {
+        "MainTank": {
+          "rule": "West platform, northernmost."
+        },
+        "MeleeDpsA": {
+          "rule": "West platform, second from the north."
+        },
+        "RegenHealer": {
+          "rule": "West platform, third from the north."
+        },
+        "PhysRangedDps": {
+          "rule": "West platform, southernmost."
+        },
+        "OffTank": {
+          "rule": "East platform, northernmost."
+        },
+        "MeleeDpsB": {
+          "rule": "East platform, second from the north."
+        },
+        "ShieldHealer": {
+          "rule": "East platform, third from the north."
+        },
+        "CasterDps": {
+          "rule": "East platform, southernmost."
+        }
+      },
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "M11sArenaSplitAi",
+        "from": 29.52,
+        "to": 61.55,
+        "line": 46
+      },
+      "title": "Towers: one tethered, one free",
+      "cue": "Towers appear, four players have a tether",
+      "rule": "Each tower takes one tethered and one free player. On each platform the first tethered player takes the north tower and the second the south one, counting tanks, then melee, healers and ranged; the free players fill what is left in the same order. The hit throws you: stand on the inner edge to cross to the other platform, on the edge towards the middle of your platform to stay. Tethered players cross to the platform away from their shade.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "M11sArenaSplitAi",
+        "from": 40.52,
+        "to": 72.55,
+        "line": 47
+      },
+      "title": "Regroup at the inner edge",
+      "cue": "You land on your platform",
+      "rule": "Line up at the inner edge, level with the boss, next to the player who shares your end. Tethered players take the end away from their shade, and each end gets two players.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "M11sArenaSplitAi",
+        "from": 46.57,
+        "to": 82.62,
+        "line": 51
+      },
+      "title": "Drop three puddles, then take your spot",
+      "cue": "A puddle lands under you",
+      "rule": "Walk 7m towards your end after each puddle. After the third, stand in the gap between the meteor lines: tethered players in the far corner, the others level with the number marker.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "M11sArenaSplitAi",
+        "time": 86.39,
+        "line": 54
+      },
+      "title": "Massive Meteor: stack on your platform",
+      "cue": "The second Fire Breath has hit",
+      "rule": "Each platform stacks in the middle, 9m from the centre, for a five-hit light party stack.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "M11sArenaSplitAi",
+        "time": 103.88,
+        "line": 55
+      },
+      "title": "Last towers: get behind the boss",
+      "cue": "The boss turns to one platform, towers appear",
+      "rule": "Two players per tower: take the tower at the end of the platform where you resolved your second tether or number marker. If the boss faces your platform, stand on the inner edge to be thrown across. If not, stand on the edge towards the middle to stay.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "M11sArenaSplitAi",
+        "time": 110.6,
+        "line": 56
+      },
+      "title": "Dodge Arcadion Avalanche",
+      "cue": "You land on the safe platform",
+      "rule": "Look where the boss points and stack in the far corner of the other platform.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "M11sArenaSplitAi",
+        "time": 119.48,
+        "line": 57
+      },
+      "title": "Step in before Crown of Arcadia",
+      "cue": "Arcadion Avalanche hits",
+      "rule": "Move a few metres in from that corner. The arena comes back with Crown of Arcadia.",
+      "tolerance": 2,
+      "skip": false
+    }
+  ],
+  "toolbox": {
+    "planId": "HJAbE7fuWodELUSB+B82fx_zDqUMr5KFC",
+    "roleMap": {
+      "CasterDps": "dps4",
+      "MainTank": "tank1",
+      "OffTank": "tank2",
+      "RegenHealer": "healer1",
+      "ShieldHealer": "healer2",
+      "MeleeDpsA": "dps1",
+      "MeleeDpsB": "dps2",
+      "PhysRangedDps": "dps3"
+    },
+    "steps": {
+      "M11sArenaSplitAi@0.5": 2,
+      "M11sArenaSplitAi@13.31": 22
+    },
+    "exampleSeed": 1,
+    "residual": 3.6710222
+  },
+  "draft": true
+}

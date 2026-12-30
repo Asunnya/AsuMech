@@ -1,0 +1,108 @@
+{
+  "scenario": "M12sAct1Scenario",
+  "strat": "KR · 09STOP",
+  "sources": [
+    {
+      "label": "09STOP AAC Heavyweight sheet (Korean)",
+      "url": "https://docs.google.com/spreadsheets/d/1iRbFEhAa6TlohwM4mXOJN00Bw-fJy6-PET21VBegYyo"
+    }
+  ],
+  "steps": [
+    {
+      "key": {
+        "cls": "M12sAct1Ai",
+        "time": 0.3,
+        "line": 39
+      },
+      "title": "Stack at waymark 1",
+      "cue": "Lindwurm appears",
+      "rule": "Everyone stacks on the north-west wall at waymark 1, ready to drag the Phagocyte Spotlights east along the north edge.",
+      "tolerance": 1.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "M12sAct1Ai",
+        "from": 12.05,
+        "to": 16.01,
+        "line": 43
+      },
+      "title": "Walk the spotlights east",
+      "cue": "a Phagocyte Spotlight drops under the group",
+      "rule": "As each spotlight lands, step together a few metres east along the north edge: first to the middle of the north-west side, then just west of the boss, and for the last one in front of the boss toward the centre.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "M12sAct1Ai",
+        "time": 19,
+        "line": 45
+      },
+      "title": "Spread or stack on the safe side",
+      "cue": "The last Phagocyte Spotlight resolves",
+      "rule": "Go to the half where the dragon head rises: Ravenous Reach sweeps the other half. The role with Bursting Grotesquerie spreads over that half, the other role stacks near its north corner. Then aim your Directed Grotesquerie: spreaders into the unsafe half, except the one by the side wall, who aims at the wall like the stack.",
+      "roles": {
+        "MainTank": {
+          "rule": "If you spread: next to the boss, in the north. If you stack: near the north corner of the safe side."
+        },
+        "MeleeDpsA": {
+          "rule": "If you spread: next to the boss, in the north. If you stack: near the north corner of the safe side."
+        },
+        "OffTank": {
+          "rule": "If you spread: halfway out, just north of the middle line. If you stack: near the north corner of the safe side."
+        },
+        "MeleeDpsB": {
+          "rule": "If you spread: halfway out, just north of the middle line. If you stack: near the north corner of the safe side."
+        },
+        "RegenHealer": {
+          "rule": "If you spread: near the side wall, level with the middle. If you stack: near the north corner of the safe side."
+        },
+        "PhysRangedDps": {
+          "rule": "If you spread: near the side wall, level with the middle. If you stack: near the north corner of the safe side."
+        },
+        "ShieldHealer": {
+          "rule": "If you spread: in the south half. If you stack: near the north corner of the safe side."
+        },
+        "CasterDps": {
+          "rule": "If you spread: in the south half. If you stack: near the north corner of the safe side."
+        }
+      },
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "M12sAct1Ai",
+        "time": 26.3,
+        "line": 47
+      },
+      "title": "Dodge the blood vessels",
+      "cue": "Hemorrhagic Projection goes off",
+      "rule": "The blood vessels leave one gap on each side wall, a corner on one side and the middle of the wall on the other. The party runs to the gap on the safe side and stacks on the marked healer.",
+      "roles": {
+        "MainTank": {
+          "rule": "Cross to the gap on the other side, away from the party, to take your buster."
+        },
+        "OffTank": {
+          "rule": "Cross to the gap on the other side with the main tank, away from the party, to take your buster."
+        }
+      },
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "M12sAct1Ai",
+        "time": 34,
+        "line": 48
+      },
+      "title": "Regroup for the Fixer",
+      "cue": "Visceral Burst hits",
+      "rule": "Stack just north of the centre.",
+      "tolerance": 1.5,
+      "skip": false
+    }
+  ],
+  "draft": true
+}

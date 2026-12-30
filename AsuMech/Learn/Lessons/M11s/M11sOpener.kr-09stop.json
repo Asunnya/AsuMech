@@ -1,0 +1,285 @@
+{
+  "scenario": "M11sOpenerScenario",
+  "strat": "KR · 09STOP",
+  "sources": [
+    {
+      "label": "09STOP AAC Heavyweight sheet (Korean)",
+      "url": "https://docs.google.com/spreadsheets/d/1iRbFEhAa6TlohwM4mXOJN00Bw-fJy6-PET21VBegYyo"
+    }
+  ],
+  "steps": [
+    {
+      "key": {
+        "cls": "M11sOpenerKrAi",
+        "time": 0.3,
+        "line": 29
+      },
+      "title": "Tanks in front, party behind",
+      "cue": "The Tyrant appears",
+      "rule": "The party stacks behind the boss, the tanks stand in front of it.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "M11sOpenerKrAi",
+        "time": 15.74,
+        "line": 30
+      },
+      "title": "Raw Steel Trophy: axe or scythe",
+      "cue": "Raw Steel Trophy, look at the weapon in the Tyrant's hand",
+      "rule": "Axe: the tanks share a buster and everyone else spreads. Scythe: the tanks take a cone each and the party stacks south.",
+      "roles": {
+        "MainTank": {
+          "rule": "Axe: stack with the off tank 5m north of the boss to share the buster. Scythe: take your own cone north-west of the boss."
+        },
+        "OffTank": {
+          "rule": "Axe: stack with the main tank 5m north of the boss to share the buster. Scythe: take your own cone north-east of the boss."
+        },
+        "MeleeDpsA": {
+          "rule": "Axe: stand 6m west of the boss, right beside it. Scythe: stack with the party south."
+        },
+        "MeleeDpsB": {
+          "rule": "Axe: stand 6m east of the boss, right beside it. Scythe: stack with the party south."
+        },
+        "PhysRangedDps": {
+          "rule": "Axe: spread to the south-west, near the west wall. Scythe: stack with the party south."
+        },
+        "CasterDps": {
+          "rule": "Axe: spread to the south-east, near the east wall. Scythe: stack with the party south."
+        },
+        "RegenHealer": {
+          "rule": "Axe: go to the south wall, a little west of the middle. Scythe: stack with the party south."
+        },
+        "ShieldHealer": {
+          "rule": "Axe: go to the south wall, a little east of the middle. Scythe: stack with the party south."
+        }
+      },
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "M11sOpenerKrAi",
+        "time": 25.59,
+        "line": 31
+      },
+      "title": "Back to the middle",
+      "cue": "Raw Steel has hit",
+      "rule": "Stack in the middle and watch where the weapons appear.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "M11sOpenerKrAi",
+        "from": 42.92,
+        "to": 90.06,
+        "line": 36
+      },
+      "title": "Trophy Weapons: go to the first",
+      "cue": "Three weapons appear one after another",
+      "rule": "The weapons go off in the order they appeared. Axe: stack near the middle, away from it. Scythe: stand right around it on your clock spot. Sword: two light party stacks behind it, group 1 (main tank, regen healer, melee A, physical ranged) on the left and group 2 on the right.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "M11sOpenerKrAi",
+        "from": 50.269997,
+        "to": 100.39,
+        "line": 40
+      },
+      "title": "Go to the next weapon",
+      "cue": "The last weapon has hit",
+      "rule": "Same rule at the next weapon in the order. Axe: stack near the middle. Scythe: clock spots right around it. Sword: light party stacks behind it.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "M11sOpenerKrAi",
+        "time": 75.83,
+        "line": 43
+      },
+      "title": "First Void Stardust: middle or corners",
+      "cue": "Void Stardust is cast",
+      "rule": "Tanks and melee stack at the north side of the boss for the first puddle. Healers and ranged each take a corner.",
+      "roles": {
+        "RegenHealer": {
+          "rule": "Take the south-west corner."
+        },
+        "ShieldHealer": {
+          "rule": "Take the south-east corner."
+        },
+        "PhysRangedDps": {
+          "rule": "Take the north-west corner."
+        },
+        "CasterDps": {
+          "rule": "Take the north-east corner."
+        }
+      },
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "M11sOpenerKrAi",
+        "from": 81,
+        "to": 85.01,
+        "line": 47
+      },
+      "title": "Three puddles, clockwise",
+      "cue": "A puddle lands under you",
+      "rule": "Tanks and melee circle the boss together, clockwise: north, east, south, then west.",
+      "roles": {
+        "RegenHealer": {
+          "rule": "Drop your puddles in the south-west corner and run clockwise along the wall, one puddle after another, until you turn in toward the west side of the middle."
+        },
+        "ShieldHealer": {
+          "rule": "Drop your puddles in the south-east corner and run clockwise along the wall, one puddle after another, until you turn in toward the south side of the middle."
+        },
+        "PhysRangedDps": {
+          "rule": "Drop your puddles in the north-west corner and run clockwise along the wall, one puddle after another, until you turn in toward the north side of the middle."
+        },
+        "CasterDps": {
+          "rule": "Drop your puddles in the north-east corner and run clockwise along the wall, one puddle after another, until you turn in toward the east side of the middle."
+        }
+      },
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "M11sOpenerKrAi",
+        "time": 86,
+        "line": 49
+      },
+      "title": "Wait for the last puddle to burst",
+      "cue": "The second puddle has burst",
+      "rule": "Go toward your stack or spread spot, but stay out of the last puddle, south of the boss, until it bursts.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "M11sOpenerKrAi",
+        "time": 88.01,
+        "line": 50
+      },
+      "title": "Stack or spread",
+      "cue": "The last puddle has burst, look at the markers",
+      "rule": "Comet spreads or Crushing Comet stacks. Stack: everyone in the middle. Spread: tanks and melee at the four corners of the boss, healers and ranged further out on the cardinals.",
+      "roles": {
+        "MainTank": {
+          "rule": "Spread: north-west of the boss."
+        },
+        "OffTank": {
+          "rule": "Spread: north-east of the boss."
+        },
+        "MeleeDpsA": {
+          "rule": "Spread: south-west of the boss."
+        },
+        "MeleeDpsB": {
+          "rule": "Spread: south-east of the boss."
+        },
+        "PhysRangedDps": {
+          "rule": "Spread: far north."
+        },
+        "CasterDps": {
+          "rule": "Spread: far east."
+        },
+        "RegenHealer": {
+          "rule": "Spread: far west."
+        },
+        "ShieldHealer": {
+          "rule": "Spread: far south."
+        }
+      },
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "M11sOpenerKrAi",
+        "time": 105.46001,
+        "line": 52
+      },
+      "title": "Second Void Stardust: first puddle together",
+      "cue": "The third weapon of the second set has hit",
+      "rule": "The boss stays where its last weapon was. Everyone drops the first puddle together between the boss and the middle.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "M11sOpenerKrAi",
+        "from": 107.61,
+        "to": 109.61,
+        "line": 56
+      },
+      "title": "Tanks and melee round the boss, the rest fan out",
+      "cue": "A puddle lands under you",
+      "rule": "Tanks and melee run around the boss together, on its outer side. Healers and ranged fan out across the open side of the arena, then come back in for the third puddle.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "M11sOpenerKrAi",
+        "time": 112.61,
+        "line": 58
+      },
+      "title": "Step off your last puddle",
+      "cue": "The second puddle has burst",
+      "rule": "Move toward your stack or spread spot without standing in the puddle you just dropped.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "M11sOpenerKrAi",
+        "time": 114.61,
+        "line": 59
+      },
+      "title": "The opposite of the first set",
+      "cue": "The last puddle has burst",
+      "rule": "If the first set was a spread, this one is a stack, and the other way around. Stack: between the boss and the middle. Spread: tanks and melee around the boss, healers and ranged fanned out on the open side.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "M11sOpenerKrAi",
+        "time": 116.86,
+        "line": 60
+      },
+      "title": "Back to the middle",
+      "cue": "The stack or spread has hit",
+      "rule": "Stack in the middle.",
+      "tolerance": 2,
+      "skip": false
+    }
+  ],
+  "toolbox": {
+    "planId": "HJAbE7fuWodELUSB+B82fx_zDqUMr5KFC",
+    "roleMap": {
+      "CasterDps": "dps4",
+      "MainTank": "tank1",
+      "OffTank": "tank2",
+      "ShieldHealer": "healer1",
+      "RegenHealer": "healer2",
+      "MeleeDpsA": "dps1",
+      "MeleeDpsB": "dps2",
+      "PhysRangedDps": "dps3"
+    },
+    "steps": {
+      "M11sOpenerKrAi@0.3": 1,
+      "M11sOpenerKrAi@25.59": 2,
+      "M11sOpenerKrAi@105.46": 10
+    },
+    "exampleSeed": 1,
+    "residual": 2.1872842
+  },
+  "draft": true
+}

@@ -1,0 +1,225 @@
+{
+  "scenario": "M12sCurtainCallScenario",
+  "strat": "KR · 09STOP",
+  "sources": [
+    {
+      "label": "09STOP AAC Heavyweight sheet (Korean)",
+      "url": "https://docs.google.com/spreadsheets/d/1iRbFEhAa6TlohwM4mXOJN00Bw-fJy6-PET21VBegYyo"
+    }
+  ],
+  "steps": [
+    {
+      "key": {
+        "cls": "M12sCurtainCallAi",
+        "time": 0.5,
+        "line": 39
+      },
+      "title": "Stack for the first puddle",
+      "cue": "Lindwurm appears",
+      "rule": "Act 3 left holes in the floor, so look at which squares are missing. Everyone stacks on the north-west side: with cardinal platforms a little north-west of the middle, with intercardinal ones at the north edge of the north-west platform.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "M12sCurtainCallAi",
+        "time": 0.6,
+        "line": 122
+      },
+      "title": "Wait between the holes",
+      "cue": "You see the intercardinal platforms",
+      "rule": "Only with intercardinal platforms: go to the inner corner of the north-west platform first.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "M12sCurtainCallAi",
+        "time": 4.2,
+        "line": 123
+      },
+      "title": "Out to the first puddle",
+      "cue": "The first Phagocyte Spotlight is about to land",
+      "rule": "Only with intercardinal platforms: step to the north edge of the north-west platform together.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "M12sCurtainCallAi",
+        "from": 7.71,
+        "to": 13.650001,
+        "line": 43
+      },
+      "title": "Walk the puddles together",
+      "cue": "A puddle lands under you",
+      "rule": "Move on as a group after each puddle. Cardinal platforms: north, then east along the north edge and down to the north-east. Intercardinal platforms: around the north-west platform.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "M12sCurtainCallAi",
+        "time": 13.660001,
+        "line": 124
+      },
+      "title": "Turn back in",
+      "cue": "The fourth puddle is placed",
+      "rule": "Only with intercardinal platforms: go through the inner corner of the platform toward the middle.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "M12sCurtainCallAi",
+        "time": 14.05,
+        "line": 125
+      },
+      "title": "Last puddle just north of the middle",
+      "cue": "You are past the corner",
+      "rule": "Only with intercardinal platforms: drop the last puddle just north of the middle.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "M12sCurtainCallAi",
+        "from": 16.75,
+        "to": 18.91727,
+        "line": 81
+      },
+      "title": "Rotting in the cleave, Bursting by the head",
+      "cue": "The dragon head rises on one side",
+      "rule": "Leave once the last puddle is placed, walking around the holes. With Rotting Flesh, stand spread inside the head's cleave: the hit cures it. With Bursting Grotesquerie, spread on the head's side, out of the cleave. If your spot is next to the last puddle, wait beside it until it bursts.",
+      "tolerance": 2.5,
+      "skip": false,
+      "roles": {
+        "MainTank": {
+          "rule": "Rotting: at the north edge, on the side away from the head. Bursting: on the head's side, at the north edge."
+        },
+        "MeleeDpsA": {
+          "rule": "Rotting: at the north edge, on the side away from the head. Bursting: on the head's side, at the north edge."
+        },
+        "OffTank": {
+          "rule": "Rotting: just north of the middle. Bursting: on the head's side, halfway out, a little north of the middle line."
+        },
+        "MeleeDpsB": {
+          "rule": "Rotting: just north of the middle. Bursting: on the head's side, halfway out, a little north of the middle line."
+        },
+        "RegenHealer": {
+          "rule": "Rotting: in the cleave, level with the middle. Bursting: on the head's side, halfway out, a little south of the middle line."
+        },
+        "PhysRangedDps": {
+          "rule": "Rotting: in the cleave, level with the middle. Bursting: on the head's side, halfway out, a little south of the middle line."
+        },
+        "ShieldHealer": {
+          "rule": "Rotting: just south of the middle. Bursting: on the head's side, at the south edge."
+        },
+        "CasterDps": {
+          "rule": "Rotting: just south of the middle. Bursting: on the head's side, at the south edge."
+        }
+      }
+    },
+    {
+      "key": {
+        "cls": "M12sCurtainCallAi",
+        "time": 18.810001,
+        "line": 47
+      },
+      "title": "Step in after the last puddle",
+      "cue": "The last puddle has burst",
+      "rule": "If your spot is next to the last puddle, wait outside it and step in now. Everyone else holds.",
+      "tolerance": 2,
+      "skip": false,
+      "roles": {
+        "MainTank": {
+          "rule": "Rotting: at the north edge, on the side away from the head. Bursting: on the head's side, at the north edge."
+        },
+        "MeleeDpsA": {
+          "rule": "Rotting: at the north edge, on the side away from the head. Bursting: on the head's side, at the north edge."
+        },
+        "OffTank": {
+          "rule": "Rotting: just north of the middle. Bursting: on the head's side, halfway out, a little north of the middle line."
+        },
+        "MeleeDpsB": {
+          "rule": "Rotting: just north of the middle. Bursting: on the head's side, halfway out, a little north of the middle line."
+        },
+        "RegenHealer": {
+          "rule": "Rotting: in the cleave, level with the middle. Bursting: on the head's side, halfway out, a little south of the middle line."
+        },
+        "PhysRangedDps": {
+          "rule": "Rotting: in the cleave, level with the middle. Bursting: on the head's side, halfway out, a little south of the middle line."
+        },
+        "ShieldHealer": {
+          "rule": "Rotting: just south of the middle. Bursting: on the head's side, at the south edge."
+        },
+        "CasterDps": {
+          "rule": "Rotting: just south of the middle. Bursting: on the head's side, at the south edge."
+        }
+      }
+    },
+    {
+      "key": {
+        "cls": "M12sCurtainCallAi",
+        "time": 22.01,
+        "line": 48
+      },
+      "title": "Stack in the middle",
+      "cue": "Cell chain marker on everyone",
+      "rule": "Once the spreads go off, everyone stacks tight in the middle and waits for the chains.",
+      "tolerance": 1.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "M12sCurtainCallAi",
+        "time": 27.09,
+        "line": 49
+      },
+      "title": "Break the chains on the walls",
+      "cue": "Unbreakable Flesh α: you are chained to a partner",
+      "rule": "Pull your chain apart: supports run to the west wall, DPS to the east wall. The row is the same for both roles: tanks and melee north, healers and ranged south.",
+      "roles": {
+        "MainTank": {
+          "rule": "West wall, northern corner."
+        },
+        "OffTank": {
+          "rule": "West wall, second row from the north."
+        },
+        "RegenHealer": {
+          "rule": "West wall, second row from the south."
+        },
+        "ShieldHealer": {
+          "rule": "West wall, southern corner."
+        }
+      },
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "M12sCurtainCallAi",
+        "time": 29.94,
+        "line": 50
+      },
+      "title": "Safe corner on your side",
+      "cue": "Your chain breaks",
+      "rule": "The blood vessels leave two opposite corners clear (north-west and south-east, or north-east and south-west). Sprint to the clear corner on your wall and stack there for Burst: supports in the west one, DPS in the east one.",
+      "tolerance": 1.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "M12sCurtainCallAi",
+        "time": 35.48,
+        "line": 51
+      },
+      "title": "Stack north for Splattershed",
+      "cue": "Burst goes off",
+      "rule": "Regroup just north of the centre and stack for the Splattershed raidwide.",
+      "tolerance": 1.5,
+      "skip": false
+    }
+  ],
+  "draft": true
+}

@@ -1,0 +1,192 @@
+{
+  "scenario": "M12sSlaughtershedScenario",
+  "strat": "KR · 09STOP",
+  "sources": [
+    {
+      "label": "09STOP AAC Heavyweight sheet (Korean)",
+      "url": "https://docs.google.com/spreadsheets/d/1iRbFEhAa6TlohwM4mXOJN00Bw-fJy6-PET21VBegYyo"
+    }
+  ],
+  "steps": [
+    {
+      "key": {
+        "cls": "M12sSlaughtershedAi",
+        "time": 0.3,
+        "line": 40
+      },
+      "title": "Supports in front, DPS behind",
+      "cue": "Lindwurm appears",
+      "rule": "Supports stack close to the boss, DPS just behind them.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "M12sSlaughtershedAi",
+        "time": 4.81,
+        "line": 41
+      },
+      "title": "Orbs: read the purple side",
+      "cue": "Mortal Slayer drops the first orbs",
+      "rule": "Purple orbs all fall on one side. Tanks and melee go to that side, tanks for the purple orbs and melee for the green ones there. Healers and ranged line up just across the middle on the other side.",
+      "roles": {
+        "MainTank": {
+          "rule": "Purple side. You take the first purple orb: outer bait if two orbs fall on your side together and yours is the outer one, inner bait if not."
+        },
+        "OffTank": {
+          "rule": "Purple side. You take the second purple orb: outer bait if two orbs fall on your side together and yours is the outer one, inner bait if not."
+        },
+        "MeleeDpsA": {
+          "rule": "Purple side. You take the first green orb that falls there. Wait near the middle of that side until it is your turn."
+        },
+        "MeleeDpsB": {
+          "rule": "Purple side. You take the second green orb that falls there. Wait near the middle of that side until it is your turn."
+        },
+        "RegenHealer": {
+          "rule": "Side without purples, first in the line, level with the boss. The first orb there hits you."
+        },
+        "PhysRangedDps": {
+          "rule": "Side without purples, second in the line. The second orb there hits you."
+        },
+        "ShieldHealer": {
+          "rule": "Side without purples, third in the line. The third orb there hits you."
+        },
+        "CasterDps": {
+          "rule": "Side without purples, last in the line, in the corner of the L. The fourth orb there hits you."
+        }
+      },
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "M12sSlaughtershedAi",
+        "from": 15.650001,
+        "to": 21.67,
+        "line": 45
+      },
+      "title": "Take your orb, then make room",
+      "cue": "A pair of orbs has hit",
+      "rule": "Purple side: step up to the bait spot when your orb is next, and go back to the wait spot after it. Other side: after your orb, step across the middle so the next in line is the closest.",
+      "roles": {
+        "MainTank": {
+          "rule": "Step up when your purple orb is next: far out if two orbs fall on your side together and yours is the outer one, close in if not."
+        },
+        "OffTank": {
+          "rule": "Step up when your purple orb is next: far out if two orbs fall on your side together and yours is the outer one, close in if not."
+        },
+        "MeleeDpsA": {
+          "rule": "Step up when your green orb is next. Otherwise wait near the middle of the purple side."
+        },
+        "MeleeDpsB": {
+          "rule": "Step up when your green orb is next. Otherwise wait near the middle of the purple side."
+        },
+        "RegenHealer": {
+          "rule": "After the first orb of your side hits you, step just across the middle to the purple side."
+        },
+        "PhysRangedDps": {
+          "rule": "After the second orb of your side hits you, step just across the middle to the purple side."
+        },
+        "ShieldHealer": {
+          "rule": "After the third orb of your side hits you, step just across the middle to the purple side."
+        },
+        "CasterDps": {
+          "rule": "Hold your spot until the fourth orb of your side hits you."
+        }
+      },
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "M12sSlaughtershedAi",
+        "time": 24.849998,
+        "line": 47
+      },
+      "title": "Supports in front, DPS behind",
+      "cue": "The last orbs land",
+      "rule": "Supports stack close to the boss, DPS just behind them.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "M12sSlaughtershedAi",
+        "from": 44.29,
+        "to": 102.12,
+        "line": 53
+      },
+      "title": "Stack or spread in the north corners",
+      "cue": "Slaughtershed: spread markers on one role, a stack marker on the other",
+      "rule": "One blood vessel sits east or west of the middle. The stack role stacks in the north corner on that vessel's side; the spread role spreads in a square in the other north corner. Both corners keep you clear of every vessel.",
+      "roles": {
+        "MainTank": {
+          "rule": "If you spread: inner side of the square, at the north edge."
+        },
+        "MeleeDpsA": {
+          "rule": "If you spread: inner side of the square, at the north edge."
+        },
+        "OffTank": {
+          "rule": "If you spread: inner side of the square, the southern spot."
+        },
+        "MeleeDpsB": {
+          "rule": "If you spread: inner side of the square, the southern spot."
+        },
+        "RegenHealer": {
+          "rule": "If you spread: in the corner itself."
+        },
+        "PhysRangedDps": {
+          "rule": "If you spread: in the corner itself."
+        },
+        "ShieldHealer": {
+          "rule": "If you spread: at the side wall, the southern spot."
+        },
+        "CasterDps": {
+          "rule": "If you spread: at the side wall, the southern spot."
+        }
+      },
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "M12sSlaughtershedAi",
+        "from": 51.55,
+        "to": 109.38,
+        "line": 54
+      },
+      "title": "Dodge the first arm",
+      "cue": "Burst goes off; the boss's Serpentine Scourge or Raptor Knuckles cast names the order",
+      "rule": "Serpentine Scourge cleaves half the room: stack just north of centre on the side the first cleave doesn't hit. Raptor Knuckles knocks back from a north corner: stand right in front of the corner that punches first, so it throws you straight across to the other corner.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "M12sSlaughtershedAi",
+        "from": 57.7,
+        "to": 116.91,
+        "line": 56
+      },
+      "title": "Dodge the second arm",
+      "rule": "Serpentine Scourge: cross to the side the first cleave just hit. Raptor Knuckles: you land in front of the other corner; hold that spot (sprint back if you drifted) and let the second punch throw you back across.",
+      "tolerance": 2.5,
+      "skip": false,
+      "cue": "The first arm lands"
+    },
+    {
+      "key": {
+        "cls": "M12sSlaughtershedAi",
+        "from": 62.57,
+        "to": 120.4,
+        "line": 57
+      },
+      "title": "Regroup north of centre",
+      "rule": "Supports close to the boss, DPS just behind them, for the next Slaughtershed.",
+      "tolerance": 2.5,
+      "skip": false,
+      "cue": "The second arm lands"
+    }
+  ],
+  "draft": true
+}

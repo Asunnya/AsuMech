@@ -1,0 +1,275 @@
+{
+  "scenario": "M11sEclipticScenario",
+  "strat": "KR · 09STOP",
+  "sources": [
+    {
+      "label": "09STOP AAC Heavyweight sheet (Korean)",
+      "url": "https://docs.google.com/spreadsheets/d/1iRbFEhAa6TlohwM4mXOJN00Bw-fJy6-PET21VBegYyo"
+    }
+  ],
+  "steps": [
+    {
+      "key": {
+        "cls": "M11sEclipticKrAi",
+        "time": 0.5,
+        "line": 47
+      },
+      "title": "Healers and ranged line up south",
+      "cue": "The Tyrant appears",
+      "rule": "Atomic Impact marks two of the four players furthest from the boss. Tanks and melee stack under the boss so it falls on healers and ranged, who line up south of it.",
+      "roles": {
+        "RegenHealer": {
+          "rule": "South line, first from the west."
+        },
+        "PhysRangedDps": {
+          "rule": "South line, second from the west."
+        },
+        "CasterDps": {
+          "rule": "South line, third from the west."
+        },
+        "ShieldHealer": {
+          "rule": "South line, last, on the east end."
+        }
+      },
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "M11sEclipticKrAi",
+        "time": 23.039999,
+        "line": 48
+      },
+      "title": "Marked players to the walls",
+      "cue": "Two players are marked",
+      "rule": "Marked: the one further west in the line takes the west wall, the other the east wall. Start at the end of your wall away from the Mammoth Meteor. Everyone else stacks under the boss.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "M11sEclipticKrAi",
+        "from": 29,
+        "to": 37.02,
+        "line": 57
+      },
+      "title": "Bait the meteors clockwise",
+      "cue": "A Cosmic Kiss marker lands under the party",
+      "rule": "Unmarked players move together: first north, then clockwise around the boss, one step for each bait.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "M11sEclipticKrAi",
+        "from": 29,
+        "to": 41.03,
+        "line": 52
+      },
+      "title": "Marked: walk along your wall",
+      "tolerance": 2.5,
+      "skip": false,
+      "cue": "An Atomic Impact lands under you",
+      "rule": "Keep walking along your wall, one step for each hit, for four puddles. Then turn in toward the middle for the last two."
+    },
+    {
+      "key": {
+        "cls": "M11sEclipticKrAi",
+        "time": 39.03,
+        "line": 59
+      },
+      "title": "Back under the boss",
+      "cue": "The last bait is placed",
+      "rule": "Unmarked players run back to the middle while the meteors land around it.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "M11sEclipticKrAi",
+        "time": 42.03,
+        "line": 60
+      },
+      "title": "Soak the towers",
+      "cue": "Four towers appear",
+      "rule": "Tanks take the one-player towers, the main tank the first one clockwise from north-east. Each two-player tower takes one melee and one healer or ranged. The shade's tether goes to whoever is nearest the tower's centre.",
+      "roles": {
+        "MainTank": {
+          "rule": "First one-player tower, clockwise from north-east."
+        },
+        "OffTank": {
+          "rule": "Second one-player tower, clockwise from north-east."
+        },
+        "MeleeDpsA": {
+          "rule": "First two-player tower, on the edge near the boss, so you don't get the tether."
+        },
+        "MeleeDpsB": {
+          "rule": "Second two-player tower, on the edge near the boss, so you don't get the tether."
+        },
+        "RegenHealer": {
+          "rule": "If unmarked: stand in the exact centre of a two-player tower to take the tether. Order: regen healer, physical ranged, caster, shield healer."
+        },
+        "PhysRangedDps": {
+          "rule": "If unmarked: stand in the exact centre of a two-player tower to take the tether. Order: regen healer, physical ranged, caster, shield healer."
+        },
+        "CasterDps": {
+          "rule": "If unmarked: stand in the exact centre of a two-player tower to take the tether. Order: regen healer, physical ranged, caster, shield healer."
+        },
+        "ShieldHealer": {
+          "rule": "If unmarked: stand in the exact centre of a two-player tower to take the tether. Order: regen healer, physical ranged, caster, shield healer."
+        }
+      },
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "M11sEclipticKrAi",
+        "time": 44.100002,
+        "line": 61
+      },
+      "title": "Marked: come back in",
+      "cue": "Your last Atomic Impact has landed",
+      "rule": "The two marked players go back under the boss.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "M11sEclipticKrAi",
+        "time": 47.48,
+        "line": 62
+      },
+      "title": "Stretch your tether",
+      "cue": "A shade tethers you",
+      "rule": "Run to your corner, going around the puddles along the wall. Shade in the north: south-east corner. East: south-west. South: north-west. West: north-east. Without a tether, stay under the boss.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "M11sEclipticKrAi",
+        "time": 50.88,
+        "line": 63
+      },
+      "title": "All the way into the corner",
+      "cue": "You are past the wall puddles",
+      "rule": "Stand deep in your corner and hold the tether. Without a tether, stay under the boss.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "M11sEclipticKrAi",
+        "time": 54.6,
+        "line": 64
+      },
+      "title": "Two line stacks, north and south",
+      "cue": "The charges have hit, Two-way Fireball is cast",
+      "rule": "The two players with neither tether nor marker stand in front, usually melee A north and melee B south. The marked players stand behind them, west wall north and east wall south. The tethered players go to the back of the stack on their corner's side.",
+      "tolerance": 1.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "M11sEclipticKrAi",
+        "time": 59.23,
+        "line": 65
+      },
+      "title": "Back under the boss",
+      "cue": "The line stacks have hit",
+      "rule": "Everyone stacks under the boss.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "M11sEclipticKrAi",
+        "time": 75,
+        "line": 67
+      },
+      "title": "First Heartbreak Kick: off tank alone",
+      "cue": "A tower appears under the boss",
+      "rule": "The off tank takes all the kicks alone. Everyone else waits south, outside the tower.",
+      "roles": {
+        "OffTank": {
+          "rule": "Stand in the tower alone and use your invulnerability just before the first kick lands."
+        }
+      },
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "M11sEclipticKrAi",
+        "time": 95,
+        "line": 69
+      },
+      "title": "Second Heartbreak Kick: both tanks",
+      "cue": "The second tower appears",
+      "rule": "Both tanks stand in the tower for the first kick. Everyone else waits south, outside it.",
+      "roles": {
+        "MainTank": {
+          "rule": "Share the first kick with the off tank on mitigation."
+        },
+        "OffTank": {
+          "rule": "Share the first kick with the main tank on mitigation."
+        }
+      },
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "M11sEclipticKrAi",
+        "time": 101.7,
+        "line": 70
+      },
+      "title": "Off tank out, main tank stays",
+      "cue": "The first kick of the second tower has hit",
+      "rule": "The main tank takes the remaining kicks alone.",
+      "tolerance": 2,
+      "skip": false,
+      "roles": {
+        "MainTank": {
+          "rule": "Stay in the tower and use your invulnerability before the second kick."
+        },
+        "OffTank": {
+          "rule": "Leave the tower to the south."
+        }
+      }
+    },
+    {
+      "key": {
+        "cls": "M11sEclipticKrAi",
+        "time": 115,
+        "line": 72
+      },
+      "title": "Third Heartbreak Kick: everyone",
+      "cue": "The third tower appears",
+      "rule": "All eight stand in the tower with mitigation up.",
+      "tolerance": 2,
+      "skip": false
+    }
+  ],
+  "toolbox": {
+    "planId": "HJAbE7fuWodELUSB+B82fx_zDqUMr5KFC",
+    "roleMap": {
+      "MeleeDpsB": "dps4",
+      "MainTank": "tank1",
+      "OffTank": "tank2",
+      "RegenHealer": "healer1",
+      "ShieldHealer": "healer2",
+      "PhysRangedDps": "dps1",
+      "CasterDps": "dps2",
+      "MeleeDpsA": "dps3"
+    },
+    "steps": {
+      "M11sEclipticKrAi@39.03": 2,
+      "M11sEclipticKrAi@44.1": 9
+    },
+    "exampleSeed": 8,
+    "residual": 2.8778539
+  },
+  "draft": true
+}

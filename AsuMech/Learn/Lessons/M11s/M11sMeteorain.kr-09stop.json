@@ -1,0 +1,293 @@
+{
+  "scenario": "M11sMeteorainScenario",
+  "strat": "KR · 09STOP",
+  "sources": [
+    {
+      "label": "09STOP AAC Heavyweight sheet (Korean)",
+      "url": "https://docs.google.com/spreadsheets/d/1iRbFEhAa6TlohwM4mXOJN00Bw-fJy6-PET21VBegYyo"
+    }
+  ],
+  "steps": [
+    {
+      "key": {
+        "cls": "M11sMeteorainKrAi",
+        "time": 0.5,
+        "line": 57
+      },
+      "title": "Healers on the boss, the rest south",
+      "cue": "Meteorain is next",
+      "rule": "The first two meteors go to the two healers, who stand furthest up on the boss. Everyone else waits south.",
+      "roles": {
+        "RegenHealer": {
+          "rule": "Stand on the west half of the boss."
+        },
+        "ShieldHealer": {
+          "rule": "Stand on the east half of the boss."
+        },
+        "MainTank": {
+          "rule": "Stand in front, south of the boss, for the first lines."
+        },
+        "OffTank": {
+          "rule": "Stand in front, south of the boss, for the first lines."
+        }
+      },
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "M11sMeteorainKrAi",
+        "time": 12.5,
+        "line": 58
+      },
+      "title": "Healers drop their meteors",
+      "cue": "Meteor markers on the healers",
+      "rule": "Only the healers move.",
+      "roles": {
+        "RegenHealer": {
+          "rule": "Drop your meteor at 11 o'clock, close to the boss."
+        },
+        "ShieldHealer": {
+          "rule": "Drop your meteor at 1 o'clock, close to the boss."
+        }
+      },
+      "tolerance": 1.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "M11sMeteorainKrAi",
+        "time": 20.51,
+        "line": 64
+      },
+      "title": "Tanks take the tethers, party hides",
+      "cue": "The first meteors have landed",
+      "rule": "The party hides behind the 1 o'clock meteor, seen from the boss. The two players next in line for a meteor wait on the boss.",
+      "roles": {
+        "MainTank": {
+          "rule": "Stand close to the tethered meteor nearest 11 o'clock, on its line, and take the tether."
+        },
+        "OffTank": {
+          "rule": "Stand close to the other tethered meteor, on its line, and take the tether."
+        },
+        "MeleeDpsA": {
+          "rule": "Wait on the west half of the boss: you drop the next meteor."
+        },
+        "PhysRangedDps": {
+          "rule": "Wait on the east half of the boss: you drop the next meteor."
+        }
+      },
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "M11sMeteorainKrAi",
+        "time": 22.52,
+        "line": 71
+      },
+      "title": "Second meteors: melee A and physical ranged",
+      "cue": "Meteor markers on melee A and the physical ranged",
+      "rule": "Only the marked players move.",
+      "roles": {
+        "MeleeDpsA": {
+          "rule": "Drop your meteor at 5 o'clock, close to the boss."
+        },
+        "PhysRangedDps": {
+          "rule": "Drop your meteor behind the one at 11 o'clock."
+        }
+      },
+      "tolerance": 1.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "M11sMeteorainKrAi",
+        "time": 28.73,
+        "line": 77
+      },
+      "title": "Tanks wait beside the boss",
+      "cue": "Foregone Fatality has hit",
+      "rule": "Only the tanks move.",
+      "roles": {
+        "MainTank": {
+          "rule": "Wait west of the boss, away from the meteors."
+        },
+        "OffTank": {
+          "rule": "Wait east of the boss, away from the meteors."
+        }
+      },
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "M11sMeteorainKrAi",
+        "time": 29.24,
+        "line": 83
+      },
+      "title": "Next two get ready",
+      "cue": "The second fireball has hit",
+      "rule": "Only melee B and the caster move: they drop the last two meteors.",
+      "tolerance": 2,
+      "skip": false,
+      "roles": {
+        "MeleeDpsB": {
+          "rule": "Wait south-west of the boss, on the outside."
+        },
+        "CasterDps": {
+          "rule": "Wait south-west of the boss, on the inside."
+        }
+      }
+    },
+    {
+      "key": {
+        "cls": "M11sMeteorainKrAi",
+        "time": 30.53,
+        "line": 89
+      },
+      "title": "Hide behind the 5 o'clock meteor",
+      "cue": "The second meteors have landed",
+      "rule": "Healers and melee A hide behind the 5 o'clock meteor.",
+      "roles": {
+        "PhysRangedDps": {
+          "rule": "Go around the south-west of the boss, out of the explosion of the first meteors, before you join the others."
+        }
+      },
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "M11sMeteorainKrAi",
+        "time": 32.530003,
+        "line": 95
+      },
+      "title": "Third meteors: melee B at 7 o'clock",
+      "cue": "Meteor markers on melee B and the caster",
+      "rule": "Melee B drops the meteor close to the boss, and the physical ranged joins the party at 5 o'clock.",
+      "roles": {
+        "MeleeDpsB": {
+          "rule": "Drop your meteor at 7 o'clock, close to the boss."
+        },
+        "PhysRangedDps": {
+          "rule": "Join the party behind the 5 o'clock meteor."
+        }
+      },
+      "tolerance": 1.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "M11sMeteorainKrAi",
+        "time": 33.09,
+        "line": 101
+      },
+      "title": "Second tethers, last meteor in the corner",
+      "cue": "The second meteor explosion has gone off",
+      "rule": "Only the tanks and the caster move.",
+      "roles": {
+        "MainTank": {
+          "rule": "Take the tether of the meteor nearest 11 o'clock, standing close to it."
+        },
+        "OffTank": {
+          "rule": "Take the other tether, standing close to its meteor."
+        },
+        "CasterDps": {
+          "rule": "Run to the north-west corner and drop your meteor there."
+        }
+      },
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "M11sMeteorainKrAi",
+        "time": 38.750004,
+        "line": 102
+      },
+      "title": "Tanks wait beside the boss again",
+      "cue": "Foregone Fatality has hit",
+      "rule": "Only the tanks move.",
+      "roles": {
+        "MainTank": {
+          "rule": "Wait just north of the boss."
+        },
+        "OffTank": {
+          "rule": "Wait just west of the boss."
+        }
+      },
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "M11sMeteorainKrAi",
+        "time": 40.540005,
+        "line": 108
+      },
+      "title": "Hide behind the 7 o'clock meteor",
+      "cue": "The last meteors have landed",
+      "rule": "The party hides behind the 7 o'clock meteor.",
+      "roles": {
+        "CasterDps": {
+          "rule": "Step in from your meteor, staying on the inner side of the corner."
+        }
+      },
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "M11sMeteorainKrAi",
+        "time": 43.059998,
+        "line": 114
+      },
+      "title": "Third tethers",
+      "cue": "The third meteor explosion has gone off",
+      "rule": "Only the tanks move.",
+      "roles": {
+        "MainTank": {
+          "rule": "Take the tether of the meteor nearest 11 o'clock, standing close to it."
+        },
+        "OffTank": {
+          "rule": "Take the other tether, standing close to its meteor."
+        }
+      },
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "M11sMeteorainKrAi",
+        "time": 49.18,
+        "line": 115
+      },
+      "title": "Last line: north-west corner",
+      "cue": "The fourth fireball has hit",
+      "rule": "Everyone runs to the north-west corner and hides behind the three meteors lined up there.",
+      "tolerance": 2,
+      "skip": false
+    }
+  ],
+  "toolbox": {
+    "planId": "HJAbE7fuWodELUSB+B82fx_zDqUMr5KFC",
+    "roleMap": {
+      "CasterDps": "dps4",
+      "MainTank": "tank1",
+      "OffTank": "tank2",
+      "RegenHealer": "healer1",
+      "ShieldHealer": "healer2",
+      "MeleeDpsA": "dps1",
+      "MeleeDpsB": "dps2",
+      "PhysRangedDps": "dps3"
+    },
+    "steps": {
+      "M11sMeteorainKrAi@29.24": 2,
+      "M11sMeteorainKrAi@49.18": 31
+    },
+    "exampleSeed": 1,
+    "residual": 3.3699937
+  },
+  "draft": true
+}

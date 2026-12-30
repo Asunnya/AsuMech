@@ -1,0 +1,114 @@
+{
+  "scenario": "M12sOpenerScenario",
+  "strat": "KR · 09STOP",
+  "sources": [
+    {
+      "label": "09STOP AAC Heavyweight sheet (Korean)",
+      "url": "https://docs.google.com/spreadsheets/d/1iRbFEhAa6TlohwM4mXOJN00Bw-fJy6-PET21VBegYyo"
+    }
+  ],
+  "steps": [
+    {
+      "key": {
+        "cls": "M12sOpenerKrAi",
+        "time": 0.3,
+        "line": 27
+      },
+      "title": "Gather in the middle",
+      "cue": "Lindwurm appears",
+      "rule": "Everyone stacks in the middle.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "M12sOpenerKrAi",
+        "time": 28.9,
+        "line": 28
+      },
+      "title": "Mortal Slayer: read the purple side",
+      "cue": "All the orbs have appeared",
+      "rule": "Purple orbs all fall on one side. Tanks and melee go to that side, tanks for the purple orbs and melee for the green ones there. Healers and ranged line up just across the middle on the other side.",
+      "roles": {
+        "MainTank": {
+          "rule": "Purple side. You take the first purple orb: outer bait if two orbs fall on your side together and yours is the outer one, inner bait if not."
+        },
+        "OffTank": {
+          "rule": "Purple side. You take the second purple orb: outer bait if two orbs fall on your side together and yours is the outer one, inner bait if not."
+        },
+        "MeleeDpsA": {
+          "rule": "Purple side. You take the first green orb that falls there. Wait near the middle of that side until it is your turn."
+        },
+        "MeleeDpsB": {
+          "rule": "Purple side. You take the second green orb that falls there. Wait near the middle of that side until it is your turn."
+        },
+        "RegenHealer": {
+          "rule": "Side without purples, first in the line, level with the boss. The first orb there hits you."
+        },
+        "PhysRangedDps": {
+          "rule": "Side without purples, second in the line. The second orb there hits you."
+        },
+        "ShieldHealer": {
+          "rule": "Side without purples, third in the line. The third orb there hits you."
+        },
+        "CasterDps": {
+          "rule": "Side without purples, last in the line, in the corner of the L. The fourth orb there hits you."
+        }
+      },
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "M12sOpenerKrAi",
+        "from": 32.51,
+        "to": 38.539997,
+        "line": 32
+      },
+      "title": "Take your orb, then make room",
+      "cue": "A pair of orbs has hit",
+      "rule": "Purple side: step up to the bait spot when your orb is next, and go back to the wait spot after it. Other side: after your orb, step across the middle so the next in line is the closest.",
+      "roles": {
+        "MainTank": {
+          "rule": "Step up when your purple orb is next: far out if two orbs fall on your side together and yours is the outer one, close in if not."
+        },
+        "OffTank": {
+          "rule": "Step up when your purple orb is next: far out if two orbs fall on your side together and yours is the outer one, close in if not."
+        },
+        "MeleeDpsA": {
+          "rule": "Step up when your green orb is next. Otherwise wait near the middle of the purple side."
+        },
+        "MeleeDpsB": {
+          "rule": "Step up when your green orb is next. Otherwise wait near the middle of the purple side."
+        },
+        "RegenHealer": {
+          "rule": "After the first orb of your side hits you, step just across the middle to the purple side."
+        },
+        "PhysRangedDps": {
+          "rule": "After the second orb of your side hits you, step just across the middle to the purple side."
+        },
+        "ShieldHealer": {
+          "rule": "After the third orb of your side hits you, step just across the middle to the purple side."
+        },
+        "CasterDps": {
+          "rule": "Hold your spot until the fourth orb of your side hits you."
+        }
+      },
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "M12sOpenerKrAi",
+        "time": 41.719997,
+        "line": 34
+      },
+      "title": "Back to the middle",
+      "cue": "The last orbs have hit",
+      "rule": "Everyone stacks in the middle again.",
+      "tolerance": 2,
+      "skip": false
+    }
+  ],
+  "draft": true
+}

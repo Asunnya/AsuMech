@@ -1,0 +1,126 @@
+{
+  "scenario": "M12sAct3Scenario",
+  "strat": "KR · 09STOP",
+  "sources": [
+    {
+      "label": "09STOP AAC Heavyweight sheet (Korean)",
+      "url": "https://docs.google.com/spreadsheets/d/1iRbFEhAa6TlohwM4mXOJN00Bw-fJy6-PET21VBegYyo"
+    }
+  ],
+  "steps": [
+    {
+      "key": {
+        "cls": "M12sAct3Ai",
+        "time": 0.5,
+        "line": 29
+      },
+      "title": "Stack in the middle",
+      "cue": "Lindwurm appears",
+      "rule": "Everyone waits in the centre for Grotesquerie: Act 3.",
+      "tolerance": 1.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "M12sAct3Ai",
+        "time": 7.2,
+        "line": 30
+      },
+      "title": "Lean toward your platforms",
+      "cue": "Mitotic Phase on you",
+      "rule": "Your growth's arrow decides your platform, but the layout isn't shown yet: wait halfway between your cardinal platform and your intercardinal one. The support and DPS with the same arrow share a platform.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "M12sAct3Ai",
+        "time": 9.1,
+        "line": 31
+      },
+      "title": "Take your platform",
+      "cue": "the snakes show which squares stay (Grand Entrance)",
+      "rule": "Stand on the platform your arrow points away from, so your tower is thrown onto the next one and you soak the tower thrown at yours. Cardinal platforms: East arrow on the west platform, West on east, North on south, South on north. Intercardinal platforms: East arrow north-west, South north-east, West south-east, North south-west. On intercardinal ones the support takes the platform's outer square to the north-west and the DPS the one to the south-east.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "M12sAct3Ai",
+        "from": 20,
+        "to": 26.890789,
+        "line": 134
+      },
+      "title": "Bait the snake heads",
+      "cue": "Dramatic Lysis hits you",
+      "rule": "When the floor comes back, walk around the holes to your spot. Group 1 (main tank, regen healer, melee A, physical ranged) goes west, group 2 east. The tanks stand closest to the heads.",
+      "roles": {
+        "MainTank": {
+          "rule": "Be the closest to the west head. Use your invulnerability here: it has to last through both hits."
+        },
+        "OffTank": {
+          "rule": "Be the closest to the east head. Use your invulnerability here: it has to last through both hits."
+        },
+        "RegenHealer": {
+          "rule": "Wait just west of the centre."
+        },
+        "ShieldHealer": {
+          "rule": "Wait just east of the centre."
+        },
+        "MeleeDpsA": {
+          "rule": "Cardinal platforms: just north-west of the centre. Intercardinal: about 6m west of the centre."
+        },
+        "MeleeDpsB": {
+          "rule": "Cardinal platforms: just north-east of the centre. Intercardinal: about 6m east of the centre."
+        },
+        "PhysRangedDps": {
+          "rule": "Out west, a little south; further south with intercardinal platforms."
+        },
+        "CasterDps": {
+          "rule": "Out east, a little south; further south with intercardinal platforms."
+        }
+      },
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "M12sAct3Ai",
+        "time": 29,
+        "line": 33
+      },
+      "title": "Spread for Venomous Scourge",
+      "cue": "Split Scourge hits the tanks",
+      "rule": "Venomous Scourge hits the three players furthest west and the three furthest east. The healers stay in the middle; tank, melee and ranged spread on each side.",
+      "roles": {
+        "MainTank": {
+          "rule": "Stay out west, north of the others, and keep your invulnerability up."
+        },
+        "OffTank": {
+          "rule": "Stay out east, north of the others, and keep your invulnerability up."
+        },
+        "RegenHealer": {
+          "rule": "Stay in the middle, out of the hits."
+        },
+        "ShieldHealer": {
+          "rule": "Stay in the middle, out of the hits."
+        },
+        "MeleeDpsA": {
+          "rule": "West side, between the main tank and the physical ranged."
+        },
+        "MeleeDpsB": {
+          "rule": "East side, between the off tank and the caster."
+        },
+        "PhysRangedDps": {
+          "rule": "West side, south of the others."
+        },
+        "CasterDps": {
+          "rule": "East side, south of the others."
+        }
+      },
+      "tolerance": 2.5,
+      "skip": false
+    }
+  ],
+  "draft": true
+}

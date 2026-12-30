@@ -1,0 +1,136 @@
+{
+  "scenario": "M11sOrbitalOmenScenario",
+  "strat": "KR · 09STOP",
+  "sources": [
+    {
+      "label": "09STOP AAC Heavyweight sheet (Korean)",
+      "url": "https://docs.google.com/spreadsheets/d/1iRbFEhAa6TlohwM4mXOJN00Bw-fJy6-PET21VBegYyo"
+    }
+  ],
+  "steps": [
+    {
+      "key": {
+        "cls": "M11sOrbitalOmenKrAi",
+        "time": 0.3,
+        "line": 52
+      },
+      "title": "Off tank alone in front of the boss",
+      "cue": "Great Wall of Fire is next",
+      "rule": "The boss faces south. The party waits on its north side, out of both lines.",
+      "roles": {
+        "OffTank": {
+          "rule": "You take both lines alone. Stand south of the boss, a little to the east."
+        }
+      },
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "M11sOrbitalOmenKrAi",
+        "time": 12.32,
+        "line": 54
+      },
+      "title": "Off tank steps aside for the second line",
+      "cue": "The first line has hit",
+      "rule": "Only the off tank moves.",
+      "tolerance": 1.5,
+      "skip": false,
+      "roles": {
+        "OffTank": {
+          "rule": "Keep your invulnerability up for both lines. Step to the south-west of the boss, out of the wall the first line left."
+        }
+      }
+    },
+    {
+      "key": {
+        "cls": "M11sOrbitalOmenKrAi",
+        "time": 16.119999,
+        "line": 55
+      },
+      "title": "Off tank leaves the second wall",
+      "cue": "The first wall has exploded",
+      "rule": "Only the off tank moves.",
+      "tolerance": 1.5,
+      "skip": false,
+      "roles": {
+        "OffTank": {
+          "rule": "Step back south-east, off the second wall before it explodes too."
+        }
+      }
+    },
+    {
+      "key": {
+        "cls": "M11sOrbitalOmenKrAi",
+        "time": 19.32,
+        "line": 43
+      },
+      "title": "Boss back to the north",
+      "cue": "Both walls have exploded",
+      "rule": "Only the main tank moves.",
+      "tolerance": 2,
+      "skip": false,
+      "roles": {
+        "MainTank": {
+          "rule": "Hold the boss facing north, 5m in front of it."
+        }
+      }
+    },
+    {
+      "key": {
+        "cls": "M11sOrbitalOmenKrAi",
+        "time": 29.81,
+        "line": 44
+      },
+      "title": "Fire and Fury: beside the boss",
+      "cue": "Fire and Fury is cast",
+      "rule": "The boss breathes in front and behind, so stand beside it. Pick the side the second pair of lines crosses, which is still safe for the first pair.",
+      "tolerance": 1.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "M11sOrbitalOmenKrAi",
+        "time": 34.35,
+        "line": 45
+      },
+      "title": "Cross for the second pair",
+      "cue": "The first pair of lines has hit",
+      "rule": "Run through the boss to the diagonally opposite side.",
+      "tolerance": 1.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "M11sOrbitalOmenKrAi",
+        "time": 35.859997,
+        "line": 46
+      },
+      "title": "And back again",
+      "cue": "The second pair of lines has hit",
+      "rule": "Run back to the side you came from.",
+      "tolerance": 1.5,
+      "skip": false
+    }
+  ],
+  "toolbox": {
+    "planId": "HJAbE7fuWodELUSB+B82fx_zDqUMr5KFC",
+    "roleMap": {
+      "MeleeDpsB": "dps4",
+      "MainTank": "tank1",
+      "OffTank": "tank2",
+      "ShieldHealer": "healer1",
+      "RegenHealer": "healer2",
+      "MeleeDpsA": "dps1",
+      "CasterDps": "dps2",
+      "PhysRangedDps": "dps3"
+    },
+    "steps": {
+      "M11sOrbitalOmenKrAi@19.32": 0,
+      "M11sOrbitalOmenKrAi@29.81": 10
+    },
+    "exampleSeed": 1,
+    "residual": 2.5286367
+  },
+  "draft": true
+}

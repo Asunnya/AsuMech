@@ -1,0 +1,161 @@
+{
+  "scenario": "M12sReplication1Scenario",
+  "strat": "KR · 09STOP",
+  "sources": [
+    {
+      "label": "09STOP AAC Heavyweight sheet (Korean)",
+      "url": "https://docs.google.com/spreadsheets/d/1iRbFEhAa6TlohwM4mXOJN00Bw-fJy6-PET21VBegYyo"
+    }
+  ],
+  "steps": [
+    {
+      "key": {
+        "cls": "M12sReplication1Ai",
+        "time": 0.3,
+        "line": 50
+      },
+      "title": "Pairs on the intercardinals",
+      "cue": "Lindwurm appears",
+      "rule": "Stand on your intercardinal next to your partner, not on top of them, about 9m out. The pairs beside the dark clone take a cone each, the pair nearest the fire clone shares its stack.",
+      "roles": {
+        "MainTank": {
+          "rule": "North-west with melee DPS A, on the north side of the pair."
+        },
+        "MeleeDpsA": {
+          "rule": "North-west with the main tank, on the west side of the pair."
+        },
+        "CasterDps": {
+          "rule": "North-east with the shield healer, on the north side of the pair."
+        },
+        "ShieldHealer": {
+          "rule": "North-east with the caster, on the east side of the pair."
+        },
+        "OffTank": {
+          "rule": "South-east with melee DPS B, on the south side of the pair."
+        },
+        "MeleeDpsB": {
+          "rule": "South-east with the off tank, on the east side of the pair."
+        },
+        "PhysRangedDps": {
+          "rule": "South-west with the regen healer, on the south side of the pair."
+        },
+        "RegenHealer": {
+          "rule": "South-west with the physical ranged, on the west side of the pair."
+        }
+      },
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "M12sReplication1Ai",
+        "time": 33.13,
+        "line": 51
+      },
+      "title": "Stack behind the boss",
+      "cue": "Lindwurm casts Snaking Kick",
+      "rule": "Sprint south and stack just behind the boss, out of the half Snaking Kick hits.",
+      "tolerance": 1.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "M12sReplication1Ai",
+        "time": 47.24,
+        "line": 52
+      },
+      "title": "Second clones: fire or dark",
+      "rule": "Players with Dark Resistance Down take fire, the rest take dark. Melee and tanks play the inner clones, healers and ranged the outer ones. Left and right are seen from the boss, looking at the outer clone.",
+      "roles": {
+        "MainTank": {
+          "rule": "With Dark Resistance Down: stack in the middle, one step toward the inner fire clone. Without it: go to the number on the right of the outer fire clone's corner for the inner dark cone."
+        },
+        "OffTank": {
+          "rule": "With Dark Resistance Down: stack in the middle, one step toward the inner fire clone. Without it: go to the number on the right of the outer fire clone's corner for the inner dark cone."
+        },
+        "MeleeDpsA": {
+          "rule": "With Dark Resistance Down: stack in the middle, one step toward the inner fire clone. Without it: go to the number on the left of the outer fire clone's corner for the inner dark cone."
+        },
+        "MeleeDpsB": {
+          "rule": "With Dark Resistance Down: stack in the middle, one step toward the inner fire clone. Without it: go to the number on the left of the outer fire clone's corner for the inner dark cone."
+        },
+        "RegenHealer": {
+          "rule": "With Dark Resistance Down: stack on the letter on the left of the outer fire clone. Without it: go to the letter on the left of the outer dark clone for its cone."
+        },
+        "ShieldHealer": {
+          "rule": "With Dark Resistance Down: stack on the letter on the left of the outer fire clone. Without it: go to the letter on the left of the outer dark clone for its cone."
+        },
+        "PhysRangedDps": {
+          "rule": "With Dark Resistance Down: stack on the letter on the left of the outer fire clone. Without it: go to the letter on the right of the outer dark clone for its cone."
+        },
+        "CasterDps": {
+          "rule": "With Dark Resistance Down: stack on the letter on the left of the outer fire clone. Without it: go to the letter on the right of the outer dark clone for its cone."
+        }
+      },
+      "tolerance": 2,
+      "skip": false,
+      "cue": "The split clones dash into a fire-dark-fire-dark line"
+    },
+    {
+      "key": {
+        "cls": "M12sReplication1Ai",
+        "time": 54.69,
+        "line": 53
+      },
+      "title": "Tanks north, party south for Double Sobat",
+      "cue": "The second Mighty Magic lands",
+      "rule": "The party runs back behind the boss and stacks south of it.",
+      "roles": {
+        "MainTank": {
+          "rule": "Stand in front of the boss shoulder to shoulder with the off tank and share the first kick on mitigation."
+        },
+        "OffTank": {
+          "rule": "Stand in front of the boss shoulder to shoulder with the main tank and share the first kick on mitigation."
+        }
+      },
+      "tolerance": 1.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "M12sReplication1Ai",
+        "time": 62.5,
+        "line": 54
+      },
+      "title": "Everyone behind the second kick",
+      "cue": "Double Sobat's first kick lands",
+      "rule": "Watch which way the boss turns: the second kick hits that half. Everyone goes behind it.",
+      "roles": {
+        "MainTank": {
+          "rule": "Go behind the kick with the others, on the left side as the boss looks."
+        },
+        "OffTank": {
+          "rule": "Go behind the kick with the others, on the right side as the boss looks."
+        }
+      },
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "M12sReplication1Ai",
+        "time": 67.55,
+        "line": 55
+      },
+      "title": "Tanks forward for Esoteric Finisher",
+      "cue": "The second kick has hit",
+      "rule": "The party stays behind the boss and the tanks run in front of it, apart from each other.",
+      "roles": {
+        "MainTank": {
+          "rule": "Run to 11 o'clock, seen from the way the boss faces now."
+        },
+        "OffTank": {
+          "rule": "Run to 1 o'clock, seen from the way the boss faces now."
+        }
+      },
+      "tolerance": 2,
+      "skip": false
+    }
+  ],
+  "draft": true
+}
