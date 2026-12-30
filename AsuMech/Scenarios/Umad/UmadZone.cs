@@ -98,5 +98,16 @@ public sealed class UmadZone : IZone
             new(WaymarkSlot.Three, new Vector3(  9.4f, 0,   9.4f)),
             new(WaymarkSlot.Four,  new Vector3( -9.4f, 0,   9.4f)),
         ]),
+        new WaymarkLayout("KR",
+        [
+            new(WaymarkSlot.A,     new Vector3(     0, 0, -13.2f)),
+            new(WaymarkSlot.B,     new Vector3( 13.2f, 0,      0)),
+            new(WaymarkSlot.C,     new Vector3(     0, 0,  13.2f)),
+            new(WaymarkSlot.D,     new Vector3(-13.2f, 0,      0)),
+            new(WaymarkSlot.One,   new Vector3( -9.4f, 0,  -9.4f)),
+            new(WaymarkSlot.Two,   new Vector3(  9.4f, 0,  -9.4f)),
+            new(WaymarkSlot.Three, new Vector3(  9.4f, 0,   9.4f)),
+            new(WaymarkSlot.Four,  new Vector3( -9.4f, 0,   9.4f)),
+        ]),
     ];
 }
