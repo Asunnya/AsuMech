@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using System.Numerics;
 using AsuMech.Core.Game.Party;
@@ -30,19 +31,25 @@ public sealed class UwuP2IfritState
 
     public readonly record struct Lane(float Bearing, float HalfWidth, float At);
 
+    // False on a peer, whose copy has no nails to order.
+    private readonly bool holdsTheNails;
+
     public float OpenerBearing { get; }
     public IReadOnlyList<Vector3> RadiantPlumes { get; }
     public Vector3 OpenerSafeSpot { get; }
     public float NailBearing { get; }
-    public IReadOnlyList<float> NailKillBearings { get; }
+    public IReadOnlyList<float> NailKillBearings { get; private set; }
     public PartyRole FettersDps { get; }
     public PartyRole HowlFirst { get; }
     public PartyRole HowlSecond { get; }
     public PartyRole HowlThird { get; }
     public IReadOnlyList<PartyRole> FlamingCrushTargets { get; }
     public int AwakenedDash { get; }
-    public IReadOnlyList<Lane> AwakenedCrossLanes { get; }
-    public IReadOnlyList<Lane> FinalLanes { get; }
+    public IReadOnlyList<Lane> AwakenedCrossLanes { get; private set; }
+    public IReadOnlyList<Lane> FinalLanes { get; private set; }
+    // Where the MT holds him after the nails, and after the last dashes.
+    public Vector2 IfritCornerSpot { get; set; }
+    public Vector3 IfritFinalSpot { get; set; } = new(-8f, 0f, 0f);
     public LivePlan LivePlan { get; private init; } = LivePlan.Own();
 
     public UwuP2IfritState(Rng rng, SimParty party, UwuP2IfritStateOverrides overrides)
@@ -60,7 +67,8 @@ public sealed class UwuP2IfritState
         OpenerSafeSpot = AtBearing(besideDash + 180f, OpenerSafeSpotRadius);
 
         NailBearing = 90f * rng.Next(4);
-        NailKillBearings = [Normalize(NailBearing + 225f), NailBearing, Normalize(NailBearing + 135f), Normalize(NailBearing + 90f)];
+        holdsTheNails = true;
+        IfritCornerSpot = FromReference(IfritAtCornerReference);
 
         FettersDps = Dps[rng.Next(Dps.Length)];
         HowlFirst = Healers[rng.Next(Healers.Length)];
@@ -74,6 +82,21 @@ public sealed class UwuP2IfritState
         FlamingCrushTargets = [Dps[rng.Next(Dps.Length)], Dps[rng.Next(Dps.Length)]];
 
         AwakenedDash = rng.Next(4);
+        OrderNails(225f, 0f, 135f, 90f);
+    }
+
+    // Seen from the close pair, the left nail of each pair dies first instead of the right one.
+    public void KillTheLeftNailsFirst()
+    {
+        if (!holdsTheNails) return;
+        OrderNails(0f, 225f, 90f, 135f);
+    }
+
+    // Offsets from NailBearing; the Ifrits dash in the order the nails died.
+    [MemberNotNull(nameof(NailKillBearings), nameof(AwakenedCrossLanes), nameof(FinalLanes))]
+    private void OrderNails(params float[] offsets)
+    {
+        NailKillBearings = offsets.Select(offset => Normalize(NailBearing + offset)).ToList();
         var lanes = NailKillBearings.Select((bearing, i) => new Lane(bearing, CrimsonCycloneHalfWidth, FinalDashHits[i])).ToList();
         var awakenedBearing = NailKillBearings[AwakenedDash];
         var crossAt = FinalDashHits[AwakenedDash] + AwakenedCrossAfterDash;

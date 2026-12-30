@@ -26,7 +26,7 @@ public sealed class UwuP2IfritScenario : IMultiplayerReplayable
     public void DrawPerPlayerSettings() => settingsWindow.DrawPerPlayer();
     public IReadOnlyList<string> SettingsConflicts => settingsWindow.Overrides.Validate().Problems;
 
-    public IReadOnlyList<IScenarioAi> AiStrats => [new UwuP2IfritAi(), UwuP2IfritAi.Lpdu];
+    public IReadOnlyList<IScenarioAi> AiStrats => [new UwuP2IfritAi(), UwuP2IfritAi.Lpdu, UwuP2IfritAi.Kr];
 
     private const int FlamingCrushMinStack = 5;
     private const float IncinerateHalfAngle = MathF.PI / 3f;
@@ -140,7 +140,7 @@ public sealed class UwuP2IfritScenario : IMultiplayerReplayable
         world.Events.Add(75.30f, () => TankIfrit(true));
         world.Events.Add(75.38f, () => CastSelf(ifrit, ActionId.Hellfire, 2.7f));
         world.Events.Add(78.37f, Hellfire);
-        world.Events.Add(79.50f, () => MoveIfrit(state.FromReference(IfritAtCornerReference)));
+        world.Events.Add(79.50f, () => MoveIfrit(state.IfritCornerSpot));
 
         world.Events.Add(84.74f, () => CastInfernoHowl(state.HowlSecond));
         world.Events.Add(86.70f, () => ResolveInfernoHowl(state.HowlSecond, 30f));
@@ -206,7 +206,7 @@ public sealed class UwuP2IfritScenario : IMultiplayerReplayable
         world.Events.Add(134.05f, () => Arrive(ifrit));
         world.Events.Add(134.83f, () => SearingWind(state.HowlThird));
         world.Events.Add(134.83f, () => TankIfrit(true));
-        world.Events.Add(135.50f, () => MoveIfrit(new Vector3(-8f, 0f, 0f)));
+        world.Events.Add(135.50f, () => MoveIfrit(state.IfritFinalSpot));
         world.Events.Add(138.98f, Incinerate);
         world.Events.Add(142.10f, Incinerate);
         world.Events.Add(146.19f, Incinerate);

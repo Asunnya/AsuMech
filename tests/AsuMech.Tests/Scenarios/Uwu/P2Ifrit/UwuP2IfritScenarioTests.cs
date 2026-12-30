@@ -130,4 +130,92 @@ public class UwuP2IfritScenarioTests
     private static float Bearing(SimCharacter member) => MathF.Atan2(member.Position.X, -member.Position.Z) * 180f / MathF.PI;
 
     private static float Turn(float from, float to) => MathF.IEEERemainder(to - from, 360f);
+
+    private const int Kr = 2;
+
+    [Test]
+    public void KrOffTankTakesTheFirstThreeIncineratesAndTheMainTankTheLastThree()
+    {
+        float[] moments = [26.3f, 29.4f, 33.5f, 138.9f, 142.0f, 146.1f];
+        var faced = new List<(PartyRole Tank, bool Invulnerable)>();
+        var run = ScenarioRun.Execute(typeof(UwuP2IfritScenario), Kr, 1234, new ScenarioRunOptions
+        {
+            Probe = probe =>
+            {
+                if (!moments.Any(probe.Crossed)) return;
+                var tank = new[] { MainTank, OffTank }.MinBy(role => TurnTowards(Ifrit(probe), probe.Member(role)!));
+                faced.Add((tank, DamageSolver.IsInvulnerable(probe.Member(tank)!)));
+            },
+        });
+
+        Assert.That(run.Deaths, Is.Empty);
+        Assert.That(faced, Is.EqualTo(new[] { (OffTank, true), (OffTank, true), (OffTank, true), (MainTank, true), (MainTank, true), (MainTank, true) }));
+    }
+
+    [Test]
+    public void KrRunsTheLastDashesClockwiseFromTheEasternEndOfTheLastNailsLane([Range(0, 15)] int seed)
+    {
+        UwuP2IfritState? state = null;
+        float before = 0f, after = 0f, healer = 0f, parked = 0f;
+        var run = ScenarioRun.Execute(typeof(UwuP2IfritScenario), Kr, seed, new ScenarioRunOptions
+        {
+            StopAt = 139f,
+            Probe = probe =>
+            {
+                state = ((UwuP2IfritScenario)probe.Game.ActiveScenario!).LastState;
+                if (probe.Crossed(125.9f)) before = Bearing(probe.Member(CasterDps)!);
+                if (probe.Crossed(133f)) (after, healer) = (Bearing(probe.Member(CasterDps)!), Bearing(probe.Member(state!.HowlThird)!));
+                if (probe.Crossed(138.9f)) parked = Bearing(Ifrit(probe));
+            },
+        });
+
+        Assert.That(run.Deaths, Is.Empty);
+        var lastNail = state!.NailKillBearings[3];
+        var flamingCloneOnAnIntercardinal = state.NailKillBearings[state.AwakenedDash] % 90f != 0f;
+        Assert.That(before, Is.InRange(40f, 140f), "north-east or south-east");
+        Assert.That(MathF.Abs(Turn(lastNail, before)) % 180f, Is.EqualTo(0f).Within(8f).Or.EqualTo(180f).Within(8f), "on the last nail's lane");
+        Assert.That(Turn(before, after), Is.EqualTo(flamingCloneOnAnIntercardinal ? 90f : 45f).Within(8f));
+        Assert.That(MathF.Abs(Turn(after, healer)), Is.EqualTo(180f).Within(8f), "the Searing Wind healer stays opposite");
+        Assert.That(Turn(after, parked), Is.EqualTo(0f).Within(8f), "Ifrit is held where the party arrived");
+    }
+
+    [Test]
+    public void KrRunningTheLastDashesCounterclockwiseDies([Range(0, 3)] int seed)
+    {
+        var start = 0f;
+        var run = ScenarioRun.Execute(typeof(UwuP2IfritScenario), Kr, seed, new ScenarioRunOptions
+        {
+            PlayerRole = MeleeDpsA,
+            StopAt = 134f,
+            WriteArtifactsOnFailure = false,
+            Takeovers = [new Takeover(126.3f, null)],
+            Probe = probe =>
+            {
+                var player = probe.Member(MeleeDpsA)!;
+                if (probe.Crossed(126.2f)) start = Bearing(player);
+                if (probe.Time > 126.3f) player.SetPosition(UwuP2IfritState.AtBearing(start - MathF.Min(45f, (probe.Time - 126.3f) * 20f), 17f));
+            },
+        });
+        Assert.That(run.Deaths.Select(d => d.Role), Does.Contain(MeleeDpsA));
+    }
+
+    [Test]
+    public void KrTakesIfritToTheTrueNorthEastWhateverTheNails([Range(0, 5)] int seed)
+    {
+        Vector3 ifrit = default;
+        var searing = 0f;
+        var run = ScenarioRun.Execute(typeof(UwuP2IfritScenario), Kr, seed, new ScenarioRunOptions
+        {
+            StopAt = 90f,
+            Probe = probe =>
+            {
+                if (!probe.Crossed(88.5f)) return;
+                ifrit = Ifrit(probe).Position;
+                searing = Bearing(probe.Member(((UwuP2IfritScenario)probe.Game.ActiveScenario!).LastState!.HowlSecond)!);
+            },
+        });
+        Assert.That(run.Deaths, Is.Empty);
+        Assert.That(MathF.Atan2(ifrit.X, -ifrit.Z) * 180f / MathF.PI, Is.EqualTo(45f).Within(8f));
+        Assert.That(searing, Is.EqualTo(135f).Within(5f));
+    }
 }

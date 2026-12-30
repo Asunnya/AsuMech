@@ -16,7 +16,7 @@
       "key": {
         "cls": "UwuP2IfritAi",
         "time": 0.5,
-        "line": 50
+        "line": 59
       },
       "title": "Opener",
       "rule": "Loose spread around the centre marker while Ifrit lands.",
@@ -27,7 +27,7 @@
       "key": {
         "cls": "UwuP2IfritAi",
         "time": 5.3,
-        "line": 51
+        "line": 60
       },
       "title": "Run to the opener safe spot",
       "rule": "Ifrit dashes across the arena along his facing. Find the Radiant Plume on the edge beside his dash line and run to the wall on the opposite side of it, out of the dash lane. Two rows: four at the wall, four a step inside.",
@@ -39,7 +39,7 @@
       "key": {
         "cls": "UwuP2IfritAi",
         "time": 10.3,
-        "line": 52
+        "line": 61
       },
       "title": "Ifrit south, party north",
       "rule": "Group just north of the centre, between the centre marker and A, melee a step closer. He stays centred so the Radiant Plume knockback has nothing to push you into.",
@@ -56,7 +56,7 @@
       "key": {
         "cls": "UwuP2IfritAi",
         "time": 33.9,
-        "line": 104
+        "line": 186
       },
       "title": "Main tank goes to Ifrit",
       "cue": "The third Incinerate hits",
@@ -76,7 +76,7 @@
       "key": {
         "cls": "UwuP2IfritAi",
         "time": 36,
-        "line": 106
+        "line": 188
       },
       "title": "Off tank rejoins the party before the nails",
       "cue": "The main tank has Ifrit",
@@ -96,7 +96,7 @@
       "key": {
         "cls": "UwuP2IfritAi",
         "time": 40.9,
-        "line": 56
+        "line": 65
       },
       "title": "Nails: party by the first nail, Ifrit in the close pair",
       "cue": "The four Infernal Nails rise",
@@ -113,7 +113,7 @@
       "key": {
         "cls": "UwuP2IfritAi",
         "time": 48.3,
-        "line": 57
+        "line": 75
       },
       "title": "Eruption baiters to the wall",
       "cue": "Inferno Howl goes out and Infernal Fetters ties two players",
@@ -133,7 +133,7 @@
       "key": {
         "cls": "UwuP2IfritAi",
         "time": 48.5,
-        "line": 58
+        "line": 76
       },
       "title": "Searing Wind: leave the party",
       "rule": "You explode around yourself every few seconds. Run to the wall directly opposite the close pair of nails and stay there until the debuff is gone.",
@@ -145,7 +145,7 @@
       "key": {
         "cls": "UwuP2IfritAi",
         "time": 51.2,
-        "line": 59
+        "line": 77
       },
       "title": "Bait the Eruptions over the nails",
       "cue": "Eruption cast starts under you",
@@ -157,7 +157,7 @@
       "key": {
         "cls": "UwuP2IfritAi",
         "time": 53.2,
-        "line": 60
+        "line": 78
       },
       "title": "Second Eruption: keep moving",
       "cue": "The next puddle appears under you",
@@ -169,7 +169,7 @@
       "key": {
         "cls": "UwuP2IfritAi",
         "time": 55.2,
-        "line": 61
+        "line": 79
       },
       "title": "Last Eruption beside the close pair",
       "cue": "The next puddle appears under you",
@@ -181,7 +181,7 @@
       "key": {
         "cls": "UwuP2IfritAi",
         "time": 58.3,
-        "line": 62
+        "line": 80
       },
       "title": "Baiters rejoin the party",
       "cue": "The last Eruption hits and the first nail dies",
@@ -193,7 +193,7 @@
       "key": {
         "cls": "UwuP2IfritAi",
         "time": 67,
-        "line": 63
+        "line": 81
       },
       "title": "Searing Wind holder returns",
       "rule": "Rejoin the party at the centre marker.",
@@ -205,7 +205,7 @@
       "key": {
         "cls": "UwuP2IfritAi",
         "time": 72,
-        "line": 65
+        "line": 83
       },
       "title": "Centre for Hellfire",
       "rule": "Loose spread around the centre marker; Hellfire is a raidwide, nothing to dodge.",
@@ -217,7 +217,7 @@
       "key": {
         "cls": "UwuP2IfritAi",
         "time": 79.6,
-        "line": 66
+        "line": 84
       },
       "title": "Corner of the close pair",
       "rule": "Party gathers at the wall in the corner between the two close nails' old spots, loosely spread. Ifrit lands there and stays tanked at the wall.",
@@ -234,7 +234,7 @@
       "key": {
         "cls": "UwuP2IfritAi",
         "time": 82,
-        "line": 67
+        "line": 85
       },
       "title": "Baiters to the far wall",
       "cue": "Ifrit lands in the corner",
@@ -246,7 +246,7 @@
       "key": {
         "cls": "UwuP2IfritAi",
         "time": 84.8,
-        "line": 68
+        "line": 86
       },
       "title": "Second Searing Wind: leave",
       "rule": "You have Searing Wind. Go to the wall a quarter turn counterclockwise from the party's corner and stay away from everyone.",
@@ -258,7 +258,7 @@
       "key": {
         "cls": "UwuP2IfritAi",
         "time": 89.9,
-        "line": 69
+        "line": 87
       },
       "title": "Bait the Eruptions back toward the party",
       "cue": "Eruption cast starts under you",
@@ -270,7 +270,7 @@
       "key": {
         "cls": "UwuP2IfritAi",
         "time": 91.9,
-        "line": 70
+        "line": 88
       },
       "title": "Second Eruption: keep moving",
       "cue": "The next puddle appears under you",
@@ -282,7 +282,7 @@
       "key": {
         "cls": "UwuP2IfritAi",
         "time": 93.9,
-        "line": 71
+        "line": 89
       },
       "title": "Last Eruption",
       "cue": "The next puddle appears under you",
@@ -294,7 +294,7 @@
       "key": {
         "cls": "UwuP2IfritAi",
         "time": 95.9,
-        "line": 72
+        "line": 90
       },
       "title": "Baiters back to the corner",
       "rule": "Baiters rejoin the party in the corner.",
@@ -306,7 +306,7 @@
       "key": {
         "cls": "UwuP2IfritAi",
         "time": 104.85,
-        "line": 73
+        "line": 91
       },
       "title": "Third Searing Wind: leave",
       "rule": "You have Searing Wind now. Go to the wall a quarter turn clockwise from the party's corner.",
@@ -318,7 +318,7 @@
       "key": {
         "cls": "UwuP2IfritAi",
         "time": 117.7,
-        "line": 74
+        "line": 92
       },
       "title": "Second holder rejoins",
       "rule": "Back to the party in the corner.",
@@ -330,7 +330,7 @@
       "key": {
         "cls": "UwuP2IfritAi",
         "time": 119.5,
-        "line": 125
+        "line": 211
       },
       "title": "Line up in front of the last nail's clone",
       "cue": "Flaming Crush hits and Ifrit leaves",
@@ -342,7 +342,7 @@
       "key": {
         "cls": "UwuP2IfritAi",
         "time": 126.3,
-        "line": 126
+        "line": 212
       },
       "title": "Run counterclockwise",
       "cue": "The first clone is about to dash",
@@ -354,7 +354,7 @@
       "key": {
         "cls": "UwuP2IfritAi",
         "time": 127.9,
-        "line": 127
+        "line": 213
       },
       "title": "Flaming clone on a cardinal: keep running",
       "cue": "The second clone dashes",
@@ -366,7 +366,7 @@
       "key": {
         "cls": "UwuP2IfritAi",
         "time": 134.9,
-        "line": 82
+        "line": 100
       },
       "title": "Ifrit west, party east of him",
       "rule": "Party groups a few steps south-west of the centre, loosely spread. Ifrit is tanked at the west wall facing away.",
@@ -383,7 +383,7 @@
       "key": {
         "cls": "UwuP2IfritAi",
         "time": 136,
-        "line": 108
+        "line": 194
       },
       "title": "Off tank beside Ifrit for the tank swap",
       "cue": "Ifrit is back",
@@ -403,7 +403,7 @@
       "key": {
         "cls": "UwuP2IfritAi",
         "time": 147.5,
-        "line": 111
+        "line": 197
       },
       "title": "Off tank rejoins the party",
       "cue": "The last Incinerate hits",
@@ -420,7 +420,7 @@
       "key": {
         "cls": "UwuP2IfritAi",
         "time": 149.5,
-        "line": 83
+        "line": 101
       },
       "title": "Baiters to the south-east wall",
       "cue": "The last Incinerate lands",
@@ -432,7 +432,7 @@
       "key": {
         "cls": "UwuP2IfritAi",
         "time": 152.3,
-        "line": 84
+        "line": 102
       },
       "title": "Bait the Eruptions along the east wall",
       "cue": "Eruption cast starts under you",
@@ -444,7 +444,7 @@
       "key": {
         "cls": "UwuP2IfritAi",
         "time": 154.3,
-        "line": 85
+        "line": 103
       },
       "title": "Second Eruption: east wall",
       "cue": "The next puddle appears under you",
@@ -456,7 +456,7 @@
       "key": {
         "cls": "UwuP2IfritAi",
         "time": 156.3,
-        "line": 86
+        "line": 104
       },
       "title": "Last Eruption: north-east wall",
       "cue": "The next puddle appears under you",
@@ -468,7 +468,7 @@
       "key": {
         "cls": "UwuP2IfritAi",
         "time": 158.3,
-        "line": 87
+        "line": 105
       },
       "title": "Stack for the last Flaming Crush",
       "cue": "The last Eruption hits",
