@@ -14,7 +14,6 @@ namespace AsuMech.Scenarios.Uwu.P1Garuda;
 public sealed class UwuP1GarudaState
 {
     public static readonly Vector3 SpinyPlumeSpawn = new(-10f, 0f, 0f);
-    public static readonly Vector3 GigastormSpot = new(-6.8f, 0f, 6.2f);
     public const float SongSpotRadius = 19.5f;
     public static readonly Vector3 SuparnaTetherSpot = new(-15f, 0f, 0f);
     public static readonly Vector3 ChiradaTetherSpot = new(15f, 0f, 0f);
@@ -48,6 +47,12 @@ public sealed class UwuP1GarudaState
     // Where the MT holds her through the first plumes, and where those gather behind her.
     public Vector3 GarudaFirstPlumesSpot { get; set; } = new(-6.3f, 0f, -0.5f);
     public Vector3 FirstPlumesGather { get; set; } = new(-7f, 0f, 3f);
+    // Where the OT walks the Spiny Plume after each Cyclone, and where it dies and leaves the bubble.
+    public Vector3 SpinyFirstDrag { get; set; } = new(-8f, 0f, 1.6f);
+    public Vector3 SpinySecondDrag { get; set; } = new(-6.8f, 0f, 1.9f);
+    public Vector3 GigastormSpot { get; set; } = new(-6.8f, 0f, 6.2f);
+    // Null leaves her in the centre.
+    public Vector3? GarudaSistersSongsSpot { get; set; }
     public Vector3 SuparnaSongIntercept { get; set; }
     public Vector3 ChiradaSongIntercept { get; set; }
     public SimTether? SuparnaMesohigh { get; set; }
