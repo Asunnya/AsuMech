@@ -153,8 +153,14 @@ public class TopP5SigmaAi : IScenarioAi<TopP5SigmaState>
     
 
     private IAiMove KnockbackPosition()
+        => KnockbackSpots()
+           .Assignments(WaveCannonAssignments())
+           .ApplySwaps(AbsoluteToRelativeClockSpot)
+           .ApplyPositions(state.AdjustedNorthA.Apply);
+
+    protected virtual IAssignStep KnockbackSpots()
     {
-        return (state.GlitchType == GlitchType.Mid
+        return state.GlitchType == GlitchType.Mid
                     ? AiMove.Create(
                         new(-1.5f, 0.7f),  // A
                         new(-0.7f, -1.5f), // 1
@@ -174,16 +180,18 @@ public class TopP5SigmaAi : IScenarioAi<TopP5SigmaState>
                         new (-1.2f, 1.2f), // 3
                         new(1.8f, 0),      // D
                         new (1.2f, 1.2f)   // 4
-                    )
-               )
-               .Assignments(WaveCannonAssignments())
-               .ApplySwaps(AbsoluteToRelativeClockSpot)
-               .ApplyPositions(state.AdjustedNorthA.Apply);
+                    );
     }
 
     private IAiMove TowerPositions()
+        => TowerSpots()
+           .Assignments(WaveCannonAssignments())
+           .ApplySwaps(AbsoluteToRelativeClockSpot)
+           .ApplyPositions(state.AdjustedNorthA.Apply);
+
+    protected virtual IAssignStep TowerSpots()
     {
-        return (state.GlitchType == GlitchType.Mid
+        return state.GlitchType == GlitchType.Mid
                     ? AiMove.Create(
                         new(-15.7f, 6.5f),  // A
                         new(-6.5f, -15.7f), // 1
@@ -203,11 +211,7 @@ public class TopP5SigmaAi : IScenarioAi<TopP5SigmaState>
                         new (-13.1f, 13.7f), // 3
                         new(19f, -1),      // D
                         new (13.7f, 13.1f)   // 4
-                    )
-               )
-               .Assignments(WaveCannonAssignments())
-               .ApplySwaps(AbsoluteToRelativeClockSpot)
-               .ApplyPositions(state.AdjustedNorthA.Apply);
+                    );
     }
 
     protected virtual Dictionary<PartyRole, Sign> MarkerMapping()
@@ -225,7 +229,7 @@ public class TopP5SigmaAi : IScenarioAi<TopP5SigmaState>
         };
     }
 
-    private IAiMove RearLasersPrePosition()
+    protected virtual IAiMove RearLasersPrePosition()
     {
         return AiMove.Create(
             new(6.5f, -17),
@@ -241,7 +245,7 @@ public class TopP5SigmaAi : IScenarioAi<TopP5SigmaState>
         .ApplyPositions(SpinnerRotation, state.NewNorthB.Apply);
     }
 
-    private IAiMove AdjustForLegs()
+    protected virtual IAiMove AdjustForLegs()
     {
         return state.OmegaFAttack == OmegaAttack.Staff
             ? AiMove.Create().NaturalOrder()
@@ -277,7 +281,7 @@ public class TopP5SigmaAi : IScenarioAi<TopP5SigmaState>
             .ApplyPositions(SpinnerRotation, state.NewNorthB.Apply);
     }
 
-    private IAiMove HelloWorldPositions()
+    protected virtual IAiMove HelloWorldPositions()
     {
         return AiMove.Create(
             new(-13.5f, -14.2f),
@@ -306,7 +310,7 @@ public class TopP5SigmaAi : IScenarioAi<TopP5SigmaState>
         }
     }
 
-    private void SpinnerRotation(IAiPositions move)
+    protected void SpinnerRotation(IAiPositions move)
     {
         move.MultiplyX(state.SpinnerRotation.Mul);
     }
