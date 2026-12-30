@@ -116,6 +116,9 @@ public interface IBattleCharaProxy
     // Whether the client's StatusManager holds it: what the party list and nameplate show.
     bool ShowsStatus(ushort statusId);
 
+    // What the client shows in one StatusManager slot, with the time it has left; null when it's empty.
+    StatusSlot? StatusAt(int statusSlot);
+
     // ── Effects ──────────────────────────────────────────────────────────────
 
     ushort GetTetherId(byte slot);

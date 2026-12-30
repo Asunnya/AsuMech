@@ -288,11 +288,13 @@ internal sealed class FakeBattleChara(FakeBattleCharas owner, int slot) : IBattl
         foreach (var key in a.Statuses.Keys.Where(k => !now.ContainsKey(k)))
             Record("status_lose", key.StatusId.ToString());
         a.Statuses = now;
+        a.StatusBar = statuses.ToArray();
         a.Health = health;
         a.Mana = mana;
     }
 
     public bool ShowsStatus(ushort statusId) => Actor is { } a && a.Statuses.Keys.Any(k => k.StatusId == statusId);
+    public StatusSlot? StatusAt(int statusSlot) => Actor?.StatusBar.ElementAtOrDefault(statusSlot) is { StatusId: not 0 } status ? status : null;
 
     // ── Effects ──────────────────────────────────────────────────────────────
 
