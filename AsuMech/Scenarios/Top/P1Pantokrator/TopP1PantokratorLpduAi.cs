@@ -74,7 +74,8 @@ public sealed class TopP1PantokratorLpduAi(TopP1PantokratorLpduAi.Layout layout)
     {
         var side = inNorthGroup[role] ? northGroupSide : northGroupSide + 180f;
         var set = TopP1PantokratorScenario.SetTimes[TopP1PantokratorState.MissileSet(state.NumberOf(role)) - 1];
-        if (!MissileRunThroughTheMiddle.IsOut(time - set)) return AroundOmega(GroupRadius, GroupBearing(side, time) + StepAhead(role, time - set));
+        if (WalksAheadOfTheGroup(role, time - set)) return AroundOmega(GroupRadius, AheadOfTheGroup(side, time));
+        if (!MissileRunThroughTheMiddle.IsOut(time - set)) return AroundOmega(GroupRadius, GroupBearing(side, time));
         var stop = MissileRunThroughTheMiddle.StopAt(time - set);
         return AroundOmega(stop.Radius, GroupBearing(side, set) + (int)state.Spin * stop.Lead);
     }
@@ -82,8 +83,13 @@ public sealed class TopP1PantokratorLpduAi(TopP1PantokratorLpduAi.Layout layout)
     private float GroupBearing(float side, float time)
         => side + state.FirstFlameThrower + (int)state.Spin * MathF.Max(BesideTheFirstFlameThrower, SweepSince(time) + AheadOfFlameThrower);
 
-    private float StepAhead(PartyRole role, float sinceSet)
-        => state.NumberOf(role) == 1 && sinceSet < 0f ? (int)state.Spin * layout.FirstMissilesStepAhead : 0f;
+    private const float FirstMissilesRunOut = -1.9f;
+
+    private bool WalksAheadOfTheGroup(PartyRole role, float sinceSet)
+        => layout.FirstMissilesStepAhead > 0f && state.NumberOf(role) == 1 && sinceSet < FirstMissilesRunOut;
+
+    private float AheadOfTheGroup(float side, float time)
+        => side + state.FirstFlameThrower + (int)state.Spin * (BesideTheFirstFlameThrower + layout.FirstMissilesStepAhead + SweepSince(time));
 
     private static float SweepSince(float time) => SweepPerSecond * MathF.Max(0f, time - FirstFlameThrowerResolves);
 

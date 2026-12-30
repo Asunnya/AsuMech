@@ -161,15 +161,17 @@ public class TopP1PantokratorLpduAiTests
 
     [Test]
     public void KrFirstMissilesWalkAheadOfTheirGroupInTheSpinDirection(
-        [Values(PantokratorSpin.Clockwise, PantokratorSpin.CounterClockwise)] PantokratorSpin spin)
+        [Values(PantokratorSpin.Clockwise, PantokratorSpin.CounterClockwise)] PantokratorSpin spin,
+        [Values(15.9f, 19.8f)] float time)
     {
-        var shot = Take(18.3f, 3, set: o => { o.FirstFlameThrower = 30f; o.Spin = spin; }, strat: Kr);
+        var shot = Take(time, 3, set: o => { o.FirstFlameThrower = 30f; o.Spin = spin; }, strat: Kr);
+        var lead = time < 16f ? 48f : 93f;
         var later = TopKr.SplitByInLine(shot.State.WithNumber);
         foreach (var holder in shot.State.WithNumber(1))
         {
             var mates = PerRole.All.Where(role => later[role] == later[holder] && role != holder).ToList();
             var group = BearingOf(mates.Aggregate(Vector2.Zero, (sum, role) => sum + shot.At[role]));
-            Assert.That((int)spin * TopCompass.Turn(group, BearingOf(shot.At[holder])), Is.InRange(35f, 60f), $"{holder} ahead of its group");
+            Assert.That((int)spin * TopCompass.Turn(group, BearingOf(shot.At[holder])), Is.EqualTo(lead).Within(12f), $"{holder} ahead of its group");
         }
     }
 

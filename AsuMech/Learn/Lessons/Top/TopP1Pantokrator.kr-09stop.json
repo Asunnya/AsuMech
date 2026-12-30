@@ -56,7 +56,7 @@
       },
       "title": "Dodge the spinning Flame Throwers",
       "cue": "First Flame Thrower pair appears",
-      "rule": "Stand beside the first pair of cones, 10m out: the H1 group takes the side on the north half (west when the cones point north-south), the H2 group the opposite side. The two #1s wait about 50 degrees further round in the spin direction. Once the cones turn, follow them about 45 degrees ahead and keep moving. When your missile is next, cut close past Omega, run out ahead of your group and come back around the outside, so three are left to take the line.",
+      "rule": "Stand beside the first pair of cones, 10m out: the H1 group takes the side on the north half (west when the cones point north-south), the H2 group the opposite side. The two #1s wait about 50 degrees further round in the spin direction and keep turning ahead of the group. Once the cones turn, follow them about 45 degrees ahead and keep moving. When your missile is next, cut close past Omega, run out ahead of your group and come back around the outside, so three are left to take the line.",
       "roles": {},
       "tolerance": 2.5,
       "skip": false
