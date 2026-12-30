@@ -10,11 +10,11 @@ using State = AsuMech.Scenarios.Ucob.P3Quickmarch.UcobP3QuickmarchState;
 
 namespace AsuMech.Scenarios.Ucob.P3Quickmarch;
 
-public sealed class UcobP3QuickmarchAi(bool tuufless = false) : IScenarioAi<UcobP3QuickmarchState>, IUcobStrat
+public sealed class UcobP3QuickmarchAi(bool tuufless = false, bool kr = false) : IScenarioAi<UcobP3QuickmarchState>, IUcobStrat
 {
-    public string Name => tuufless ? "Tuufless (Elemental)" : "Uptime: light parties beside the dives, healers and a DPS bait Earth Shakers";
+    public string Name => kr ? "KR" : tuufless ? "Tuufless (Elemental)" : "Uptime: light parties beside the dives, healers and a DPS bait Earth Shakers";
 
-    public UcobMarkers Markers => tuufless ? UcobMarkers.Elemental : UcobMarkers.Aether;
+    public UcobMarkers Markers => kr ? UcobMarkers.Korean : tuufless ? UcobMarkers.Elemental : UcobMarkers.Aether;
 
     private static readonly PartyRole[] Roles = Enum.GetValues<PartyRole>();
 
@@ -62,6 +62,17 @@ public sealed class UcobP3QuickmarchAi(bool tuufless = false) : IScenarioAi<Ucob
     private static readonly Vector2 RegenHealerOffThePuddle = Polar(-85f, 13f);
     private static readonly Vector2 ShieldHealerOffThePuddle = Polar(85f, 13f);
     private static readonly Vector2 DpsOffThePuddle = Polar(180f, 11f);
+    private static readonly Vector2 RegenHealerEarthShakerLeft = Polar(-45f, 18f);
+    private static readonly Vector2 ShieldHealerEarthShakerBehind = Polar(-150f, 18f);
+    private static readonly Vector2 DpsEarthShakerRight = Polar(42f, 18f);
+    private static readonly Vector2 DpsStackRight = Polar(116f, 7f);
+    private static readonly Vector2 MainTankTetherLeft = Polar(-45f, 6f);
+    private static readonly Vector2 OffTankTetherBehind = Polar(-140f, 6f);
+    private static readonly Vector2 RegenHealerReturningPastTheDives = Polar(0f, 12.5f);
+    private static readonly Vector2 ShieldHealerReturningOppositeTheDives = Polar(170f, 12.5f);
+    private static readonly Vector2 DpsReturningOffThePuddle = Polar(95f, 14f);
+    private static readonly Vector2 MainTankFacingFlareBreathLeft = Polar(-60f, 4.5f);
+    private static readonly Vector2 PartyAcrossFromFlareBreath = Polar(120f, 5f);
     private static readonly Vector2 MainTankFacingFlareBreath = new(0f, 4.5f);
     private static readonly Vector2 OffTankBehindBahamut = new(2.5f, -3f);
     private static readonly Vector2 PartyBehindBahamut = new(0f, -5f);
@@ -86,7 +97,12 @@ public sealed class UcobP3QuickmarchAi(bool tuufless = false) : IScenarioAi<Ucob
         ai.Move(MoveBesideTheDives, () => FromTheDives(r => BesideTheDives[EdgeSlot(r)]), jitter: 0f, sprint: true);
         ai.Move(StepOffTheTwisters, () => FromTheDives(r => Polar(SpreadBearings[EdgeSlot(r)], SpreadRadius)), jitter: 0f, sprint: true);
         ai.Move(RunInsideThePuddles, () => FromTheDives(r => Polar(InsideThePuddlesBearings[EdgeSlot(r)], InsideThePuddlesRadius)), jitter: 0f, sprint: true);
-        if (tuufless)
+        if (kr)
+        {
+            ai.Move(TakeEarthShakersAndStack, () => FromTheDives(SupportsLeftDpsRightSpot), jitter: 0f, sprint: true);
+            ai.Move(LeaveTheEarthShakerSpots, () => FromTheDives(ReturningRoundTheTanksSpot), jitter: 0f, sprint: true);
+        }
+        else if (tuufless)
         {
             ai.Move(TakeEarthShakersAndStack, () => FromTheDives(TanksInFrontOfHealersDpsStackSouthSpot), jitter: 0f, sprint: true);
             ai.Move(LeaveTheEarthShakerSpots, () => FromTheDives(ClearOfTheTempestWingSpot), jitter: 0f, sprint: true);
@@ -119,7 +135,39 @@ public sealed class UcobP3QuickmarchAi(bool tuufless = false) : IScenarioAi<Ucob
         _ => DpsStack,
     };
 
-    private PartyRole EdgeSlot(PartyRole role) => !tuufless ? role : role switch
+    private Vector2 SupportsLeftDpsRightSpot(PartyRole role) => role switch
+    {
+        MainTank => MainTankTetherLeft,
+        OffTank => OffTankTetherBehind,
+        RegenHealer => RegenHealerEarthShakerLeft,
+        ShieldHealer => ShieldHealerEarthShakerBehind,
+        _ when role == state.EarthShakerDps => DpsEarthShakerRight,
+        _ => DpsStackRight,
+    };
+
+    private Vector2 ReturningRoundTheTanksSpot(PartyRole role) => role switch
+    {
+        MainTank => MainTankTetherLeft,
+        OffTank => OffTankTetherBehind,
+        RegenHealer => RegenHealerReturningPastTheDives,
+        ShieldHealer => ShieldHealerReturningOppositeTheDives,
+        _ when role == state.EarthShakerDps => DpsReturningOffThePuddle,
+        _ => DpsStackRight,
+    };
+
+    private static PartyRole SupportsLeftDpsRightEdgeSlot(PartyRole role) => role switch
+    {
+        RegenHealer => MainTank,
+        MainTank => RegenHealer,
+        OffTank => PhysRangedDps,
+        ShieldHealer => MeleeDpsA,
+        MeleeDpsA => OffTank,
+        MeleeDpsB => ShieldHealer,
+        PhysRangedDps => CasterDps,
+        _ => MeleeDpsB,
+    };
+
+    private PartyRole EdgeSlot(PartyRole role) => kr ? SupportsLeftDpsRightEdgeSlot(role) : !tuufless ? role : role switch
     {
         MeleeDpsA => PhysRangedDps,
         PhysRangedDps => MeleeDpsA,
@@ -148,8 +196,10 @@ public sealed class UcobP3QuickmarchAi(bool tuufless = false) : IScenarioAi<Ucob
         _ => DpsStackSouth,
     };
 
-    private static Vector2 FlareBreathSpot(PartyRole role) => role switch
+    private Vector2 FlareBreathSpot(PartyRole role) => role switch
     {
+        MainTank when kr => MainTankFacingFlareBreathLeft,
+        _ when kr => PartyAcrossFromFlareBreath,
         MainTank => MainTankFacingFlareBreath,
         OffTank => OffTankBehindBahamut,
         _ => PartyBehindBahamut,
