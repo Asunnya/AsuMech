@@ -13,10 +13,10 @@ public class UltimatePredationStateOverrides
     public bool? CenterDodge { get; set; }
 
     // Keys into Geometry's <Boss>Placements. A pin wins over CenterDodge's restrictions.
-    internal DirectionEnum? Garuda { get; set; }
-    internal DirectionEnum? Ultima { get; set; }
-    internal DirectionEnum? Ifrit { get; set; }
-    internal DirectionEnum? Titan { get; set; }
+    public DirectionEnum? Garuda { get; set; }
+    public DirectionEnum? Ultima { get; set; }
+    public DirectionEnum? Ifrit { get; set; }
+    public DirectionEnum? Titan { get; set; }
     internal bool? TitanOffsetRight { get; set; }
 
     // Index into Geometry.TitanBoulderPositions of the first bomb; the rest follow in order.

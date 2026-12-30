@@ -80,9 +80,6 @@ public class UltimatePredationState
 
     private (Placement Placement, DirectionEnum Intercardinal) GetPlacement(IDictionary<DirectionEnum, Placement> possiblePlacements, List<DirectionEnum>? ignoreDirections = null, DirectionEnum? pinned = null)
     {
-        if (pinned is { } direction)
-            return (possiblePlacements[direction], direction);
-
         IDictionary<DirectionEnum, Placement> dict;
 
         if (ignoreDirections == null)
@@ -95,8 +92,10 @@ public class UltimatePredationState
             ignoreDirections.ForEach(x => dict.Remove(x));
         }
 
-        var key = Rng.NextObj(dict.Keys.ToArray());
-        return (dict[key], key);
+        // Drawn even when pinned, so a pin leaves the seed's other rolls alone.
+        var rolled = Rng.NextObj(dict.Keys.ToArray());
+        var key = pinned ?? rolled;
+        return (possiblePlacements[key], key);
     }
 
     private Placement GetTitanPlacement(IDictionary<DirectionEnum, Placement> possiblePlacements, bool centerDodge, UltimatePredationStateOverrides overrides)

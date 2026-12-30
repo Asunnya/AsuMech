@@ -19,8 +19,20 @@
     {
       "key": {
         "cls": "UltimatePredationAi",
+        "time": 0.5,
+        "line": 43
+      },
+      "title": "Start in the middle",
+      "cue": "The Ultima Weapon is in the middle",
+      "rule": "Everyone waits in the middle. Any side can be the safe one, and the middle is close to all of them.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UltimatePredationAi",
         "time": 15,
-        "line": 51
+        "line": 44
       },
       "title": "Run to a safe cardinal",
       "cue": "Ultima, Garuda, Ifrit and Titan take their places",
@@ -32,7 +44,7 @@
       "key": {
         "cls": "UltimatePredationAi",
         "time": 19,
-        "line": 52
+        "line": 45
       },
       "title": "First dodge",
       "cue": "Wicked Wheel, Crimson Cyclone and Landslide",
@@ -43,8 +55,8 @@
     {
       "key": {
         "cls": "UltimatePredationAi",
-        "time": 21,
-        "line": 53
+        "time": 20.5,
+        "line": 46
       },
       "title": "Second dodge",
       "cue": "The first set hits",
@@ -56,7 +68,7 @@
       "key": {
         "cls": "UltimatePredationAi",
         "time": 26,
-        "line": 54
+        "line": 47
       },
       "title": "Party north, baiters south",
       "cue": "Ultima comes back to the centre",
@@ -79,7 +91,7 @@
       "key": {
         "cls": "UltimatePredationAi",
         "time": 37.5,
-        "line": 55
+        "line": 48
       },
       "title": "Baiters to the south edge",
       "cue": "Ifrit lands at the north",
@@ -91,7 +103,7 @@
       "key": {
         "cls": "UltimatePredationAi",
         "time": 39.25,
-        "line": 56
+        "line": 49
       },
       "title": "First Eruption: move out and up",
       "cue": "Eruption cast starts",
@@ -103,7 +115,7 @@
       "key": {
         "cls": "UltimatePredationAi",
         "time": 41.45,
-        "line": 57
+        "line": 50
       },
       "title": "Keep moving along the edge",
       "cue": "The next puddle appears under you",
@@ -115,7 +127,7 @@
       "key": {
         "cls": "UltimatePredationAi",
         "time": 43.25,
-        "line": 58
+        "line": 51
       },
       "title": "Last Eruption: north-west and north-east",
       "cue": "The next puddle appears under you",
@@ -127,7 +139,7 @@
       "key": {
         "cls": "UltimatePredationAi",
         "time": 45.35,
-        "line": 59
+        "line": 52
       },
       "title": "Baiters rejoin the party north",
       "cue": "The last Eruption drops",
@@ -139,7 +151,7 @@
       "key": {
         "cls": "UltimatePredationAi",
         "time": 54,
-        "line": 60
+        "line": 53
       },
       "title": "Move out to the north edge",
       "cue": "The Radiant Plumes on the edge go off",
@@ -151,7 +163,7 @@
       "key": {
         "cls": "UltimatePredationAi",
         "time": 55.75,
-        "line": 61
+        "line": 54
       },
       "title": "Sidestep Titan's Landslide",
       "cue": "Landslide lines from Titan in the south",
@@ -163,7 +175,7 @@
       "key": {
         "cls": "UltimatePredationAi",
         "time": 58,
-        "line": 62
+        "line": 55
       },
       "title": "Step back for the second Landslide",
       "cue": "The first Landslide hits",
@@ -175,7 +187,7 @@
       "key": {
         "cls": "UltimatePredationAi",
         "time": 60,
-        "line": 63
+        "line": 56
       },
       "title": "Split left and right of Ultima",
       "cue": "Titan starts his Tumults",
@@ -192,7 +204,7 @@
       "key": {
         "cls": "UltimatePredationAi",
         "time": 73.5,
-        "line": 64
+        "line": 57
       },
       "title": "Dodge Feather Rain inward",
       "cue": "Garuda's sisters jump away",
@@ -204,7 +216,7 @@
       "key": {
         "cls": "UltimatePredationAi",
         "time": 77,
-        "line": 65
+        "line": 58
       },
       "title": "Dodge Feather Rain outward",
       "cue": "Garuda jumps away",
@@ -231,9 +243,10 @@
       "CasterDps": "dps4"
     },
     "steps": {
+      "UltimatePredationAi@0.5": 3,
       "UltimatePredationAi@15": 5,
       "UltimatePredationAi@19": 6,
-      "UltimatePredationAi@21": 8,
+      "UltimatePredationAi@20.5": 8,
       "UltimatePredationAi@26": 10,
       "UltimatePredationAi@37.5": 10,
       "UltimatePredationAi@39.25": 11,
@@ -247,8 +260,14 @@
       "UltimatePredationAi@73.5": 21,
       "UltimatePredationAi@77": 22
     },
-    "exampleSeed": 6,
-    "residual": 8.3,
+    "example": {
+      "Garuda": "SW",
+      "Ultima": "NE",
+      "Ifrit": "NW",
+      "Titan": "E"
+    },
+    "exampleSeed": 1,
+    "residual": 7.9,
     "pages": [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23]
   },
   "draft": true

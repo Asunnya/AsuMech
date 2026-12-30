@@ -252,4 +252,12 @@ public class UltimatePredationScenarioTests
         Assert.That(lines, Has.Count.EqualTo(3));
         Assert.That(lines.Any(r => MathF.Abs(float.Ieee754Remainder(r - towardTheTank, MathF.Tau)) < 0.05f));
     }
+
+    // The game puts the player at the south edge, and any side can be the safe one.
+    [Test]
+    public void EveryoneWaitsInTheMiddleForTheSafeSide([Values(0, 1)] int strat, [Values(1, 6)] int seed)
+    {
+        var spots = BotSpots.At<UltimatePredationScenario>(seed, [14.9f], strat)[14.9f];
+        foreach (var (role, spot) in spots) Assert.That(spot.Length(), Is.LessThan(2.5f), role.ToString());
+    }
 }

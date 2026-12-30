@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Numerics;
-using System.Text;
 using AsuMech.Core.Game;
 using AsuMech.Core.Game.Ai;
 using AsuMech.Core.SimObjects;
@@ -20,18 +19,15 @@ public class UltimatePredationAi(bool lpdu = false) : IScenarioAi<UltimatePredat
     private UltimatePredationState state = null!;
 
     // Resolves this run's three safe-spot tie-breaks unconditionally, so LastState always has
-    // them ready to broadcast even when the host runs no bots itself. Idempotent: the three
-    // GetSafe* methods short-circuit once their Resolved* field is set, so calling this before
-    // a real bot's own Run never re-rolls.
+    // them ready to broadcast even when the host runs no bots itself. Idempotent, so calling this
+    // before a real bot's own Run never re-rolls.
     public void ResolveSafeSpots(UltimatePredationState state)
     {
         // Mirrors Run's own first line -- DeleteUnsafeFirstSet/DeleteUnsafeSecondSet read the
         // instance field (not a parameter), and this is called on a fresh, throwaway
         // UltimatePredationAi() instance whose field was never otherwise set.
         this.state = state;
-        var safeCardinal = GetSafeCardinal(state);
-        GetSafeForFirstSet(state, safeCardinal);
-        GetSafeForSecondSet(state, safeCardinal);
+        PickDodgeRoute();
     }
 
     public void Run(UltimatePredationState state, SimWorld world)
@@ -39,18 +35,15 @@ public class UltimatePredationAi(bool lpdu = false) : IScenarioAi<UltimatePredat
         this.state = state;
 
         var ai = new AiManager(world);
-        var safeCardinal = GetSafeCardinal(state);
+        PickDodgeRoute();
+        var safeCardinal = state.ResolvedSafeCardinal!.Value;
+        var safeFirstSet = state.ResolvedSafeFirstSet!.Value;
+        var safeSecondSet = state.ResolvedSafeSecondSet!.Value;
 
-#if DEBUG
-        Plugin.Log.Debug($"[UltimatePredationAi] safeCardinal = {safeCardinal.Position2}");
-#endif
-
-        var safeFirstSet = GetSafeForFirstSet(state, safeCardinal);
-        var safeSecondSet = GetSafeForSecondSet(state, safeCardinal);
-
+        ai.Move(0.5f, () => AiMove.All(Vector2.Zero), jitter: 1.5f);
         ai.Move(15f, () => AiMove.All(safeCardinal.Position2), jitter: 0.25f);
         ai.Move(19f, () => AiMove.All(safeFirstSet.Position2), jitter: 0.125f);
-        ai.Move(21f, () => AiMove.All(safeSecondSet.Position2), jitter: 0);
+        ai.Move(20.5f, () => AiMove.All(safeSecondSet.Position2), jitter: 0);
         ai.Move(26f, PostDodges, jitter: 0.25f);
         ai.Move(37.5f, EruptionBaits1, jitter: 0.25f);
         ai.Move(39.25f, EruptionBaits2, jitter: 0.25f);
@@ -67,10 +60,29 @@ public class UltimatePredationAi(bool lpdu = false) : IScenarioAi<UltimatePredat
 
     // Resolved once on the real run and cached on `state`; a peer's replayed Run reads the
     // cached value instead of rolling, landing on the same spot as the host's real bots.
-    private Placement GetSafeCardinal(UltimatePredationState state)
+    private void PickDodgeRoute()
     {
-        if (state.ResolvedSafeCardinal is { } resolved) return resolved;
+        if (state.ResolvedSafeCardinal is not null) return;
 
+        var routes = SafeCardinals().SelectMany(RoutesFrom).ToList();
+        if (routes.Count == 0) throw new Exception("[UltimatePredationAi.PickDodgeRoute] Was not able to find a safe position.");
+
+        var shortest = routes.Min(route => route.Run);
+        var chosen = state.Rng.NextObj(routes.Where(route => route.Run < shortest + SimilarRun).ToArray());
+        state.ResolvedSafeCardinal = chosen.Cardinal;
+        state.ResolvedSafeFirstSet = chosen.FirstSet;
+        state.ResolvedSafeSecondSet = chosen.SecondSet;
+    }
+
+    private const float SimilarRun = 1.5f;
+
+    private readonly record struct DodgeRoute(Placement Cardinal, Placement FirstSet, Placement SecondSet)
+    {
+        public float Run => Vector2.Distance(FirstSet.Position2, SecondSet.Position2);
+    }
+
+    private List<Placement> SafeCardinals()
+    {
         var cardinals = new List<SafePosition>
         {
             new(new(0, 0, -18), Geometry.LookAtCenterRotation[DirectionEnum.N]),
@@ -85,105 +97,35 @@ public class UltimatePredationAi(bool lpdu = false) : IScenarioAi<UltimatePredat
         var unsafeTitan = finder.InsideCircle(state.TitanPlacement.Position, 10); // Arbitrary value, just to be sure we're not next to Titan
 
         cardinals.RemoveAll(x => unsafeGaruda.Contains(x) || unsafeTitan.Contains(x));
-        var chosen = state.Rng.NextObj(cardinals.ToArray()).Placement();
-        state.ResolvedSafeCardinal = chosen;
-        return chosen;
+        return cardinals.Select(x => x.Placement()).ToList();
     }
 
-    private Placement GetSafeForFirstSet(UltimatePredationState state, Placement safeCardinal)
+    private IEnumerable<DodgeRoute> RoutesFrom(Placement cardinal)
     {
-        if (state.ResolvedSafeFirstSet is { } resolved) return resolved;
-
-        var left = GetSafeInSide(safeCardinal, 4, true, DeleteUnsafeFirstSet);
-        var right = GetSafeInSide(safeCardinal, 4, false, DeleteUnsafeFirstSet);
-
-        SafePosition position;
-
-        if (left != null && right != null)
-        {
-            position = state.Rng.NextBool() ? left : right;
-        }
-        else if (left != null && right == null)
-        {
-            position = left;
-        }
-        else if (left == null && right != null)
-        {
-            position = right;
-        }
-        else
-        {
-            throw new Exception("[UltimatePredationAi.GetSafeForFirstSet] Was not able to find a safe position.");
-        }
-
-        var chosen = position.Placement();
-        state.ResolvedSafeFirstSet = chosen;
-        return chosen;
+        foreach (var firstLeft in new[] { true, false })
+            foreach (var secondLeft in new[] { true, false })
+            {
+                var first = SafeSpotsToOneSide(cardinal, 4, firstLeft, DeleteUnsafeFirstSet);
+                var second = SafeSpotsToOneSide(cardinal, 6, secondLeft, DeleteUnsafeSecondSet);
+                if (first.Count == 0 || second.Count == 0) continue;
+                var crossing = firstLeft != secondLeft;
+                yield return new(cardinal, (crossing ? CloseToTheCardinalOffTheEdge(first) : InTheMiddle(first)).Placement(), InTheMiddle(second).Placement());
+            }
     }
 
-    private Placement GetSafeForSecondSet(UltimatePredationState state, Placement safeCardinal)
-    {
-        if (state.ResolvedSafeSecondSet is { } resolved) return resolved;
+    private static SafePosition CloseToTheCardinalOffTheEdge(List<SafePosition> spots) => spots[spots.Count > 2 ? 1 : spots.Count / 2];
 
-        var left = GetSafeInSide(safeCardinal, 6, true, DeleteUnsafeSecondSet);
-        var right = GetSafeInSide(safeCardinal, 6, false, DeleteUnsafeSecondSet);
+    private static SafePosition InTheMiddle(List<SafePosition> spots) => spots[spots.Count / 2];
 
-        SafePosition position;
-
-        if (left != null && right != null)
-        {
-            position = state.Rng.NextBool() ? left : right;
-        }
-        else if (left != null && right == null)
-        {
-            position = left;
-        }
-        else if (left == null && right != null)
-        {
-            position = right;
-        }
-        else
-        {
-            throw new Exception("[UltimatePredationAi.GetSafeForSecondSet] Was not able to find a safe position.");
-        }
-
-        var chosen = position.Placement();
-        state.ResolvedSafeSecondSet = chosen;
-        return chosen;
-    }
-
-    private SafePosition? GetSafeInSide(Placement placement, float finalOffset, bool negative, Action<List<SafePosition>> deleteUnsafe)
+    private static List<SafePosition> SafeSpotsToOneSide(Placement cardinal, float finalOffset, bool left, Action<List<SafePosition>> deleteUnsafe)
     {
         const int Steps = 10;
-        var stepDistance = finalOffset / Steps;
-
-        if (negative)
-        {
-            stepDistance *= -1;
-        }
-
-        var positions = Enumerable.Range(1, Steps + 1)
-            .Select(x => SafePosition.FromPlacement(placement.MoveRight(x * stepDistance)))
+        var stepDistance = finalOffset / Steps * (left ? -1 : 1);
+        var spots = Enumerable.Range(1, Steps + 1)
+            .Select(x => SafePosition.FromPlacement(cardinal.MoveRight(x * stepDistance)))
             .ToList();
-
-        deleteUnsafe(positions);
-
-        if (positions.Count == 0)
-        {
-            return null;
-        }
-
-        var index = int.Clamp(positions.Count / 2, 0, positions.Count - 1);
-
-#if DEBUG
-        var str = string.Join('\n', positions);
-
-        Plugin.Log.Debug($"[UltimatePredationAi.GetSafeInSide]\n" +
-            $"{str}\n" +
-            $"Chosen: {positions[index]} (Index {index})");
-#endif
-
-        return positions[index];
+        deleteUnsafe(spots);
+        return spots;
     }
 
     private void DeleteUnsafeFirstSet(List<SafePosition> list)
