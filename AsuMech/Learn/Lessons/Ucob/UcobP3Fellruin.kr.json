@@ -1,0 +1,125 @@
+{
+  "scenario": "UcobP3FellruinScenario",
+  "strat": "KR",
+  "sources": [
+    {
+      "label": "Korean video guide: Bahamut Prime",
+      "url": "https://www.youtube.com/watch?v=iHgO7e39Uqs"
+    }
+  ],
+  "steps": [
+    {
+      "key": {
+        "cls": "UcobP3FellruinAi",
+        "time": 0.3,
+        "line": 56
+      },
+      "title": "Stack in the middle",
+      "cue": "Bahamut Prime appears",
+      "rule": "Stack under Bahamut Prime.",
+      "tolerance": 1.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UcobP3FellruinAi",
+        "time": 11.410001,
+        "line": 57
+      },
+      "title": "Answer Nael's first move",
+      "cue": "Nael's quote",
+      "rule": "The first half of the quote picks the move. Lunar Dynamo: the party goes right under Nael, tanks a step toward the middle. Raven Dive: spread close around her, regen healer under her, shield healer behind, melee on her flanks, ranged at the back corners.",
+      "tolerance": 2.5,
+      "skip": false,
+      "roles": {
+        "MainTank": {
+          "rule": "Stand on Twintania's side of Nael, a step toward the middle."
+        },
+        "OffTank": {
+          "rule": "Stand on Bahamut Prime's side of Nael, a step toward the middle."
+        }
+      }
+    },
+    {
+      "key": {
+        "cls": "UcobP3FellruinAi",
+        "time": 17.47,
+        "line": 58
+      },
+      "title": "Answer Nael's second move",
+      "cue": "The first move goes off",
+      "rule": "Play the other half of the quote the same way.",
+      "tolerance": 2.5,
+      "skip": false,
+      "roles": {
+        "MainTank": {
+          "rule": "If Lunar Dynamo came first, leave at once for the Neurolink on Twintania's side."
+        },
+        "OffTank": {
+          "rule": "If Lunar Dynamo came first, leave at once for the Neurolink on Bahamut Prime's side."
+        }
+      }
+    },
+    {
+      "key": {
+        "cls": "UcobP3FellruinAi",
+        "time": 20.63,
+        "line": 59
+      },
+      "title": "Into the Neurolinks",
+      "cue": "Aetheric Profusion cast starts",
+      "rule": "Aetheric Profusion kills anyone outside a Neurolink. The party takes the one nearest Nael.",
+      "tolerance": 2,
+      "skip": false,
+      "roles": {
+        "MainTank": {
+          "rule": "Take the Neurolink nearest Twintania."
+        },
+        "OffTank": {
+          "rule": "Take the Neurolink nearest Bahamut Prime."
+        }
+      }
+    },
+    {
+      "key": {
+        "cls": "UcobP3FellruinAi",
+        "time": 24.429998,
+        "line": 60
+      },
+      "title": "Spread for Meteor Stream",
+      "cue": "Aetheric Profusion goes off",
+      "rule": "Spread around the Neurolink you stood in: regen healer stays, shield healer steps to the middle, melee to the sides, ranged to the outer corners.",
+      "tolerance": 2,
+      "skip": false,
+      "roles": {
+        "MainTank": {
+          "rule": "Stay in your Neurolink."
+        },
+        "OffTank": {
+          "rule": "Stay in your Neurolink."
+        }
+      }
+    },
+    {
+      "key": {
+        "cls": "UcobP3FellruinAi",
+        "time": 27.8,
+        "line": 61
+      },
+      "title": "Back to the middle",
+      "cue": "Meteor Stream lands",
+      "rule": "Stack in the middle for Gigaflare.",
+      "tolerance": 2,
+      "skip": false,
+      "roles": {
+        "MainTank": {
+          "rule": "Go to Bahamut Prime with the off tank for Flatten."
+        },
+        "OffTank": {
+          "rule": "Go to Bahamut Prime with the main tank for Flatten."
+        }
+      }
+    }
+  ],
+  "draft": true
+}

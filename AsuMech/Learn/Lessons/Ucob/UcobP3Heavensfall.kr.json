@@ -1,0 +1,119 @@
+{
+  "scenario": "UcobP3HeavensfallScenario",
+  "strat": "KR",
+  "sources": [
+    {
+      "label": "Korean video guide: Bahamut Prime",
+      "url": "https://www.youtube.com/watch?v=iHgO7e39Uqs"
+    }
+  ],
+  "steps": [
+    {
+      "key": {
+        "cls": "UcobP3HeavensfallAi",
+        "time": 0.3,
+        "line": 52
+      },
+      "title": "Stack in the middle",
+      "cue": "Bahamut Prime appears",
+      "rule": "Stack under Bahamut Prime.",
+      "tolerance": 1.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UcobP3HeavensfallAi",
+        "time": 12.45,
+        "line": 53
+      },
+      "title": "Spread for the dives",
+      "cue": "The three bosses land at the edge",
+      "rule": "With Nael as north: main tank and first melee under Nael, shield healer and caster opposite her. The others flank the middle one of the three bosses: off tank and regen healer to its counter-clockwise side, second melee and physical ranged to its clockwise side. Stay out of the dive lines.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UcobP3HeavensfallAi",
+        "time": 17.42,
+        "line": 54
+      },
+      "title": "Bait the puddles inside the Twisters",
+      "cue": "The dives land and the Twisters drop",
+      "rule": "Step in at once, off your Twister, on the same bearing.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UcobP3HeavensfallAi",
+        "time": 19.4,
+        "line": 55
+      },
+      "title": "Step inside the puddles",
+      "cue": "Megaflare puddles appear under four players",
+      "rule": "Move in close to the middle, clear of the puddles and the Twisters, on the bearing of your tower.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UcobP3HeavensfallAi",
+        "time": 22.4,
+        "line": 56
+      },
+      "title": "Line up with your tower",
+      "cue": "The puddles go off and the towers are up",
+      "rule": "Count from Nael's tower. Clockwise, starting with the one under her: first melee, second melee, physical ranged, caster. Counter-clockwise, starting with the next one: main tank, off tank, regen healer, shield healer. Stand between the middle and your tower so Heavensfall knocks you into it.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UcobP3HeavensfallAi",
+        "time": 23,
+        "line": 57
+      },
+      "title": "After Megaflare resolves",
+      "tolerance": 2.5,
+      "skip": true
+    },
+    {
+      "key": {
+        "cls": "UcobP3HeavensfallAi",
+        "time": 26.42,
+        "line": 58
+      },
+      "title": "Dodge the first slices",
+      "cue": "The towers go off",
+      "rule": "Come in and stand beside the first Thermionic Burst slice, where the second one hits.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UcobP3HeavensfallAi",
+        "time": 31.01,
+        "line": 59
+      },
+      "title": "Into the slice that went off",
+      "cue": "The first Thermionic Burst goes off",
+      "rule": "Step into the slice that has just gone off and stay there. Keep Hypernova puddles away from the others.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UcobP3HeavensfallAi",
+        "time": 36.23,
+        "line": 60
+      },
+      "title": "Back to the middle",
+      "cue": "The last Thermionic Burst goes off",
+      "rule": "Stack in the middle for the Fireball and Gigaflare.",
+      "tolerance": 1.5,
+      "skip": false
+    }
+  ],
+  "draft": true
+}

@@ -1,0 +1,96 @@
+{
+  "scenario": "UcobP3TenstrikeScenario",
+  "strat": "KR",
+  "sources": [
+    {
+      "label": "Korean video guide: Bahamut Prime",
+      "url": "https://www.youtube.com/watch?v=iHgO7e39Uqs"
+    }
+  ],
+  "steps": [
+    {
+      "key": {
+        "cls": "UcobP3TenstrikeAi",
+        "time": 0.5,
+        "line": 72
+      },
+      "title": "Form the V",
+      "cue": "Bahamut Prime appears",
+      "rule": "Line up in a V that opens north. From the top, the west side is caster, shield healer, second melee, off tank; the east side is physical ranged, regen healer, first melee, main tank.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UcobP3TenstrikeAi",
+        "time": 13.34,
+        "line": 73
+      },
+      "title": "First Hatches",
+      "cue": "Hatch markers on three players",
+      "rule": "Each side settles its own. One marked player on a side takes that side's top Neurolink: marker 1 in the west, marker 2 in the east. With two on a side the upper one takes the top and the lower one the south. With three, the middle one crosses to the other side's top. Everyone unmarked waits at the edge of their side, off the paths.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UcobP3TenstrikeAi",
+        "time": 19.8,
+        "line": 74
+      },
+      "title": "Second Hatches: unmarked players cover",
+      "cue": "The first Hatches hit",
+      "rule": "Hatch targets run straight out to the wall. Unmarked players step into the Neurolinks and take the second Hatches: the top one left on each side takes its own top Neurolink, and the bottom one of a side with none or two marked takes the south.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UcobP3TenstrikeAi",
+        "time": 25.28,
+        "line": 75
+      },
+      "title": "First Earth Shakers go north",
+      "cue": "Earth Shaker markers on four players",
+      "rule": "The four marked players fan out over the north half, at nine, eleven, one and three o'clock. The other four wait on marker 4.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UcobP3TenstrikeAi",
+        "from": 25.68,
+        "to": 34.53001,
+        "line": 146
+      },
+      "title": "After a marker lands on you",
+      "tolerance": 2.5,
+      "skip": true
+    },
+    {
+      "key": {
+        "cls": "UcobP3TenstrikeAi",
+        "time": 30.5,
+        "line": 78
+      },
+      "title": "Second Earth Shakers go south",
+      "cue": "The first Earth Shakers go off",
+      "rule": "The other four fan out over the south half, at nine, seven, five and three o'clock. The first four wait between markers 1 and 2, off the puddles.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UcobP3TenstrikeAi",
+        "time": 35.54,
+        "line": 80
+      },
+      "title": "Back to the middle",
+      "cue": "The second Earth Shakers go off",
+      "rule": "Stack in the middle.",
+      "tolerance": 1.5,
+      "skip": false
+    }
+  ],
+  "draft": true
+}

@@ -1,0 +1,146 @@
+{
+  "scenario": "UcobP3GrandOctetScenario",
+  "strat": "KR",
+  "sources": [
+    {
+      "label": "Korean video guide: Bahamut Prime",
+      "url": "https://www.youtube.com/watch?v=iHgO7e39Uqs"
+    }
+  ],
+  "steps": [
+    {
+      "key": {
+        "cls": "UcobP3GrandOctetAi",
+        "time": 0.5,
+        "line": 61
+      },
+      "title": "Stack in the middle",
+      "cue": "Bahamut Prime appears",
+      "rule": "Stack in the middle and find Bahamut Prime, Nael and Twintania at the edge.",
+      "tolerance": 1.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UcobP3GrandOctetAi",
+        "time": 17.3,
+        "line": 62
+      },
+      "title": "Out to the start of the run",
+      "cue": "The first dive marker",
+      "rule": "Everyone goes to the edge opposite Bahamut Prime. If Nael is there, start one dragon further along.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UcobP3GrandOctetAi",
+        "from": 23.4,
+        "to": 35.88001,
+        "line": 66
+      },
+      "title": "Run round the edge together",
+      "cue": "A dive marker on a player",
+      "rule": "Run as one group along the edge, one dragon per dive: counter-clockwise if Bahamut Prime is on a cardinal, clockwise if he is on an intercardinal.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UcobP3GrandOctetAi",
+        "time": 36.35,
+        "line": 68
+      },
+      "title": "Back to the middle",
+      "cue": "Bahamut Prime's Megaflare Dive cast starts",
+      "rule": "Run in to the middle together.",
+      "tolerance": 1.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UcobP3GrandOctetAi",
+        "time": 38.4,
+        "line": 69
+      },
+      "title": "Twintania's target baits her",
+      "cue": "Twintania's marker on you",
+      "rule": "Go to the edge, just to the left of Twintania, and wait there for the bait. Everyone else stays in the middle.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UcobP3GrandOctetAi",
+        "time": 41.3,
+        "line": 72
+      },
+      "title": "Stack to the right of Twintania",
+      "cue": "A stack marker on you",
+      "rule": "The four marked players stack to the right of Twintania, a third of the way out.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UcobP3GrandOctetAi",
+        "time": 41.3,
+        "line": 71
+      },
+      "title": "Soakers to their towers",
+      "cue": "Tower circles appear",
+      "rule": "The four without a stack marker take one tower each: the towers farthest from Twintania go first in party order, and her target gets the nearest one.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UcobP3GrandOctetAi",
+        "time": 43.35,
+        "line": 73
+      },
+      "title": "Bait leaves",
+      "cue": "Twintania locks on",
+      "rule": "Twintania's target runs in to the tower or the stack that is theirs.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UcobP3GrandOctetAi",
+        "time": 46.45,
+        "line": 74
+      },
+      "title": "Stack opens up",
+      "cue": "The stack goes off",
+      "rule": "Spread a few steps so the Twisters don't drop on top of each other.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UcobP3GrandOctetAi",
+        "time": 47.72,
+        "line": 75
+      },
+      "title": "Step off your Twister",
+      "cue": "Twisting Dive lands and the Twisters drop",
+      "rule": "Step off the spot where you stood, away from the other Twisters.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UcobP3GrandOctetAi",
+        "time": 48.12,
+        "line": 76
+      },
+      "title": "Tower soakers step off too",
+      "cue": "The towers go off",
+      "rule": "Leave your tower once it has gone off, away from the Twisters.",
+      "tolerance": 2.5,
+      "skip": false
+    }
+  ],
+  "draft": true
+}

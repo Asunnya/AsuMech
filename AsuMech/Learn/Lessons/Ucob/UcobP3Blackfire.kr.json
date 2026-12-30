@@ -1,0 +1,114 @@
+{
+  "scenario": "UcobP3BlackfireScenario",
+  "strat": "KR",
+  "sources": [
+    {
+      "label": "Korean video guide: Bahamut Prime",
+      "url": "https://www.youtube.com/watch?v=iHgO7e39Uqs"
+    }
+  ],
+  "steps": [
+    {
+      "key": {
+        "cls": "UcobP3BlackfireAi",
+        "time": 0.3,
+        "line": 58
+      },
+      "title": "Stack under Bahamut Prime",
+      "cue": "Bahamut Prime appears",
+      "rule": "Stack in the middle.",
+      "tolerance": 1.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UcobP3BlackfireAi",
+        "time": 13.02,
+        "line": 59
+      },
+      "title": "Lead the Liquid Hells toward Nael",
+      "cue": "The Liquid Hell marker",
+      "rule": "The whole party moves toward Nael together and the Liquid Hell target leads, closest to the edge.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UcobP3BlackfireAi",
+        "time": 15.35,
+        "line": 60
+      },
+      "title": "Split along the rim",
+      "cue": "The fourth Liquid Hell drops",
+      "rule": "Facing Nael from the middle, supports turn along the rim to one side and damage dealers to the other: supports counter-clockwise of her, damage dealers clockwise. The Liquid Hell target stays in front of her for the last drops.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UcobP3BlackfireAi",
+        "time": 16.5,
+        "line": 61
+      },
+      "title": "Liquid Hell target leaves",
+      "cue": "The fifth Liquid Hell drops",
+      "rule": "The Liquid Hell target joins their own side of the rim.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UcobP3BlackfireAi",
+        "time": 19.15,
+        "line": 64
+      },
+      "title": "Towers, or off to the stack",
+      "cue": "Tower circles and stack markers appear",
+      "rule": "If you have the stack marker, go round your side toward the spot opposite Nael. Without one you soak: of the two on your side, the earlier in party order takes the tower near Nael, the other the far one. Wait beside the tower so a Hypernova puddle doesn't land in it.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UcobP3BlackfireAi",
+        "time": 22,
+        "line": 65
+      },
+      "title": "Stack opposite Nael",
+      "cue": "The first Hypernova lands",
+      "rule": "The four marked players stack opposite Nael. Tower soakers stay beside their tower.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UcobP3BlackfireAi",
+        "time": 23.53,
+        "line": 66
+      },
+      "title": "Into the towers",
+      "cue": "The second Hypernova lands",
+      "rule": "Tower soakers step into their tower. The stack holds its place opposite Nael.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UcobP3BlackfireAi",
+        "time": 25.9,
+        "line": 73
+      },
+      "title": "Regroup for Gigaflare",
+      "cue": "The towers go off",
+      "rule": "Regroup near the middle, on the side opposite Nael, for Gigaflare.",
+      "tolerance": 2.5,
+      "skip": false,
+      "roles": {
+        "MainTank": {
+          "rule": "Pick up Bahamut Prime on Nael's side."
+        }
+      }
+    }
+  ],
+  "draft": true
+}

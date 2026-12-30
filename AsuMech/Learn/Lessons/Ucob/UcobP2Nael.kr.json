@@ -1,0 +1,139 @@
+{
+  "scenario": "UcobP2NaelScenario",
+  "strat": "KR",
+  "sources": [
+    {
+      "label": "Korean video guide: Nael",
+      "url": "https://www.youtube.com/watch?v=BemUn_z89Kw"
+    },
+    {
+      "label": "Korean video guide: Nael divebombs",
+      "url": "https://www.youtube.com/watch?v=sr6bFcgjWnE"
+    }
+  ],
+  "steps": [
+    {
+      "key": {
+        "cls": "UcobP2NaelAi",
+        "from": 0.3,
+        "to": 128.31001,
+        "line": 145
+      },
+      "title": "Nael in the middle, party south, answer her quote",
+      "cue": "Nael's quote",
+      "rule": "Nael is held in the middle facing south and the party stacks south of her and moves as one. Two moves follow each quote: under her for Lunar Dynamo, out for Iron Chariot, together for Thermionic Beam, apart for Raven Dive. The two Thunderstruck players stand behind her, left and right: the first of regen healer, shield healer, main tank, off tank, caster, physical ranged, second melee, first melee goes left.",
+      "tolerance": 1.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UcobP2NaelAi",
+        "time": 20,
+        "line": 81
+      },
+      "title": "After the opening Dalamud Dive",
+      "cue": "Dalamud Dive lands on the off tank",
+      "rule": "The off tank takes the opening dive and the claws alone under an invulnerability. Everyone else gathers south of Nael.",
+      "tolerance": 1.5,
+      "skip": false,
+      "roles": {
+        "OffTank": {
+          "rule": "Use your invulnerability just before the dive and keep her until the main tank provokes at Bahamut's Favor."
+        }
+      }
+    },
+    {
+      "key": {
+        "cls": "UcobP2NaelAi",
+        "from": 21.45,
+        "to": 93.45,
+        "line": 148
+      },
+      "title": "Go with Nael",
+      "cue": "Nael moves",
+      "rule": "Stay in the same place relative to Nael as she is brought to the middle.",
+      "tolerance": 2,
+      "skip": false,
+      "roles": {
+        "MainTank": {
+          "rule": "Provoke at Bahamut's Favor and hold her in the middle, facing south."
+        }
+      }
+    },
+    {
+      "key": {
+        "cls": "UcobP2NaelAi",
+        "from": 48.27,
+        "to": 121.32,
+        "line": 137
+      },
+      "title": "Rotate clockwise off the wing puddles",
+      "cue": "Wings of Salvation drops under a player",
+      "rule": "After each puddle the whole stack turns a quarter clockwise around Nael. Players with Doom step into the white circles in order: the shortest timer takes the first one.",
+      "tolerance": 1.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UcobP2NaelAi",
+        "from": 50.96606,
+        "to": 124.96221,
+        "line": 189
+      },
+      "title": "Step off the wing puddle",
+      "cue": "Wings of Salvation cast starts",
+      "rule": "If you stand apart from the stack and the puddle is on you or in your way, step clockwise out of it.",
+      "tolerance": 1.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UcobP2NaelAi",
+        "time": 57.8,
+        "line": 129
+      },
+      "title": "Back to the south, second fire goes out",
+      "cue": "The first rotation ends",
+      "rule": "The stack returns south of Nael. The player tethered by the second fire walks away and takes that Fireball alone; the other three are shared by the stack.",
+      "tolerance": 1.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UcobP2NaelAi",
+        "time": 75.91,
+        "line": 128
+      },
+      "title": "Start the second rotation",
+      "cue": "The next Wings of Salvation set begins",
+      "rule": "The stack settles south of Nael again and turns a quarter clockwise with each puddle.",
+      "tolerance": 1.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UcobP2NaelAi",
+        "time": 106.22,
+        "line": 119
+      },
+      "title": "Regroup after Raven Dive",
+      "cue": "Nael dives onto the Raven Dive target",
+      "rule": "For Raven Dive the spread turns with Nael's head: main tank in front, off tank behind, melee on her flanks, healers wide in front, ranged wide behind. Once she lands, regroup on the line from her new spot back to where she was: right under her for Lunar Dynamo, out for Iron Chariot.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UcobP2NaelAi",
+        "time": 112.67,
+        "line": 127
+      },
+      "title": "Last clockwise rotation",
+      "cue": "The fourth Fireball goes off",
+      "rule": "The stack settles on the side of Nael closest to where it already stands and keeps turning clockwise from there. In the divebombs, bait between the two dragons of a dive when there is a gap, and right beside them when they are adjacent or alone; with the first three adjacent, the first bait goes counter-clockwise of them and the second clockwise.",
+      "tolerance": 2.5,
+      "skip": false
+    }
+  ],
+  "draft": true
+}
