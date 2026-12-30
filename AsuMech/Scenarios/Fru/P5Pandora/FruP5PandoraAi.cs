@@ -30,6 +30,8 @@ public sealed class FruP5PandoraAi : IScenarioAi<FruP5PandoraState>
 
     public static FruP5PandoraAi EuLpdu() => new("EU · LPDU", "EU", () => new ParadiseRegained(ParadiseRegained.Layout.Lpdu).Run);
 
+    public static FruP5PandoraAi Kr() => new("KR · 09STOP", "KR", () => new ParadiseRegained(ParadiseRegained.Layout.HitboxLine).Run);
+
     public void Run(FruP5PandoraState state, SimWorld world)
     {
         foreach (var blade in state.FulgentBlade)
@@ -63,6 +65,13 @@ public sealed class FruP5PandoraAi : IScenarioAi<FruP5PandoraState>
         world.Events.Add(state.WingCleaveAt(0) - 0.5f, () => BotTankPresses(world, invulning, ShortCooldownForACoTankOf, onTank: covered));
     }
 
+    private static void TanksMitigateTheFirstPassAndInvulnTheSecond(ParadiseRegainedRolls state, SimWorld world)
+    {
+        Func<byte, uint> biggest = state.CastAt >= ParadiseRegainedRolls.CastAtOf(1) ? InvulnOf : LongCooldownOf;
+        foreach (var tank in new[] { PartyRole.MainTank, PartyRole.OffTank })
+            world.Events.Add(state.WingCleaveAt(0) - 1.5f, () => BotTankPresses(world, tank, biggest, onTank: null));
+    }
+
     private static void BotTankPresses(SimWorld world, PartyRole role, Func<byte, uint> actionOfJob, PartyRole? onTank)
     {
         if (world.Party.Get(role) is not { } tank || !tank.IsAlive() || !world.Party.IsBotDriven(tank)) return;
@@ -78,10 +87,12 @@ public sealed class FruP5PandoraAi : IScenarioAi<FruP5PandoraState>
 
     private static bool IsTank(PartyRole role) => role is PartyRole.MainTank or PartyRole.OffTank;
 
-    private static Vector3 WaitByTheFirstTower(PartyRole role) => role switch
+    private static Vector3 WaitByTheFirstTower(PartyRole role) => WaitByTheFirstTower(role, BesideTheFirstTower);
+
+    private static Vector3 WaitByTheFirstTower(PartyRole role, Func<PartyRole, Vector3> besideTheTower) => role switch
     {
         PartyRole.RegenHealer or PartyRole.ShieldHealer => new(((int)role - 3.5f) * 0.35f, 0f, 7f),
-        _ => BesideTheFirstTower(role),
+        _ => besideTheTower(role),
     };
 
     private static Vector3 BesideTheFirstTower(PartyRole role) => role switch
@@ -98,6 +109,15 @@ public sealed class FruP5PandoraAi : IScenarioAi<FruP5PandoraState>
         JobId.Warrior => 43,
         JobId.DarkKnight => 3638,
         JobId.Gunbreaker => 16152,
+        _ => 0,
+    };
+
+    private static uint LongCooldownOf(byte job) => (JobId)job switch
+    {
+        JobId.Paladin => 36920,
+        JobId.Warrior => 36923,
+        JobId.DarkKnight => 36927,
+        JobId.Gunbreaker => 36935,
         _ => 0,
     };
 
@@ -164,14 +184,14 @@ public sealed class FruP5PandoraAi : IScenarioAi<FruP5PandoraState>
         {
             state = stateParam;
             var ai = new AiManager(world);
-            ai.Move(state.CastAt + 0.7f, () => ByRole(role => IsTank(role) ? null : state.Rotate(WaitByTheFirstTower(role))), jitter: 0f, arrivalTime: state.CastAt + 7f);
+            ai.Move(state.CastAt + 0.7f, () => ByRole(role => IsTank(role) ? null : state.Rotate(WaitByTheFirstTower(role, layout.BesideTheFirstTower))), jitter: 0f, arrivalTime: state.CastAt + 7f);
             ai.Move(state.CastAt + 0.7f, () => ByRole(role => IsTank(role) ? state.Rotate(UnderPandoraOnTheFirstTowersSide) : null), arrivalTime: state.CastAt + 7f);
             ai.Move(state.CastAt + 8.7f, () => ByRole(role => IsTank(role) ? null : state.Rotate(FirstWingSpot(role))), jitter: 0f, arrivalTime: state.TowerHitAt(0));
             ai.Move(state.CastAt + 8.7f, () => ByRole(role => IsTank(role) ? state.Rotate(FirstWingSpot(role)) : null), jitter: 0f, arrivalTime: state.TowerHitAt(0) - TanksSetUpBeforeTheFirstWing);
             ai.Move(state.CastAt + 15.45f, () => ByRole(role => IsTank(role) ? null : state.Rotate(SecondWingSpot(role))), jitter: 0f, arrivalTime: state.TowerHitAt(1));
             ai.Move(state.CastAt + 15.45f, () => ByRole(role => IsTank(role) ? state.Rotate(SecondWingSpot(role)) : null), jitter: 0f, arrivalTime: state.TowerHitAt(1) - TanksSetUpBeforeTheSecondWing);
             TanksSwapForTheSecondWing(state, world);
-            TanksTakeTurnsOnTheInvuln(state, world);
+            layout.TankCooldowns(state, world);
             PolarizingStrikes.Run(state, ai);
         }
 
@@ -181,12 +201,12 @@ public sealed class FruP5PandoraAi : IScenarioAi<FruP5PandoraState>
             PartyRole.OffTank => state.DarkFirst ? new(0f, 0f, 1f) : new(10f, 0f, 10f),
             PartyRole.RegenHealer => new(-0.65f, 0f, layout.FirstTowerHealerDepth(state.DarkFirst)),
             PartyRole.ShieldHealer => new(0.65f, 0f, layout.FirstTowerHealerDepth(state.DarkFirst)),
-            _ => BesideTheFirstTower(role),
+            _ => layout.BesideTheFirstTower(role),
         };
 
         private Vector3 SecondWingSpot(PartyRole role) => role switch
         {
-            PartyRole.MainTank => new(0f, 0f, state.DarkFirst ? -14f : -1f),
+            PartyRole.MainTank => new(0f, 0f, state.DarkFirst ? layout.MainTankBaitsTheSecondWingAt : -1f),
             PartyRole.OffTank => new(state.DarkFirst ? -6.0622f : 6.0622f, 0f, 3.5f),
             PartyRole.RegenHealer => new(-0.65f, 0f, -7.5f),
             PartyRole.ShieldHealer => new(0.65f, 0f, -7.5f),
@@ -204,6 +224,10 @@ public sealed class FruP5PandoraAi : IScenarioAi<FruP5PandoraState>
             Vector3 SecondTowerMelee,
             Vector3 SecondTowerRanged)
         {
+            public Func<PartyRole, Vector3> BesideTheFirstTower { get; init; } = FruP5PandoraAi.BesideTheFirstTower;
+            public float MainTankBaitsTheSecondWingAt { get; init; } = -14f;
+            public Action<ParadiseRegainedRolls, SimWorld> TankCooldowns { get; init; } = TanksTakeTurnsOnTheInvuln;
+
             public static readonly Layout Na = new(
                 FirstTowerHealerDepthLightFirst: 7f,
                 FirstTowerHealerDepthDarkFirst: 7f,
@@ -215,6 +239,23 @@ public sealed class FruP5PandoraAi : IScenarioAi<FruP5PandoraState>
                 FirstTowerHealerDepthDarkFirst: 8.5f,
                 SecondTowerMelee: new(5.16f, 0f, -5.5f),
                 SecondTowerRanged: new(5.66f, 0f, -5.8f));
+
+            public static readonly Layout HitboxLine = new(
+                FirstTowerHealerDepthLightFirst: 7f,
+                FirstTowerHealerDepthDarkFirst: 7f,
+                SecondTowerMelee: new(4.7f, 0f, -5.6f),
+                SecondTowerRanged: new(4.9f, 0f, -5.8f))
+            {
+                BesideTheFirstTower = role => role switch
+                {
+                    PartyRole.MeleeDpsA => new(-5.2f, 0f, 5.2f),
+                    PartyRole.PhysRangedDps => new(-4.2f, 0f, 6.2f),
+                    PartyRole.MeleeDpsB => new(5.2f, 0f, 5.2f),
+                    _ => new(4.2f, 0f, 6.2f),
+                },
+                MainTankBaitsTheSecondWingAt = -16f,
+                TankCooldowns = TanksMitigateTheFirstPassAndInvulnTheSecond,
+            };
 
             public float FirstTowerHealerDepth(bool darkFirst) => darkFirst ? FirstTowerHealerDepthDarkFirst : FirstTowerHealerDepthLightFirst;
         }

@@ -13,6 +13,7 @@ internal static class FruP2Tab
     public const int Na = 0;
     public const int JpMana = 1;
     public const int EuLpdu = 2;
+    public const int Kr = 3;
 
     public static FruP2UsurperOfFrostStateOverrides TabQuadrupleSlap(object overrides) => Pick(overrides, P2Practice.QuadrupleSlap);
     public static FruP2UsurperOfFrostStateOverrides TabDiamondDust(object overrides) => Pick(overrides, P2Practice.DiamondDust);

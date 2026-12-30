@@ -28,7 +28,7 @@ public sealed class FruP5PandoraScenario : ISectionedScenario, IMultiplayerRepla
     public bool SupportsSolo => settingsWindow.Overrides.Practice
         is FruP5Practice.FulgentBlade or FruP5Practice.FulgentBlade2 or FruP5Practice.FulgentBlade3 or FruP5Practice.ParadiseLost;
 
-    public IReadOnlyList<IScenarioAi> AiStrats { get; } = [FruP5PandoraAi.Na(), FruP5PandoraAi.JpMana(), FruP5PandoraAi.EuLpdu()];
+    public IReadOnlyList<IScenarioAi> AiStrats { get; } = [FruP5PandoraAi.Na(), FruP5PandoraAi.JpMana(), FruP5PandoraAi.EuLpdu(), FruP5PandoraAi.Kr()];
 
     public void DrawSettings() => settingsWindow.Draw();
     public object SettingsOverrides => settingsWindow.Overrides;

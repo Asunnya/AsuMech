@@ -27,7 +27,7 @@ public sealed class FruP3OracleOfDarknessScenario : ISectionedScenario, IMultipl
     public bool MirrorsHostStatuses => true;
 
     public IReadOnlyList<IScenarioAi> AiStrats { get; } =
-        [FruP3OracleOfDarknessAi.Na(), FruP3OracleOfDarknessAi.JpMana(), FruP3OracleOfDarknessAi.EuLpdu()];
+        [FruP3OracleOfDarknessAi.Na(), FruP3OracleOfDarknessAi.JpMana(), FruP3OracleOfDarknessAi.EuLpdu(), FruP3OracleOfDarknessAi.Kr()];
 
     public void DrawSettings() => settingsWindow.Draw();
     public bool HasPerPlayerSettings => true;

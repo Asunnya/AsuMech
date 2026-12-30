@@ -18,8 +18,8 @@ public class FruP3ApocalypseLpduAiTests
         .index;
 
     [Test]
-    public void LpduIsTheLastStrat()
-        => Assert.That(Lpdu, Is.EqualTo(new FruP3OracleOfDarknessScenario().AiStrats.Count - 1));
+    public void LpduKeepsItsPlace()
+        => Assert.That(Lpdu, Is.EqualTo(EuLpdu));
 
     [Test]
     public void TheMainTankCrossesTheCenterThenBaitsOnTheFarSpoke()

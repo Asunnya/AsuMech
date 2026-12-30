@@ -14,6 +14,7 @@ internal static class FruP4Tab
     public const int JpMana = 2;
     public const int EuLpdu = 3;
     public const int EuLpduPlayerTakesSomberDance = 4;
+    public const int Kr = 5;
 
     public static FruP4UsurperAndOracleStateOverrides TabMaterialization(object overrides) => Pick(overrides, FruP4Practice.Materialization);
     public static FruP4UsurperAndOracleStateOverrides TabDarklitDragonsong(object overrides) => Pick(overrides, FruP4Practice.DarklitDragonsong);

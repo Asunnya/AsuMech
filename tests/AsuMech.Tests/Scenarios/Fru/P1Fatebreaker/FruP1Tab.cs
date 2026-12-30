@@ -10,6 +10,7 @@ internal static class FruP1Tab
 
     public const int Na = 0;
     public const int EuLpdu = 1;
+    public const int Kr = 2;
 
     public static FruP1FatebreakerStateOverrides TabUtopianSky(object overrides) => Pick(overrides, P1Practice.UtopianSky);
     public static FruP1FatebreakerStateOverrides TabTurnOfTheHeavens(object overrides) => Pick(overrides, P1Practice.TurnOfTheHeavens);

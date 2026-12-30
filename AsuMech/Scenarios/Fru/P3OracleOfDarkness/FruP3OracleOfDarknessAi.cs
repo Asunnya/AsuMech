@@ -38,6 +38,9 @@ public sealed class FruP3OracleOfDarknessAi : IScenarioAi<FruP3OracleOfDarknessS
     public static FruP3OracleOfDarknessAi EuLpdu() => new("EU · LPDU", "EU",
         new UltimateRelativity(UltimateRelativity.Layout.Lpdu).Run, new ApocalypseBoxes(ApocalypseBoxes.Layout.Lpdu).Run);
 
+    public static FruP3OracleOfDarknessAi Kr() => new("KR · 09STOP", "KR",
+        new UltimateRelativity(UltimateRelativity.Layout.SingleYellowNorth).Run, new ApocalypseBoxes(ApocalypseBoxes.Layout.MeleeAlwaysInFront).Run);
+
     public void Run(FruP3OracleOfDarknessState state, SimWorld world)
     {
         if (state.UltimateRelativity is { } relativityRolls) ultimateRelativity(relativityRolls, world);
@@ -101,8 +104,8 @@ public sealed class FruP3OracleOfDarknessAi : IScenarioAi<FruP3OracleOfDarknessS
             {
                 RelativityDebuff.ShortDps => IsWestOfPair(role, priority.ShortDpsWestFirst) ? 5 : 3,
                 RelativityDebuff.ShortSupport => 0,
-                RelativityDebuff.MediumDps => 2,
-                RelativityDebuff.MediumSupport => 6,
+                RelativityDebuff.MediumDps => priority.MediumDpsClock,
+                RelativityDebuff.MediumSupport => (priority.MediumDpsClock + 4) % 8,
                 RelativityDebuff.LongSupport => IsWestOfPair(role, priority.LongSupportWestFirst) ? 7 : 1,
                 _ => 4,
             };
@@ -137,6 +140,8 @@ public sealed class FruP3OracleOfDarknessAi : IScenarioAi<FruP3OracleOfDarknessS
 
         public sealed record Layout(PartyRole[] ShortDpsWestFirst, PartyRole[] LongSupportWestFirst)
         {
+            public int MediumDpsClock { get; init; } = 2;
+
             public static readonly Layout Na = new(
                 [PartyRole.CasterDps, PartyRole.PhysRangedDps, PartyRole.MeleeDpsA, PartyRole.MeleeDpsB],
                 [PartyRole.ShieldHealer, PartyRole.RegenHealer, PartyRole.MainTank, PartyRole.OffTank]);
@@ -144,6 +149,10 @@ public sealed class FruP3OracleOfDarknessAi : IScenarioAi<FruP3OracleOfDarknessS
             public static readonly Layout Lpdu = new(
                 [PartyRole.PhysRangedDps, PartyRole.MeleeDpsA, PartyRole.MeleeDpsB, PartyRole.CasterDps],
                 [PartyRole.RegenHealer, PartyRole.MainTank, PartyRole.OffTank, PartyRole.ShieldHealer]);
+
+            public static readonly Layout SingleYellowNorth = new(
+                [PartyRole.CasterDps, PartyRole.PhysRangedDps, PartyRole.MeleeDpsB, PartyRole.MeleeDpsA],
+                [PartyRole.ShieldHealer, PartyRole.OffTank, PartyRole.MainTank, PartyRole.RegenHealer]) { MediumDpsClock = 6 };
         }
     }
 
@@ -404,7 +413,8 @@ public sealed class FruP3OracleOfDarknessAi : IScenarioAi<FruP3OracleOfDarknessS
         {
             state = stateParam;
             world = worldParam;
-            SwapHigherPriorityDuplicates();
+            if (layout.SwapsByPriorityKeepingMeleeInFront) SwapInPriorityOrderKeepingMeleeInFront();
+            else SwapHigherPriorityDuplicates();
             var ai = new AiManager(world);
             ai.Move(101.42f, () => ByRole(BlackHaloSpot), arrivalTime: 104.3f);
             ai.Move(116.89f, () => ByRole(role => BoxSpot(role, afterSwaps: false)), arrivalTime: WaterTargetedAt);
@@ -432,6 +442,18 @@ public sealed class FruP3OracleOfDarknessAi : IScenarioAi<FruP3OracleOfDarknessS
             var dps = HigherPriorityDuplicates(4);
             for (var i = 0; i < supports.Length; i++)
                 (slots[supports[i]], slots[dps[i]]) = (slots[dps[i]], slots[supports[i]]);
+        }
+
+        private void SwapInPriorityOrderKeepingMeleeInFront()
+        {
+            for (var i = 0; i < slots.Length; i++) slots[i] = i;
+            foreach (var (support, dps) in HigherPriorityDuplicates(0).Order().Zip(HigherPriorityDuplicates(4).Order()))
+                (slots[support], slots[dps]) = (slots[dps], slots[support]);
+            foreach (var melee in new[] { (int)PartyRole.MeleeDpsA, (int)PartyRole.MeleeDpsB }.Where(m => slots[m] is 2 or 3))
+            {
+                var tankInFront = new[] { (int)PartyRole.MainTank, (int)PartyRole.OffTank }.First(t => slots[t] is 0 or 1);
+                (slots[melee], slots[tankInFront]) = (slots[tankInFront], slots[melee]);
+            }
         }
 
         private int[] HigherPriorityDuplicates(int start) => Enumerable.Range(0, 4)
@@ -512,7 +534,7 @@ public sealed class FruP3OracleOfDarknessAi : IScenarioAi<FruP3OracleOfDarknessS
         {
             var boss = OraclePosition(world);
             var inward = boss.LengthSquared() > 0.01f ? Vector3.Normalize(-boss) : Vector3.UnitZ;
-            var angle = (InTankHealerGroup(role) ? 30 : -30) * MathF.PI / 180;
+            var angle = SideOfTheOracle(role) * 30 * MathF.PI / 180;
             var direction = new Vector3(inward.X * MathF.Cos(angle) - inward.Z * MathF.Sin(angle), 0,
                 inward.X * MathF.Sin(angle) + inward.Z * MathF.Cos(angle));
             return boss + direction * 2;
@@ -523,8 +545,10 @@ public sealed class FruP3OracleOfDarknessAi : IScenarioAi<FruP3OracleOfDarknessS
             var boss = OraclePosition(world);
             var inward = boss.LengthSquared() > 0.01f ? Vector3.Normalize(-boss) : Vector3.UnitZ;
             var right = new Vector3(inward.Z, 0, -inward.X);
-            return boss + inward * 2 + right * (InTankHealerGroup(role) ? -4 : 4);
+            return boss + inward * 2 + right * SideOfTheOracle(role) * -4;
         }
+
+        private int SideOfTheOracle(PartyRole role) => InTankHealerGroup(role) != layout.SupportsRightOfTheOracle ? 1 : -1;
 
         public sealed record Layout(
             float SupportBoxOctant,
@@ -535,6 +559,9 @@ public sealed class FruP3OracleOfDarknessAi : IScenarioAi<FruP3OracleOfDarknessS
             PartyRole DarkestDanceTank,
             bool BaitsDarkestDanceAcrossTheCenter)
         {
+            public bool SwapsByPriorityKeepingMeleeInFront { get; init; }
+            public bool SupportsRightOfTheOracle { get; init; }
+
             public static readonly Layout Mana = new(
                 SupportBoxOctant: 7.5f, BoxCenterRadius: 11f, BoxHalfSize: 2.25f,
                 ZOrder:
@@ -551,6 +578,16 @@ public sealed class FruP3OracleOfDarknessAi : IScenarioAi<FruP3OracleOfDarknessS
                 SafeSpoke: LastToExplodeOnTheGroupsWaymarkColors,
                 DarkestDanceTank: PartyRole.MainTank, BaitsDarkestDanceAcrossTheCenter: true);
 
+            public static readonly Layout MeleeAlwaysInFront = new(
+                SupportBoxOctant: 0.5f, BoxCenterRadius: 9f, BoxHalfSize: 2.25f,
+                ZOrder: null,
+                SafeSpoke: LastToExplodeOnTheGroupsHalf,
+                DarkestDanceTank: PartyRole.MainTank, BaitsDarkestDanceAcrossTheCenter: false)
+            {
+                SwapsByPriorityKeepingMeleeInFront = true,
+                SupportsRightOfTheOracle = true,
+            };
+
             public static int AgainstTheLights(ApocalypseRolls state) => state.Clockwise ? -1 : 1;
 
             public static int OneSpokeAgainstTheFirstLights(ApocalypseRolls state, bool supports)
@@ -563,6 +600,12 @@ public sealed class FruP3OracleOfDarknessAi : IScenarioAi<FruP3OracleOfDarknessS
             {
                 var lastToExplode = state.Spoke(3);
                 return IsRedOrPurpleWaymark(lastToExplode) == supports ? lastToExplode : (lastToExplode + 4) % 8;
+            }
+
+            public static int LastToExplodeOnTheGroupsHalf(ApocalypseRolls state, bool supports)
+            {
+                var lastToExplode = state.Spoke(3);
+                return (lastToExplode is 7 or 0 or 1 or 2) == supports ? lastToExplode : (lastToExplode + 4) % 8;
             }
 
             private static bool IsRedOrPurpleWaymark(int spoke) => spoke is 5 or 6 or 7 or 0;

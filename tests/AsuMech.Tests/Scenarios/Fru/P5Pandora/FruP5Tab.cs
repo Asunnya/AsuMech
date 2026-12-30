@@ -20,6 +20,7 @@ internal static class FruP5Tab
     public const int Na = 0;
     public const int JpMana = 1;
     public const int EuLpdu = 2;
+    public const int Kr = 3;
 
     public static FruP5PandoraStateOverrides TabFulgentBlade(object overrides) => Pick(overrides, FruP5Practice.FulgentBlade);
     public static FruP5PandoraStateOverrides TabParadiseRegained(object overrides) => Pick(overrides, FruP5Practice.ParadiseRegained);

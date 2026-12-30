@@ -12,6 +12,7 @@ internal static class FruP3Tab
     public const int Na = 0;
     public const int JpMana = 1;
     public const int EuLpdu = 2;
+    public const int Kr = 3;
 
     public static FruP3OracleOfDarknessStateOverrides TabUltimateRelativity(object overrides) => Pick(overrides, FruP3Practice.UltimateRelativity);
     public static FruP3OracleOfDarknessStateOverrides TabApocalypse(object overrides) => Pick(overrides, FruP3Practice.Apocalypse);

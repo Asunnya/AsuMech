@@ -1,0 +1,258 @@
+{
+  "scenario": "FruP3OracleOfDarknessScenario",
+  "strat": "KR · 09STOP",
+  "sources": [
+    {
+      "label": "09STOP Phase 3 sheet (Korean)",
+      "url": "https://docs.google.com/spreadsheets/d/1hD6kDWBnvWy_lWq35eCWyhbOMfn1tUl5cFunkS_2NT8/edit?gid=1826471436#gid=1826471436"
+    }
+  ],
+  "steps": [
+    {
+      "key": {
+        "cls": "UltimateRelativity",
+        "time": 34.03,
+        "line": 69
+      },
+      "skip": false,
+      "title": "Stack in the middle",
+      "cue": "Ultimate Relativity cast starts",
+      "rule": "Wait together in the middle under Gaia; the debuffs land as the cast ends.",
+      "tolerance": 1.5
+    },
+    {
+      "key": {
+        "cls": "UltimateRelativity",
+        "time": 53.23,
+        "line": 70
+      },
+      "skip": false,
+      "title": "11s fires spread out",
+      "cue": "Gaia casts Speed: yellow and purple tethers on the hourglasses",
+      "rule": "The yellow hourglass that stands alone, away from the other two, is 12 o'clock. With an 11s Dark Fire, run out past your hourglass: the support to 6, the two DPS to 11 and 1, the one earlier in M1, M2, R1, R2 order at 11. Everyone else, Dark Blizzard included, stays stacked in the middle for Unholy Darkness.",
+      "tolerance": 2.5
+    },
+    {
+      "key": {
+        "cls": "UltimateRelativity",
+        "time": 57.99,
+        "line": 71
+      },
+      "skip": false,
+      "title": "31s fires bait, eruptions drop Return",
+      "cue": "The yellow-tethered hourglasses start Sinbound Meltdown",
+      "rule": "31s fires bait the first lasers right beside their hourglass, on the side it does not spin toward: the two supports at 7 and 5, the one earlier in H1, MT, OT, H2 order at 7, and the DPS (or the DPS with Dark Blizzard) at 12. Players with Dark Eruption drop their Return out toward their own spot, just inside the hourglass; Dark Water and the rest stay in the middle.",
+      "tolerance": 2.5
+    },
+    {
+      "key": {
+        "cls": "UltimateRelativity",
+        "from": 62.71,
+        "to": 83.17,
+        "line": 85
+      },
+      "skip": false,
+      "title": "Next wave: fires out, baiters in",
+      "cue": "The previous lasers finish sweeping",
+      "rule": "Each wave repeats the pattern: the next fires walk out toward their spot, the next laser baiters go to their hourglass (10s fires and a support ice for the second wave, 20s fires for the third) and everyone else holds the middle. 30s fires drop their Return in the middle, where Shadoweye needs it.",
+      "tolerance": 2.5
+    },
+    {
+      "key": {
+        "cls": "UltimateRelativity",
+        "from": 62.71,
+        "to": 83.17,
+        "line": 84
+      },
+      "title": "After Fire Resistance Down II on you",
+      "tolerance": 1.5,
+      "skip": true
+    },
+    {
+      "key": {
+        "cls": "UltimateRelativity",
+        "time": 64.71,
+        "line": 73
+      },
+      "skip": false,
+      "title": "21s fires spread out",
+      "cue": "The first lasers go off",
+      "rule": "With a 21s Dark Fire, go all the way out on your side: support 9 o'clock, DPS 3 o'clock. Everyone else stacks in the middle for Unholy Darkness, where the Dark Blizzard donut goes off too.",
+      "tolerance": 2.5
+    },
+    {
+      "key": {
+        "cls": "UltimateRelativity",
+        "time": 79.05,
+        "line": 76
+      },
+      "skip": false,
+      "title": "21s fires bait the last lasers",
+      "cue": "The purple-tethered hourglasses start Sinbound Meltdown",
+      "rule": "The 21s fires take the purple hourglasses, support at 9 and DPS at 3; everyone else waits in the middle. Before the stun, everyone turns to face out toward their own hourglass so Shadoweye looks away from the group.",
+      "tolerance": 2.5
+    },
+    {
+      "key": {
+        "cls": "UltimateRelativity",
+        "time": 89.939995,
+        "line": 79
+      },
+      "skip": false,
+      "title": "Stack for Shell Crusher",
+      "cue": "The stun wears off",
+      "rule": "After the rewind, everyone stacks in the middle for Shell Crusher.",
+      "tolerance": 1.5
+    },
+    {
+      "key": {
+        "cls": "ApocalypseBoxes",
+        "time": 101.42,
+        "line": 419
+      },
+      "skip": false,
+      "title": "Tanks north for Black Halo",
+      "cue": "Black Halo cast starts on the Oracle's tank",
+      "rule": "Black Halo is a cone tankbuster the two tanks share: both tanks stand together 4m north of the centre, everyone else 5m south of it, out of the cone.",
+      "tolerance": 2.5
+    },
+    {
+      "key": {
+        "cls": "ApocalypseBoxes",
+        "time": 116.89,
+        "line": 420
+      },
+      "skip": false,
+      "title": "Line up in your box",
+      "cue": "Spell-in-Waiting Refrain cast starts",
+      "rule": "Supports box up between A and 2, DPS between C and 4. Facing the centre, supports: MT front left, OT front right, H1 back left, H2 back right. DPS the same way: M1 front left, M2 front right, R1 back left, R2 back right.",
+      "tolerance": 2
+    },
+    {
+      "key": {
+        "cls": "ApocalypseBoxes",
+        "time": 131.59,
+        "line": 421
+      },
+      "skip": false,
+      "title": "Swap for matching Dark Water timers",
+      "cue": "Dark Water timers appear",
+      "rule": "Each box needs one of every timer, and no water counts as a timer. If two supports match, the earlier one in MT, OT, H1, H2 order trades spots with the earlier one in M1, M2, R1, R2 order of the matching DPS. With two matching pairs, both trades follow the same order. A melee who lands in a back spot takes the front one from the tank there.",
+      "tolerance": 2.5
+    },
+    {
+      "key": {
+        "cls": "ApocalypseBoxes",
+        "time": 134.89,
+        "line": 422
+      },
+      "skip": false,
+      "title": "Stack for the first Dark Water",
+      "cue": "Apocalypse resolves",
+      "rule": "Each group stacks in the middle of its box, supports between A and 2, DPS between C and 4, counting any swap, to split the two short Dark Waters.",
+      "tolerance": 2.5
+    },
+    {
+      "key": {
+        "cls": "ApocalypseBoxes",
+        "time": 137.58,
+        "line": 423
+      },
+      "skip": false,
+      "title": "Spread for Spirit Taker",
+      "cue": "Dark Water III resolves",
+      "rule": "Spread straight out from your box spot, swaps included: the front row about 8m from the centre, the back row about 16m, left and right columns moving apart.",
+      "tolerance": 2.5
+    },
+    {
+      "key": {
+        "cls": "ApocalypseBoxes",
+        "time": 142.69,
+        "line": 424
+      },
+      "skip": false,
+      "title": "Spread for Dark Eruption on your line",
+      "cue": "Spirit Taker cast starts",
+      "rule": "The safe line is the one whose lights explode last: from the first pair, one direction against the way they turn. The support group takes its end at A, 1, B or 2, the DPS group its end at C, 3, D or 4. The back row stands at the wall a little either side of that end; the front row, halfway out, splits between the line and the next direction against the turn, with the front left player on the clockwise one.",
+      "tolerance": 2.5
+    },
+    {
+      "key": {
+        "cls": "ApocalypseBoxes",
+        "time": 150.8,
+        "line": 425
+      },
+      "skip": false,
+      "title": "Collapse onto the line",
+      "cue": "Dark Eruption hits you",
+      "rule": "Right after the eruptions, tanks and melee step in to about 4 m on the safe line; healers and ranged slide onto the line, still out near the wall.",
+      "tolerance": 2.5
+    },
+    {
+      "key": {
+        "cls": "ApocalypseBoxes",
+        "time": 151.6,
+        "line": 426
+      },
+      "skip": false,
+      "title": "Stack for the second Dark Water",
+      "cue": "Dark Eruption resolves",
+      "rule": "The back row joins its group: both groups stack about 4m from the centre on the safe line, supports on the A, 1, B or 2 end, DPS on the other.",
+      "tolerance": 2
+    },
+    {
+      "key": {
+        "cls": "ApocalypseBoxes",
+        "time": 156.46,
+        "line": 430
+      },
+      "skip": false,
+      "title": "MT baits Darkest Dance",
+      "cue": "The last lights explode",
+      "rule": "Darkest Dance jumps to the farthest player, and that is the MT.",
+      "tolerance": 2.5,
+      "roles": {
+        "MainTank": {
+          "rule": "Sprint out 18m, one direction beside the safe line on the support side, and use your invuln."
+        }
+      }
+    },
+    {
+      "key": {
+        "cls": "ApocalypseBoxes",
+        "time": 156.76,
+        "line": 431
+      },
+      "skip": false,
+      "title": "Everyone to the middle",
+      "cue": "The second Dark Water resolves",
+      "rule": "Everyone gathers in the middle with the MT, so whoever runs out next is clearly the farthest player.",
+      "tolerance": 1.5
+    },
+    {
+      "key": {
+        "cls": "ApocalypseBoxes",
+        "time": 159.81,
+        "line": 434
+      },
+      "skip": false,
+      "title": "Stack against Gaia",
+      "cue": "Darkest Dance hits the MT",
+      "rule": "Gaia lands next to the MT: everyone runs to her and stacks tight on her centre side. Facing her, DPS a step left and supports a step right, so the knockback sends each group its own way.",
+      "tolerance": 2.5
+    },
+    {
+      "key": {
+        "cls": "ApocalypseBoxes",
+        "time": 163.09,
+        "line": 435
+      },
+      "skip": false,
+      "title": "Back in for the last Dark Water",
+      "cue": "Darkest Dance knocks everyone back",
+      "rule": "Run back to Gaia after the knockback and stack in your two groups on her centre side, 4m either side of her: facing her, DPS left and supports right, counting any swap.",
+      "tolerance": 2.5
+    }
+  ],
+  "draft": true
+}

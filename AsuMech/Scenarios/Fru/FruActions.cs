@@ -830,17 +830,19 @@ public static class FruActions
         Cast = new() { AnimationLock = 1.4f, CastSecondsOverride = 0.2f },
     };
 
+    // The unmitigated hit is about 1.85 times a tank's health.
+    private static readonly Hit VulnerableWingFront = new(VulnerableTo(StatusId.MagicVulnerabilityUp, 1f - 1f / 1.85f), TankBuster);
+
     // Hits and pushes everyone in its 40y x 50y rectangle, in order of distance along the Usurper's
-    // facing. The front four take the wing, the first as a tank buster, die to it if they still
-    // carry the first wing's Magic Vuln Up, and gain it; the rest take a lighter hit. Retail tanks
-    // have survived the vulnerable hit under heavy cooldowns, which the sim doesn't model.
+    // facing. The front four take the wing and gain Magic Vuln Up; carrying the first wing's into
+    // the second kills all but a well mitigated tank in front. The rest take a lighter hit.
     public static readonly EnemyAction HallowedWingsKnockback = new(ActionId.HallowedWingsKnockback)
     {
         Cast = new() { AnimationLock = 2.1f },
         Effects =
         [
             OnFront(4, 
-                    Damage(VulnToMagic, split: WildCharge(front: 1, frontHit: TankBuster)), 
+                    Damage(VulnToMagic, split: WildCharge(front: 1, frontHit: VulnerableWingFront)), 
                     ApplyStatus(StatusId.MagicVulnerabilityUp, 6f, delayToEffectResult: true)
             ),
             OnBehindFront(4, Damage()),

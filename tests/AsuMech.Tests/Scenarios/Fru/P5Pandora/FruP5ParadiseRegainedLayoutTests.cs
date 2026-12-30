@@ -37,7 +37,7 @@ public class FruP5ParadiseRegainedLayoutTests
     }
 
     [Test]
-    public void LpduIsTheLastStratUnderItsMenuName()
+    public void EveryRegionKeepsItsMenuName()
     {
         var strats = new FruP5PandoraScenario().AiStrats;
         Assert.That(strats.Select(s => (s.Name, s.Group)), Is.EqualTo(new[]
@@ -45,6 +45,7 @@ public class FruP5ParadiseRegainedLayoutTests
                 ("NA", "NA"),
                 ("JP · Mana", "JP"),
                 ("EU · LPDU", "EU"),
+                ("KR · 09STOP", "KR"),
             }));
     }
 }

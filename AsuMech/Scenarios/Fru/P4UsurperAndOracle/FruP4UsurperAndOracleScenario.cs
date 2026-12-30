@@ -35,7 +35,7 @@ public sealed class FruP4UsurperAndOracleScenario : ISectionedScenario, IMultipl
     [
         FruP4UsurperAndOracleAi.Na(playerBaitsSomberDance: false), FruP4UsurperAndOracleAi.Na(playerBaitsSomberDance: true),
         FruP4UsurperAndOracleAi.Jp(),
-        FruP4UsurperAndOracleAi.EuLpdu(playerBaitsSomberDance: false), FruP4UsurperAndOracleAi.EuLpdu(playerBaitsSomberDance: true),
+        FruP4UsurperAndOracleAi.EuLpdu(playerBaitsSomberDance: false), FruP4UsurperAndOracleAi.EuLpdu(playerBaitsSomberDance: true), FruP4UsurperAndOracleAi.Kr(),
     ];
 
     public void DrawSettings() => settingsWindow.Draw();

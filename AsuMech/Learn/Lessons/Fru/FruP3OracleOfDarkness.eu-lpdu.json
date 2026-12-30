@@ -16,7 +16,7 @@
       "key": {
         "cls": "UltimateRelativity",
         "time": 34.03,
-        "line": 66
+        "line": 69
       },
       "title": "Stack in the middle",
       "cue": "Ultimate Relativity cast starts",
@@ -28,7 +28,7 @@
       "key": {
         "cls": "UltimateRelativity",
         "time": 53.23,
-        "line": 67
+        "line": 70
       },
       "title": "10s fires spread out",
       "cue": "Gaia casts Speed: yellow and purple tethers on the hourglasses",
@@ -40,7 +40,7 @@
       "key": {
         "cls": "UltimateRelativity",
         "time": 57.99,
-        "line": 68
+        "line": 71
       },
       "title": "30s fires bait, eruptions drop Return",
       "cue": "The yellow-tethered hourglasses start Sinbound Meltdown",
@@ -53,7 +53,7 @@
         "cls": "UltimateRelativity",
         "from": 62.71,
         "to": 83.17,
-        "line": 82
+        "line": 85
       },
       "title": "Next wave: fires out, baiters in",
       "cue": "The previous lasers finish sweeping",
@@ -66,7 +66,7 @@
         "cls": "UltimateRelativity",
         "from": 62.71,
         "to": 83.17,
-        "line": 81
+        "line": 84
       },
       "title": "After Fire Resistance Down II on you",
       "tolerance": 1.5,
@@ -76,7 +76,7 @@
       "key": {
         "cls": "UltimateRelativity",
         "time": 64.71,
-        "line": 70
+        "line": 73
       },
       "title": "20s fires spread out",
       "cue": "The first lasers go off",
@@ -88,7 +88,7 @@
       "key": {
         "cls": "UltimateRelativity",
         "time": 79.05,
-        "line": 73
+        "line": 76
       },
       "title": "20s fires bait the last lasers",
       "cue": "The purple-tethered hourglasses start Sinbound Meltdown",
@@ -100,7 +100,7 @@
       "key": {
         "cls": "UltimateRelativity",
         "time": 89.94,
-        "line": 76
+        "line": 79
       },
       "title": "Stack for Shell Crusher",
       "cue": "The stun wears off",
@@ -112,7 +112,7 @@
       "key": {
         "cls": "ApocalypseBoxes",
         "time": 101.42,
-        "line": 409
+        "line": 419
       },
       "title": "Tanks north for Black Halo",
       "cue": "Black Halo cast starts on the Oracle's tank",
@@ -124,7 +124,7 @@
       "key": {
         "cls": "ApocalypseBoxes",
         "time": 116.89,
-        "line": 410
+        "line": 420
       },
       "title": "Line up in your box",
       "cue": "Spell-in-Waiting Refrain cast starts",
@@ -136,7 +136,7 @@
       "key": {
         "cls": "ApocalypseBoxes",
         "time": 131.59,
-        "line": 411
+        "line": 421
       },
       "title": "Swap for matching Dark Water timers",
       "cue": "Dark Water timers appear",
@@ -148,7 +148,7 @@
       "key": {
         "cls": "ApocalypseBoxes",
         "time": 134.89,
-        "line": 412
+        "line": 422
       },
       "title": "Stack for the first Dark Water",
       "cue": "Apocalypse resolves",
@@ -160,7 +160,7 @@
       "key": {
         "cls": "ApocalypseBoxes",
         "time": 137.58,
-        "line": 413
+        "line": 423
       },
       "title": "Spread for Spirit Taker",
       "cue": "Dark Water III resolves",
@@ -172,7 +172,7 @@
       "key": {
         "cls": "ApocalypseBoxes",
         "time": 142.69,
-        "line": 414
+        "line": 424
       },
       "title": "Spread for Dark Eruption on your line",
       "cue": "Spirit Taker cast starts",
@@ -184,7 +184,7 @@
       "key": {
         "cls": "ApocalypseBoxes",
         "time": 150.8,
-        "line": 415
+        "line": 425
       },
       "title": "Collapse onto the line",
       "cue": "Dark Eruption hits you",
@@ -196,7 +196,7 @@
       "key": {
         "cls": "ApocalypseBoxes",
         "time": 151.6,
-        "line": 416
+        "line": 426
       },
       "title": "Stack for the second Dark Water",
       "cue": "Dark Eruption resolves",
@@ -208,7 +208,7 @@
       "key": {
         "cls": "ApocalypseBoxes",
         "time": 156.46,
-        "line": 418
+        "line": 428
       },
       "title": "MT takes the middle",
       "cue": "Darkest Dance cast starts",
@@ -220,7 +220,7 @@
       "key": {
         "cls": "ApocalypseBoxes",
         "time": 156.76,
-        "line": 421
+        "line": 431
       },
       "title": "Everyone to the middle",
       "cue": "The second Dark Water resolves",
@@ -232,7 +232,7 @@
       "key": {
         "cls": "ApocalypseBoxes",
         "time": 157.26,
-        "line": 423
+        "line": 433
       },
       "title": "MT baits Darkest Dance across",
       "cue": "The second Dark Water resolves",
@@ -244,7 +244,7 @@
       "key": {
         "cls": "ApocalypseBoxes",
         "time": 159.81,
-        "line": 424
+        "line": 434
       },
       "title": "Stack against Gaia",
       "cue": "Darkest Dance hits the MT",
@@ -256,7 +256,7 @@
       "key": {
         "cls": "ApocalypseBoxes",
         "time": 163.09,
-        "line": 425
+        "line": 435
       },
       "title": "Back in for the last Dark Water",
       "cue": "Darkest Dance knocks everyone back",
