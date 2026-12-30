@@ -96,8 +96,34 @@
       "skip": false,
       "title": "Trade colours, pass red, snake into the dived corners",
       "cue": "Clawbound or Fangbound on you",
-      "rule": "Tanks and healers want red (Clawbound), DPS blue: trade a wrong colour on Estinien in the middle. The tanks pop the west yellow orb and the healers the east one, then hand red to their partner (MT to M1, OT to M2, H1 to R1, H2 to R2). The DPS pop a blue orb and take the corner next to it: M1 NW, M2 SW, R1 NE, R2 SE. Without red, huddle at the blue eye. Each dive hits two corners and the next pair takes them over: tanks, then healers, then the two DPS hit by the first dive. MT, H1 and the DPS earlier in the order M1, M2, R1, R2 look for a dived corner counter-clockwise from north, the other one clockwise.",
-      "tolerance": 2.0
+      "rule": "Tanks and healers want red (Clawbound), DPS blue: trade a wrong colour on Estinien in the middle. Reds pop the yellow orbs and hand red to their partner; the DPS then pop the blue orbs and take the corners. Without red, huddle at the blue eye. Each dive hits two corners and the next pair takes them over: tanks, healers, then the two DPS hit first.",
+      "tolerance": 2.0,
+      "roles": {
+        "MainTank": {
+          "rule": "Pop the west yellow orb, pass red to M1. After the first dive take a hit corner, looking counter-clockwise from north."
+        },
+        "OffTank": {
+          "rule": "Pop the west yellow orb, pass red to M2. After the first dive take a hit corner, looking clockwise from north."
+        },
+        "RegenHealer": {
+          "rule": "Pop the east yellow orb, pass red to R1. After the second dive take a hit corner, looking counter-clockwise from north."
+        },
+        "ShieldHealer": {
+          "rule": "Pop the east yellow orb, pass red to R2. After the second dive take a hit corner, looking clockwise from north."
+        },
+        "MeleeDpsA": {
+          "rule": "Take red from MT, pop your blue orb and hold the north-west corner. If the first dive hits you, take a corner hit by the third: the earlier of you two in the order M1, M2, R1, R2 looks counter-clockwise from north, the other clockwise."
+        },
+        "MeleeDpsB": {
+          "rule": "Take red from OT, pop your blue orb and hold the south-west corner. If the first dive hits you, take a corner hit by the third: the earlier of you two in the order M1, M2, R1, R2 looks counter-clockwise from north, the other clockwise."
+        },
+        "PhysRangedDps": {
+          "rule": "Take red from H1, pop your blue orb and hold the north-east corner. If the first dive hits you, take a corner hit by the third: the earlier of you two in the order M1, M2, R1, R2 looks counter-clockwise from north, the other clockwise."
+        },
+        "CasterDps": {
+          "rule": "Take red from H2, pop your blue orb and hold the south-east corner. If the first dive hits you, take a corner hit by the third: the earlier of you two in the order M1, M2, R1, R2 looks counter-clockwise from north, the other clockwise."
+        }
+      }
     }
   ],
   "draft": true
