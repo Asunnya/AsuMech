@@ -82,6 +82,9 @@ public sealed class UcobP2NaelState
     // Bearings, in 45° steps clockwise from north, of the five dragons.
     public IReadOnlyList<int> DragonSlots { get; }
 
+    // Takes the opening Dalamud Dive and Claws and holds her until Bahamut's Favor; the strat's choice.
+    public PartyRole OpeningTank { get; set; } = PartyRole.MainTank;
+
     public NaelPush Push { get; }
     public bool HasDivebombs => Push != NaelPush.Push;
     public DivebombBaits DivebombBaits { get; }
