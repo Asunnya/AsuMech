@@ -89,7 +89,7 @@
       "key": {
         "cls": "DsrP2ThordanAi",
         "time": 45.6,
-        "line": 139
+        "line": 141
       },
       "skip": false,
       "title": "Line up with your light party",
@@ -101,7 +101,7 @@
       "key": {
         "cls": "DsrP2ThordanAi",
         "time": 47.329998,
-        "line": 140
+        "line": 142
       },
       "skip": false,
       "title": "Walk in for the Mercy bait",
@@ -113,7 +113,7 @@
       "key": {
         "cls": "DsrP2ThordanAi",
         "time": 50.25,
-        "line": 141
+        "line": 143
       },
       "skip": false,
       "title": "Step aside towards Guerrique",
@@ -177,7 +177,7 @@
       "key": {
         "cls": "DsrP2ThordanAi",
         "time": 62,
-        "line": 88
+        "line": 90
       },
       "skip": false,
       "title": "Soak the towers",
@@ -189,7 +189,7 @@
       "key": {
         "cls": "DsrP2ThordanAi",
         "time": 68.05,
-        "line": 90
+        "line": 92
       },
       "skip": false,
       "title": "Tanks south and west, party north",
@@ -209,7 +209,7 @@
       "key": {
         "cls": "DsrP2ThordanAi",
         "time": 106.47,
-        "line": 92
+        "line": 94
       },
       "skip": false,
       "title": "Sword groups on the wall",
@@ -222,7 +222,7 @@
         "cls": "DsrP2ThordanAi",
         "from": 117.39,
         "to": 118.64,
-        "line": 94
+        "line": 96
       },
       "skip": false,
       "title": "Dodge into the exploded orb",
@@ -234,7 +234,7 @@
       "key": {
         "cls": "DsrP2ThordanAi",
         "time": 120.77,
-        "line": 96
+        "line": 98
       },
       "skip": false,
       "title": "Meteor pairs on the cardinals",
@@ -246,7 +246,7 @@
       "key": {
         "cls": "DsrP2ThordanAi",
         "time": 132.57,
-        "line": 97
+        "line": 99
       },
       "skip": false,
       "title": "Soak the first towers",
@@ -258,7 +258,7 @@
       "key": {
         "cls": "DsrP2ThordanAi",
         "time": 136.67,
-        "line": 98
+        "line": 100
       },
       "skip": false,
       "title": "Wait for the second towers",
@@ -271,7 +271,7 @@
         "cls": "DsrP2ThordanAi",
         "from": 137.02,
         "to": 144.15001,
-        "line": 103
+        "line": 105
       },
       "skip": false,
       "title": "Meteors sweep clockwise",
@@ -283,7 +283,7 @@
       "key": {
         "cls": "DsrP2ThordanAi",
         "time": 138.87,
-        "line": 99
+        "line": 101
       },
       "skip": false,
       "title": "Line up for the knockback",
@@ -295,7 +295,7 @@
       "key": {
         "cls": "DsrP2ThordanAi",
         "time": 145.58,
-        "line": 106
+        "line": 108
       },
       "skip": false,
       "title": "Meteors to the opposite cardinal",
@@ -307,7 +307,7 @@
       "key": {
         "cls": "DsrP2ThordanAi",
         "time": 148.47,
-        "line": 107
+        "line": 109
       },
       "skip": true,
       "title": "After Conviction resolves",
@@ -317,7 +317,7 @@
       "key": {
         "cls": "DsrP2ThordanAi",
         "time": 150.67,
-        "line": 109
+        "line": 111
       },
       "skip": false,
       "title": "Stack for Ultimate End",
@@ -334,7 +334,7 @@
       "key": {
         "cls": "DsrP2ThordanAi",
         "time": 177.42,
-        "line": 110
+        "line": 112
       },
       "skip": false,
       "title": "Stack behind Thordan",
@@ -346,7 +346,7 @@
       "key": {
         "cls": "DsrP2ThordanAi",
         "time": 181.12,
-        "line": 111
+        "line": 113
       },
       "skip": false,
       "title": "Dodge into the first slash",
@@ -358,7 +358,7 @@
       "key": {
         "cls": "DsrP2ThordanAi",
         "time": 185.82,
-        "line": 112
+        "line": 114
       },
       "skip": false,
       "title": "Stack behind Thordan again",
@@ -370,7 +370,7 @@
       "key": {
         "cls": "DsrP2ThordanAi",
         "time": 189.52,
-        "line": 113
+        "line": 115
       },
       "skip": false,
       "title": "Dodge into the first slash again",

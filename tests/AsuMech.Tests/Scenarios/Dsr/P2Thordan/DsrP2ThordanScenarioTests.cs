@@ -1,4 +1,6 @@
 using System.Numerics;
+using AsuMech.Core.Game;
+using AsuMech.Core.Game.Party;
 using AsuMech.Core.SimObjects;
 using AsuMech.Scenarios.Dsr.P2Thordan;
 using static AsuMech.Core.Game.Party.PartyRole;
@@ -299,6 +301,55 @@ public class DsrP2ThordanScenarioTests
             .At(61.8f, p => Assert.That(p.World.Children.OfType<SimTether>().Where(t => t.IsActive && t.TetherId == TetherId.HolyShieldBash).Select(t => t.B),
                 Is.EqualTo(new[] { p.Member(OffTank), p.Member(OffTank) })))
             .ShouldKill(ActionId.HolyShieldBash, OffTank);
+
+    private static PartyRole?[] ShieldBashHolders(ScenarioProbe p)
+        => [.. p.World.Children.OfType<SimTether>().Where(t => t.IsActive && t.TetherId == TetherId.HolyShieldBash).Select(t => (t.B as ISimPartyMember)?.Role).Order()];
+
+    // The off tank ends up with both; the main tank steps into their own knight's beam and takes it back.
+    [Test]
+    public void ATankTakesOneTetherBackFromTheTankHoldingBoth([Values(90f, 270f)] float thordan)
+    {
+        var run = ScenarioRun.Execute(typeof(DsrP2ThordanScenario), 0, 11, new ScenarioRunOptions
+        {
+            PlayerRole = MainTank,
+            StopAt = 74f,
+            Overrides = o => (((DsrP2ThordanStateOverrides)o).ThordanBearing, ((DsrP2ThordanStateOverrides)o).MainTankKnight) = (thordan, KnightSide.Left),
+            Takeovers = [new Takeover(56.5f, Flat(AtBearing(thordan + 17f, 20f)))],
+            Probe = p =>
+            {
+                if (p.Crossed(60.9f))
+                {
+                    Assert.That(ShieldBashHolders(p), Is.EqualTo(new PartyRole?[] { OffTank, OffTank }));
+                    var mine = p.World.Children.OfType<SimTether>().Where(t => t.IsActive && t.TetherId == TetherId.HolyShieldBash)
+                        .MaxBy(t => Vector3.Distance(t.A!.Position, p.Member(MainTank)!.Position))!;
+                    p.Member(MainTank)!.SetPosition(new Placement(Vector3.Lerp(mine.A!.Position, mine.B!.Position, 0.3f), 0f));
+                }
+                if (p.Crossed(61.2f)) p.Member(MainTank)!.SetPosition(new Placement(AtBearing(thordan + 17f, 20f), 0f));
+                if (p.Crossed(61.8f)) Assert.That(ShieldBashHolders(p), Is.EqualTo(new PartyRole?[] { MainTank, OffTank }));
+            },
+        });
+        Assert.That(run.Passed, run.ToString);
+    }
+
+    // The player takes the bot's tether too: the bot comes back for it.
+    [Test]
+    public void ABotTankLeftWithoutATetherFetchesTheirs([Values(0, Oce, Lpdu)] int strat, [Values(90f, 270f)] float thordan)
+    {
+        var run = ScenarioRun.Execute(typeof(DsrP2ThordanScenario), strat, 11, new ScenarioRunOptions
+        {
+            PlayerRole = MainTank,
+            StopAt = 74f,
+            Overrides = o => (((DsrP2ThordanStateOverrides)o).ThordanBearing, ((DsrP2ThordanStateOverrides)o).MainTankKnight) = (thordan, KnightSide.Left),
+            Probe = p =>
+            {
+                if (p.Time is > 56.6f and < 58f) p.Member(OffTank)!.SetPosition(new Placement(AtBearing(thordan + 120f, 14f), 0f));
+                if (p.Crossed(56.9f)) p.Member(MainTank)!.SetPosition(new Placement(AtBearing(thordan, 17f), 0f));
+                if (p.Crossed(57.0f)) p.Member(MainTank)!.SetPosition(new Placement(AtBearing(thordan, 17f), 0f));
+                if (p.Crossed(61.8f)) Assert.That(ShieldBashHolders(p), Is.EqualTo(new PartyRole?[] { MainTank, OffTank }));
+            },
+        });
+        Assert.That(run.Passed, run.ToString);
+    }
 
     [Test]
     public void StandingInTheChargeAtATankIsLethal([Values(90f, 270f)] float thordan)

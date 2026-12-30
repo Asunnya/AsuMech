@@ -85,6 +85,8 @@ public sealed class DsrP2ThordanAi(DsrStrat strat = DsrStrat.Naur) : IScenarioAi
         else ai.Move(53.0f, () => AiMove.Create(TanksUnderKnightsDefamationsOutStackUnderThordan()).NaturalOrder(), sprint: true);
         ai.Move(56.95f, () => AiMove.Create(TanksStepIntoTheirTethers()).NaturalOrder(), jitter: 0f, sprint: true);
         ai.Move(Lpdu ? 57.3f : 57.7f, () => AiMove.Create(TanksCrossTethersToThordan()).NaturalOrder(), jitter: 0f, sprint: true);
+        fetchingTanks.Clear();
+        foreach (var at in TetherFetchTimes) MoveLive(ai, at, BotTankWithoutATetherFetchesTheirs, sprint: true);
         if (Kr) MoveLive(ai, 62.0f, () => SoakTowers());
         else ai.Move(62.0f, () => AiMove.Create(SoakTowers()).NaturalOrder(), jitter: 0.1f);
         ai.Move(68.05f, () => AiMove.Create(TanksSouthPartyNorthOfThordan()).NaturalOrder());
@@ -591,6 +593,39 @@ public sealed class DsrP2ThordanAi(DsrStrat strat = DsrStrat.Naur) : IScenarioAi
         spots[(int)RightKnightTank] = Flat(state.RelativeToThordan(-TankBesideThordanDegrees, WallRadius));
         spots[(int)LeftKnightTank] = Flat(state.RelativeToThordan(TankBesideThordanDegrees, WallRadius));
         return spots;
+    }
+
+    private static readonly float[] TetherFetchTimes = [58.1f, 58.4f, 58.7f, 59.0f, 59.3f, 59.6f, 59.9f, 60.2f, 60.5f];
+    private const float ClearOfTheBeamsEnds = 1.5f;
+    private readonly HashSet<PartyRole> fetchingTanks = [];
+
+    private Vector2?[] BotTankWithoutATetherFetchesTheirs()
+    {
+        var spots = new Vector2?[8];
+        var besideThordan = TanksCrossTethersToThordan();
+        var tethers = world.Children.OfType<SimTether>().Where(t => t.IsActive && t.TetherId == TetherId.HolyShieldBash).ToList();
+        foreach (var (role, knightBearing) in new[] { (RightKnightTank, state.RightKnightBearing), (LeftKnightTank, state.LeftKnightBearing) })
+        {
+            if (world.Party.Get(role) is not { } tank || !tank.IsAlive() || !world.Party.IsBotDriven(tank)) continue;
+            if (tethers.Any(t => t.B == tank))
+            {
+                if (fetchingTanks.Remove(role)) spots[(int)role] = besideThordan[(int)role];
+                continue;
+            }
+            var knightSpot = Flat(AtBearing(knightBearing, DsrP2ThordanState.GuideKnightRadius));
+            if (tethers.MinBy(t => Vector2.Distance(Flat(t.A!.Position), knightSpot)) is not { B: { } holder } tether) continue;
+            fetchingTanks.Add(role);
+            spots[(int)role] = NearestPointOnTheBeam(Flat(tank.Position), Flat(tether.A!.Position), Flat(holder.Position));
+        }
+        return spots;
+    }
+
+    private static Vector2 NearestPointOnTheBeam(Vector2 from, Vector2 knight, Vector2 holder)
+    {
+        var length = Vector2.Distance(knight, holder);
+        if (length < 2f * ClearOfTheBeamsEnds) return (knight + holder) / 2f;
+        var along = (holder - knight) / length;
+        return knight + along * Math.Clamp(Vector2.Dot(from - knight, along), ClearOfTheBeamsEnds, length - ClearOfTheBeamsEnds);
     }
 
     private Vector2?[] SoakTowers()

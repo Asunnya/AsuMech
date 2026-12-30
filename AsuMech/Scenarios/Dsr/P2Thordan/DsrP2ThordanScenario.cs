@@ -78,6 +78,7 @@ public sealed class DsrP2ThordanScenario : ISectionedScenario, IMultiplayerRepla
     private const float HolyBladedanceDamage = 0.25f;
     // UNVERIFIED: Bladedance falls off with tether length; the tanks stretched it to ~28y.
     private const float MinShieldBashTetherLength = 20f;
+    private const float ShieldBashHit = 61.84f;
     private const float AncientQuagaDamage = 0.8f;
     private const float HeavenlyHeelDamage = 0.6f;
     private const float KnightRingRadius = 8f;
@@ -142,7 +143,6 @@ public sealed class DsrP2ThordanScenario : ISectionedScenario, IMultiplayerRepla
     private SimEnemy? heavyImpactCaster;
     private SimEnemy? ignasse, paulecrain, vellguine, guerrique, hermenost, janlenoux, adelphel, grinnaux;
     private readonly SimTether?[] shieldBashTethers = new SimTether?[2];
-    private readonly bool[] shieldBashLocked = new bool[2];
     private readonly bool[] shieldBashTooShort = new bool[2];
     private SimEnemy? zephirin, charibert, noudenet, haumeric;
     private SimEnemy? sanctityThordanHelper, eyeHelper;
@@ -174,7 +174,6 @@ public sealed class DsrP2ThordanScenario : ISectionedScenario, IMultiplayerRepla
         puddles.Clear();
         towers.Clear();
         Array.Clear(shieldBashTethers);
-        Array.Clear(shieldBashLocked);
         Array.Clear(shieldBashTooShort);
         ultimateEndKnights.Clear();
         comets.Clear();
@@ -267,7 +266,7 @@ public sealed class DsrP2ThordanScenario : ISectionedScenario, IMultiplayerRepla
         world.Events.Add(61.47f, ResolvePuddles);
         world.Events.Add(61.51f, ResolveSkywardLeaps);
         world.Events.Add(61.78f, () => Yells.Gahahaha.By(grinnaux));
-        world.Events.Add(61.84f, ResolveShieldBashes);
+        world.Events.Add(ShieldBashHit, ResolveShieldBashes);
         world.Events.Add(61.89f, ResolveDragonsRage);
         world.Events.Add(62.42f, () => PlayEffect(hermenost, ActionId.ConvictionWindup, 2.1f));
         world.Events.Add(62.80f, () => Yells.SurgingAether.By(hermenost));
@@ -414,12 +413,6 @@ public sealed class DsrP2ThordanScenario : ISectionedScenario, IMultiplayerRepla
         hermenost = SpawnKnight(BNpcBaseId.Hermenost, BNpcNameId.Hermenost, 180f, 6f, visible: false);
         haumeric = SpawnKnight(BNpcBaseId.Haumeric, BNpcNameId.Haumeric, 270f, 6f, visible: false);
         grinnaux = SpawnKnight(BNpcBaseId.Grinnaux, BNpcNameId.Grinnaux, 0f, 0f, visible: false);
-    }
-
-    public void Tick(float delta, float elapsed)
-    {
-        for (var i = 0; i < shieldBashTethers.Length; i++)
-            LockShieldBashOnTank(i);
     }
 
     private SimEnemy? SpawnHelper(Placement placement, uint nameId = BNpcNameId.Thordan)
@@ -755,19 +748,15 @@ public sealed class DsrP2ThordanScenario : ISectionedScenario, IMultiplayerRepla
         {
             if (knights[i] is not { } knight) continue;
             var first = party.Get(state.ShieldBashTethers[i]) is { } holder && holder.IsAlive() ? holder : null;
-            shieldBashTethers[i] = world.Tether(knight, End.Passable(first), TetherId.HolyShieldBash);
+            shieldBashTethers[i] = world.Tether(knight, End.Passable(first, mayTake: MayTakeShieldBash), TetherId.HolyShieldBash);
         }
     }
 
-    // Bots crossing the beam would otherwise pass it on after the tank has it.
-    private void LockShieldBashOnTank(int i)
-    {
-        if (shieldBashLocked[i] || ShieldBashKnights[i] is not { } knight || shieldBashTethers[i] is not { IsActive: true } tether) return;
-        if (tether.B is not ISimPartyMember { Role: PartyRole.MainTank or PartyRole.OffTank } tank) return;
-        tether.Despawn();
-        shieldBashTethers[i] = world.Tether(knight, (SimCharacter)tank, TetherId.HolyShieldBash);
-        shieldBashLocked[i] = true;
-    }
+    // The tanks walk through each other's beam as they cross to Thordan; with one each, neither takes the other's.
+    private bool MayTakeShieldBash(SimCharacter holder, SimCharacter taker)
+        => world.Events.Elapsed < ShieldBashHit && (!IsTank(holder) || !IsTank(taker) || shieldBashTethers.All(t => t?.B != taker));
+
+    private static bool IsTank(SimCharacter member) => member is ISimPartyMember { Role: PartyRole.MainTank or PartyRole.OffTank };
 
     private void ResolveShieldBashes()
     {
@@ -785,7 +774,7 @@ public sealed class DsrP2ThordanScenario : ISectionedScenario, IMultiplayerRepla
                 damage.ApplyDamage(hit, 1f, ActionId.HolyShieldBash, "stood in the charge at another player", lethal: true);
             }
             holder.AddStatus(StatusId.DownForTheCount, 5.96f);
-            if (holder is not ISimPartyMember { Role: PartyRole.MainTank or PartyRole.OffTank })
+            if (!IsTank(holder))
                 holder.Die(ActionId.HolyShieldBash, "only a tank survives the tether");
             else if (shieldBashTethers.All(t => t?.B == holder))
                 damage.ApplyDamage(holder, 1f, ActionId.HolyShieldBash, "held both tethers", lethal: true);

@@ -85,13 +85,15 @@ public sealed class PassableEnd : DynamicEnd
     private readonly float halfWidth;
     private readonly bool skipsHolders;
     private readonly bool stacks;
+    private readonly Func<SimCharacter, SimCharacter, bool>? mayTake;
 
-    internal PassableEnd(SimCharacter? initial, float halfWidth, bool skipsHolders, bool stacks)
+    internal PassableEnd(SimCharacter? initial, float halfWidth, bool skipsHolders, bool stacks, Func<SimCharacter, SimCharacter, bool>? mayTake)
     {
         this.initial = initial;
         this.halfWidth = halfWidth;
         this.skipsHolders = skipsHolders;
         this.stacks = stacks;
+        this.mayTake = mayTake;
     }
 
     public override SimCharacter? Resolve(SimCharacter? self, SimCharacter? other, TetherContext ctx)
@@ -120,6 +122,7 @@ public sealed class PassableEnd : DynamicEnd
         {
             if (ReferenceEquals(c, holder)) continue;
             if (!stacks && c.HasTetherInSlot0(ctx.TetherId) || skipsHolders && ctx.Tethered(c, ctx.TetherId)) continue;
+            if (mayTake?.Invoke(holder, c) == false) continue;
             var ddx = c.Position.X - holderPos.X;
             var ddz = c.Position.Z - holderPos.Z;
             var forward = ddx * fwdX + ddz * fwdZ;
@@ -160,7 +163,9 @@ public static class End
 {
     internal static FixedEnd Fixed(SimCharacter? character) => new(character);
     // initial = null → a random alive party member is chosen on the first resolve.
-    public static PassableEnd Passable(SimCharacter? initial = null, float halfWidth = 0.5f, bool skipsHolders = false, bool stacks = false) => new(initial, halfWidth, skipsHolders, stacks);
+    // mayTake(holder, taker): false keeps the tether on its holder when taker steps into the beam.
+    public static PassableEnd Passable(SimCharacter? initial = null, float halfWidth = 0.5f, bool skipsHolders = false, bool stacks = false,
+        Func<SimCharacter, SimCharacter, bool>? mayTake = null) => new(initial, halfWidth, skipsHolders, stacks, mayTake);
     public static FarthestPlayerEnd FarthestPlayer() => new();
     public static ClosestPlayerEnd ClosestPlayer() => new();
 }
