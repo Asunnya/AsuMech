@@ -16,7 +16,7 @@
       "key": {
         "cls": "M9sHellInACellAi",
         "time": 0.5,
-        "line": 21
+        "line": 22
       },
       "title": "Wait under the boss",
       "cue": "Finale Fatale starts",
@@ -28,7 +28,7 @@
       "key": {
         "cls": "M9sHellInACellAi",
         "time": 9.8,
-        "line": 22
+        "line": 23
       },
       "title": "Dodge the pulses",
       "cue": "Pulping Pulse puddles appear",
@@ -40,7 +40,7 @@
       "key": {
         "cls": "M9sHellInACellAi",
         "time": 15,
-        "line": 24
+        "line": 25
       },
       "title": "Cells 1: group 1 soaks",
       "cue": "Hell in a Cell, four towers appear",
@@ -78,7 +78,7 @@
       "key": {
         "cls": "M9sHellInACellAi",
         "time": 27.8,
-        "line": 25
+        "line": 26
       },
       "title": "Second Ultrasonic: the other shape",
       "cue": "The first Ultrasonic lands",
@@ -104,7 +104,7 @@
       "key": {
         "cls": "M9sHellInACellAi",
         "time": 37.4,
-        "line": 27
+        "line": 28
       },
       "title": "Cells 2: group 2 soaks",
       "cue": "Hell in a Cell again, towers on the other four spots",
@@ -142,7 +142,7 @@
       "key": {
         "cls": "M9sHellInACellAi",
         "time": 50.2,
-        "line": 28
+        "line": 29
       },
       "title": "Second Ultrasonic: the other shape",
       "cue": "The first Ultrasonic lands",
@@ -168,7 +168,7 @@
       "key": {
         "cls": "M9sHellInACellAi",
         "time": 58.5,
-        "line": 30
+        "line": 31
       },
       "title": "Dodge the pulses",
       "cue": "Pulping Pulse puddles appear",
@@ -180,7 +180,7 @@
       "key": {
         "cls": "M9sHellInACellAi",
         "time": 62.5,
-        "line": 31
+        "line": 32
       },
       "title": "Dodge the second set of pulses",
       "cue": "New Pulping Pulse puddles appear",

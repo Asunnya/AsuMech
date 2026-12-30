@@ -5,9 +5,10 @@ using AsuMech.Core.SimObjects;
 
 namespace AsuMech.Scenarios.M9s.HellInACell;
 
-public sealed class M9sHellInACellAi : IScenarioAi<M9sHellInACellState>
+public sealed class M9sHellInACellAi(bool kr = false) : IScenarioAi<M9sHellInACellState>
 {
-    public string Name => "Toxic / Hector";
+    public string Name => kr ? "KR · 09STOP" : "Toxic / Hector";
+    public string Group => kr ? "KR" : "NA";
 
     private const float PulseClearance = 6.5f;
     private const float ArenaReach = 18f;

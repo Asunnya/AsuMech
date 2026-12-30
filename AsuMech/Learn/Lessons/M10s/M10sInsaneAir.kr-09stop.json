@@ -1,0 +1,144 @@
+{
+  "scenario": "M10sInsaneAirScenario",
+  "strat": "KR · 09STOP",
+  "sources": [
+    {
+      "label": "09STOP AAC Heavyweight sheet (Korean)",
+      "url": "https://docs.google.com/spreadsheets/d/1iRbFEhAa6TlohwM4mXOJN00Bw-fJy6-PET21VBegYyo"
+    }
+  ],
+  "steps": [
+    {
+      "key": {
+        "cls": "M10sInsaneAirAi",
+        "time": 0.3,
+        "line": 33
+      },
+      "title": "Wait in the middle",
+      "cue": "The brothers are about to appear",
+      "rule": "Stack in the centre.",
+      "tolerance": 1.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "M10sInsaneAirAi",
+        "time": 11.42,
+        "line": 34
+      },
+      "title": "Xtreme Spectacular: north wall",
+      "cue": "Xtreme Spectacular",
+      "rule": "Run to the north wall and stack there. Seven raidwide hits follow, the last one the hardest.",
+      "tolerance": 1.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "M10sInsaneAirAi",
+        "time": 42.88,
+        "line": 35
+      },
+      "title": "Insane Air: first stop",
+      "cue": "Insane Air, arrows appear at the two boards",
+      "rule": "Group 1 (MT, H1, M1, R1) follows Deep Blue's board, group 2 (OT, H2, M2, R2) Red Hot's. Read each board's arrow: down for proteans, sideways for a stack, up for a tankbuster.",
+      "roles": {
+        "MainTank": {
+          "rule": "Your group follows Deep Blue's board, read the arrow for the next stop. Down arrow (proteans): fan out 4.5m around the outside of the board, from the brother's side melee, tank, healer, ranged. Sideways arrow (stack): stack just outside it. Up arrow (buster): stand on the board alone."
+        },
+        "OffTank": {
+          "rule": "Your group follows Red Hot's board, read the arrow for the next stop. Down arrow (proteans): fan out 4.5m around the outside of the board, from the brother's side melee, tank, healer, ranged. Sideways arrow (stack): stack just outside it. Up arrow (buster): stand on the board alone."
+        },
+        "RegenHealer": {
+          "rule": "Your group follows Deep Blue's board, read the arrow for the next stop. Down arrow (proteans): fan out 4.5m around the outside of the board, from the brother's side melee, tank, healer, ranged. Sideways arrow (stack): stack just outside it. Up arrow (buster): wait 7.5m from the board, between it and the brother, away from your tank."
+        },
+        "ShieldHealer": {
+          "rule": "Your group follows Red Hot's board, read the arrow for the next stop. Down arrow (proteans): fan out 4.5m around the outside of the board, from the brother's side melee, tank, healer, ranged. Sideways arrow (stack): stack just outside it. Up arrow (buster): wait 7.5m from the board, between it and the brother, away from your tank."
+        },
+        "MeleeDpsA": {
+          "rule": "Your group follows Deep Blue's board, read the arrow for the next stop. Down arrow (proteans): fan out 4.5m around the outside of the board, from the brother's side melee, tank, healer, ranged. Sideways arrow (stack): stack just outside it. Up arrow (buster): wait 7.5m from the board, between it and the brother, away from your tank."
+        },
+        "MeleeDpsB": {
+          "rule": "Your group follows Red Hot's board, read the arrow for the next stop. Down arrow (proteans): fan out 4.5m around the outside of the board, from the brother's side melee, tank, healer, ranged. Sideways arrow (stack): stack just outside it. Up arrow (buster): wait 7.5m from the board, between it and the brother, away from your tank."
+        },
+        "PhysRangedDps": {
+          "rule": "Your group follows Deep Blue's board, read the arrow for the next stop. Down arrow (proteans): fan out 4.5m around the outside of the board, from the brother's side melee, tank, healer, ranged. Sideways arrow (stack): stack just outside it. Up arrow (buster): wait 7.5m from the board, between it and the brother, away from your tank."
+        },
+        "CasterDps": {
+          "rule": "Your group follows Red Hot's board, read the arrow for the next stop. Down arrow (proteans): fan out 4.5m around the outside of the board, from the brother's side melee, tank, healer, ranged. Sideways arrow (stack): stack just outside it. Up arrow (buster): wait 7.5m from the board, between it and the brother, away from your tank."
+        }
+      },
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "M10sInsaneAirAi",
+        "from": 52.1,
+        "to": 66.8,
+        "line": 39
+      },
+      "title": "Insane Air: next stop",
+      "rule": "Run with your board to its next stop and take the formation its new arrow asks for. Group 1 (MT, H1, M1, R1) follows Deep Blue's board, group 2 (OT, H2, M2, R2) Red Hot's. Read each board's arrow: down for proteans, sideways for a stack, up for a tankbuster.",
+      "roles": {
+        "MainTank": {
+          "rule": "Your group follows Deep Blue's board, read the arrow for the next stop. Down arrow (proteans): fan out 4.5m around the outside of the board, from the brother's side melee, tank, healer, ranged. Sideways arrow (stack): stack just outside it. Up arrow (buster): stand on the board alone."
+        },
+        "OffTank": {
+          "rule": "Your group follows Red Hot's board, read the arrow for the next stop. Down arrow (proteans): fan out 4.5m around the outside of the board, from the brother's side melee, tank, healer, ranged. Sideways arrow (stack): stack just outside it. Up arrow (buster): stand on the board alone."
+        },
+        "RegenHealer": {
+          "rule": "Your group follows Deep Blue's board, read the arrow for the next stop. Down arrow (proteans): fan out 4.5m around the outside of the board, from the brother's side melee, tank, healer, ranged. Sideways arrow (stack): stack just outside it. Up arrow (buster): wait 7.5m from the board, between it and the brother, away from your tank."
+        },
+        "ShieldHealer": {
+          "rule": "Your group follows Red Hot's board, read the arrow for the next stop. Down arrow (proteans): fan out 4.5m around the outside of the board, from the brother's side melee, tank, healer, ranged. Sideways arrow (stack): stack just outside it. Up arrow (buster): wait 7.5m from the board, between it and the brother, away from your tank."
+        },
+        "MeleeDpsA": {
+          "rule": "Your group follows Deep Blue's board, read the arrow for the next stop. Down arrow (proteans): fan out 4.5m around the outside of the board, from the brother's side melee, tank, healer, ranged. Sideways arrow (stack): stack just outside it. Up arrow (buster): wait 7.5m from the board, between it and the brother, away from your tank."
+        },
+        "MeleeDpsB": {
+          "rule": "Your group follows Red Hot's board, read the arrow for the next stop. Down arrow (proteans): fan out 4.5m around the outside of the board, from the brother's side melee, tank, healer, ranged. Sideways arrow (stack): stack just outside it. Up arrow (buster): wait 7.5m from the board, between it and the brother, away from your tank."
+        },
+        "PhysRangedDps": {
+          "rule": "Your group follows Deep Blue's board, read the arrow for the next stop. Down arrow (proteans): fan out 4.5m around the outside of the board, from the brother's side melee, tank, healer, ranged. Sideways arrow (stack): stack just outside it. Up arrow (buster): wait 7.5m from the board, between it and the brother, away from your tank."
+        },
+        "CasterDps": {
+          "rule": "Your group follows Red Hot's board, read the arrow for the next stop. Down arrow (proteans): fan out 4.5m around the outside of the board, from the brother's side melee, tank, healer, ranged. Sideways arrow (stack): stack just outside it. Up arrow (buster): wait 7.5m from the board, between it and the brother, away from your tank."
+        }
+      },
+      "tolerance": 2,
+      "skip": false,
+      "cue": "The boards have hit, new arrows appear"
+    },
+    {
+      "key": {
+        "cls": "M10sInsaneAirAi",
+        "time": 74.36,
+        "line": 41
+      },
+      "title": "Back to the middle",
+      "cue": "The last stop has hit",
+      "rule": "Stack in the centre for Divers' Dare.",
+      "tolerance": 1.5,
+      "skip": false
+    }
+  ],
+  "toolbox": {
+    "planId": "syjvfhacdxz7awet",
+    "roleMap": {
+      "CasterDps": "dps4",
+      "OffTank": "tank1",
+      "MainTank": "tank2",
+      "ShieldHealer": "healer1",
+      "RegenHealer": "healer2",
+      "MeleeDpsB": "dps1",
+      "MeleeDpsA": "dps2",
+      "PhysRangedDps": "dps3"
+    },
+    "steps": {
+      "M10sInsaneAirAi@0.3": 3
+    },
+    "exampleSeed": 1,
+    "residual": 1.7627727
+  },
+  "draft": true
+}

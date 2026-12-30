@@ -8,9 +8,10 @@ using static AsuMech.Scenarios.M10s.DeepAerial.M10sDeepAerialScenario;
 
 namespace AsuMech.Scenarios.M10s.DeepAerial;
 
-public sealed class M10sDeepAerialAi : IScenarioAi<M10sDeepAerialState>
+public sealed class M10sDeepAerialAi(bool kr = false) : IScenarioAi<M10sDeepAerialState>
 {
-    public string Name => "Hector (Parallel)";
+    public string Name => kr ? "KR · 09STOP" : "Hector (Parallel)";
+    public string Group => kr ? "KR" : "NA";
 
     private static readonly Vector2 PartyWaits = new(8f, 0f);
     private const float FirstPartyDepth = 8f;

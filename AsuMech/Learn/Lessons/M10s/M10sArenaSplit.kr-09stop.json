@@ -1,0 +1,165 @@
+{
+  "scenario": "M10sArenaSplitScenario",
+  "strat": "KR · 09STOP",
+  "sources": [
+    {
+      "label": "09STOP AAC Heavyweight sheet (Korean)",
+      "url": "https://docs.google.com/spreadsheets/d/1iRbFEhAa6TlohwM4mXOJN00Bw-fJy6-PET21VBegYyo"
+    }
+  ],
+  "steps": [
+    {
+      "key": {
+        "cls": "M10sArenaSplitAi",
+        "time": 0.5,
+        "line": 45
+      },
+      "title": "Spread to the corners",
+      "cue": "Red Hot is about to split the arena",
+      "rule": "Group 1 (MT, H1, M1, R1) goes west and group 2 (OT, H2, M2, R2) east, close to the side wall, ranged and tanks north, healers and melee south. The fire line keeps you on your side.",
+      "roles": {
+        "MainTank": {
+          "rule": "Drop your puddle by the side wall, west, 12.5m north of the middle. The fire line keeps you on your side."
+        },
+        "OffTank": {
+          "rule": "Drop your puddle by the side wall, east, 12.5m north of the middle. The fire line keeps you on your side."
+        },
+        "RegenHealer": {
+          "rule": "Drop your puddle by the side wall, in the south-west corner. The fire line keeps you on your side."
+        },
+        "ShieldHealer": {
+          "rule": "Drop your puddle by the side wall, in the south-east corner. The fire line keeps you on your side."
+        },
+        "MeleeDpsA": {
+          "rule": "Drop your puddle by the side wall, west, 12.5m south of the middle. The fire line keeps you on your side."
+        },
+        "MeleeDpsB": {
+          "rule": "Drop your puddle by the side wall, east, 12.5m south of the middle. The fire line keeps you on your side."
+        },
+        "PhysRangedDps": {
+          "rule": "Drop your puddle by the side wall, in the north-west corner. The fire line keeps you on your side."
+        },
+        "CasterDps": {
+          "rule": "Drop your puddle by the side wall, in the north-east corner. The fire line keeps you on your side."
+        }
+      },
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "M10sArenaSplitAi",
+        "time": 20.81,
+        "line": 46
+      },
+      "title": "Alley-oop: proteans on your side",
+      "cue": "The puddles drop, Deep Blue lands on one half",
+      "rule": "Next to Deep Blue: stand 5m around the boss. On the other half: line up north to south, 5m from the fire line.",
+      "roles": {
+        "MainTank": {
+          "rule": "Next to Deep Blue: outer side of the boss, a little north. On the other half: just north of the middle, 5m from the fire line."
+        },
+        "OffTank": {
+          "rule": "Next to Deep Blue: outer side of the boss, a little north. On the other half: just north of the middle, 5m from the fire line."
+        },
+        "RegenHealer": {
+          "rule": "Next to Deep Blue: 5m south of the boss. On the other half: at the south wall, 5m from the fire line."
+        },
+        "ShieldHealer": {
+          "rule": "Next to Deep Blue: 5m south of the boss. On the other half: at the south wall, 5m from the fire line."
+        },
+        "MeleeDpsA": {
+          "rule": "Next to Deep Blue: outer side of the boss, a little south. On the other half: just south of the middle, 5m from the fire line."
+        },
+        "MeleeDpsB": {
+          "rule": "Next to Deep Blue: outer side of the boss, a little south. On the other half: just south of the middle, 5m from the fire line."
+        },
+        "PhysRangedDps": {
+          "rule": "Next to Deep Blue: 5m north of the boss. On the other half: at the north wall, 5m from the fire line."
+        },
+        "CasterDps": {
+          "rule": "Next to Deep Blue: 5m north of the boss. On the other half: at the north wall, 5m from the fire line."
+        }
+      },
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "M10sArenaSplitAi",
+        "time": 26.15,
+        "line": 47
+      },
+      "title": "Dodge the second cones",
+      "rule": "Double-dip fires the same cones again: step into a gap. Reverse Alley-oop fires into the gaps: stand where a cone just hit. Keep off the puddles and on your side of the fire.",
+      "tolerance": 2,
+      "skip": false,
+      "cue": "The first cones hit"
+    },
+    {
+      "key": {
+        "cls": "M10sArenaSplitAi",
+        "time": 28.73,
+        "line": 48
+      },
+      "title": "Get away from the steam",
+      "cue": "The second cones hit, puddles start to boil",
+      "rule": "Steam bursts from every fire puddle and where the cones crossed the fire line. Stay 10m from those spots and drift towards your pair.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "M10sArenaSplitAi",
+        "time": 30.5,
+        "line": 49
+      },
+      "title": "Freaky Pyrotation: pair up",
+      "cue": "Stack markers on four players",
+      "rule": "Two players per stack, 10m to the side. Tank and ranged pair in the north, healer and melee in the south.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "M10sArenaSplitAi",
+        "time": 34.04,
+        "line": 50
+      },
+      "title": "Stand upwind of your stack",
+      "cue": "Freaky Pyrotation has hit, a wave rises at a wall",
+      "rule": "The wave carries you 10m. Stand 10m towards it from your light party spot, which is 10m out on your side, level with the middle. Never cross the fire line.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "M10sArenaSplitAi",
+        "time": 42.72,
+        "line": 51
+      },
+      "title": "Light party stack",
+      "cue": "The wave carries you",
+      "rule": "Stack with your group 10m out on your side, level with the middle.",
+      "tolerance": 2,
+      "skip": false
+    }
+  ],
+  "toolbox": {
+    "planId": "syjvfhacdxz7awet",
+    "roleMap": {
+      "MeleeDpsA": "dps4",
+      "OffTank": "tank1",
+      "MainTank": "tank2",
+      "ShieldHealer": "healer1",
+      "RegenHealer": "healer2",
+      "MeleeDpsB": "dps1",
+      "PhysRangedDps": "dps2",
+      "CasterDps": "dps3"
+    },
+    "steps": {},
+    "exampleSeed": 1,
+    "residual": 0
+  },
+  "draft": true
+}

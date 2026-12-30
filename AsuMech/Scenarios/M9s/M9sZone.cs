@@ -29,5 +29,5 @@ public sealed class M9sZone : IZone
     public IArenaShape Arena => new SquareArena(M9sConstants.Geometry.ArenaHalfWidth);
 
     public IReadOnlyList<WaymarkLayout> WaymarkPresets { get; } =
-        [new WaymarkLayout("NAUR", M9sConstants.NaurWaymarks)];
+        [new WaymarkLayout("NAUR", M9sConstants.NaurWaymarks), new WaymarkLayout("KR", M9sConstants.KrWaymarks)];
 }

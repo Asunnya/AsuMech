@@ -1,0 +1,176 @@
+{
+  "scenario": "M9sCoffinmakerScenario",
+  "strat": "KR · 09STOP",
+  "sources": [
+    {
+      "label": "09STOP AAC Heavyweight sheet (Korean)",
+      "url": "https://docs.google.com/spreadsheets/d/1iRbFEhAa6TlohwM4mXOJN00Bw-fJy6-PET21VBegYyo"
+    }
+  ],
+  "steps": [
+    {
+      "key": {
+        "cls": "M9sCoffinmakerAi",
+        "time": 7,
+        "line": 26
+      },
+      "title": "Leave the north strip",
+      "cue": "Sadistic Screech, the saw appears north",
+      "rule": "The arena becomes a corridor and the saw advances 10m at a time. Stack a little south of the centre, clear of the first strip, and attack the saw.",
+      "tolerance": 1.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "M9sCoffinmakerAi",
+        "time": 17,
+        "line": 28
+      },
+      "title": "Saws 1: lane that fires second",
+      "cue": "Half Moon, two of the four saw lanes light up",
+      "rule": "Two things to dodge at once. Stand in a lane that is not lit, on the half of the arena the first cleave misses. Go to the closest such spot, all together.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "M9sCoffinmakerAi",
+        "time": 21.2,
+        "line": 29
+      },
+      "title": "Saws 1: slide into the lit lanes",
+      "cue": "The first saws and the first cleave land",
+      "rule": "Both dangers swap. Step into a lane that has just fired, on the half that was just cleaved.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "M9sCoffinmakerAi",
+        "time": 24.6,
+        "line": 30
+      },
+      "title": "Regroup south of the centre",
+      "cue": "The second cleave lands",
+      "rule": "The saw burns everything down to the centre line next. Stack 6m south of the centre.",
+      "tolerance": 1.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "M9sCoffinmakerAi",
+        "time": 34.4,
+        "line": 32
+      },
+      "title": "Saws 2: lane that fires second",
+      "cue": "Half Moon, two of the four saw lanes light up",
+      "rule": "Two things to dodge at once. Stand in a lane that is not lit, on the half of the arena the first cleave misses. Go to the closest such spot, all together.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "M9sCoffinmakerAi",
+        "time": 38.6,
+        "line": 33
+      },
+      "title": "Saws 2: slide into the lit lanes",
+      "cue": "The first saws and the first cleave land",
+      "rule": "Both dangers swap. Step into a lane that has just fired, on the half that was just cleaved.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "M9sCoffinmakerAi",
+        "time": 42,
+        "line": 34
+      },
+      "title": "Go to the south end",
+      "cue": "The second cleave lands",
+      "rule": "Only the last 10m of the corridor stay safe. Stack 15m south.",
+      "tolerance": 1.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "M9sCoffinmakerAi",
+        "time": 51.8,
+        "line": 36
+      },
+      "title": "Saws 3: lane that fires second",
+      "cue": "Half Moon, two of the four saw lanes light up",
+      "rule": "Two things to dodge at once. Stand in a lane that is not lit, on the half of the arena the first cleave misses. Go to the closest such spot, all together.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "M9sCoffinmakerAi",
+        "time": 56,
+        "line": 37
+      },
+      "title": "Saws 3: slide into the lit lanes",
+      "cue": "The first saws and the first cleave land",
+      "rule": "Both dangers swap. Step into a lane that has just fired, on the half that was just cleaved.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "M9sCoffinmakerAi",
+        "time": 62,
+        "line": 38
+      },
+      "title": "Saws 4: lane that fires second",
+      "cue": "Half Moon, two of the four saw lanes light up",
+      "rule": "Two things to dodge at once. Stand in a lane that is not lit, on the half of the arena the first cleave misses. Go to the closest such spot, all together.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "M9sCoffinmakerAi",
+        "time": 66.2,
+        "line": 39
+      },
+      "title": "Saws 4: slide into the lit lanes",
+      "cue": "The first saws and the first cleave land",
+      "rule": "Both dangers swap. Step into a lane that has just fired, on the half that was just cleaved.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "M9sCoffinmakerAi",
+        "time": 70,
+        "line": 40
+      },
+      "title": "Regroup at the south end",
+      "cue": "The last cleave lands",
+      "rule": "Stack 15m south and finish the saw before its time runs out.",
+      "tolerance": 1.5,
+      "skip": false
+    }
+  ],
+  "toolbox": {
+    "planId": "c2L5iJfuYIWXk1v7",
+    "roleMap": {
+      "CasterDps": "dps4",
+      "MainTank": "tank1",
+      "OffTank": "tank2",
+      "RegenHealer": "healer1",
+      "ShieldHealer": "healer2",
+      "MeleeDpsA": "dps1",
+      "MeleeDpsB": "dps2",
+      "PhysRangedDps": "dps3"
+    },
+    "steps": {
+      "M9sCoffinmakerAi@7": 6,
+      "M9sCoffinmakerAi@17": 7
+    },
+    "exampleSeed": 1,
+    "residual": 3.465487
+  },
+  "draft": true
+}

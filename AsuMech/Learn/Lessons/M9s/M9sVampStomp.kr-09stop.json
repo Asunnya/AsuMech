@@ -1,0 +1,178 @@
+{
+  "scenario": "M9sVampStompScenario",
+  "strat": "KR · 09STOP",
+  "sources": [
+    {
+      "label": "09STOP AAC Heavyweight sheet (Korean)",
+      "url": "https://docs.google.com/spreadsheets/d/1iRbFEhAa6TlohwM4mXOJN00Bw-fJy6-PET21VBegYyo"
+    }
+  ],
+  "steps": [
+    {
+      "key": {
+        "cls": "M9sVampStompAi",
+        "time": 0.5,
+        "line": 21
+      },
+      "title": "Spread around the boss",
+      "cue": "Vamp Fatale appears",
+      "rule": "Loose uptime spread close to the boss: main tank in front to the north, the rest around and behind. Tanks and melee stay in reach.",
+      "roles": {
+        "MainTank": {
+          "rule": "Hold the boss in the middle, facing north; stand 5m north."
+        },
+        "OffTank": {
+          "rule": "Stand next to the main tank, slightly north-west."
+        },
+        "RegenHealer": {
+          "rule": "Stand behind the boss, on the south-west side."
+        },
+        "ShieldHealer": {
+          "rule": "Stand behind the boss, on the south-east side."
+        },
+        "MeleeDpsA": {
+          "rule": "Take the west flank."
+        },
+        "MeleeDpsB": {
+          "rule": "Take the east flank."
+        },
+        "PhysRangedDps": {
+          "rule": "Stand behind the boss, on the south-west side."
+        },
+        "CasterDps": {
+          "rule": "Stand behind the boss, on the south-east side."
+        }
+      },
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "M9sVampStompAi",
+        "time": 12.5,
+        "line": 22
+      },
+      "title": "Hardcore: tanks split north",
+      "cue": "Hardcore, tankbuster markers on both tanks",
+      "rule": "Both tanks take a separate buster. Keep south of the boss, away from them.",
+      "roles": {
+        "MainTank": {
+          "rule": "Take your buster north-west of the boss, away from the off tank and the party."
+        },
+        "OffTank": {
+          "rule": "Take your buster north-east of the boss, away from the main tank and the party."
+        }
+      },
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "M9sVampStompAi",
+        "time": 20.3,
+        "line": 23
+      },
+      "title": "Vamp Stomp: spread by the bats",
+      "cue": "Hardcore has hit, Vamp Stomp comes next",
+      "rule": "Vamp Stomp hits everything within 10m of the centre and gives everyone a curse that explodes. Tanks stand by the two inner bats, melee on the south side clear of the tanks, healers and ranged far out on the diagonals.",
+      "roles": {
+        "MainTank": {
+          "rule": "Vamp Stomp hits everything within 10m of the centre and gives everyone a curse that explodes. Stand just outside the circle where the west or north one of the two inner bats starts."
+        },
+        "OffTank": {
+          "rule": "Vamp Stomp hits everything within 10m of the centre and gives everyone a curse that explodes. Stand just outside the circle where the east or south one of the two inner bats starts."
+        },
+        "RegenHealer": {
+          "rule": "Vamp Stomp hits everything within 10m of the centre and gives everyone a curse that explodes. Go to the south-west corner, well away from everyone."
+        },
+        "ShieldHealer": {
+          "rule": "Vamp Stomp hits everything within 10m of the centre and gives everyone a curse that explodes. Go to the south-east corner, well away from everyone."
+        },
+        "MeleeDpsA": {
+          "rule": "Vamp Stomp hits everything within 10m of the centre and gives everyone a curse that explodes. Stand just outside the circle to the south-west; move over when a tank is there."
+        },
+        "MeleeDpsB": {
+          "rule": "Vamp Stomp hits everything within 10m of the centre and gives everyone a curse that explodes. Stand just outside the circle to the south-east; move over when a tank is there."
+        },
+        "PhysRangedDps": {
+          "rule": "Vamp Stomp hits everything within 10m of the centre and gives everyone a curse that explodes. Go to the north-west corner, well away from everyone."
+        },
+        "CasterDps": {
+          "rule": "Vamp Stomp hits everything within 10m of the centre and gives everyone a curse that explodes. Go to the north-east corner, well away from everyone."
+        }
+      },
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "M9sBatStompDodge",
+        "from": 30.3,
+        "to": 38.1,
+        "line": 58
+      },
+      "title": "Bats: explode tanks, melee, then the rest",
+      "cue": "Bats circle the arena, a ring grows from the centre",
+      "rule": "The bats explode in three sets, inner, middle, outer, 8m around where they stop. The growing ring sets off your own 8m curse, so meet it one group at a time: tanks first, then melee, then healers and ranged. Go to the middle once yours is gone.",
+      "roles": {
+        "MainTank": {
+          "rule": "Step in to about 6.5m on your side and let the ring set off your curse there, away from the melee. Then run to the middle."
+        },
+        "OffTank": {
+          "rule": "Step in to about 6.5m on your side and let the ring set off your curse there, away from the melee. Then run to the middle."
+        },
+        "MeleeDpsA": {
+          "rule": "Stay outside, clear of the inner bats and of the tanks, until those bats explode. Then walk in to meet the ring and stay in the middle. No gap-closer: it would set your curse off on the group."
+        },
+        "MeleeDpsB": {
+          "rule": "Stay outside, clear of the inner bats and of the tanks, until those bats explode. Then walk in to meet the ring and stay in the middle. No gap-closer: it would set your curse off on the group."
+        },
+        "RegenHealer": {
+          "rule": "Hold your diagonal through the inner and middle bats, sidestepping any that stops there. Then walk in along it, explode on the way and get clear of the outer bats."
+        },
+        "ShieldHealer": {
+          "rule": "Hold your diagonal through the inner and middle bats, sidestepping any that stops there. Then walk in along it, explode on the way and get clear of the outer bats."
+        },
+        "PhysRangedDps": {
+          "rule": "Hold your diagonal through the inner and middle bats, sidestepping any that stops there. Then walk in along it, explode on the way and get clear of the outer bats."
+        },
+        "CasterDps": {
+          "rule": "Hold your diagonal through the inner and middle bats, sidestepping any that stops there. Then walk in along it, explode on the way and get clear of the outer bats."
+        }
+      },
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "M9sVampStompAi",
+        "time": 41.6,
+        "line": 27
+      },
+      "title": "Brutal Rain: stack in the middle",
+      "cue": "The last bats explode, stack marker on a player",
+      "rule": "Everyone stacks in the middle to share all the hits of Brutal Rain. There are 3 hits, plus one for every 4 Satisfied stacks on the boss.",
+      "tolerance": 1.5,
+      "skip": false
+    }
+  ],
+  "toolbox": {
+    "planId": "c2L5iJfuYIWXk1v7",
+    "roleMap": {
+      "MeleeDpsB": "dps4",
+      "MainTank": "tank1",
+      "OffTank": "tank2",
+      "RegenHealer": "healer1",
+      "ShieldHealer": "healer2",
+      "PhysRangedDps": "dps1",
+      "CasterDps": "dps2",
+      "MeleeDpsA": "dps3"
+    },
+    "steps": {
+      "M9sVampStompAi@41.6": 6
+    },
+    "exampleSeed": 1,
+    "residual": 1.7071649
+  },
+  "draft": true
+}

@@ -21,7 +21,7 @@ public sealed class M10sInsaneAirScenario : IScenario
     public string Name => "Xtreme Spectacular to Insane Air";
     public IPhase Phase => M10sZone.Fight;
 
-    public IReadOnlyList<IScenarioAi> AiStrats => [new M10sInsaneAirAi()];
+    public IReadOnlyList<IScenarioAi> AiStrats => [new M10sInsaneAirAi(), new M10sInsaneAirAi(kr: true)];
 
     public void DrawSettings() => settingsWindow.Draw();
     public object SettingsOverrides => settingsWindow.Overrides;
@@ -57,7 +57,7 @@ public sealed class M10sInsaneAirScenario : IScenario
             ((IScenarioAi<M10sInsaneAirState>)AiStrats[idx]).Run(state, world);
 
         world.Events.Add(0f, () => world.EnforceArenaBoundary(new SquareArena(Geometry.ArenaHalfWidth), "Walked off the arena"));
-        world.Events.Add(0f, () => world.PlaceWaymarks(ToxicWaymarks));
+        world.Events.Add(0f, () => world.PlaceWaymarks(WaymarksOf(AiStrats, selectedAi)));
         world.Events.Add(0f, SpawnActors);
         world.Events.Add(BrothersAppearAt, () => { redHot?.SetVisible(true); deepBlue?.SetVisible(true); });
         world.Events.Add(XtremeCastAt, () =>

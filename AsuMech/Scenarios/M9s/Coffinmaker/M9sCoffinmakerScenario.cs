@@ -17,7 +17,7 @@ public sealed class M9sCoffinmakerScenario : IScenario
     public IPhase Phase => M9sZone.Fight;
     public bool SupportsSolo => true;
 
-    public IReadOnlyList<IScenarioAi> AiStrats => [new M9sCoffinmakerAi()];
+    public IReadOnlyList<IScenarioAi> AiStrats => [new M9sCoffinmakerAi(), new M9sCoffinmakerAi(kr: true)];
 
     public void DrawSettings() => settingsWindow.Draw();
     private readonly M9sCoffinmakerSettingsWindow settingsWindow = new();

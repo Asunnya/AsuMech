@@ -6,9 +6,10 @@ using AsuMech.Core.SimObjects;
 
 namespace AsuMech.Scenarios.M9s.Aetherletting;
 
-public sealed class M9sAetherlettingAi : IScenarioAi<M9sAetherlettingState>
+public sealed class M9sAetherlettingAi(bool kr = false) : IScenarioAi<M9sAetherlettingState>
 {
-    public string Name => "Toxic / Hector";
+    public string Name => kr ? "KR · 09STOP" : "Toxic / Hector";
+    public string Group => kr ? "KR" : "NA";
 
     private const float EdgeRadius = 18f;
     private const float SeamOffset = 3f;

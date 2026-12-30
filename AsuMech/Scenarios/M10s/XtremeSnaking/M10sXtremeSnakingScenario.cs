@@ -22,7 +22,7 @@ public sealed class M10sXtremeSnakingScenario : IScenario
     public string Name => "Xtreme Snaking to Insane Air";
     public IPhase Phase => M10sZone.Fight;
 
-    public IReadOnlyList<IScenarioAi> AiStrats => [new M10sXtremeSnakingAi()];
+    public IReadOnlyList<IScenarioAi> AiStrats => [new M10sXtremeSnakingAi(), new M10sXtremeSnakingAi(kr: true)];
 
     public void DrawSettings() => settingsWindow.Draw();
     public object SettingsOverrides => settingsWindow.Overrides;
@@ -62,7 +62,7 @@ public sealed class M10sXtremeSnakingScenario : IScenario
             ((IScenarioAi<M10sXtremeSnakingState>)AiStrats[idx]).Run(state, world);
 
         world.Events.Add(0f, () => world.EnforceArenaBoundary(new SquareArena(Geometry.ArenaHalfWidth), "Walked off the arena"));
-        world.Events.Add(0f, () => world.PlaceWaymarks(ToxicWaymarks));
+        world.Events.Add(0f, () => world.PlaceWaymarks(WaymarksOf(AiStrats, selectedAi)));
         world.Events.Add(0f, SpawnActors);
         world.Events.Add(SnakingCastAt, () =>
         {

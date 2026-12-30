@@ -5,11 +5,13 @@ using AsuMech.Core.SimObjects;
 
 namespace AsuMech.Scenarios.M9s.Final;
 
-public sealed class M9sFinalAi : IScenarioAi<M9sFinalState>
+public sealed class M9sFinalAi(bool kr = false) : IScenarioAi<M9sFinalState>
 {
-    public string Name => "Toxic / Hector";
+    public string Name => kr ? "KR · 09STOP" : "Toxic / Hector";
+    public string Group => kr ? "KR" : "NA";
 
     private static readonly float[] RingArenaRadii = [2f, 3.5f, 5f, 8.5f, 10f, 11f, 12f, 14.5f, 17f, 19f];
+    private const float RingEdgeRadius = 18.5f;
     private const float RingReach = M9sConstants.Geometry.RingArenaRadius - 1f;
     private const float PulseClearance = 6.5f;
     private const float PulseWaitReach = 18f;
@@ -22,7 +24,7 @@ public sealed class M9sFinalAi : IScenarioAi<M9sFinalState>
     public void Run(M9sFinalState stateParam, SimWorld world)
     {
         state = stateParam;
-        var dodge = new M9sBatStompDodge(world, state.Bats, IsInsideRingArena, RingArenaRadii);
+        var dodge = new M9sBatStompDodge(world, state.Bats, IsInsideRingArena, Homes(state.Bats));
         var ai = new AiManager(world);
         ai.Move(0.5f, Uptime);
         ai.Move(1.72f, () => AiMove.Create(dodge.MarkerSpots()).NaturalOrder());
@@ -33,7 +35,7 @@ public sealed class M9sFinalAi : IScenarioAi<M9sFinalState>
         ai.Move(23.02f, () => AiMove.All(OutsideCleave(state.HalfMoonShortRotation)));
         ai.Move(28.02f, () => AiMove.All(OutsideCleave(state.HalfMoonLongRotation)));
 
-        ai.Move(31.0f, TanksNorthPartySouthForBigHardcore);
+        ai.Move(31.0f, kr ? TanksFarNorthPartyBehindTheBoss : TanksNorthPartySouthForBigHardcore);
         ai.Move(38.2f, () => AiMove.All(NearestSpotClearOfPulses(new Vector2(0f, 5f))));
 
         ai.Move(47.5f, () => AiMove.All(GapNearest(0, 180f)));
@@ -43,6 +45,8 @@ public sealed class M9sFinalAi : IScenarioAi<M9sFinalState>
         ai.Move(57.66f, () => AiMove.All(GapNearest(4, scratchBearing)));
         ai.Move(60.10f, () => AiMove.All(new Vector2(0f, 3f)));
     }
+
+    private M9sStompHomes Homes(M9sBatPattern bats) => kr ? M9sStompHomes.Kr(bats, RingEdgeRadius) : M9sStompHomes.Toxic(RingArenaRadii);
 
     private static IAiMove Uptime() => AiMove.Create(
         new(0f, -5f),
@@ -64,6 +68,17 @@ public sealed class M9sFinalAi : IScenarioAi<M9sFinalState>
         new(2f, 12f),
         new(-2f, 12f),
         new(2f, 12f)
+    ).NaturalOrder();
+
+    private static IAiMove TanksFarNorthPartyBehindTheBoss() => AiMove.Create(
+        new(-12.5f, -13.8f),
+        new(12.5f, -13.8f),
+        new(0f, 5f),
+        new(0f, 5f),
+        new(0f, 5f),
+        new(0f, 5f),
+        new(0f, 5f),
+        new(0f, 5f)
     ).NaturalOrder();
 
     private Vector2 OutsideCleave(float cleaveRotation)

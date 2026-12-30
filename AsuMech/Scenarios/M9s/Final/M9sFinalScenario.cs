@@ -20,7 +20,7 @@ public sealed class M9sFinalScenario : IScenario
     public IPhase Phase => M9sZone.Fight;
     public bool SupportsSolo => true;
 
-    public IReadOnlyList<IScenarioAi> AiStrats => [new M9sFinalAi()];
+    public IReadOnlyList<IScenarioAi> AiStrats => [new M9sFinalAi(), new M9sFinalAi(kr: true)];
 
     public void DrawSettings() => settingsWindow.Draw();
     private readonly M9sFinalSettingsWindow settingsWindow = new();

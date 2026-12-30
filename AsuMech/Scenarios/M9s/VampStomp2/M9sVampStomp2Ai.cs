@@ -1,15 +1,18 @@
 using System;
+using System.Linq;
 using System.Numerics;
 using AsuMech.Core.Game.Ai;
 using AsuMech.Core.SimObjects;
 
 namespace AsuMech.Scenarios.M9s.VampStomp2;
 
-public sealed class M9sVampStomp2Ai : IScenarioAi<M9sVampStomp2State>
+public sealed class M9sVampStomp2Ai(bool kr = false) : IScenarioAi<M9sVampStomp2State>
 {
-    public string Name => "Toxic / Hector";
+    public string Name => kr ? "KR · 09STOP" : "Toxic / Hector";
+    public string Group => kr ? "KR" : "NA";
 
     private static readonly float[] RingArenaRadii = [2f, 3.5f, 5f, 8.5f, 10f, 11f, 12f, 14.5f, 17f, 19f];
+    private const float RingEdgeRadius = 18.5f;
     private const float RingReach = M9sConstants.Geometry.RingArenaRadius - 1f;
     private const float PulseClearance = 6.5f;
     private const float StompClearRadius = 11f;
@@ -21,11 +24,11 @@ public sealed class M9sVampStomp2Ai : IScenarioAi<M9sVampStomp2State>
     public void Run(M9sVampStomp2State stateParam, SimWorld world)
     {
         state = stateParam;
-        var dodge = new M9sBatStompDodge(world, state.Bats, IsInsideRingArena, RingArenaRadii);
+        var dodge = new M9sBatStompDodge(world, state.Bats, IsInsideRingArena, Homes(state.Bats));
         var ai = new AiManager(world);
         ai.Move(0.5f, Uptime);
         ai.Move(12.5f, TanksSplitForHardcore);
-        ai.Move(21.3f, WaitNearMarkersClearOfPulsesAndStomp);
+        ai.Move(21.3f, () => WaitNearMarkersClearOfPulsesAndStomp(dodge.MarkerSpots()));
         ai.Move(25.3f, () => AiMove.Create(dodge.MarkerSpots()).NaturalOrder());
         world.Events.Add(30.3f, () => dodge.DodgeBatRing(0, 30.3f, 34.6f));
         world.Events.Add(34.6f, () => dodge.DodgeBatRing(1, 34.6f, 38.1f));
@@ -34,6 +37,8 @@ public sealed class M9sVampStomp2Ai : IScenarioAi<M9sVampStomp2State>
         ai.Move(46.6f, () => AiMove.All(OutsideCleave(state.HalfMoonLongRotation)));
         ai.Move(49.6f, () => AiMove.All(new Vector2(0f, -2f)));
     }
+
+    private M9sStompHomes Homes(M9sBatPattern bats) => kr ? M9sStompHomes.Kr(bats, RingEdgeRadius) : M9sStompHomes.Toxic(RingArenaRadii);
 
     private static IAiMove Uptime() => AiMove.Create(
         new(0f, -5f),
@@ -57,16 +62,8 @@ public sealed class M9sVampStomp2Ai : IScenarioAi<M9sVampStomp2State>
         new(5f, 6f)
     ).NaturalOrder();
 
-    private IAiMove WaitNearMarkersClearOfPulsesAndStomp()
-    {
-        var spots = new Vector2?[8];
-        for (var slot = 0; slot < 8; slot++)
-        {
-            var marker = M9sBatPattern.AtBearing(M9sBatStompDodge.ToxicMarkerBearings[slot], M9sBatStompDodge.MarkerRadius);
-            spots[slot] = NearestSpotClearOfPulses(new Vector2(marker.X, marker.Z));
-        }
-        return AiMove.Create(spots).NaturalOrder();
-    }
+    private IAiMove WaitNearMarkersClearOfPulsesAndStomp(Vector2?[] markers)
+        => AiMove.Create(markers.Select(marker => marker is { } spot ? NearestSpotClearOfPulses(spot) : (Vector2?)null).ToArray()).NaturalOrder();
 
     private Vector2 NearestSpotClearOfPulses(Vector2 home)
     {

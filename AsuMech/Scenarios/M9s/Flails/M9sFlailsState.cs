@@ -19,6 +19,7 @@ public sealed class M9sFlailsState
 
     public static readonly float[] RoundCastAt = [17.26f, 35.43f, 53.58f];
     public static readonly float[] RoundResolveAt = [24.26f, 42.42f, 60.57f];
+    public static readonly float[] FlailsDieAt = [39.60f, 57.76f, 75.91f];
     public static readonly float[] PuddleAppearAt = [24.96f, 43.39f, 61.38f];
     public static readonly float[] PuddleGrowAt = [28.26f, 46.38f, 64.51f];
     public static readonly float[] DoornailDeadlineAt = [42.42f, 60.57f, 78.61f];
@@ -77,6 +78,13 @@ public sealed class M9sFlailsState
         for (var round = 0; round < 3; round++)
             if (time >= RoundCastAt[round]) latest = round;
         return latest;
+    }
+
+    public static int? RoundWithLiveFlails(float time)
+    {
+        for (var round = 0; round < 3; round++)
+            if (time >= RoundResolveAt[round] && time < FlailsDieAt[round]) return round;
+        return null;
     }
 
     public static bool IsInsideSaw(SawHit hit, Vector3 point, float margin)

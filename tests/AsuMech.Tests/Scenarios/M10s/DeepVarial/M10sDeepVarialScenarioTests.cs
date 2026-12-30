@@ -53,6 +53,14 @@ public class M10sDeepVarialScenarioTests
             .Play();
 
     [Test]
+    public void StandingInTheFireCutbackLeavesKills()
+        => Negative<Scenario>(PhysRangedDps)
+            .Overrides<M10sDeepVarialStateOverrides>(o => Pinned(o, playerFire: true))
+            .TeleportAt(Scenario.CutbackHitAt - 1f, to: new Vector2(10f, 10f))
+            .At(Scenario.CutbackHitAt + 2.5f, p => Assert.That(p.Member(PhysRangedDps)!.IsAlive(), Is.True))
+            .ShouldKill(ActionId.CutbackBlaze, PhysRangedDps);
+
+    [Test]
     public void SplittingTheStackKillsTheRest()
         => Negative<Scenario>(MainTank)
             .Overrides<M10sDeepVarialStateOverrides>(o => Pinned(o, playerFire: false))

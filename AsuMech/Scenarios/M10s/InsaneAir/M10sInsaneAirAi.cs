@@ -8,13 +8,16 @@ using static AsuMech.Scenarios.M10s.InsaneAir.M10sInsaneAirScenario;
 
 namespace AsuMech.Scenarios.M10s.InsaneAir;
 
-public sealed class M10sInsaneAirAi : IScenarioAi<M10sInsaneAirState>
+public sealed class M10sInsaneAirAi(bool kr = false) : IScenarioAi<M10sInsaneAirState>
 {
-    public string Name => "Hector (Toxic)";
+    public string Name => kr ? "KR · 09STOP" : "Hector (Toxic)";
+    public string Group => kr ? "KR" : "NA";
 
     private static readonly Vector2 NorthWall = new(0f, -17.5f);
     private const float FanRadius = 4.5f;
     private static readonly float[] FanAngles = [-67.5f, -22.5f, 22.5f, 67.5f];
+    private static readonly float[] KrFanAngles = [-22.5f, 22.5f, -67.5f, 67.5f];
+    private const float KrPartyTowardTheBoss = 7.5f;
     private const float StackOut = 3.5f;
     private const float TankOut = 2f;
     private const float PartyIn = 6.5f;
@@ -59,12 +62,27 @@ public sealed class M10sInsaneAirAi : IScenarioAi<M10sInsaneAirState>
         var place = PlaceInGroup(role);
         return move switch
         {
-            SurfMove.Snap => board + Rotate(outward, FanAngles[place] * MathF.PI / 180f) * FanRadius,
+            SurfMove.Snap => board + Rotate(outward, (kr ? KrFanAngles : FanAngles)[place] * MathF.PI / 180f) * FanRadius,
             SurfMove.Reentry => board + outward * StackOut + StackOffset(role) * 0.5f,
+            _ when kr => place == 0 ? board : BetweenTheBossAndTheBoard(board, BossBefore(blue, round), place),
             _ => place == 0
                 ? board + outward * TankOut
                 : board - outward * PartyIn + new Vector2(-outward.Y, outward.X) * PartySpread * (place - 2),
         };
+    }
+
+    private Vector2 BossBefore(bool blue, int round) => (blue, round) switch
+    {
+        (true, 0) => InsaneAirVariant.DeepBlueStart,
+        (false, 0) => InsaneAirVariant.RedHotStart,
+        (true, _) => state.Variant.DeepBlueStop(round - 1),
+        _ => state.Variant.RedHotStop(round - 1),
+    };
+
+    private static Vector2 BetweenTheBossAndTheBoard(Vector2 board, Vector2 boss, int place)
+    {
+        var toTheBoss = Vector2.Normalize(boss - board);
+        return board + toTheBoss * KrPartyTowardTheBoss + new Vector2(-toTheBoss.Y, toTheBoss.X) * PartySpread * (place - 2);
     }
 
     private static Vector2 Rotate(Vector2 v, float radians) =>

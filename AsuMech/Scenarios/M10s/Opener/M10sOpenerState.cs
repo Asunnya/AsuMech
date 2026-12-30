@@ -14,6 +14,10 @@ public sealed class M10sOpenerState
     public IReadOnlyList<PartyRole> FloaterOrder { get; }
     public PartyRole PyrotationTarget { get; }
 
+    // Where the tank parks Red Hot, in the west frame.
+    public Vector2 InfernoBossSpot { get; set; } = M10sOpenerScenario.InfernoBossSpot;
+    public Vector2 CutbackBossSpot { get; set; } = M10sOpenerScenario.CutbackBossSpot;
+
     // Set once Cutback Blaze aims: the bearing of its middle, from Red Hot.
     public float? CutbackBearing { get; set; }
     public Vector3 CutbackOrigin { get; set; }

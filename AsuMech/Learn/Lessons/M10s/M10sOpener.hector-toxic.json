@@ -16,7 +16,7 @@
       "key": {
         "cls": "M10sOpenerAi",
         "time": 0.3,
-        "line": 47
+        "line": 73
       },
       "title": "Hot Impact: tanks share the buster",
       "cue": "Red Hot walks to the middle",
@@ -36,7 +36,7 @@
       "key": {
         "cls": "M10sOpenerAi",
         "time": 21.4,
-        "line": 48
+        "line": 74
       },
       "title": "Flame Floater: gather in front of Red Hot",
       "cue": "Red Hot jumps to a wall",
@@ -49,7 +49,7 @@
         "cls": "M10sOpenerAi",
         "from": 23.07,
         "to": 29.09,
-        "line": 52
+        "line": 78
       },
       "title": "Take your Flame Floater spot",
       "cue": "A number and a tether on you",
@@ -62,7 +62,7 @@
         "cls": "M10sOpenerAi",
         "from": 30.27,
         "to": 39.98,
-        "line": 53
+        "line": 79
       },
       "title": "Back to the group after your charge",
       "cue": "The charge hits you",
@@ -74,7 +74,7 @@
       "key": {
         "cls": "M10sOpenerAi",
         "time": 37.82,
-        "line": 55
+        "line": 82
       },
       "title": "Number 3 joins the group",
       "cue": "You are out of the corner",
@@ -86,7 +86,7 @@
       "key": {
         "cls": "M10sOpenerAi",
         "time": 41.38,
-        "line": 56
+        "line": 83
       },
       "title": "Alley-oop Inferno: line up the puddles",
       "cue": "The last charge hits",
@@ -124,7 +124,7 @@
       "key": {
         "cls": "M10sOpenerAi",
         "time": 53.2,
-        "line": 57
+        "line": 84
       },
       "title": "Cutback Blaze: bait between boss and fire",
       "cue": "The spreads drop their puddles",
@@ -136,7 +136,7 @@
       "key": {
         "cls": "M10sOpenerAi",
         "time": 63.41,
-        "line": 58
+        "line": 85
       },
       "title": "Cross behind Red Hot",
       "cue": "Cutback Blaze hits",
@@ -149,7 +149,7 @@
         "cls": "M10sOpenerAi",
         "from": 69.7,
         "to": 73.729996,
-        "line": 62
+        "line": 89
       },
       "title": "Pyrotation: move after each hit",
       "cue": "A Pyrotation hit lands",
@@ -161,7 +161,7 @@
       "key": {
         "cls": "M10sOpenerAi",
         "time": 83.16,
-        "line": 66
+        "line": 93
       },
       "title": "Back to the middle",
       "cue": "Divers' Dare has hit and the fire fades",

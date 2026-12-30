@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Numerics;
 using AsuMech.Core.Game;
+using AsuMech.Core.Game.Ai;
 
 namespace AsuMech.Scenarios.M10s;
 
@@ -20,6 +21,22 @@ public static class M10sConstants
         new(WaymarkSlot.Three, new Vector3( 11.95f, 0f,  12.02f)),
         new(WaymarkSlot.Four,  new Vector3(-11.76f, 0f,  11.61f)),
     ];
+
+    public static IReadOnlyList<Waymark> KrWaymarks =>
+    [
+        new(WaymarkSlot.A,     new Vector3(   0f, 0f, -14.2f)),
+        new(WaymarkSlot.B,     new Vector3(13.6f, 0f,     0f)),
+        new(WaymarkSlot.C,     new Vector3(   0f, 0f,  14.2f)),
+        new(WaymarkSlot.D,     new Vector3(-13.6f, 0f,    0f)),
+        new(WaymarkSlot.One,   new Vector3(-5.8f, 0f,  -4.4f)),
+        new(WaymarkSlot.Two,   new Vector3( 5.8f, 0f,  -4.4f)),
+        new(WaymarkSlot.Three, new Vector3( 5.8f, 0f,   4.4f)),
+        new(WaymarkSlot.Four,  new Vector3(-5.8f, 0f,   4.4f)),
+    ];
+
+    // The marks a scenario puts down are the strat's own.
+    public static IReadOnlyList<Waymark> WaymarksOf(IReadOnlyList<IScenarioAi> strats, int? selected) =>
+        selected is { } i && i < strats.Count && strats[i].Group == "KR" ? KrWaymarks : ToxicWaymarks;
 
     public static class BNpcBaseId
     {

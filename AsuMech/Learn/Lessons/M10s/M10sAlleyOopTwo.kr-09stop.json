@@ -1,0 +1,128 @@
+{
+  "scenario": "M10sAlleyOopTwoScenario",
+  "strat": "KR · 09STOP",
+  "sources": [
+    {
+      "label": "09STOP AAC Heavyweight sheet (Korean)",
+      "url": "https://docs.google.com/spreadsheets/d/1iRbFEhAa6TlohwM4mXOJN00Bw-fJy6-PET21VBegYyo"
+    }
+  ],
+  "steps": [
+    {
+      "key": {
+        "cls": "M10sAlleyOopTwoAi",
+        "time": 0.3,
+        "line": 60
+      },
+      "title": "Clock spots on the walls",
+      "cue": "Alley-oop comes with Inferno",
+      "rule": "Everyone stands at the wall in their own direction, corners included, for one cone and one puddle each. The waymarks are too far in for this.",
+      "roles": {
+        "MainTank": {
+          "rule": "Stand at the middle of the north wall. You get one cone and drop one puddle there."
+        },
+        "OffTank": {
+          "rule": "Stand at the middle of the south wall. You get one cone and drop one puddle there."
+        },
+        "RegenHealer": {
+          "rule": "Stand at the middle of the west wall. You get one cone and drop one puddle there."
+        },
+        "ShieldHealer": {
+          "rule": "Stand at the middle of the east wall. You get one cone and drop one puddle there."
+        },
+        "MeleeDpsA": {
+          "rule": "Stand in the south-west corner. You get one cone and drop one puddle there."
+        },
+        "MeleeDpsB": {
+          "rule": "Stand in the south-east corner. You get one cone and drop one puddle there."
+        },
+        "PhysRangedDps": {
+          "rule": "Stand in the north-west corner. You get one cone and drop one puddle there."
+        },
+        "CasterDps": {
+          "rule": "Stand in the north-east corner. You get one cone and drop one puddle there."
+        }
+      },
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "M10sAlleyOopTwoAi",
+        "time": 13.7,
+        "line": 61
+      },
+      "title": "Double-dip: step clockwise",
+      "cue": "Double-dip only, the first cones hit",
+      "rule": "Double-dip fires the same cones again: slide half a spot clockwise along the wall. On Reverse Alley-oop the second cones hit the gaps, so stay.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "M10sAlleyOopTwoAi",
+        "time": 16.230001,
+        "line": 62
+      },
+      "title": "Stack in the middle, off tank out",
+      "cue": "The second cones hit, your puddle drops",
+      "rule": "The party stacks in the centre for the first Pyrotation. Deep Impact goes to the furthest player from Deep Blue.",
+      "roles": {
+        "OffTank": {
+          "rule": "Go 8m south-west of the centre and stay there: you take Deep Impact alone, away from the stack."
+        }
+      },
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "M10sAlleyOopTwoAi",
+        "from": 24.94,
+        "to": 26.95,
+        "line": 66
+      },
+      "title": "Pyrotation: walk round the middle",
+      "cue": "A Pyrotation hit lands",
+      "rule": "Three shared hits, each leaves a puddle. After each one move on together, clockwise: first 8m north, then 8m east.",
+      "tolerance": 1.5,
+      "skip": false,
+      "roles": {
+        "OffTank": {
+          "rule": "You are out for Deep Impact, the party moves without you."
+        }
+      }
+    },
+    {
+      "key": {
+        "cls": "M10sAlleyOopTwoAi",
+        "time": 29.36,
+        "line": 68
+      },
+      "title": "End by waymark 3",
+      "cue": "The last Pyrotation hit lands",
+      "rule": "Step 8m on together, to waymark 3 in the south-east, clear of the fire, for Divers' Dare.",
+      "tolerance": 1.5,
+      "skip": false
+    }
+  ],
+  "toolbox": {
+    "planId": "syjvfhacdxz7awet",
+    "roleMap": {
+      "MeleeDpsA": "dps4",
+      "OffTank": "tank1",
+      "MainTank": "tank2",
+      "ShieldHealer": "healer1",
+      "RegenHealer": "healer2",
+      "MeleeDpsB": "dps1",
+      "PhysRangedDps": "dps2",
+      "CasterDps": "dps3"
+    },
+    "steps": {
+      "M10sAlleyOopTwoAi@16.23": 3
+    },
+    "exampleSeed": 1,
+    "residual": 3.181216
+  },
+  "draft": true
+}

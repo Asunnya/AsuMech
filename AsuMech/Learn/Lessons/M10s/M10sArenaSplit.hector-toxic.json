@@ -16,7 +16,7 @@
       "key": {
         "cls": "M10sArenaSplitAi",
         "time": 0.5,
-        "line": 44
+        "line": 45
       },
       "title": "Spread to the corners",
       "cue": "Red Hot is about to split the arena",
@@ -54,7 +54,7 @@
       "key": {
         "cls": "M10sArenaSplitAi",
         "time": 20.81,
-        "line": 45
+        "line": 46
       },
       "title": "Alley-oop: proteans on your side",
       "cue": "The puddles drop, Deep Blue lands on one half",
@@ -92,7 +92,7 @@
       "key": {
         "cls": "M10sArenaSplitAi",
         "time": 26.15,
-        "line": 46
+        "line": 47
       },
       "title": "Dodge the second cones",
       "cue": "The first cones hit",
@@ -104,7 +104,7 @@
       "key": {
         "cls": "M10sArenaSplitAi",
         "time": 28.73,
-        "line": 47
+        "line": 48
       },
       "title": "Get away from the steam",
       "cue": "The second cones hit, puddles start to boil",
@@ -116,7 +116,7 @@
       "key": {
         "cls": "M10sArenaSplitAi",
         "time": 30.5,
-        "line": 48
+        "line": 49
       },
       "title": "Freaky Pyrotation: pair up",
       "cue": "Stack markers on four players",
@@ -128,7 +128,7 @@
       "key": {
         "cls": "M10sArenaSplitAi",
         "time": 34.04,
-        "line": 49
+        "line": 50
       },
       "title": "Stand upwind of your stack",
       "cue": "Freaky Pyrotation has hit, a wave rises at a wall",
@@ -140,7 +140,7 @@
       "key": {
         "cls": "M10sArenaSplitAi",
         "time": 42.72,
-        "line": 50
+        "line": 51
       },
       "title": "Light party stack",
       "cue": "The wave carries you",

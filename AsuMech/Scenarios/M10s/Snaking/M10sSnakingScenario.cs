@@ -21,7 +21,7 @@ public sealed class M10sSnakingScenario : IScenario
     public string Name => "Fire/Watersnaking to Hot Impact";
     public IPhase Phase => M10sZone.Fight;
 
-    public IReadOnlyList<IScenarioAi> AiStrats => [new M10sSnakingAi()];
+    public IReadOnlyList<IScenarioAi> AiStrats => [new M10sSnakingAi(), new M10sSnakingAi(kr: true)];
 
     public void DrawSettings() => settingsWindow.Draw();
     public object SettingsOverrides => settingsWindow.Overrides;
@@ -70,7 +70,7 @@ public sealed class M10sSnakingScenario : IScenario
             ((IScenarioAi<M10sSnakingState>)AiStrats[idx]).Run(state, world);
 
         world.Events.Add(0f, () => world.EnforceArenaBoundary(new SquareArena(Geometry.ArenaHalfWidth), "Walked off the arena"));
-        world.Events.Add(0f, () => world.PlaceWaymarks(ToxicWaymarks));
+        world.Events.Add(0f, () => world.PlaceWaymarks(WaymarksOf(AiStrats, selectedAi)));
         world.Events.Add(0f, SpawnActors);
         world.Events.Add(6.07f, () =>
         {

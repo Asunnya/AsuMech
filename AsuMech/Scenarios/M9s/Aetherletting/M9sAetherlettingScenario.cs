@@ -21,7 +21,7 @@ public sealed class M9sAetherlettingScenario : IScenario
     public IPhase Phase => M9sZone.Fight;
     public bool SupportsSolo => true;
 
-    public IReadOnlyList<IScenarioAi> AiStrats => [new M9sAetherlettingAi()];
+    public IReadOnlyList<IScenarioAi> AiStrats => [new M9sAetherlettingAi(), new M9sAetherlettingAi(kr: true)];
 
     public void DrawSettings() => settingsWindow.Draw();
     private readonly M9sAetherlettingSettingsWindow settingsWindow = new();

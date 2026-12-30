@@ -22,7 +22,7 @@ public sealed class M10sArenaSplitScenario : IScenario
     public string Name => "Arena Split";
     public IPhase Phase => M10sZone.Fight;
 
-    public IReadOnlyList<IScenarioAi> AiStrats => [new M10sArenaSplitAi()];
+    public IReadOnlyList<IScenarioAi> AiStrats => [new M10sArenaSplitAi(), new M10sArenaSplitAi(kr: true)];
 
     public void DrawSettings() => settingsWindow.Draw();
     public object SettingsOverrides => settingsWindow.Overrides;
@@ -109,7 +109,7 @@ public sealed class M10sArenaSplitScenario : IScenario
             ((IScenarioAi<M10sArenaSplitState>)AiStrats[idx]).Run(state, world);
 
         world.Events.Add(0f, () => world.EnforceArenaBoundary(new SquareArena(Geometry.ArenaHalfWidth), "Walked off the arena"));
-        world.Events.Add(0f, () => world.PlaceWaymarks(ToxicWaymarks));
+        world.Events.Add(0f, () => world.PlaceWaymarks(WaymarksOf(AiStrats, selectedAi)));
         world.Events.Add(0f, SpawnActors);
         world.Events.Add(3.87f, () => redHot?.AddStatus(StatusId.DirectionalDisregard));
         world.Events.Add(LeapAt, () =>

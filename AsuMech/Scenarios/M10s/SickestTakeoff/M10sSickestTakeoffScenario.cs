@@ -20,7 +20,7 @@ public sealed class M10sSickestTakeoffScenario : IScenario
     public string Name => "Sickest Take-off to Deep Impact";
     public IPhase Phase => M10sZone.Fight;
 
-    public IReadOnlyList<IScenarioAi> AiStrats => [new M10sSickestTakeoffAi()];
+    public IReadOnlyList<IScenarioAi> AiStrats => [new M10sSickestTakeoffAi(), new M10sSickestTakeoffAi(kr: true)];
 
     public void DrawSettings() => settingsWindow.Draw();
     public object SettingsOverrides => settingsWindow.Overrides;
@@ -64,7 +64,7 @@ public sealed class M10sSickestTakeoffScenario : IScenario
             ((IScenarioAi<M10sSickestTakeoffState>)AiStrats[idx]).Run(state, world);
 
         world.Events.Add(0f, () => world.EnforceArenaBoundary(new SquareArena(Geometry.ArenaHalfWidth), "Walked off the arena"));
-        world.Events.Add(0f, () => world.PlaceWaymarks(ToxicWaymarks));
+        world.Events.Add(0f, () => world.PlaceWaymarks(WaymarksOf(AiStrats, selectedAi)));
         world.Events.Add(0f, SpawnActors);
         world.Events.Add(ArriveAt, () => { deepBlue?.SetVisible(true); deepBlue?.PlayActionTimeline(TimelineId.Arrive); });
         foreach (var at in new[] { 5.49f, 9.55f, 15.6f })

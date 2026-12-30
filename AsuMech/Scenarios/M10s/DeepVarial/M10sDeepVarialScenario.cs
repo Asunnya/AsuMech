@@ -22,7 +22,7 @@ public sealed class M10sDeepVarialScenario : IScenario
     public string Name => "Deep Varial to Deep Impact";
     public IPhase Phase => M10sZone.Fight;
 
-    public IReadOnlyList<IScenarioAi> AiStrats => [new M10sDeepVarialAi()];
+    public IReadOnlyList<IScenarioAi> AiStrats => [new M10sDeepVarialAi(), new M10sDeepVarialAi(kr: true)];
 
     public void DrawSettings() => settingsWindow.Draw();
     public object SettingsOverrides => settingsWindow.Overrides;
@@ -62,6 +62,10 @@ public sealed class M10sDeepVarialScenario : IScenario
     private const float LeapSpeed = 30f;
     private const float ChaseSpeed = 12f;
     private const float InfernoFireDelay = 0.18f;
+    private const float CutbackFireDelay = 0.3f;
+    private const float FireArmDelay = 1.5f;
+    private const float BurnToDeath = 1f;
+    private const float FireFadesAt = 55.89f;
     private const uint FireArg2Base = 0x50;
 
     private SimWorld world = null!;
@@ -76,6 +80,7 @@ public sealed class M10sDeepVarialScenario : IScenario
     private readonly SimEnemy?[] orbHelpers = new SimEnemy?[4];
     private readonly SimEnemy?[] landingHelpers = new SimEnemy?[M10sDeepVarialState.Jumps];
     private readonly SimEnemy?[] aethers = new SimEnemy?[12];
+    private BurningGround ground = null!;
     private readonly List<SimEventObject> fireVisuals = [];
     private uint nextFireArg;
 
@@ -85,13 +90,14 @@ public sealed class M10sDeepVarialScenario : IScenario
         state = new M10sDeepVarialState(world.Rng, settingsWindow.Overrides, world.Party.PlayerRole);
         state.AerialLandings.Clear();
         state.InfernoPuddles.Clear();
+        ground = new BurningGround(StatusId.Burns, BurnToDeath, "stood in its lingering fire");
         fireVisuals.Clear();
         nextFireArg = 0;
         if (selectedAi is { } idx && idx < AiStrats.Count)
             ((IScenarioAi<M10sDeepVarialState>)AiStrats[idx]).Run(state, world);
 
         world.Events.Add(0f, () => world.EnforceArenaBoundary(new SquareArena(Geometry.ArenaHalfWidth), "Walked off the arena"));
-        world.Events.Add(0f, () => world.PlaceWaymarks(ToxicWaymarks));
+        world.Events.Add(0f, () => world.PlaceWaymarks(WaymarksOf(AiStrats, selectedAi)));
         world.Events.Add(0f, SpawnActors);
         world.Events.Add(0.1f, SplitFireAndWater);
         world.Events.Add(DeepVarialAt - 0.05f, () =>
@@ -145,7 +151,7 @@ public sealed class M10sDeepVarialScenario : IScenario
         world.Events.Add(SecondSteamAt, () => BurstAethers(aethers.Length));
         world.Events.Add(TakeoffOrbsAt, () => ResolveOrbs(state.TakeoffSpread, Actions.AwesomeSplash, Actions.AwesomeSlab));
         world.Events.Add(CutbackHitAt, () => redHot?.Cast(Actions.CutbackBlazeCleave));
-        world.Events.Add(CutbackHitAt + 0.3f, DropCutbackFire);
+        world.Events.Add(CutbackHitAt + CutbackFireDelay, DropCutbackFire);
         world.Events.Add(DeepImpactCastAt, () => deepBlue?.Cast(ActionId.DeepImpact, animationLock: 0.2f));
         world.Events.Add(DeepImpactHitAt, DeepImpact);
         world.Events.Add(DiversDareAt, () =>
@@ -153,8 +159,11 @@ public sealed class M10sDeepVarialScenario : IScenario
             redHot?.Cast(Actions.DiversDare);
             deepBlue?.Cast(Actions.DiversDareBlue);
         });
+        world.Events.Add(FireFadesAt, () => ground.PutOut(world.Party));
         world.Events.Add(56f, () => { });
     }
+
+    public void Tick(float delta, float elapsed) => ground.Tick(world.Party, delta, elapsed);
 
     private void SpawnActors()
     {
@@ -339,7 +348,10 @@ public sealed class M10sDeepVarialScenario : IScenario
 
     private void DropCutbackFire()
     {
-        if (state.CutbackBearing is { } bait) ShowFire(EObjId.CutbackFire, new Placement(state.CutbackOrigin, bait));
+        if (state.CutbackBearing is not { } bait) return;
+        var direction = new Vector2(MathF.Sin(bait), MathF.Cos(bait));
+        ground.AddSlice(ActionId.CutbackBlaze, CutbackHitAt + CutbackFireDelay + FireArmDelay, state.CutbackOrigin, direction, Actions.CutbackBlazeHalfAngle);
+        ShowFire(EObjId.CutbackFire, new Placement(state.CutbackOrigin, bait));
     }
 
     private void DeepImpact()

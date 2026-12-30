@@ -16,7 +16,7 @@
       "key": {
         "cls": "M9sDeathmatchAi",
         "time": 0.5,
-        "line": 25
+        "line": 26
       },
       "title": "Wait under the boss",
       "cue": "Undead Deathmatch is next",
@@ -28,7 +28,7 @@
       "key": {
         "cls": "M9sDeathmatchAi",
         "time": 3,
-        "line": 26
+        "line": 27
       },
       "title": "Four in each tower",
       "cue": "Undead Deathmatch, two large towers appear",
@@ -55,7 +55,7 @@
         "cls": "M9sDeathmatchAi",
         "from": 12.059999,
         "to": 40.48,
-        "line": 36
+        "line": 37
       },
       "title": "Follow your bat through the cones",
       "cue": "Sanguine Scratch, your bat starts to move",
@@ -68,7 +68,7 @@
         "cls": "M9sDeathmatchAi",
         "from": 24.57,
         "to": 42.879997,
-        "line": 39
+        "line": 40
       },
       "title": "Circle: away; donut: hug",
       "cue": "Your bat stops and shows its shape",
@@ -80,7 +80,7 @@
       "key": {
         "cls": "M9sDeathmatchAi",
         "time": 46.6,
-        "line": 42
+        "line": 43
       },
       "title": "Brutal Rain: stack in the middle",
       "cue": "The bats are gone, stack marker on a healer",

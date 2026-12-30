@@ -16,7 +16,7 @@
       "key": {
         "cls": "M9sVampStompAi",
         "time": 0.5,
-        "line": 19
+        "line": 21
       },
       "title": "Spread around the boss",
       "cue": "Vamp Fatale appears",
@@ -54,7 +54,7 @@
       "key": {
         "cls": "M9sVampStompAi",
         "time": 12.5,
-        "line": 20
+        "line": 22
       },
       "title": "Hardcore: tanks split north",
       "cue": "Hardcore, tankbuster markers on both tanks",
@@ -74,7 +74,7 @@
       "key": {
         "cls": "M9sVampStompAi",
         "time": 20.3,
-        "line": 21
+        "line": 23
       },
       "title": "Vamp Stomp: go to your marker",
       "cue": "Hardcore has hit, Vamp Stomp comes next",
@@ -112,7 +112,7 @@
       "key": {
         "cls": "M9sBatStompDodge",
         "time": 30.3,
-        "line": 63
+        "line": 58
       },
       "title": "Bats 1: dodge the two inner bats",
       "cue": "Bats circle the arena, a ring grows from the centre",
@@ -124,7 +124,7 @@
       "key": {
         "cls": "M9sBatStompDodge",
         "time": 34.6,
-        "line": 63
+        "line": 58
       },
       "title": "Bats 2: dodge the three middle bats",
       "cue": "The two inner bats explode",
@@ -136,7 +136,7 @@
       "key": {
         "cls": "M9sBatStompDodge",
         "time": 38.1,
-        "line": 63
+        "line": 58
       },
       "title": "Bats 3: dodge the five outer bats",
       "cue": "The three middle bats explode",
@@ -148,7 +148,7 @@
       "key": {
         "cls": "M9sVampStompAi",
         "time": 41.6,
-        "line": 25
+        "line": 27
       },
       "title": "Brutal Rain: stack in the middle",
       "cue": "The last bats explode, stack marker on a player",

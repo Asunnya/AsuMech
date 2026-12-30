@@ -5,9 +5,10 @@ using AsuMech.Core.SimObjects;
 
 namespace AsuMech.Scenarios.M9s.Deathmatch;
 
-public sealed class M9sDeathmatchAi : IScenarioAi<M9sDeathmatchState>
+public sealed class M9sDeathmatchAi(bool kr = false) : IScenarioAi<M9sDeathmatchState>
 {
-    public string Name => "Toxic / Hector";
+    public string Name => kr ? "KR · 09STOP" : "Toxic / Hector";
+    public string Group => kr ? "KR" : "NA";
 
     private const float TowerStandRadius = 10f;
     private const float DodgeRadius = 8f;

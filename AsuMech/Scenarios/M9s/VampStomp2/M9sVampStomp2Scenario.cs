@@ -21,7 +21,7 @@ public sealed class M9sVampStomp2Scenario : IScenario
     public IPhase Phase => M9sZone.Fight;
     public bool SupportsSolo => true;
 
-    public IReadOnlyList<IScenarioAi> AiStrats => [new M9sVampStomp2Ai()];
+    public IReadOnlyList<IScenarioAi> AiStrats => [new M9sVampStomp2Ai(), new M9sVampStomp2Ai(kr: true)];
 
     public void DrawSettings() => settingsWindow.Draw();
     private readonly M9sVampStomp2SettingsWindow settingsWindow = new();

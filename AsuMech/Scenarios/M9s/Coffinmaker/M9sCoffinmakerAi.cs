@@ -6,9 +6,10 @@ using AsuMech.Core.SimObjects;
 
 namespace AsuMech.Scenarios.M9s.Coffinmaker;
 
-public sealed class M9sCoffinmakerAi : IScenarioAi<M9sCoffinmakerState>
+public sealed class M9sCoffinmakerAi(bool kr = false) : IScenarioAi<M9sCoffinmakerState>
 {
-    public string Name => "Toxic / Hector";
+    public string Name => kr ? "KR · 09STOP" : "Toxic / Hector";
+    public string Group => kr ? "KR" : "NA";
 
     private const float CleaveMargin = 1.5f;
     private const float WallMargin = 2f;
