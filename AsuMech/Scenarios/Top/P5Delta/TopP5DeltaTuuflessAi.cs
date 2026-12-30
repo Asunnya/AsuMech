@@ -22,7 +22,7 @@ public sealed class TopP5DeltaTuuflessAi : TopP5DeltaAi
         slots[9 - SafeSideSlot] = new Vector2(-9.5f, 3.5f);
         return AiMove.Create(slots)
         .Assignments(state.TetherOrder)
-        .ApplySwaps(Swap45)
+        .ApplySwaps(FixTheFarFists)
         .ApplyPositions(SwivelSafeSide, AdjustEyePosition);
     }
 
@@ -33,7 +33,7 @@ public sealed class TopP5DeltaTuuflessAi : TopP5DeltaAi
         slots[9 - SafeSideSlot] = new Vector2(-9.192f, 9.192f);
         return AiMove.Create(slots)
         .Assignments(state.TetherOrder)
-        .ApplySwaps(Swap45)
+        .ApplySwaps(FixTheFarFists)
         .ApplyPositions(SwivelSafeSide, AdjustEyePosition);
     }
 }

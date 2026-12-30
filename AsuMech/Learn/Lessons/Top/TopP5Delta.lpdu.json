@@ -12,7 +12,7 @@
       "key": {
         "cls": "TopP5DeltaAi",
         "time": 0.5,
-        "line": 46
+        "line": 47
       },
       "title": "Tanks north, party south",
       "cue": "Omega-M starts Run: mi, Delta Version",
@@ -32,7 +32,7 @@
       "key": {
         "cls": "TopP5DeltaAi",
         "time": 13,
-        "line": 47
+        "line": 48
       },
       "title": "Blues to Beetle, greens to Final Omega",
       "cue": "A tether lands on another player",
@@ -44,7 +44,7 @@
       "key": {
         "cls": "TopP5DeltaAi",
         "time": 21,
-        "line": 48
+        "line": 49
       },
       "title": "Inner pairs flex for the fists",
       "cue": "Archive Peripheral resolves",
@@ -56,7 +56,7 @@
       "key": {
         "cls": "TopP5DeltaAi",
         "time": 28.8,
-        "line": 49
+        "line": 50
       },
       "title": "Inner blues join the outer pair",
       "cue": "The tethers go live and the inner blue tether snaps",
@@ -68,7 +68,7 @@
       "key": {
         "cls": "TopP5DeltaAi",
         "time": 31.2,
-        "line": 50
+        "line": 51
       },
       "title": "Bait the spinning hands, Beyond Defense in the middle",
       "cue": "Optical Laser sweeps the middle",
@@ -80,7 +80,7 @@
       "key": {
         "cls": "TopP5DeltaAi",
         "time": 36.2,
-        "line": 51
+        "line": 52
       },
       "title": "Stack for Pile Pitch, Beyond Defense target steps out",
       "cue": "Beyond Defense lands",
@@ -92,7 +92,7 @@
       "key": {
         "cls": "TopP5DeltaAi",
         "time": 38.4,
-        "line": 52
+        "line": 53
       },
       "title": "Greens to the walls",
       "cue": "Hyper Pulse lasers start turning",
@@ -104,7 +104,7 @@
       "key": {
         "cls": "TopP5DeltaAi",
         "time": 40,
-        "line": 53
+        "line": 54
       },
       "title": "Aim the monitor",
       "cue": "Monitors charge",
@@ -116,7 +116,7 @@
       "key": {
         "cls": "TopP5DeltaAi",
         "time": 46,
-        "line": 54
+        "line": 55
       },
       "title": "Swivel Cannon: get to the safe half",
       "cue": "Swivel Cannon cast starts",
@@ -128,7 +128,7 @@
       "key": {
         "cls": "TopP5DeltaAi",
         "time": 50,
-        "line": 258
+        "line": 259
       },
       "title": "Break the green pair nearest Beetle",
       "cue": "Swivel Cannon cast starts",
@@ -140,7 +140,7 @@
       "key": {
         "cls": "TopP5DeltaAi",
         "time": 56,
-        "line": 56
+        "line": 57
       },
       "title": "Back to Omega-M",
       "cue": "Hello World jumps finish",
@@ -152,7 +152,7 @@
       "key": {
         "cls": "TopP5DeltaAi",
         "time": 56.5,
-        "line": 57
+        "line": 58
       },
       "title": "Off tank picks up Omega-M",
       "cue": "Hello World jumps finish",
@@ -164,7 +164,7 @@
       "key": {
         "cls": "TopP5DeltaAi",
         "time": 61,
-        "line": 58
+        "line": 59
       },
       "title": "Break the last tether",
       "cue": "Magic vulnerability falls off",

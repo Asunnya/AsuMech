@@ -16,7 +16,7 @@
       "key": {
         "cls": "TopP5DeltaAi",
         "time": 0.5,
-        "line": 46
+        "line": 47
       },
       "title": "Tanks north, party south",
       "cue": "Omega-M starts Run: mi, Delta Version",
@@ -36,7 +36,7 @@
       "key": {
         "cls": "TopP5DeltaAi",
         "time": 13,
-        "line": 47
+        "line": 48
       },
       "title": "Blues to Beetle, greens to Final Omega",
       "cue": "Blue and green tethers land",
@@ -48,7 +48,7 @@
       "key": {
         "cls": "TopP5DeltaAi",
         "time": 21,
-        "line": 48
+        "line": 49
       },
       "title": "Check your fists, inner pairs swap",
       "cue": "Rocket Punches appear next to you",
@@ -60,7 +60,7 @@
       "key": {
         "cls": "TopP5DeltaAi",
         "time": 28.8,
-        "line": 49
+        "line": 50
       },
       "title": "Outer blues: break, then stack fists",
       "cue": "The tethers go live and the outer blue tether breaks",
@@ -72,7 +72,7 @@
       "key": {
         "cls": "TopP5DeltaAi",
         "time": 31.2,
-        "line": 50
+        "line": 51
       },
       "title": "Bait the arm units, inner blues in the middle",
       "cue": "The eye\u0027s laser fires and the fist circles lock in",
@@ -84,7 +84,7 @@
       "key": {
         "cls": "TopP5DeltaAi",
         "time": 36.2,
-        "line": 51
+        "line": 52
       },
       "title": "Blues stack for Pile Pitch",
       "cue": "Beyond Defense hits an inner blue",
@@ -96,7 +96,7 @@
       "key": {
         "cls": "TopP5DeltaAi",
         "time": 38.4,
-        "line": 52
+        "line": 53
       },
       "title": "Greens to the four corners",
       "cue": "The arm unit lasers go off",
@@ -108,7 +108,7 @@
       "key": {
         "cls": "TopP5DeltaAi",
         "time": 40,
-        "line": 53
+        "line": 54
       },
       "title": "Monitor: aim away from the stack",
       "cue": "The monitors are about to fire",
@@ -120,7 +120,7 @@
       "key": {
         "cls": "TopP5DeltaAi",
         "time": 46,
-        "line": 54
+        "line": 55
       },
       "title": "Swivel Cannon: go to the safe half",
       "cue": "Beetle Omega starts Swivel Cannon: see which side glows",
@@ -132,7 +132,7 @@
       "key": {
         "cls": "TopP5DeltaAi",
         "time": 50,
-        "line": 258
+        "line": 259
       },
       "title": "Break the green tether nearest Beetle",
       "cue": "Every Twice-come Ruin has fallen off",
@@ -144,7 +144,7 @@
       "key": {
         "cls": "TopP5DeltaAi",
         "time": 56,
-        "line": 56
+        "line": 57
       },
       "title": "Back in after Hello World",
       "cue": "The last Hello World hit goes off",
@@ -156,7 +156,7 @@
       "key": {
         "cls": "TopP5DeltaAi",
         "time": 56.5,
-        "line": 57
+        "line": 58
       },
       "title": "Off tank picks up Omega-M",
       "cue": "Omega-M comes back",
@@ -168,7 +168,7 @@
       "key": {
         "cls": "TopP5DeltaAi",
         "time": 61,
-        "line": 58
+        "line": 59
       },
       "title": "Break the last green tether",
       "cue": "The magic vulnerability falls off",
