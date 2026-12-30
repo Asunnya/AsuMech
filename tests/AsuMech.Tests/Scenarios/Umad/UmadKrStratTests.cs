@@ -11,6 +11,7 @@ using AsuMech.Scenarios.Umad.P3BlackHole;
 using AsuMech.Scenarios.Umad.P3DecisiveBattle;
 using AsuMech.Scenarios.Umad.P3LimitCut;
 using AsuMech.Scenarios.Umad.P5Exaflares;
+using AsuMech.Scenarios.Umad.P5Flood;
 using NUnit.Framework;
 using static AsuMech.Core.Game.Party.PartyRole;
 using static AsuMech.Scenarios.Umad.UmadConstants;
@@ -49,6 +50,21 @@ public class UmadKrStratTests
             Assert.That(at["One"], Is.EqualTo(new Vector2(-9.4f, -9.4f)));
             Assert.That(at["Three"], Is.EqualTo(new Vector2(9.4f, 9.4f)));
         });
+    }
+
+    [Test]
+    public void ItClearsEveryPhasePlayedWhole([Values(1, 2)] int seed)
+    {
+        Clears<UmadP1OpeningScenario>();
+        Clears<UmadP2ForsakenScenario>();
+        Clears<UmadP3DecisiveBattleScenario>();
+        Clears<UmadP5FloodScenario>();
+
+        void Clears<T>() where T : IScenario, new()
+        {
+            var run = ScenarioRun.Execute(typeof(T), UmadKr.Index<T>(), seed, new ScenarioRunOptions { WholePhase = true });
+            Assert.That(run.Passed, run.ToString());
+        }
     }
 
     // ---- P1 ----
