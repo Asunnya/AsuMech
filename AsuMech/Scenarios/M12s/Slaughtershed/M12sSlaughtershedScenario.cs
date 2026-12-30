@@ -21,7 +21,7 @@ public sealed class M12sSlaughtershedScenario : IScenario
     public string Name => "Slaughtershed";
     public IPhase Phase => M12sZone.P1;
 
-    public IReadOnlyList<IScenarioAi> AiStrats => [new M12sSlaughtershedAi()];
+    public IReadOnlyList<IScenarioAi> AiStrats => [new M12sSlaughtershedAi(), new M12sSlaughtershedAi(korean: true)];
 
     public void DrawSettings() => settingsWindow.Draw();
     public object SettingsOverrides => settingsWindow.Overrides;
@@ -72,7 +72,7 @@ public sealed class M12sSlaughtershedScenario : IScenario
         if (selectedAi is { } idx && idx < AiStrats.Count)
             ((IScenarioAi<M12sSlaughtershedState>)AiStrats[idx]).Run(state, world);
 
-        world.Events.Add(0f, () => world.PlaceWaymarks(ToxicWaymarks));
+        world.Events.Add(0f, () => world.PlaceWaymarks(IM12sWaymarkStrat.Of(AiStrats, selectedAi, ToxicWaymarks)));
         world.Events.Add(0f, SpawnActors);
         world.Events.Add(BoundaryAt, () => world.EnforceArenaBoundary(M12sZone.Instance.Arena, "Fell off the stage"));
         world.Events.Add(2.53f, () => lindwurm?.SetModelState(ModelState.MortalSlayer));

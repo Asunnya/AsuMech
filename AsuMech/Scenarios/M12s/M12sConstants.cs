@@ -22,6 +22,18 @@ public static class M12sConstants
         new(WaymarkSlot.Four,  new Vector3(-15.921f, 0f,  12.366f)),
     ];
 
+    public static IReadOnlyList<Waymark> KrP1Waymarks =>
+    [
+        new(WaymarkSlot.A,     new Vector3(  0f,    0f,  -5.3f)),
+        new(WaymarkSlot.B,     new Vector3(  5.3f,  0f,   0f)),
+        new(WaymarkSlot.C,     new Vector3(  0f,    0f,   5.35f)),
+        new(WaymarkSlot.D,     new Vector3( -5.35f, 0f,   0f)),
+        new(WaymarkSlot.One,   new Vector3( 15.1f,  0f,  -9.7f)),
+        new(WaymarkSlot.Two,   new Vector3( 15.1f,  0f,   9.7f)),
+        new(WaymarkSlot.Three, new Vector3(-15.2f,  0f,   9.7f)),
+        new(WaymarkSlot.Four,  new Vector3(-15.2f,  0f,  -9.7f)),
+    ];
+
     public static IReadOnlyList<Waymark> DnP2Waymarks =>
     [
         new(WaymarkSlot.A,     new Vector3( -0.138f, 0f, -13.591f)),

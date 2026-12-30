@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using System.Numerics;
 using AsuMech.Core.Game.Ai;
@@ -8,9 +9,9 @@ using static AsuMech.Scenarios.M12s.Act1.M12sAct1Scenario;
 
 namespace AsuMech.Scenarios.M12s.Act1;
 
-public sealed class M12sAct1Ai : IScenarioAi<M12sAct1State>
+public sealed class M12sAct1Ai(bool korean = false) : IScenarioAi<M12sAct1State>, IM12sWaymarkStrat
 {
-    public string Name => "Toxic Friends";
+    public string Name => korean ? M12sKr.Name : "Toxic Friends";
 
     private static readonly Vector2[] SpotlightBaits = [new(-13.5f, -12.4f), new(-7f, -12.4f), new(-0.5f, -12.4f), new(0f, -5.9f)];
     private const float LeaveTheLastBaitAt = 19f;
@@ -53,14 +54,14 @@ public sealed class M12sAct1Ai : IScenarioAi<M12sAct1State>
 
     private Vector2? StaticGrotesquerieSpot(PartyRole role)
     {
-        var spot = (state.Spreads(role) ? SpreadSpotsEastSafe : StackSpotsEastSafe)[PlaceInGroup(role)];
+        var spot = (state.Spreads(role) ? (korean ? KrSpreadSpotsEastSafe : SpreadSpotsEastSafe) : korean ? KrStackOnTheMark : StackSpotsEastSafe)[PlaceInGroup(role)];
         return new Vector2(spot.X * Mirror, spot.Y);
     }
 
     private float CleaveHeading(PartyRole role)
     {
         var place = PlaceInGroup(role);
-        if (state.Spreads(role)) return (place < 2 ? FaceWest : FaceEast) * Mirror;
+        if (state.Spreads(role)) return ((korean ? place != 2 : place < 2) ? FaceWest : FaceEast) * Mirror;
         return place < 2 ? FaceNorth : FaceEast * Mirror;
     }
 
@@ -80,6 +81,12 @@ public sealed class M12sAct1Ai : IScenarioAi<M12sAct1State>
     }
 
     public static Vector2 StackOffset(PartyRole role) => new(0.3f * ((int)role % 3 - 1), 0.3f * ((int)role / 3 - 1));
+
+    public string? Group => korean ? M12sKr.Group : null;
+    public IReadOnlyList<Core.Game.Waymark> Waymarks => korean ? M12sConstants.KrP1Waymarks : M12sConstants.ToxicWaymarks;
+
+    private static readonly Vector2[] KrSpreadSpotsEastSafe = [new(5f, -14.4f), new(9.7f, -4.6f), new(17f, 0f), new(12f, 9.4f)];
+    private static readonly Vector2[] KrStackOnTheMark = [new(14.4f, -10.8f), new(15.6f, -10.8f), new(16f, -9.8f), new(16f, -8.8f)];
 
     private static IAiMove ByRole(Func<PartyRole, Vector2?> at)
         => AiMove.Create(Enum.GetValues<PartyRole>().Select(at).ToArray()).NaturalOrder();

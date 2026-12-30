@@ -22,7 +22,7 @@ public sealed class M12sCurtainCallScenario : IScenario
     public string Name => "Curtain Call";
     public IPhase Phase => M12sZone.P1;
 
-    public IReadOnlyList<IScenarioAi> AiStrats => [new M12sCurtainCallAi()];
+    public IReadOnlyList<IScenarioAi> AiStrats => [new M12sCurtainCallAi(), new M12sCurtainCallAi(korean: true)];
 
     public void DrawSettings() => settingsWindow.Draw();
     public object SettingsOverrides => settingsWindow.Overrides;
@@ -88,7 +88,7 @@ public sealed class M12sCurtainCallScenario : IScenario
         if (selectedAi is { } idx && idx < AiStrats.Count)
             ((IScenarioAi<M12sCurtainCallState>)AiStrats[idx]).Run(state, world);
 
-        world.Events.Add(0f, () => world.PlaceWaymarks(ToxicWaymarks));
+        world.Events.Add(0f, () => world.PlaceWaymarks(IM12sWaymarkStrat.Of(AiStrats, selectedAi, ToxicWaymarks)));
         world.Events.Add(0f, SpawnActors);
         world.Events.Add(0.1f, () => world.Map.AddEffect(state.CardinalPlatforms ? MapEffect.CardinalHoles : MapEffect.IntercardinalHoles, MapEffect.ArenaSlot));
         world.Events.Add(BoundaryAt, () => world.EnforceArenaBoundary(floor, "Fell off the stage"));

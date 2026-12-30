@@ -23,7 +23,7 @@ public sealed class M12sMutatingCellsScenario : IScenario
     public string Name => "Mutating Cells";
     public IPhase Phase => M12sZone.P2;
 
-    public IReadOnlyList<IScenarioAi> AiStrats => [new M12sMutatingCellsAi()];
+    public IReadOnlyList<IScenarioAi> AiStrats => [new M12sMutatingCellsAi(), new M12sMutatingCellsAi(korean: true)];
 
     public void DrawSettings() => settingsWindow.Draw();
     public object SettingsOverrides => settingsWindow.Overrides;

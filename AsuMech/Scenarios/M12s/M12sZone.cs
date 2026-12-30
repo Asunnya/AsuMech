@@ -41,5 +41,6 @@ public sealed class M12sZone : IZone
         new WaymarkLayout("Toxic Friends", M12sConstants.ToxicWaymarks),
         new WaymarkLayout("M12 P2", M12sConstants.DnP2Waymarks),
         new WaymarkLayout("Banana", M12sConstants.BananaWaymarks),
+        new WaymarkLayout("KR", M12sConstants.KrP1Waymarks),
     ];
 }

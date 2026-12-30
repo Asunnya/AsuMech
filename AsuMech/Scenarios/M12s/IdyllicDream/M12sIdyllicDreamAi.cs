@@ -11,9 +11,9 @@ using State = AsuMech.Scenarios.M12s.IdyllicDream.M12sIdyllicDreamState;
 
 namespace AsuMech.Scenarios.M12s.IdyllicDream;
 
-public sealed class M12sIdyllicDreamAi(bool uptime = false) : IScenarioAi<State>
+public sealed class M12sIdyllicDreamAi(bool uptime = false, bool korean = false) : IScenarioAi<State>
 {
-    public string Name => uptime ? "Uptime" : "DN";
+    public string Name => korean ? M12sKr.Name : uptime ? "Uptime" : "DN";
 
     private const float NearTheBoss = 4f;
     private const float QuadrantWait = 6f;
@@ -76,7 +76,7 @@ public sealed class M12sIdyllicDreamAi(bool uptime = false) : IScenarioAi<State>
 
     private static bool Inner(PartyRole role) => role is MainTank or OffTank or MeleeDpsA or MeleeDpsB;
 
-    private static int ZSign(PartyRole role) => role.IsDps() ? -Side(role) : Side(role);
+    private int ZSign(PartyRole role) => role.IsDps() != (korean && !Inner(role)) ? -Side(role) : Side(role);
 
     private static Vector2 Offset(PartyRole role)
     {
@@ -131,7 +131,7 @@ public sealed class M12sIdyllicDreamAi(bool uptime = false) : IScenarioAi<State>
     private Vector2? SwapOffATripleIfTheLightHitYou(PartyRole role) => Flat(FinalTower(role).Centre);
 
     private Vector2? TetherSlotSpot(int slot, PartyRole role)
-        => uptime ? UptimeTetherSlotSpot(slot, role) : DnTetherSlotSpot(slot, role);
+        => korean ? KrTetherSlotSpot(slot, role) : uptime ? UptimeTetherSlotSpot(slot, role) : DnTetherSlotSpot(slot, role);
 
     private Vector2? UptimeTetherSlotSpot(int slot, PartyRole role)
     {
@@ -175,6 +175,7 @@ public sealed class M12sIdyllicDreamAi(bool uptime = false) : IScenarioAi<State>
 
     private Vector2? TakeYourPortentSpot(PartyRole role)
     {
+        if (korean) return KrPortentSpot(FinalTower(role));
         var tower = FinalTower(role);
         var s = tower.Side;
         return tower.Kind switch
@@ -195,8 +196,9 @@ public sealed class M12sIdyllicDreamAi(bool uptime = false) : IScenarioAi<State>
         var first = set == 0 ? state.CardinalClonesFirst : !state.CardinalClonesFirst;
         var stacks = Enumerable.Range(0, 4).Where(d => State.IsCardinal(d) == first).ToArray();
         var defas = stacks.Select(d => d + 4).ToArray();
-        var stack = role.IsTank() ? stacks[1] : stacks[0];
+        var stack = (korean ? Side(role) > 0 : role.IsTank()) ? stacks[1] : stacks[0];
         var clone = Flat(State.PlayerCloneSpot(stack));
+        if (korean) return clone + Vector2.Normalize(clone) * KrBehindTheClone + Offset(role) * 0.5f;
         var nearestDefa = defas.Select(d => Flat(State.PlayerCloneSpot(d))).OrderBy(p => Vector2.Distance(p, clone)).First();
         return clone + Vector2.Normalize(clone - nearestDefa) * AwayFromTheDefa + Offset(role) * 0.5f;
     }
@@ -214,6 +216,35 @@ public sealed class M12sIdyllicDreamAi(bool uptime = false) : IScenarioAi<State>
         => (state.TearTakesEastWestClone
             ? new Vector2(0f, TearSafeZ)
             : new Vector2(Side(role) * TearSafeX, State.TearCloneZ)) + Offset(role);
+
+    public string? Group => korean ? M12sKr.Group : null;
+
+    private static readonly Vector2 KrOddStackOnMarkOne = new(0f, -8.5f);
+    private static readonly Vector2 KrEvenStackOnMarkTwo = new(8.5f, 0f);
+    private static readonly Vector2 KrBetweenMarksOneAndTwo = new(5f, -5f);
+    private static readonly Vector2 KrOddDefaWest = new(-18.8f, 0f);
+    private static readonly Vector2 KrEvenDefaSouth = new(0f, 18.5f);
+    private const float KrWindOnTheInnerEdge = 4.9f;
+    private const float KrDarkBehindTheMark = 10.4f;
+    private const float KrMeleeBehindTheDark = 12.4f;
+    private static readonly Vector2 KrRangedSouthOfTheIsland = new(13.7f, 9f);
+    private const float KrBehindTheClone = 2.5f;
+
+    private Vector2? KrTetherSlotSpot(int slot, PartyRole role)
+    {
+        var odd = InGroupA(role);
+        if (!state.IsDefaClone(slot)) return (odd ? KrOddStackOnMarkOne : KrEvenStackOnMarkTwo) + Offset(role) * 0.8f;
+        if (BossCloneOf(role) % 4 == slot) return odd ? KrOddDefaWest : KrEvenDefaSouth;
+        return KrBetweenMarksOneAndTwo + Offset(role) * 0.8f;
+    }
+
+    private static Vector2 KrPortentSpot(DreamTower tower) => tower.Kind switch
+    {
+        TowerKind.Wind => new Vector2(-tower.Side * KrWindOnTheInnerEdge, 0f),
+        TowerKind.Doom => new Vector2(tower.Side * KrDarkBehindTheMark, 0f),
+        _ when tower.Inner => new Vector2(tower.Side * KrMeleeBehindTheDark, 0f),
+        _ => new Vector2(tower.Side * KrRangedSouthOfTheIsland.X, KrRangedSouthOfTheIsland.Y),
+    };
 
     private static IAiMove ByRole(Func<PartyRole, Vector2?> at)
         => AiMove.Create(Enum.GetValues<PartyRole>().Select(at).ToArray()).NaturalOrder();

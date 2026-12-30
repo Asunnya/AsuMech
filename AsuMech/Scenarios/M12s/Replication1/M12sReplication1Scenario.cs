@@ -21,7 +21,7 @@ public sealed class M12sReplication1Scenario : IScenario
     public string Name => "Replication 1";
     public IPhase Phase => M12sZone.P2;
 
-    public IReadOnlyList<IScenarioAi> AiStrats => [new M12sReplication1Ai()];
+    public IReadOnlyList<IScenarioAi> AiStrats => [new M12sReplication1Ai(), new M12sReplication1Ai(korean: true)];
 
     public void DrawSettings() => settingsWindow.Draw();
     public object SettingsOverrides => settingsWindow.Overrides;

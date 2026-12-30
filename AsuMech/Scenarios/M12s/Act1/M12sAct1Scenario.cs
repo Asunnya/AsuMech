@@ -22,7 +22,7 @@ public sealed class M12sAct1Scenario : IScenario
     public string Name => "Grotesquerie: Act 1";
     public IPhase Phase => M12sZone.P1;
 
-    public IReadOnlyList<IScenarioAi> AiStrats => [new M12sAct1Ai()];
+    public IReadOnlyList<IScenarioAi> AiStrats => [new M12sAct1Ai(), new M12sAct1Ai(korean: true)];
 
     public void DrawSettings() => settingsWindow.Draw();
     public object SettingsOverrides => settingsWindow.Overrides;
@@ -64,7 +64,7 @@ public sealed class M12sAct1Scenario : IScenario
 
         // The party walks in from the entrance, south of the arena.
         world.Events.Add(3f, () => world.EnforceArenaBoundary(new RectArena(Geometry.P1HalfWidth, Geometry.P1HalfDepth), "Walked off the arena"));
-        world.Events.Add(0f, () => world.PlaceWaymarks(ToxicWaymarks));
+        world.Events.Add(0f, () => world.PlaceWaymarks(IM12sWaymarkStrat.Of(AiStrats, selectedAi, ToxicWaymarks)));
         world.Events.Add(0f, SpawnActors);
         world.Events.Add(1f, TankTheBoss);
         world.Events.Add(2.68f, () => lindwurm?.SetModeAttributeFlags(0xF9));
