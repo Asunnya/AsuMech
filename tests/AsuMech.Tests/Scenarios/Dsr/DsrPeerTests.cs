@@ -5,6 +5,7 @@ using AsuMech.Core.UserActions;
 using AsuMech.Scenarios;
 using AsuMech.Scenarios.Dsr.P1Knights;
 using AsuMech.Scenarios.Dsr.P2Thordan;
+using AsuMech.Scenarios.Dsr.P6DoubleDragons;
 using FFXIVClientStructs.FFXIV.Client.Game;
 using static AsuMech.Core.Game.Party.PartyRole;
 using static AsuMech.Scenarios.Dsr.DsrConstants;
@@ -21,7 +22,7 @@ public class DsrPeerTests
         [o => o.Practice = DsrP2Practice.Meteors, o => o.MainTankKnight = KnightSide.Left, o => o.MainTankKnight = KnightSide.Right];
 
     [Test]
-    public void BotPeersPlayTheMeteorsDrillAndEitherKnight([Range(0, 2)] int setting, [Range(0, 2)] int strat)
+    public void BotPeersPlayTheMeteorsDrillAndEitherKnight([Range(0, 2)] int setting, [Range(0, 3)] int strat)
     {
         var peers = Enum.GetValues<PartyRole>().Where(r => r != Host.Role).Select(r => new PlayerSeat(r)).ToList();
         var run = MultiplayerRun.Play(typeof(DsrP2ThordanScenario), strat, 1, Host, peers,
@@ -29,6 +30,27 @@ public class DsrPeerTests
         Assert.That(run.Failure, Is.Null);
         Assert.That(run.Deaths, Is.Empty);
         Assert.That(run.HostOutcome, Is.EqualTo(AsuMech.Core.Game.SessionStatus.Succeeded));
+    }
+
+    // The peers never touch the settings; the host's choice reaches them with the rolls.
+    [Test]
+    public void BotPeersFollowTheHostsAkhMornRouteAndSecondWyrmsbreath([Values(1, 2, 3)] int seed)
+    {
+        var peers = Enum.GetValues<PartyRole>().Where(r => r != Host.Role).Select(r => new PlayerSeat(r)).ToList();
+        Play<DsrP6DoubleDragonsScenario>(o => o.AkhMornRoute = KrAkhMornRoute.Cross);
+        Play<DsrP6CauterizeScenario>(o => o.SecondWyrmsbreathSpots = KrSecondWyrmsbreath.SouthThreeAndThree);
+
+        void Play<TScenario>(Action<DsrP6DoubleDragonsStateOverrides> choose) where TScenario : IScenario, new()
+        {
+            var run = MultiplayerRun.Play(typeof(TScenario), DsrKr.Index<TScenario>(), seed, Host, peers, configure: client =>
+            {
+                if (client.Name == "Host")
+                    client.Do(() => choose((DsrP6DoubleDragonsStateOverrides)client.Game.Catalog.Scenarios.Single(s => s is TScenario).SettingsOverrides!));
+            });
+            Assert.That(run.Failure, Is.Null, typeof(TScenario).Name);
+            Assert.That(run.Deaths, Is.Empty, typeof(TScenario).Name);
+            Assert.That(run.HostOutcome, Is.EqualTo(AsuMech.Core.Game.SessionStatus.Succeeded), typeof(TScenario).Name);
+        }
     }
 
     private static IEnumerable<TestCaseData> DsrScenarios()

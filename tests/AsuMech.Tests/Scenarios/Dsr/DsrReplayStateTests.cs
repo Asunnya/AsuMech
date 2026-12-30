@@ -75,11 +75,25 @@ public class DsrReplayStateTests
         Assert.That(DoubleDragons(s, s.VowTarget, s.Stacks.ToArray())?.SecondNidhoggTethers, Is.EqualTo(s.SecondNidhoggTethers));
     }
 
-    private static DsrP6DoubleDragonsState? DoubleDragons(DsrP6DoubleDragonsState s, PartyRole vow, PartyRole[]? stacks)
+    [Test]
+    public void TheKrChoicesTravelWithTheRollsAndUnknownOnesAreRefused()
+    {
+        var s = new DsrP6DoubleDragonsState(new Rng(1), new DsrP6DoubleDragonsStateOverrides
+        {
+            AkhMornRoute = KrAkhMornRoute.Cross,
+            SecondWyrmsbreathSpots = KrSecondWyrmsbreath.SouthThreeAndThree,
+        });
+        var copy = DoubleDragons(s, s.VowTarget, s.Stacks.ToArray())!;
+        Assert.That((copy.ChosenAkhMornRoute, copy.ChosenSecondWyrmsbreath), Is.EqualTo((KrAkhMornRoute.Cross, KrSecondWyrmsbreath.SouthThreeAndThree)));
+        Assert.That(DoubleDragons(s, s.VowTarget, s.Stacks.ToArray(), route: (KrAkhMornRoute)7), Is.Null);
+        Assert.That(DoubleDragons(s, s.VowTarget, s.Stacks.ToArray(), second: (KrSecondWyrmsbreath)7), Is.Null);
+    }
+
+    private static DsrP6DoubleDragonsState? DoubleDragons(DsrP6DoubleDragonsState s, PartyRole vow, PartyRole[]? stacks, KrAkhMornRoute? route = null, KrSecondWyrmsbreath? second = null)
         => DsrP6DoubleDragonsState.FromNetworkReplay(s.NidhoggTethers.ToArray(), s.Glow, vow, s.WingsNorth, s.PlumesNear, s.NidhoggDivesEast,
             s.Spreads.ToArray(), stacks, s.HraesvelgrLane, s.SecondSetCorner.X, s.SecondSetCorner.Z, s.HotWing, s.SecondNidhoggTethers.ToArray(),
             s.SecondGlow, s.SecondWingsNorth, s.SecondPlumesNear, s.SecondHotWing, s.NidhoggCauterizesWest,
-            s.ChosenAkhMornRoute, s.ChosenSecondWyrmsbreath);
+            route ?? s.ChosenAkhMornRoute, second ?? s.ChosenSecondWyrmsbreath);
 
     private static readonly int[] NoSlots = Enumerable.Repeat(-1, 8).ToArray();
 

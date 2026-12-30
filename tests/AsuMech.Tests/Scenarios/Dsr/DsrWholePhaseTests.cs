@@ -34,6 +34,17 @@ public class DsrWholePhaseTests
         Assert.That(trace.First("Hallowed Wings 2 to Cauterize", Cast(ActionId.AkhAfahNidhogg)) - vowPass, Is.EqualTo(4.28f).Within(Tolerance));
     }
 
+    [TestCase(0)]
+    [TestCase(1)]
+    [TestCase(2)]
+    public void TheKrStratClearsBothPhasesPlayedWhole(int seed)
+    {
+        var death = Execute(typeof(DsrP5DeathScenario), seed, strat: DsrKr.Index<DsrP5DeathScenario>());
+        Assert.That(death.Run.Passed, death.Run.ToString());
+        var dragons = Execute(typeof(DsrP6CauterizeScenario), seed, strat: DsrKr.Index<DsrP6CauterizeScenario>());
+        Assert.That(dragons.Run.Passed, dragons.Run.ToString());
+    }
+
     [Test]
     public void P6MusicCarriesOnIntoTheSecondHalf()
     {
