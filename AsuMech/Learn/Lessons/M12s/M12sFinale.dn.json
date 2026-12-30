@@ -19,7 +19,7 @@
       "rule": "Stack just inside waymark 3, behind the boss, and stay out of its front half for the Double Sobat on the main tank.",
       "roles": {
         "MainTank": {
-          "rule": "Tank Lindwurm from the north, halfway to waymark 1, facing it away from the party. Take the first kick of Double Sobat with mitigation."
+          "rule": "Tank Lindwurm from the north, halfway to waymark 1, facing it away from the party. Take the first kick of Double Sobat on an invuln: alone, mitigation is not enough. If the off tank stands in front with you, both on mitigation share it instead."
         }
       },
       "tolerance": 2.0,
