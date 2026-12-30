@@ -28,7 +28,7 @@
       "key": {
         "cls": "QuadrupleSlap",
         "time": 0.5,
-        "line": 130
+        "line": 138
       },
       "title": "Pick up the Usurper, party around her",
       "cue": "Usurper of Frost appears in the centre",
@@ -54,7 +54,7 @@
       "key": {
         "cls": "DiamondDust",
         "time": 39.28,
-        "line": 187
+        "line": 195
       },
       "title": "Partner swap: take your bait spot",
       "cue": "Axe or Scythe Kick cast, Frigid Stone markers on four players",
@@ -66,7 +66,7 @@
       "key": {
         "cls": "DiamondDust",
         "time": 44.68,
-        "line": 188
+        "line": 196
       },
       "title": "Drop the Frigid Stones",
       "cue": "The second ice circles appear",
@@ -78,7 +78,7 @@
       "key": {
         "cls": "DiamondDust",
         "time": 47.33,
-        "line": 189
+        "line": 197
       },
       "title": "Line up for the knockback",
       "cue": "The Frigid Stones go off",
@@ -90,7 +90,7 @@
       "key": {
         "cls": "DiamondDust",
         "time": 53.03,
-        "line": 190
+        "line": 198
       },
       "title": "Land clear of the needles",
       "cue": "Heavenly Strike knocks you back",
@@ -102,7 +102,7 @@
       "key": {
         "cls": "DiamondDust",
         "time": 54.08,
-        "line": 191
+        "line": 199
       },
       "title": "Stack on your healer",
       "cue": "Frigid Needles go off",
@@ -115,7 +115,7 @@
         "cls": "DiamondDust",
         "from": 55.68,
         "to": 60.38,
-        "line": 196
+        "line": 204
       },
       "title": "Rotate away from the light clone",
       "cue": "Sinbound Holy hits your group",
@@ -127,7 +127,7 @@
       "key": {
         "cls": "DiamondDust",
         "time": 61.946667,
-        "line": 198
+        "line": 206
       },
       "title": "Stop, then look away",
       "cue": "Fourth Sinbound Holy hits",
@@ -140,7 +140,7 @@
         "cls": "MirrorMirror",
         "from": 76.73,
         "to": 79.17,
-        "line": 613
+        "line": 625
       },
       "title": "Stack for Hallowed Ray",
       "cue": "Hallowed Ray cast starts, marker on a player",
@@ -152,7 +152,7 @@
       "key": {
         "cls": "MirrorMirror",
         "time": 81.77,
-        "line": 609
+        "line": 621
       },
       "title": "Hold the Hallowed Ray stack",
       "tolerance": 2,
@@ -162,7 +162,7 @@
       "key": {
         "cls": "MirrorMirror",
         "time": 95.17,
-        "line": 610
+        "line": 622
       },
       "title": "Scythe Kick baits",
       "cue": "Mirror, Mirror: the blue and red mirrors appear",
@@ -200,7 +200,7 @@
       "key": {
         "cls": "MirrorMirror",
         "time": 108.07,
-        "line": 611
+        "line": 623
       },
       "title": "Red mirror baits",
       "cue": "The House of Light from the boss and blue mirror resolves",
@@ -238,7 +238,7 @@
       "key": {
         "cls": "MirrorMirror",
         "time": 118.47,
-        "line": 612
+        "line": 624
       },
       "title": "Banish between the red mirrors",
       "cue": "Banish III cast starts",
@@ -276,7 +276,7 @@
       "key": {
         "cls": "LightRampant",
         "time": 126.84,
-        "line": 799
+        "line": 858
       },
       "title": "Line up: supports north, DPS south",
       "cue": "Light Rampant cast starts",
@@ -288,7 +288,7 @@
       "key": {
         "cls": "LightRampant",
         "time": 134.59,
-        "line": 821
+        "line": 880
       },
       "title": "Puddle players to the east and west walls",
       "cue": "Purple AoE marker on you",
@@ -300,7 +300,7 @@
       "key": {
         "cls": "LightRampant",
         "time": 135.59,
-        "line": 822
+        "line": 881
       },
       "title": "Tethers: make the hexagon",
       "cue": "Chain tethers appear on the other six",
@@ -312,7 +312,7 @@
       "key": {
         "cls": "LightRampant",
         "time": 137.14,
-        "line": 823
+        "line": 882
       },
       "title": "Cross into the towers",
       "cue": "Hexagon formed, towers appear at the wall",
@@ -325,7 +325,7 @@
         "cls": "LightRampant",
         "from": 140.39,
         "to": 145.129999,
-        "line": 805
+        "line": 864
       },
       "title": "Drop the puddles in an L",
       "cue": "Luminous Hammer puddles start dropping on you",
@@ -337,7 +337,7 @@
       "key": {
         "cls": "LightRampant",
         "time": 144.1,
-        "line": 834
+        "line": 893
       },
       "title": "Towers done: meet your group",
       "cue": "Towers go off",
@@ -349,7 +349,7 @@
       "key": {
         "cls": "LightRampant",
         "time": 146.709999,
-        "line": 808
+        "line": 867
       },
       "title": "Puddles done: join your group",
       "cue": "Your last puddle drops",
@@ -361,7 +361,7 @@
       "key": {
         "cls": "LightRampant",
         "time": 148.14,
-        "line": 835
+        "line": 894
       },
       "title": "Step clockwise for the orbs",
       "cue": "Lightsteeped stacks tick up",
@@ -373,7 +373,7 @@
       "key": {
         "cls": "LightRampant",
         "time": 149.78,
-        "line": 812
+        "line": 871
       },
       "title": "Dodge the first orbs",
       "cue": "The first set of orbs explodes",
@@ -385,7 +385,7 @@
       "key": {
         "cls": "LightRampant",
         "time": 152.04,
-        "line": 813
+        "line": 872
       },
       "title": "Dodge the second orbs",
       "cue": "The first orbs go off",
@@ -397,7 +397,7 @@
       "key": {
         "cls": "LightRampant",
         "time": 154.99,
-        "line": 814
+        "line": 873
       },
       "title": "Two stacks: soak the centre tower",
       "cue": "The second orbs go off",
@@ -409,7 +409,7 @@
       "key": {
         "cls": "LightRampant",
         "time": 158.69,
-        "line": 815
+        "line": 874
       },
       "title": "Banish spreads or pairs",
       "cue": "Banish III cast starts",
@@ -421,7 +421,7 @@
       "key": {
         "cls": "LightRampant",
         "time": 161.99,
-        "line": 816
+        "line": 875
       },
       "title": "Clock spots for the proteans",
       "cue": "Banish III goes off",
@@ -433,7 +433,7 @@
       "key": {
         "cls": "IceVeil",
         "time": 177.76,
-        "line": 75
+        "line": 83
       },
       "title": "Pre-position for Swelling Frost",
       "cue": "Usurper of Frost appears",
@@ -471,7 +471,7 @@
       "key": {
         "cls": "IceVeil",
         "time": 209.06,
-        "line": 76
+        "line": 84
       },
       "title": "Crystal positions",
       "rule": "Tanks and melee: stand at the wall behind your Crystal of Light, 4m clockwise of it, so its Hiemal Storm puddles drop at the edge. Healers and ranged: stand just behind your Crystal of Darkness, so its Sinbound Blizzard cone points out at the wall and never reaches a Crystal of Light.",
@@ -509,7 +509,7 @@
         "cls": "IceVeil",
         "from": 222.43,
         "to": 232.47,
-        "line": 81
+        "line": 89
       },
       "title": "Sidestep the Hiemal Storms",
       "cue": "Hiemal Storm cast starts",
@@ -535,7 +535,7 @@
       "key": {
         "cls": "IceVeil",
         "time": 235.62,
-        "line": 84
+        "line": 92
       },
       "title": "Walk in from the ray puddles",
       "cue": "Second Hiemal Ray lands",
@@ -561,7 +561,7 @@
       "key": {
         "cls": "IceVeil",
         "time": 239.07,
-        "line": 85
+        "line": 93
       },
       "title": "Last storm: step through the centre",
       "cue": "Hiemal Storm cast starts while your Crystal of Light still stands",
@@ -587,7 +587,7 @@
       "key": {
         "cls": "IceVeil",
         "time": 242.32,
-        "line": 86
+        "line": 94
       },
       "title": "Back to the Ice Veil",
       "cue": "Last Hiemal Storm goes off",

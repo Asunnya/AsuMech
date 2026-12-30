@@ -20,7 +20,7 @@
       "key": {
         "cls": "UltimateRelativity",
         "time": 34.03,
-        "line": 66
+        "line": 69
       },
       "title": "Stack in the middle",
       "cue": "Ultimate Relativity cast starts",
@@ -32,7 +32,7 @@
       "key": {
         "cls": "UltimateRelativity",
         "time": 53.23,
-        "line": 67
+        "line": 70
       },
       "title": "10s fires spread out",
       "cue": "Gaia casts Speed: yellow and purple tethers on the hourglasses",
@@ -44,7 +44,7 @@
       "key": {
         "cls": "UltimateRelativity",
         "time": 57.99,
-        "line": 68
+        "line": 71
       },
       "title": "30s fires bait, eruptions drop Return",
       "cue": "The yellow-tethered hourglasses start Sinbound Meltdown",
@@ -56,7 +56,7 @@
       "key": {
         "cls": "UltimateRelativity",
         "time": 62.71,
-        "line": 82
+        "line": 85
       },
       "title": "20s fires step out",
       "cue": "The first lasers go off",
@@ -68,7 +68,7 @@
       "key": {
         "cls": "UltimateRelativity",
         "time": 62.71,
-        "line": 81
+        "line": 84
       },
       "title": "Back to the middle after your laser",
       "tolerance": 1.5,
@@ -78,7 +78,7 @@
       "key": {
         "cls": "UltimateRelativity",
         "time": 64.71,
-        "line": 70
+        "line": 73
       },
       "title": "20s fires spread out",
       "cue": "The first lasers go off",
@@ -90,7 +90,7 @@
       "key": {
         "cls": "UltimateRelativity",
         "time": 68,
-        "line": 82
+        "line": 85
       },
       "title": "10s fires bait the second lasers",
       "cue": "The plain hourglasses start Sinbound Meltdown",
@@ -102,7 +102,7 @@
       "key": {
         "cls": "UltimateRelativity",
         "time": 72.77,
-        "line": 82
+        "line": 85
       },
       "title": "30s fires spread out",
       "cue": "The second lasers go off",
@@ -114,7 +114,7 @@
       "key": {
         "cls": "UltimateRelativity",
         "time": 79.05,
-        "line": 73
+        "line": 76
       },
       "title": "20s fires bait the last lasers",
       "cue": "The purple-tethered hourglasses start Sinbound Meltdown",
@@ -126,7 +126,7 @@
       "key": {
         "cls": "UltimateRelativity",
         "time": 83.17,
-        "line": 82
+        "line": 85
       },
       "title": "Middle before the stun",
       "cue": "The last lasers go off",
@@ -138,7 +138,7 @@
       "key": {
         "cls": "UltimateRelativity",
         "time": 89.94,
-        "line": 76
+        "line": 79
       },
       "title": "Stack for Shell Crusher",
       "cue": "The stun wears off",
@@ -150,7 +150,7 @@
       "key": {
         "cls": "Apocalypse",
         "time": 101.42,
-        "line": 286
+        "line": 295
       },
       "title": "Tanks north for Black Halo",
       "cue": "Black Halo cast starts on the Oracle's tank",
@@ -162,7 +162,7 @@
       "key": {
         "cls": "Apocalypse",
         "time": 116.89,
-        "line": 287
+        "line": 296
       },
       "title": "Line up for Dark Water",
       "cue": "Spell-in-Waiting Refrain cast starts",
@@ -174,7 +174,7 @@
       "key": {
         "cls": "Apocalypse",
         "time": 131.59,
-        "line": 288
+        "line": 297
       },
       "title": "Swap for matching Dark Water timers",
       "cue": "Dark Water timers appear",
@@ -186,7 +186,7 @@
       "key": {
         "cls": "Apocalypse",
         "time": 134.89,
-        "line": 289
+        "line": 298
       },
       "title": "Stack for the first Dark Water",
       "cue": "Apocalypse resolves",
@@ -198,7 +198,7 @@
       "key": {
         "cls": "Apocalypse",
         "time": 137.58,
-        "line": 290
+        "line": 299
       },
       "title": "Spread for Spirit Taker",
       "cue": "Spirit Taker cast starts",
@@ -210,7 +210,7 @@
       "key": {
         "cls": "Apocalypse",
         "time": 139.64,
-        "line": 291
+        "line": 300
       },
       "title": "Swapped players go home",
       "cue": "Spirit Taker resolves",
@@ -222,7 +222,7 @@
       "key": {
         "cls": "Apocalypse",
         "time": 142.69,
-        "line": 292
+        "line": 301
       },
       "title": "Static spreads for Dark Eruption",
       "cue": "The Apocalypse lights start turning",
@@ -234,7 +234,7 @@
       "key": {
         "cls": "Apocalypse",
         "time": 150.8,
-        "line": 293
+        "line": 302
       },
       "title": "Collapse onto the line",
       "cue": "Dark Eruption hits you",
@@ -246,7 +246,7 @@
       "key": {
         "cls": "Apocalypse",
         "time": 151.69,
-        "line": 294
+        "line": 303
       },
       "title": "Stack for the second Dark Water",
       "cue": "Dark Eruption resolves",
@@ -258,7 +258,7 @@
       "key": {
         "cls": "Apocalypse",
         "time": 156.46,
-        "line": 295
+        "line": 304
       },
       "title": "OT baits Darkest Dance",
       "cue": "Darkest Dance cast starts",
@@ -270,7 +270,7 @@
       "key": {
         "cls": "Apocalypse",
         "time": 156.76,
-        "line": 297
+        "line": 306
       },
       "title": "Everyone else to the middle",
       "cue": "The second Dark Water resolves",
@@ -282,7 +282,7 @@
       "key": {
         "cls": "Apocalypse",
         "time": 156.76,
-        "line": 296
+        "line": 305
       },
       "title": "OT out to the wall",
       "cue": "The second Dark Water resolves",
@@ -294,7 +294,7 @@
       "key": {
         "cls": "Apocalypse",
         "time": 159.81,
-        "line": 298
+        "line": 307
       },
       "title": "Stack against Gaia",
       "cue": "Darkest Dance hits the OT",
@@ -306,7 +306,7 @@
       "key": {
         "cls": "Apocalypse",
         "time": 163.09,
-        "line": 299
+        "line": 308
       },
       "title": "Back in for the last Dark Water",
       "cue": "Darkest Dance knocks everyone back",

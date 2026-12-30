@@ -60,7 +60,7 @@
       "key": {
         "cls": "UtopianSky",
         "time": 26.94,
-        "line": 81
+        "line": 86
       },
       "title": "Check your image",
       "cue": "Utopian Sky cast, Powder Mark Trail on the main tank",
@@ -77,7 +77,7 @@
       "key": {
         "cls": "UtopianSky",
         "time": 37.15,
-        "line": 82
+        "line": 87
       },
       "title": "Raised gunblade: step in",
       "cue": "Your image raises its gunblade",
@@ -89,7 +89,7 @@
       "key": {
         "cls": "UtopianSky",
         "time": 37.95,
-        "line": 83
+        "line": 88
       },
       "title": "Partner stepped in: follow",
       "cue": "The player at the far end of your line steps in",
@@ -101,7 +101,7 @@
       "key": {
         "cls": "UtopianSky",
         "time": 39.74,
-        "line": 84
+        "line": 89
       },
       "title": "Line up on the safe line",
       "cue": "Six players stepped in, one line stayed out",
@@ -113,7 +113,7 @@
       "key": {
         "cls": "TurnOfTheHeavens",
         "time": 45.85,
-        "line": 140
+        "line": 153
       },
       "title": "Cyclonic Break clock spots",
       "cue": "Cyclonic Break cast, boss wreathed in fire or lightning",
@@ -125,7 +125,7 @@
       "key": {
         "cls": "TurnOfTheHeavens",
         "time": 52.14,
-        "line": 141
+        "line": 154
       },
       "title": "Dodge the repeat (spread or pairs)",
       "cue": "First Cyclonic Break cones go off",
@@ -137,7 +137,7 @@
       "key": {
         "cls": "TurnOfTheHeavens",
         "time": 54.28,
-        "line": 142
+        "line": 155
       },
       "title": "Back to your clock spot",
       "cue": "Sinsmite or Sinsmoke goes off",
@@ -149,7 +149,7 @@
       "key": {
         "cls": "TurnOfTheHeavens",
         "time": 56.21,
-        "line": 143
+        "line": 156
       },
       "title": "Everyone slides clockwise",
       "cue": "Turned Cyclonic Break cones go off",
@@ -161,7 +161,7 @@
       "key": {
         "cls": "TurnOfTheHeavens",
         "time": 58.31,
-        "line": 131
+        "line": 143
       },
       "title": "Out of both Burnt Strikes",
       "cue": "Turn of the Heavens and the west Burnt Strike cast",
@@ -173,7 +173,7 @@
       "key": {
         "cls": "TurnOfTheHeavens",
         "time": 62.36,
-        "line": 132
+        "line": 145
       },
       "title": "Sinsmoke groups",
       "cue": "Bound of Faith tethers and Prey on two players",
@@ -185,7 +185,7 @@
       "key": {
         "cls": "TurnOfTheHeavens",
         "time": 66.31,
-        "line": 133
+        "line": 146
       },
       "title": "Step in for Blastburn",
       "cue": "North Burnt Strike goes off",
@@ -197,7 +197,7 @@
       "key": {
         "cls": "TurnOfTheHeavens",
         "time": 70.71,
-        "line": 134
+        "line": 147
       },
       "title": "Stack for Sinsmoke",
       "cue": "Brightfire halos explode",
@@ -209,7 +209,7 @@
       "key": {
         "cls": "FallOfFaith",
         "time": 86.14,
-        "line": 207
+        "line": 231
       },
       "title": "Line up in the conga",
       "cue": "Fall of Faith cast starts",
@@ -222,7 +222,7 @@
         "cls": "FallOfFaith",
         "from": 89.24,
         "to": 97.38,
-        "line": 212
+        "line": 236
       },
       "title": "Tethered: go to your end",
       "cue": "Fall of Faith tether and Prey on you",
@@ -234,7 +234,7 @@
       "key": {
         "cls": "FallOfFaith",
         "time": 97.38,
-        "line": 214
+        "line": 238
       },
       "title": "Fill your end",
       "cue": "Fourth tether lands",
@@ -246,7 +246,7 @@
       "key": {
         "cls": "FallOfFaith",
         "time": 102.14,
-        "line": 215
+        "line": 239
       },
       "title": "North end: second tether",
       "cue": "First Fall of Faith hit on the north",
@@ -258,7 +258,7 @@
       "key": {
         "cls": "FallOfFaith",
         "time": 105.23,
-        "line": 216
+        "line": 240
       },
       "title": "South end: second tether",
       "cue": "First Fall of Faith hit on the south",
@@ -270,7 +270,7 @@
       "key": {
         "cls": "FallOfFaith",
         "time": 110.26,
-        "line": 217
+        "line": 241
       },
       "title": "Back under the boss",
       "cue": "Last Fall of Faith hit",
@@ -282,7 +282,7 @@
       "key": {
         "cls": "FallOfFaith",
         "time": 131.17,
-        "line": 218
+        "line": 242
       },
       "title": "Towers and Powder Mark",
       "cue": "Burnt Strike cast and towers appear",
@@ -302,7 +302,7 @@
       "key": {
         "cls": "FallOfFaith",
         "time": 137.37,
-        "line": 219
+        "line": 243
       },
       "title": "Hug the line for the knockback",
       "cue": "Burnt Strike line goes off",
@@ -314,7 +314,7 @@
       "key": {
         "cls": "FallOfFaith",
         "time": 142.99,
-        "line": 220
+        "line": 244
       },
       "title": "Back under the boss",
       "cue": "Towers and Burn Mark go off",
