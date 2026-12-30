@@ -20,7 +20,7 @@ public sealed class M10sOpenerScenario : IScenario
     public string Name => "Flame Floater to Pyrotation";
     public IPhase Phase => M10sZone.Fight;
 
-    public IReadOnlyList<IScenarioAi> AiStrats => [new M10sOpenerAi()];
+    public IReadOnlyList<IScenarioAi> AiStrats => [new M10sOpenerAi(), new M10sOpenerAi(kr: true)];
 
     public void DrawSettings() => settingsWindow.Draw();
     public object SettingsOverrides => settingsWindow.Overrides;
@@ -85,7 +85,7 @@ public sealed class M10sOpenerScenario : IScenario
             ((IScenarioAi<M10sOpenerState>)AiStrats[idx]).Run(state, world);
 
         world.Events.Add(0f, () => world.EnforceArenaBoundary(new SquareArena(Geometry.ArenaHalfWidth), "Walked off the arena"));
-        world.Events.Add(0f, () => world.PlaceWaymarks(ToxicWaymarks));
+        world.Events.Add(0f, () => world.PlaceWaymarks(WaymarksOf(AiStrats, selectedAi)));
         world.Events.Add(0f, SpawnActors);
         world.Events.Add(0.3f, () => redHot?.MoveTo(Vector3.Zero, 6f, 0f));
         foreach (var at in new[] { 3.26f, 6.29f, 17.39f })
@@ -104,10 +104,10 @@ public sealed class M10sOpenerScenario : IScenario
         world.Events.Add(FloaterCastAt, () => redHot?.Cast(ActionId.FlameFloater, animationLock: 0.2f));
         world.Events.Add(42.96f, () => redHot?.Cast(ActionId.Landing, animationLock: 0.5f));
         world.Events.Add(43.99f, () => redHot?.RemoveStatus(StatusId.DirectionalDisregard));
-        world.Events.Add(43.99f, () => redHot?.MoveTo(state.FromWestFrame(InfernoBossSpot)));
+        world.Events.Add(43.99f, () => redHot?.MoveTo(state.FromWestFrame(state.InfernoBossSpot)));
         world.Events.Add(InfernoCastAt, AlleyOopInferno);
         world.Events.Add(InfernoHitAt, DropInfernoFire);
-        world.Events.Add(54.3f, () => redHot?.MoveTo(state.FromWestFrame(CutbackBossSpot)));
+        world.Events.Add(54.3f, () => redHot?.MoveTo(state.FromWestFrame(state.CutbackBossSpot)));
         world.Events.Add(CutbackCastAt, () => redHot?.Cast(ActionId.CutbackBlaze, animationLock: 0.2f));
         world.Events.Add(CutbackCastAt, AimCutback);
         world.Events.Add(CutbackHitAt, () => redHot?.Cast(Actions.CutbackBlazeCleave));

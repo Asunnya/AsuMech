@@ -8,9 +8,10 @@ using static AsuMech.Scenarios.M10s.Opener.M10sOpenerScenario;
 
 namespace AsuMech.Scenarios.M10s.Opener;
 
-public sealed class M10sOpenerAi : IScenarioAi<M10sOpenerState>
+public sealed class M10sOpenerAi(bool kr = false) : IScenarioAi<M10sOpenerState>
 {
-    public string Name => "Hector (Toxic)";
+    public string Name => kr ? "KR · 09STOP" : "Hector (Toxic)";
+    public string Group => kr ? "KR" : "NA";
 
     private static readonly Vector2[] FloaterSpots = [new(-18.8f, 18.8f), new(2f, 19f), new(-14.1f, 13.4f), new(-18.6f, -4.9f)];
     private static readonly Vector2 WaitForCharges = new(-7f, -2f);
@@ -31,6 +32,26 @@ public sealed class M10sOpenerAi : IScenarioAi<M10sOpenerState>
         new(-2.5f, 11.5f), new(3f, 13.2f), new(8.8f, 13.2f), new(14.6f, 13.2f),
     ];
 
+    private static readonly Vector2[] KrFloaterSpots = [FromNorthFrame(-19.2f, -19.4f), FromNorthFrame(1.3f, -19.4f), FromNorthFrame(-19.4f, -14.7f), FromNorthFrame(1.5f, -14.8f)];
+    private static readonly Vector2 KrSecondWaitsOffTheFirstCharge = FromNorthFrame(4f, -14f);
+    private static readonly Vector2 KrInfernoBossSpot = FromNorthFrame(5f, -0.7f);
+    private static readonly Vector2 KrCutbackBossSpot = FromNorthFrame(0.3f, 1.2f);
+    private static readonly Vector2 KrCutbackBait = FromNorthFrame(3.4f, -1.2f);
+
+    private static Vector2 FromNorthFrame(float x, float z) => new(z, -x);
+
+    private static Vector2 KrInfernoSpot(PartyRole role) => role switch
+    {
+        PartyRole.MainTank => FromNorthFrame(5f, 7.2f),
+        PartyRole.OffTank => FromNorthFrame(4.4f, -8f),
+        PartyRole.RegenHealer => FromNorthFrame(-3.5f, -9.8f),
+        PartyRole.ShieldHealer => FromNorthFrame(-10.3f, -9.8f),
+        PartyRole.MeleeDpsA => FromNorthFrame(11f, 2.2f),
+        PartyRole.MeleeDpsB => FromNorthFrame(10.7f, -6f),
+        PartyRole.PhysRangedDps => FromNorthFrame(-18f, -9.6f),
+        _ => FromNorthFrame(-18.6f, -2.4f),
+    };
+
     private const float FollowStep = 0.3f;
     private const float PuddleRadius = M10sOpenerScenario.PuddleRadius;
     private const float PuddleMargin = 0.5f;
@@ -42,6 +63,11 @@ public sealed class M10sOpenerAi : IScenarioAi<M10sOpenerState>
     {
         state = stateParam;
         this.world = world;
+        if (kr)
+        {
+            state.InfernoBossSpot = KrInfernoBossSpot;
+            state.CutbackBossSpot = KrCutbackBossSpot;
+        }
         var ai = new AiManager(world);
 
         ai.Move(0.3f, () => ByRole(TanksShareTheBusterPartyBehind));
@@ -52,9 +78,10 @@ public sealed class M10sOpenerAi : IScenarioAi<M10sOpenerState>
             ai.Move(FloaterStatusAt[n] + 0.3f, () => ByRole(role => FloaterTakesTheirSpot(role, n)), jitter: 0f);
             ai.Move(FloaterHitAt[n] + 0.1f, () => ByRole(role => ChargedFloaterLeaves(role, n)), jitter: 0f, sprint: true);
         }
+        if (kr) ai.Move(FloaterHitAt[0] + 0.3f, () => ByRole(role => state.FloaterNumber(role) == 2 ? Spot(KrFloaterSpots[1]) : null), jitter: 0f, sprint: true);
         ai.Move(FloaterHitAt[2] + 1.1f, () => ByRole(role => state.FloaterNumber(role) == 3 ? Spot(WaitForCharges) : null), jitter: 0f, sprint: true);
         ai.Move(FloaterHitAt[3] + 1.5f, () => ByRole(SpreadAlongTheFire), jitter: 0f);
-        ai.Move(InfernoHitAt + 0.12f, () => ByRole(role => Spot(CutbackBait + StackOffset(role))), jitter: 0f, sprint: true);
+        ai.Move(InfernoHitAt + 0.12f, () => ByRole(role => Spot(Bait + StackOffset(role))), jitter: 0f, sprint: true);
         ai.Move(CutbackHitAt + 0.7f, () => ByRole(role => WalkOutTheClearSlice(role, 0)), jitter: 0f, sprint: true);
         for (var hit = 1; hit <= PyrotationHitAt.Length; hit++)
         {
@@ -70,20 +97,20 @@ public sealed class M10sOpenerAi : IScenarioAi<M10sOpenerState>
         role.IsTank() ? new Vector2(0f, 2.5f) + StackOffset(role) : new Vector2(0f, -9f) + StackOffset(role);
 
     private Vector2? FloaterTakesTheirSpot(PartyRole role, int n) =>
-        state.FloaterNumber(role) == n + 1 ? Spot(FloaterSpots[n]) : null;
+        state.FloaterNumber(role) == n + 1 ? Spot(!kr ? FloaterSpots[n] : n == 1 ? KrSecondWaitsOffTheFirstCharge : KrFloaterSpots[n]) : null;
 
     private Vector2? ChargedFloaterLeaves(PartyRole role, int n)
     {
         if (state.FloaterNumber(role) != n + 1) return null;
-        return n == 2 ? Spot(ThirdLeavesTheCorner) : Spot(WaitForCharges);
+        return n == 2 && !kr ? Spot(ThirdLeavesTheCorner) : Spot(WaitForCharges);
     }
 
-    private Vector2? SpreadAlongTheFire(PartyRole role) => Spot(InfernoSpots[Array.IndexOf(AlongTheFire, role)]);
+    private Vector2? SpreadAlongTheFire(PartyRole role) => Spot(kr ? KrInfernoSpot(role) : InfernoSpots[Array.IndexOf(AlongTheFire, role)]);
 
     private Vector2? WalkOutTheClearSlice(PartyRole role, int hit)
     {
         if (hit > 0 && world.Party.Get(state.PyrotationTarget) is { } target && !world.Party.IsBotDriven(target)) return null;
-        return state.CutbackBearing is null ? Spot(CutbackBait + StackOffset(role)) : ClearSliceSpot(hit) + StackOffset(role) * 0.5f;
+        return state.CutbackBearing is null ? Spot(Bait + StackOffset(role)) : ClearSliceSpot(hit) + StackOffset(role) * 0.5f;
     }
 
     private Vector2 ClearSliceSpot(int hit)
@@ -95,6 +122,8 @@ public sealed class M10sOpenerAi : IScenarioAi<M10sOpenerState>
             if (IsClear(origin + away * depth)) return origin + away * depth;
         return origin + away * PyrotationDepths[hit];
     }
+
+    private Vector2 Bait => kr ? KrCutbackBait : CutbackBait;
 
     private bool IsClear(Vector2 spot) =>
         state.PyrotationSpots.Concat(state.InfernoPuddles).All(p => Vector2.Distance(Flat(p), spot) >= PuddleRadius + PuddleMargin);
