@@ -1,0 +1,246 @@
+{
+  "scenario": "UltimatePredationScenario",
+  "strat": "KR",
+  "sources": [
+    {
+      "label": "Korean UWU strategy sheet",
+      "url": "https://docs.google.com/spreadsheets/d/1Hz1D9aC9Qsmb2sSj-leAjdAMPPi_mMWAJtiMU1e-SHs/edit?gid=779823673#gid=779823673"
+    }
+  ],
+  "steps": [
+    {
+      "key": {
+        "cls": "UltimatePredationAi",
+        "time": 0.5,
+        "line": 44
+      },
+      "title": "Start in the middle",
+      "cue": "The Ultima Weapon is in the middle",
+      "rule": "Everyone waits in the middle. Any side can be the safe one, and the middle is close to all of them.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UltimatePredationAi",
+        "time": 15,
+        "line": 45
+      },
+      "title": "Run to a safe cardinal",
+      "cue": "Ultima, Garuda, Ifrit and Titan take their places",
+      "rule": "Everyone runs to the wall at a cardinal that is far from Garuda and has no Titan on it. If two are safe, either works.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UltimatePredationAi",
+        "time": 19,
+        "line": 46
+      },
+      "title": "First dodge",
+      "cue": "Wicked Wheel, Crimson Cyclone and Landslide",
+      "rule": "Slide a few steps along the wall to the spot that Ifrit's dash and Titan's Landslide lines both miss.",
+      "tolerance": 2.0,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UltimatePredationAi",
+        "time": 20.5,
+        "line": 47
+      },
+      "title": "Second dodge",
+      "cue": "The first set hits",
+      "rule": "Slide along the wall to the second safe spot, away from Ultima: her circle, Ifrit's cross and the second Landslide all hit at once.",
+      "tolerance": 2.0,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UltimatePredationAi",
+        "time": 26,
+        "line": 69
+      },
+      "title": "Party south, ranged further out",
+      "cue": "Ultima comes back to the centre",
+      "rule": "The party groups just south of the centre. The two ranged stand further south, the farthest from Ifrit for the Eruptions.",
+      "roles": {
+        "MainTank": {
+          "rule": "Hold Ultima from the south, a step beside the party."
+        },
+        "PhysRangedDps": {
+          "rule": "Go further south, with the caster."
+        },
+        "CasterDps": {
+          "rule": "Go further south, with the physical ranged."
+        }
+      },
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UltimatePredationAi",
+        "time": 37.5,
+        "line": 70
+      },
+      "title": "Baiters to the south edge",
+      "cue": "Ifrit lands at the north",
+      "rule": "The ranged stand together near the south edge.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UltimatePredationAi",
+        "time": 39.25,
+        "line": 71
+      },
+      "title": "First Eruption: clockwise",
+      "cue": "Eruption cast starts",
+      "rule": "Both ranged run together along the edge to the south-west.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UltimatePredationAi",
+        "time": 41.45,
+        "line": 72
+      },
+      "title": "Second Eruption: west",
+      "cue": "The next puddle appears under you",
+      "rule": "Both ranged keep going clockwise, to the west edge.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UltimatePredationAi",
+        "time": 43.25,
+        "line": 73
+      },
+      "title": "Last Eruption: past west",
+      "cue": "The next puddle appears under you",
+      "rule": "Both ranged take one more step clockwise.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UltimatePredationAi",
+        "time": 45.35,
+        "line": 74
+      },
+      "title": "Party due south, ranged through the centre",
+      "cue": "The last Eruption appears",
+      "rule": "The party stacks south of the centre.",
+      "roles": {
+        "PhysRangedDps": {
+          "rule": "Cut in to the centre, not back along the edge: the puddles are still there."
+        },
+        "CasterDps": {
+          "rule": "Cut in to the centre, not back along the edge: the puddles are still there."
+        }
+      },
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UltimatePredationAi",
+        "time": 47.4,
+        "line": 75
+      },
+      "title": "Ranged join the party south",
+      "cue": "The Eruptions are gone",
+      "rule": "Everyone is stacked south, between the boulders in the middle and the Radiant Plumes on the edge.",
+      "tolerance": 1.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UltimatePredationAi",
+        "time": 54,
+        "line": 76
+      },
+      "title": "Move out to the south edge",
+      "cue": "The Radiant Plumes on the edge go off",
+      "rule": "As soon as the plumes resolve, the stack moves out to the south edge, away from the boulders. This baits Titan's Landslide.",
+      "tolerance": 1.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UltimatePredationAi",
+        "time": 55.75,
+        "line": 77
+      },
+      "title": "Sidestep Titan's Landslide",
+      "cue": "Landslide lines from Titan",
+      "rule": "Step sideways along the south edge, toward the side Titan is on, out of the line through the group.",
+      "tolerance": 1.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UltimatePredationAi",
+        "time": 58,
+        "line": 78
+      },
+      "title": "Step back for the second Landslide",
+      "cue": "The first Landslide hits",
+      "rule": "Step back to the middle of the south edge, into the lane that was just hit.",
+      "tolerance": 1.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UltimatePredationAi",
+        "time": 60,
+        "line": 79
+      },
+      "title": "Party south-west, main tank south-east",
+      "cue": "Titan starts his Tumults",
+      "rule": "The party stacks south-west and heals through the Tumults and Mistral Shriek.",
+      "roles": {
+        "MainTank": {
+          "rule": "Stand apart, south-east, so Viscous Aetheroplasm and Homing Lasers stay off the party."
+        }
+      },
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UltimatePredationAi",
+        "time": 73.5,
+        "line": 80
+      },
+      "title": "Dodge Feather Rain inward",
+      "cue": "Garuda's sisters jump away",
+      "rule": "Both sides step in toward the centre, out of the puddles, and keep the split for Homing Lasers.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UltimatePredationAi",
+        "time": 77,
+        "line": 81
+      },
+      "title": "Dodge Feather Rain outward",
+      "cue": "Garuda jumps away",
+      "rule": "Both sides step back out to where they stood, out of the puddles.",
+      "roles": {
+        "MainTank": {
+          "rule": "Step back to your south-east spot."
+        }
+      },
+      "tolerance": 2,
+      "skip": false
+    }
+  ],
+  "draft": true
+}

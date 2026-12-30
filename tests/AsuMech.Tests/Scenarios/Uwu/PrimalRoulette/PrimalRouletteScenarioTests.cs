@@ -75,7 +75,7 @@ public class PrimalRouletteScenarioTests
     [TestCase(1, MeleeDpsA, 1, 0)]
     [TestCase(1, MainTank, 1, 1)]
     [TestCase(2, MeleeDpsA, 1, 0)]
-    public void OnlyLpduHasALimitBreakForTheOrbsAndTheMainTankBotSpendsIt(int strat, PartyRole player, int barsAtTheBoom, int barsAtTheOrbs)
+    public void OnlyLpduAndKrHaveALimitBreakForTheOrbsAndTheMainTankBotSpendsIt(int strat, PartyRole player, int barsAtTheBoom, int barsAtTheOrbs)
     {
         var atTheBoom = -1;
         var atTheOrbs = -1;

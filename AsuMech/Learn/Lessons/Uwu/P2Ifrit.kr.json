@@ -1,0 +1,535 @@
+{
+  "scenario": "UwuP2IfritScenario",
+  "strat": "KR",
+  "sources": [
+    {
+      "label": "Korean UWU strategy sheet",
+      "url": "https://docs.google.com/spreadsheets/d/1Hz1D9aC9Qsmb2sSj-leAjdAMPPi_mMWAJtiMU1e-SHs/edit?gid=779823673#gid=779823673"
+    }
+  ],
+  "steps": [
+    {
+      "key": {
+        "cls": "UwuP2IfritAi",
+        "time": 0.5,
+        "line": 59
+      },
+      "title": "Start in the middle",
+      "cue": "Ifrit appears",
+      "rule": "Everyone waits loosely in the centre.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UwuP2IfritAi",
+        "time": 5.3,
+        "line": 60
+      },
+      "title": "Run to the opening safe spot",
+      "cue": "Ifrit leaves and the Radiant Plumes show",
+      "rule": "Run to the part of the arena that neither the plumes nor Ifrit's dash cover.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UwuP2IfritAi",
+        "time": 10.3,
+        "line": 61
+      },
+      "title": "Off tank south, party north",
+      "cue": "The plumes go off",
+      "rule": "The party stacks north of Ifrit, spread a little for the Eruptions.",
+      "roles": {
+        "OffTank": {
+          "rule": "Provoke Ifrit and hold him from the south."
+        },
+        "MainTank": {
+          "rule": "Stand north, between Ifrit and the party."
+        }
+      },
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UwuP2IfritAi",
+        "time": 33.9,
+        "line": 186
+      },
+      "title": "Main tank takes over",
+      "cue": "The third Incinerate hits the off tank",
+      "rule": "Hold your place.",
+      "roles": {
+        "MainTank": {
+          "rule": "Go round to the south and provoke Ifrit."
+        }
+      },
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UwuP2IfritAi",
+        "time": 36,
+        "line": 188
+      },
+      "title": "Off tank to the back",
+      "cue": "The main tank has Ifrit",
+      "rule": "Hold your place.",
+      "roles": {
+        "OffTank": {
+          "rule": "Step to the north side, behind Ifrit."
+        }
+      },
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UwuP2IfritAi",
+        "time": 40.9,
+        "line": 65
+      },
+      "title": "Nails: gather in the middle",
+      "cue": "Four Infernal Nails appear",
+      "rule": "Two of the nails stand close together. The party stacks just off the centre. Facing the close pair, kill the two far nails first, left then right, then the close pair, left then right. The order matters: Ifrit's clones dash in it later.",
+      "roles": {
+        "MainTank": {
+          "rule": "Pull Ifrit to the edge between the two close nails."
+        }
+      },
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UwuP2IfritAi",
+        "time": 48.3,
+        "line": 111
+      },
+      "title": "Eruption baits: far side from the close pair",
+      "cue": "Inferno Howl resolves",
+      "rule": "The two ranged go to the edge on the side away from the close pair, one each side of the healer's spot.",
+      "roles": {
+        "PhysRangedDps": {
+          "rule": "Facing the close pair, take the left side."
+        },
+        "CasterDps": {
+          "rule": "Facing the close pair, take the right side."
+        }
+      },
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UwuP2IfritAi",
+        "time": 48.5,
+        "line": 112
+      },
+      "title": "First Searing Wind: straight across from the close pair",
+      "cue": "Searing Wind on one healer",
+      "rule": "With Searing Wind, stand at the edge straight across from the close pair and stay there.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UwuP2IfritAi",
+        "time": 51.2,
+        "line": 113
+      },
+      "title": "Second Eruption",
+      "cue": "Eruption cast starts",
+      "rule": "Follow the edge toward the close pair, leaving the puddle behind.",
+      "roles": {
+        "PhysRangedDps": {
+          "rule": "Keep going clockwise."
+        },
+        "CasterDps": {
+          "rule": "Keep going counter-clockwise."
+        }
+      },
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UwuP2IfritAi",
+        "time": 53.2,
+        "line": 114
+      },
+      "title": "Third Eruption",
+      "cue": "The next puddle appears under you",
+      "rule": "Follow the edge a little further.",
+      "roles": {
+        "PhysRangedDps": {
+          "rule": "Keep going clockwise."
+        },
+        "CasterDps": {
+          "rule": "Keep going counter-clockwise."
+        }
+      },
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UwuP2IfritAi",
+        "time": 55.2,
+        "line": 115
+      },
+      "title": "Last Eruption",
+      "cue": "The next puddle appears under you",
+      "rule": "One more step along the edge, almost at the close pair.",
+      "roles": {
+        "PhysRangedDps": {
+          "rule": "Keep going clockwise."
+        },
+        "CasterDps": {
+          "rule": "Keep going counter-clockwise."
+        }
+      },
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UwuP2IfritAi",
+        "time": 58.3,
+        "line": 116
+      },
+      "title": "Ranged rejoin the party",
+      "cue": "The last Eruption drops",
+      "rule": "The ranged run back to the party near the centre.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UwuP2IfritAi",
+        "time": 67,
+        "line": 117
+      },
+      "title": "Healer rejoins the party",
+      "cue": "Your last Searing Wind goes off",
+      "rule": "Return to the party near the centre.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UwuP2IfritAi",
+        "time": 72,
+        "line": 119
+      },
+      "title": "Middle for Hellfire",
+      "cue": "The last nail is dead",
+      "rule": "Everyone goes to the centre.",
+      "tolerance": 1.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UwuP2IfritAi",
+        "time": 79.6,
+        "line": 120
+      },
+      "title": "North-east corner",
+      "cue": "Hellfire resolves",
+      "rule": "Everyone goes to the north-east edge, close behind Ifrit.",
+      "roles": {
+        "MainTank": {
+          "rule": "Hold Ifrit in the north-east, with your back to the wall."
+        }
+      },
+      "tolerance": 1.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UwuP2IfritAi",
+        "time": 82,
+        "line": 121
+      },
+      "title": "Eruption baits start west",
+      "cue": "Hellfire is over",
+      "rule": "The two ranged run together to the west edge.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UwuP2IfritAi",
+        "time": 84.8,
+        "line": 122
+      },
+      "title": "Second Searing Wind: south-east",
+      "cue": "Inferno Howl on the other healer",
+      "rule": "With Searing Wind, go to the south-east edge and stay there.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UwuP2IfritAi",
+        "time": 89.9,
+        "line": 123
+      },
+      "title": "Second Eruption: clockwise",
+      "cue": "Eruption cast starts",
+      "rule": "Both ranged follow the edge clockwise to the north-west.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UwuP2IfritAi",
+        "time": 91.9,
+        "line": 124
+      },
+      "title": "Third Eruption: clockwise",
+      "cue": "The next puddle appears under you",
+      "rule": "Keep going clockwise.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UwuP2IfritAi",
+        "time": 93.9,
+        "line": 125
+      },
+      "title": "Last Eruption: north",
+      "cue": "The next puddle appears under you",
+      "rule": "Keep going clockwise, to the north edge.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UwuP2IfritAi",
+        "time": 95.9,
+        "line": 126
+      },
+      "title": "Ranged rejoin the party",
+      "cue": "The last Eruption drops",
+      "rule": "Finish the circle at the north-east, with the party.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UwuP2IfritAi",
+        "time": 104.85,
+        "line": 127
+      },
+      "title": "Third Searing Wind: north-west",
+      "cue": "Inferno Howl on the first healer again",
+      "rule": "With the new Searing Wind, go to the north-west edge. The other healer stays south-east.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UwuP2IfritAi",
+        "time": 117.7,
+        "line": 128
+      },
+      "title": "Second healer rejoins",
+      "cue": "Your last Searing Wind goes off",
+      "rule": "Return to the party in the north-east.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UwuP2IfritAi",
+        "time": 119.5,
+        "line": 133
+      },
+      "title": "Dashes: start at the last nail's line",
+      "cue": "Ifrit leaves and his clones line up",
+      "rule": "The clones dash in the order the nails died. The last nail was on a diagonal: the party waits at the edge on the eastern end of that line, north-east or south-east. The healer with Searing Wind stands straight across.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UwuP2IfritAi",
+        "time": 126.3,
+        "line": 134
+      },
+      "title": "Run clockwise",
+      "cue": "The first clones have dashed",
+      "rule": "The party runs clockwise one eighth of the circle, and the Searing Wind healer does the same on the other side.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UwuP2IfritAi",
+        "time": 127.9,
+        "line": 135
+      },
+      "title": "Stop or run on",
+      "cue": "The flaming clone dashes in a cross",
+      "rule": "If the flaming clone started on a cardinal, stay where you are. If it started on a diagonal, run one more eighth clockwise. The Searing Wind healer mirrors it.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UwuP2IfritAi",
+        "time": 134.9,
+        "line": 147
+      },
+      "title": "Hold Ifrit where you arrived",
+      "cue": "Ifrit returns",
+      "rule": "Ifrit is tanked at the edge where the party stopped. The party stacks behind him, toward the centre.",
+      "roles": {
+        "MainTank": {
+          "rule": "Stand outside Ifrit with your back to the wall and use your invulnerability for the three Incinerates."
+        }
+      },
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UwuP2IfritAi",
+        "time": 146.9,
+        "line": 148
+      },
+      "title": "Main tank joins the party",
+      "cue": "The third Incinerate hits",
+      "rule": "Hold your place behind Ifrit.",
+      "roles": {
+        "MainTank": {
+          "rule": "Go through Ifrit to the party behind him."
+        }
+      },
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UwuP2IfritAi",
+        "time": 149.5,
+        "line": 149
+      },
+      "title": "Eruption baits: north and west",
+      "cue": "Eruptions are next",
+      "rule": "The two ranged leave the stack for the edge.",
+      "roles": {
+        "PhysRangedDps": {
+          "rule": "Start at the north edge."
+        },
+        "CasterDps": {
+          "rule": "Start at the west edge."
+        }
+      },
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UwuP2IfritAi",
+        "time": 152.3,
+        "line": 150
+      },
+      "title": "Second Eruption",
+      "cue": "Eruption cast starts",
+      "rule": "Follow the edge, leaving the puddle behind.",
+      "roles": {
+        "PhysRangedDps": {
+          "rule": "Run clockwise, to the north-east."
+        },
+        "CasterDps": {
+          "rule": "Run counter-clockwise, to the south-west."
+        }
+      },
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UwuP2IfritAi",
+        "time": 154.3,
+        "line": 151
+      },
+      "title": "Third Eruption",
+      "cue": "The next puddle appears under you",
+      "rule": "Keep following the edge the same way.",
+      "roles": {
+        "PhysRangedDps": {
+          "rule": "Keep going clockwise."
+        },
+        "CasterDps": {
+          "rule": "Keep going counter-clockwise."
+        }
+      },
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UwuP2IfritAi",
+        "time": 156.3,
+        "line": 152
+      },
+      "title": "Last Eruption",
+      "cue": "The next puddle appears under you",
+      "rule": "Keep following the edge the same way.",
+      "roles": {
+        "PhysRangedDps": {
+          "rule": "Go to the east edge."
+        },
+        "CasterDps": {
+          "rule": "Go to the south edge."
+        }
+      },
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UwuP2IfritAi",
+        "time": 158.3,
+        "line": 153
+      },
+      "title": "Straight in, off the edge",
+      "cue": "The last Eruption appears under you",
+      "rule": "The ranged run straight in toward the centre, not along the edge.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UwuP2IfritAi",
+        "time": 160.2,
+        "line": 154
+      },
+      "title": "Ranged rejoin the party",
+      "cue": "The last Eruption drops",
+      "rule": "The ranged return to the party behind Ifrit.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UwuP2IfritAi",
+        "time": 161.4,
+        "line": 155
+      },
+      "title": "Everyone out to the edge",
+      "cue": "All Eruptions are down",
+      "rule": "Everyone moves through Ifrit and stacks at the edge.",
+      "tolerance": 2,
+      "skip": false
+    }
+  ],
+  "draft": true
+}

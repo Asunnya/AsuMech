@@ -85,7 +85,7 @@ public sealed class UwuP2IfritState
         OrderNails(225f, 0f, 135f, 90f);
     }
 
-    // Seen from the close pair, the left nail of each pair dies first instead of the right one.
+    // Facing the close pair, the left nail of each pair dies first instead of the right one.
     public void KillTheLeftNailsFirst()
     {
         if (!holdsTheNails) return;

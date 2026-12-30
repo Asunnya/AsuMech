@@ -38,6 +38,7 @@ M9sHellInACellScenario	Toxic / Hector
 M9sVampStomp2Scenario	Toxic / Hector
 M9sVampStompScenario	Toxic / Hector
 PrimalRouletteScenario	EU · LPDU
+PrimalRouletteScenario	KR
 PrimalRouletteScenario	NAUR (party right)
 TopP2PartySynergyScenario	LPDU
 TopP2PartySynergyScenario	NA pf
@@ -51,10 +52,13 @@ UcobP3SeventhUmbralEraScenario	Stack on marker 3 for the knockback
 UcobP3SeventhUmbralEraScenario	Tuufless (Elemental)
 UcobP5ExaflaresScenario	Dodge
 UltimateAnnihilationScenario	EU · LPDU
+UltimateAnnihilationScenario	KR
 UltimateAnnihilationScenario	NAUR
 UltimatePredationScenario	EU · LPDU
+UltimatePredationScenario	KR
 UltimatePredationScenario	NAUR
 UltimateSuppressionScenario	EU · LPDU
+UltimateSuppressionScenario	KR
 UltimateSuppressionScenario	NAUR
 UmadP1OpeningScenario	Merry-Go-Round
 UmadP1TeleTrouncingScenario	Tele-trouncing
@@ -75,10 +79,13 @@ UmadP5CelestriadScenario	Standard
 UmadP5ExaflaresScenario	Spread
 UmadP5FloodScenario	Rotate
 UwuP1GarudaScenario	EU · LPDU
+UwuP1GarudaScenario	KR
 UwuP1GarudaScenario	Zeal / The Balance
 UwuP2IfritScenario	EU · LPDU
+UwuP2IfritScenario	KR
 UwuP2IfritScenario	Zeal / The Balance
 UwuP3TitanScenario	EU · LPDU
+UwuP3TitanScenario	KR
 UwuP3TitanScenario	Zeal / The Balance
 TeaI1LimitCutScenario	EU · LPDU
 TeaI1LimitCutScenario	Tuufless (Elemental) 1211

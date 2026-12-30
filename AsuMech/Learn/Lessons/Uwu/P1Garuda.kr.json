@@ -1,0 +1,401 @@
+{
+  "scenario": "UwuP1GarudaScenario",
+  "strat": "KR",
+  "sources": [
+    {
+      "label": "Korean UWU strategy sheet",
+      "url": "https://docs.google.com/spreadsheets/d/1Hz1D9aC9Qsmb2sSj-leAjdAMPPi_mMWAJtiMU1e-SHs/edit?gid=779823673#gid=779823673"
+    }
+  ],
+  "steps": [
+    {
+      "key": {
+        "cls": "UwuP1GarudaAi",
+        "time": 0.5,
+        "line": 90
+      },
+      "title": "Opener",
+      "cue": "Garuda in the middle",
+      "rule": "The main tank holds Garuda just north of the centre and the off tank waits west. Everyone else stacks south-east of her.",
+      "roles": {
+        "MainTank": {
+          "rule": "Hold Garuda in the centre, facing north."
+        },
+        "OffTank": {
+          "rule": "Stand west of Garuda, between her and the west wall."
+        }
+      },
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UwuP1GarudaAi",
+        "time": 5.4,
+        "line": 91
+      },
+      "title": "Mistral Song west, behind the off tank",
+      "cue": "Lock-on marker from Mistral Song",
+      "rule": "With the marker, run west past the off tank so the song goes out that way. Without it, hold south-east.",
+      "roles": {
+        "OffTank": {
+          "rule": "Stay between Garuda and the marked player and take the song: use a cooldown."
+        }
+      },
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UwuP1GarudaAi",
+        "time": 11.2,
+        "line": 92
+      },
+      "title": "Off tank waits east for the Spiny Plume",
+      "cue": "Mistral Song resolves",
+      "rule": "The party stays south-east of Garuda, who is not moved. Leave the tornado alone in the west.",
+      "roles": {
+        "MainTank": {
+          "rule": "Keep Garuda in the centre."
+        },
+        "OffTank": {
+          "rule": "Cross to the east side. The Spiny Plume appears west: pull it over to you."
+        }
+      },
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UwuP1GarudaAi",
+        "time": 29.5,
+        "line": 93
+      },
+      "title": "Party south-west, away from the Spiny Plume",
+      "cue": "The Spiny Plume is held east",
+      "rule": "The party moves south-west so the plume bursts far from everyone.",
+      "roles": {
+        "MainTank": {
+          "rule": "Keep Garuda in the centre."
+        },
+        "OffTank": {
+          "rule": "Hold the Spiny Plume east."
+        }
+      },
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UwuP1GarudaAi",
+        "time": 34.3,
+        "line": 94
+      },
+      "title": "Dodge feathers, avoid Gigastorm",
+      "cue": "Feather puddles",
+      "rule": "Step to the nearest clear spot and keep off the east side, where the Gigastorm is.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UwuP1GarudaAi",
+        "time": 38.4,
+        "line": 99
+      },
+      "title": "Wait west of the bubble",
+      "cue": "Garuda reappears in the centre",
+      "rule": "The party waits south, just west of where the Spiny Plume died, for Mistral Shriek.",
+      "roles": {
+        "MainTank": {
+          "rule": "Hold Garuda in the centre."
+        },
+        "OffTank": {
+          "rule": "Wait a little apart from the party, on its west side."
+        }
+      },
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UwuP1GarudaAi",
+        "time": 43.6,
+        "line": 100
+      },
+      "title": "Party into the bubble",
+      "cue": "Mistral Shriek resolves and the bubble is up in the east",
+      "rule": "The party walks into the bubble in the south-east first.",
+      "roles": {
+        "OffTank": {
+          "rule": "Wait outside until the party is in."
+        }
+      },
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UwuP1GarudaAi",
+        "time": 45,
+        "line": 101
+      },
+      "title": "Off tank into the bubble last",
+      "cue": "The party is inside the bubble",
+      "rule": "Hold inside the bubble.",
+      "roles": {
+        "OffTank": {
+          "rule": "Join the others in the bubble."
+        }
+      },
+      "tolerance": 1.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UwuP1GarudaAi",
+        "time": 46.8,
+        "line": 102
+      },
+      "title": "First Friction: three step out west",
+      "cue": "Friction cast",
+      "rule": "The off tank and both melee step out on the west side and take a stack of Thermal Low. Everyone else stays inside.",
+      "roles": {
+        "OffTank": {
+          "rule": "Step out of the bubble on the west side."
+        },
+        "MeleeDpsA": {
+          "rule": "Step out of the bubble on the west side."
+        },
+        "MeleeDpsB": {
+          "rule": "Step out of the bubble on the west side."
+        }
+      },
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UwuP1GarudaAi",
+        "time": 52.8,
+        "line": 103
+      },
+      "title": "Everyone out for the second Friction",
+      "cue": "The first Friction hits",
+      "rule": "Everyone leaves the bubble on the west side, so each player takes one stack of Thermal Low.",
+      "roles": {
+        "MainTank": {
+          "rule": "Join the stack west of the bubble."
+        }
+      },
+      "tolerance": 1.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UwuP1GarudaAi",
+        "time": 57.3,
+        "line": 104
+      },
+      "title": "Melee 1 into the bubble",
+      "cue": "The second Friction hits",
+      "rule": "Stay in the stack.",
+      "roles": {
+        "MeleeDpsA": {
+          "rule": "Run into the bubble to cleanse."
+        }
+      },
+      "tolerance": 1.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UwuP1GarudaAi",
+        "time": 60.3,
+        "line": 105
+      },
+      "title": "Melee 2 into the bubble",
+      "cue": "Melee 1 is cleansed",
+      "rule": "Stay in the stack.",
+      "roles": {
+        "MeleeDpsB": {
+          "rule": "Run into the bubble to cleanse."
+        }
+      },
+      "tolerance": 1.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UwuP1GarudaAi",
+        "time": 63.3,
+        "line": 106
+      },
+      "title": "Stack south",
+      "cue": "Both melee are cleansed",
+      "rule": "Everyone stacks south of the centre.",
+      "roles": {
+        "MainTank": {
+          "rule": "Take Garuda back to the centre, facing north."
+        }
+      },
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UwuP1GarudaAi",
+        "time": 69.2,
+        "line": 107
+      },
+      "title": "Dodge feathers",
+      "cue": "Feather puddles",
+      "rule": "Step to the nearest clear spot on the south side.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UwuP1GarudaAi",
+        "time": 72.3,
+        "line": 108
+      },
+      "title": "Stack for Aerial Blast",
+      "cue": "Aerial Blast cast",
+      "rule": "Stack just south of the centre for the raidwide.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UwuP1GarudaAi",
+        "time": 79.9,
+        "line": 114
+      },
+      "title": "Move Garuda south-east",
+      "cue": "Aerial Blast is over",
+      "rule": "The party moves south-east with Garuda and stays on her inner side.",
+      "roles": {
+        "MainTank": {
+          "rule": "Pull Garuda to the south-east and stand outside her, by the wall."
+        }
+      },
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UwuP1GarudaAi",
+        "time": 90.1,
+        "line": 115
+      },
+      "title": "Dodge feathers",
+      "cue": "Feather puddles",
+      "rule": "Step to the nearest clear spot, still in the south-east half.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UwuP1GarudaAi",
+        "time": 94.3,
+        "line": 116
+      },
+      "title": "Tanks intercept the sisters' songs, party by the centre",
+      "cue": "Suparna and Chirada cast Mistral Song",
+      "rule": "The party stacks in the centre, a step to the west. Each tank stands between one sister and the stack.",
+      "roles": {
+        "MainTank": {
+          "rule": "Look at the sisters in the order east, south, north, west and take the first one you find."
+        },
+        "OffTank": {
+          "rule": "Look at the sisters in the order west, north, south, east and take the first one you find."
+        }
+      },
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UwuP1GarudaAi",
+        "time": 101.35,
+        "line": 117
+      },
+      "title": "Dodge feathers and tornadoes",
+      "cue": "Garuda jumps away and tornadoes appear where the songs hit",
+      "rule": "Move away from the feathers and the two tornado spots.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UwuP1GarudaAi",
+        "time": 106,
+        "line": 77
+      },
+      "title": "Stack south",
+      "cue": "The tornadoes resolve",
+      "rule": "Stack south of the centre; the main tank holds Garuda north of it.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UwuP1GarudaAi",
+        "time": 112.4,
+        "line": 78
+      },
+      "title": "Stack south, Garuda farther north",
+      "cue": "Garuda's second Satin Plumes",
+      "rule": "The party stays south and kills the plumes in the centre while the main tank walks Garuda north, ahead of the sisters' return.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UwuP1GarudaAi",
+        "from": 119.7,
+        "to": 123.9,
+        "line": 80
+      },
+      "title": "Take the Mesohigh tethers",
+      "cue": "Tethers from the sisters at west and east",
+      "rule": "Stay stacked south. The off tank takes the east tether and the caster the west one: run between the sister and the tethered player, then hold it away from the party.",
+      "roles": {
+        "OffTank": {
+          "rule": "Take the east tether from whoever has it and hold it east."
+        },
+        "CasterDps": {
+          "rule": "Take the west tether from whoever has it and hold it west."
+        }
+      },
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UwuP1GarudaAi",
+        "time": 125,
+        "line": 81
+      },
+      "title": "Final stack",
+      "cue": "Mesohigh hits",
+      "rule": "Stack south; main tank far north.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UwuP1GarudaAi",
+        "time": 127.1,
+        "line": 82
+      },
+      "title": "Dodge feathers",
+      "cue": "Garuda jumps away",
+      "rule": "Step to the nearest clear spot.",
+      "tolerance": 2,
+      "skip": false
+    }
+  ],
+  "draft": true
+}

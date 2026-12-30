@@ -1,0 +1,217 @@
+{
+  "scenario": "PrimalRouletteScenario",
+  "strat": "KR",
+  "sources": [
+    {
+      "label": "Korean UWU strategy sheet",
+      "url": "https://docs.google.com/spreadsheets/d/1Hz1D9aC9Qsmb2sSj-leAjdAMPPi_mMWAJtiMU1e-SHs/edit?gid=779823673#gid=779823673"
+    }
+  ],
+  "steps": [
+    {
+      "key": {
+        "cls": "PrimalRouletteAi",
+        "time": 0.5,
+        "line": 45
+      },
+      "title": "One corner each around Ultima",
+      "cue": "Tank Purge cast",
+      "rule": "Stand close to Ultima on your own corner for Aetheric Boom: the knockback sends you to your orb. One tank north-west, one north-east, three players south-west, three south-east.",
+      "roles": {
+        "MainTank": {
+          "rule": "North-west corner."
+        },
+        "OffTank": {
+          "rule": "North-east corner."
+        },
+        "ShieldHealer": {
+          "rule": "South-west corner, with both melee."
+        },
+        "MeleeDpsA": {
+          "rule": "South-west corner, with melee 2 and the shield healer."
+        },
+        "MeleeDpsB": {
+          "rule": "South-west corner, with melee 1 and the shield healer."
+        },
+        "RegenHealer": {
+          "rule": "South-east corner, with both ranged."
+        },
+        "PhysRangedDps": {
+          "rule": "South-east corner, with the caster and the regen healer."
+        },
+        "CasterDps": {
+          "rule": "South-east corner, with the physical ranged and the regen healer."
+        }
+      },
+      "tolerance": 2.0,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "PrimalRouletteAi",
+        "time": 30.15,
+        "line": 51
+      },
+      "title": "Each corner soaks its own orb",
+      "cue": "Aetheric Boom knocks everyone back",
+      "rule": "Soak the orb at your corner. Nobody runs to a second one.",
+      "roles": {
+        "MainTank": {
+          "rule": "North-west orb, alone. Use tank LB1 on the way."
+        },
+        "OffTank": {
+          "rule": "North-east orb, alone."
+        },
+        "ShieldHealer": {
+          "rule": "South-west orb."
+        },
+        "MeleeDpsA": {
+          "rule": "South-west orb."
+        },
+        "MeleeDpsB": {
+          "rule": "South-west orb."
+        },
+        "RegenHealer": {
+          "rule": "South-east orb."
+        },
+        "PhysRangedDps": {
+          "rule": "South-east orb."
+        },
+        "CasterDps": {
+          "rule": "South-east orb."
+        }
+      },
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "PrimalRouletteAi",
+        "time": 35.3,
+        "line": 57
+      },
+      "title": "Stack at waymark 3",
+      "cue": "All orbs are soaked",
+      "rule": "Everyone stacks just inside waymark 3. You come back here after each primal.",
+      "tolerance": 1.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "PrimalRouletteAi",
+        "from": 40.0,
+        "to": 115.0,
+        "line": 100
+      },
+      "title": "Titan: first dodge",
+      "cue": "Weight of the Land under the stack",
+      "rule": "The whole stack sprints to the other marker of the two, 3 or 4, out of the first puddles.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "PrimalRouletteAi",
+        "from": 40.0,
+        "to": 115.0,
+        "line": 107
+      },
+      "title": "Ifrit: sprint out to waymark 4",
+      "cue": "Ifrit's Eruptions appear under the stack",
+      "rule": "Bait the Eruptions at 3, then sprint out to waymark 4 together, away from the puddles and between the Crimson Cyclone dashes. Stop just inside the marker, short of the wall. The next primal starts from here.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "PrimalRouletteAi",
+        "from": 40.0,
+        "to": 115.0,
+        "line": 101
+      },
+      "title": "Titan: second dodge",
+      "cue": "The first Weight resolves",
+      "rule": "Sprint back to the marker you came from.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "PrimalRouletteAi",
+        "from": 40.0,
+        "to": 115.0,
+        "line": 102
+      },
+      "title": "Titan: third dodge",
+      "cue": "The second Weight resolves",
+      "rule": "Sprint to the other marker once more.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "PrimalRouletteAi",
+        "from": 40.0,
+        "to": 115.0,
+        "line": 103
+      },
+      "title": "Titan: back to waymark 3",
+      "cue": "Earthen Fury",
+      "rule": "Return to waymark 3.",
+      "tolerance": 2.0,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "PrimalRouletteAi",
+        "from": 40.0,
+        "to": 115.0,
+        "line": 111
+      },
+      "title": "Garuda: edge of Wicked Wheel",
+      "cue": "Garuda appears in the centre",
+      "rule": "Stand on the 3 and 4 line, just outside the Wicked Wheel circle.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "PrimalRouletteAi",
+        "from": 40.0,
+        "to": 115.0,
+        "line": 112
+      },
+      "title": "Garuda: run into the tornado",
+      "cue": "Wicked Wheel hits",
+      "rule": "As soon as the wheel goes off, run in close to Garuda: the tornado that follows hits everything outside. Stay in for Aerial Blast.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "PrimalRouletteAi",
+        "from": 40.0,
+        "to": 115.0,
+        "line": 113
+      },
+      "title": "Garuda: back to waymark 3",
+      "cue": "Garuda jumps away",
+      "rule": "Sprint back to waymark 3 together, off the Feather Rain puddles.",
+      "tolerance": 2.0,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "PrimalRouletteAi",
+        "time": 115.5,
+        "line": 71
+      },
+      "title": "Stay at waymark 3 for the burn",
+      "cue": "Ultima returns",
+      "rule": "Everyone at waymark 3: spend everything before the enrage.",
+      "tolerance": 1.5,
+      "skip": false
+    }
+  ],
+  "draft": true
+}
