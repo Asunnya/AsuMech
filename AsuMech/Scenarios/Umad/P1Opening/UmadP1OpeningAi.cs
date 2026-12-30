@@ -11,13 +11,14 @@ namespace AsuMech.Scenarios.Umad.P1Opening;
 
 public sealed class UmadP1OpeningAi(UmadP1OpeningAi.Layout layout = UmadP1OpeningAi.Layout.MerryGoRound) : IScenarioAi<UmadP1OpeningState>
 {
-    public enum Layout { MerryGoRound, Lpdu, Yan }
+    public enum Layout { MerryGoRound, Lpdu, Yan, Kr }
 
     public static UmadP1OpeningAi Lpdu => new(Layout.Lpdu);
     public static UmadP1OpeningAi Yan => new(Layout.Yan);
+    public static UmadP1OpeningAi Kr => new(Layout.Kr);
 
-    public string Name => layout switch { Layout.Lpdu => "EU · LPDU", Layout.Yan => "Yan", _ => "Merry-Go-Round" };
-    public string Group => layout switch { Layout.Lpdu => "EU", Layout.Yan => "JP", _ => "NA" };
+    public string Name => layout switch { Layout.Lpdu => "EU · LPDU", Layout.Yan => "Yan", Layout.Kr => "KR · 09STOP", _ => "Merry-Go-Round" };
+    public string Group => layout switch { Layout.Lpdu => "EU", Layout.Yan => "JP", Layout.Kr => "KR", _ => "NA" };
 
     private const float KnockbackDistance = 13f;
     private const float PreKnockbackReach = 19.5f;
@@ -28,11 +29,13 @@ public sealed class UmadP1OpeningAi(UmadP1OpeningAi.Layout layout = UmadP1Openin
         PartyRole.MeleeDpsA, PartyRole.MeleeDpsB, PartyRole.PhysRangedDps, PartyRole.CasterDps,
     ];
     private static readonly float[] LaserLineX = [-18f, -12.5f, -7.5f, -2.5f, 2.5f, 7.5f, 12.5f, 18f];
-    private const float LaserLineZ = 3f;
+    private float LaserLineZ => layout == Layout.Kr ? 0f : 3f;
 
     private static readonly Vector2[] SpreadInQuadrant = [new(2f, 6f), new(8f, 6f), new(13.5f, 4f), new(6f, 0.8f)];
     private static readonly Vector2[] LpduSpreadInQuadrant = [new(1.5f, 6.5f), new(6.5f, 1.5f), new(11f, 8.5f), new(17.5f, 2f)];
     private static readonly Vector2[] YanSpreadInQuadrant = [new(1.8f, 9.8f), new(7.2f, 1.6f), new(11.2f, 10.4f), new(17.8f, 1.8f)];
+    private static readonly Vector2[] KrDpsSpreadInQuadrant = [new(1.3f, 8.3f), new(9.7f, 1.3f), new(9.5f, 8.4f), new(18.6f, 1.3f)];
+    private static readonly Vector2[] KrSupportSpreadInQuadrant = [new(1.3f, 8.3f), new(1.3f, 1.4f), new(10.2f, 1.3f), new(18.6f, 1.3f)];
     private static readonly Vector2 StackInQuadrant = new(5.5f, 3.5f);
     private static readonly Vector2 YanStackInQuadrant = new(4.5f, 5.5f);
 
@@ -90,7 +93,7 @@ public sealed class UmadP1OpeningAi(UmadP1OpeningAi.Layout layout = UmadP1Openin
             ai.Move(WillAt[1] + 0.2f, () => ByRole(ConfettiFromTheSidesIntoThePuddles), jitter: 0f, arrivalTime: PuddlesArmAt - 0.3f);
             ai.Move(SecondConfettiAt + 1.5f, () => ByRole(SupportsNorthPuddleDpsSouthPuddle), jitter: 0f);
         }
-        else if (layout == Layout.Lpdu)
+        else if (layout is Layout.Lpdu or Layout.Kr)
         {
             ai.Move(WillAt[1] + 0.2f, () => ByRole(ConfettiOnTheCleaveSafeSide), jitter: 0f, arrivalTime: PuddlesArmAt - 0.3f);
             ai.Move(SecondConfettiAt + 1.5f, () => ByRole(SoakThePuddlesAcrossFromYourConfetti), jitter: 0f);
@@ -129,7 +132,8 @@ public sealed class UmadP1OpeningAi(UmadP1OpeningAi.Layout layout = UmadP1Openin
         var north = state.FirstIce.RealNwSe ? -side : side;
         var unit = new Vector2(side, north);
         if (state.FireIsStack) return (layout == Layout.Yan ? YanStackInQuadrant : StackInQuadrant) * unit + Cluster(Vector2.Zero, role) * 0.5f;
-        var spread = layout switch { Layout.Lpdu => LpduSpreadInQuadrant, Layout.Yan => YanSpreadInQuadrant, _ => SpreadInQuadrant };
+        var spread = layout switch { Layout.Lpdu => LpduSpreadInQuadrant, Layout.Yan => YanSpreadInQuadrant,
+            Layout.Kr => role.IsDps() ? KrDpsSpreadInQuadrant : KrSupportSpreadInQuadrant, _ => SpreadInQuadrant };
         return spread[SlotInGroup(role)] * unit;
     }
 
@@ -142,7 +146,7 @@ public sealed class UmadP1OpeningAi(UmadP1OpeningAi.Layout layout = UmadP1Openin
         return spot.Length() > PreKnockbackReach ? Vector2.Normalize(spot) * PreKnockbackReach : spot;
     }
 
-    private static Vector2 LaserLineSpot(PartyRole role)
+    private Vector2 LaserLineSpot(PartyRole role)
         => new(LaserLineX[Array.IndexOf(LaserLineOrder, role)], LaserLineZ);
 
     private Vector2 TowerOrStepOutOfIt(PartyRole role)
