@@ -4,6 +4,7 @@ using AsuMech.Core.Game;
 using AsuMech.Core.Game.Motion;
 using AsuMech.Core.Game.Party;
 using AsuMech.Core.SimObjects;
+using AsuMech.Scenarios;
 using AsuMech.Scenarios.Fru.P2UsurperOfFrost;
 using static AsuMech.Scenarios.Fru.FruConstants;
 
@@ -21,6 +22,10 @@ public class ForcedMoveKindsTests
     private const float Tolerance = 1f;
     // Direction 6: the one kind of row the server sends as a push.
     private const uint ServerPushRow = 94;
+    private const float MidMove = 0.4f;
+    // The rest of a push or a carry; a move the client is left with goes on past it.
+    private const float RunsOut = 2f;
+    private const uint AnyHit = 32373;
 
     private sealed record Kind(Type Move, Action<SimCharacter, Vector3, SimCharacter> Order);
 
@@ -78,5 +83,47 @@ public class ForcedMoveKindsTests
         Assert.That(Vector3.Distance(start, end), Is.GreaterThan(Tolerance), "it never moved");
         if (((Kind)kind).Move != typeof(ForcedMove.Follow) && ((Kind)kind).Move != typeof(ForcedMove.Knockback))
             Assert.That(Vector3.Distance(end, to), Is.LessThan(Tolerance), $"from {start} to {end}, not {to}");
+    }
+
+    private static IEnumerable<TestCaseData> WaysOut()
+        => from kind in Kinds
+           from dead in new[] { false, true }
+           select new TestCaseData(kind, dead).SetArgDisplayNames(kind.Move.Name, dead ? "dead" : "alive");
+
+    // The real inn is on the other side, where the sim no longer has a hold on the player.
+    [TestCaseSource(nameof(WaysOut))]
+    public void AForcedMoveDoesNotFollowThePlayerToTheInn(object kind, bool dead)
+    {
+        var fake = FakeGame.Install();
+        DalamudServices.Install(nameof(Plugin.Log), TraceLog.Create(() => 0f));
+        DalamudServices.Install(nameof(Plugin.Config), new Configuration());
+        using var game = new Game();
+        DalamudServices.Install(nameof(Plugin.Game), game);
+        IScenario scenario = game.Catalog.Scenarios.OfType<FruP2UsurperOfFrostScenario>().Single();
+        game.ZoneIn(scenario.Phase.Zone, SessionMode.Local);
+        game.PrepareRun(new RunScenarioParams(scenario, new LocalPartyProvider { RoleOverride = Player }, 0, 0, 1));
+        Frames(ScenarioRun.FrameSeconds);
+
+        var who = game.World.Party.Get(Player)!;
+        var start = who.Position;
+        ((Kind)kind).Order(who, start + new Vector3(0f, 0f, -Distance), game.World.Party.Get(Bot)!);
+        Frames(MidMove);
+        if (dead)
+        {
+            who.Die(AnyHit);
+            Frames(ScenarioRun.FrameSeconds);
+        }
+
+        game.Leave();
+        Frames(RunsOut);
+        var stood = fake.BattleCharas.Player.Position;
+        Frames(1f);
+        Assert.That(fake.Zone.IsActive, Is.False, "still in the sim's zone");
+        Assert.That(fake.BattleCharas.Player.Position, Is.EqualTo(stood), "still moving in the inn");
+
+        void Frames(float seconds)
+        {
+            for (var t = 0f; t < seconds; t += ScenarioRun.FrameSeconds) fake.Frame(ScenarioRun.FrameSeconds, game.Tick);
+        }
     }
 }
