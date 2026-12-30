@@ -16,7 +16,7 @@
       "key": {
         "cls": "UmadP3BlackHoleAi",
         "time": 7,
-        "line": 63
+        "line": 72
       },
       "title": "Stack in the middle, tanks beside it",
       "cue": "Epic Hero or Fated Hero on you",
@@ -36,7 +36,7 @@
       "key": {
         "cls": "UmadP3BlackHoleAi",
         "time": 11,
-        "line": 64
+        "line": 73
       },
       "title": "Heal the Accretion players",
       "cue": "First, Second or Third in Line on you; Accretion on two players",
@@ -48,7 +48,7 @@
       "key": {
         "cls": "UmadP3BlackHoleAi",
         "time": 18,
-        "line": 67
+        "line": 76
       },
       "title": "First Slap Happy: run to the safe side",
       "cue": "Kefka casts Slap Happy",
@@ -60,7 +60,7 @@
       "key": {
         "cls": "UmadP3BlackHoleAi",
         "time": 25,
-        "line": 69
+        "line": 78
       },
       "title": "Back to the middle for set 1",
       "cue": "Slap Happy ends",
@@ -72,7 +72,7 @@
       "key": {
         "cls": "UmadP3BlackHoleAi",
         "time": 26.2,
-        "line": 643
+        "line": 763
       },
       "title": "Set 1, first hit: one tether",
       "cue": "A black hole tethers a player",
@@ -85,7 +85,7 @@
         "cls": "UmadP3BlackHoleAi",
         "from": 26.6,
         "to": 28.2,
-        "line": 643
+        "line": 763
       },
       "title": "Lost the tether? Take it back",
       "cue": "The beam is on someone else",
@@ -97,7 +97,7 @@
       "key": {
         "cls": "UmadP3BlackHoleAi",
         "time": 28.2,
-        "line": 675
+        "line": 795
       },
       "title": "Stretch the tether counter-clockwise",
       "cue": "The tether is on you",
@@ -109,7 +109,7 @@
       "key": {
         "cls": "UmadP3BlackHoleAi",
         "time": 32.4,
-        "line": 643
+        "line": 763
       },
       "title": "Set 1, second hit: two tethers",
       "cue": "Two black holes tether players",
@@ -121,7 +121,7 @@
       "key": {
         "cls": "UmadP3BlackHoleAi",
         "time": 34.4,
-        "line": 675
+        "line": 795
       },
       "title": "Stretch the tether clockwise",
       "cue": "The tether is on you",
@@ -134,7 +134,7 @@
         "cls": "UmadP3BlackHoleAi",
         "from": 39.5,
         "to": 43.19,
-        "line": 312
+        "line": 429
       },
       "title": "Keep clear of Exdeath",
       "cue": "Exdeath casts Thunder III",
@@ -147,7 +147,7 @@
         "cls": "UmadP3BlackHoleAi",
         "from": 39.5,
         "to": 43.19,
-        "line": 290
+        "line": 407
       },
       "title": "Second tank: wait beside the first",
       "cue": "Exdeath casts Thunder III",
@@ -160,7 +160,7 @@
         "cls": "UmadP3BlackHoleAi",
         "from": 43.5,
         "to": 46.2,
-        "line": 312
+        "line": 429
       },
       "title": "Keep clear of Exdeath",
       "cue": "The first Thunder III hit",
@@ -172,7 +172,7 @@
       "key": {
         "cls": "UmadP3BlackHoleAi",
         "time": 46.5,
-        "line": 87
+        "line": 101
       },
       "title": "Damning Edict: get behind Chaos",
       "cue": "Chaos turns to a player and casts Damning Edict",
@@ -184,7 +184,7 @@
       "key": {
         "cls": "UmadP3BlackHoleAi",
         "time": 50.6,
-        "line": 90
+        "line": 104
       },
       "title": "Second Slap Happy: run to the safe side",
       "cue": "Kefka casts Slap Happy",
@@ -196,7 +196,7 @@
       "key": {
         "cls": "UmadP3BlackHoleAi",
         "time": 56,
-        "line": 91
+        "line": 105
       },
       "title": "Back to the middle for set 2",
       "cue": "Slap Happy ends",
@@ -208,7 +208,7 @@
       "key": {
         "cls": "UmadP3BlackHoleAi",
         "time": 58.1,
-        "line": 643
+        "line": 763
       },
       "title": "Set 2, first hit: three tethers",
       "cue": "Three black holes tether players",
@@ -220,7 +220,7 @@
       "key": {
         "cls": "UmadP3BlackHoleAi",
         "time": 60.1,
-        "line": 675
+        "line": 795
       },
       "title": "Stretch the tether clockwise",
       "cue": "The tether is on you",
@@ -232,7 +232,7 @@
       "key": {
         "cls": "UmadP3BlackHoleAi",
         "time": 64,
-        "line": 643
+        "line": 763
       },
       "title": "Set 2, second hit: hand over the first tether",
       "cue": "Nothingness goes off",
@@ -244,7 +244,7 @@
       "key": {
         "cls": "UmadP3BlackHoleAi",
         "time": 66,
-        "line": 521
+        "line": 638
       },
       "title": "First tether handed over: back to the middle",
       "cue": "The second in line takes your tether",
@@ -256,7 +256,7 @@
       "key": {
         "cls": "UmadP3BlackHoleAi",
         "time": 69,
-        "line": 643
+        "line": 763
       },
       "title": "Set 2, third hit: hand over the second tether",
       "cue": "Nothingness goes off again",
@@ -268,7 +268,7 @@
       "key": {
         "cls": "UmadP3BlackHoleAi",
         "time": 71,
-        "line": 521
+        "line": 638
       },
       "title": "Second tether handed over: back to the middle",
       "cue": "The second in line takes your tether",
@@ -280,7 +280,7 @@
       "key": {
         "cls": "UmadP3BlackHoleAi",
         "time": 73.1,
-        "line": 102
+        "line": 116
       },
       "title": "Edict and Look Upon Me: behind Chaos, off Kefka's line",
       "cue": "Chaos casts Damning Edict and Kefka gets ready",
@@ -292,7 +292,7 @@
       "key": {
         "cls": "UmadP3BlackHoleAi",
         "time": 80,
-        "line": 103
+        "line": 117
       },
       "title": "Back to the middle",
       "cue": "Look Upon Me and Despair goes off",
@@ -305,7 +305,7 @@
         "cls": "UmadP3BlackHoleAi",
         "from": 80.5,
         "to": 84.5,
-        "line": 312
+        "line": 429
       },
       "title": "Keep clear of Exdeath",
       "cue": "Exdeath casts Thunder III",
@@ -318,7 +318,7 @@
         "cls": "UmadP3BlackHoleAi",
         "from": 80.5,
         "to": 84.5,
-        "line": 290
+        "line": 407
       },
       "title": "Second tank: wait beside the first",
       "cue": "Exdeath casts Thunder III",
@@ -330,7 +330,7 @@
       "key": {
         "cls": "UmadP3BlackHoleAi",
         "time": 84.5,
-        "line": 106
+        "line": 120
       },
       "title": "Thunder III: tanks swap",
       "cue": "The first Thunder III hit",
@@ -343,7 +343,7 @@
         "cls": "UmadP3BlackHoleAi",
         "from": 84.9,
         "to": 87.5,
-        "line": 312
+        "line": 429
       },
       "title": "Keep clear of Exdeath",
       "cue": "The tanks have swapped",
@@ -355,7 +355,7 @@
       "key": {
         "cls": "UmadP3BlackHoleAi",
         "time": 88,
-        "line": 112
+        "line": 126
       },
       "title": "Back to the middle for set 3",
       "cue": "The second Thunder III hit",
@@ -367,7 +367,7 @@
       "key": {
         "cls": "UmadP3BlackHoleAi",
         "time": 92.3,
-        "line": 643
+        "line": 763
       },
       "title": "Set 3, first hit: three tethers",
       "cue": "Three black holes tether players",
@@ -379,7 +379,7 @@
       "key": {
         "cls": "UmadP3BlackHoleAi",
         "time": 94.3,
-        "line": 675
+        "line": 795
       },
       "title": "Stretch the tether clockwise",
       "cue": "The tether is on you",
@@ -391,7 +391,7 @@
       "key": {
         "cls": "UmadP3BlackHoleAi",
         "time": 98,
-        "line": 643
+        "line": 763
       },
       "title": "Set 3, second hit: hand over the first tether",
       "cue": "Nothingness goes off",
@@ -403,7 +403,7 @@
       "key": {
         "cls": "UmadP3BlackHoleAi",
         "time": 100,
-        "line": 521
+        "line": 638
       },
       "title": "First tether handed over: back to the middle",
       "cue": "The third in line takes your tether",
@@ -415,7 +415,7 @@
       "key": {
         "cls": "UmadP3BlackHoleAi",
         "time": 103,
-        "line": 643
+        "line": 763
       },
       "title": "Set 3, third hit: hand over the second tether",
       "cue": "Nothingness goes off again",
@@ -427,7 +427,7 @@
       "key": {
         "cls": "UmadP3BlackHoleAi",
         "time": 105,
-        "line": 521
+        "line": 638
       },
       "title": "Second tether handed over: back to the middle",
       "cue": "The third in line takes your tether",
@@ -439,7 +439,7 @@
       "key": {
         "cls": "UmadP3BlackHoleAi",
         "time": 109.5,
-        "line": 521
+        "line": 638
       },
       "title": "Set 3 is over: back to the middle",
       "cue": "Your black hole is gone",
@@ -451,7 +451,7 @@
       "key": {
         "cls": "UmadP3BlackHoleAi",
         "time": 110,
-        "line": 514
+        "line": 631
       },
       "title": "Off tank: place Chaos for Implosion",
       "cue": "Kefka appears on a new side",
@@ -463,7 +463,7 @@
       "key": {
         "cls": "UmadP3BlackHoleAi",
         "time": 110.5,
-        "line": 521
+        "line": 638
       },
       "title": "Set 3 is over: back to the middle",
       "cue": "Your black hole is gone",
@@ -475,7 +475,7 @@
       "key": {
         "cls": "UmadP3BlackHoleAi",
         "time": 111.5,
-        "line": 521
+        "line": 638
       },
       "title": "Set 3 is over: back to the middle",
       "cue": "Your black hole is gone",
@@ -487,7 +487,7 @@
       "key": {
         "cls": "UmadP3BlackHoleAi",
         "time": 117,
-        "line": 132
+        "line": 146
       },
       "title": "Implosion: stand on a diagonal",
       "cue": "Chaos casts Implosion",
@@ -499,7 +499,7 @@
       "key": {
         "cls": "UmadP3BlackHoleAi",
         "time": 119.2,
-        "line": 133
+        "line": 147
       },
       "title": "Implosion, second hit: hold your diagonal",
       "cue": "The first Shockwave goes off",
@@ -511,7 +511,7 @@
       "key": {
         "cls": "UmadP3BlackHoleAi",
         "time": 121.3,
-        "line": 134
+        "line": 148
       },
       "title": "Third Slap Happy: run to the safe side",
       "cue": "The second Shockwave goes off",
@@ -523,7 +523,7 @@
       "key": {
         "cls": "UmadP3BlackHoleAi",
         "time": 124,
-        "line": 135
+        "line": 149
       },
       "title": "Back to the middle for set 4",
       "cue": "Slap Happy ends",
@@ -535,7 +535,7 @@
       "key": {
         "cls": "UmadP3BlackHoleAi",
         "time": 125.9,
-        "line": 643
+        "line": 763
       },
       "title": "Set 4, first hit: two tethers",
       "cue": "Two black holes tether players",
@@ -547,7 +547,7 @@
       "key": {
         "cls": "UmadP3BlackHoleAi",
         "time": 127.9,
-        "line": 675
+        "line": 795
       },
       "title": "Stretch the tether clockwise",
       "cue": "The tether is on you",
@@ -559,7 +559,7 @@
       "key": {
         "cls": "UmadP3BlackHoleAi",
         "time": 130.8,
-        "line": 643
+        "line": 763
       },
       "title": "Set 4, second hit: the last tether",
       "cue": "A single black hole tethers a player",
@@ -571,7 +571,7 @@
       "key": {
         "cls": "UmadP3BlackHoleAi",
         "time": 130.8,
-        "line": 521
+        "line": 638
       },
       "title": "Your last tether is done: back to the middle",
       "cue": "Nothingness goes off",
@@ -584,7 +584,7 @@
         "cls": "UmadP3BlackHoleAi",
         "from": 131.2,
         "to": 134,
-        "line": 643
+        "line": 763
       },
       "title": "Lost the tether? Take it back",
       "cue": "The beam is on someone else",
@@ -596,7 +596,7 @@
       "key": {
         "cls": "UmadP3BlackHoleAi",
         "time": 134,
-        "line": 143
+        "line": 161
       },
       "title": "Last tether: ride it out to the wall",
       "cue": "Kefka casts Look Upon Me and Despair",
@@ -608,7 +608,7 @@
       "key": {
         "cls": "UmadP3BlackHoleAi",
         "time": 134,
-        "line": 144
+        "line": 162
       },
       "title": "Look Upon Me: wall opposite the last tether",
       "cue": "Kefka casts Look Upon Me and Despair",
@@ -620,7 +620,7 @@
       "key": {
         "cls": "UmadP3BlackHoleAi",
         "time": 134.5,
-        "line": 145
+        "line": 163
       },
       "title": "Last tether: ride it out to the wall",
       "tolerance": 2.5,
@@ -630,7 +630,7 @@
       "key": {
         "cls": "UmadP3BlackHoleAi",
         "time": 135,
-        "line": 146
+        "line": 164
       },
       "title": "Last tether: ride it out to the wall",
       "tolerance": 2.5,
@@ -640,7 +640,7 @@
       "key": {
         "cls": "UmadP3BlackHoleAi",
         "time": 139,
-        "line": 147
+        "line": 166
       },
       "title": "Line up for the stomps",
       "cue": "The last Nothingness goes off",
@@ -652,7 +652,7 @@
       "key": {
         "cls": "UmadP3BlackHoleAi",
         "time": 147,
-        "line": 148
+        "line": 167
       },
       "title": "Partners spread to the corners",
       "cue": "The first Blizzard III puddles drop",
@@ -664,7 +664,7 @@
       "key": {
         "cls": "UmadP3BlackHoleAi",
         "time": 149.8,
-        "line": 149
+        "line": 168
       },
       "title": "Stack in the middle or soak a tower",
       "cue": "The second puddles drop, a stack marker is up",
@@ -676,7 +676,7 @@
       "key": {
         "cls": "UmadP3BlackHoleAi",
         "time": 152.4,
-        "line": 150
+        "line": 169
       },
       "title": "Swap on the west side",
       "cue": "The west tower and the stack go off",
@@ -688,7 +688,7 @@
       "key": {
         "cls": "UmadP3BlackHoleAi",
         "time": 153.7,
-        "line": 151
+        "line": 170
       },
       "title": "Swap on the east side",
       "cue": "The second west tower goes off",
