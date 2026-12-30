@@ -12,7 +12,7 @@
       "key": {
         "cls": "DsrP4EyesAi",
         "time": 0.3,
-        "line": 114
+        "line": 182
       },
       "title": "Stack on Alphinaud",
       "cue": "Nidhogg appears",
@@ -24,7 +24,7 @@
       "key": {
         "cls": "DsrP4EyesAi",
         "time": 18,
-        "line": 115
+        "line": 183
       },
       "title": "Supports to the red eye, DPS to the blue eye",
       "cue": "Soul of Friendship on you",
@@ -37,7 +37,7 @@
         "cls": "DsrP4EyesAi",
         "from": 35.5,
         "to": 74.93,
-        "line": 136
+        "line": 209
       },
       "title": "Trade colours, pass red, snake into the dived corners",
       "cue": "Clawbound or Fangbound on you",

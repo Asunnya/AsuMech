@@ -16,7 +16,7 @@
       "key": {
         "cls": "DsrP6DoubleDragonsAi",
         "time": 0.3,
-        "line": 80
+        "line": 97
       },
       "title": "Wait in the triangle south",
       "cue": "Nidhogg appears",
@@ -28,7 +28,7 @@
       "key": {
         "cls": "DsrP6DoubleDragonsAi",
         "time": 15.049999,
-        "line": 81
+        "line": 98
       },
       "title": "Pair up so each spot holds fire and ice",
       "cue": "Dread Wyrmsbreath cast starts",
@@ -48,7 +48,7 @@
       "key": {
         "cls": "DsrP6DoubleDragonsAi",
         "time": 22.33,
-        "line": 82
+        "line": 99
       },
       "title": "DPS out for Mortal Vow",
       "cue": "The breaths land",
@@ -60,7 +60,7 @@
       "key": {
         "cls": "DsrP6DoubleDragonsAi",
         "time": 29.4,
-        "line": 83
+        "line": 100
       },
       "title": "Light parties north and south",
       "cue": "Wyrmclaw hits you",
@@ -72,7 +72,7 @@
       "key": {
         "cls": "DsrP6DoubleDragonsAi",
         "time": 40.96,
-        "line": 84
+        "line": 101
       },
       "title": "Regroup in the middle",
       "cue": "Akh Afah hits you",
@@ -84,7 +84,7 @@
       "key": {
         "cls": "DsrP6DoubleDragonsAi",
         "time": 46.38,
-        "line": 85
+        "line": 102
       },
       "title": "Stack on the side Hallowed Wings leaves safe",
       "cue": "Hallowed Wings cast starts",
@@ -96,7 +96,7 @@
       "key": {
         "cls": "DsrP6DoubleDragonsAi",
         "time": 49.829998,
-        "line": 86
+        "line": 103
       },
       "title": "Find the open square for Hallowed Wings",
       "cue": "Cauterize cast starts",
@@ -116,7 +116,7 @@
       "key": {
         "cls": "DsrP6DoubleDragonsAi",
         "time": 55.059998,
-        "line": 87
+        "line": 104
       },
       "title": "Pass Mortal Vow to the main tank",
       "cue": "Hallowed Plume hits you",
@@ -133,7 +133,7 @@
       "key": {
         "cls": "DsrP6DoubleDragonsAi",
         "time": 63.370003,
-        "line": 88
+        "line": 105
       },
       "title": "Regroup in the middle",
       "cue": "Mortal Vow hits you",
@@ -145,7 +145,7 @@
       "key": {
         "cls": "DsrP6DoubleDragonsAi",
         "time": 74.71,
-        "line": 89
+        "line": 106
       },
       "title": "Start the J for Akh Morn",
       "cue": "Akh Morn cast starts",
@@ -158,7 +158,7 @@
         "cls": "DsrP6DoubleDragonsAi",
         "from": 79.41,
         "to": 84.18,
-        "line": 93
+        "line": 110
       },
       "title": "Walk the J",
       "cue": "Akh Morn hits you",
@@ -170,7 +170,7 @@
       "key": {
         "cls": "DsrP6DoubleDragonsAi",
         "time": 87.74,
-        "line": 95
+        "line": 112
       },
       "title": "Line up for Wroth Flames",
       "cue": "Nidhogg casts Hot Wing or Hot Tail",
@@ -182,7 +182,7 @@
       "key": {
         "cls": "DsrP6DoubleDragonsAi",
         "time": 93.310005,
-        "line": 96
+        "line": 113
       },
       "title": "Pass Mortal Vow to the off tank",
       "cue": "Spreading Flames hits you",
@@ -202,7 +202,7 @@
       "key": {
         "cls": "DsrP6DoubleDragonsAi",
         "time": 97.43,
-        "line": 97
+        "line": 114
       },
       "title": "Regroup in the middle",
       "cue": "Mortal Atonement on you",
@@ -214,7 +214,7 @@
       "key": {
         "cls": "DsrP6DoubleDragonsAi",
         "time": 99.3,
-        "line": 99
+        "line": 116
       },
       "title": "After Wyrmclaw hits you",
       "tolerance": 1.5,

@@ -16,7 +16,7 @@
       "key": {
         "cls": "DsrP3NidhoggAi",
         "time": 0.3,
-        "line": 70
+        "line": 76
       },
       "title": "Nidhogg north, party south",
       "cue": "Nidhogg appears",
@@ -33,7 +33,7 @@
       "key": {
         "cls": "DsrP3NidhoggAi",
         "time": 23.5,
-        "line": 72
+        "line": 78
       },
       "title": "Spread by dive number",
       "cue": "Dive from Grace cast starts",
@@ -45,7 +45,7 @@
       "key": {
         "cls": "DsrP3NidhoggAi",
         "time": 30.5,
-        "line": 73
+        "line": 79
       },
       "title": "1s take their dive spots, rest stack north",
       "cue": "Dive arrows on the 1s",
@@ -57,7 +57,7 @@
       "key": {
         "cls": "DsrP3NidhoggAi",
         "time": 37.5,
-        "line": 75
+        "line": 81
       },
       "title": "Line up for the first towers and wheel",
       "cue": "Lash and Gnash / Gnash and Lash cast",
@@ -69,7 +69,7 @@
       "key": {
         "cls": "DsrP3NidhoggAi",
         "time": 41.4,
-        "line": 76
+        "line": 82
       },
       "title": "3s soak the first towers",
       "cue": "First wheel resolves",
@@ -81,7 +81,7 @@
       "key": {
         "cls": "DsrP3NidhoggAi",
         "time": 44.2,
-        "line": 77
+        "line": 83
       },
       "title": "3s bait clones out",
       "cue": "Towers soaked",
@@ -93,7 +93,7 @@
       "key": {
         "cls": "DsrP3NidhoggAi",
         "time": 44.2,
-        "line": 78
+        "line": 84
       },
       "title": "2s to their dive spots",
       "cue": "Towers soaked",
@@ -105,7 +105,7 @@
       "key": {
         "cls": "DsrP3NidhoggAi",
         "time": 47.45,
-        "line": 80
+        "line": 86
       },
       "title": "3s back to the stack",
       "cue": "Clones lock on",
@@ -117,7 +117,7 @@
       "key": {
         "cls": "DsrP3NidhoggAi",
         "time": 47.5,
-        "line": 82
+        "line": 88
       },
       "title": "2s join the north stack",
       "cue": "Dark Spineshatter Dive hits you",
@@ -129,7 +129,7 @@
       "key": {
         "cls": "DsrP3NidhoggAi",
         "time": 47.5,
-        "line": 83
+        "line": 89
       },
       "title": "1s soak the second towers",
       "cue": "Dark Spineshatter Dive hits the 2s",
@@ -141,7 +141,7 @@
       "key": {
         "cls": "DsrP3NidhoggAi",
         "time": 53.95,
-        "line": 84
+        "line": 90
       },
       "title": "1s bait clones out",
       "cue": "Second towers soaked",
@@ -153,7 +153,7 @@
       "key": {
         "cls": "DsrP3NidhoggAi",
         "time": 53.95,
-        "line": 85
+        "line": 91
       },
       "title": "3s to their dive spots",
       "cue": "Second towers soaked",
@@ -165,7 +165,7 @@
       "key": {
         "cls": "DsrP3NidhoggAi",
         "time": 56.6,
-        "line": 87
+        "line": 93
       },
       "title": "1s back to the stack",
       "cue": "Clones lock on",
@@ -177,7 +177,7 @@
       "key": {
         "cls": "DsrP3NidhoggAi",
         "time": 59.1,
-        "line": 89
+        "line": 95
       },
       "title": "Line up for the last towers and wheel",
       "cue": "Lash and Gnash / Gnash and Lash cast",
@@ -189,7 +189,7 @@
       "key": {
         "cls": "DsrP3NidhoggAi",
         "time": 62.5,
-        "line": 90
+        "line": 96
       },
       "title": "Soak the last towers",
       "cue": "First wheel resolves",
@@ -201,7 +201,7 @@
       "key": {
         "cls": "DsrP3NidhoggAi",
         "time": 65.6,
-        "line": 91
+        "line": 97
       },
       "title": "Bait the last clones out",
       "cue": "Towers soaked",
@@ -213,7 +213,7 @@
       "key": {
         "cls": "DsrP3NidhoggAi",
         "time": 67.6,
-        "line": 92
+        "line": 103
       },
       "title": "Group north-west",
       "cue": "Clones lock on",
@@ -230,7 +230,7 @@
       "key": {
         "cls": "DsrP3NidhoggAi",
         "time": 72.5,
-        "line": 93
+        "line": 104
       },
       "title": "Party south, Nidhogg north",
       "cue": "Fire Resistance Down II on you",
@@ -247,7 +247,7 @@
       "key": {
         "cls": "DsrP3NidhoggAi",
         "time": 74.3,
-        "line": 95
+        "line": 106
       },
       "title": "Main tank steps out of Drachenlance",
       "cue": "Drachenlance cast starts",
@@ -264,7 +264,7 @@
       "key": {
         "cls": "DsrP3NidhoggAi",
         "time": 77.8,
-        "line": 96
+        "line": 107
       },
       "title": "Soak the four towers",
       "cue": "Drachenlance resolves",
@@ -290,7 +290,7 @@
       "key": {
         "cls": "DsrP3NidhoggAi",
         "time": 84.2,
-        "line": 97
+        "line": 108
       },
       "title": "Bait the clones to the wall",
       "cue": "Clones lock on",
@@ -316,7 +316,7 @@
       "key": {
         "cls": "DsrP3NidhoggAi",
         "time": 86.8,
-        "line": 98
+        "line": 109
       },
       "title": "Collapse east or west; tanks take tethers",
       "cue": "Geirskogul cast",
@@ -349,7 +349,7 @@
         "cls": "DsrP3NidhoggAi",
         "from": 87.6,
         "to": 89.6,
-        "line": 100
+        "line": 111
       },
       "title": "Tanks keep the tethers",
       "tolerance": 2.5,
@@ -368,7 +368,7 @@
       "key": {
         "cls": "DsrP3NidhoggAi",
         "time": 91.3,
-        "line": 101
+        "line": 112
       },
       "title": "Main tank south, party north",
       "cue": "Soul Tether hits",
@@ -385,7 +385,7 @@
       "key": {
         "cls": "DsrP3NidhoggAi",
         "time": 110.5,
-        "line": 102
+        "line": 113
       },
       "title": "Stack north",
       "rule": "Everyone stacks north of the centre.",
