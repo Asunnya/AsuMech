@@ -70,16 +70,17 @@ public sealed class TeaP2BjCcKrAi : TeaP2NisiWalkingAi
         Go(83.4f, 87.3f, () => [(WaterHealer, HealerInTheCentre(WaterHealer)), (MeleeDpsB, new(-6.2f, -2.2f)), (PhysRangedDps, new(16.6f, 4f)), (CasterDps, new(-17f, 6f))]);
         Go(83.6f, 87f, () => [(OffTank, FromCruiseChaser(new(0f, -6f)))]);
         Go(85.6f, 88.7f, () => [(LightningHealer, HealerInTheCentre(LightningHealer))]);
-        Go(86.2f, 90f, () => [(PhysRangedDps, new(10f, -13f)), (CasterDps, new(-14f, -9f))]);
+        Go(86.2f, 90.3f, () => [(PhysRangedDps, new(10f, -13f)), (CasterDps, new(-14f, -9f))]);
         Go(87.9f, 90f, () => [(MainTank, FlarethrowerBait())]);
         Go(88.4f, 92.5f, InFrontOfTheShield);
         Go(92.9f, 96f, () => [(MainTank, DiagonalSpot(MainTank)), (RegenHealer, DiagonalSpot(RegenHealer)), (ShieldHealer, DiagonalSpot(ShieldHealer))]);
         world.Events.Add(97.5f, PassAcrossTheDiagonal);
+        Go(113.2f, 118.9f, () => [(WaterHealer, UpItsOwnColumn(SlotOf(WaterHealer)))]);
         Go(113.3f, 118f, () => [(MainTank, SlotOf(MainTank))]);
         Go(113.4f, 119f, () => [(LightningHealer, SlotOf(LightningHealer))]);
-        Go(114.0f, 120.6f, () => [(WaterHealer, SlotOf(WaterHealer))]);
         Go(114.2f, 120.5f, () => Dps.Select(d => (d, SlotOf(d) + SouthOfTheLine)));
         Go(114.6f, 118.5f, () => [(OffTank, new(5.2f, -17.4f))]);
+        Go(118.5f, 120.7f, () => [(WaterHealer, SlotOf(WaterHealer))]);
         Pass(120.8f, 124f, JudgmentPairs, partner => SlotOf(partner) + new Vector2(0f, 0.6f));
         Go(125.5f, 127f, () => [(OffTank, new(0f, -17.4f))]);
         Go(126.9f, 129.3f, () => [(OffTank, BehindTheLine(SlotOf(OffTank)))]);
@@ -266,6 +267,8 @@ public sealed class TeaP2BjCcKrAi : TeaP2NisiWalkingAi
         => Dps.Select(dps => (dps, Supports.First(s => state.Judgment[s] == state.Judgment[dps])));
 
     private Vector2 SlotOf(PartyRole role) => new(-3.7f - SlotSpacing * (int)state.Judgment[role], -12.3f);
+
+    private static Vector2 UpItsOwnColumn(Vector2 slot) => slot.X < -8f ? slot + SouthOfTheLine * 2f : slot;
 
     private static Vector2 BehindTheLine(Vector2 slot) => slot.X switch
     {

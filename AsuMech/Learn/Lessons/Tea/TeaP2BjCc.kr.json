@@ -116,7 +116,7 @@
         "cls": "TeaP2BjCcKrAi",
         "from": 49.8,
         "to": 106.5,
-        "line": 119
+        "line": 120
       },
       "title": "From the pass to the stacks",
       "cue": "You have touched your partner",
@@ -129,7 +129,7 @@
         "cls": "TeaP2BjCcKrAi",
         "from": 49.8,
         "to": 106.5,
-        "line": 118
+        "line": 119
       },
       "title": "First lightning or aside",
       "tolerance": 2,
@@ -468,7 +468,7 @@
       "key": {
         "cls": "TeaP2BjCcKrAi",
         "time": 97.5,
-        "line": 230
+        "line": 231
       },
       "title": "ST closes the diagonal",
       "cue": "The shield is down",
@@ -480,7 +480,7 @@
       "key": {
         "cls": "TeaP2BjCcKrAi",
         "time": 97.5,
-        "line": 231
+        "line": 232
       },
       "title": "Third pass: melee first",
       "cue": "Whirlwind starts casting",
@@ -492,7 +492,7 @@
       "key": {
         "cls": "TeaP2BjCcKrAi",
         "time": 99,
-        "line": 232
+        "line": 233
       },
       "title": "Third pass: ranged next",
       "cue": "The melee have passed",
@@ -503,8 +503,20 @@
     {
       "key": {
         "cls": "TeaP2BjCcKrAi",
-        "time": 113.3,
+        "time": 113.2,
         "line": 78
+      },
+      "title": "Second healer into the line",
+      "cue": "The third Water has gone off",
+      "rule": "The other healer heads for the place of their judgment. If it is one of the two far ones, come up straight from the south so you don't brush the DPS beside you.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TeaP2BjCcKrAi",
+        "time": 113.3,
+        "line": 79
       },
       "title": "MT opens the last line",
       "cue": "The third stacks have gone off",
@@ -516,23 +528,11 @@
       "key": {
         "cls": "TeaP2BjCcKrAi",
         "time": 113.4,
-        "line": 79
+        "line": 80
       },
       "title": "First healer into the line",
       "cue": "The third Lightning has gone off",
       "rule": "The healer from the Lightning stack goes to the place of their judgment.",
-      "tolerance": 2.5,
-      "skip": false
-    },
-    {
-      "key": {
-        "cls": "TeaP2BjCcKrAi",
-        "time": 114,
-        "line": 80
-      },
-      "title": "Second healer into the line",
-      "cue": "The third Water has gone off",
-      "rule": "The other healer goes to the place of their judgment.",
       "tolerance": 2.5,
       "skip": false
     },
@@ -563,8 +563,20 @@
     {
       "key": {
         "cls": "TeaP2BjCcKrAi",
-        "time": 120.8,
+        "time": 118.5,
         "line": 83
+      },
+      "title": "Second healer on the place",
+      "cue": "The line is forming",
+      "rule": "The other healer steps onto the place of their judgment.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TeaP2BjCcKrAi",
+        "time": 120.8,
+        "line": 84
       },
       "title": "Fourth pass",
       "cue": "Everyone is on their place",
@@ -576,7 +588,7 @@
       "key": {
         "cls": "TeaP2BjCcKrAi",
         "time": 125.5,
-        "line": 84
+        "line": 85
       },
       "title": "ST behind the ice",
       "cue": "Propeller Wind starts casting",
@@ -588,7 +600,7 @@
       "key": {
         "cls": "TeaP2BjCcKrAi",
         "time": 126.9,
-        "line": 85
+        "line": 86
       },
       "title": "ST behind the line",
       "cue": "Propeller Wind is still casting",
@@ -600,7 +612,7 @@
       "key": {
         "cls": "TeaP2BjCcKrAi",
         "time": 129.3,
-        "line": 86
+        "line": 87
       },
       "title": "ST into the line",
       "cue": "Gavel starts casting",
@@ -612,7 +624,7 @@
       "key": {
         "cls": "TeaP2BjCcKrAi",
         "time": 135.6,
-        "line": 87
+        "line": 88
       },
       "title": "Tanks to A",
       "cue": "Gavel is over",
@@ -624,7 +636,7 @@
       "key": {
         "cls": "TeaP2BjCcKrAi",
         "time": 148,
-        "line": 88
+        "line": 89
       },
       "title": "D3 baits Super Jump",
       "cue": "Double Rocket Punch starts casting",
@@ -636,7 +648,7 @@
       "key": {
         "cls": "TeaP2BjCcKrAi",
         "time": 159.2,
-        "line": 89
+        "line": 90
       },
       "title": "D3 sidesteps the ray",
       "cue": "Brute Justice lands on you",
@@ -648,7 +660,7 @@
       "key": {
         "cls": "TeaP2BjCcKrAi",
         "time": 168.4,
-        "line": 90
+        "line": 91
       },
       "title": "D3 rejoins",
       "cue": "The ray is over",

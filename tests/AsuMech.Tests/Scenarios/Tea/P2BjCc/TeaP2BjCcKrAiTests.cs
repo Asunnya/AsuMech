@@ -142,6 +142,14 @@ public class TeaP2BjCcKrAiTests
         Assert.That(passed);
     }
 
+    // A roll where the healer's straight way to the outermost place brushes the DPS next to it.
+    [Test]
+    public void TheHealerComesUpItsOwnColumnToTheLastLine()
+    {
+        var run = Run(423096109, RegenHealer, 185f);
+        Assert.That(run.Passed, run.ToString);
+    }
+
     // A live player runs at 6y/s and sets off late.
     [Test]
     public void NoStepAsksForMoreThanAPlayerCanRun([Values(81, 82, 83, 84, 85, 86)] int seed)
