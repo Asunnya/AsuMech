@@ -116,9 +116,15 @@ public sealed class Game : IDisposable
 
     public void Reset() => Plugin.Framework.Run(() =>
     {
-        if (ActiveScenario is not null)
-            instance?.ReturnPlayerIfOutsideArena();
+        if (ActiveScenario is null || instance is null)
+        {
+            EndRun();
+            return;
+        }
+        instance.ReturnPlayerIfOutsideArena();
+        var outside = instance.OthersOutsideArena();
         EndRun();
+        instance.ReturnToSpawn(outside);
     });
 
     public void Leave()

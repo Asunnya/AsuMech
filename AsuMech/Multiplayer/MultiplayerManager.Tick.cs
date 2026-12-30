@@ -32,6 +32,8 @@ public sealed partial class MultiplayerManager
     private void BroadcastRunEnded(bool returnedToInn, string? reason = null)
     {
         FlushPackets(force: true);
+        // Ending the run can move the players back into the arena.
+        SendForcedMoves();
         EndHostRunLocally();
         _ = Send(LobbyMessage());
         DiagnosticLog.Info($"[Multiplayer] Run ended (ReturnedToInn={returnedToInn}) -- broadcasting EndMessage.");
