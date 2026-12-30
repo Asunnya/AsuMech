@@ -37,7 +37,7 @@ public sealed class DsrP2ThordanState
     public static readonly float[] StackerTowerBearings = [315f, 0f, 45f];
 
     public float ThordanBearing { get; }
-    // 0/45/90/135: the line no knight dashes along; its letter waymark is at this bearing.
+    // 0/45/90/135: the line no knight dashes along.
     public float SafeLineBearing { get; }
     public IReadOnlyList<float> DashBearings { get; }
     public float GuerriqueBearing { get; }
@@ -164,7 +164,7 @@ public sealed class DsrP2ThordanState
 
     public static float Normalize(float bearing) => ((bearing % 360f) + 360f) % 360f;
 
-    private static float AngleBetween(float a, float b) => MathF.Abs(Normalize(a - b + 180f) - 180f);
+    public static float AngleBetween(float a, float b) => MathF.Abs(Normalize(a - b + 180f) - 180f);
 
     public static bool IsSupport(PartyRole role) => role <= PartyRole.ShieldHealer;
 
@@ -277,7 +277,7 @@ public sealed class DsrP2ThordanState
     }
 
     // Cardinal first, then clockwise.
-    private List<(float Bearing, float Radius)> WallTowersNear(float cardinal) =>
+    public List<(float Bearing, float Radius)> WallTowersNear(float cardinal) =>
         FirstTowers.Where(t => t.Radius >= OuterTowerRadius && AngleBetween(t.Bearing, cardinal) <= 30f)
             .OrderBy(t => AngleBetween(t.Bearing, cardinal)).ThenBy(t => Normalize(t.Bearing - cardinal)).ToList();
 
@@ -319,7 +319,4 @@ public sealed class DsrP2ThordanState
     public Vector3 ThordanLeapSpot => AtBearing(ThordanBearing, ThordanLeapRadius);
 
     public Vector3 RelativeToThordan(float relativeBearing, float radius) => AtBearing(ThordanBearing + relativeBearing, radius);
-
-    // Light party 1 takes the numbered end of the safe line, light party 2 the lettered end.
-    public float SpreadSideBearing(PartyRole role) => LightPartyOne.Contains(role) ? SafeLineBearing + 180f : SafeLineBearing;
 }

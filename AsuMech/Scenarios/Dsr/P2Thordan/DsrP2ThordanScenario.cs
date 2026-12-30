@@ -32,7 +32,7 @@ public sealed class DsrP2ThordanScenario : ISectionedScenario, IMultiplayerRepla
     public bool SupportsMultiplayer => true;
     public float BgmSecondsAtStart => meteorsOnly ? MeteorsStart : 0f;
 
-    public IReadOnlyList<IScenarioAi> AiStrats => [new DsrP2ThordanAi(), new DsrP2ThordanAi(DsrStrat.Oce), new DsrP2ThordanAi(DsrStrat.Lpdu)];
+    public IReadOnlyList<IScenarioAi> AiStrats => [new DsrP2ThordanAi(), new DsrP2ThordanAi(DsrStrat.Oce), new DsrP2ThordanAi(DsrStrat.Lpdu), new DsrP2ThordanAi(DsrStrat.Kr)];
 
     public IReadOnlyList<ScenarioSection> Sections { get; } =
     [
