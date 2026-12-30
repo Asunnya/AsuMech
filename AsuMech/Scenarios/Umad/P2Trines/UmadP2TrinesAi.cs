@@ -9,10 +9,11 @@ using static AsuMech.Scenarios.Umad.P2Trines.UmadP2TrinesScenario;
 
 namespace AsuMech.Scenarios.Umad.P2Trines;
 
-public sealed class UmadP2TrinesAi(string name = "Party first CW, tanks near and far", string group = "NA", bool waitsInTheMiddle = true, bool tanksShareATrine = false) : IScenarioAi<UmadP2TrinesState>
+public sealed class UmadP2TrinesAi(string name = "Party first CW, tanks near and far", string group = "NA", bool waitsInTheMiddle = true, bool tanksShareATrine = false, bool trineEach = false) : IScenarioAi<UmadP2TrinesState>
 {
     public static UmadP2TrinesAi Lpdu => new("EU · LPDU", "EU", waitsInTheMiddle: false);
     public static UmadP2TrinesAi Yan => new("Yan", "JP", tanksShareATrine: true);
+    public static UmadP2TrinesAi Kr => new("KR · 09STOP", "KR", trineEach: true);
 
     public string Name => name;
     public string Group => group;
@@ -30,6 +31,7 @@ public sealed class UmadP2TrinesAi(string name = "Party first CW, tanks near and
         partySpot = Trines[FirstClockwiseFromNorth()].Centre;
         farSpot = tanksShareATrine ? WallSideOfTheTankTrine() : FarthestClearSpot();
         nearSpot = tanksShareATrine ? BossSideOfTheTankTrine() : NearestClearSpot();
+        if (trineEach) SplitTheFirstSetBetweenTanksAndParty();
         var ai = new AiManager(world);
 
         ai.Move(0.3f, () => ByRole(role => Cluster(new Vector2(0f, 1.5f), role)), jitter: 0f);
@@ -62,11 +64,42 @@ public sealed class UmadP2TrinesAi(string name = "Party first CW, tanks near and
         return fromNorthwest < 0f ? fromNorthwest + 2f * MathF.PI : fromNorthwest;
     }
 
-    private IEnumerable<Vector2> ClearSpotsInTheTankTrine()
+    private static readonly int[] ClockwiseFromNorthTrine = [1, 4, 2, 6, 3, 5];
+    private const int NorthTrine = 1, SouthTrine = 6;
+    private const float NearTankReach = 12f;
+
+    private (int MainTank, int OffTank, int Party) TrinesLeftMiddleRight()
     {
-        var trine = FirstCounterClockwiseFromNorthwest();
-        return Grid().Where(p => p.Length() <= 19.3f && ClearanceFrom([trine], p) <= CircleRadius && ClearanceFrom(LaterTrines, p) >= ClearOfCircles);
+        var landed = Enumerable.Range(0, 6).Where(i => state.FirstSet.Contains(ClockwiseFromNorthTrine[i])).ToList();
+        int At(int i) => ClockwiseFromNorthTrine[i % 6];
+        bool Next(int i) => landed.Contains((i + 1) % 6);
+
+        foreach (var i in landed)
+            if (Next(i) && Next(i + 1)) return (At(i), At(i + 1), At(i + 2));
+        foreach (var i in landed)
+            if (Next(i)) return (At(i), At(i + 1), At(landed.Single(l => l != i && l != (i + 1) % 6)));
+        return state.FirstSet.Contains(NorthTrine)
+            ? (WestmostOfTheFirstSet(), NorthTrine, EastmostOfTheFirstSet())
+            : (WestmostOfTheFirstSet(), SouthTrine, EastmostOfTheFirstSet());
     }
+
+    private int WestmostOfTheFirstSet() => state.FirstSet.MinBy(t => Trines[t].Centre.X);
+    private int EastmostOfTheFirstSet() => state.FirstSet.MaxBy(t => Trines[t].Centre.X);
+
+    private void SplitTheFirstSetBetweenTanksAndParty()
+    {
+        var (mainTank, offTank, party) = TrinesLeftMiddleRight();
+        partySpot = Trines[party].Centre;
+        farSpot = ClearSpotsIn(mainTank).OrderByDescending(p => p.Length()).ThenBy(p => p.X).ThenBy(p => p.Y).First();
+        var innerCircle = state.Circles(offTank).MinBy(c => c.Length());
+        nearSpot = ClearSpotsIn(offTank).Where(p => p.Length() <= NearTankReach && Vector2.Distance(p, farSpot) >= 8f && Vector2.Distance(p, partySpot) >= 8f)
+            .OrderBy(p => Vector2.Distance(p, innerCircle)).ThenBy(p => p.X).ThenBy(p => p.Y).First();
+    }
+
+    private IEnumerable<Vector2> ClearSpotsInTheTankTrine() => ClearSpotsIn(FirstCounterClockwiseFromNorthwest());
+
+    private IEnumerable<Vector2> ClearSpotsIn(int trine)
+        => Grid().Where(p => p.Length() <= 19.3f && ClearanceFrom([trine], p) <= CircleRadius && ClearanceFrom(LaterTrines, p) >= ClearOfCircles);
 
     private Vector2 WallSideOfTheTankTrine()
         => ClearSpotsInTheTankTrine().OrderByDescending(p => p.Length()).ThenBy(p => p.X).ThenBy(p => p.Y).First();
@@ -98,8 +131,8 @@ public sealed class UmadP2TrinesAi(string name = "Party first CW, tanks near and
 
     private Vector2 BaitSpot(PartyRole role) => role switch
     {
-        PartyRole.MainTank => nearSpot,
-        PartyRole.OffTank => farSpot,
+        PartyRole.MainTank => trineEach ? farSpot : nearSpot,
+        PartyRole.OffTank => trineEach ? nearSpot : farSpot,
         _ => Cluster(partySpot, role),
     };
 
