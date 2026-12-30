@@ -101,6 +101,8 @@ public class M12sIdyllicDreamStateTests
         Assert.That(State.OnPlatform(new Vector3(14f, 0f, 9f)), Is.True);
         Assert.That(State.OnPlatform(Vector3.Zero), Is.False);
         Assert.That(State.OnPlatform(new Vector3(14f, 0f, 12f)), Is.False);
+        Assert.That(State.OnPlatform(new Vector3(4.9f, 0f, 0f)), Is.True, "the inner edge");
+        Assert.That(State.OnPlatform(new Vector3(-6.5f, 0f, 9.5f)), Is.False, "the islands are round");
     }
 
     [Test]
