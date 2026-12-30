@@ -34,12 +34,12 @@ public sealed class M10sDeepVarialAi(bool kr = false) : IScenarioAi<M10sDeepVari
     private const float KrNearEdge = -19f;
     private const float KrPushedByDeepImpact = 6f;
     private const float KrInsideTheWalls = 18.8f;
-    private const float StackBeforeTheWave = -12f;
+    private const float StackBeforeTheWave = -7f;
     private const float WaterSpreadAcross = 3f;
-    private static readonly float[] WaterSpreadRows = [-5f, 1f];
-    private const float WaterStackBeforeTheWave = -3f;
+    private static readonly float[] WaterSpreadRows = [0f, 6f];
+    private const float WaterStackBeforeTheWave = 2f;
     private const float AcrossDepth = 3.5f;
-    private const float DeepImpactCorner = 14f;
+    private const float DeepestInTheSlice = 30f;
     private const float SteamResolves = FirstSteamAt + 3.3f;
 
     private M10sDeepVarialState state = null!;
@@ -75,8 +75,8 @@ public sealed class M10sDeepVarialAi(bool kr = false) : IScenarioAi<M10sDeepVari
         ai.Move(JumpAt[3] + JumpToLanding + 0.3f, () => ByRole(role => state.IsFire(role) && Kind(role) == 3 ? BeforeTheWave(role) : null), jitter: 0f, sprint: true);
         ai.Move(WaveHitsAt + 0.9f, () => ByRole(role => BeforeTheWave(role) + Pushed), jitter: 0f);
         ai.Move(TakeoffOrbsAt + 0.3f, () => ByRole(role => FireStack + Pushed + StackOffset(role)), jitter: 0f, sprint: true);
-        ai.Move(CutbackHitAt + 0.7f, () => ByRole(AfterTheCutback), jitter: 0f, sprint: true);
-        ai.Move(DeepImpactHitAt + 0.8f, () => ByRole(role => Vector2.Zero + StackOffset(role)));
+        ai.Move(CutbackHitAt + 0.7f, () => ByRole(IntoTheClearSlice), jitter: 0f, sprint: true);
+        ai.Move(DeepImpactHitAt + 0.8f, () => ByRole(StayAcrossRedHot));
     }
 
     private void FireOnTheClearSide(AiManager ai)
@@ -92,7 +92,7 @@ public sealed class M10sDeepVarialAi(bool kr = false) : IScenarioAi<M10sDeepVari
         ai.Move(WaveHitsAt + 0.9f, () => ByRole(role => KrAfterTheWave(role)), jitter: 0f, sprint: true);
         ai.Move(TakeoffOrbsAt + 0.5f, () => ByRole(role => KrFireGathers + StackOffset(role)), jitter: 0f, sprint: true);
         ai.Move(CutbackHitAt + 0.7f, () => ByRole(IntoTheClearSlice), jitter: 0f, sprint: true);
-        ai.Move(DeepImpactHitAt + 0.8f, () => ByRole(role => AcrossRedHot(AcrossDepth) + StackOffset(role) * 0.5f), jitter: 0f);
+        ai.Move(DeepImpactHitAt + 0.8f, () => ByRole(StayAcrossRedHot), jitter: 0f);
     }
 
     private bool IsFireOf(PartyRole role, int kind) => state.IsFire(role) && Kind(role) == kind;
@@ -116,13 +116,15 @@ public sealed class M10sDeepVarialAi(bool kr = false) : IScenarioAi<M10sDeepVari
     private Vector2 AcrossRedHot(float depth) => new Vector2(state.CutbackOrigin.X, state.CutbackOrigin.Z) + AwayFromTheBait * depth;
 
     private Vector2? IntoTheClearSlice(PartyRole role) =>
-        Kind(role) == 0 && !state.IsFire(role) ? DeepestInTheClearSlice() : AcrossRedHot(AcrossDepth) + StackOffset(role) * 0.5f;
+        Kind(role) == 0 && !state.IsFire(role) ? DeepestInTheClearSlice() : StayAcrossRedHot(role);
+
+    private Vector2? StayAcrossRedHot(PartyRole role) => AcrossRedHot(AcrossDepth) + StackOffset(role) * 0.5f;
 
     private Vector2 DeepestInTheClearSlice()
     {
         var deepBlue = new Vector2(DeepBlueLands.X, DeepBlueLands.Z);
-        var depth = AcrossDepth;
-        while (StaysInsideWhenPushed(AcrossRedHot(depth + 0.25f), deepBlue)) depth += 0.25f;
+        var depth = DeepestInTheSlice;
+        while (depth > AcrossDepth && !StaysInsideWhenPushed(AcrossRedHot(depth), deepBlue)) depth -= 0.25f;
         return AcrossRedHot(depth);
     }
 
@@ -166,19 +168,6 @@ public sealed class M10sDeepVarialAi(bool kr = false) : IScenarioAi<M10sDeepVari
         var kind = Kind(role);
         var across = kind % 2 == 0 ? -WaterSpreadAcross : WaterSpreadAcross;
         return new Vector2(PartyLaneX + across, WaterSpreadRows[kind / 2] * state.Side);
-    }
-
-    private Vector2? AfterTheCutback(PartyRole role)
-    {
-        var origin = new Vector2(state.CutbackOrigin.X, state.CutbackOrigin.Z);
-        var bait = state.CutbackBearing ?? 0f;
-        var across = origin - new Vector2(MathF.Sin(bait), MathF.Cos(bait)) * AcrossDepth;
-        if (Kind(role) != 0 || state.IsFire(role)) return across + StackOffset(role) * 0.5f;
-        var deepBlue = new Vector2(DeepBlueLands.X, DeepBlueLands.Z);
-        return new[] { new Vector2(1f, 1f), new Vector2(1f, -1f), new Vector2(-1f, 1f), new Vector2(-1f, -1f) }
-            .Select(c => c * DeepImpactCorner)
-            .OrderByDescending(c => MathF.Min(Vector2.Distance(c, across), Vector2.Distance(c, deepBlue)))
-            .First();
     }
 
     private static Vector2 StackOffset(PartyRole role) => new(0.3f * ((int)role % 3 - 1), 0.3f * ((int)role / 3 - 1));

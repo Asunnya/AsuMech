@@ -190,7 +190,7 @@
       },
       "title": "Sickest Take-off: line up west",
       "cue": "Deep Blue takes a lane, 2 or 8 orbs",
-      "rule": "Use the west lane; if Deep Blue rides it, stand just west of the middle. Fire stacks 12m towards the wave, water 3m towards it. With eight orbs water spreads in a small square instead.",
+      "rule": "Use the west lane; if Deep Blue rides it, stand just west of the middle. Fire stacks 7m towards the wave, water 2m the other way. With eight orbs water spreads in a small square instead.",
       "tolerance": 2.5,
       "skip": false
     },
@@ -202,7 +202,7 @@
       },
       "title": "Ranged joins the fire stack",
       "cue": "The last jump lands",
-      "rule": "The fire ranged runs to the fire stack, 12m towards the wave.",
+      "rule": "The fire ranged runs to the fire stack, 7m towards the wave.",
       "tolerance": 2.5,
       "skip": false
     },
@@ -241,10 +241,10 @@
       "rule": "All it hit burns next: the party runs through Red Hot to the clear slice behind him, 3.5m out.",
       "roles": {
         "MainTank": {
-          "rule": "Fire: cross behind Red Hot with the party. Water: run to the corner furthest from Deep Blue and the party, you take Deep Impact alone."
+          "rule": "Fire: cross behind Red Hot with the party. Water: run on along the clear slice to its far end, away from the party, you take Deep Impact alone."
         },
         "OffTank": {
-          "rule": "Fire: cross behind Red Hot with the party. Water: run to the corner furthest from Deep Blue and the party, you take Deep Impact alone."
+          "rule": "Fire: cross behind Red Hot with the party. Water: run on along the clear slice to its far end, away from the party, you take Deep Impact alone."
         }
       },
       "tolerance": 2.5,
@@ -256,9 +256,9 @@
         "time": 49.3,
         "line": 61
       },
-      "title": "Back to the middle",
+      "title": "Stay in the clear slice",
       "cue": "Deep Impact hits the water tank",
-      "rule": "Stack in the centre for Divers' Dare.",
+      "rule": "The rest of the arena still burns: stay stacked behind Red Hot for Divers' Dare.",
       "tolerance": 1.5,
       "skip": false
     }
