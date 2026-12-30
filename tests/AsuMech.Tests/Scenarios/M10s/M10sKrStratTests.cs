@@ -245,6 +245,21 @@ public class M10sKrStratTests
     }
 
     [Test]
+    public void BothColoursSpreadTankMeleeHealerFromTheMiddleOfTheWallWithTheRangedBelowTheCorner([Values(1, 2)] int seed)
+    {
+        var run = UmadKr.Watch<M10sDeepVarialScenario>(seed, [M10sDeepVarialScenario.DeepVarialHitAt], (p, _, _) =>
+        {
+            foreach (var group in new[] { new[] { MainTank, MeleeDpsA, RegenHealer, PhysRangedDps }, [OffTank, MeleeDpsB, ShieldHealer, CasterDps] })
+            {
+                var at = group.Select(r => UmadKr.Flat(p.Member(r)!.Position)).ToArray();
+                Assert.That(at[..3].Select(s => MathF.Abs(s.X)), Is.Ordered);
+                Assert.That(at[..3].Max(s => s.Y), Is.LessThan(at[3].Y - 4f));
+            }
+        }, o => DeepBlueNorth(o, 0, true));
+        Assert.That(run.Passed, run.ToString());
+    }
+
+    [Test]
     public void EveryRollOfTheSecondHalfIsSurvived([Values(-1, 0, 1)] int lane, [Values] bool spread, [Values] bool north, [Values(3, 7)] int seed)
     {
         var tankIsFurthest = false;
