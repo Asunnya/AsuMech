@@ -16,7 +16,7 @@
       "key": {
         "cls": "M12sSlaughtershedAi",
         "time": 0.3,
-        "line": 39
+        "line": 40
       },
       "title": "Stack north of centre",
       "cue": "Lindwurm appears",
@@ -28,7 +28,7 @@
       "key": {
         "cls": "M12sSlaughtershedAi",
         "time": 4.81,
-        "line": 40
+        "line": 41
       },
       "title": "Orbs: split by side and line up",
       "cue": "Mortal Slayer drops the first orbs",
@@ -67,7 +67,7 @@
         "cls": "M12sSlaughtershedAi",
         "from": 15.650001,
         "to": 21.67,
-        "line": 44
+        "line": 45
       },
       "title": "Take your orb in turn",
       "cue": "The previous orbs land",
@@ -79,7 +79,7 @@
       "key": {
         "cls": "M12sSlaughtershedAi",
         "time": 24.849998,
-        "line": 46
+        "line": 47
       },
       "title": "Regroup north of centre",
       "cue": "The last orbs land",
@@ -92,7 +92,7 @@
         "cls": "M12sSlaughtershedAi",
         "from": 44.29,
         "to": 102.12,
-        "line": 52
+        "line": 53
       },
       "title": "Stack or spread in the north corners",
       "cue": "Slaughtershed: spread markers on one role, a stack marker on the other",
@@ -131,7 +131,7 @@
         "cls": "M12sSlaughtershedAi",
         "from": 51.55,
         "to": 109.38,
-        "line": 53
+        "line": 54
       },
       "title": "Dodge the first arm",
       "cue": "Burst goes off; the boss's Serpentine Scourge or Raptor Knuckles cast names the order",
@@ -144,7 +144,7 @@
         "cls": "M12sSlaughtershedAi",
         "from": 57.7,
         "to": 116.91,
-        "line": 55
+        "line": 56
       },
       "title": "Dodge the second arm",
       "rule": "Serpentine Scourge: cross to the side the first cleave just hit. Raptor Knuckles: you land in front of the other corner; hold that spot (sprint back if you drifted) and let the second punch throw you back across.",
@@ -157,7 +157,7 @@
         "cls": "M12sSlaughtershedAi",
         "from": 62.57,
         "to": 120.4,
-        "line": 56
+        "line": 57
       },
       "title": "Regroup north of centre",
       "rule": "Stack again a few metres north of the centre for the next Slaughtershed.",

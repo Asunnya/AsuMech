@@ -12,7 +12,7 @@
       "key": {
         "cls": "M12sAct1Ai",
         "time": 0.3,
-        "line": 38
+        "line": 39
       },
       "title": "Stack at waymark 1",
       "cue": "Lindwurm appears",
@@ -25,7 +25,7 @@
         "cls": "M12sAct1Ai",
         "from": 12.05,
         "to": 16.01,
-        "line": 42
+        "line": 43
       },
       "title": "Walk the spotlights east",
       "cue": "a Phagocyte Spotlight drops under the group",
@@ -37,7 +37,7 @@
       "key": {
         "cls": "M12sAct1Ai",
         "time": 19,
-        "line": 44
+        "line": 45
       },
       "title": "Spread or stack on the safe side",
       "cue": "the last Phagocyte Spotlight resolves",
@@ -57,7 +57,7 @@
       "key": {
         "cls": "M12sAct1Ai",
         "time": 26.3,
-        "line": 46
+        "line": 47
       },
       "title": "Dodge the blood vessels",
       "cue": "Hemorrhagic Projection goes off",
@@ -77,7 +77,7 @@
       "key": {
         "cls": "M12sAct1Ai",
         "time": 34,
-        "line": 47
+        "line": 48
       },
       "title": "Regroup for the Fixer",
       "cue": "Visceral Burst hits",
