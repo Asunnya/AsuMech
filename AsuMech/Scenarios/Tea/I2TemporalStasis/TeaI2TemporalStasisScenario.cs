@@ -93,7 +93,7 @@ public sealed class TeaI2TemporalStasisScenario : IMultiplayerReplayable
         {
             foreach (var boss in new[] { alexanderPrime, bruteJustice, cruiseChaser }) boss?.PlayActionTimeline(ActionTimelineId.WarpEnd);
         });
-        world.Events.Add(7.55f, GiveDebuffs);
+        world.Events.Add(7.46f, GiveDebuffs);
         world.Events.Add(7.55f, () => alexanderPrime?.Cast(TeaActions.TemporalStasis));
         world.Events.Add(16.70f, StopTime);
         world.Events.Add(18.45f, RemoveDebuffs);

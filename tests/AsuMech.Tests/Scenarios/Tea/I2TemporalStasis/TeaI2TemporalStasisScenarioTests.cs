@@ -1,6 +1,7 @@
 using System.Numerics;
 using AsuMech.Core.Game.Party;
 using AsuMech.Core.Native.Interfaces;
+using AsuMech.Core.SimObjects;
 using AsuMech.Scenarios;
 using AsuMech.Scenarios.Tea.I2TemporalStasis;
 using static AsuMech.Core.Game.Party.PartyRole;
@@ -12,7 +13,7 @@ namespace AsuMech.Tests;
 // Every roll is pinned: Brute Justice east, Cruise Chaser west; House Arrest MT + PR, Restraining
 // Order OT + M1, Aggravated Assault H2 + C, nothing H1 + M2.
 //
-//    7.55  Debuffs and tethers; Temporal Stasis cast.
+//    7.46  Debuffs and tethers, shown before the Temporal Stasis cast at 7.55.
 //   16.70  Everyone frozen until 25.60, every other status of theirs holding its time.
 //   18.58  Plaints: Surety on each tethered pair, Severity on each Aggravated Assault.
 //   20.62  Alpha Swords on Cruise Chaser's three closest at 20.62 / 21.69 / 22.76. Brute Justice turns
@@ -46,6 +47,26 @@ public class TeaI2TemporalStasisScenarioTests
             Overrides = o => Pin((TeaI2TemporalStasisStateOverrides)o),
         });
         Assert.That(run.Passed, run.ToString);
+    }
+
+    [Test]
+    public void DebuffsAreOnEveryoneBeforeTheCastStarts()
+    {
+        float? shown = null, cast = null;
+        ScenarioRun.Execute(typeof(TeaI2TemporalStasisScenario), 0, 1, new ScenarioRunOptions
+        {
+            PlayerRole = MeleeDpsB,
+            StopAt = 8f,
+            Overrides = o => Pin((TeaI2TemporalStasisStateOverrides)o),
+            Probe = p =>
+            {
+                if (p.Member(MainTank)!.ShowsStatus(StatusId.HouseArrest) && p.Member(OffTank)!.ShowsStatus(StatusId.RestrainingOrder)
+                    && p.Member(CasterDps)!.ShowsStatus(StatusId.AggravatedAssault)) shown ??= p.Time;
+                if (p.World.Children.OfType<SimEnemy>().Any(e => e.IsCasting && e.CastActionId == ActionId.TemporalStasis)) cast ??= p.Time;
+            },
+        });
+        Assert.That(shown, Is.Not.Null);
+        Assert.That(cast, Is.GreaterThan(shown));
     }
 
     // Picks P2's track up where the slowest real kill leaves it, 193.87s after J Kick started it.
@@ -315,7 +336,7 @@ public class TeaI2TemporalStasisScenarioTests
         }
     }
 
-    // Each debuff on the players the roll dealt it to, from 7.55s to 18.45s, each pair tethered for as
+    // Each debuff on the players the roll dealt it to, from 7.46s to 18.45s, each pair tethered for as
     // long, and each Plaint on its own: Surety on the pair, Severity on each Aggravated Assault.
     [Test]
     public void EachDebuffShowsOnItsRolledPlayersAndItsPlaintFindsThem()
@@ -339,7 +360,7 @@ public class TeaI2TemporalStasisScenarioTests
                 {
                     Assert.That(shown.Of("status_gain", status).Select(r => r["actor"]), Is.EquivalentTo(With(debuff)), $"{what}: {debuff} on");
                     Assert.That(shown.Of("status_lose", status).Select(r => r["actor"]), Is.EquivalentTo(With(debuff)), $"{what}: {debuff} off");
-                    Assert.That(shown.Of("status_gain", status).Select(ShownRun.Time), Is.All.EqualTo(7.55f).Within(0.05f), $"{what}: {debuff} on");
+                    Assert.That(shown.Of("status_gain", status).Select(ShownRun.Time), Is.All.EqualTo(7.46f).Within(0.05f), $"{what}: {debuff} on");
                     Assert.That(shown.Of("status_lose", status).Select(ShownRun.Time), Is.All.EqualTo(18.45f).Within(0.05f), $"{what}: {debuff} off");
                 }
                 foreach (var (debuff, tetherId) in new[] { (StasisDebuff.HouseArrest, TetherId.HouseArrest), (StasisDebuff.RestrainingOrder, TetherId.RestrainingOrder) })
@@ -347,7 +368,7 @@ public class TeaI2TemporalStasisScenarioTests
                     var tether = shown.Rows.FirstOrDefault(r => r["kind"] is "ac" or "ac_self" && r["id"] == "0x23" && r["p"].Split(',')[1] == $"0x{tetherId:X}");
                     Assert.That(tether is null ? Array.Empty<string>() : new[] { tether["actor"], tether["p"].Split(',')[2][2..] }, Is.EquivalentTo(new[] { Support(debuff), Dps(debuff) }),
                         $"{what}: {debuff}'s tether between its pair");
-                    Assert.That(tether is null ? (float?)null : ShownRun.Time(tether), Is.EqualTo(7.55f).Within(0.05f), $"{what}: {debuff}'s tether");
+                    Assert.That(tether is null ? (float?)null : ShownRun.Time(tether), Is.EqualTo(7.46f).Within(0.05f), $"{what}: {debuff}'s tether");
                     Assert.That(shown.Rows.Where(r => r["actor"] == tether?["actor"] && r["kind"] is "ac" or "ac_self" && r["id"] == "0x2F").Select(ShownRun.Time).FirstOrDefault(),
                         Is.EqualTo(18.45f).Within(0.05f), $"{what}: {debuff}'s tether down");
                 }
