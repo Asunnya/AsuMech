@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Numerics;
 using AsuMech.Core.Game;
 using AsuMech.Core.Game.Party;
@@ -13,6 +14,9 @@ namespace AsuMech.Scenarios.Ucob;
 public static class UcobSim
 {
     public static Vector3 ToWorld(Vector2 at) => new(at.X, 0f, at.Y);
+
+    public static SimEnemy? FindEnemy(SimWorld world, uint baseId)
+        => world.Children.OfType<SimEnemy>().FirstOrDefault(e => e.IsActive && e.BNpcBaseId == baseId);
 
     public static Vector2 Flat(Vector3 at) => new(at.X, at.Z);
 

@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Numerics;
 using AsuMech.Core.Game;
 using AsuMech.Core.Game.Ai;
@@ -14,6 +15,7 @@ public sealed class UcobMarkers
 {
     public static readonly UcobMarkers Aether = new(AetherWaymarks, mirrored: false);
     public static readonly UcobMarkers Elemental = new(ElementalWaymarks, mirrored: true);
+    public static readonly UcobMarkers Korean = new(KoreanWaymarks, mirrored: true);
 
     private static readonly Vector2 MirrorAxis = new(MathF.Sin(MathF.PI * 5f / 6f), -MathF.Cos(MathF.PI * 5f / 6f));
 
@@ -29,6 +31,12 @@ public sealed class UcobMarkers
 
     public static UcobMarkers Of(IReadOnlyList<IScenarioAi> strats, int? selectedAi)
         => selectedAi is { } i && i >= 0 && i < strats.Count && strats[i] is IUcobStrat strat ? strat.Markers : Aether;
+
+    public Vector2 Of(WaymarkSlot slot)
+    {
+        var offset = Waymarks.First(w => w.Slot == slot).Offset;
+        return new Vector2(offset.X, offset.Z);
+    }
 
     public Vector2 Place(Vector2 aetherSpot)
         => mirrored ? 2f * Vector2.Dot(aetherSpot, MirrorAxis) * MirrorAxis - aetherSpot : aetherSpot;
