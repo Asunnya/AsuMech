@@ -10,9 +10,10 @@ using Actions = AsuMech.Scenarios.M10s.M10sActions;
 
 namespace AsuMech.Scenarios.M10s.ArenaSplit;
 
-public sealed class M10sArenaSplitAi : IScenarioAi<M10sArenaSplitState>
+public sealed class M10sArenaSplitAi(bool kr = false) : IScenarioAi<M10sArenaSplitState>
 {
-    public string Name => "Hector (Toxic)";
+    public string Name => kr ? "KR · 09STOP" : "Hector (Toxic)";
+    public string Group => kr ? "KR" : "NA";
 
     private const float CornerX = 18.5f;
     private const float FarColumnX = 5f;

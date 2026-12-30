@@ -27,5 +27,5 @@ public sealed class M10sZone : IZone
     public IArenaShape Arena => new SquareArena(M10sConstants.Geometry.ArenaHalfWidth);
 
     public IReadOnlyList<WaymarkLayout> WaymarkPresets { get; } =
-        [new WaymarkLayout("Toxic Friends", M10sConstants.ToxicWaymarks)];
+        [new WaymarkLayout("Toxic Friends", M10sConstants.ToxicWaymarks), new WaymarkLayout("KR", M10sConstants.KrWaymarks)];
 }
