@@ -70,6 +70,26 @@ public class M11sEclipticScenarioTests
             .ShouldKill(ActionId.HeartbreakKickTower, RegenHealer, ShieldHealer, MeleeDpsB, PhysRangedDps, CasterDps);
 
     [Test]
+    public void ASecondTankWithoutMitigationDiesInTheKickTower()
+        => Negative<Scenario>(OffTank)
+            .WithMitigationChecks()
+            .TeleportAt(Scenario.KickCastAt[0] + 1f, to: new Vector2(1f, -1f))
+            .ShouldKill(ActionId.HeartbreakKickTower, OffTank);
+
+    [Test]
+    public void TwoTanksOnMitigationShareAKickTower()
+        => Negative<Scenario>(OffTank)
+            .WithMitigationChecks()
+            .TeleportAt(Scenario.KickCastAt[0] + 1f, to: new Vector2(1f, -1f))
+            .At(Scenario.KickCastAt[0] + Scenario.FirstKickAfter - 0.3f, p =>
+            {
+                foreach (var status in new ushort[] { 1191, 3829 }) p.Member(OffTank)!.AddStatus(status, 12f);
+            })
+            .At(Scenario.KickCastAt[0] + Scenario.FirstKickAfter + 1f, p =>
+                Assert.That(new[] { MainTank, OffTank }.Select(r => p.Member(r)!.IsAlive()), Is.All.True))
+            .Play();
+
+    [Test]
     public void ThePairTowersTetherGoesToWhoeverStoodNearestItsCentre()
     {
         var checkedTowers = 0;

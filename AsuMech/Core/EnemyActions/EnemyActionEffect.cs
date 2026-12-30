@@ -131,6 +131,10 @@ public static class EnemyActionEffects
     public static IEnemyActionEffect OnFewerThan(int count, params IEnemyActionEffect[] effect)
         => new FilteredEffect(effect, (_, hits) => hits.Count < count ? hits : []);
 
+    // `effect` applied to everyone hit when they are `count` or more.
+    public static IEnemyActionEffect OnAtLeast(int count, params IEnemyActionEffect[] effect)
+        => new FilteredEffect(effect, (_, hits) => hits.Count >= count ? hits : []);
+
     // `effect` applied to everyone hit behind the front `count`.
     public static IEnemyActionEffect OnBehindFront(int count, params IEnemyActionEffect[] effect)
         => new FilteredEffect(effect, (_, hits) => hits.Skip(count));

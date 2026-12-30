@@ -15,8 +15,8 @@ namespace AsuMech.Scenarios.M11s.Ecliptic;
 // From the Crown after the second Orbital Omen to the enrage: Ecliptic Stampede's Mammoth Meteors,
 // Atomic Impact's puddles on two marked players while the rest bait meteors round the boss, one-
 // and two-player towers, Meteowrath tethers from the cardinals, Two-way Fireball's line stacks,
-// Crown of Arcadia and the three Heartbreak Kick towers. The kick and the enrage were never reached
-// in the logs.
+// Crown of Arcadia and the three Heartbreak Kick towers. The third kick and the enrage were never
+// reached in the logs.
 public sealed class M11sEclipticScenario : IScenario
 {
     public string Name => "Ecliptic Stampede to Heartbreak Kick";
@@ -120,7 +120,7 @@ public sealed class M11sEclipticScenario : IScenario
             var kick = k;
             world.Events.Add(KickCastAt[k], () => HeartbreakKick(kick));
             for (var h = 0; h < KickHits[k]; h++)
-                world.Events.Add(KickCastAt[k] + FirstKickAfter + h * KickEvery, () => kickHelper?.Cast(Actions.HeartbreakKickTower));
+                world.Events.Add(KickCastAt[k] + FirstKickAfter + h * KickEvery, () => kickHelper?.Cast(kick < 2 ? Actions.HeartbreakKickTankTower : Actions.HeartbreakKickTower));
         }
         world.Events.Add(HeartbreakerCastAt, () => tyrant?.Cast(ActionId.Heartbreaker, animationLock: 0.2f));
     }
