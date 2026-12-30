@@ -12,7 +12,7 @@
       "key": {
         "cls": "TopP2PartySynergyLpduAi",
         "time": 1,
-        "line": 18
+        "line": 25
       },
       "title": "Line up in light parties",
       "cue": "Omega-M and Omega-F start Party Synergy",
@@ -24,7 +24,7 @@
       "key": {
         "cls": "TopP2PartySynergyLpduAi",
         "time": 11,
-        "line": 19
+        "line": 26
       },
       "title": "First dodge: read both weapons",
       "cue": "The Omega clones appear and draw their weapons",
@@ -36,7 +36,7 @@
       "key": {
         "cls": "TopP2PartySynergyLpduAi",
         "time": 16,
-        "line": 20
+        "line": 27
       },
       "title": "Spread by symbol, the eye is north",
       "cue": "The first attack goes off",
@@ -48,7 +48,7 @@
       "key": {
         "cls": "TopP2PartySynergyLpduAi",
         "time": 23,
-        "line": 21
+        "line": 28
       },
       "title": "Set up the knockback",
       "cue": "Optimized Fire III hits; two stack markers appear",
@@ -60,7 +60,7 @@
       "key": {
         "cls": "TopP2PartySynergyLpduAi",
         "time": 30,
-        "line": 22
+        "line": 29
       },
       "title": "Stack where you were knocked",
       "cue": "Discharger knocks you back",

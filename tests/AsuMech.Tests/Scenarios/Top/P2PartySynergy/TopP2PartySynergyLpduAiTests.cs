@@ -3,8 +3,11 @@ using AsuMech.Core.Game.Party;
 using AsuMech.Scenarios;
 using AsuMech.Scenarios.Top;
 using AsuMech.Scenarios.Top.P2PartySynergy;
+using AsuMech.Tests.Scenarios.Top;
 using static AsuMech.Core.Game.Party.PartyRole;
 using static AsuMech.Scenarios.Top.P2PartySynergy.PlaystationSymbol;
+using static AsuMech.Scenarios.Top.TopConstants;
+using static AsuMech.Tests.NegativeRun;
 
 namespace AsuMech.Tests;
 
@@ -20,8 +23,10 @@ public class TopP2PartySynergyLpduAiTests
 
     private static readonly int Lpdu = new TopP2PartySynergyScenario().AiStrats
         .Select((ai, index) => (ai, index))
-        .Single(s => s.ai is TopP2PartySynergyLpduAi)
+        .Single(s => s.ai.Name == "LPDU")
         .index;
+
+    private static readonly int Kr = TopKrTests.StratOf<TopP2PartySynergyScenario>();
 
     private static readonly Dictionary<PartyRole, PlaystationSymbol> ToolboxExample = new()
     {
@@ -94,29 +99,61 @@ public class TopP2PartySynergyLpduAiTests
             other: [ShieldHealer, PhysRangedDps, MeleeDpsA, CasterDps]);
     }
 
-    private static Positions Deal(GlitchType glitch, PartyRole[] stacks)
+    // KR rows from the eye are circle, triangle, square, cross; west goes to the earlier in the priority.
+    [Test]
+    public void KrRowsRunCircleTriangleSquareCrossFromTheEye()
+    {
+        var mid = Deal(GlitchType.Mid, stacks: [RegenHealer, ShieldHealer], Kr);
+        ExpectSpread(mid, GlitchType.Mid,
+            westFromEye: [RegenHealer, MeleeDpsB, OffTank, MainTank],
+            eastFromEye: [PhysRangedDps, ShieldHealer, MeleeDpsA, CasterDps]);
+        var far = Deal(GlitchType.Far, stacks: [RegenHealer, ShieldHealer], Kr);
+        ExpectSpread(far, GlitchType.Far,
+            westFromEye: [RegenHealer, MeleeDpsB, OffTank, MainTank],
+            eastFromEye: [CasterDps, MeleeDpsA, ShieldHealer, PhysRangedDps]);
+    }
+
+    [Test]
+    public void KrSameSideStacksSwapTheOneNearestTheEye()
+    {
+        var positions = Deal(GlitchType.Mid, stacks: [RegenHealer, MainTank], Kr);
+        ExpectStacks(positions, GlitchType.Mid,
+            west: [PhysRangedDps, MeleeDpsB, OffTank, MainTank],
+            other: [RegenHealer, ShieldHealer, MeleeDpsA, CasterDps]);
+    }
+
+    [Test]
+    public void KrStackNearestTheEyeStayingOnItsSideKills()
+        => Negative<TopP2PartySynergyScenario>(RegenHealer, Kr)
+            .Seed(1)
+            .Overrides<TopP2PartySynergyStateOverrides>(o => Pin(o, GlitchType.Mid, [RegenHealer, MainTank]))
+            .TeleportAt(33.1f, to: new(-15f, 0f))
+            .ShouldKillSomeone(ActionId.Spotlight);
+
+    private static void Pin(TopP2PartySynergyStateOverrides overrides, GlitchType glitch, PartyRole[] stacks)
+    {
+        overrides.NewNorthA = Direction.N;
+        overrides.NewNorthB = Direction.N;
+        overrides.Glitch = glitch;
+        foreach (var (role, symbol) in ToolboxExample) overrides.Symbol[role] = symbol;
+        foreach (var role in stacks) overrides.Stack[role] = true;
+    }
+
+    private static Positions Deal(GlitchType glitch, PartyRole[] stacks, int? strat = null)
     {
         var spread = new Dictionary<PartyRole, Vector2>();
         var stacked = new Dictionary<PartyRole, Vector2>();
         var options = new ScenarioRunOptions
         {
             PlayerRole = MainTank,
-            Overrides = o =>
-            {
-                var overrides = (TopP2PartySynergyStateOverrides)o;
-                overrides.NewNorthA = Direction.N;
-                overrides.NewNorthB = Direction.N;
-                overrides.Glitch = glitch;
-                foreach (var (role, symbol) in ToolboxExample) overrides.Symbol[role] = symbol;
-                foreach (var role in stacks) overrides.Stack[role] = true;
-            },
+            Overrides = o => Pin((TopP2PartySynergyStateOverrides)o, glitch, stacks),
             Probe = p =>
             {
                 if (p.Crossed(SpreadCheck)) Capture(p, spread);
                 if (p.Crossed(StackCheck)) Capture(p, stacked);
             },
         };
-        var run = ScenarioRun.Execute(typeof(TopP2PartySynergyScenario), Lpdu, seed: 1, options);
+        var run = ScenarioRun.Execute(typeof(TopP2PartySynergyScenario), strat ?? Lpdu, seed: 1, options);
         Assert.That(run.Passed, Is.True, run.ToString);
         return new Positions(spread, stacked);
     }

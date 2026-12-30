@@ -1,13 +1,20 @@
 using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Numerics;
 using AsuMech.Core.Game.Ai;
 using AsuMech.Core.Game.Party;
 using AsuMech.Core.SimObjects;
 
 namespace AsuMech.Scenarios.Top.P2PartySynergy;
 
-public class TopP2PartySynergyLpduAi : IScenarioAi<TopP2PartySynergyState>
+public class TopP2PartySynergyLpduAi(TopP2PartySynergyLpduAi.Layout layout) : IScenarioAi<TopP2PartySynergyState>
 {
-    public string Name => "LPDU";
+    public sealed record Layout(
+        string Name, Dictionary<PartyRole, Vector2> LineUp, PartyRole[] WestPriority,
+        PlaystationSymbol[] RowsFromTheEye, bool StackNearestTheEyeSwaps);
+
+    public string Name => layout.Name;
 
     private TopP2PartySynergyState state = null!;
 
@@ -15,26 +22,18 @@ public class TopP2PartySynergyLpduAi : IScenarioAi<TopP2PartySynergyState>
     {
         state = s;
         var ai = new AiManager(world);
-        ai.Move(1f, LightPartyColumns, jitter: 0.7f);
+        ai.Move(1f, LineUpForTheSymbols, jitter: 0.7f);
         ai.Move(11f, AttackDodge, arrivalTime: 14.8f);
         ai.Move(16f, SpreadPositions, arrivalTime: 21.5f);
         ai.Move(23f, KnockbackPositions, arrivalTime: 28.4f);
         ai.Move(30f, StackPositions, arrivalTime: 33f);
     }
 
-    private IAiMove LightPartyColumns()
-    {
-        return AiMove.Create(
-            new(-4, -3.6f),
-            new(4, -3.6f),
-            new(-4, -1.2f),
-            new(4, -1.2f),
-            new(-4, 1.2f),
-            new(4, 1.2f),
-            new(-4, 3.6f),
-            new(4, 3.6f)
-        ).NaturalOrder();
-    }
+    private IAiMove LineUpForTheSymbols()
+        => AiMove.Create(PerRole.All.OrderBy(role => (int)role).Select(role => (Vector2?)layout.LineUp[role]).ToArray()).NaturalOrder();
+
+    private List<PartyRole> PairsFromTheEye()
+        => layout.RowsFromTheEye.SelectMany(symbol => new[] { state.Order[2 * (int)symbol], state.Order[2 * (int)symbol + 1] }).ToList();
 
     private IAiMove AttackDodge()
     {
@@ -57,7 +56,7 @@ public class TopP2PartySynergyLpduAi : IScenarioAi<TopP2PartySynergyState>
                          new(-11, 16),
                          new(11, 16)
                      )
-                     .Assignments(state.Order.List)
+                     .Assignments(PairsFromTheEye())
                      .ApplySwaps(SwapForWestPriority, FullCrossOnFarGlitch)
                      .ApplyPositions(GlitchGeometry, state.NewNorthA.Apply);
     }
@@ -74,7 +73,7 @@ public class TopP2PartySynergyLpduAi : IScenarioAi<TopP2PartySynergyState>
                          new(-2, 0),
                          new(2, 0)
                      )
-                     .Assignments(state.Order.List)
+                     .Assignments(PairsFromTheEye())
                      .ApplySwaps(SwapForWestPriority, FullCrossOnFarGlitch, SplitSameSideStacks)
                      .ApplyPositions(AdjustKbForFarGlitch, state.NewNorthB.Apply);
     }
@@ -91,7 +90,7 @@ public class TopP2PartySynergyLpduAi : IScenarioAi<TopP2PartySynergyState>
                          new(-15, 0),
                          new(15, 0)
                      )
-                     .Assignments(state.Order.List)
+                     .Assignments(PairsFromTheEye())
                      .ApplySwaps(SwapForWestPriority, FullCrossOnFarGlitch, SplitSameSideStacks)
                      .ApplyPositions(AdjustKbForFarGlitch, state.NewNorthB.Apply);
     }
@@ -148,8 +147,8 @@ public class TopP2PartySynergyLpduAi : IScenarioAi<TopP2PartySynergyState>
         var pos0 = s.PositionOf(state.Stacks[0]);
         var pos1 = s.PositionOf(state.Stacks[1]);
         if ((pos0 + pos1) % 2 != 0) return;
-        var southmost = Math.Max(pos0, pos1);
-        s.ByPosition(southmost, TetherPartnerAfterCross(southmost));
+        var swapped = layout.StackNearestTheEyeSwaps ? Math.Min(pos0, pos1) : Math.Max(pos0, pos1);
+        s.ByPosition(swapped, TetherPartnerAfterCross(swapped));
     }
 
     private int TetherPartnerAfterCross(int position)
@@ -166,17 +165,26 @@ public class TopP2PartySynergyLpduAi : IScenarioAi<TopP2PartySynergyState>
             move.Multiply(19f / 15);
     }
 
-    private static readonly PartyRole[] WestPriorityOrder =
-    [
-        PartyRole.MainTank,
-        PartyRole.RegenHealer,
-        PartyRole.MeleeDpsA,
-        PartyRole.PhysRangedDps,
-        PartyRole.CasterDps,
-        PartyRole.MeleeDpsB,
-        PartyRole.ShieldHealer,
-        PartyRole.OffTank,
-    ];
+    private int WestPriority(PartyRole role) => Array.IndexOf(layout.WestPriority, role);
 
-    private static int WestPriority(PartyRole role) => Array.IndexOf(WestPriorityOrder, role);
+    public static readonly Layout Lpdu = new("LPDU",
+        new()
+        {
+            [PartyRole.MainTank] = new(-4f, -3.6f), [PartyRole.OffTank] = new(4f, -3.6f),
+            [PartyRole.RegenHealer] = new(-4f, -1.2f), [PartyRole.ShieldHealer] = new(4f, -1.2f),
+            [PartyRole.MeleeDpsA] = new(-4f, 1.2f), [PartyRole.MeleeDpsB] = new(4f, 1.2f),
+            [PartyRole.PhysRangedDps] = new(-4f, 3.6f), [PartyRole.CasterDps] = new(4f, 3.6f),
+        },
+        [
+            PartyRole.MainTank, PartyRole.RegenHealer, PartyRole.MeleeDpsA, PartyRole.PhysRangedDps,
+            PartyRole.CasterDps, PartyRole.MeleeDpsB, PartyRole.ShieldHealer, PartyRole.OffTank,
+        ],
+        [PlaystationSymbol.Cross, PlaystationSymbol.Square, PlaystationSymbol.Circle, PlaystationSymbol.Triangle],
+        StackNearestTheEyeSwaps: false);
+
+    public static readonly Layout Kr = new(TopKr.Name,
+        TopKr.Priority.Select((role, i) => (role, i)).ToDictionary(slot => slot.role, slot => new Vector2((slot.i - 3.5f) * 2.5f, 4f)),
+        TopKr.Priority,
+        [PlaystationSymbol.Circle, PlaystationSymbol.Triangle, PlaystationSymbol.Square, PlaystationSymbol.Cross],
+        StackNearestTheEyeSwaps: true);
 }
