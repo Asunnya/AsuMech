@@ -15,6 +15,7 @@ public sealed class DsrP4EyesAi(DsrStrat strat = DsrStrat.Naur) : IScenarioAi<Ds
     {
         DsrStrat.Oce => "OCE (snake swaps)",
         DsrStrat.Lpdu => "LPDU (group 1 swaps north)",
+        DsrStrat.Kr => "KR · 09STOP",
         _ => "NA PF (snake swaps)",
     };
 
@@ -27,18 +28,85 @@ public sealed class DsrP4EyesAi(DsrStrat strat = DsrStrat.Naur) : IScenarioAi<Ds
     private static readonly Vector2 Estinien = Vector2.Zero;
     private static readonly Vector2 BlueEye = new(-10f, 0f);
     private static readonly Vector2 OffTankOnTheBlueEye = new(-5f, 0f);
-    private static readonly PartyRole[] Swappers = [PartyRole.MainTank, PartyRole.OffTank, PartyRole.MeleeDpsA, PartyRole.MeleeDpsB];
+    private static readonly Vector2 MainTankOnTheRedEye = new(5f, 0f);
+    private static readonly PartyRole[] TanksAndMelee = [PartyRole.MainTank, PartyRole.OffTank, PartyRole.MeleeDpsA, PartyRole.MeleeDpsB];
+    private static readonly PartyRole[] TanksAndHealers = [PartyRole.MainTank, PartyRole.OffTank, PartyRole.RegenHealer, PartyRole.ShieldHealer];
     private static readonly Corner[] GroupOneSnake = [Corner.NorthWest, Corner.SouthWest, Corner.SouthEast, Corner.NorthEast];
     private static readonly Corner[] GroupTwoSnake = [Corner.NorthEast, Corner.SouthEast, Corner.SouthWest, Corner.NorthWest];
 
     private static readonly Corner[] GroupOneNorth = [Corner.NorthWest, Corner.NorthEast, Corner.SouthEast, Corner.SouthWest];
     private static readonly Corner[] GroupTwoSouth = [Corner.SouthWest, Corner.SouthEast, Corner.NorthEast, Corner.NorthWest];
 
+    private bool Kr => strat == DsrStrat.Kr;
+    private PartyRole[] RedFirst => Kr ? TanksAndHealers : TanksAndMelee;
+    private Dictionary<PartyRole, Vector2> EyeSpread => Kr ? KrEyeSpread : SupportsEastEyeSpread;
+    private Dictionary<PartyRole, Vector2> GildedOrbSpot => Kr ? KrGildedOrbSpot : TanksEastGildedOrbSpot;
+    private Dictionary<PartyRole, PartyRole> PassPartner => Kr ? KrPassPartner : MeleeToRangedPassPartner;
+    private Dictionary<PartyRole, Vector2> AzureOrb => Kr ? KrAzureOrb : HealersEastAzureOrb;
+    private Dictionary<PartyRole, Vector2> BlueEyeHuddle => Kr ? KrBlueEyeHuddle : MeleeInsideBlueEyeHuddle;
+    private Dictionary<PartyRole, Corner> HomeCorner => Kr ? KrHomeCorner : HealersEastHomeCorner;
+
+    private static readonly Dictionary<PartyRole, Vector2> KrEyeSpread = new()
+    {
+        [PartyRole.MainTank] = new(-6.4f, -2f),
+        [PartyRole.OffTank] = new(-6.4f, 2f),
+        [PartyRole.MeleeDpsA] = new(-9.2f, -5.2f),
+        [PartyRole.MeleeDpsB] = new(-9.2f, 5.2f),
+        [PartyRole.RegenHealer] = new(6.4f, -2f),
+        [PartyRole.ShieldHealer] = new(6.4f, 2f),
+        [PartyRole.PhysRangedDps] = new(9.2f, -5.2f),
+        [PartyRole.CasterDps] = new(9.2f, 5.2f),
+    };
+
+    private static readonly Dictionary<PartyRole, Vector2> KrGildedOrbSpot = new()
+    {
+        [PartyRole.MainTank] = new(-14.4f, -1f),
+        [PartyRole.OffTank] = new(-14.4f, 1f),
+        [PartyRole.RegenHealer] = new(14.4f, -1f),
+        [PartyRole.ShieldHealer] = new(14.4f, 1f),
+    };
+
+    private static readonly Dictionary<PartyRole, PartyRole> KrPassPartner = new()
+    {
+        [PartyRole.MainTank] = PartyRole.MeleeDpsA,
+        [PartyRole.OffTank] = PartyRole.MeleeDpsB,
+        [PartyRole.RegenHealer] = PartyRole.PhysRangedDps,
+        [PartyRole.ShieldHealer] = PartyRole.CasterDps,
+    };
+
+    private static readonly Dictionary<PartyRole, Vector2> KrAzureOrb = new()
+    {
+        [PartyRole.MeleeDpsA] = new(-10f, -7f),
+        [PartyRole.MeleeDpsB] = new(-10f, 7f),
+        [PartyRole.PhysRangedDps] = new(10f, -7f),
+        [PartyRole.CasterDps] = new(10f, 7f),
+    };
+
+    private static readonly Dictionary<PartyRole, Vector2> KrBlueEyeHuddle = new()
+    {
+        [PartyRole.MainTank] = BlueEye + new Vector2(-1f, -0.6f),
+        [PartyRole.OffTank] = BlueEye + new Vector2(-1f, 0.6f),
+        [PartyRole.RegenHealer] = BlueEye + new Vector2(1f, -0.6f),
+        [PartyRole.ShieldHealer] = BlueEye + new Vector2(1f, 0.6f),
+        [PartyRole.MeleeDpsA] = BlueEye + new Vector2(-0.6f, -1.2f),
+        [PartyRole.MeleeDpsB] = BlueEye + new Vector2(-0.6f, 1.2f),
+        [PartyRole.PhysRangedDps] = BlueEye + new Vector2(0.6f, -1.2f),
+        [PartyRole.CasterDps] = BlueEye + new Vector2(0.6f, 1.2f),
+    };
+
+    private static readonly Dictionary<PartyRole, Corner> KrHomeCorner = new()
+    {
+        [PartyRole.MeleeDpsA] = Corner.NorthWest,
+        [PartyRole.MeleeDpsB] = Corner.SouthWest,
+        [PartyRole.PhysRangedDps] = Corner.NorthEast,
+        [PartyRole.CasterDps] = Corner.SouthEast,
+    };
+
     private Corner[] GroupOneOrder => strat == DsrStrat.Lpdu ? GroupOneNorth : GroupOneSnake;
 
     private Corner[] GroupTwoOrder => strat == DsrStrat.Lpdu ? GroupTwoSouth : GroupTwoSnake;
 
-    private static readonly Dictionary<PartyRole, Vector2> EyeSpread = new()
+    private static readonly Dictionary<PartyRole, Vector2> SupportsEastEyeSpread = new()
     {
         [PartyRole.MainTank] = new(6.5f, 2.3f),
         [PartyRole.OffTank] = new(6.5f, -1.7f),
@@ -50,7 +118,7 @@ public sealed class DsrP4EyesAi(DsrStrat strat = DsrStrat.Naur) : IScenarioAi<Ds
         [PartyRole.CasterDps] = new(-4.2f, 6.6f),
     };
 
-    private static readonly Dictionary<PartyRole, Vector2> GildedOrbSpot = new()
+    private static readonly Dictionary<PartyRole, Vector2> TanksEastGildedOrbSpot = new()
     {
         [PartyRole.MainTank] = new(14.4f, -1f),
         [PartyRole.OffTank] = new(14.4f, 1f),
@@ -58,7 +126,7 @@ public sealed class DsrP4EyesAi(DsrStrat strat = DsrStrat.Naur) : IScenarioAi<Ds
         [PartyRole.MeleeDpsB] = new(-14.4f, 1f),
     };
 
-    private static readonly Dictionary<PartyRole, PartyRole> PassPartner = new()
+    private static readonly Dictionary<PartyRole, PartyRole> MeleeToRangedPassPartner = new()
     {
         [PartyRole.MainTank] = PartyRole.RegenHealer,
         [PartyRole.OffTank] = PartyRole.ShieldHealer,
@@ -66,7 +134,7 @@ public sealed class DsrP4EyesAi(DsrStrat strat = DsrStrat.Naur) : IScenarioAi<Ds
         [PartyRole.MeleeDpsB] = PartyRole.CasterDps,
     };
 
-    private static readonly Dictionary<PartyRole, Vector2> AzureOrb = new()
+    private static readonly Dictionary<PartyRole, Vector2> HealersEastAzureOrb = new()
     {
         [PartyRole.RegenHealer] = new(10f, -7f),
         [PartyRole.ShieldHealer] = new(10f, 7f),
@@ -74,7 +142,7 @@ public sealed class DsrP4EyesAi(DsrStrat strat = DsrStrat.Naur) : IScenarioAi<Ds
         [PartyRole.CasterDps] = new(-10f, 7f),
     };
 
-    private static readonly Dictionary<PartyRole, Corner> HomeCorner = new()
+    private static readonly Dictionary<PartyRole, Corner> HealersEastHomeCorner = new()
     {
         [PartyRole.RegenHealer] = Corner.NorthEast,
         [PartyRole.ShieldHealer] = Corner.SouthEast,
@@ -82,7 +150,7 @@ public sealed class DsrP4EyesAi(DsrStrat strat = DsrStrat.Naur) : IScenarioAi<Ds
         [PartyRole.CasterDps] = Corner.SouthWest,
     };
 
-    private static readonly Dictionary<PartyRole, Vector2> BlueEyeHuddle = new()
+    private static readonly Dictionary<PartyRole, Vector2> MeleeInsideBlueEyeHuddle = new()
     {
         [PartyRole.MainTank] = BlueEye + new Vector2(-1f, -0.6f),
         [PartyRole.OffTank] = BlueEye + new Vector2(1f, -0.6f),
@@ -113,10 +181,15 @@ public sealed class DsrP4EyesAi(DsrStrat strat = DsrStrat.Naur) : IScenarioAi<Ds
 
         ai.Move(0.3f, () => AiMove.Create(Stacked(AlphinaudStack)).NaturalOrder());
         ai.Move(18.0f, () => AiMove.Create(SupportsToRedEyeDpsToBlueEye()).NaturalOrder(), jitter: 0f);
-        if (strat == DsrStrat.Oce)
+        if (strat == DsrStrat.Oce || Kr)
         {
             ai.Move(18.0f, () => AiMove.Single(PartyRole.OffTank, OffTankOnTheBlueEye), jitter: 0f);
             ai.Move(26.0f, () => AiMove.Single(PartyRole.OffTank, EyeSpread[PartyRole.OffTank]), jitter: 0f);
+        }
+        if (Kr)
+        {
+            ai.Move(18.0f, () => AiMove.Single(PartyRole.MainTank, MainTankOnTheRedEye), jitter: 0f);
+            ai.Move(26.0f, () => AiMove.Single(PartyRole.MainTank, EyeSpread[PartyRole.MainTank]), jitter: 0f);
         }
         Every(ai, 35.5f, 40.5f, TradeWrongColoursOnEstinienThenPreposition);
         Every(ai, 41.2f, 46.5f, MeleeHandRedToRangedAfterGildedPop);
@@ -138,14 +211,14 @@ public sealed class DsrP4EyesAi(DsrStrat strat = DsrStrat.Naur) : IScenarioAi<Ds
 
     private Func<IAiMove> Live(float at, Func<Vector2?[]> spots) => () => state.LivePlan.Decide(at, () => AiMove.Create(spots()).NaturalOrder(), sprint: true);
 
-    private static Vector2?[] SupportsToRedEyeDpsToBlueEye()
+    private Vector2?[] SupportsToRedEyeDpsToBlueEye()
     {
         var spots = new Vector2?[8];
         foreach (var (role, spot) in EyeSpread) spots[(int)role] = spot;
         return spots;
     }
 
-    private static bool WantsRed(PartyRole role) => Swappers.Contains(role);
+    private bool WantsRed(PartyRole role) => RedFirst.Contains(role);
 
     private bool HasWrongColour(PartyRole role) => state.HoldsRed(role) != WantsRed(role);
 
@@ -211,10 +284,11 @@ public sealed class DsrP4EyesAi(DsrStrat strat = DsrStrat.Naur) : IScenarioAi<Ds
         switch (dive)
         {
             case 0: return (PartyRole.MainTank, PartyRole.OffTank);
+            case 1 when Kr: return (PartyRole.RegenHealer, PartyRole.ShieldHealer);
             case 1: return (PartyRole.MeleeDpsA, PartyRole.MeleeDpsB);
             default:
             {
-                var firsts = firstDiveCorners.OrderBy(kv => Array.IndexOf(GroupOneOrder, kv.Value)).Select(kv => (PartyRole?)kv.Key).ToList();
+                var firsts = firstDiveCorners.OrderBy(kv => Kr ? (int)kv.Key : Array.IndexOf(GroupOneOrder, kv.Value)).Select(kv => (PartyRole?)kv.Key).ToList();
                 return (firsts.ElementAtOrDefault(0), firsts.ElementAtOrDefault(1));
             }
         }
@@ -253,11 +327,11 @@ public sealed class DsrP4EyesAi(DsrStrat strat = DsrStrat.Naur) : IScenarioAi<Ds
 
     private static Vector2 TowardsCentreLine(Vector2 orb, float distance) => orb - new Vector2(0f, MathF.Sign(orb.Y) * distance);
 
-    private static Vector2 AzureWait(PartyRole role) => TowardsCentreLine(AzureOrb[role], AzureWaitDistance);
+    private Vector2 AzureWait(PartyRole role) => TowardsCentreLine(AzureOrb[role], AzureWaitDistance);
 
-    private static Vector2 AzurePop(PartyRole role) => TowardsCentreLine(AzureOrb[role], AzurePopDistance);
+    private Vector2 AzurePop(PartyRole role) => TowardsCentreLine(AzureOrb[role], AzurePopDistance);
 
-    private static Vector2 PassSpot(PartyRole ranged) => TowardsCentreLine(AzureOrb[ranged], AzureWaitDistance + PassOffset);
+    private Vector2 PassSpot(PartyRole ranged) => TowardsCentreLine(AzureOrb[ranged], AzureWaitDistance + PassOffset);
 
     private static Vector2?[] Stacked(Vector2 centre) =>
         Enumerable.Range(0, 8).Select(i => (Vector2?)(centre + new Vector2(0.5f * (i % 3 - 1), 0.5f * (i / 3 - 1)))).ToArray();

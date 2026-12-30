@@ -22,7 +22,7 @@ public sealed class DsrP4EyesScenario : IMultiplayerReplayable
     public IPhase Phase => DsrZone.Eyes;
     public bool SupportsMultiplayer => true;
 
-    public IReadOnlyList<IScenarioAi> AiStrats => [new DsrP4EyesAi(), new DsrP4EyesAi(DsrStrat.Oce), new DsrP4EyesAi(DsrStrat.Lpdu)];
+    public IReadOnlyList<IScenarioAi> AiStrats => [new DsrP4EyesAi(), new DsrP4EyesAi(DsrStrat.Oce), new DsrP4EyesAi(DsrStrat.Lpdu), new DsrP4EyesAi(DsrStrat.Kr)];
 
     private readonly DsrP4EyesStateOverrides overrides = new();
     public object SettingsOverrides => overrides;
