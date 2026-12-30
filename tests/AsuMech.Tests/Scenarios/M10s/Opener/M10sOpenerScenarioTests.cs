@@ -65,7 +65,7 @@ public class M10sOpenerScenarioTests
             .ShouldKill(ActionId.AlleyOopInfernoSpread, RegenHealer, ShieldHealer);
 
     [Test]
-    public void CutbackBlazeHurtsWhoeverLeftTheBaitButKillsNoOne()
+    public void CutbackBlazeKillsNoOneItSweeps()
         => Negative<Scenario>(CasterDps)
             .Overrides<M10sOpenerStateOverrides>(Pinned)
             .TeleportAt(60f, to: new Vector2(0.5f, -0.5f))
@@ -77,6 +77,13 @@ public class M10sOpenerScenarioTests
         => Negative<Scenario>(CasterDps)
             .Overrides<M10sOpenerStateOverrides>(Pinned)
             .FreezeAt(60f)
+            .ShouldKill(ActionId.CutbackBlaze, CasterDps);
+
+    [Test]
+    public void LeavingTheClearSliceBurns()
+        => Negative<Scenario>(CasterDps)
+            .Overrides<M10sOpenerStateOverrides>(Pinned)
+            .TeleportAt(65f, to: new Vector2(8f, 6f))
             .ShouldKill(ActionId.CutbackBlaze, CasterDps);
 
     [Test]

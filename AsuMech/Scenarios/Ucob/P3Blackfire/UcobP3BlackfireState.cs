@@ -16,7 +16,7 @@ public sealed class UcobP3BlackfireState
     public Direction NaelFrom { get; }
     public PartyRole LiquidHellTarget { get; }
     public PartyRole BeamTarget { get; }
-    // Always two supports and two DPS.
+    // Always a tank, a healer and two DPS.
     public IReadOnlyList<PartyRole> StackTargets { get; }
     public IReadOnlyList<PartyRole> HypernovaTargets { get; }
 
@@ -30,7 +30,9 @@ public sealed class UcobP3BlackfireState
         var liquidHell = rng.NextObj(everyone);
         var beam = rng.NextObj(everyone);
         var tower = overrides.TowerIncludes == overrides.StackIncludes ? null : overrides.TowerIncludes;
-        var stack = RollTwo(rng, Supports, overrides.StackIncludes, tower).Concat(RollTwo(rng, Dps, overrides.StackIncludes, tower)).ToList();
+        var supports = RollOrder(rng, Supports, overrides.StackIncludes, tower);
+        var dps = RollOrder(rng, Dps, overrides.StackIncludes, tower);
+        var stack = new[] { supports.First(r => r.IsTank()), supports.First(r => !r.IsTank()) }.Concat(dps.Take(2)).Order().ToList();
         var hypernovas = Enumerable.Range(0, HypernovaCount).Select(_ => rng.NextObj(everyone)).ToList();
         NaelFrom = overrides.NaelFrom ?? nael;
         LiquidHellTarget = overrides.LiquidHellTarget ?? liquidHell;
@@ -54,10 +56,10 @@ public sealed class UcobP3BlackfireState
         return new(naelFrom, liquidHellTarget, stackTargets!);
     }
 
-    private static IEnumerable<PartyRole> RollTwo(Rng rng, PartyRole[] pool, PartyRole? include, PartyRole? exclude)
+    private static List<PartyRole> RollOrder(Rng rng, PartyRole[] pool, PartyRole? include, PartyRole? exclude)
     {
         var picked = rng.Shuffle(pool).Where(r => r != include && r != exclude).ToList();
         if (include is { } role && pool.Contains(role)) picked.Insert(0, role);
-        return picked.Take(2).OrderBy(r => (int)r).ToList();
+        return picked;
     }
 }

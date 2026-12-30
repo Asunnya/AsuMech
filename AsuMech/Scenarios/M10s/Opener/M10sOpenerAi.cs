@@ -16,7 +16,7 @@ public sealed class M10sOpenerAi : IScenarioAi<M10sOpenerState>
     private static readonly Vector2 WaitForCharges = new(-7f, -2f);
     private static readonly Vector2 ThirdLeavesTheCorner = new(-9f, 8.5f);
     private static readonly Vector2 CutbackBait = new(-4.8f, 4.6f);
-    private static readonly float[] PyrotationDepths = [3.5f];
+    private static readonly float[] PyrotationDepths = [4.4f, 9f, 13.8f, 18.6f];
     private const float ArenaInner = 18f;
 
     private static readonly PartyRole[] AlongTheFire =
@@ -32,10 +32,8 @@ public sealed class M10sOpenerAi : IScenarioAi<M10sOpenerState>
     ];
 
     private const float FollowStep = 0.3f;
-    private const float StepPastThePuddle = 5.5f;
     private const float PuddleRadius = M10sOpenerScenario.PuddleRadius;
-    private const float PuddleMargin = 1.2f;
-    private const float BaitSliceMargin = 0.15f;
+    private const float PuddleMargin = 0.5f;
 
     private M10sOpenerState state = null!;
     private SimWorld world = null!;
@@ -57,11 +55,11 @@ public sealed class M10sOpenerAi : IScenarioAi<M10sOpenerState>
         ai.Move(FloaterHitAt[2] + 1.1f, () => ByRole(role => state.FloaterNumber(role) == 3 ? Spot(WaitForCharges) : null), jitter: 0f, sprint: true);
         ai.Move(FloaterHitAt[3] + 1.5f, () => ByRole(SpreadAlongTheFire), jitter: 0f);
         ai.Move(InfernoHitAt + 0.12f, () => ByRole(role => Spot(CutbackBait + StackOffset(role))), jitter: 0f, sprint: true);
-        ai.Move(CutbackHitAt + 0.7f, () => ByRole(role => AcrossTheBurntSide(role, 0)), jitter: 0f, sprint: true);
+        ai.Move(CutbackHitAt + 0.7f, () => ByRole(role => WalkOutTheClearSlice(role, 0)), jitter: 0f, sprint: true);
         for (var hit = 1; hit <= PyrotationHitAt.Length; hit++)
         {
             var h = hit;
-            ai.Move(PyrotationHitAt[h - 1] + 0.1f, () => ByRole(role => AcrossTheBurntSide(role, h)), jitter: 0f, sprint: true);
+            ai.Move(PyrotationHitAt[h - 1] + 0.1f, () => ByRole(role => WalkOutTheClearSlice(role, h)), jitter: 0f, sprint: true);
         }
         for (var t = CutbackHitAt + 1.2f; t < PyrotationHitAt[^1] + 2f; t += FollowStep)
             ai.Move(t, () => ByRole(FollowAPlayerStackTarget), jitter: 0f, sprint: true);
@@ -82,56 +80,24 @@ public sealed class M10sOpenerAi : IScenarioAi<M10sOpenerState>
 
     private Vector2? SpreadAlongTheFire(PartyRole role) => Spot(InfernoSpots[Array.IndexOf(AlongTheFire, role)]);
 
-    private Vector2? AcrossTheBurntSide(PartyRole role, int hit)
+    private Vector2? WalkOutTheClearSlice(PartyRole role, int hit)
     {
         if (hit > 0 && world.Party.Get(state.PyrotationTarget) is { } target && !world.Party.IsBotDriven(target)) return null;
-        if (state.SafeSliceRotation is not { } bait) return Spot(CutbackBait + StackOffset(role));
-        var origin = new Vector2(state.CutbackOrigin.X, state.CutbackOrigin.Z);
-        var away = -new Vector2(MathF.Sin(bait), MathF.Cos(bait));
-        if (hit == 0 || state.PyrotationSpots.Count == 0) return origin + away * PyrotationDepths[0] + StackOffset(role) * 0.5f;
-        return ClearOfEveryPuddle() + StackOffset(role) * 0.5f;
+        return state.CutbackBearing is null ? Spot(CutbackBait + StackOffset(role)) : ClearSliceSpot(hit) + StackOffset(role) * 0.5f;
     }
 
-    private Vector2 ClearOfEveryPuddle()
+    private Vector2 ClearSliceSpot(int hit)
     {
-        var last = Flat(state.PyrotationSpots[^1]);
-        var from = state.PyrotationSpots.Count > 1 ? Flat(state.PyrotationSpots[^2]) : new Vector2(state.CutbackOrigin.X, state.CutbackOrigin.Z);
-        var heading = last - from;
-        heading = heading.LengthSquared() > 0.01f ? Vector2.Normalize(heading) : Vector2.UnitX;
-        foreach (var turn in TurnsToTry)
-        {
-            var direction = Rotate(heading, turn * MathF.PI / 180f);
-            for (var step = StepPastThePuddle; step <= StepPastThePuddle + 4f; step += 1f)
-            {
-                var spot = last + direction * step;
-                if (IsClear(spot)) return spot;
-            }
-        }
-        return last + heading * StepPastThePuddle;
+        var bearing = state.CutbackBearing ?? 0f;
+        var origin = Flat(state.CutbackOrigin);
+        var away = -new Vector2(MathF.Sin(bearing), MathF.Cos(bearing));
+        for (var depth = PyrotationDepths[hit]; Inside(origin + away * depth); depth += 1f)
+            if (IsClear(origin + away * depth)) return origin + away * depth;
+        return origin + away * PyrotationDepths[hit];
     }
 
-    private static readonly float[] TurnsToTry = [0f, 30f, -30f, 60f, -60f, 90f, -90f, 120f, -120f, 180f];
-
-    private bool IsClear(Vector2 spot)
-    {
-        if (!Inside(spot)) return false;
-        var clearance = PuddleRadius + PuddleMargin;
-        if (state.PyrotationSpots.Any(p => Vector2.Distance(Flat(p), spot) < clearance)) return false;
-        if (state.InfernoPuddles.Any(p => Vector2.Distance(Flat(p), spot) < clearance)) return false;
-        return !InTheBaitSlice(spot);
-    }
-
-    private bool InTheBaitSlice(Vector2 spot)
-    {
-        if (state.SafeSliceRotation is not { } bait) return false;
-        var d = spot - new Vector2(state.CutbackOrigin.X, state.CutbackOrigin.Z);
-        if (d.LengthSquared() < 0.01f) return true;
-        var toward = new Vector2(MathF.Sin(bait), MathF.Cos(bait));
-        return Vector2.Dot(Vector2.Normalize(d), toward) >= MathF.Cos(MathF.PI - M10sActions.CutbackBlazeHalfAngle + BaitSliceMargin);
-    }
-
-    private static Vector2 Rotate(Vector2 v, float radians) =>
-        new(v.X * MathF.Cos(radians) - v.Y * MathF.Sin(radians), v.X * MathF.Sin(radians) + v.Y * MathF.Cos(radians));
+    private bool IsClear(Vector2 spot) =>
+        state.PyrotationSpots.Concat(state.InfernoPuddles).All(p => Vector2.Distance(Flat(p), spot) >= PuddleRadius + PuddleMargin);
 
     private static Vector2 Flat(Vector3 p) => new(p.X, p.Z);
 
@@ -140,7 +106,7 @@ public sealed class M10sOpenerAi : IScenarioAi<M10sOpenerState>
         if (world.Party.Get(state.PyrotationTarget) is not { } target || !target.IsAlive() || world.Party.IsBotDriven(target)) return null;
         var at = new Vector2(target.Position.X, target.Position.Z);
         if (state.PyrotationSpots.Count == PyrotationHitAt.Length && Vector2.Distance(at, Flat(state.PyrotationSpots[^1])) < PuddleRadius + PuddleMargin)
-            at = ClearOfEveryPuddle();
+            at = ClearSliceSpot(PyrotationHitAt.Length);
         return at + StackOffset(role) * 0.5f;
     }
 

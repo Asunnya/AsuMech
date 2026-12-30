@@ -1,3 +1,5 @@
+using System.Numerics;
+using AsuMech.Core.UserActions;
 using AsuMech.Core.Game.Party;
 using AsuMech.Scenarios;
 using AsuMech.Scenarios.Fru.P4UsurperAndOracle;
@@ -198,5 +200,22 @@ public class FruP4CrystallizeTimeScenarioTests
             },
         });
         Assert.That(hourglasses, Is.EqualTo(6));
+    }
+
+    [TestCase(true)]
+    [TestCase(false)]
+    public void SurecastHoldsAgainstHallowedWings(bool surecast)
+    {
+        const float swing = CrystallizeTimeStarts + 53.93f;
+        var before = Vector3.Zero;
+        Crystallize(CasterDps)
+            .FreezeAt(swing - 1f)
+            .At(swing - 0.5f, p =>
+            {
+                before = p.Member(CasterDps)!.Position;
+                if (surecast) p.Member(CasterDps)!.AddStatus(KnockbackImmunity.Surecast, 6f);
+            })
+            .At(swing + 3.5f, p => Assert.That(Vector3.Distance(p.Member(CasterDps)!.Position, before), surecast ? Is.LessThan(1f) : (NUnit.Framework.Constraints.Constraint)Is.GreaterThan(5f)))
+            .Play();
     }
 }

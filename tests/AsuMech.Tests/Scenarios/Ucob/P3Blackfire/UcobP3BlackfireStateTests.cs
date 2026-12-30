@@ -12,10 +12,11 @@ public class UcobP3BlackfireStateTests
     private static readonly PartyRole[] Everyone = Enum.GetValues<PartyRole>();
 
     [Test]
-    public void TwoSupportsAndTwoDpsStack([Range(0, 49)] int seed)
+    public void ATankAHealerAndTwoDpsStack([Range(0, 49)] int seed)
     {
         var state = new State(new Rng(seed));
         Assert.That(state.StackTargets, Is.Unique);
+        Assert.That(state.StackTargets.Count(r => r.IsTank()), Is.EqualTo(1));
         Assert.That(state.StackTargets.Count(State.Supports.Contains), Is.EqualTo(2));
         Assert.That(state.StackTargets.Count(State.Dps.Contains), Is.EqualTo(2));
     }

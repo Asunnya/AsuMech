@@ -226,7 +226,7 @@
       },
       "title": "Cutback Blaze: stack to bait",
       "cue": "The orbs have hit",
-      "rule": "Everyone stacks on the fire group's spot. Cutback Blaze spares only the slice towards the closest player, so stay until it hits.",
+      "rule": "Everyone stacks on the fire group's spot. Cutback Blaze aims at the furthest player and spares only a narrow slice behind Red Hot, so stay together until it hits.",
       "tolerance": 2,
       "skip": false
     },
@@ -238,7 +238,7 @@
       },
       "title": "Cross behind Red Hot",
       "cue": "Cutback Blaze hits",
-      "rule": "Your slice burns next: the party moves to the other side of Red Hot, 3.5m out.",
+      "rule": "All it hit burns next: the party runs through Red Hot to the clear slice behind him, 3.5m out.",
       "roles": {
         "MainTank": {
           "rule": "Fire: cross behind Red Hot with the party. Water: run to the corner furthest from Deep Blue and the party, you take Deep Impact alone."

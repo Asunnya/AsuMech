@@ -52,7 +52,8 @@ public class UcobP3HeavensfallStateTests
         Assert.That(state.TwisterTargets, Does.Contain(role));
         Assert.That(state.MegaflarePuddleTargets, Does.Contain(role));
         Assert.That(state.FireballTarget, Is.EqualTo(role));
-        Assert.That(state.HypernovaTarget, Is.EqualTo(role));
+        Assert.That(state.HypernovaTargets, Has.Count.EqualTo(UcobP3HeavensfallState.Hypernovas));
+        Assert.That(state.HypernovaTargets[0], Is.EqualTo(role));
     }
 
     [Test]

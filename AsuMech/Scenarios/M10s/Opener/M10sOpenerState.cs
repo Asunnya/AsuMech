@@ -14,8 +14,8 @@ public sealed class M10sOpenerState
     public IReadOnlyList<PartyRole> FloaterOrder { get; }
     public PartyRole PyrotationTarget { get; }
 
-    // Set once Cutback Blaze aims: the bearing, from Red Hot, of the slice it spares.
-    public float? SafeSliceRotation { get; set; }
+    // Set once Cutback Blaze aims: the bearing of its middle, from Red Hot.
+    public float? CutbackBearing { get; set; }
     public Vector3 CutbackOrigin { get; set; }
     // Where each Pyrotation stack landed.
     public List<Vector3> PyrotationSpots { get; } = [];

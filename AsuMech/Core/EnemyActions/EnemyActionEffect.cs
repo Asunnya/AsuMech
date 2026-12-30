@@ -34,6 +34,9 @@ public static class EnemyActionEffects
 
     public static VulnSpec ProtectedBy(ushort statusId) => VulnSpec.None.ProtectedBy(statusId);
 
+    // For a Distribution: lethal to anyone without an invuln.
+    public static readonly Hit ShortOfInvuln = new(LethalShortOfInvulnEffect.Invulnerable, Severity.Lethal);
+
     // Lethal short of an invuln, whatever `vulns` say; a death names the tank's own.
     public static IEnemyActionEffect LethalShortOfInvuln(VulnSpec? vulns = null) => new LethalShortOfInvulnEffect(vulns ?? VulnSpec.None);
 
@@ -266,6 +269,7 @@ internal sealed class KnockbackEffect(Func<EnemyActionContext, SimCharacter, (fl
 internal sealed class LethalShortOfInvulnEffect(VulnSpec spec) : IEnemyActionEffect
 {
     private static readonly ushort[] Invulns = [.. Mitigation.ByStatusId.Where(m => m.Value.Damage >= 1f).Select(m => m.Key)];
+    internal static readonly VulnSpec Invulnerable = Invulns.Aggregate(VulnSpec.None, (s, id) => s.ProtectedBy(id));
 
     public void Apply(EnemyActionContext ctx, IReadOnlyList<SimCharacter> hits)
     {

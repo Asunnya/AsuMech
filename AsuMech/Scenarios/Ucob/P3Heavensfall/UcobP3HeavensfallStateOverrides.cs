@@ -15,6 +15,7 @@ public sealed class UcobP3HeavensfallStateOverrides
     public PartyRole? DiveIncludes { get; set; }
     public PartyRole? TwisterIncludes { get; set; }
     public PartyRole? MegaflarePuddleIncludes { get; set; }
+    // The first of the three.
     public PartyRole? HypernovaTarget { get; set; }
     public PartyRole? FireballTarget { get; set; }
 }

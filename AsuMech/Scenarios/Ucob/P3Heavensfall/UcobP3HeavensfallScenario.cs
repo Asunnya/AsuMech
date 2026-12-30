@@ -130,7 +130,11 @@ public sealed class UcobP3HeavensfallScenario : IMultiplayerReplayable
             var step = k;
             world.Events.Add(BurstCasts[k], () => CastBursts(step));
         }
-        foreach (var at in Hypernovas) world.Events.Add(at, DropHypernova);
+        for (var i = 0; i < Hypernovas.Length; i++)
+        {
+            var target = state.HypernovaTargets[i];
+            world.Events.Add(Hypernovas[i], () => DropHypernova(target));
+        }
         world.Events.Add(TwintaniaLands, () => Land(twintania, TimelineId.TwintaniaTrioLand));
         world.Events.Add(FireballMarker, () => party.Get(state.FireballTarget)?.AttachLockonVfx(LockonId.Fireball));
         world.Events.Add(NaelLeaves, () => nael?.PlayActionTimeline(TimelineId.TrioLeave));
@@ -283,9 +287,9 @@ public sealed class UcobP3HeavensfallScenario : IMultiplayerReplayable
     }
 
     // UNVERIFIED: the lingering puddles are only shown; standing in one does nothing here.
-    private void DropHypernova()
+    private void DropHypernova(PartyRole role)
     {
-        if (party.Get(state.HypernovaTarget) is not { } target || !target.IsAlive()) return;
+        if (party.Get(role) is not { } target || !target.IsAlive()) return;
         var at = target.Position;
         nael?.CastFromHelper(Actions.Hypernova, at, new Placement(at, 0f));
         world.Events.Add(HypernovaPuddleAppears, () =>

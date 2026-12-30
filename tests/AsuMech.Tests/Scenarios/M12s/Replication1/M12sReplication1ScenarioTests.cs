@@ -1,4 +1,6 @@
+using System.Linq;
 using System.Numerics;
+using AsuMech.Core.SimObjects;
 using AsuMech.Scenarios.M12s.Replication1;
 using static AsuMech.Core.Game.Party.PartyRole;
 using static AsuMech.Scenarios.M12s.M12sConstants;
@@ -115,6 +117,14 @@ public class M12sReplication1ScenarioTests
             .WithMitigationChecks()
             .TeleportAt(Scenario.SobatKickAt - 1f, to: new Vector2(0f, -4f))
             .ShouldKill(ActionId.DoubleSobatBuster, MainTank);
+
+    [Test]
+    public void TwoTanksShareDoubleSobat()
+        => Negative<Scenario>(OffTank)
+            .Overrides<M12sReplication1StateOverrides>(Pinned)
+            .TeleportAt(Scenario.SobatKickAt - 1f, to: new Vector2(0f, -4f))
+            .At(Scenario.SobatKickAt + 1f, p => Assert.That(new[] { MainTank, OffTank }.Select(r => p.Member(r)!.IsAlive()), Is.All.True))
+            .Play();
 
     [Test]
     public void ATankWhoStaysWithThePartyKillsItWithEsotericFinisher()

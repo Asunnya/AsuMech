@@ -230,23 +230,23 @@ public sealed class M10sOpenerScenario : IScenario
         }
     }
 
-    // As the bar starts Red Hot turns to the nearest player, the bait. The swing spares the slice
-    // it faces and burns the rest; once it lands that slice catches fire and the burnt side is clear.
+    // As the bar starts Red Hot turns to the furthest player, the bait. All it sweeps catches fire,
+    // which leaves only the slice behind him clear.
     private void AimCutback()
     {
         if (redHot is not { } boss) return;
-        var nearest = world.Party.ActiveMembers().Where(m => m.IsAlive())
-            .OrderBy(m => Vector3.DistanceSquared(m.Position, boss.Position)).FirstOrDefault();
-        if (nearest != null) boss.Face(nearest);
+        var furthest = world.Party.ActiveMembers().Where(m => m.IsAlive())
+            .OrderByDescending(m => Vector3.DistanceSquared(m.Position, boss.Position)).FirstOrDefault();
+        if (furthest != null) boss.Face(furthest);
         state.CutbackOrigin = boss.Position;
-        state.SafeSliceRotation = boss.Rotation;
+        state.CutbackBearing = boss.Rotation;
     }
 
     private void DropCutbackFire()
     {
-        if (state.SafeSliceRotation is not { } bait) return;
+        if (state.CutbackBearing is not { } bait) return;
         var direction = new Vector2(MathF.Sin(bait), MathF.Cos(bait));
-        ground.AddSlice(ActionId.CutbackBlaze, CutbackHitAt + 0.6f + FireArmDelay, state.CutbackOrigin, direction, MathF.PI - Actions.CutbackBlazeHalfAngle);
+        ground.AddSlice(ActionId.CutbackBlaze, CutbackHitAt + 0.6f + FireArmDelay, state.CutbackOrigin, direction, Actions.CutbackBlazeHalfAngle);
         ShowFire(EObjId.CutbackFire, new Placement(state.CutbackOrigin, bait));
     }
 

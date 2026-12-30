@@ -325,21 +325,21 @@ public sealed class M10sDeepVarialScenario : IScenario
             member.Push(state.PushHeading, WaveCarries, WaveCarryTime);
     }
 
-    // As the bar starts Red Hot turns to the nearest player, the bait; the swing spares that slice.
+    // As the bar starts Red Hot turns to the furthest player, the bait; the swing spares the slice behind him.
     private void AimCutback()
     {
         if (redHot is not { } boss) return;
         boss.StopMoving();
         boss.Cast(ActionId.CutbackBlaze, animationLock: 0.2f);
-        var nearest = Alive().OrderBy(m => Vector3.DistanceSquared(m.Position, boss.Position)).FirstOrDefault();
-        if (nearest != null) boss.Face(nearest);
+        var furthest = Alive().OrderByDescending(m => Vector3.DistanceSquared(m.Position, boss.Position)).FirstOrDefault();
+        if (furthest != null) boss.Face(furthest);
         state.CutbackOrigin = boss.Position;
-        state.SafeSliceRotation = boss.Rotation;
+        state.CutbackBearing = boss.Rotation;
     }
 
     private void DropCutbackFire()
     {
-        if (state.SafeSliceRotation is { } bait) ShowFire(EObjId.CutbackFire, new Placement(state.CutbackOrigin, bait));
+        if (state.CutbackBearing is { } bait) ShowFire(EObjId.CutbackFire, new Placement(state.CutbackOrigin, bait));
     }
 
     private void DeepImpact()

@@ -12,12 +12,12 @@ public static class M10sActions
 {
     private static readonly VulnSpec VulnToMagic = VulnerableTo(StatusId.MagicVulnerabilityUp);
 
-    // Both tanks share it.
+    // Both tanks share it, or one takes it alone on an invuln.
     public static readonly EnemyAction HotImpact = new(ActionId.HotImpact)
     {
         Cast = new() { AnimationLock = 2.1f },
-        Effects = [Damage(TankBuster, Stack(2))],
-        DeathExplanation = "the shared tank buster needs both tanks",
+        Effects = [Damage(TankBuster, Stack(2, understacked: ShortOfInvuln))],
+        DeathExplanation = "both tanks share the buster, or one takes it on an invuln",
     };
 
     public static readonly EnemyAction HotImpactOnFire = HotImpact with { ActionId = ActionId.HotImpactOnFire };
@@ -93,10 +93,9 @@ public static class M10sActions
     public static readonly EnemyAction CutbackBlazeCleave = new(ActionId.CutbackBlazeCleave)
     {
         Cast = new() { AnimationLock = 1.2f, FaceTarget = false },
-        Area = new() { Size = CutbackBlazeHalfAngle, Rotation = MathF.PI },
+        Area = new() { Size = CutbackBlazeHalfAngle },
         Effects = [Damage()],
         Timing = new() { DamageDelay = 0.6f },
-        DeathExplanation = "stay on the bait until it swings",
     };
 
     // UNVERIFIED: the minimum; stacks of three or four died in the logs.

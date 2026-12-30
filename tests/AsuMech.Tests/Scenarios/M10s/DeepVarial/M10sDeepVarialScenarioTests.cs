@@ -45,7 +45,7 @@ public class M10sDeepVarialScenarioTests
             .ShouldKill(ActionId.SickestTakeoffLane, RegenHealer);
 
     [Test]
-    public void LeavingTheBaitSliceHurtsButKillsNoOne()
+    public void CutbackBlazeKillsNoOneItSweeps()
         => Negative<Scenario>(PhysRangedDps)
             .Overrides<M10sDeepVarialStateOverrides>(o => Pinned(o, playerFire: true))
             .TeleportAt(Scenario.CutbackHitAt - 1f, to: new Vector2(-15f, -15f))

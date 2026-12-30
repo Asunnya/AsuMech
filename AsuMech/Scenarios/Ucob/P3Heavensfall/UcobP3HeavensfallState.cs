@@ -19,6 +19,7 @@ public sealed class UcobP3HeavensfallState
     public const float TowerSlotDegrees = 360f / TowerSlots;
     public const int Twisters = 4;
     public const int MegaflarePuddles = 4;
+    public const int Hypernovas = 3;
     public const float BurstStepDegrees = 22.5f;
 
     public HeavensfallFormation Formation { get; }
@@ -31,7 +32,7 @@ public sealed class UcobP3HeavensfallState
     public IReadOnlyList<PartyRole> TwisterTargets { get; }
     // UNVERIFIED: any four.
     public IReadOnlyList<PartyRole> MegaflarePuddleTargets { get; }
-    public PartyRole HypernovaTarget { get; }
+    public IReadOnlyList<PartyRole> HypernovaTargets { get; } = [];
     public PartyRole FireballTarget { get; }
     public bool BurstsClockwise { get; }
 
@@ -48,6 +49,7 @@ public sealed class UcobP3HeavensfallState
         var hypernova = rng.NextObj(roles);
         var fireball = rng.NextObj(roles);
         var clockwise = rng.NextBool();
+        var laterHypernovas = Enumerable.Range(1, Hypernovas - 1).Select(_ => rng.NextObj(roles)).ToList();
         Formation = overrides.Formation ?? formation;
         NaelBearing = 45f * (overrides.NaelStep ?? naelStep);
         TowerSlotsTaken = overrides.TowerSlots ?? towers;
@@ -55,7 +57,7 @@ public sealed class UcobP3HeavensfallState
         TwistingDiveTarget = divers[1];
         TwisterTargets = twisters;
         MegaflarePuddleTargets = puddles;
-        HypernovaTarget = overrides.HypernovaTarget ?? hypernova;
+        HypernovaTargets = [overrides.HypernovaTarget ?? hypernova, .. laterHypernovas];
         FireballTarget = overrides.FireballTarget ?? fireball;
         BurstsClockwise = overrides.BurstsClockwise ?? clockwise;
     }

@@ -100,7 +100,7 @@ public sealed class M10sDeepVarialAi : IScenarioAi<M10sDeepVarialState>
     private Vector2? AfterTheCutback(PartyRole role)
     {
         var origin = new Vector2(state.CutbackOrigin.X, state.CutbackOrigin.Z);
-        var bait = state.SafeSliceRotation ?? 0f;
+        var bait = state.CutbackBearing ?? 0f;
         var across = origin - new Vector2(MathF.Sin(bait), MathF.Cos(bait)) * AcrossDepth;
         if (Kind(role) != 0 || state.IsFire(role)) return across + StackOffset(role) * 0.5f;
         var deepBlue = new Vector2(DeepBlueLands.X, DeepBlueLands.Z);

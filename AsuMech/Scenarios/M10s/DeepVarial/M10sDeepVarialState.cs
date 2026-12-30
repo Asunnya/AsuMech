@@ -21,8 +21,8 @@ public sealed class M10sDeepVarialState
     // Where Hot Aerial landed, in jump order.
     public List<Vector3> AerialLandings { get; } = [];
     public List<Vector3> InfernoPuddles { get; } = [];
-    // Set once Cutback Blaze aims: the bearing, from Red Hot, of the slice it spares.
-    public float? SafeSliceRotation { get; set; }
+    // Set once Cutback Blaze aims: the bearing of its middle, from Red Hot.
+    public float? CutbackBearing { get; set; }
     public Vector3 CutbackOrigin { get; set; }
 
     public M10sDeepVarialState(Rng rng, M10sDeepVarialStateOverrides? overrides = null, PartyRole? player = null)

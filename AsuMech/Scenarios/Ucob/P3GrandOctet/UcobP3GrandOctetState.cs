@@ -36,8 +36,9 @@ public sealed class UcobP3GrandOctetState
     public PartyRole BahamutTarget { get; }
     public PartyRole TwintaniaTarget { get; }
 
-    // UNVERIFIED: who gets the stacks and the Twisters looks random.
+    // Always a tank, a healer and two DPS.
     public IReadOnlyList<PartyRole> StackTargets { get; }
+    // UNVERIFIED: who gets the Twisters looks random.
     public IReadOnlyList<PartyRole> TwisterTargets { get; }
 
     public UcobP3GrandOctetState(Rng rng, UcobP3GrandOctetStateOverrides? overrides = null)
@@ -58,8 +59,9 @@ public sealed class UcobP3GrandOctetState
 
         var everyone = Enum.GetValues<PartyRole>();
         var stacks = rng.Shuffle(everyone).ToList();
-        if (overrides.StackInclude is { } stack) SwapInto(stacks, stack, StackCount - 1, at => at >= StackCount);
-        StackTargets = (overrides.StackTargets ?? stacks.Take(StackCount)).OrderBy(r => r).ToList();
+        if (overrides.StackInclude is { } stack) SwapInto(stacks, stack, 0, at => at != 0);
+        var stacked = new[] { stacks.First(r => r.IsTank()), stacks.First(r => !r.IsTank() && !r.IsDps()) }.Concat(stacks.Where(r => r.IsDps()).Take(2));
+        StackTargets = (overrides.StackTargets ?? stacked).OrderBy(r => r).ToList();
         var twisters = rng.Shuffle(everyone).Take(TwisterCount);
         TwisterTargets = (overrides.TwisterTargets ?? twisters).OrderBy(r => r).ToList();
     }

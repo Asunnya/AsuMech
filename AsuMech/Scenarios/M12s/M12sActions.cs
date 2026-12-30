@@ -12,6 +12,8 @@ namespace AsuMech.Scenarios.M12s;
 public static class M12sActions
 {
     public const float DoubleSobatHalfAngle = MathF.PI / 2f;
+    // UNVERIFIED: how much each of two tanks needs.
+    private const float SobatSharedMitigation = 0.5f;
     public const float WindPush = 25f;
     public const float HotBloodedSeconds = 5f;
     public const float PortentSeconds = 10f;
@@ -283,18 +285,20 @@ public static class M12sActions
         DeathExplanation = "get behind the boss",
     };
 
+    private static IEnemyActionEffect SobatFirstKick => Damage(TankBuster.MinMit(SobatSharedMitigation), Stack(2, understacked: TankBuster.MinMit(1f)));
+
     public static readonly EnemyAction DoubleSobat = new(ActionId.DoubleSobat)
     {
         Cast = new() { AnimationLock = 0.6f },
     };
 
-    // The marked tank lives through it only on an invuln; anyone else in the half it kicks dies.
+    // The marked tank takes it alone on an invuln or shares it with the other; anyone else in the half it kicks dies.
     public static EnemyAction DoubleSobatBuster(int turns) => new(ActionId.DoubleSobatBuster + (uint)turns)
     {
         Area = new() { CastTypeOverride = CastType.Cone, Size = HalfRoom },
-        Effects = [OnTarget(Damage(TankBuster.MinMit(1f))), OnOthers(Damage(Lethal))],
+        Effects = [SobatFirstKick],
         Timing = new() { DamageDelay = 0.4f },
-        DeathExplanation = "the marked tank takes the kick on an invuln, everyone else behind the boss",
+        DeathExplanation = "the marked tank takes the kick on an invuln or both tanks share it, everyone else behind the boss",
     };
 
     public static readonly EnemyAction DoubleSobatRepeat = new(ActionId.DoubleSobatRepeat)
@@ -738,9 +742,9 @@ public static class M12sActions
     {
         Cast = new() { AnimationLock = 0.6f },
         Area = new() { Size = DoubleSobatHalfAngle, CastTypeOverride = Core.Native.Interfaces.CastType.Cone },
-        Effects = [OnTarget(Damage(TankBuster)), OnOthers(Damage(Lethal))],
+        Effects = [SobatFirstKick],
         Timing = new() { DamageDelay = 0.4f },
-        DeathExplanation = "only the main tank in front of the boss",
+        DeathExplanation = "the marked tank takes the kick on an invuln or both tanks share it, everyone else behind the boss",
     };
 
     public static readonly EnemyAction DoubleSobatSecond = new(ActionId.DoubleSobatSecond)

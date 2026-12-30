@@ -51,6 +51,8 @@ public class UcobP3GrandOctetStateTests
     {
         var state = new UcobP3GrandOctetState(new Rng(seed));
         Assert.That(state.StackTargets, Has.Count.EqualTo(UcobP3GrandOctetState.StackCount).And.Unique);
+        Assert.That(state.StackTargets.Count(r => r.IsTank()), Is.EqualTo(1));
+        Assert.That(state.StackTargets.Count(r => r.IsDps()), Is.EqualTo(2));
         Assert.That(state.TwisterTargets, Has.Count.EqualTo(UcobP3GrandOctetState.TwisterCount).And.Unique);
     }
 
