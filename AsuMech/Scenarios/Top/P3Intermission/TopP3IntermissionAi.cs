@@ -230,4 +230,6 @@ public sealed class TopP3IntermissionAi(TopP3IntermissionAi.Layout layout, bool 
         Spreads: new Exit(12.5f, SouthwardSortStep: 2.5f),
         Stacks: new Exit(11.1f, SouthwardSortStep: -2.5f, RoundsTheMiddle: true),
         Unmarked: new Exit(11.5f, RoundsTheMiddle: true));
+
+    public static readonly Layout Kr = Lpdu with { Name = TopKr.Name, Conga = TopKr.Priority };
 }

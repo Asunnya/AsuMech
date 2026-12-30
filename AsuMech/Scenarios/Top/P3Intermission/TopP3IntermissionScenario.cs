@@ -37,6 +37,7 @@ public sealed class TopP3IntermissionScenario : IMultiplayerReplayable
     public IReadOnlyList<IScenarioAi> AiStrats => [
         new TopP3IntermissionAi(TopP3IntermissionAi.Na, automarkers: true), new TopP3IntermissionAi(TopP3IntermissionAi.Na, automarkers: false),
         new TopP3IntermissionAi(TopP3IntermissionAi.Lpdu, automarkers: true), new TopP3IntermissionAi(TopP3IntermissionAi.Lpdu, automarkers: false),
+        new TopP3IntermissionAi(TopP3IntermissionAi.Kr, automarkers: false),
     ];
 
     private static readonly Placement Centre = new(Vector3.Zero, MathF.PI);
