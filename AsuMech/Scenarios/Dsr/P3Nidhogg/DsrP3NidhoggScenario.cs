@@ -23,7 +23,8 @@ public sealed class DsrP3NidhoggScenario : IMultiplayerReplayable
     public bool SupportsMultiplayer => true;
 
     public IReadOnlyList<IScenarioAi> AiStrats =>
-        [new DsrP3NidhoggAi(DsrP3NidhoggAi.Layout.Naur), new DsrP3NidhoggAi(DsrP3NidhoggAi.Layout.Lpdu), new DsrP3NidhoggAi(DsrP3NidhoggAi.Layout.Oce)];
+        [new DsrP3NidhoggAi(DsrP3NidhoggAi.Layout.Naur), new DsrP3NidhoggAi(DsrP3NidhoggAi.Layout.Lpdu), new DsrP3NidhoggAi(DsrP3NidhoggAi.Layout.Oce),
+         new DsrP3NidhoggAi(DsrP3NidhoggAi.Layout.Kr)];
 
     private readonly DsrP3NidhoggSettingsWindow settingsWindow = new();
     public object SettingsOverrides => settingsWindow.Overrides;

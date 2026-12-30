@@ -11,24 +11,29 @@ namespace AsuMech.Scenarios.Dsr.P3Nidhogg;
 
 public sealed class DsrP3NidhoggAi(DsrP3NidhoggAi.Layout layout = DsrP3NidhoggAi.Layout.Naur) : IScenarioAi<DsrP3NidhoggState>, IDsrStrat
 {
-    public enum Layout { Naur, Lpdu, Oce }
+    public enum Layout { Naur, Lpdu, Oce, Kr }
 
     public string Name => layout switch
     {
         Layout.Naur => "NAUR (PF)",
         Layout.Lpdu => "LPDU (Easthogg)",
+        Layout.Kr => "KR · 09STOP",
         _ => "OCE (Easthogg)",
     };
 
-    public DsrWaymarks Waymarks => layout switch { Layout.Oce => DsrWaymarks.Oce, Layout.Lpdu => DsrWaymarks.Lpdu, _ => DsrWaymarks.Naur };
+    public DsrWaymarks Waymarks => layout switch { Layout.Oce => DsrWaymarks.Oce, Layout.Lpdu => DsrWaymarks.Lpdu, Layout.Kr => DsrWaymarks.Kr, _ => DsrWaymarks.Naur };
 
     private bool ArrowsFaceWest => layout == Layout.Naur;
-    private (PartyRole Anchor, PartyRole Partner)[] FourTowerPairs => layout == Layout.Oce ? OceFourTowerPairs : NaurFourTowerPairs;
+    private (PartyRole Anchor, PartyRole Partner)[] FourTowerPairs => layout is Layout.Oce or Layout.Kr ? OceFourTowerPairs : NaurFourTowerPairs;
 
     private const float FacingWest = -MathF.PI / 2f;
     private const float FacingEast = MathF.PI / 2f;
+    private bool Kr => layout == Layout.Kr;
+    private float[] EvenDiveBearings => Kr ? KrEvenDiveBearings : IntercardinalEvenDiveBearings;
+    private float EvenDiveRadius => Kr ? KrEvenDiveRadius : IntercardinalEvenDiveRadius;
     private const float OddDiveRadius = 6.7f;
-    private const float EvenDiveRadius = 10f;
+    private const float IntercardinalEvenDiveRadius = 10f;
+    private const float KrEvenDiveRadius = 12.2f;
     private const float ThirdsClaimRadius = 10f;
     private const float InsideWheelRadius = 3.5f;
     private const float OutsideWheelRadius = 10f;
@@ -42,7 +47,8 @@ public sealed class DsrP3NidhoggAi(DsrP3NidhoggAi.Layout layout = DsrP3NidhoggAi
     private static readonly Vector2 SouthStack = new(0f, 6f);
     private static readonly Vector2 NorthWestHold = new(-6f, -6f);
     private static readonly float[] OddDiveBearings = [90f, 180f, 270f];
-    private static readonly float[] EvenDiveBearings = [45f, 315f];
+    private static readonly float[] IntercardinalEvenDiveBearings = [45f, 315f];
+    private static readonly float[] KrEvenDiveBearings = [32f, 328f];
     private static readonly (PartyRole Anchor, PartyRole Partner)[] NaurFourTowerPairs =
     [
         (PartyRole.PhysRangedDps, PartyRole.MainTank),
@@ -89,6 +95,11 @@ public sealed class DsrP3NidhoggAi(DsrP3NidhoggAi.Layout layout = DsrP3NidhoggAi
         MoveLive(ai, 59.1f, () => WaitOnTowerBearingsForFirstWheel(1, 3), sprint: true);
         MoveLive(ai, 62.5f, () => SoakDiveTowers(3, 1), sprint: true);
         MoveLive(ai, 65.6f, () => BaitGeirskoguls(3), sprint: true);
+        if (Kr)
+        {
+            PairsWaitAtTheirTowersAndTanksTakeTheirOwnSoulTether(ai);
+            return;
+        }
         ai.Move(67.6f, () => AiMove.Create(EveryoneButMainTankNorthWest()).NaturalOrder(), jitter: 0f, sprint: true);
         ai.Move(72.5f, () => AiMove.Create(PartyOutOfTheComingDrachenlance()).NaturalOrder(), sprint: true);
 
@@ -104,6 +115,111 @@ public sealed class DsrP3NidhoggAi(DsrP3NidhoggAi.Layout layout = DsrP3NidhoggAi
 
     private void MoveLive(AiManager ai, float at, Func<Vector2?[]> spots, bool sprint = false, [System.Runtime.CompilerServices.CallerFilePath] string file = "", [System.Runtime.CompilerServices.CallerLineNumber] int line = 0) =>
         ai.Move(at, () => state.LivePlan.Decide(at, () => AiMove.Create(spots()).NaturalOrder(), sprint), jitter: 0f, sprint: sprint, file: file, line: line);
+
+    private void PairsWaitAtTheirTowersAndTanksTakeTheirOwnSoulTether(AiManager ai)
+    {
+        ai.Move(67.6f, () => AiMove.Create(PairsAtTheirTowersMainTankNorth()).NaturalOrder(), jitter: 0f, sprint: true);
+        ai.Move(72.9f, () => AiMove.Create(PairsAtTheirTowers()).NaturalOrder(), jitter: 0f, sprint: true);
+        ai.Move(74.3f, () => AiMove.Create(NorthWestPairStepsWestOfDrachenlance()).NaturalOrder(), jitter: 0f, sprint: true);
+        ai.Move(77.8f, () => AiMove.Create(SoakFourTowersMainTankInsideOffTankOutside()).NaturalOrder(), jitter: 0f, sprint: true);
+        foreach (var at in new[] { 84.2f, 85.4f })
+            MoveLive(ai, at, () => AnchorsBaitOutsideAndFlexesStepIn(anchorsBeside: false), sprint: true);
+        foreach (var at in new[] { 86.8f, 87.6f, 88.6f, 89.6f })
+            MoveLive(ai, at, () => AnchorsBaitOutsideAndFlexesStepIn(anchorsBeside: true), sprint: true);
+        ai.Move(91.3f, () => AiMove.Create(MainTankNorthPartyEast()).NaturalOrder(), sprint: true);
+    }
+
+    private const float KrWaitAtTowerRadius = 8f;
+    private const float KrAnchorWaitRadius = 11f;
+    private const float KrAnchorOffTheAutoDegrees = 17f;
+    private const float KrBesideDrachenlanceBearing = 256f;
+    private const float KrFlexRadius = 8f;
+    private const float KrAnchorDodgeDegrees = 25f;
+    private const float KrDiverBusterRadius = 7.8f;
+    private static readonly Vector2 KrEastStack = new(8.7f, 0f);
+
+    private Vector2?[] PairsAtTheirTowersMainTankNorth()
+    {
+        var spots = PairsAtTheirTowers();
+        spots[(int)PartyRole.MainTank] = MainTankSpot;
+        return spots;
+    }
+
+    private Vector2?[] PairsAtTheirTowers()
+    {
+        var spots = new Vector2?[8];
+        for (var tower = 0; tower < FourTowerPairs.Length; tower++)
+        {
+            var bearing = DsrP3NidhoggState.TowerBearings[tower];
+            spots[(int)FourTowerPairs[tower].Partner] = Flat(AtBearing(bearing, KrWaitAtTowerRadius));
+            spots[(int)FourTowerPairs[tower].Anchor] = Flat(AtBearing(bearing + TowardsEastOrWest(tower) * KrAnchorOffTheAutoDegrees, KrAnchorWaitRadius));
+        }
+        return spots;
+    }
+
+    private static float TowardsEastOrWest(int tower) => tower is 0 or 2 ? 1f : -1f;
+
+    private Vector2?[] NorthWestPairStepsWestOfDrachenlance()
+    {
+        var spots = new Vector2?[8];
+        spots[(int)PartyRole.MainTank] = Flat(AtBearing(KrBesideDrachenlanceBearing, KrWaitAtTowerRadius));
+        spots[(int)PartyRole.PhysRangedDps] = Flat(AtBearing(KrBesideDrachenlanceBearing, KrAnchorWaitRadius));
+        return spots;
+    }
+
+    private const float KrMainTankTowerRadius = 8.8f;
+    private const float KrOffTankTowerRadius = 13.4f;
+    private const float KrOffTankOffTheAnchorsWayDegrees = 8f;
+
+    private Vector2?[] SoakFourTowersMainTankInsideOffTankOutside()
+    {
+        var spots = SoakFourTowers();
+        foreach (var (role, tower) in FourTowerAssignments())
+            if (role is PartyRole.MainTank or PartyRole.OffTank)
+                spots[(int)role] = role == PartyRole.MainTank
+                    ? Flat(AtBearing(DsrP3NidhoggState.TowerBearings[tower], KrMainTankTowerRadius))
+                    : Flat(AtBearing(DsrP3NidhoggState.TowerBearings[tower] + TowardsEastOrWest(tower) * KrOffTankOffTheAnchorsWayDegrees, KrOffTankTowerRadius));
+        return spots;
+    }
+
+    private Vector2?[] AnchorsBaitOutsideAndFlexesStepIn(bool anchorsBeside)
+    {
+        var spots = new Vector2?[8];
+        for (var tower = 0; tower < FourTowerPairs.Length; tower++)
+        {
+            var bearing = DsrP3NidhoggState.TowerBearings[tower] + (anchorsBeside ? TowardsEastOrWest(tower) * KrAnchorDodgeDegrees : 0f);
+            spots[(int)FourTowerPairs[tower].Anchor] = Flat(AtBearing(bearing, FourTowerBaitRadius));
+        }
+        var diverIsNorth = state.SoulTetherSource(1).Z < 0f;
+        spots[(int)PartyRole.MeleeDpsA] = Flat(AtBearing(270f, KrFlexRadius));
+        spots[(int)PartyRole.MeleeDpsB] = Flat(AtBearing(diverIsNorth ? 180f : 0f, KrFlexRadius));
+        TanksOnTheirSoulTethers(spots);
+        return spots;
+    }
+
+    private void TanksOnTheirSoulTethers(Vector2?[] spots)
+    {
+        var held = new Dictionary<PartyRole, int>();
+        foreach (var tether in SoulTethers())
+            if (tether.B is ISimPartyMember { Role: PartyRole.MainTank or PartyRole.OffTank } tank && SoulTetherIndex(tether) is { } i)
+                held[tank.Role] = i;
+        foreach (var tank in new[] { PartyRole.MainTank, PartyRole.OffTank })
+        {
+            if (held.TryGetValue(tank, out var mine)) spots[(int)tank] = SoulTetherBusterSpot(mine);
+            else if (held.TryGetValue(OtherTank(tank), out var theirs)) spots[(int)tank] = SourceEndOfSoulTether(1 - theirs, spots);
+            else spots[(int)tank] = SourceEndOfSoulTether(tank == PartyRole.MainTank ? 0 : 1, spots);
+        }
+    }
+
+    private Vector2 SoulTetherBusterSpot(int tether) =>
+        tether == 0 ? Vector2.Zero : Vector2.Normalize(Flat(state.SoulTetherSource(1))) * KrDiverBusterRadius;
+
+    private static Vector2?[] MainTankNorthPartyEast()
+    {
+        var spots = Stacked(KrEastStack);
+        spots[(int)PartyRole.MainTank] = MainTankSpot;
+        return spots;
+    }
 
     private bool DrachenlancePointsNorthEast => layout == Layout.Naur;
     private static readonly Vector2 MainTankNorthEastSpot = new(4.6f, -4.6f);
