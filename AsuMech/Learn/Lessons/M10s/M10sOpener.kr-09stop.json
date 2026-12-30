@@ -1,0 +1,201 @@
+{
+  "scenario": "M10sOpenerScenario",
+  "strat": "KR · 09STOP",
+  "sources": [
+    {
+      "label": "09STOP AAC Heavyweight sheet (Korean)",
+      "url": "https://docs.google.com/spreadsheets/d/1iRbFEhAa6TlohwM4mXOJN00Bw-fJy6-PET21VBegYyo"
+    }
+  ],
+  "steps": [
+    {
+      "key": {
+        "cls": "M10sOpenerAi",
+        "time": 0.3,
+        "line": 73
+      },
+      "title": "Hot Impact: tanks share the buster",
+      "cue": "Red Hot walks to the middle",
+      "rule": "The party waits 9m north so that only the tanks are hit.",
+      "roles": {
+        "MainTank": {
+          "rule": "Both tanks stack just south of the centre to share the tankbuster."
+        },
+        "OffTank": {
+          "rule": "Both tanks stack just south of the centre to share the tankbuster."
+        }
+      },
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "M10sOpenerAi",
+        "time": 21.4,
+        "line": 74
+      },
+      "title": "Flame Floater: gather in front of Red Hot",
+      "cue": "Red Hot jumps to a wall",
+      "rule": "Stack 7m from the centre towards Red Hot. Four players will get a number and a tether, in order.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "M10sOpenerAi",
+        "from": 23.07,
+        "to": 29.09,
+        "line": 78
+      },
+      "title": "Flame Floater: bait along his wall",
+      "cue": "A number and a tether on you",
+      "rule": "Facing Red Hot's wall: 1 goes to the left corner, 2 to the middle of that wall, 3 just below 1 and 4 just below 2, about 5m off the wall. The charge kills anyone close to where it starts, so go all the way.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "M10sOpenerAi",
+        "from": 30.27,
+        "to": 39.98,
+        "line": 79
+      },
+      "title": "Back to the group after your charge",
+      "cue": "The charge hits you",
+      "rule": "Return to the group 7m from the centre towards Red Hot, off the strip of fire along his wall.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "M10sOpenerAi",
+        "time": 30.47,
+        "line": 81
+      },
+      "title": "Number 2: slide onto the wall",
+      "cue": "The first charge has gone past",
+      "rule": "Number 2 waits off the first charge's path, then steps to the middle of Red Hot's wall, right against the edge of the fire.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "M10sOpenerAi",
+        "time": 37.82,
+        "line": 82
+      },
+      "title": "Number 3 joins the group",
+      "cue": "You are out of the corner",
+      "rule": "Return to the group 7m from the centre towards Red Hot.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "M10sOpenerAi",
+        "time": 41.38,
+        "line": 83
+      },
+      "title": "Alley-oop Inferno: puddles apart",
+      "cue": "The last charge hits",
+      "rule": "Red Hot moves a little off the middle. Everyone drops their puddle well apart, leaving his other side free for Cutback Blaze.",
+      "roles": {
+        "MainTank": {
+          "rule": "Red Hot moves a little off the middle. Everyone drops their puddle well apart, leaving his other side free for Cutback Blaze. With Red Hot's wall up: you take the lower right, 7m below the middle."
+        },
+        "OffTank": {
+          "rule": "Red Hot moves a little off the middle. Everyone drops their puddle well apart, leaving his other side free for Cutback Blaze. With Red Hot's wall up: right of the middle, 8m towards the wall."
+        },
+        "RegenHealer": {
+          "rule": "Red Hot moves a little off the middle. Everyone drops their puddle well apart, leaving his other side free for Cutback Blaze. With Red Hot's wall up: just left of the middle, 10m towards the wall."
+        },
+        "ShieldHealer": {
+          "rule": "Red Hot moves a little off the middle. Everyone drops their puddle well apart, leaving his other side free for Cutback Blaze. With Red Hot's wall up: halfway to the left wall, 10m up."
+        },
+        "MeleeDpsA": {
+          "rule": "Red Hot moves a little off the middle. Everyone drops their puddle well apart, leaving his other side free for Cutback Blaze. With Red Hot's wall up: 11m to the right, just below the middle."
+        },
+        "MeleeDpsB": {
+          "rule": "Red Hot moves a little off the middle. Everyone drops their puddle well apart, leaving his other side free for Cutback Blaze. With Red Hot's wall up: 11m to the right, 6m up."
+        },
+        "PhysRangedDps": {
+          "rule": "Red Hot moves a little off the middle. Everyone drops their puddle well apart, leaving his other side free for Cutback Blaze. With Red Hot's wall up: by the left wall, 10m up."
+        },
+        "CasterDps": {
+          "rule": "Red Hot moves a little off the middle. Everyone drops their puddle well apart, leaving his other side free for Cutback Blaze. With Red Hot's wall up: by the left wall, level with the middle."
+        }
+      },
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "M10sOpenerAi",
+        "time": 53.2,
+        "line": 84
+      },
+      "title": "Cutback Blaze: bunch up as the bait",
+      "cue": "The spreads drop their puddles",
+      "rule": "Red Hot returns to the middle; the whole party bunches 4m to one side of him. Cutback Blaze aims at the furthest player and burns everything but a narrow slice on his other side, so nobody strays: it hits everyone and kills no one.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "M10sOpenerAi",
+        "time": 63.41,
+        "line": 85
+      },
+      "title": "Cross behind Red Hot",
+      "cue": "Cutback Blaze hits",
+      "rule": "All it hit burns next. Run straight through Red Hot to the narrow clear slice behind him and stack for Pyrotation, then walk straight out along it, one step per stack.",
+      "tolerance": 1.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "M10sOpenerAi",
+        "from": 69.7,
+        "to": 73.729996,
+        "line": 89
+      },
+      "title": "Pyrotation: move after each hit",
+      "cue": "A Pyrotation hit lands",
+      "rule": "Three shared hits on a healer, each leaves a puddle. After each one move together 5 to 6m further in the same direction, off the puddle and out of the fire.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "M10sOpenerAi",
+        "time": 83.16,
+        "line": 93
+      },
+      "title": "Back to the middle",
+      "cue": "Divers' Dare has hit and the fire fades",
+      "rule": "Return to the centre.",
+      "tolerance": 1.5,
+      "skip": false
+    }
+  ],
+  "toolbox": {
+    "planId": "syjvfhacdxz7awet",
+    "roleMap": {
+      "CasterDps": "dps4",
+      "MainTank": "tank1",
+      "OffTank": "tank2",
+      "RegenHealer": "healer1",
+      "ShieldHealer": "healer2",
+      "MeleeDpsB": "dps1",
+      "MeleeDpsA": "dps2",
+      "PhysRangedDps": "dps3"
+    },
+    "steps": {
+      "M10sOpenerAi@69.7-73.73": 2,
+      "M10sOpenerAi@83.16": 3
+    },
+    "exampleSeed": 1,
+    "residual": 2.0101182
+  },
+  "draft": true
+}

@@ -1,0 +1,108 @@
+{
+  "scenario": "M9sDeathmatchScenario",
+  "strat": "KR · 09STOP",
+  "sources": [
+    {
+      "label": "09STOP AAC Heavyweight sheet (Korean)",
+      "url": "https://docs.google.com/spreadsheets/d/1iRbFEhAa6TlohwM4mXOJN00Bw-fJy6-PET21VBegYyo"
+    }
+  ],
+  "steps": [
+    {
+      "key": {
+        "cls": "M9sDeathmatchAi",
+        "time": 0.5,
+        "line": 26
+      },
+      "title": "Wait under the boss",
+      "cue": "Undead Deathmatch is next",
+      "rule": "Stack just south of the centre until the towers appear.",
+      "tolerance": 1.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "M9sDeathmatchAi",
+        "time": 3,
+        "line": 27
+      },
+      "title": "Four in each tower",
+      "cue": "Undead Deathmatch, two large towers appear",
+      "rule": "Each tower needs four players. Group 1 takes the north or the west one, whichever pair appears.",
+      "roles": {
+        "OffTank": {
+          "rule": "Each tower needs four players. Group 2 takes the south or the east one, whichever pair appears."
+        },
+        "ShieldHealer": {
+          "rule": "Each tower needs four players. Group 2 takes the south or the east one, whichever pair appears."
+        },
+        "MeleeDpsB": {
+          "rule": "Each tower needs four players. Group 2 takes the south or the east one, whichever pair appears."
+        },
+        "CasterDps": {
+          "rule": "Each tower needs four players. Group 2 takes the south or the east one, whichever pair appears."
+        }
+      },
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "M9sDeathmatchAi",
+        "from": 12.059999,
+        "to": 40.48,
+        "line": 37
+      },
+      "title": "Follow your bat through the cones",
+      "cue": "Sanguine Scratch, your bat starts to move",
+      "rule": "Your group is leashed to its bat, which runs half a circle around the edge. Follow it 8m out and step into the gap between cones closest to it after every wave. The leash hurts when it stretches past 10m.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "M9sDeathmatchAi",
+        "from": 24.57,
+        "to": 42.879997,
+        "line": 40
+      },
+      "title": "Circle: away; donut: hug",
+      "cue": "Your bat stops and shows its shape",
+      "rule": "If your bat is the circle, move in to 4m from the centre on its side. If it is the donut, stand right on it.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "M9sDeathmatchAi",
+        "time": 46.6,
+        "line": 43
+      },
+      "title": "Brutal Rain: stack in the middle",
+      "cue": "The bats are gone, stack marker on a healer",
+      "rule": "Everyone stacks just south of the centre to share all the hits of Brutal Rain.",
+      "tolerance": 1.5,
+      "skip": false
+    }
+  ],
+  "toolbox": {
+    "planId": "c2L5iJfuYIWXk1v7",
+    "roleMap": {
+      "CasterDps": "dps4",
+      "MainTank": "tank1",
+      "OffTank": "tank2",
+      "RegenHealer": "healer1",
+      "ShieldHealer": "healer2",
+      "MeleeDpsA": "dps1",
+      "MeleeDpsB": "dps2",
+      "PhysRangedDps": "dps3"
+    },
+    "steps": {
+      "M9sDeathmatchAi@0.5": 3,
+      "M9sDeathmatchAi@12.06-40.48": 14
+    },
+    "exampleSeed": 3,
+    "residual": 2.5546393
+  },
+  "draft": true
+}

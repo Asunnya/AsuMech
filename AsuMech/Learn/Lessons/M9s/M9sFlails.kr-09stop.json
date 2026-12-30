@@ -1,0 +1,57 @@
+{
+  "scenario": "M9sFlailsScenario",
+  "strat": "KR · 09STOP",
+  "sources": [
+    {
+      "label": "09STOP AAC Heavyweight sheet (Korean)",
+      "url": "https://docs.google.com/spreadsheets/d/1iRbFEhAa6TlohwM4mXOJN00Bw-fJy6-PET21VBegYyo"
+    }
+  ],
+  "steps": [
+    {
+      "key": {
+        "cls": "M9sFlailsAi",
+        "time": 0.5,
+        "line": 35
+      },
+      "title": "Flails and Doornail, three rounds",
+      "cue": "Sadistic Screech, the arena becomes a corridor",
+      "rule": "Start just south of the centre. Three rounds follow: dodge the saws, stay out of the red circle, then kill the Doornail that appears in it before the next round goes off. Its puddle keeps growing. Tanks and melee break the flails.",
+      "tolerance": 1.5,
+      "skip": false,
+      "roles": {
+        "MainTank": {
+          "rule": "Three rounds follow: each time soak the north tower while dodging the saws, then break the flail it leaves with your melee."
+        },
+        "OffTank": {
+          "rule": "Three rounds follow: each time soak the south tower while dodging the saws, then break the flail it leaves with your melee."
+        },
+        "MeleeDpsA": {
+          "rule": "Three rounds follow: stay on the boss while the towers are up, then break the north flail with the main tank. Healers and ranged handle the Doornail."
+        },
+        "MeleeDpsB": {
+          "rule": "Three rounds follow: stay on the boss while the towers are up, then break the south flail with the off tank. Healers and ranged handle the Doornail."
+        }
+      }
+    }
+  ],
+  "toolbox": {
+    "planId": "c2L5iJfuYIWXk1v7",
+    "roleMap": {
+      "CasterDps": "dps4",
+      "MainTank": "tank1",
+      "OffTank": "tank2",
+      "RegenHealer": "healer1",
+      "ShieldHealer": "healer2",
+      "MeleeDpsA": "dps1",
+      "MeleeDpsB": "dps2",
+      "PhysRangedDps": "dps3"
+    },
+    "steps": {
+      "M9sFlailsAi@0.5": 3
+    },
+    "exampleSeed": 1,
+    "residual": 3.3149736
+  },
+  "draft": true
+}

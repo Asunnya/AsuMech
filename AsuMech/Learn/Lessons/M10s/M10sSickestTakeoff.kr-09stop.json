@@ -1,0 +1,177 @@
+{
+  "scenario": "M10sSickestTakeoffScenario",
+  "strat": "KR · 09STOP",
+  "sources": [
+    {
+      "label": "09STOP AAC Heavyweight sheet (Korean)",
+      "url": "https://docs.google.com/spreadsheets/d/1iRbFEhAa6TlohwM4mXOJN00Bw-fJy6-PET21VBegYyo"
+    }
+  ],
+  "steps": [
+    {
+      "key": {
+        "cls": "M10sSickestTakeoffAi",
+        "time": 0.3,
+        "line": 39
+      },
+      "title": "Wait in the middle",
+      "cue": "Deep Blue appears",
+      "rule": "The party stacks just south of the centre, behind Deep Blue.",
+      "roles": {
+        "MainTank": {
+          "rule": "Stand just north of the centre and hold Deep Blue."
+        }
+      },
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "M10sSickestTakeoffAi",
+        "time": 18.52,
+        "line": 40
+      },
+      "title": "Sickest Take-off: groups in the free lanes",
+      "cue": "The wave shows a wall, then the orbs on Deep Blue",
+      "rule": "Deep Blue surfs down one of three lanes, so each group takes a free one, on the wave's side of the arena. Two orbs: one stack per group. Eight orbs: tank, melee, healer, ranged from the wave outward, on alternate sides of the lane.",
+      "tolerance": 2.5,
+      "skip": false,
+      "roles": {
+        "MainTank": {
+          "rule": "Your group takes the free lane further left as you face the wave. Two orbs: stack 7m from the centre towards the wave. Eight orbs: nearest the wave, on the left of your lane as you face it."
+        },
+        "OffTank": {
+          "rule": "Your group takes the free lane further right as you face the wave. Two orbs: stack 7m from the centre towards the wave. Eight orbs: nearest the wave, on the left of your lane as you face it."
+        },
+        "RegenHealer": {
+          "rule": "Your group takes the free lane further left as you face the wave. Two orbs: stack 7m from the centre towards the wave. Eight orbs: third from the wave, on the left of your lane as you face it."
+        },
+        "ShieldHealer": {
+          "rule": "Your group takes the free lane further right as you face the wave. Two orbs: stack 7m from the centre towards the wave. Eight orbs: third from the wave, on the left of your lane as you face it."
+        },
+        "MeleeDpsA": {
+          "rule": "Your group takes the free lane further left as you face the wave. Two orbs: stack 7m from the centre towards the wave. Eight orbs: second from the wave, on the right of your lane as you face it."
+        },
+        "MeleeDpsB": {
+          "rule": "Your group takes the free lane further right as you face the wave. Two orbs: stack 7m from the centre towards the wave. Eight orbs: second from the wave, on the right of your lane as you face it."
+        },
+        "PhysRangedDps": {
+          "rule": "Your group takes the free lane further left as you face the wave. Two orbs: stack 7m from the centre towards the wave. Eight orbs: furthest from the wave, on the right of your lane as you face it."
+        },
+        "CasterDps": {
+          "rule": "Your group takes the free lane further right as you face the wave. Two orbs: stack 7m from the centre towards the wave. Eight orbs: furthest from the wave, on the right of your lane as you face it."
+        }
+      }
+    },
+    {
+      "key": {
+        "cls": "M10sSickestTakeoffAi",
+        "time": 32.27,
+        "line": 41
+      },
+      "title": "Hold your spot after the push",
+      "cue": "The wave carries you 10m",
+      "rule": "Keep the same lane and the same stack or spread where the wave leaves you. The orbs go off right after.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "M10sSickestTakeoffAi",
+        "time": 34.16,
+        "line": 42
+      },
+      "title": "Alley-oop: protean clock",
+      "rule": "Clock spots 4m from Deep Blue, counted from where it faces, which changes from pull to pull: main tank in front, off tank behind, healers on its flanks, ranged on the front corners, melee on the back corners.",
+      "roles": {
+        "MainTank": {
+          "rule": "Look at where Deep Blue faces. Your spot is in front of it."
+        },
+        "OffTank": {
+          "rule": "Look at where Deep Blue faces. Your spot is right behind it."
+        },
+        "RegenHealer": {
+          "rule": "Look at where Deep Blue faces. Your spot is its left flank."
+        },
+        "ShieldHealer": {
+          "rule": "Look at where Deep Blue faces. Your spot is its right flank."
+        },
+        "MeleeDpsA": {
+          "rule": "Look at where Deep Blue faces. Your spot is its back left corner."
+        },
+        "MeleeDpsB": {
+          "rule": "Look at where Deep Blue faces. Your spot is its back right corner."
+        },
+        "PhysRangedDps": {
+          "rule": "Look at where Deep Blue faces. Your spot is its front left corner."
+        },
+        "CasterDps": {
+          "rule": "Look at where Deep Blue faces. Your spot is its front right corner."
+        }
+      },
+      "tolerance": 2,
+      "skip": false,
+      "cue": "Deep Blue lands back in the middle: see where it faces"
+    },
+    {
+      "key": {
+        "cls": "M10sSickestTakeoffAi",
+        "time": 42.12,
+        "line": 43
+      },
+      "title": "Alley-oop Double-dip: step clockwise",
+      "cue": "Double-dip only, the first cones hit",
+      "rule": "Double-dip fires the same cones again: everyone takes one small step clockwise into the gap. On Reverse Alley-oop the second cones hit the gaps, so do not move.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "M10sSickestTakeoffAi",
+        "time": 44.95,
+        "line": 44
+      },
+      "title": "Deep Impact: off tank far behind",
+      "rule": "The buster goes to the furthest player and knocks back. The party stacks close in front of Deep Blue.",
+      "roles": {
+        "OffTank": {
+          "rule": "Stand well behind Deep Blue to be the furthest player. The buster hits you alone and knocks you back a little."
+        }
+      },
+      "tolerance": 2,
+      "skip": false,
+      "cue": "The second cones hit"
+    },
+    {
+      "key": {
+        "cls": "M10sSickestTakeoffAi",
+        "time": 54.65,
+        "line": 45
+      },
+      "title": "Back to the middle",
+      "cue": "Deep Impact has hit, Divers' Dare is cast",
+      "rule": "Stack in the centre for the raidwide.",
+      "tolerance": 1.5,
+      "skip": false
+    }
+  ],
+  "toolbox": {
+    "planId": "syjvfhacdxz7awet",
+    "roleMap": {
+      "PhysRangedDps": "dps4",
+      "OffTank": "tank1",
+      "MainTank": "tank2",
+      "RegenHealer": "healer1",
+      "ShieldHealer": "healer2",
+      "CasterDps": "dps1",
+      "MeleeDpsA": "dps2",
+      "MeleeDpsB": "dps3"
+    },
+    "steps": {
+      "M10sSickestTakeoffAi@54.65": 3
+    },
+    "exampleSeed": 1,
+    "residual": 1.7694975
+  },
+  "draft": true
+}

@@ -1,0 +1,157 @@
+{
+  "scenario": "M9sAetherlettingScenario",
+  "strat": "KR · 09STOP",
+  "sources": [
+    {
+      "label": "09STOP AAC Heavyweight sheet (Korean)",
+      "url": "https://docs.google.com/spreadsheets/d/1iRbFEhAa6TlohwM4mXOJN00Bw-fJy6-PET21VBegYyo"
+    }
+  ],
+  "steps": [
+    {
+      "key": {
+        "cls": "M9sAetherlettingAi",
+        "time": 0.5,
+        "line": 29
+      },
+      "title": "Wait under the boss",
+      "cue": "Crowd Kill and Finale Fatale come first",
+      "rule": "Stack just south of the centre and heal through both raidwides. Finale Fatale then shrinks the arena to a circle.",
+      "tolerance": 1.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "M9sAetherlettingAi",
+        "time": 32.6,
+        "line": 30
+      },
+      "title": "Dodge the pulses near your mark",
+      "cue": "Pulping Pulse puddles appear",
+      "rule": "Aetherletting spots are fixed: everyone has a waymark at the edge. Go there now, or to the closest clear ground if a puddle covers it.",
+      "roles": {
+        "MainTank": {
+          "rule": "Aetherletting spots are fixed: yours is waymark A, north. Go there now, or to the closest clear ground if a puddle covers it."
+        },
+        "OffTank": {
+          "rule": "Aetherletting spots are fixed: yours is waymark C, south. Go there now, or to the closest clear ground if a puddle covers it."
+        },
+        "RegenHealer": {
+          "rule": "Aetherletting spots are fixed: yours is waymark D, west. Go there now, or to the closest clear ground if a puddle covers it."
+        },
+        "ShieldHealer": {
+          "rule": "Aetherletting spots are fixed: yours is waymark B, east. Go there now, or to the closest clear ground if a puddle covers it."
+        },
+        "MeleeDpsA": {
+          "rule": "Aetherletting spots are fixed: yours is waymark 4, south-west side. Go there now, or to the closest clear ground if a puddle covers it."
+        },
+        "MeleeDpsB": {
+          "rule": "Aetherletting spots are fixed: yours is waymark 3, east side. Go there now, or to the closest clear ground if a puddle covers it."
+        },
+        "PhysRangedDps": {
+          "rule": "Aetherletting spots are fixed: yours is waymark 1, west side. Go there now, or to the closest clear ground if a puddle covers it."
+        },
+        "CasterDps": {
+          "rule": "Aetherletting spots are fixed: yours is waymark 2, north side. Go there now, or to the closest clear ground if a puddle covers it."
+        }
+      },
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "M9sAetherlettingAi",
+        "time": 36.6,
+        "line": 31
+      },
+      "title": "Aetherletting: edge, on your mark",
+      "cue": "The puddles go off, Aetherletting starts",
+      "rule": "Stand at the edge on your spot, on the line between two cone sectors, one step towards the one that fires later. The waymarks sit on those lines, one each. Your marked puddle also drops there.",
+      "roles": {
+        "MainTank": {
+          "rule": "Stand at the edge on your spot, on the line between two cone sectors, one step towards the one that fires later. Yours is waymark A, north. Your marked puddle also drops there."
+        },
+        "OffTank": {
+          "rule": "Stand at the edge on your spot, on the line between two cone sectors, one step towards the one that fires later. Yours is waymark C, south. Your marked puddle also drops there."
+        },
+        "RegenHealer": {
+          "rule": "Stand at the edge on your spot, on the line between two cone sectors, one step towards the one that fires later. Yours is waymark D, west. Your marked puddle also drops there."
+        },
+        "ShieldHealer": {
+          "rule": "Stand at the edge on your spot, on the line between two cone sectors, one step towards the one that fires later. Yours is waymark B, east. Your marked puddle also drops there."
+        },
+        "MeleeDpsA": {
+          "rule": "Stand at the edge on your spot, on the line between two cone sectors, one step towards the one that fires later. Yours is waymark 4, south-west side. Your marked puddle also drops there."
+        },
+        "MeleeDpsB": {
+          "rule": "Stand at the edge on your spot, on the line between two cone sectors, one step towards the one that fires later. Yours is waymark 3, east side. Your marked puddle also drops there."
+        },
+        "PhysRangedDps": {
+          "rule": "Stand at the edge on your spot, on the line between two cone sectors, one step towards the one that fires later. Yours is waymark 1, west side. Your marked puddle also drops there."
+        },
+        "CasterDps": {
+          "rule": "Stand at the edge on your spot, on the line between two cone sectors, one step towards the one that fires later. Yours is waymark 2, north side. Your marked puddle also drops there."
+        }
+      },
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "M9sAetherlettingAi",
+        "from": 50.78,
+        "to": 54.78,
+        "line": 38
+      },
+      "title": "Step into the fired sector",
+      "cue": "A cone next to you lands",
+      "rule": "The first of the two sectors beside you has just fired. Step over the line into it before the other one goes off. Stay at the edge until your marker has dropped its puddle.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "M9sAetherlettingAi",
+        "from": 56.8,
+        "to": 58.78,
+        "line": 41
+      },
+      "title": "Back to the middle, dodge crosses",
+      "cue": "The last cones land and your puddle is down",
+      "rule": "Run to the centre. Each puddle becomes a + or X across the arena; with every puddle at the edge the middle stays clear. Take small steps out of any arm that touches it.",
+      "tolerance": 1.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "M9sAetherlettingAi",
+        "from": 57.3,
+        "to": 59.3,
+        "line": 44
+      },
+      "title": "After Aetherletting hits you",
+      "tolerance": 1.5,
+      "skip": true
+    }
+  ],
+  "toolbox": {
+    "planId": "c2L5iJfuYIWXk1v7",
+    "roleMap": {
+      "CasterDps": "dps4",
+      "MainTank": "tank1",
+      "OffTank": "tank2",
+      "RegenHealer": "healer1",
+      "ShieldHealer": "healer2",
+      "MeleeDpsA": "dps1",
+      "MeleeDpsB": "dps2",
+      "PhysRangedDps": "dps3"
+    },
+    "steps": {
+      "M9sAetherlettingAi@0.5": 3,
+      "M9sAetherlettingAi@56.8-58.78": 6
+    },
+    "exampleSeed": 1,
+    "residual": 1.9118433
+  },
+  "draft": true
+}

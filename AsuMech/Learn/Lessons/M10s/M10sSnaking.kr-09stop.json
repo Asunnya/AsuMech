@@ -1,0 +1,201 @@
+{
+  "scenario": "M10sSnakingScenario",
+  "strat": "KR · 09STOP",
+  "sources": [
+    {
+      "label": "09STOP AAC Heavyweight sheet (Korean)",
+      "url": "https://docs.google.com/spreadsheets/d/1iRbFEhAa6TlohwM4mXOJN00Bw-fJy6-PET21VBegYyo"
+    }
+  ],
+  "steps": [
+    {
+      "key": {
+        "cls": "M10sSnakingAi",
+        "time": 0.3,
+        "line": 44
+      },
+      "title": "Fire/Watersnaking: groups on each side",
+      "cue": "Firesnaking and Watersnaking are next",
+      "rule": "One brother picks the four closest players, the other the rest. Group 1 stacks 8m west and group 2 8m east, so each group gets one colour. Nobody stands between the brothers.",
+      "roles": {
+        "MainTank": {
+          "rule": "Stack 8m west with group 1, behind Deep Blue. The whole group then gets the same colour."
+        },
+        "OffTank": {
+          "rule": "Stack 8m east with group 2, behind Red Hot. The whole group then gets the same colour."
+        },
+        "RegenHealer": {
+          "rule": "Stack 8m west with group 1, behind Deep Blue. The whole group then gets the same colour."
+        },
+        "ShieldHealer": {
+          "rule": "Stack 8m east with group 2, behind Red Hot. The whole group then gets the same colour."
+        },
+        "MeleeDpsA": {
+          "rule": "Stack 8m west with group 1, behind Deep Blue. The whole group then gets the same colour."
+        },
+        "MeleeDpsB": {
+          "rule": "Stack 8m east with group 2, behind Red Hot. The whole group then gets the same colour."
+        },
+        "PhysRangedDps": {
+          "rule": "Stack 8m west with group 1, behind Deep Blue. The whole group then gets the same colour."
+        },
+        "CasterDps": {
+          "rule": "Stack 8m east with group 2, behind Red Hot. The whole group then gets the same colour."
+        }
+      },
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "M10sSnakingAi",
+        "time": 13.85,
+        "line": 45
+      },
+      "title": "Fire boxes the east wall, water waits west",
+      "cue": "A snake appears on you, fire or water",
+      "rule": "Fire: place your puddles in a tight box at the east wall. Water: wait 11m west of the centre.",
+      "roles": {
+        "MainTank": {
+          "rule": "Fire: make a tight box at the east wall, you take the inner spot, south. Water: wait 11m west of the centre."
+        },
+        "OffTank": {
+          "rule": "Fire: make a tight box at the east wall, you take the inner spot, south. Water: wait 11m west of the centre."
+        },
+        "RegenHealer": {
+          "rule": "Fire: make a tight box at the east wall, you take the wall spot, south. Water: wait 11m west of the centre."
+        },
+        "ShieldHealer": {
+          "rule": "Fire: make a tight box at the east wall, you take the wall spot, south. Water: wait 11m west of the centre."
+        },
+        "MeleeDpsA": {
+          "rule": "Fire: make a tight box at the east wall, you take the inner spot, north. Water: wait 11m west of the centre."
+        },
+        "MeleeDpsB": {
+          "rule": "Fire: make a tight box at the east wall, you take the inner spot, north. Water: wait 11m west of the centre."
+        },
+        "PhysRangedDps": {
+          "rule": "Fire: make a tight box at the east wall, you take the wall spot, north. Water: wait 11m west of the centre."
+        },
+        "CasterDps": {
+          "rule": "Fire: make a tight box at the east wall, you take the wall spot, north. Water: wait 11m west of the centre."
+        }
+      },
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "M10sSnakingAi",
+        "time": 18.6,
+        "line": 46
+      },
+      "title": "Water: proteans around Deep Blue",
+      "cue": "Deep Blue dashes to a corner of the west wall",
+      "rule": "Water players stand 4.5m around Deep Blue, one cone each: tank and melee on the narrow side towards the corner, healer and ranged on the wide side, the DPS against the wall. Fire players hold the box.",
+      "roles": {
+        "MainTank": {
+          "rule": "Water: 4.5m around Deep Blue, on the corner side, further into the arena. Fire: hold the box."
+        },
+        "OffTank": {
+          "rule": "Water: 4.5m around Deep Blue, on the corner side, further into the arena. Fire: hold the box."
+        },
+        "RegenHealer": {
+          "rule": "Water: 4.5m around Deep Blue, on the wide side, further into the arena. Fire: hold the box."
+        },
+        "ShieldHealer": {
+          "rule": "Water: 4.5m around Deep Blue, on the wide side, further into the arena. Fire: hold the box."
+        },
+        "MeleeDpsA": {
+          "rule": "Water: 4.5m around Deep Blue, on the corner side, right by the wall. Fire: hold the box."
+        },
+        "MeleeDpsB": {
+          "rule": "Water: 4.5m around Deep Blue, on the corner side, right by the wall. Fire: hold the box."
+        },
+        "PhysRangedDps": {
+          "rule": "Water: 4.5m around Deep Blue, on the wide side, right by the wall. Fire: hold the box."
+        },
+        "CasterDps": {
+          "rule": "Water: 4.5m around Deep Blue, on the wide side, right by the wall. Fire: hold the box."
+        }
+      },
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "M10sSnakingAi",
+        "time": 26.16,
+        "line": 60
+      },
+      "title": "Fire: gather in the middle",
+      "cue": "The puddles drop",
+      "rule": "Fire players walk straight to the middle and gather on the half Deep Blue is on, 4.5m off the middle line.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "M10sSnakingAi",
+        "time": 26.64,
+        "line": 61
+      },
+      "title": "Water: into the gap east of Deep Blue",
+      "cue": "The first cones hit",
+      "rule": "Whichever cast it was, the water group meets in the gap 7m east of Deep Blue: the second cones miss it both ways.",
+      "tolerance": 1.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "M10sSnakingAi",
+        "time": 29.38,
+        "line": 62
+      },
+      "title": "Hot Impact: the fire tank alone",
+      "cue": "The second cones hit",
+      "rule": "Everyone but the fire tank stacks on Deep Blue's half, just west of the centre line, 4.5m off the middle.",
+      "roles": {
+        "MainTank": {
+          "rule": "Fire: stand alone 8m east of the centre and take the buster on your invulnerability. Water: stack with the party."
+        },
+        "OffTank": {
+          "rule": "Fire: stand alone 8m east of the centre and take the buster on your invulnerability. Water: stack with the party."
+        }
+      },
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "M10sSnakingAi",
+        "time": 38.12,
+        "line": 64
+      },
+      "title": "Back to the middle",
+      "cue": "Hot Impact has hit",
+      "rule": "Stack in the centre.",
+      "tolerance": 1.5,
+      "skip": false
+    }
+  ],
+  "toolbox": {
+    "planId": "syjvfhacdxz7awet",
+    "roleMap": {
+      "CasterDps": "dps4",
+      "OffTank": "tank1",
+      "MainTank": "tank2",
+      "ShieldHealer": "healer1",
+      "RegenHealer": "healer2",
+      "MeleeDpsB": "dps1",
+      "PhysRangedDps": "dps2",
+      "MeleeDpsA": "dps3"
+    },
+    "steps": {
+      "M10sSnakingAi@38.12": 3
+    },
+    "exampleSeed": 1,
+    "residual": 1.7626154
+  },
+  "draft": true
+}

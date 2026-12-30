@@ -1,0 +1,209 @@
+{
+  "scenario": "M9sHellInACellScenario",
+  "strat": "KR · 09STOP",
+  "sources": [
+    {
+      "label": "09STOP AAC Heavyweight sheet (Korean)",
+      "url": "https://docs.google.com/spreadsheets/d/1iRbFEhAa6TlohwM4mXOJN00Bw-fJy6-PET21VBegYyo"
+    }
+  ],
+  "steps": [
+    {
+      "key": {
+        "cls": "M9sHellInACellAi",
+        "time": 0.5,
+        "line": 22
+      },
+      "title": "Wait under the boss",
+      "cue": "Finale Fatale starts",
+      "rule": "Stack just south of the centre. Finale Fatale hits everyone and shrinks the arena to a circle.",
+      "tolerance": 1.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "M9sHellInACellAi",
+        "time": 9.8,
+        "line": 23
+      },
+      "title": "Dodge the pulses",
+      "cue": "Pulping Pulse puddles appear",
+      "rule": "Stack on the clear ground closest to the group, just south of the centre.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "M9sHellInACellAi",
+        "time": 15,
+        "line": 25
+      },
+      "title": "Cells 1: group 1 soaks",
+      "cue": "Hell in a Cell, four towers appear",
+      "rule": "Four towers, one player each, clockwise from north in the order tank, healer, melee, ranged. The other group stays under the boss for Ultrasonic.",
+      "roles": {
+        "MainTank": {
+          "rule": "Your group soaks: take the tower at north, the first one, then kill the add in your cell."
+        },
+        "OffTank": {
+          "rule": "Your group baits Ultrasonic under the boss: stand 6m out in the wide gap, where two tower-free spots sit side by side. This does not change between Spread and Amp."
+        },
+        "RegenHealer": {
+          "rule": "Your group soaks: take the second tower clockwise from north, then kill the add in your cell."
+        },
+        "ShieldHealer": {
+          "rule": "Your group baits Ultrasonic under the boss. Spread: stand 6m out on the first tower-free spot clockwise of the tank's wide gap. Amp: stack on the tank."
+        },
+        "MeleeDpsA": {
+          "rule": "Your group soaks: take the third tower clockwise from north, then kill the add in your cell."
+        },
+        "MeleeDpsB": {
+          "rule": "Your group baits Ultrasonic under the boss. Spread: both DPS stand together 6m out, on the first tower-free spot counter-clockwise of the tank's wide gap. Amp: stack on the tank."
+        },
+        "PhysRangedDps": {
+          "rule": "Your group soaks: take the fourth tower clockwise from north, then kill the add in your cell."
+        },
+        "CasterDps": {
+          "rule": "Your group baits Ultrasonic under the boss. Spread: both DPS stand together 6m out, on the first tower-free spot counter-clockwise of the tank's wide gap. Amp: stack on the tank."
+        }
+      },
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "M9sHellInACellAi",
+        "time": 27.8,
+        "line": 26
+      },
+      "title": "Second Ultrasonic: the other shape",
+      "cue": "The first Ultrasonic lands",
+      "rule": "Soakers stay in their cells and kill their adds.",
+      "roles": {
+        "OffTank": {
+          "rule": "The shape is now the other one, Spread or Amp. Stay in the wide gap."
+        },
+        "ShieldHealer": {
+          "rule": "The shape is now the other one. Spread: go to the tower-free spot clockwise of the tank. Amp: stack on the tank."
+        },
+        "MeleeDpsB": {
+          "rule": "The shape is now the other one. Spread: both DPS go to the tower-free spot counter-clockwise of the tank. Amp: stack on the tank."
+        },
+        "CasterDps": {
+          "rule": "The shape is now the other one. Spread: both DPS go to the tower-free spot counter-clockwise of the tank. Amp: stack on the tank."
+        }
+      },
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "M9sHellInACellAi",
+        "time": 37.4,
+        "line": 28
+      },
+      "title": "Cells 2: group 2 soaks",
+      "cue": "Hell in a Cell again, towers on the other four spots",
+      "rule": "Four towers, one player each, clockwise from north in the order tank, healer, melee, ranged. The other group stays under the boss for Ultrasonic.",
+      "roles": {
+        "MainTank": {
+          "rule": "Your group baits Ultrasonic under the boss: stand 6m out in the wide gap, where two tower-free spots sit side by side. This does not change between Spread and Amp."
+        },
+        "OffTank": {
+          "rule": "Your group soaks: take the first tower clockwise from north, then kill the add in your cell."
+        },
+        "RegenHealer": {
+          "rule": "Your group baits Ultrasonic under the boss. Spread: stand 6m out on the first tower-free spot clockwise of the tank's wide gap. Amp: stack on the tank."
+        },
+        "ShieldHealer": {
+          "rule": "Your group soaks: take the second tower clockwise from north, then kill the add in your cell."
+        },
+        "MeleeDpsA": {
+          "rule": "Your group baits Ultrasonic under the boss. Spread: both DPS stand together 6m out, on the first tower-free spot counter-clockwise of the tank's wide gap. Amp: stack on the tank."
+        },
+        "MeleeDpsB": {
+          "rule": "Your group soaks: take the third tower clockwise from north, then kill the add in your cell."
+        },
+        "PhysRangedDps": {
+          "rule": "Your group baits Ultrasonic under the boss. Spread: both DPS stand together 6m out, on the first tower-free spot counter-clockwise of the tank's wide gap. Amp: stack on the tank."
+        },
+        "CasterDps": {
+          "rule": "Your group soaks: take the fourth tower clockwise from north, then kill the add in your cell."
+        }
+      },
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "M9sHellInACellAi",
+        "time": 50.2,
+        "line": 29
+      },
+      "title": "Second Ultrasonic: the other shape",
+      "cue": "The first Ultrasonic lands",
+      "rule": "Soakers stay in their cells and kill their adds.",
+      "roles": {
+        "MainTank": {
+          "rule": "The shape is now the other one, Spread or Amp. Stay in the wide gap."
+        },
+        "RegenHealer": {
+          "rule": "The shape is now the other one. Spread: go to the tower-free spot clockwise of the tank. Amp: stack on the tank."
+        },
+        "MeleeDpsA": {
+          "rule": "The shape is now the other one. Spread: both DPS go to the tower-free spot counter-clockwise of the tank. Amp: stack on the tank."
+        },
+        "PhysRangedDps": {
+          "rule": "The shape is now the other one. Spread: both DPS go to the tower-free spot counter-clockwise of the tank. Amp: stack on the tank."
+        }
+      },
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "M9sHellInACellAi",
+        "time": 58.5,
+        "line": 31
+      },
+      "title": "Dodge the pulses",
+      "cue": "Pulping Pulse puddles appear",
+      "rule": "Stack on the clear ground closest to the group, just south of the centre.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "M9sHellInACellAi",
+        "time": 62.5,
+        "line": 32
+      },
+      "title": "Dodge the second set of pulses",
+      "cue": "New Pulping Pulse puddles appear",
+      "rule": "Move together again to the closest clear ground near the group.",
+      "tolerance": 2.5,
+      "skip": false
+    }
+  ],
+  "toolbox": {
+    "planId": "c2L5iJfuYIWXk1v7",
+    "roleMap": {
+      "CasterDps": "dps4",
+      "MainTank": "tank1",
+      "OffTank": "tank2",
+      "RegenHealer": "healer1",
+      "ShieldHealer": "healer2",
+      "MeleeDpsA": "dps1",
+      "MeleeDpsB": "dps2",
+      "PhysRangedDps": "dps3"
+    },
+    "steps": {
+      "M9sHellInACellAi@0.5": 3,
+      "M9sHellInACellAi@27.8": 10,
+      "M9sHellInACellAi@50.2": 14
+    },
+    "exampleSeed": 1,
+    "residual": 3.3719661
+  },
+  "draft": true
+}
