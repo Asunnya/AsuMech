@@ -36,10 +36,11 @@ namespace AsuMech.Scenarios.Umad.P5Exaflares;
 // OPENING. Before wave 0's dodge (t~2.0) the doppels fan out from their tight spawn ring into the melee
 // annulus (FanOut): each pushes out along its own ring angle to a random melee radius, so they enter the
 // fight already spread and each solves its first lane from a distinct spot instead of the shared huddle.
-public sealed class UmadP5ExaflaresAi(string name = "Spread", string group = "NA", bool fixedSpread = false) : IScenarioAi<UmadP5ExaflaresState>
+public sealed class UmadP5ExaflaresAi(string name = "Spread", string group = "NA", bool fixedSpread = false, bool kr = false) : IScenarioAi<UmadP5ExaflaresState>
 {
     public static UmadP5ExaflaresAi Lpdu => new("EU · LPDU", "EU");
     public static UmadP5ExaflaresAi Yan => new("Yan", "JP", fixedSpread: true);
+    public static UmadP5ExaflaresAi Kr => new("KR · 09STOP", "KR", fixedSpread: true, kr: true);
 
     public string Name => name;
     public string Group => group;
@@ -115,15 +116,28 @@ public sealed class UmadP5ExaflaresAi(string name = "Spread", string group = "NA
         state.SpreadTick = RelaxStep;
     }
 
-    private static readonly Vector2?[] FixedSpots =
+    private static readonly Vector2?[] YanSpots =
     [
         new(4f, -12.5f), new(11.3f, 6.2f), new(-17.6f, -3.7f), new(-13.5f, -12.2f),
         new(-5.3f, 0.9f), new(6.2f, -1.2f), new(-9.6f, 14.4f), new(4.4f, 15.8f),
     ];
 
-    private static IAiMove SpreadMeleeInsideRangedOutside() => AiMove.Create(FixedSpots).NaturalOrder();
+    private static readonly Vector2?[] KrSpots =
+    [
+        new(0f, -9.2f), new(0f, 0f), new(-3.3f, 8.6f), new(-10.5f, 14.4f),
+        new(-10.3f, 0f), new(10.2f, 0f), new(8f, -15f), new(16.3f, -6.2f),
+    ];
 
-    private static float CritOfOwnSpreadSpot(int slot, bool leftWave)
+    private const int KrRangedLeaveTheMiddleOnWave = 4;
+
+    private Vector2?[] FixedSpots => kr ? KrSpots : YanSpots;
+
+    private IAiMove SpreadMeleeInsideRangedOutside() => AiMove.Create(FixedSpots).NaturalOrder();
+
+    private bool DodgesTowardOwnSpot(int wave, bool inner)
+        => fixedSpread && (!kr || !inner && wave >= KrRangedLeaveTheMiddleOnWave);
+
+    private float CritOfOwnSpreadSpot(int slot, bool leftWave)
         => ToCritPerp(new Vector3(FixedSpots[slot]!.Value.X, 0f, FixedSpots[slot]!.Value.Y), leftWave).crit;
 
     // Schedule wave n's dodge. The whole group is placed at fire-time (PlaceWave), departing so each
@@ -163,7 +177,7 @@ public sealed class UmadP5ExaflaresAi(string name = "Spread", string group = "NA
 
             bool inner = IsInnerRole((PartyRole)slot);
             var (crit, perp) = ToCritPerp(bot.Position, leftWave);
-            float want = (fixedSpread ? CritOfOwnSpreadSpot(slot, leftWave) : inner ? 0f : crit) + Jitter();            // melee hug the boss; others hold their spot
+            float want = (DodgesTowardOwnSpot(n, inner) ? CritOfOwnSpreadSpot(slot, leftWave) : inner ? 0f : crit) + Jitter();            // melee hug the boss; others hold their spot
             picks.Add(new Pick(bot, PlaceInLanes(lanes, want), perp, inner));
         }
 

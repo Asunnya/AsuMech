@@ -22,6 +22,7 @@ public sealed class UmadP5CelestriadAi(string name = "Standard", string group = 
 {
     public static UmadP5CelestriadAi Lpdu => new("EU · LPDU", "EU");
     public static UmadP5CelestriadAi Yan => new("Yan", "JP");
+    public static UmadP5CelestriadAi Kr => new("KR · 09STOP", "KR");
 
     public string Name => name;
     public string Group => group;

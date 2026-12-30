@@ -41,6 +41,7 @@ public sealed class UmadP4KefkaSaysAi(UmadP4KefkaSaysAi.GazeLayout gazeLayout, s
 
     public static UmadP4KefkaSaysAi Lpdu => new(GazeLayout.SupportsNorthDpsSouth, "EU · LPDU", "EU");
     public static UmadP4KefkaSaysAi Yan => new(GazeLayout.SupportsNorthDpsSouth, "Yan", "JP", halvesFromNeoExdeath: true);
+    public static UmadP4KefkaSaysAi Kr => new(GazeLayout.SupportsNorthDpsSouth, "KR · 09STOP", "KR");
 
     public string Name => name ?? gazeLayout switch
     {

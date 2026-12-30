@@ -14,6 +14,7 @@ public sealed class UmadP5FloodAi(string name = "Rotate", string group = "NA") :
 {
     public static UmadP5FloodAi Lpdu => new("EU · LPDU", "EU");
     public static UmadP5FloodAi Yan => new("Yan", "JP");
+    public static UmadP5FloodAi Kr => new("KR · 09STOP", "KR");
 
     public string Name => name;
     public string Group => group;

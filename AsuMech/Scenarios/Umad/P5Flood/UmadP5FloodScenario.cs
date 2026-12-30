@@ -26,7 +26,7 @@ public sealed class UmadP5FloodScenario : IMultiplayerReplayable
     public float BgmSecondsAtStart => 38.83f;
     public bool SupportsSolo => true;
     public bool SupportsMultiplayer => true;
-    public IReadOnlyList<IScenarioAi> AiStrats => [new UmadP5FloodAi(), UmadP5FloodAi.Lpdu, UmadP5FloodAi.Yan];
+    public IReadOnlyList<IScenarioAi> AiStrats => [new UmadP5FloodAi(), UmadP5FloodAi.Lpdu, UmadP5FloodAi.Yan, UmadP5FloodAi.Kr];
 
     private const byte Level = 100;
 
