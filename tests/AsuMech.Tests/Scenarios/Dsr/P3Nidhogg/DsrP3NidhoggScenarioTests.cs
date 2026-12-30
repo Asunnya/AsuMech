@@ -64,6 +64,45 @@ public class DsrP3NidhoggScenarioTests
             .TeleportAt(113f, to: new Vector2(0f, 6f))
             .ShouldKill(ActionId.Drachenlance, ShieldHealer);
 
+    // Only the down arrow's clone turns its back to where its player faces.
+    [Test]
+    public void DiveCloneFacesAsItsPlayerExceptOnTheDownArrow()
+    {
+        var turned = new Dictionary<PartyRole, float>();
+        var run = ScenarioRun.Execute(typeof(DsrP3NidhoggScenario), 0, 1, new ScenarioRunOptions
+        {
+            PlayerRole = CasterDps,
+            StopAt = 45f,
+            Overrides = o =>
+            {
+                var overrides = (DsrP3NidhoggStateOverrides)o;
+                PinnedDives(overrides);
+                overrides.Arrows = Everyone.ToDictionary(r => r, r => r switch
+                {
+                    MainTank => DiveArrow.Up,
+                    OffTank => DiveArrow.Down,
+                    _ => DiveArrow.Circle,
+                });
+            },
+            Probe = p =>
+            {
+                if (turned.Count > 0 || VisibleDivers(p) == 0) return;
+                foreach (var role in new[] { MainTank, OffTank, RegenHealer })
+                {
+                    var player = p.Member(role)!;
+                    var clone = p.World.Children.OfType<SimEnemy>()
+                        .Where(e => e.IsActive && e.Visible && e.SpawnConfig.BNpcBaseId == BNpcBaseId.NidhoggDiver)
+                        .MinBy(e => Vector3.Distance(e.Position, player.Position))!;
+                    turned[role] = MathF.Abs(MathF.IEEERemainder(clone.Rotation - player.Rotation, MathF.Tau));
+                }
+            },
+        });
+        Assert.That(run.Passed, Is.True, run.ToString);
+        Assert.That(turned[MainTank], Is.EqualTo(0f).Within(0.05f), "up arrow");
+        Assert.That(turned[OffTank], Is.EqualTo(MathF.PI).Within(0.05f), "down arrow");
+        Assert.That(turned[RegenHealer], Is.EqualTo(0f).Within(0.05f), "circle");
+    }
+
     private static int VisibleDivers(ScenarioProbe p) =>
         p.World.Children.OfType<SimEnemy>().Count(e => e.IsActive && e.Visible && e.SpawnConfig.BNpcBaseId == BNpcBaseId.NidhoggDiver);
 

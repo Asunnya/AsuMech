@@ -268,7 +268,7 @@ public sealed class DsrP3NidhoggScenario : IMultiplayerReplayable
             var forward = new Vector3(MathF.Sin(member.Rotation), 0f, MathF.Cos(member.Rotation));
             towers.Add((role, at + forward * DsrP3NidhoggState.DiveOffset(arrow)));
             if (!waitingDivers.TryDequeue(out var diver)) continue;
-            diver.SetPosition(new Placement(at, member.Rotation));
+            diver.SetPosition(new Placement(at, arrow == DiveArrow.Down ? member.Rotation + MathF.PI : member.Rotation));
             diver.SetVisible(true);
             world.Events.Add(DiverShownForDive, () => diver.SetVisible(false));
             diveTowerCasters[line - 1].Add(diver);
