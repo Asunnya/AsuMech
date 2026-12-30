@@ -21,7 +21,7 @@ public sealed class DsrP5WrathScenario : IMultiplayerReplayable
     public IPhase Phase => DsrZone.DarkThordan;
     public bool SupportsMultiplayer => true;
 
-    public IReadOnlyList<IScenarioAi> AiStrats => [new DsrP5WrathAi(), new DsrP5WrathAi(DsrStrat.Oce), new DsrP5WrathAi(DsrStrat.Lpdu)];
+    public IReadOnlyList<IScenarioAi> AiStrats => [new DsrP5WrathAi(), new DsrP5WrathAi(DsrStrat.Oce), new DsrP5WrathAi(DsrStrat.Lpdu), new DsrP5WrathAi(DsrStrat.Kr)];
 
     private readonly DsrP5WrathSettingsWindow settingsWindow = new();
     private DsrP5WrathStateOverrides overrides => settingsWindow.Overrides;

@@ -24,7 +24,7 @@ public sealed class DsrP5DeathScenario : IMultiplayerReplayable
     public IPhase Phase => DsrZone.DarkThordan;
     public bool SupportsMultiplayer => true;
 
-    public IReadOnlyList<IScenarioAi> AiStrats => [new DsrP5DeathAi(), new DsrP5DeathAi(DsrStrat.Oce), new DsrP5DeathAi(DsrStrat.Lpdu)];
+    public IReadOnlyList<IScenarioAi> AiStrats => [new DsrP5DeathAi(), new DsrP5DeathAi(DsrStrat.Oce), new DsrP5DeathAi(DsrStrat.Lpdu), new DsrP5DeathAi(DsrStrat.Kr)];
 
     private readonly DsrP5DeathSettingsWindow settingsWindow = new();
     public object SettingsOverrides => settingsWindow.Overrides;

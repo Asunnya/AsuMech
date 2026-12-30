@@ -16,6 +16,7 @@ public sealed class DsrP5DeathAi(DsrStrat strat = DsrStrat.Naur) : IScenarioAi<D
     {
         DsrStrat.Oce => "OCE (conga, dooms south)",
         DsrStrat.Lpdu => "LPDU (conga, dooms north)",
+        DsrStrat.Kr => "KR · 09STOP",
         _ => "NAUR (conga, dooms anchor)",
     };
 
@@ -28,6 +29,7 @@ public sealed class DsrP5DeathAi(DsrStrat strat = DsrStrat.Naur) : IScenarioAi<D
         [PartyRole.RegenHealer, PartyRole.MainTank, PartyRole.PhysRangedDps, PartyRole.MeleeDpsA, PartyRole.MeleeDpsB, PartyRole.CasterDps, PartyRole.OffTank, PartyRole.ShieldHealer];
     private static readonly PartyRole[] LpduCongaLine =
         [PartyRole.MeleeDpsA, PartyRole.OffTank, PartyRole.RegenHealer, PartyRole.MainTank, PartyRole.MeleeDpsB, PartyRole.CasterDps, PartyRole.ShieldHealer, PartyRole.PhysRangedDps];
+    private static readonly PartyRole[] KrCongaLine = Enum.GetValues<PartyRole>();
     private const float CongaSpacing = 1.5f;
     private const float CongaLineA = -2f;
     private const float StepAside = 1.5f;
@@ -42,6 +44,7 @@ public sealed class DsrP5DeathAi(DsrStrat strat = DsrStrat.Naur) : IScenarioAi<D
     {
         DsrStrat.Oce => OceCongaLine,
         DsrStrat.Lpdu => LpduCongaLine,
+        DsrStrat.Kr => KrCongaLine,
         _ => RoleCongaLine,
     };
 
@@ -116,7 +119,7 @@ public sealed class DsrP5DeathAi(DsrStrat strat = DsrStrat.Naur) : IScenarioAi<D
 
     private List<PartyRole> NonDoomsInLine => CongaLine.Where(r => !state.IsDoomed(r)).ToList();
 
-    private bool DoomsNorth => strat != DsrStrat.Oce;
+    private bool DoomsNorth => strat is not (DsrStrat.Oce or DsrStrat.Kr);
 
     private List<PartyRole> NorthHalf => DoomsNorth ? DoomsInLine : NonDoomsInLine;
 
@@ -180,8 +183,19 @@ public sealed class DsrP5DeathAi(DsrStrat strat = DsrStrat.Naur) : IScenarioAi<D
         return spots;
     }
 
+    private bool DoomHasTheOuterSpot(PartyRole doom) =>
+        strat == DsrStrat.Kr && state.Symbols.TryGetValue(doom, out var symbol) ? symbol == ChainSymbol.Circle : IsOuter(DoomsInLine.IndexOf(doom));
+
+    private float DoomBearingByShape(PartyRole doom, ChainSymbol symbol) => symbol switch
+    {
+        ChainSymbol.Triangle => -45f,
+        ChainSymbol.Square => 45f,
+        _ => CongaLine.First(r => state.Symbols.TryGetValue(r, out var held) && held == symbol) == doom ? -90f : 90f,
+    };
+
     private float DoomAnchorBearing(PartyRole doom)
     {
+        if (strat == DsrStrat.Kr && state.Symbols.TryGetValue(doom, out var symbol)) return DoomBearingByShape(doom, symbol);
         var i = DoomsInLine.IndexOf(doom);
         if (IsOuter(i)) return Side(i) * 90f;
         return DoomsNorth ? 180f - Side(i) * 45f : Side(i) * 45f;
@@ -208,7 +222,7 @@ public sealed class DsrP5DeathAi(DsrStrat strat = DsrStrat.Naur) : IScenarioAi<D
         {
             if (state.IsDoomed(role))
             {
-                spots[(int)role] = WarriorFrame(DoomsInLine.IndexOf(role) is 0 or 3 ? OuterDoomAnchorRadius : AnchorRadius, DoomAnchorBearing(role));
+                spots[(int)role] = WarriorFrame(DoomHasTheOuterSpot(role) ? OuterDoomAnchorRadius : AnchorRadius, DoomAnchorBearing(role));
                 continue;
             }
             if (!state.Symbols.TryGetValue(role, out var symbol)) continue;

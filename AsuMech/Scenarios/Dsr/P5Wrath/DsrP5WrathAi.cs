@@ -15,6 +15,7 @@ public sealed class DsrP5WrathAi(DsrStrat strat = DsrStrat.Naur) : IScenarioAi<D
     {
         DsrStrat.Oce => "OCE (PF)",
         DsrStrat.Lpdu => "LPDU (PF)",
+        DsrStrat.Kr => "KR · 09STOP",
         _ => "NA PF",
     };
 
