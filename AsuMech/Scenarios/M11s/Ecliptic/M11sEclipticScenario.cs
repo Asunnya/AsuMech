@@ -22,7 +22,7 @@ public sealed class M11sEclipticScenario : IScenario
     public string Name => "Ecliptic Stampede to Heartbreak Kick";
     public IPhase Phase => M11sZone.Fight;
 
-    public IReadOnlyList<IScenarioAi> AiStrats => [new M11sEclipticAi()];
+    public IReadOnlyList<IScenarioAi> AiStrats => [new M11sEclipticAi(), new M11sEclipticKrAi()];
 
     public void DrawSettings() => settingsWindow.Draw();
     public object SettingsOverrides => settingsWindow.Overrides;

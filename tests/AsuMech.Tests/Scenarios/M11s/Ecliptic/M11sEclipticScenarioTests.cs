@@ -90,6 +90,22 @@ public class M11sEclipticScenarioTests
             .Play();
 
     [Test]
+    public void AtomicImpactMarksTwoOfTheFourFurthest()
+    {
+        var pairs = new HashSet<(bool, bool)>();
+        for (var seed = 1; seed <= 12; seed++)
+        {
+            var spots = KrAac.At<Scenario>(seed, Scenario.AtomicMarkedAt);
+            var furthest = spots.OrderByDescending(s => s.Value.Length()).Take(4).Select(s => s.Key).ToList();
+            var ran = KrAac.At<Scenario>(seed, Scenario.AtomicHitAt[0] - 0.1f).Where(s => MathF.Abs(s.Value.X) > 18f).Select(s => s.Key).ToList();
+            Assert.That(ran, Has.Count.EqualTo(2));
+            Assert.That(ran, Is.SubsetOf(furthest), $"seed {seed}");
+            pairs.Add((furthest.Take(2).Contains(ran[0]), furthest.Take(2).Contains(ran[1])));
+        }
+        Assert.That(pairs, Has.Count.GreaterThan(1), "not always the two furthest");
+    }
+
+    [Test]
     public void ThePairTowersTetherGoesToWhoeverStoodNearestItsCentre()
     {
         var checkedTowers = 0;

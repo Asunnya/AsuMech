@@ -21,7 +21,7 @@ public sealed class M11sArenaSplitScenario : IScenario
     public string Name => "Arena Split";
     public IPhase Phase => M11sZone.Fight;
 
-    public IReadOnlyList<IScenarioAi> AiStrats => [new M11sArenaSplitAi()];
+    public IReadOnlyList<IScenarioAi> AiStrats => [new M11sArenaSplitAi(), new M11sArenaSplitAi(korean: true)];
 
     public void DrawSettings() => settingsWindow.Draw();
     public object SettingsOverrides => settingsWindow.Overrides;

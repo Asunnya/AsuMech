@@ -10,9 +10,9 @@ using static AsuMech.Scenarios.M11s.ArenaSplit.M11sArenaSplitScenario;
 
 namespace AsuMech.Scenarios.M11s.ArenaSplit;
 
-public sealed class M11sArenaSplitAi : IScenarioAi<M11sArenaSplitState>
+public sealed class M11sArenaSplitAi(bool korean = false) : IScenarioAi<M11sArenaSplitState>
 {
-    public string Name => "Hector";
+    public string Name => korean ? M11sKr.Name : "Hector";
 
     private const float BesideTheBoss = 2.5f;
     private const float TowerEdge = 2.5f;
@@ -42,7 +42,7 @@ public sealed class M11sArenaSplitAi : IScenarioAi<M11sArenaSplitState>
         for (var r = 0; r < M11sArenaSplitState.Rounds; r++)
         {
             var round = r;
-            var before = round == 0 ? startQuadrant : finals[0];
+            var before = korean ? TowersPairingTetheredWithFree(round) : round == 0 ? startQuadrant : finals[0];
             ai.Move(TowerCastAt[round] + 1f, () => ByRole(role => TowerStance(before[role], finals[round][role].Side)), jitter: 0f);
             ai.Move(TowerCastAt[round] + TowerResolves + LandingTime, () => ByRole(role => PuddleSpot(round, role, 0)), jitter: 0f, sprint: true);
             for (var w = 1; w <= 3; w++)
@@ -55,16 +55,44 @@ public sealed class M11sArenaSplitAi : IScenarioAi<M11sArenaSplitState>
         ai.Move(AvalancheCastAt + 0.2f, () => ByRole(role => LastTowerStance(role)), jitter: 0f, sprint: true);
         ai.Move(TowerCastAt[2] + TowerResolves + LandingTime, () => ByRole(role => SafeSlice(role)), jitter: 0f, sprint: true);
         ai.Move(AvalancheCastAt + AvalancheResolves + 0.3f, () => ByRole(role => InsideTheCrown(role)), jitter: 0f, sprint: true);
+        if (korean) ai.Move(MiddleFallsAt + LandingTime, () => ByRole(LineUpNorthToSouth));
     }
 
-    private static int Group(PartyRole role) => M11sConstants.LightParties[0].Contains(role) ? -1 : 1;
+    public string? Group => korean ? M11sKr.Group : null;
+
+    private static readonly PartyRole[] NorthToSouth =
+    [
+        PartyRole.MainTank, PartyRole.OffTank, PartyRole.MeleeDpsA, PartyRole.MeleeDpsB,
+        PartyRole.RegenHealer, PartyRole.ShieldHealer, PartyRole.PhysRangedDps, PartyRole.CasterDps,
+    ];
+    private const float LineUpX = 10.4f;
+    private const float LineUpStep = 3.1f;
+
+    private static Vector2? LineUpNorthToSouth(PartyRole role)
+        => new Vector2(LightPartySide(role) * LineUpX, (Array.IndexOf(NorthToSouth, role) / 2 - 1.5f) * LineUpStep);
+
+    private Dictionary<PartyRole, (int Side, int Z)> TowersPairingTetheredWithFree(int round)
+    {
+        var towers = new Dictionary<PartyRole, (int Side, int Z)>();
+        foreach (var side in new[] { -1, 1 })
+        {
+            var here = NorthToSouth.Where(r => (round == 0 ? startQuadrant : finals[0])[r].Side == side).ToList();
+            var tethered = here.Where(r => state.TetherOf(round, r) != null).ToList();
+            for (var i = 0; i < tethered.Count; i++) towers[tethered[i]] = (side, i % 2 == 0 ? -1 : 1);
+            foreach (var free in here.Except(tethered))
+                towers[free] = (side, towers.Values.Count(t => t == (side, -1)) < 2 ? -1 : 1);
+        }
+        return towers;
+    }
+
+    private static int LightPartySide(PartyRole role) => M11sConstants.LightParties[0].Contains(role) ? -1 : 1;
 
     private static int NorthOrSouth(PartyRole role) => role is PartyRole.MainTank or PartyRole.OffTank or PartyRole.PhysRangedDps or PartyRole.CasterDps ? -1 : 1;
 
     private void PlanRounds()
     {
-        foreach (var role in Enum.GetValues<PartyRole>()) startQuadrant[role] = (Group(role), NorthOrSouth(role));
-        var platform = Enum.GetValues<PartyRole>().ToDictionary(r => r, Group);
+        foreach (var role in Enum.GetValues<PartyRole>()) startQuadrant[role] = (LightPartySide(role), NorthOrSouth(role));
+        var platform = Enum.GetValues<PartyRole>().ToDictionary(r => r, LightPartySide);
         for (var round = 0; round < M11sArenaSplitState.Rounds; round++)
         {
             var target = new Dictionary<PartyRole, int>();
@@ -102,7 +130,7 @@ public sealed class M11sArenaSplitAi : IScenarioAi<M11sArenaSplitState>
     }
 
     private static Vector2? BesideTheBossOnYourSide(PartyRole role)
-        => new Vector2(Group(role) * BesideTheBoss, NorthOrSouth(role) * 1f) + M11sOpenerAi.StackOffset(role) * 0.5f;
+        => new Vector2(LightPartySide(role) * BesideTheBoss, NorthOrSouth(role) * 1f) + M11sOpenerAi.StackOffset(role) * 0.5f;
 
     private static Vector2 TowerOf((int Side, int Z) quadrant) => new(quadrant.Side * 16f, quadrant.Z * 11f);
 
