@@ -8,12 +8,15 @@ using static AsuMech.Scenarios.Uwu.UwuConstants;
 
 namespace AsuMech.Scenarios.Uwu.UltimateSuppression;
 
-public class UltimateSuppressionAi(bool lpdu = false) : IScenarioAi<UltimateSuppressionState>
+public class UltimateSuppressionAi(bool lpdu = false, bool kr = false) : IScenarioAi<UltimateSuppressionState>
 {
     public static UltimateSuppressionAi Lpdu => new(lpdu: true);
+    public static UltimateSuppressionAi Kr => new(kr: true);
 
-    public string Name => lpdu ? "EU · LPDU" : "NAUR";
-    public string Group => lpdu ? "EU" : "NA";
+    public string Name => kr ? "KR" : lpdu ? "EU · LPDU" : "NAUR";
+    public string Group => kr ? "KR" : lpdu ? "EU" : "NA";
+
+    private static readonly int[] MeleeRangedHealersFromNorthToWest = [1, 0, 5, 4, 3, 2];
 
     private static readonly Placement West = new(new(-18.5f, 0, 0), Geometry.LookAtCenterRotation[DirectionEnum.W]);
     private UltimateSuppressionState state = null!;
@@ -38,13 +41,14 @@ public class UltimateSuppressionAi(bool lpdu = false) : IScenarioAi<UltimateSupp
         ai.Move(33f, () => AiMove.Single(PartyRole.MainTank, new(-5, -7.5f)));
         ai.Move(33.25f, Landslide1);
         ai.Move(35.75f, Landslide2);
-        ai.Move(42f, () => AiMove.All(new(7, 5)));
+        if (kr) ai.Move(39.1f, () => AiMove.All(Vector2.Zero));
+        ai.Move(42f, () => AiMove.All(kr ? new(3.5f, 3.5f) : new(7, 5)));
     }
 
     private IAiMove SuppressionStart()
     {
         var fraction = 90 / (UltimateSuppressionState.SuppressionSpots - 1);
-        var spots = state.SuppressionSpotOrder
+        var spots = (kr ? MeleeRangedHealersFromNorthToWest : state.SuppressionSpotOrder)
             .Select(x => RotateSuppresionSpot(fraction * x))
             .ToArray();
 

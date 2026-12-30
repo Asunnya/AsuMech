@@ -258,4 +258,33 @@ public class UltimateSuppressionScenarioTests
             Assert.That(impacts, Is.Empty);
         });
     }
+
+    private const int Kr = 2;
+
+    [Test]
+    public void KrOpensOnAFixedArcFromNorthToWestAndBaitsTheLastFeathersInTheCentre([Range(0, 5)] int seed)
+    {
+        var fromNorth = new List<PartyRole>();
+        var furthestFromTheCentre = float.MaxValue;
+        var run = ScenarioRun.Execute(typeof(UltimateSuppressionScenario), Kr, seed, new ScenarioRunOptions
+        {
+            Probe = probe =>
+            {
+                if (probe.Crossed(12f))
+                    fromNorth = PerRole.All.Where(r => r is not (MainTank or OffTank))
+                        .OrderBy(r => MathF.IEEERemainder(MathF.Atan2(-probe.Member(r)!.Position.X, -probe.Member(r)!.Position.Z), MathF.Tau)).ToList();
+                if (probe.Crossed(40.85f)) furthestFromTheCentre = PerRole.All.Max(r => probe.Member(r)!.Position.Length());
+            },
+        });
+        Assert.That(run.Passed, run.ToString);
+        Assert.That(fromNorth, Is.EqualTo(new[] { MeleeDpsA, MeleeDpsB, PhysRangedDps, CasterDps, RegenHealer, ShieldHealer }));
+        Assert.That(furthestFromTheCentre, Is.LessThan(1.5f));
+    }
+
+    [Test]
+    public void KrStayingOnTheLastBaitDiesToFeatherRain()
+        => Negative<UltimateSuppressionScenario>(MeleeDpsA, Kr)
+            .Overrides<UltimateSuppressionStateOverrides>(Pin)
+            .FreezeAt(41.5f)
+            .ShouldKill(ActionId.FeatherRain, MeleeDpsA);
 }

@@ -19,7 +19,7 @@ public class UltimateSuppressionScenario : IMultiplayerReplayable
     public string Name => "Ultimate Suppression";
     public IPhase Phase => UwuZone.Ultima;
     public bool SupportsMultiplayer => true;
-    public IReadOnlyList<IScenarioAi> AiStrats => [new UltimateSuppressionAi(), UltimateSuppressionAi.Lpdu];
+    public IReadOnlyList<IScenarioAi> AiStrats => [new UltimateSuppressionAi(), UltimateSuppressionAi.Lpdu, UltimateSuppressionAi.Kr];
     public void DrawSettings() => settingsWindow.Draw();
     public object SettingsOverrides => settingsWindow.Overrides;
     public float BgmSecondsAtStart => TrackAtZero + (world is { Continued: true } ? ContinuedFrom : 0f);
