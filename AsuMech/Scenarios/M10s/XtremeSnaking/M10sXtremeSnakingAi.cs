@@ -9,14 +9,16 @@ using static AsuMech.Scenarios.M10s.XtremeSnaking.M10sXtremeSnakingScenario;
 
 namespace AsuMech.Scenarios.M10s.XtremeSnaking;
 
-public sealed class M10sXtremeSnakingAi : IScenarioAi<M10sXtremeSnakingState>
+public sealed class M10sXtremeSnakingAi(bool kr = false) : IScenarioAi<M10sXtremeSnakingState>
 {
-    public string Name => "Hector (Toxic)";
+    public string Name => kr ? "KR · 09STOP" : "Hector (Toxic)";
+    public string Group => kr ? "KR" : "NA";
 
     private static readonly Vector2 ByRedHot = new(8f, 0f);
     private static readonly Vector2 ByDeepBlue = new(-8f, 0f);
     private const float FanRadius = 4.5f;
     private static readonly float[] FanAngles = [-67.5f, -22.5f, 22.5f, 67.5f];
+    private static readonly float[] KrFanAngles = [-22.5f, 22.5f, -67.5f, 67.5f];
     private const float StackOut = 3.5f;
     private const float TankOut = 2f;
     private const float PartyAside = 7f;
@@ -69,7 +71,7 @@ public sealed class M10sXtremeSnakingAi : IScenarioAi<M10sXtremeSnakingState>
         var place = Kind(role);
         return state.Moves[round] switch
         {
-            SurfMove.Snap => board + Rotate(outward, FanAngles[place] * MathF.PI / 180f) * FanRadius,
+            SurfMove.Snap => board + Rotate(outward, (kr ? KrFanAngles : FanAngles)[place] * MathF.PI / 180f) * FanRadius,
             SurfMove.Reentry => board + outward * StackOut + StackOffset(role) * 0.5f,
             _ => place == 0 ? board + outward * TankOut : board + AwayFromTheOtherBoard(outward, board, other) * PartyAside + outward * (place - 2),
         };
