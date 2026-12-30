@@ -9,7 +9,7 @@ namespace AsuMech.Tests;
 // connection would get through at once. Mid-fight or between fights, the peer has to keep its seat
 // and play on; a peer whose host really is gone still has to end up out of the session. A peer on
 // the far side of an ocean, its link slow and lossy but alive, has to play its fights through on
-// the connection it joined on.
+// the connection it joined on. The host's link does the same, and the fight has to go on.
 public class SilentLinkTests
 {
     private static readonly PlayerSeat Host = new(PartyRole.MeleeDpsA);
@@ -22,6 +22,11 @@ public class SilentLinkTests
     // Short of the stale timeout (MultiplayerManager.PeerStaleTimeoutMs): a stall the link
     // recovers from on its own.
     private const double ShortHang = 5;
+    // The host looks for this sooner: everyone's positions reach the fight through its connection.
+    private const double HostShortHang = 2;
+    private const double HostNoticesWithin = 6;
+    // Trying a new connection by then, and still in the fight.
+    private const double HostLeavesAfter = 8;
     // Long enough for the peer to notice the quiet and reconnect before the next start.
     private const double Between = 15;
     // A peer gives up on its host within two stale timeouts: the quiet connection, then a fresh
@@ -35,6 +40,49 @@ public class SilentLinkTests
     {
         var run = HangMidFight(new DownloadsHang(ForGood), runs: 1);
         Verify(run, hung: 1);
+    }
+
+    [Test]
+    public void AHostWhoseDownloadsHangMidFightPlaysOn([Values(1, 2)] int peers)
+    {
+        var run = HangMidFight(new DownloadsHang(ForGood), runs: 1, client: 0, peers);
+        Verify(run, hung: 0);
+        // One ping cycle to see it, then the peers have to be back.
+        Assert.That(run.Relay.Outages.Single().Up - run.Relay.Outages.Single().Down, Is.LessThan(HostNoticesWithin), "seconds the host was without the others");
+    }
+
+    [Test]
+    public void AHostWhoseDownloadsStallBrieflyStaysOnItsConnection()
+    {
+        var run = HangMidFight(new DownloadsHang(HostShortHang), runs: 1, client: 0);
+        Verify(run, hung: null);
+    }
+
+    // The server drops a room nobody is connected to, and the host tries a new connection while its
+    // only peer is away.
+    [Test]
+    public void AHostWhoseOnlyPeerDropsKeepsTheSession()
+    {
+        var run = HangMidFight(new LinkDrops(3, Heard: true), runs: 1, peers: 1);
+        Assert.That(run.Relay.ConnectionsOpened(0), Is.GreaterThan(1), "connections the host opened");
+        Assert.That(run.Host.Multiplayer.SessionEndReason, Is.Null, "why the host's session ended");
+        Assert.That(SessionChecks.Problems(run), Is.Empty);
+    }
+
+    // A peer that can't get back gives up on its host. The host has nobody to give up on: once out of
+    // the fight, by itself or by the player leaving it, it goes on trying until the player leaves the
+    // session.
+    [Test]
+    public void AHostThatStaysOfflineKeepsTrying([Values] bool playerLeaves)
+    {
+        ISessionNetwork network = null!;
+        List<(double, int, Action<TestClient>)> inputs = [(HangAt, 0, _ => network.Schedule(0, network.Now, new DownloadsHang(ForGood, Outage: ForGood)))];
+        if (playerLeaves) inputs.Add((HangAt + HostLeavesAfter, 0, host => host.Game.Leave()));
+        var run = MultiplayerRun.Play(Fight, 0, 1, Host, Peers, immortal: true, network: n => network = n, flush: OfflineWithin, inputs: inputs);
+        Assert.That(run.InputsLeft, Is.Zero, "the fight ended before the player left it");
+        Assert.That(run.Host.Multiplayer.SessionEndReason, Is.Null, "why the host's session ended");
+        Assert.That(run.Host.Multiplayer.InSession, Is.True);
+        Assert.That(run.Host.Game.World.Map.IsInInstance, Is.False, "still in the fight");
     }
 
     // As after a run's end, the stay going on.
@@ -127,11 +175,11 @@ public class SilentLinkTests
         });
     }
 
-    private static MultiplayerRun HangMidFight(LinkFault hang, int runs)
+    private static MultiplayerRun HangMidFight(LinkFault hang, int runs, int client = 1, int peers = 2)
     {
         ISessionNetwork network = null!;
-        return MultiplayerRun.Play(Fight, 0, 1, Host, Peers, immortal: true, runs: runs, between: Between, network: n => network = n,
-            inputs: [(HangAt, 0, _ => network.Schedule(1, network.Now, hang))]);
+        return MultiplayerRun.Play(Fight, 0, 1, Host, Peers[..peers], immortal: true, runs: runs, between: Between, network: n => network = n,
+            inputs: [(HangAt, 0, _ => network.Schedule(client, network.Now, hang))]);
     }
 
     // Everything a session needs holds through to its last fight. hung: the peer whose connection

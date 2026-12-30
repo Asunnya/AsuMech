@@ -144,10 +144,12 @@ internal sealed class LiveRelay : ISessionNetwork, IDisposable
                 scheduled.Add((Now + dies.Dead, identities.IndexOf(identity), new LinkDrops(dies.Outage)));
                 return;
         }
-        if (hops.LastOrDefault(h => h.Identity == identity && !h.Dropped && !h.Ended) is not { } live) return;
+        var live = hops.Where(h => h.Identity == identity && !h.Dropped && !h.Ended).ToList();
+        if (live.Count == 0) return;
         link.DownUntil = Now + fault.Outage;
-        if (fault is DownloadsHang hang) live.HeldUntil = Now + hang.Hang;
-        else live.Drop();
+        foreach (var hop in live)
+            if (fault is DownloadsHang hang) hop.HeldUntil = Now + hang.Hang;
+            else hop.Drop();
         Outages.Add((identities.IndexOf(identity), Now, double.NaN));
     }
 

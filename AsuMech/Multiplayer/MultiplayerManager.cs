@@ -115,8 +115,15 @@ public sealed partial class MultiplayerManager : IDisposable
     // Whether the current connection has carried anything from the host: one that has and then
     // goes quiet is failing, a fresh one the host never answers means the host is gone.
     private bool hostHeardOnLink;
-    // The reconnect under way replaces a connection the host went quiet on.
+    // The reconnect under way replaces a connection that stopped bringing the others' traffic.
     private bool replacingQuietLink;
+    // Host: when the current connection came up after a reconnect (PingClockMs), and how many this
+    // run has replaced.
+    private long linkUpMs;
+    private int linksReplaced;
+    // Host: the connection being replaced, kept until the new one takes its place. The server
+    // drops a room the moment nobody is in it, and the peers may all be reconnecting too.
+    private IRelayConnection? replacedLink;
     // When the current connection's Hello left; 0 until it has. Written off the framework thread.
     private long helloSentMs;
     private long joinStartedMs;
@@ -431,6 +438,7 @@ public sealed partial class MultiplayerManager : IDisposable
         else
             relay?.Dispose();
         relay = null;
+        CloseReplacedLink();
         stream = null;
         Embedded.Stop();
 
@@ -499,21 +507,27 @@ public sealed partial class MultiplayerManager : IDisposable
         reconnectDueMs = NowMs + (now ? 0 : (long)ReconnectBackoff[0].TotalMilliseconds);
     }
 
-    // A connection that stops bringing the host's traffic without failing: TCP backing off on a
+    // A connection that stops bringing the others' traffic without failing: TCP backing off on a
     // lossy path keeps it stuck long after a new connection would get through. Replaced as a
     // dropped one is, seat, stay, run and stream carrying over; at once, since the quiet already
-    // took most of the host's MaxBehindMs.
-    private void ReplaceQuietLink()
+    // took much of the host's MaxBehindMs.
+    private void ReplaceQuietLink(string quiet)
     {
-        DiagnosticLog.Warn($"[Multiplayer] The host went quiet on this connection ({LinkDiagnostics(relay)}) -- replacing it.");
-        var quiet = relay;
+        DiagnosticLog.Warn($"[Multiplayer] {quiet} on this connection ({LinkDiagnostics(relay)}) -- replacing it.");
+        if (IsHost) replacedLink = relay;
+        else relay?.Dispose();
         relay = null;
-        quiet?.Dispose();
         Interlocked.Exchange(ref helloSentMs, 0);
         disconnectedSinceMs ??= NowMs;
         LobbyChanged?.Invoke();
         BeginReconnect(now: true);
         replacingQuietLink = true;
+    }
+
+    private void CloseReplacedLink()
+    {
+        replacedLink?.Dispose();
+        replacedLink = null;
     }
 
     // For the log when a connection ends or goes quiet: how stale the host's traffic is, the last
@@ -562,7 +576,7 @@ public sealed partial class MultiplayerManager : IDisposable
             {
                 if (token.IsCancellationRequested) return;
                 // The room goes once everyone has left it: after the host went quiet, the host too.
-                var hostGone = replacingQuietLink && rejected.Message == "session not found";
+                var hostGone = !wasHost && replacingQuietLink && rejected.Message == "session not found";
                 // Refused mid-run (a ban, a lost room), this client would otherwise stay in the
                 // fake instance; every other way a session ends leaves it too.
                 if (Plugin.Game.World.Map.IsInInstance) Plugin.Game.Leave();
@@ -602,6 +616,11 @@ public sealed partial class MultiplayerManager : IDisposable
             return;
         }
         relay = client;
+        CloseReplacedLink();
+        // The path itself was fine, so whoever was behind still is until they answer.
+        var stillBehind = replacingQuietLink && ReconnectAttempt == 0;
+        var replacedAtMs = replacingQuietLink ? disconnectedSinceMs : null;
+        linkUpMs = PingClockMs();
         reconnecting = false;
         replacingQuietLink = false;
         ReconnectAttempt = 0;
@@ -618,8 +637,12 @@ public sealed partial class MultiplayerManager : IDisposable
         else
         {
             foreach (var peerId in pendingRelayUnbans) _ = relay.ModerateAsync("unban", peerId);
+            // Ahead of anything newer: a peer seconds behind would only find the gap once it got
+            // there, and everything since would have to go again.
+            if (replacedAtMs is { } at && stream != null) Transmit(stream.SentSince(at));
             // The drop lost the pings in flight; nobody fell behind on those.
-            foreach (var peerId in answeredPingMs.Keys.ToList()) answeredPingMs[peerId] = PingClockMs();
+            if (!stillBehind)
+                foreach (var peerId in answeredPingMs.Keys.ToList()) answeredPingMs[peerId] = PingClockMs();
             // Ping at once: a peer that joined while we were away has heard nothing from us and soon
             // takes the session for gone (IsSessionNotFound), and the stream picks up from the ping.
             pingTimer = PingIntervalSeconds;
@@ -1095,6 +1118,7 @@ public sealed partial class MultiplayerManager : IDisposable
         aiReplayStateSent = false;
         endSentReturnedToInn = false;
         hostScenarioStarted = false;
+        linksReplaced = 0;
         var nowMs = NowMs;
         foreach (var peerId in Session.ClaimedBy.Values)
             if (peerId != MyPeerId)

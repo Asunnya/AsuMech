@@ -62,11 +62,12 @@ public class SessionStreamTests
             public readonly bool IsHost = isHost;
             public readonly ConnectionProfile Link = link;
             public SessionStream Stream = null!;
-            public IRelayConnection? Connection;
+            public IRelayConnection? Connection, Replaced;
             public bool Member = true;
             public bool Connected, Dialing, Reconnecting;
             public long ConnectedAt;
             public long? ReconnectAt;
+            public long? ReplacedAt;
             public int ReconnectAttempt;
             public long? LeaveAt, JoinAt;
             public long InboundDropUntil = -1;
@@ -123,7 +124,7 @@ public class SessionStreamTests
                 if (Host.Connected && now >= nextPing)
                 {
                     nextPing = now + PingIntervalMs;
-                    var (sent, received) = Host.Stream.PingFields();
+                    var (sent, received) = Host.Stream.PingFields(now);
                     Transmit(Host, new PingMessage(now, sent, received));
                 }
                 if (!active && CaughtUp()) break;
@@ -181,10 +182,17 @@ public class SessionStreamTests
                 relay.Schedule(client, relay.Now, new DownloadsDie(dead / 1000.0, rng.Next(0, 2000) / 1000.0));
                 Note($"{Name(end)}'s downloads die for {dead}");
             }
-            else if (kind < 0.95 || end.IsHost)
+            else if (kind < 0.95)
             {
                 end.InboundDropUntil = now + rng.Next(10, 500);
                 Note($"{Name(end)}'s inbound queue overflows until {end.InboundDropUntil}");
+            }
+            else if (end.IsHost)
+            {
+                Note($"{Name(end)} replaces its connection");
+                (end.Replaced, end.Connection) = (end.Connection, null);
+                Lost(end);
+                end.ReconnectAt = end.ReplacedAt = now;
             }
             else
             {
@@ -203,7 +211,7 @@ public class SessionStreamTests
             end.ReconnectAt = null;
             connection.MessageReceived += (message, _, _, sender) =>
             {
-                if (end.Connection == connection) end.Inbox.Enqueue((message, sender));
+                if (end.Connection == connection || end.Replaced == connection) end.Inbox.Enqueue((message, sender));
             };
             connection.Disconnected += _ =>
             {
@@ -219,6 +227,9 @@ public class SessionStreamTests
                 end.ConnectedAt = now;
                 end.ReconnectAttempt = 0;
                 Note($"{Name(end)} connects");
+                end.Replaced?.Dispose();
+                if (end.ReplacedAt is { } replacedAt) Transmit(end, end.Stream.SentSince(replacedAt));
+                (end.Replaced, end.ReplacedAt) = (null, null);
                 if (!end.IsHost) SendHello(end);
             }, TaskContinuationOptions.ExecuteSynchronously);
         }
@@ -339,7 +350,7 @@ public class SessionStreamTests
                     break;
                 }
                 case PongMessage pong when to.IsHost:
-                    if (to.Stream.Pong(pong.PeerId, pong.StreamEpoch, pong.StreamSent, pong.StreamReceived) is { } askPeer) Transmit(to, askPeer);
+                    if (to.Stream.Pong(pong.PeerId, pong.SentAtMs, pong.StreamEpoch, pong.StreamSent, pong.StreamReceived) is { } askPeer) Transmit(to, askPeer);
                     break;
                 case StreamGapMessage gap when to.IsHost:
                     Transmit(to, to.Stream.Resend(gap.PeerId, gap.From));

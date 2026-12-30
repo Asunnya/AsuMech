@@ -105,8 +105,8 @@ public sealed partial class MultiplayerManager
     private void SendPingAndRefreshStatuses()
     {
         var nowMs = NowMs;
-        var (streamSent, streamReceived) = stream?.PingFields() ?? (0, null!);
         var sentAt = PingClockMs();
+        var (streamSent, streamReceived) = stream?.PingFields(sentAt) ?? (0, null!);
         pingsSentMs.Enqueue(sentAt);
         while (pingsSentMs.Count > KeptPings) pingsSentMs.Dequeue();
         _ = Send(new PingMessage(sentAt, streamSent, streamReceived, HostRunClock()));
@@ -149,26 +149,43 @@ public sealed partial class MultiplayerManager
     // goes stale; this far behind it plays a fight the others left seconds ago.
     private const long MaxBehindMs = 10_000;
 
-    // How long ago the oldest ping the peer hasn't answered went out. Pings go in order with
-    // everything else, so it hasn't taken anything the host sent since.
-    private long PingsBehindMs(Guid peerId)
+    // Everyone this far behind at once is the host's own connection.
+    private const long HostLinkQuietMs = 3_000;
+    // Past this many a new connection is no better, and the run is left to MaxBehindMs.
+    private const int MaxLinksReplaced = 2;
+
+    // How long ago the oldest ping the peer hasn't answered went out, of those sent since `since`.
+    // Pings go in order with everything else, so it hasn't taken anything the host sent since.
+    private long PingsBehindMs(Guid peerId, long since = 0)
     {
         if (!answeredPingMs.TryGetValue(peerId, out var answered)) return 0;
         foreach (var sentAt in pingsSentMs)
-            if (sentAt > answered) return PingClockMs() - sentAt;
+            if (sentAt > answered && sentAt >= since) return PingClockMs() - sentAt;
         return 0;
     }
 
+    private List<Guid> PeersPlaying() => Session.ClaimedBy.Values.Where(id => id != MyPeerId && !IsPeerStale(id)).ToList();
+
+    private string HowFarBehind() => string.Join(", ", PeersPlaying().Select(id => $"{Session.NameOf(id)} {PingsBehindMs(id) / 1000f:F1}s behind"));
+
+    // Only once the run is up: a peer's zone load holds its answers for seconds. With one peer the
+    // slow connection may be theirs; replacing ours then costs them next to nothing.
+    private bool ShouldReplaceHostLink()
+        => running && hostScenarioStarted && linksReplaced < MaxLinksReplaced
+           && PeersPlaying() is { Count: > 0 } peers && peers.All(id => PingsBehindMs(id, linkUpMs) > HostLinkQuietMs);
+
     private void EndRunIfBehind()
     {
-        foreach (var peerId in Session.ClaimedBy.Values)
-        {
-            if (peerId == MyPeerId || IsPeerStale(peerId) || PingsBehindMs(peerId) <= MaxBehindMs) continue;
-            var reason = $"{Session.NameOf(peerId)} fell more than {MaxBehindMs / 1000} seconds behind";
-            DiagnosticLog.Warn($"[Multiplayer] {reason} -- ending the run for everyone.");
-            Plugin.Game.Leave();
-            BroadcastRunEnded(returnedToInn: true, reason);
-            return;
-        }
+        var peers = PeersPlaying();
+        var late = peers.Where(id => PingsBehindMs(id) > MaxBehindMs).ToList();
+        if (late.Count == 0) return;
+        var host = Session.NameOf(MyPeerId);
+        var who = peers.Count == 1 ? $"the connection between {host} and {Session.NameOf(late[0])}"
+            : peers.All(id => PingsBehindMs(id) > HostLinkQuietMs) ? $"{host}'s connection to the server"
+            : string.Join(", ", late.Select(Session.NameOf));
+        var reason = $"{who} fell more than {MaxBehindMs / 1000} seconds behind";
+        DiagnosticLog.Warn($"[Multiplayer] {reason} ({HowFarBehind()}; {LinkDiagnostics(relay)}) -- ending the run for everyone.");
+        Plugin.Game.Leave();
+        BroadcastRunEnded(returnedToInn: true, reason);
     }
 }
