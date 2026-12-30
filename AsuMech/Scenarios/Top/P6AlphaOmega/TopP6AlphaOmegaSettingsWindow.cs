@@ -29,8 +29,8 @@ public sealed class TopP6AlphaOmegaSettingsWindow
     private const string DiveSideTooltip =
         "Left and right as the party stack sees them, looking at Alpha Omega.\n"
         + "Cosmo Dive 1, NAUR: left is north, right is east.\n"
-        + "Cosmo Dive 1, LPDU: left is north-west (4), right is north-east (1).\n"
-        + "Cosmo Dive 2, both: the far side of the boss, to the party's left or right.";
+        + "Cosmo Dive 1, LPDU and KR: left is north-west (4), right is north-east (1).\n"
+        + "Cosmo Dive 2, every strat: the far side of the boss, to the party's left or right.";
     private static readonly string[] MeleeLabels =
         ["", "First at Cosmo Dive 2", "First + enrage", "Second at Cosmo Dive 2", "Second + enrage"];
 
