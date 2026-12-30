@@ -160,7 +160,7 @@ public sealed record StreamCursor(Guid PeerId, long Epoch, long Received);
 // from the host, the peer whose stream it is.
 public sealed record StreamGapMessage(Guid PeerId, long From) : MpMessage, IPeerMessage, IUnsequencedMessage;
 
-// The answer to a StreamGap that can't be filled any more: go on from Next. PeerId as StreamGap's.
+// The answer to a StreamGap that won't be filled: go on from Next. PeerId as StreamGap's.
 public sealed record StreamLostMessage(Guid PeerId, long Next) : MpMessage, IPeerMessage, IUnsequencedMessage;
 
 // Only the host legitimately sends these; DispatchCore drops one the relay says came from
