@@ -21,7 +21,7 @@ public sealed class UcobP3FellruinScenario : IMultiplayerReplayable
     public IPhase Phase => UcobZone.P3;
     public bool SupportsMultiplayer => true;
 
-    public IReadOnlyList<IScenarioAi> AiStrats => [new UcobP3FellruinAi(), new UcobP3FellruinAi(tuufless: true)];
+    public IReadOnlyList<IScenarioAi> AiStrats => [new UcobP3FellruinAi(), new UcobP3FellruinAi(tuufless: true), new UcobP3FellruinAi(kr: true)];
 
     private readonly UcobP3FellruinSettingsWindow settingsWindow = new();
     public void DrawSettings() => settingsWindow.Draw();
