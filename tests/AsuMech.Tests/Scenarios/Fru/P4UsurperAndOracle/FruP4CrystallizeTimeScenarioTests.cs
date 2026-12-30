@@ -30,6 +30,9 @@ namespace AsuMech.Tests;
 //   79.25 Morn Afah on MT, everyone stacked at the centre.
 public class FruP4CrystallizeTimeScenarioTests
 {
+    private const ushort Rampart = 1191;
+    private const ushort Damnation = 3832;
+
     private static NegativeRun<FruP4UsurperAndOracleScenario> Crystallize(PartyRole player)
         => Negative<FruP4UsurperAndOracleScenario>(player)
             .Overrides<FruP4UsurperAndOracleStateOverrides>(o =>
@@ -127,11 +130,44 @@ public class FruP4CrystallizeTimeScenarioTests
             .TeleportAt(CrystallizeTimeStarts + 27.9f, to: new(-11.1f, 5.2f))
             .ShouldKill(ActionId.LongingOfTheLost, OffTank);
 
+    // MT stands first at z -9.6; OT, first on the first wing, is right behind him.
     [Test]
-    public void SecondWingOnVulnDies()
+    public void SecondWingOnVulnBehindTheFrontDies()
+        => Crystallize(OffTank)
+            .TeleportAt(CrystallizeTimeStarts + 58.15f, to: new(-10.44f, -9f))
+            .ShouldKill(ActionId.HallowedWingsKnockback, OffTank);
+
+    [Test]
+    public void ATankInFrontOfTheSecondWingOnVulnDiesWithTooLittleMitigation()
+        => OffTankLeadsBothWings(Rampart).ShouldKill(ActionId.HallowedWingsKnockback, OffTank);
+
+    [Test]
+    public void ATankInFrontOfTheSecondWingOnVulnLivesUnderHeavyCooldowns()
+        => OffTankLeadsBothWings(Rampart, Damnation).ShouldKillNoOneElse();
+
+    [Test]
+    public void ATankInFrontOfTheSecondWingOnVulnLivesWithoutMitigationChecks()
         => Crystallize(OffTank)
             .TeleportAt(CrystallizeTimeStarts + 58.15f, to: new(-10.44f, -11f))
-            .ShouldKill(ActionId.HallowedWingsKnockback, OffTank);
+            .TeleportAt(CrystallizeTimeStarts + 61f, to: new(0, 0))
+            .ShouldKillNoOneElse();
+
+    [Test]
+    public void ANonTankInFrontOfTheSecondWingOnVulnDies()
+        => Crystallize(CasterDps)
+            .TeleportAt(CrystallizeTimeStarts + 58.15f, to: new(-10.44f, -11f))
+            .ShouldKill(ActionId.HallowedWingsKnockback, CasterDps);
+
+    private static NegativeRun<FruP4UsurperAndOracleScenario> OffTankLeadsBothWings(params ushort[] cooldowns)
+        => Crystallize(OffTank)
+            .WithMitigationChecks()
+            .TeleportAt(CrystallizeTimeStarts + 58.15f, to: new(-10.44f, -11f))
+            .At(CrystallizeTimeStarts + 58.2f, p =>
+            {
+                Assert.That(p.Member(OffTank)!.HasStatus(StatusId.MagicVulnerabilityUp), "the first wing left its vuln");
+                foreach (var cooldown in cooldowns) p.Member(OffTank)!.AddStatus(cooldown, 5f);
+            })
+            .TeleportAt(CrystallizeTimeStarts + 61f, to: new(0, 0));
 
     [Test]
     public void NonTankFrontOfWingDies()
