@@ -1,0 +1,207 @@
+{
+  "scenario": "UmadP2ForsakenScenario",
+  "strat": "KR · 09STOP",
+  "sources": [
+    {
+      "label": "09STOP DMU sheet (Korean)",
+      "url": "https://docs.google.com/spreadsheets/d/1xQ_eriIXK9v-KGp2WZ8uSxQaGv4dYH_E2-YqjiEFIrE"
+    }
+  ],
+  "steps": [
+    {
+      "key": {
+        "cls": "UmadP2ForsakenRinonAiHelper",
+        "time": 1,
+        "line": 52
+      },
+      "title": "Line up next to your buddy",
+      "cue": "Kefka appears",
+      "rule": "Supports west, DPS east, each beside their buddy so you can see both markers: MT+H1, OT+H2, M1+R1, M2+R2. Different markers in your pair: you take the first towers (1-3 and 8). The same marker: you help first and take towers 4-7.",
+      "tolerance": 2,
+      "skip": false,
+      "roles": {
+        "MainTank": {
+          "rule": "West group, front row, outside."
+        },
+        "OffTank": {
+          "rule": "West group, front row, inside."
+        },
+        "RegenHealer": {
+          "rule": "West group, behind the main tank."
+        },
+        "ShieldHealer": {
+          "rule": "West group, behind the off tank."
+        },
+        "MeleeDpsA": {
+          "rule": "East group, front row, inside."
+        },
+        "MeleeDpsB": {
+          "rule": "East group, front row, outside."
+        },
+        "PhysRangedDps": {
+          "rule": "East group, behind M1."
+        },
+        "CasterDps": {
+          "rule": "East group, behind M2."
+        }
+      }
+    },
+    {
+      "key": {
+        "cls": "UmadP2ForsakenRinonAiHelper",
+        "time": 10.16,
+        "line": 53
+      },
+      "title": "Towers 1: group 1 soaks",
+      "cue": "Forsaken resolves",
+      "rule": "Group 1 (the pairs with two different markers) soaks. Left and right are as seen from the towers, facing Kefka. Left tower: a stack on the inner edge and the cone far out. Right tower: the other stack on the inner edge and the spread far out. Helpers: the healer baits the cone from outside the left tower, the tank joins the left stack from the middle, both DPS join the right stack from the middle. Same marker twice: healer, tank, melee, ranged; the first in that order goes left.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UmadP2ForsakenRinonAiHelper",
+        "time": 25.17,
+        "line": 54
+      },
+      "title": "Towers 2: group 1 soaks",
+      "cue": "Towers 2 appear",
+      "rule": "Group 1 (the pairs with two different markers) soaks. Each tower holds a cone on the inner edge and a spread on the far edge. Helpers: the healer baits the cone wide of the left tower and the ranged wide of the right one, about 12m out level with Kefka; the tank (left) and the melee (right) bait the clones on the far side of Kefka. Same marker twice: whoever stood further left on your last set goes left.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UmadP2ForsakenRinonAiHelper",
+        "time": 33.3,
+        "line": 55
+      },
+      "title": "Bait Past's or Future's End (1)",
+      "cue": "Kefka casts Past's End or Future's End",
+      "rule": "Read Kefka's cast. Past's End: everyone at max melee between where the next two towers spawn (one more step around); Future's End: everyone at max melee on the opposite side, away from them.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UmadP2ForsakenRinonAiHelper",
+        "time": 39.21,
+        "line": 56
+      },
+      "title": "Towers 3: group 1 soaks",
+      "cue": "Towers 3 appear",
+      "rule": "Group 1 (the pairs with two different markers) soaks. Left and right are as seen from the towers, facing Kefka. Left tower: a stack on the inner edge and the cone far out. Right tower: the other stack on the inner edge and the spread far out. Helpers: the healer baits the cone from outside the left tower, the tank joins the left stack from the middle, both DPS join the right stack from the middle. Same marker twice: whoever stood further left on your last set goes left.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UmadP2ForsakenRinonAiHelper",
+        "time": 47.22,
+        "line": 57
+      },
+      "title": "Towers 4: group 2 soaks",
+      "cue": "Towers 4 appear",
+      "rule": "Group 2 (the pairs who had the same marker) soaks. Each tower holds a cone on the inner edge and a spread on the far edge. Helpers: the healer baits the cone wide of the left tower and the ranged wide of the right one, about 12m out level with Kefka; the tank (left) and the melee (right) bait the clones on the far side of Kefka. Same marker twice: healer, tank, melee, ranged; the first in that order goes left.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UmadP2ForsakenRinonAiHelper",
+        "time": 54.35,
+        "line": 58
+      },
+      "title": "Bait Past's or Future's End (2)",
+      "cue": "Kefka casts Past's End or Future's End",
+      "rule": "Read Kefka's cast. Past's End: everyone at max melee between where the next two towers spawn (one more step around); Future's End: everyone at max melee on the opposite side, away from them.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UmadP2ForsakenRinonAiHelper",
+        "time": 59.26,
+        "line": 59
+      },
+      "title": "Towers 5: group 2 soaks",
+      "cue": "Towers 5 appear",
+      "rule": "Group 2 (the pairs who had the same marker) soaks. Left and right are as seen from the towers, facing Kefka. Left tower: a stack on the inner edge and the cone far out. Right tower: the other stack on the inner edge and the spread far out. Helpers: the healer baits the cone from outside the left tower, the tank joins the left stack from the middle, both DPS join the right stack from the middle. Same marker twice: whoever stood further left on your last set goes left.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UmadP2ForsakenRinonAiHelper",
+        "time": 66.4,
+        "line": 60
+      },
+      "title": "Towers 6: group 2 soaks",
+      "cue": "Towers 6 appear",
+      "rule": "Group 2 (the pairs who had the same marker) soaks. Each tower holds a cone on the inner edge and a spread on the far edge. Helpers: the healer baits the cone wide of the left tower and the ranged wide of the right one, about 12m out level with Kefka; the tank (left) and the melee (right) bait the clones on the far side of Kefka. Same marker twice: whoever stood further left on your last set goes left.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UmadP2ForsakenRinonAiHelper",
+        "time": 75.4,
+        "line": 61
+      },
+      "title": "Bait Past's or Future's End (3)",
+      "cue": "Kefka casts Past's End or Future's End",
+      "rule": "Read Kefka's cast. Past's End: everyone at max melee between where the next two towers spawn (one more step around); Future's End: everyone at max melee on the opposite side, away from them.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UmadP2ForsakenRinonAiHelper",
+        "time": 81.31,
+        "line": 62
+      },
+      "title": "Towers 7: group 2 soaks",
+      "cue": "Towers 7 appear",
+      "rule": "Group 2 (the pairs who had the same marker) soaks. Left and right are as seen from the towers, facing Kefka. Left tower: a stack on the inner edge and the cone far out. Right tower: the other stack on the inner edge and the spread far out. Helpers: the healer baits the cone from outside the left tower, the tank joins the left stack from the middle, both DPS join the right stack from the middle. Same marker twice: whoever stood further left on your last set goes left.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UmadP2ForsakenRinonAiHelper",
+        "time": 90.32,
+        "line": 63
+      },
+      "title": "Towers 8: group 1 soaks",
+      "rule": "Group 1 (the pairs with two different markers) soaks. Each tower holds a cone on the inner edge and a spread on the far edge. Helpers: the healer baits the cone wide of the left tower and the ranged wide of the right one, about 12m out level with Kefka; the tank (left) and the melee (right) bait the clones on the far side of Kefka. Same marker twice: whoever stood further left on your last set goes left.",
+      "tolerance": 2.5,
+      "skip": false,
+      "cue": "Towers 8 appear"
+    },
+    {
+      "key": {
+        "cls": "UmadP2ForsakenRinonAiHelper",
+        "time": 96.45,
+        "line": 68
+      },
+      "title": "Gather between the last towers",
+      "cue": "The last towers resolve",
+      "rule": "Everyone gathers at max melee between the last two towers for the final Past's or Future's End.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UmadP2ForsakenRinonAiHelper",
+        "time": 101.16,
+        "line": 69
+      },
+      "title": "Last Past's or Future's End",
+      "rule": "Past's End: stay between the last towers. Future's End: move straight through to the opposite side of Kefka, max melee.",
+      "tolerance": 2.5,
+      "skip": false,
+      "cue": "Kefka turns to face the party"
+    }
+  ],
+  "draft": true
+}

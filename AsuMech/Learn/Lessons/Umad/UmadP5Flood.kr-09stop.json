@@ -1,0 +1,25 @@
+{
+  "scenario": "UmadP5FloodScenario",
+  "strat": "KR · 09STOP",
+  "sources": [
+    {
+      "label": "09STOP DMU sheet (Korean)",
+      "url": "https://docs.google.com/spreadsheets/d/1xQ_eriIXK9v-KGp2WZ8uSxQaGv4dYH_E2-YqjiEFIrE"
+    }
+  ],
+  "steps": [
+    {
+      "key": {
+        "cls": "UmadP5FloodAi",
+        "time": 1.1,
+        "line": 43
+      },
+      "title": "Flood: start on the safe side, then rotate",
+      "cue": "Chaotic Flood's first waves appear",
+      "rule": "Stack about 4m from Kefka on the side (north, east, south or west) that the first two pairs of waves both miss, and hold it through both hits. After the second hit, and again after the third, move a quarter round Kefka the same way, into ground the waves have already crossed.",
+      "tolerance": 2,
+      "skip": false
+    }
+  ],
+  "draft": true
+}

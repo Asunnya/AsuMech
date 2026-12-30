@@ -70,23 +70,34 @@ UltimateSuppressionScenario	EU · LPDU
 UltimateSuppressionScenario	KR
 UltimateSuppressionScenario	NAUR
 UmadP1OpeningScenario	Merry-Go-Round
+UmadP1OpeningScenario	KR · 09STOP
 UmadP1TeleTrouncingScenario	Tele-trouncing
+UmadP1TeleTrouncingScenario	KR · 09STOP
 UmadP2ForsakenScenario	EU · LPDU
 UmadP2ForsakenScenario	[Old] p3Z Buddy Meow
 UmadP2ForsakenScenario	[Old] zP6 South adjust
 UmadP2ForsakenScenario	Kroxy-Rinon 341 (melee flex)
 UmadP2ForsakenScenario	South Flex 341
 UmadP2ForsakenScenario	Yan
+UmadP2ForsakenScenario	KR · 09STOP
 UmadP2TrinesScenario	Party first CW, tanks near and far
+UmadP2TrinesScenario	KR · 09STOP
 UmadP3BlackHoleScenario	Black Hole: D>S>A
 UmadP3BlackHoleScenario	Black Hole: S>D>A
+UmadP3BlackHoleScenario	KR · 09STOP
 UmadP3DecisiveBattleScenario	Tank LB3 BoA
+UmadP3DecisiveBattleScenario	KR · 09STOP
 UmadP3LimitCutScenario	Standard
+UmadP3LimitCutScenario	KR · 09STOP
 UmadP4KefkaSaysScenario	Kefka Says
 UmadP4KefkaSaysScenario	Kefka Says, gazes: supports N / DPS S
+UmadP4KefkaSaysScenario	KR · 09STOP
 UmadP5CelestriadScenario	Standard
+UmadP5CelestriadScenario	KR · 09STOP
 UmadP5ExaflaresScenario	Spread
+UmadP5ExaflaresScenario	KR · 09STOP
 UmadP5FloodScenario	Rotate
+UmadP5FloodScenario	KR · 09STOP
 UwuP1GarudaScenario	EU · LPDU
 UwuP1GarudaScenario	KR
 UwuP1GarudaScenario	Zeal / The Balance

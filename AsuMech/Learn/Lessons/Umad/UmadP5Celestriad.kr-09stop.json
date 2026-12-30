@@ -1,0 +1,73 @@
+{
+  "scenario": "UmadP5CelestriadScenario",
+  "strat": "KR · 09STOP",
+  "sources": [
+    {
+      "label": "09STOP DMU sheet (Korean)",
+      "url": "https://docs.google.com/spreadsheets/d/1xQ_eriIXK9v-KGp2WZ8uSxQaGv4dYH_E2-YqjiEFIrE"
+    }
+  ],
+  "steps": [
+    {
+      "key": {
+        "cls": "UmadP5CelestriadAi",
+        "time": 7.6,
+        "line": 37
+      },
+      "title": "First towers: one element clockwise",
+      "cue": "Fire, Ice or Lightning Resistance Down on you; four towers light up",
+      "rule": "With a debuff, take the lit tower of the next element clockwise from yours. Share it with the player who has the same debuff, one on each side. No debuff: two towers of one element light up, take the clockwise one of those two (the right one as you look out from Kefka).",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UmadP5CelestriadAi",
+        "time": 12.18,
+        "line": 38
+      },
+      "title": "Catastrophic Choice: read Kefka's staff",
+      "cue": "Kefka's staff turns green or brown",
+      "rule": "Stay in your tower beside your partner and look at Kefka's staff. Green (wind) hits the outside: stand in the half of the tower closest to Kefka. Brown (earth) hits around Kefka: stand in the half furthest from him.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UmadP5CelestriadAi",
+        "time": 15.9,
+        "line": 39
+      },
+      "title": "Second towers: one more element clockwise",
+      "cue": "The first towers and Catastrophic Choice go off",
+      "rule": "With a debuff, go on clockwise to the next element's lit tower. No debuff: two towers of one element light up, take the clockwise one of those two (the right one as you look out from Kefka); it may be on either side of your last one. No Catastrophic Choice this time.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UmadP5CelestriadAi",
+        "time": 22.1,
+        "line": 40
+      },
+      "title": "Third towers: your own element",
+      "cue": "The second towers go off",
+      "rule": "With a debuff, one more step clockwise brings you to the tower of your own element. No debuff: two towers of one element light up, take the clockwise one of those two (the right one as you look out from Kefka).",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UmadP5CelestriadAi",
+        "time": 24.34,
+        "line": 41
+      },
+      "title": "Second Catastrophic Choice: read the staff again",
+      "cue": "Kefka's staff turns green or brown",
+      "rule": "Stay in your tower beside your partner and look at Kefka's staff. Green (wind) hits the outside: stand in the half of the tower closest to Kefka. Brown (earth) hits around Kefka: stand in the half furthest from him.",
+      "tolerance": 2.5,
+      "skip": false
+    }
+  ],
+  "draft": true
+}

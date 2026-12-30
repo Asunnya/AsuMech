@@ -1,0 +1,109 @@
+{
+  "scenario": "UmadP2TrinesScenario",
+  "strat": "KR · 09STOP",
+  "sources": [
+    {
+      "label": "09STOP DMU sheet (Korean)",
+      "url": "https://docs.google.com/spreadsheets/d/1xQ_eriIXK9v-KGp2WZ8uSxQaGv4dYH_E2-YqjiEFIrE"
+    }
+  ],
+  "steps": [
+    {
+      "key": {
+        "cls": "UmadP2TrinesAi",
+        "time": 0.3,
+        "line": 37
+      },
+      "title": "Wait in the middle",
+      "cue": "Kefka appears",
+      "rule": "Stack just south of Kefka in the middle while the trines appear.",
+      "tolerance": 1.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UmadP2TrinesAi",
+        "time": 8.32,
+        "line": 38
+      },
+      "title": "Dodge the half-room wings",
+      "cue": "Wings of Destruction cast starts",
+      "rule": "Stack 3.5m out on the half Wings of Destruction doesn't cover: east if the wings sweep the west half, west if they sweep the east.",
+      "tolerance": 1.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UmadP2TrinesAi",
+        "time": 12.3,
+        "line": 39
+      },
+      "title": "Wait in the middle for the first trines",
+      "cue": "Wings of Destruction resolves",
+      "rule": "Go back to the middle and read the first three trines, looking outward. Three in a row: left, middle, right. A pair and a lone one: the left and right of the pair, then the lone one. All three apart: left, the north or south one, right. In that order they go to the main tank, the off tank and the party.",
+      "tolerance": 2.5,
+      "skip": false,
+      "roles": {
+        "MainTank": {
+          "rule": "Find the left trine: the left of three in a row, the left of a pair, or the left one when all are apart."
+        },
+        "OffTank": {
+          "rule": "Find the middle trine: the middle of three in a row, the right of a pair, or the north or south one when all are apart."
+        }
+      }
+    },
+    {
+      "key": {
+        "cls": "UmadP2TrinesAi",
+        "time": 17.94,
+        "line": 40
+      },
+      "title": "Dive into the first explosion",
+      "cue": "The first trines explode",
+      "rule": "As the first trines go off, sprint out of the middle, each into your own. The party stacks in the last one. The Wings of Destruction busters hit the nearest and the farthest player, so nobody else may be closer than the off tank or further than the main tank.",
+      "tolerance": 2,
+      "skip": false,
+      "roles": {
+        "MainTank": {
+          "rule": "Your trine, at the wall: you take the far buster."
+        },
+        "OffTank": {
+          "rule": "Your trine, on the side closest to Kefka: you take the near buster."
+        }
+      }
+    },
+    {
+      "key": {
+        "cls": "UmadP2TrinesAi",
+        "time": 22.48,
+        "line": 41
+      },
+      "title": "Share Ultimate Embrace",
+      "cue": "The near and far Wings of Destruction busters land",
+      "rule": "The party holds its trine. The main tank runs to the off tank and they share Ultimate Embrace there.",
+      "tolerance": 1.5,
+      "skip": false,
+      "roles": {
+        "MainTank": {
+          "rule": "Run in from the wall to the off tank and share the buster."
+        },
+        "OffTank": {
+          "rule": "Hold your spot; the main tank comes to you."
+        }
+      }
+    },
+    {
+      "key": {
+        "cls": "UmadP2TrinesAi",
+        "time": 29.64,
+        "line": 42
+      },
+      "title": "Back to the middle",
+      "cue": "Ultimate Embrace lands",
+      "rule": "Stack on Kefka in the middle for Aero III Assault.",
+      "tolerance": 1.5,
+      "skip": false
+    }
+  ],
+  "draft": true
+}

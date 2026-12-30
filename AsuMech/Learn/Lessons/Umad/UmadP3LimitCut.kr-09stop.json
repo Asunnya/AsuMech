@@ -1,0 +1,129 @@
+{
+  "scenario": "UmadP3LimitCutScenario",
+  "strat": "KR · 09STOP",
+  "sources": [
+    {
+      "label": "09STOP DMU sheet (Korean)",
+      "url": "https://docs.google.com/spreadsheets/d/1xQ_eriIXK9v-KGp2WZ8uSxQaGv4dYH_E2-YqjiEFIrE"
+    }
+  ],
+  "steps": [
+    {
+      "key": {
+        "cls": "UmadP3LimitCutAi",
+        "time": 0.5,
+        "line": 31
+      },
+      "title": "Stack on the bosses by the wind crystal",
+      "cue": "Headwind or Tailwind on you",
+      "rule": "Stack with the party about 6m from the centre, toward the wind crystal. The main tank holds Chaos there, a step further out.",
+      "roles": {
+        "OffTank": {
+          "rule": "Hold Exdeath about 9m from the centre, toward the wind crystal, a step to the left of the main tank as you look out from the centre."
+        }
+      },
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UmadP3LimitCutAi",
+        "time": 4.5,
+        "line": 32
+      },
+      "title": "Umbra Smash: one player baits it far out",
+      "cue": "Chaos is about to cast Umbra Smash",
+      "rule": "The player baiting Umbra Smash (the physical ranged, unless you chose someone else) runs to the wall opposite the wind crystal, to be the farthest from Chaos.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UmadP3LimitCutAi",
+        "time": 8.3,
+        "line": 33
+      },
+      "title": "Tanks join the stack",
+      "cue": "Exdeath casts Vacuum Wave",
+      "rule": "Tanks step in from the bosses to the party's stack, about 6m from the centre toward the wind crystal.",
+      "tolerance": 2,
+      "skip": false,
+      "roles": {
+        "OffTank": {
+          "rule": "Step into the stack and press the tank limit break as Vacuum Wave finishes casting."
+        }
+      }
+    },
+    {
+      "key": {
+        "cls": "UmadP3LimitCutAi",
+        "time": 8.4,
+        "line": 34
+      },
+      "title": "Baiter: run back to the stack",
+      "cue": "Umbra Smash starts casting",
+      "rule": "Umbra Smash is locked to where you stood when its cast started, so run straight back to the party's stack, toward the wind crystal.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UmadP3LimitCutAi",
+        "time": 17.5,
+        "line": 37
+      },
+      "title": "Stack for the Cyclones",
+      "cue": "Vacuum Wave has knocked you back",
+      "rule": "Everyone stacks about 5m past the centre, on the side opposite Exdeath and the wind crystal.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UmadP3LimitCutAi",
+        "time": 20.6,
+        "line": 38
+      },
+      "title": "Limit Cut: go to your number's spot",
+      "cue": "A number over your head",
+      "rule": "Find the clone that charges on your number and stand at the wall straight across from it, half a spot further along the way the charges walk.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UmadP3LimitCutAi",
+        "time": 32.7,
+        "line": 39
+      },
+      "title": "Leave Thunder III to the tank",
+      "cue": "The last charge goes off",
+      "rule": "The tank taking Thunder III stays on Exdeath. The party stacks about 6m past the centre, opposite the corner where the wind crystal was, and keeps at least 10m from Exdeath so the hit goes to the tank.",
+      "roles": {
+        "OffTank": {
+          "rule": "When the main tank takes Thunder III, wait about 11m from the centre toward the corner where the wind crystal was, at least 10m from Exdeath. If you take the first hit, stay on Exdeath instead."
+        }
+      },
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UmadP3LimitCutAi",
+        "time": 47,
+        "line": 43
+      },
+      "title": "Back to the bosses",
+      "cue": "Epic Hero or Fated Hero on you",
+      "rule": "Stack with the party about 6m from the centre, toward the corner where the wind crystal was. The main tank holds Chaos there, a step further out.",
+      "roles": {
+        "OffTank": {
+          "rule": "Hold Exdeath about 9m from the centre, toward the corner where the wind crystal was, a step to the left of the main tank as you look out from the centre."
+        }
+      },
+      "tolerance": 2,
+      "skip": false
+    }
+  ],
+  "draft": true
+}

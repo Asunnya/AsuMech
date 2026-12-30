@@ -1,0 +1,137 @@
+{
+  "scenario": "UmadP1TeleTrouncingScenario",
+  "strat": "KR · 09STOP",
+  "sources": [
+    {
+      "label": "09STOP DMU sheet (Korean)",
+      "url": "https://docs.google.com/spreadsheets/d/1xQ_eriIXK9v-KGp2WZ8uSxQaGv4dYH_E2-YqjiEFIrE"
+    }
+  ],
+  "steps": [
+    {
+      "key": {
+        "cls": "UmadP1TeleTrouncingAi",
+        "time": 7.5,
+        "line": 43
+      },
+      "title": "Place your first arrow (7s)",
+      "cue": "Tele-portent on you",
+      "rule": "Arrows go around the four number markers. Two matching arrows take a corner of the arena outside a marker: Down at 1, Left at 2, Up at 3, Right at 4, the 7-second arrow right on the corner. Two different arrows stand just inside that ring, one on each side of a marker: Left and Up at 1, Up and Right at 2, Right and Down at 3, Down and Left at 4. Drop your 7-second arrow first.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UmadP1TeleTrouncingAi",
+        "time": 14.4,
+        "line": 44
+      },
+      "title": "Place your second arrow (10s)",
+      "cue": "Your first arrow goes off",
+      "rule": "Move to your 10-second arrow's spot at the same marker: with matching arrows, one step along the wall the way your arrow points; with different arrows, the other side of the marker.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UmadP1TeleTrouncingAi",
+        "time": 17.5,
+        "line": 47
+      },
+      "title": "Trap stacks: supports north, DPS south",
+      "cue": "Your second arrow goes off",
+      "rule": "Supports stack 6.5m north of the middle, DPS 6.5m south. Each group's Double-trouble Trap player stands 2.5m behind it, further out on the same line, so the knockback throws the group through Kefka to the other side.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UmadP1TeleTrouncingAi",
+        "time": 24.3,
+        "line": 50
+      },
+      "title": "Take your fixed tether spot",
+      "cue": "The Trap's knockback lands",
+      "rule": "Everyone has one fixed spot for the statue's tether, whichever tether they hold, on the diagonals through the number markers: tanks and melee inside the box, healers and ranged on the markers behind them. The spacing matters: the confused players run at whoever is nearest.",
+      "roles": {
+        "MainTank": {
+          "rule": "Inside marker 1, north-west."
+        },
+        "OffTank": {
+          "rule": "Inside marker 2, north-east."
+        },
+        "RegenHealer": {
+          "rule": "On marker 4, south-west."
+        },
+        "ShieldHealer": {
+          "rule": "On marker 3, south-east."
+        },
+        "MeleeDpsA": {
+          "rule": "Inside marker 4, south-west."
+        },
+        "MeleeDpsB": {
+          "rule": "Inside marker 3, south-east."
+        },
+        "PhysRangedDps": {
+          "rule": "On marker 1, north-west."
+        },
+        "CasterDps": {
+          "rule": "On marker 2, north-east."
+        }
+      },
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UmadP1TeleTrouncingAi",
+        "time": 35.2,
+        "line": 56
+      },
+      "skip": false,
+      "title": "Gather: supports west, DPS east",
+      "cue": "Kefka is about to cast Mystery Magic",
+      "rule": "Supports gather about 10m west of Kefka, DPS 10m east, before the spell shows.",
+      "tolerance": 2
+    },
+    {
+      "key": {
+        "cls": "UmadP1TeleTrouncingAi",
+        "time": 37.6,
+        "line": 57
+      },
+      "skip": false,
+      "title": "Last Mystery Magic: stack or spread on your side",
+      "cue": "Kefka starts Mystery Magic",
+      "rule": "Flagrant Fire is a stack or a spread; a fake orb on Kefka flips what the marker shows. Stay on your side, supports west and DPS east. Stack: your four stand together, clear of the real lightning lanes. Spread: tanks and ranged take the north half, healers and melee the south half, at least 5m apart and out of the lanes. The settings also have a version with one fixed spot each.",
+      "tolerance": 2.5,
+      "roles": {
+        "MainTank": {
+          "rule": "Spread: north-west."
+        },
+        "OffTank": {
+          "rule": "Spread: north-west, further out than the main tank or beside him."
+        },
+        "RegenHealer": {
+          "rule": "Spread: south-west."
+        },
+        "ShieldHealer": {
+          "rule": "Spread: south-west, further out than H1 or beside them."
+        },
+        "MeleeDpsA": {
+          "rule": "Spread: south-east."
+        },
+        "MeleeDpsB": {
+          "rule": "Spread: south-east, further out than M1 or beside them."
+        },
+        "PhysRangedDps": {
+          "rule": "Spread: north-east."
+        },
+        "CasterDps": {
+          "rule": "Spread: north-east, further out than R1 or beside them."
+        }
+      }
+    }
+  ],
+  "draft": true
+}
