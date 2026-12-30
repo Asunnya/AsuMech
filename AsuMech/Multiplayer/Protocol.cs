@@ -450,7 +450,7 @@ public sealed record TeaP1LivingLiquidAiReplayStateMessage(
     PartyRole[] Throttled) : MpMessage, IScenarioReplayStateMessage;
 
 // The numbers and the first Hawk Blaster axis; a dead number's retarget is the host's alone.
-public sealed record TeaI1LimitCutAiReplayStateMessage(PartyRole[] Numbers, int FirstBlasterAxis) : MpMessage, IScenarioReplayStateMessage;
+public sealed record TeaI1LimitCutAiReplayStateMessage(PartyRole[] Numbers, int FirstBlasterAxis, bool SixOnTheLamp = false) : MpMessage, IScenarioReplayStateMessage;
 
 // Every roll; water's later holders are picked live and the peer reads them off its own screen.
 // Nisi and Judgment: a letter per role in PartyRole order, -1 for none.

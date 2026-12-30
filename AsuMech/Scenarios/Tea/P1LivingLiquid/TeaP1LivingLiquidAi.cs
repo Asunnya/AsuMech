@@ -10,12 +10,13 @@ using static AsuMech.Core.Game.Party.PartyRole;
 
 namespace AsuMech.Scenarios.Tea.P1LivingLiquid;
 
-public sealed class TeaP1LivingLiquidAi(bool tuufless = false, bool lpdu = false) : IScenarioAi<TeaP1LivingLiquidState>
+public sealed class TeaP1LivingLiquidAi(bool tuufless = false, bool lpdu = false, bool kr = false) : IScenarioAi<TeaP1LivingLiquidState>
 {
     public static TeaP1LivingLiquidAi Lpdu => new(lpdu: true);
+    public static TeaP1LivingLiquidAi Kr => new(kr: true);
 
-    public string Name => lpdu ? "EU · LPDU" : tuufless ? "Tuufless (Elemental)" : "Living Liquid APT";
-    public string Group => lpdu ? "EU" : tuufless ? "JP" : "NA";
+    public string Name => kr ? "KR" : lpdu ? "EU · LPDU" : tuufless ? "Tuufless (Elemental)" : "Living Liquid APT";
+    public string Group => kr ? "KR" : lpdu ? "EU" : tuufless ? "JP" : "NA";
 
     private const float TornadoBaitDistance = 8.8f;
     private const float TornadoArcDistance = 9.1f;
@@ -48,6 +49,14 @@ public sealed class TeaP1LivingLiquidAi(bool tuufless = false, bool lpdu = false
     private TornadoT First => state.FirstTornadoes;
     private TornadoT Second => state.SecondTornadoes;
 
+    private PartyRole WestMelee => kr ? MeleeDpsA : MeleeDpsB;
+    private PartyRole EastMelee => kr ? MeleeDpsB : MeleeDpsA;
+    private PartyRole WestHealer => kr ? RegenHealer : ShieldHealer;
+    private PartyRole EastHealer => kr ? ShieldHealer : RegenHealer;
+
+    private Vector2 HandHold => kr ? ClosedEndUp(First, -6.8f, 7.8f) : First.Abs(new Vector2(0f, -13f));
+    private Vector2 MainTankPull => kr ? ClosedEndUp(First, 9.7f, -15.6f) : Bait(First, TornadoT.South, -60f);
+
     public void Run(TeaP1LivingLiquidState stateParam, SimWorld worldParam)
     {
         state = stateParam;
@@ -75,19 +84,8 @@ public sealed class TeaP1LivingLiquidAi(bool tuufless = false, bool lpdu = false
         world.Events.Add(26.8f, TakeTheHandNorthPastTheParty);
 
         ai.UseAction(29.85f, MainTank, Enmity.ProvokeActionId, () => HandTellsParting() ? state.Objects.LiquidHand : null);
-        ai.Move(30.2f, () => AiMove.Single(OffTank, First.Abs(new Vector2(0f, -11f))));
-        Walk(31.4f, MainTank, () => [Bait(First, TornadoT.South, -72.5f, TornadoArcDistance), Bait(First, TornadoT.South, -60f)]);
-        Walk(32.5f, MainTank, () => [Bait(First, TornadoT.South, -72.5f, TornadoArcDistance), Bait(First, TornadoT.South, -100f)]);
-        if (tuufless)
-        {
-            Walk(32.5f, RegenHealer, () => [BesidePuddle(First, TornadoT.East, 17f, TornadoArcDistance), BesidePuddle(First, TornadoT.East, 5f)]);
-            Walk(32.5f, ShieldHealer, () => [BesidePuddle(First, TornadoT.West, 173f, TornadoArcDistance), BesidePuddle(First, TornadoT.West, 185f)]);
-        }
-        else
-        {
-            Walk(32.5f, PhysRangedDps, () => [Bait(First, TornadoT.East, 72.5f, TornadoArcDistance), Bait(First, TornadoT.East, 85f)]);
-            Walk(32.5f, CasterDps, () => [Bait(First, TornadoT.West, -72.5f, TornadoArcDistance), Bait(First, TornadoT.West, -85f)]);
-        }
+        if (kr) BaitFirstPuddlesWithTheHealersAndRanged();
+        else BaitFirstPuddlesWithTheMainTank();
         for (var k = 0; k < TeaP1LivingLiquidState.DollBearings.Length; k++)
         {
             var doll = k;
@@ -97,20 +95,20 @@ public sealed class TeaP1LivingLiquidAi(bool tuufless = false, bool lpdu = false
         world.Events.Add(33.6f, () => RouteAroundBosses(MainTank, null, MeleeDpsA, MeleeDpsB));
         ai.Move(37.6f, () => ByRole((MeleeDpsA, MeleeOnDoll(MeleeDpsA)), (MeleeDpsB, MeleeOnDoll(MeleeDpsB))));
 
-        if (tuufless)
+        if (tuufless || kr)
         {
             Walk(39.4f, RegenHealer, () => [ClosedEndUp(First, -8f, -9f), ClosedEndUp(First, -1.5f, 4.5f)]);
             Walk(39.4f, ShieldHealer, () => [ClosedEndUp(First, 1.5f, 4.5f)]);
         }
         else
             ai.Move(38.65f, () => ByRole((RegenHealer, First.Abs(new Vector2(-1.5f, -4.5f))), (ShieldHealer, First.Abs(new Vector2(1.5f, -4.5f)))));
-        CarryDollsToABoss(MeleeDpsA, 38.65f, () => First.Abs(new Vector2(-3f, -9f)), feedFrom: 38.65f, backFrom: 46.5f, () => First.Abs(new Vector2(-2f, -4f)));
-        CarryDollsToABoss(MeleeDpsB, 38.65f, () => First.Abs(new Vector2(3f, -9f)), feedFrom: 38.65f, backFrom: 46.5f, () => First.Abs(new Vector2(2f, -4f)));
+        CarryDollsToABoss(EastMelee, 38.65f, () => kr ? ClosedEndUp(First, -5.6f, -8.2f) : First.Abs(new Vector2(-3f, -9f)), feedFrom: 38.65f, backFrom: 46.5f, () => First.Abs(new Vector2(-2f, -4f)));
+        CarryDollsToABoss(WestMelee, 38.65f, () => kr ? ClosedEndUp(First, -9f, -5.5f) : First.Abs(new Vector2(3f, -9f)), feedFrom: 38.65f, backFrom: 46.5f, () => First.Abs(new Vector2(2f, -4f)));
         CarryDollsToABoss(PhysRangedDps, 38.65f, null, feedFrom: 49.3f, backFrom: 53.6f, () => First.Abs(new Vector2(2f, -3f)));
         CarryDollsToABoss(CasterDps, 38.65f, null, feedFrom: 49.3f, backFrom: 53.6f, () => First.Abs(new Vector2(-2f, -3f)));
         ai.UseAction(40.5f, OffTank, Enmity.ProvokeActionId, () => state.Objects.LiquidHand);
         ai.Move(40.6f, () => AiMove.Single(OffTank, First.Abs(new Vector2(-1f, -2f))));
-        Walk(41.3f, MainTank, () => [Bait(First, TornadoT.South, -72.5f, TornadoArcDistance), Bait(First, TornadoT.South, -60f), WhereLivingLiquidStopsAtCentre()]);
+        Walk(41.3f, MainTank, () => kr ? [WhereLivingLiquidStopsAtCentre()] : [Bait(First, TornadoT.South, -72.5f, TornadoArcDistance), Bait(First, TornadoT.South, -60f), WhereLivingLiquidStopsAtCentre()]);
 
         ai.Move(53.8f, () => ByRole((MainTank, AroundLivingLiquid(First, 135f, 3.9f)), (OffTank, AroundLiquidHand(First, 225f, 2f))));
         ai.Move(LineUpAt, LineUpNorthOfLivingLiquid);
@@ -119,15 +117,15 @@ public sealed class TeaP1LivingLiquidAi(bool tuufless = false, bool lpdu = false
         ai.Move(70.95f, SwapInForSecondWave);
 
         ai.Move(74.1f, () => InFrame(First,
-            (MainTank, 2.8f, 2.8f), (OffTank, -4f, 7f), (MeleeDpsA, -1.5f, -6.5f), (MeleeDpsB, 1.5f, -6.5f),
-            (RegenHealer, -1.5f, -8f), (ShieldHealer, 1.5f, -8f), (CasterDps, -3f, -9f), (PhysRangedDps, 3f, -9f)));
+            (MainTank, 2.8f, 2.8f), (OffTank, -4f, 7f), (EastMelee, -1.5f, -6.5f), (WestMelee, 1.5f, -6.5f),
+            (EastHealer, -1.5f, -8f), (WestHealer, 1.5f, -8f), (CasterDps, -3f, -9f), (PhysRangedDps, 3f, -9f)));
         ai.Move(85.8f, () => InFrame(First,
-            (OffTank, -3.5f, 2f), (MeleeDpsA, -1.5f, -3f), (MeleeDpsB, 1.5f, -3f), (RegenHealer, -1.5f, -4.5f),
-            (ShieldHealer, 1.5f, -4.5f), (CasterDps, -3f, -4f), (PhysRangedDps, 3f, -4f)));
+            (OffTank, -3.5f, 2f), (EastMelee, -1.5f, -3f), (WestMelee, 1.5f, -3f), (EastHealer, -1.5f, -4.5f),
+            (WestHealer, 1.5f, -4.5f), (CasterDps, -3f, -4f), (PhysRangedDps, 3f, -4f)));
 
-        if (tuufless)
+        if (tuufless || kr)
         {
-            RunTuuflessSecondProteans();
+            RunFarFourOnThePuddlesSecondProteans();
             return;
         }
         ai.Move(92.7f, LineUpForSecondProteans);
@@ -160,7 +158,33 @@ public sealed class TeaP1LivingLiquidAi(bool tuufless = false, bool lpdu = false
         ai.Move(119.2f, () => HandTellsPrayer() ? DragBossesApart() : RegroupClearOfEmboli(), jitter: 0f);
     }
 
-    private void RunTuuflessSecondProteans()
+    private void BaitFirstPuddlesWithTheMainTank()
+    {
+        ai.Move(30.2f, () => AiMove.Single(OffTank, First.Abs(new Vector2(0f, -11f))));
+        Walk(31.4f, MainTank, () => [Bait(First, TornadoT.South, -72.5f, TornadoArcDistance), Bait(First, TornadoT.South, -60f)]);
+        Walk(32.5f, MainTank, () => [Bait(First, TornadoT.South, -72.5f, TornadoArcDistance), Bait(First, TornadoT.South, -100f)]);
+        if (tuufless)
+        {
+            Walk(32.5f, RegenHealer, () => [BesidePuddle(First, TornadoT.East, 17f, TornadoArcDistance), BesidePuddle(First, TornadoT.East, 5f)]);
+            Walk(32.5f, ShieldHealer, () => [BesidePuddle(First, TornadoT.West, 173f, TornadoArcDistance), BesidePuddle(First, TornadoT.West, 185f)]);
+        }
+        else
+        {
+            Walk(32.5f, PhysRangedDps, () => [Bait(First, TornadoT.East, 72.5f, TornadoArcDistance), Bait(First, TornadoT.East, 85f)]);
+            Walk(32.5f, CasterDps, () => [Bait(First, TornadoT.West, -72.5f, TornadoArcDistance), Bait(First, TornadoT.West, -85f)]);
+        }
+    }
+
+    private void BaitFirstPuddlesWithTheHealersAndRanged()
+    {
+        ai.Move(28.4f, () => AiMove.Single(RegenHealer, BesidePuddle(First, TornadoT.South, 284f, 8.2f)));
+        ai.Move(30.2f, () => AiMove.Single(OffTank, ClosedEndUp(First, 13.2f, -9.3f)));
+        Walk(32.5f, RegenHealer, () => [BesidePuddle(First, TornadoT.South, 271f, TornadoArcDistance), BesidePuddle(First, TornadoT.South, 262f)]);
+        Walk(32.5f, ShieldHealer, () => [BesidePuddle(First, TornadoT.West, 173f, TornadoArcDistance), BesidePuddle(First, TornadoT.West, 185f)]);
+        Walk(32.5f, PhysRangedDps, () => [BesidePuddle(First, TornadoT.East, 187f, TornadoArcDistance), BesidePuddle(First, TornadoT.East, 175f)]);
+    }
+
+    private void RunFarFourOnThePuddlesSecondProteans()
     {
         ai.Move(92.7f, TuuflessThrottleStacks);
         ai.UseAction(95.98f, RegenHealer, Esuna.ActionId, CleanseTopDown);
@@ -172,20 +196,22 @@ public sealed class TeaP1LivingLiquidAi(bool tuufless = false, bool lpdu = false
         world.Events.Add(103.05f, NoteLivingLiquidFacing);
         ai.Move(103.1f, () => ByRole(
             (MainTank, AroundFacing(320f, 3f)), (OffTank, AroundFacingWithConeOff(ClosedEndUp(Second, -12.3f, 8.4f), 270f, 3f)),
-            (MeleeDpsB, AroundFacingWithConeOff(ClosedEndUp(Second, 12.9f, -8.9f), 90f, 3f)), (MeleeDpsA, AroundFacing(255f, 3f)),
+            (MeleeDpsB, kr ? AroundFacing(120f, 3f) : AroundFacingWithConeOff(ClosedEndUp(Second, 12.9f, -8.9f), 90f, 3f)), (MeleeDpsA, AroundFacing(kr ? 240f : 255f, 3f)),
             (RegenHealer, ClosedEndUp(Second, -12.3f, 8.4f)), (ShieldHealer, ClosedEndUp(Second, 12.3f, 8.4f)),
             (PhysRangedDps, ClosedEndUp(Second, 8.7f, -13.5f)), (CasterDps, ClosedEndUp(Second, 12.9f, -8.9f))));
         ai.UseAction(103.48f, RegenHealer, Esuna.ActionId, CleanseTopDown);
         ai.UseAction(103.58f, ShieldHealer, Esuna.ActionId, CleanseBottomUp);
-        ai.Move(107.0f, () => AiMove.Single(MeleeDpsA, AroundFacing(180f, 3f)));
-        ai.Move(109.0f, () => ByRole(
+        ai.Move(107.0f, () => kr
+            ? ByRole((MeleeDpsA, AroundFacing(200f, 3f)), (MeleeDpsB, AroundFacing(160f, 3f)))
+            : AiMove.Single(MeleeDpsA, AroundFacing(180f, 3f)));
+        ai.Move(109.0f, () => kr ? KrFarFourComeIn() : ByRole(
             (PhysRangedDps, AroundFacing(40f, 2.6f)), (CasterDps, AroundFacing(80f, 2.6f)), (ShieldHealer, AroundFacing(140f, 2.6f)),
             (RegenHealer, AroundFacing(220f, 2.6f)), (MainTank, AroundFacing(320f, 5f)), (OffTank, AroundFacing(295f, 5.5f)),
             (MeleeDpsA, AroundFacing(270f, 5.5f)), (MeleeDpsB, AroundFacing(110f, 5.5f))));
         ai.Move(111.3f, () => ByRole(
             (MainTank, BesidePuddle(Second, TornadoT.South, 287f)), (MeleeDpsA, BesidePuddle(Second, TornadoT.East, 135f)),
             (MeleeDpsB, BesidePuddle(Second, TornadoT.West, 225f))));
-        ai.Move(113.3f, () => AiMove.Single(OffTank, ClosedEndUp(Second, 15f, -9f)));
+        ai.Move(113.3f, () => AiMove.Single(OffTank, kr ? ClosedEndUp(Second, 0.7f, 12.1f) : ClosedEndUp(Second, 15f, -9f)));
         ai.Move(115.0f, () => AiMove.Single(MainTank, ClosedEndUp(Second, -9f, -8f)));
 
         ai.Move(114.3f, () => InFrame(Second,
@@ -194,6 +220,11 @@ public sealed class TeaP1LivingLiquidAi(bool tuufless = false, bool lpdu = false
         ai.Move(118.95f, () => HandTellsPrayer() ? DragBossesApart() : AiMove.Create().NaturalOrder(), jitter: 0f);
         ai.Move(119.2f, () => HandTellsPrayer() ? DragBossesApart() : RegroupClearOfEmboli(), jitter: 0f);
     }
+
+    private IAiMove KrFarFourComeIn() => ByRole(
+        (PhysRangedDps, AroundFacing(35f, 2.6f)), (CasterDps, AroundFacing(75f, 2.6f)), (ShieldHealer, AroundFacing(160f, 2.6f)),
+        (RegenHealer, AroundFacing(198f, 2.6f)), (MainTank, AroundFacing(315f, 5f)), (OffTank, AroundFacing(308f, 6f)),
+        (MeleeDpsA, AroundFacing(239f, 6.5f)), (MeleeDpsB, AroundFacing(118f, 6.5f)));
 
     private IAiMove TuuflessThrottleStacks() => ByRole(
         (MainTank, ClosedEndUp(Second, -0.6f, -4f)), (OffTank, ClosedEndUp(Second, 0.6f, -4f)),
@@ -211,7 +242,7 @@ public sealed class TeaP1LivingLiquidAi(bool tuufless = false, bool lpdu = false
         (ShieldHealer, new Vector2(3f, 4.5f)), (MeleeDpsA, new Vector2(-2.5f, 2.5f)), (MeleeDpsB, new Vector2(2.5f, 2.5f)),
         (PhysRangedDps, new Vector2(1.5f, 5f)), (CasterDps, new Vector2(-1.5f, 5f)));
 
-    private IAiMove SpreadForFirstTornadoes() => tuufless ? TuuflessSpreadForFirstTornadoes() : ByRole(
+    private IAiMove SpreadForFirstTornadoes() => kr ? KrSpreadForFirstTornadoes() : tuufless ? TuuflessSpreadForFirstTornadoes() : ByRole(
         (PhysRangedDps, Bait(First, TornadoT.East, 60f)),
         (CasterDps, Bait(First, TornadoT.West, -60f)),
         (RegenHealer, ClearOfTheHandsWalk(RegenHealer, First.Abs(First.Cardinal ? new Vector2(-3f, -8.5f) : new Vector2(3f, -8.5f)))),
@@ -223,8 +254,14 @@ public sealed class TeaP1LivingLiquidAi(bool tuufless = false, bool lpdu = false
         (PhysRangedDps, ClosedEndUp(First, -10.9f, 12f)),
         (CasterDps, ClosedEndUp(First, 6.8f, 15.9f)));
 
+    private IAiMove KrSpreadForFirstTornadoes() => ByRole(
+        (RegenHealer, ClosedEndUp(First, -9.2f, -9.4f)),
+        (ShieldHealer, BesidePuddle(First, TornadoT.West, 162f, 8.2f)),
+        (PhysRangedDps, BesidePuddle(First, TornadoT.East, 198f, 8.2f)),
+        (CasterDps, ClosedEndUp(First, 10.5f, 11.2f)));
+
     private IAiMove TakeDollSpotsAndHoldTheHandNorth() => ByRole(
-        (OffTank, First.Abs(new Vector2(0f, -13f))),
+        (OffTank, HandHold),
         (MeleeDpsA, ClearOfTheHandsWalk(MeleeDpsA, MeleeBesideDoll(MeleeDpsA))),
         (MeleeDpsB, ClearOfTheHandsWalk(MeleeDpsB, MeleeBesideDoll(MeleeDpsB))));
 
@@ -235,9 +272,9 @@ public sealed class TeaP1LivingLiquidAi(bool tuufless = false, bool lpdu = false
     {
         var handRadius = state.Objects.LiquidHand?.HitboxRadius ?? 1.6f;
         var memberRadius = world.Party.Get(role)?.HitboxRadius ?? 0.5f;
-        var rest = First.Abs(new Vector2(0f, -13f + handRadius + memberRadius + TeaConstants.Geometry.EnemyReach));
+        var rest = HandHold - Vector2.Normalize(HandHold) * (handRadius + memberRadius + TeaConstants.Geometry.EnemyReach);
         var stop = handRadius + TankRadius + TeaConstants.Geometry.EnemyReach;
-        var lanes = new[] { Bait(First, TornadoT.South, -85f), Bait(First, TornadoT.South, -60f), Bait(First, TornadoT.South, -100f) }
+        var lanes = (kr ? [MainTankPull] : new[] { Bait(First, TornadoT.South, -85f), Bait(First, TornadoT.South, -60f), Bait(First, TornadoT.South, -100f) })
             .Select(b => (A: rest, B: b + Vector2.Normalize(rest - b) * stop)).ToList();
         var keep = handRadius + memberRadius + HitboxMargin + 0.3f;
         bool Clear(Vector2 p) => lanes.All(l => DistanceToSegment(p, l.A, l.B) >= keep);
@@ -259,7 +296,7 @@ public sealed class TeaP1LivingLiquidAi(bool tuufless = false, bool lpdu = false
             return AiMove.Create().NaturalOrder();
         var livingLiquidAt = Flat(livingLiquid.Position);
         var handAt = Flat(hand.Position);
-        var bait = Bait(First, TornadoT.South, -60f);
+        var bait = MainTankPull;
         var lane = new List<(Vector2 A, Vector2 B)> { (livingLiquidAt, bait) };
         var wayOut = WayOutFromUnderLivingLiquid(Flat(tank.Position), bait);
         if (wayOut.Count > 0) lane.Add((wayOut[^1], bait));
@@ -281,7 +318,7 @@ public sealed class TeaP1LivingLiquidAi(bool tuufless = false, bool lpdu = false
             {
                 var stepped = Vector2.Distance(handAt, offTankAt) > handStop ? offTankAt + Vector2.Normalize(handAt - offTankAt) * handStop : handAt;
                 keeps.Add((handAt, stepped, handKeep));
-                var goal = First.Abs(new Vector2(0f, -13f));
+                var goal = HandHold;
                 var leavesFrom = stepped + Vector2.Normalize(goal - stepped) * (handStop - 0.3f);
                 if (role is MeleeDpsA or MeleeDpsB) keeps.AddRange(HandSweep(stepped, OffTankRoute(leavesFrom, goal, stepped, hand.HitboxRadius), handStop, handKeep));
             }
@@ -341,7 +378,7 @@ public sealed class TeaP1LivingLiquidAi(bool tuufless = false, bool lpdu = false
 
     private Vector2[] OutToTheSouthTornado()
     {
-        Vector2[] baits = [Bait(First, TornadoT.South, -60f), Bait(First, TornadoT.South, -72.5f, TornadoArcDistance), Bait(First, TornadoT.South, -85f)];
+        Vector2[] baits = kr ? [MainTankPull] : [Bait(First, TornadoT.South, -60f), Bait(First, TornadoT.South, -72.5f, TornadoArcDistance), Bait(First, TornadoT.South, -85f)];
         if (world.Party.Get(MainTank) is not { } tank) return baits;
         var at = Flat(tank.Position);
         var path = new List<Vector2>();
@@ -363,7 +400,7 @@ public sealed class TeaP1LivingLiquidAi(bool tuufless = false, bool lpdu = false
     {
         if (state.Objects.LiquidHand is not { IsActive: true } hand || world.Party.Get(OffTank) is not { } offTank) return;
         var handAt = Flat(hand.Position);
-        var path = OffTankRoute(Flat(offTank.Position), offTank.MoveDestination is { } goal ? Flat(goal) : First.Abs(new Vector2(0f, -13f)), handAt, hand.HitboxRadius);
+        var path = OffTankRoute(Flat(offTank.Position), offTank.MoveDestination is { } goal ? Flat(goal) : HandHold, handAt, hand.HitboxRadius);
         if (offTank.IsAlive() && offTank.MoveDestination is not null && path.Count > 1) WalkThrough(offTank, path);
         var stop = hand.HitboxRadius + offTank.HitboxRadius + TeaConstants.Geometry.EnemyReach;
         RouteAroundBosses(OffTank, m => HandSweep(handAt, path, stop, hand.HitboxRadius + m.HitboxRadius + HitboxMargin), MeleeDpsA, MeleeDpsB);
@@ -377,7 +414,7 @@ public sealed class TeaP1LivingLiquidAi(bool tuufless = false, bool lpdu = false
         if (world.Party.Get(OffTank) is not { } offTank || state.Objects.LiquidHand is not { } hand || state.Objects.LivingLiquid is not { } livingLiquid)
             return AiMove.Create().NaturalOrder();
         var handAt = Flat(hand.Position);
-        var goal = First.Abs(new Vector2(0f, -13f));
+        var goal = HandHold;
         var spot = handAt + Vector2.Normalize(goal - handAt) * (hand.HitboxRadius + offTank.HitboxRadius + TeaConstants.Geometry.EnemyReach - 0.3f);
         if (Vector2.Distance(spot, Flat(offTank.Position)) < 0.75f || !Dry(spot) || BossLane(livingLiquid, MainTank, offTank, overshoot: true).Any(k => DistanceToSegment(spot, k.A, k.B) < k.Radius))
             return AiMove.Create().NaturalOrder();
@@ -463,13 +500,13 @@ public sealed class TeaP1LivingLiquidAi(bool tuufless = false, bool lpdu = false
     };
 
     private IAiMove DodgeFirstVisibleProteans() => ByRole(
-        (MainTank, AroundFacing(-45f, 3f)), (OffTank, AroundFacing(45f, 3f)), (MeleeDpsA, AroundFacing(90f, 3f)),
-        (MeleeDpsB, AroundFacing(-90f, 3f)), (RegenHealer, AroundFacing(150f, 10f)), (ShieldHealer, AroundFacing(-150f, 10f)),
+        (MainTank, AroundFacing(-45f, 3f)), (OffTank, AroundFacing(45f, 3f)), (EastMelee, AroundFacing(90f, 3f)),
+        (WestMelee, AroundFacing(-90f, 3f)), (EastHealer, AroundFacing(150f, 10f)), (WestHealer, AroundFacing(-150f, 10f)),
         (CasterDps, AroundFacing(130f, 10f)), (PhysRangedDps, AroundFacing(-130f, 10f)));
 
     private IAiMove SwapInForSecondWave() => ByRole(
-        (MainTank, AroundFacing(-45f, 4.7f)), (OffTank, AroundFacing(45f, 5.5f)), (MeleeDpsA, AroundFacing(50f, 5.5f)),
-        (MeleeDpsB, AroundFacing(-50f, 5.5f)), (RegenHealer, AroundFacing(150f, 2f)), (ShieldHealer, AroundFacing(-150f, 2f)),
+        (MainTank, AroundFacing(-45f, 4.7f)), (OffTank, AroundFacing(45f, 5.5f)), (EastMelee, AroundFacing(50f, 5.5f)),
+        (WestMelee, AroundFacing(-50f, 5.5f)), (EastHealer, AroundFacing(150f, 2f)), (WestHealer, AroundFacing(-150f, 2f)),
         (CasterDps, AroundFacing(90f, 2f)), (PhysRangedDps, AroundFacing(-90f, 2f)));
 
     private IAiMove LineUpForSecondProteans() => ByRole(
@@ -579,11 +616,12 @@ public sealed class TeaP1LivingLiquidAi(bool tuufless = false, bool lpdu = false
             .Select(margin => MeetingClearOfEmboli(livingLiquid, hand, paths, orbRadius, margin))
             .FirstOrDefault(m => m is not null);
         if (meeting is not { } plan) return AiMove.Create().NaturalOrder();
+        var spread = kr ? 0.3f : 1f;
         return ByRole(
             (MainTank, plan.Tank), (OffTank, plan.OffTank),
-            (RegenHealer, plan.Party + new Vector2(-1.2f, 0f)), (ShieldHealer, plan.Party + new Vector2(1.2f, 0f)),
-            (MeleeDpsA, plan.Party + new Vector2(0f, -1.2f)), (MeleeDpsB, plan.Party + new Vector2(0f, 1.2f)),
-            (PhysRangedDps, plan.Party + new Vector2(-0.8f, 0.9f)), (CasterDps, plan.Party + new Vector2(0.8f, -0.9f)));
+            (RegenHealer, plan.Party + spread * new Vector2(-1.2f, 0f)), (ShieldHealer, plan.Party + spread * new Vector2(1.2f, 0f)),
+            (MeleeDpsA, plan.Party + spread * new Vector2(0f, -1.2f)), (MeleeDpsB, plan.Party + spread * new Vector2(0f, 1.2f)),
+            (PhysRangedDps, plan.Party + spread * new Vector2(-0.8f, 0.9f)), (CasterDps, plan.Party + spread * new Vector2(0.8f, -0.9f)));
     }
 
     private (Vector2 Tank, Vector2 OffTank, Vector2 Party)? MeetingClearOfEmboli(SimEnemy livingLiquid, SimEnemy hand,
@@ -811,8 +849,8 @@ public sealed class TeaP1LivingLiquidAi(bool tuufless = false, bool lpdu = false
         return relative switch
         {
             < 90f => PhysRangedDps,
-            < 180f => MeleeDpsB,
-            < 270f => MeleeDpsA,
+            < 180f => WestMelee,
+            < 270f => EastMelee,
             _ => CasterDps,
         };
     }

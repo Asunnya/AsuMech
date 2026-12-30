@@ -1,0 +1,25 @@
+{
+  "scenario": "TeaI1LimitCutScenario",
+  "strat": "KR",
+  "sources": [
+    {
+      "label": "KR party finder sheet - TEA",
+      "url": "https://docs.google.com/spreadsheets/d/1E99tRdITLzM1J0sTHIvrsy3LwKHUDLPL1QiUq3pZOnc/edit?gid=497696159#gid=497696159"
+    }
+  ],
+  "steps": [
+    {
+      "key": {
+        "cls": "TeaI1LimitCutAi",
+        "time": 0.3,
+        "line": 121
+      },
+      "title": "Stack, then chase the blasts",
+      "cue": "Cruise Chaser appears and the numbers land",
+      "rule": "Read your number and start stacked in the middle. The first blast to follow is the one between north-west and east; run in right behind it and keep going clockwise, always a step behind the last explosion. When your pair is up, the odd number goes to the wall and faces out, and the even number stands well inside on the diagonal, so Cruise Chaser's dash points away from the party. Both use knockback immunity. Number 6 steps just over the line after the next blast.",
+      "tolerance": 2.5,
+      "skip": false
+    }
+  ],
+  "draft": true
+}

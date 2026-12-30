@@ -19,6 +19,8 @@ public sealed class TeaI1LimitCutState
     public IReadOnlyList<PartyRole> Numbers { get; }
     // 0..3 = N/S, NE/SW, E/W, SE/NW.
     public int FirstBlasterAxis { get; }
+    // The KR strat's other version of number 6: one fixed spot on the lamp, no step after the next blast.
+    public bool SixOnTheLamp { get; }
 
     public int NumberOf(PartyRole role)
     {
@@ -35,6 +37,7 @@ public sealed class TeaI1LimitCutState
         this.rng = rng;
         FirstBlasterAxis = overrides.FirstBlasterAxis ?? rng.NextInt(Axes);
         Numbers = BuildNumbers(party.PlayerRole, overrides);
+        SixOnTheLamp = overrides.SixOnTheLamp;
     }
 
     // A forced number takes its slot outright; a second seat asking for the same one keeps the
@@ -60,16 +63,17 @@ public sealed class TeaI1LimitCutState
     }
 
     // A peer's shadow of the host's roll: nothing rolled.
-    private TeaI1LimitCutState(IReadOnlyList<PartyRole> numbers, int firstBlasterAxis)
+    private TeaI1LimitCutState(IReadOnlyList<PartyRole> numbers, int firstBlasterAxis, bool sixOnTheLamp)
     {
+        SixOnTheLamp = sixOnTheLamp;
         Numbers = numbers;
         FirstBlasterAxis = firstBlasterAxis;
     }
 
-    public static TeaI1LimitCutState? FromNetworkReplay(IReadOnlyList<PartyRole> numbers, int firstBlasterAxis)
+    public static TeaI1LimitCutState? FromNetworkReplay(IReadOnlyList<PartyRole> numbers, int firstBlasterAxis, bool sixOnTheLamp = false)
     {
         if (firstBlasterAxis is < 0 or >= Axes) return null;
         if (numbers.Count != 8 || numbers.Distinct().Count() != 8 || numbers.Any(r => !PerRole.All.Contains(r))) return null;
-        return new(numbers, firstBlasterAxis);
+        return new(numbers, firstBlasterAxis, sixOnTheLamp);
     }
 }

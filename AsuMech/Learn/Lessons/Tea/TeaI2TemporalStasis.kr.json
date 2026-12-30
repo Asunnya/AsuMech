@@ -1,0 +1,47 @@
+{
+  "scenario": "TeaI2TemporalStasisScenario",
+  "strat": "KR",
+  "sources": [
+    {
+      "label": "KR party finder sheet - TEA",
+      "url": "https://docs.google.com/spreadsheets/d/1E99tRdITLzM1J0sTHIvrsy3LwKHUDLPL1QiUq3pZOnc/edit?gid=497696159#gid=497696159"
+    }
+  ],
+  "steps": [
+    {
+      "key": {
+        "cls": "TeaI2TemporalStasisAi",
+        "time": 0.3,
+        "line": 36
+      },
+      "title": "Gather south of the centre",
+      "cue": "Alexander Prime appears",
+      "rule": "Wait together just south of the middle until the debuffs and tethers land.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TeaI2TemporalStasisAi",
+        "time": 8.4,
+        "line": 37
+      },
+      "title": "Split by debuff",
+      "cue": "A tether or Aggravated Assault lands on you",
+      "rule": "Look for Brute Justice first. Red/green tether: under Brute Justice. No debuff: under Cruise Chaser. On both, tanks and healers take the north side and DPS the south side. Blue tether: tank or healer to the east, DPS to the west; on Cruise Chaser's side stop a few steps short of the wall. Aggravated Assault: the wall behind Brute Justice.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TeaI2TemporalStasisAi",
+        "time": 10.5,
+        "line": 38
+      },
+      "title": "Take stasis spots",
+      "tolerance": 2.5,
+      "skip": true
+    }
+  ],
+  "draft": true
+}

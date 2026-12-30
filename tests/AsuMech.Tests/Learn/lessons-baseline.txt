@@ -120,9 +120,13 @@ UwuP3TitanScenario	EU · LPDU
 UwuP3TitanScenario	KR
 UwuP3TitanScenario	Zeal / The Balance
 TeaI1LimitCutScenario	EU · LPDU
+TeaI1LimitCutScenario	KR
 TeaI1LimitCutScenario	Tuufless (Elemental) 1211
 TeaI2TemporalStasisScenario	EU · LPDU
+TeaI2TemporalStasisScenario	KR
 TeaI2TemporalStasisScenario	Tuufless (Elemental)
 TeaP1LivingLiquidScenario	EU · LPDU
+TeaP1LivingLiquidScenario	KR
 TeaP1LivingLiquidScenario	Tuufless (Elemental)
+TeaP2BjCcScenario	KR
 TeaP2BjCcScenario	Tuufless (Elemental)

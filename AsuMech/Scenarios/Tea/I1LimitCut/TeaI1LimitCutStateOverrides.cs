@@ -9,6 +9,8 @@ public sealed class TeaI1LimitCutStateOverrides
     // The first Hawk Blaster pair's axis: 0..3 = N/S, NE/SW, E/W, SE/NW; null = random.
     public int? FirstBlasterAxis { get; set; } = null;
 
+    public bool SixOnTheLamp { get; set; }
+
     // Who takes a dead number's hit; null = a random living player, rolled at the hit.
     internal PartyRole? DeadNumbersHitGoesTo { get; set; }
 

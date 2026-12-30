@@ -13,12 +13,13 @@ using static AsuMech.Scenarios.Tea.TeaConstants;
 
 namespace AsuMech.Scenarios.Tea.P3AlexanderPrime;
 
-public sealed class TeaP3AlexanderPrimeAi(bool tuufless = false, bool lpdu = false) : IScenarioAi<TeaP3AlexanderPrimeState>
+public sealed class TeaP3AlexanderPrimeAi(bool tuufless = false, bool lpdu = false, bool kr = false) : IScenarioAi<TeaP3AlexanderPrimeState>
 {
     public static TeaP3AlexanderPrimeAi Lpdu => new(lpdu: true);
+    public static TeaP3AlexanderPrimeAi Kr => new(kr: true);
 
-    public string Name => lpdu ? "EU · LPDU" : tuufless ? "Tuufless (Elemental)" : "NAUR";
-    public string Group => lpdu ? "EU" : tuufless ? "JP" : "NA";
+    public string Name => kr ? "KR" : lpdu ? "EU · LPDU" : tuufless ? "Tuufless (Elemental)" : "NAUR";
+    public string Group => kr ? "KR" : lpdu ? "EU" : tuufless ? "JP" : "NA";
 
     private const float ArenaEdge = 18.8f;
     private const float Clearance = 1.2f;
@@ -42,6 +43,7 @@ public sealed class TeaP3AlexanderPrimeAi(bool tuufless = false, bool lpdu = fal
     private static readonly Vector2 SouthEastDot = new(13.0f, 12.9f);
     private static readonly Vector2 SouthWestDot = new(-13.0f, 12.9f);
     private static readonly Vector2[] OrbDots = [EastCardinalDot, SouthEastDot, WestCardinalDot, SouthWestDot];
+    private static readonly Vector2[] KrFirstOrbSpots = [SouthEastDot, new(10.7f, 15.1f), SouthWestDot, new(-10.7f, 15.1f)];
     private static readonly Vector2[] OrbShatterWaits = [new(2.6f, 13.5f), new(5.4f, 13.0f), new(-2.6f, 13.5f), new(-5.4f, 13.0f)];
     private static readonly Vector2 FirstFlareTankShatterWait = new(-3.4f, 11.5f);
     private static readonly Vector2 SecondFlareTankShatterWait = new(-1.2f, 12.0f);
@@ -64,8 +66,8 @@ public sealed class TeaP3AlexanderPrimeAi(bool tuufless = false, bool lpdu = fal
     private static readonly Vector2 MainTankAtBruteJustice = new(-3.0f, 5.4f);
     private static readonly Vector2 OffTankAtBruteJustice = new(-2.8f, 6.3f);
 
-    private PartyRole FirstFlareTank => lpdu ? OffTank : MainTank;
-    private PartyRole SecondFlareTank => lpdu ? MainTank : OffTank;
+    private PartyRole FirstFlareTank => lpdu || kr ? OffTank : MainTank;
+    private PartyRole SecondFlareTank => lpdu || kr ? MainTank : OffTank;
 
     private static readonly PartyRole[] CrystalPriority = [MainTank, OffTank, MeleeDpsA, MeleeDpsB, RegenHealer, ShieldHealer, PhysRangedDps, CasterDps];
     private static readonly Vector2[] CrystalBox = [new(5.4f, -17.6f), new(-5.4f, -17.6f), new(-5.2f, -7.0f), new(5.2f, -7.0f)];
@@ -110,6 +112,7 @@ public sealed class TeaP3AlexanderPrimeAi(bool tuufless = false, bool lpdu = fal
         At(32.0f, () => GoAll(MidRing));
 
         At(36.8f, TakeOrbAndCrystalSpots);
+        if (kr) At(42.3f, DropToTheCardinalDotsOnceTheOrbsMove);
         At(49.25f, RunCrystalHoldersTowardAlexanderPrime);
         At(50.5f, WaitForEveryOrbThenWaitOutTheShatters);
         At(60.5f, () =>
@@ -257,8 +260,14 @@ public sealed class TeaP3AlexanderPrimeAi(bool tuufless = false, bool lpdu = fal
         {
             if (OrbOf(role) is not { } k || state.Objects.Plasmaspheres[k] is null) continue;
             var dot = orbDots[role] = DotAcrossFromOrb(k);
-            Go(role, InceptionSide(OrbDots[dot]));
+            Go(role, InceptionSide(kr ? KrFirstOrbSpots[dot] : OrbDots[dot]));
         }
+    }
+
+    private void DropToTheCardinalDotsOnceTheOrbsMove()
+    {
+        foreach (var (role, dot) in orbDots)
+            if (dot % 2 == 0) Go(role, InceptionSide(OrbDots[dot]));
     }
 
     private void RunCrystalHoldersTowardAlexanderPrime()
@@ -521,6 +530,11 @@ public sealed class TeaP3AlexanderPrimeAi(bool tuufless = false, bool lpdu = fal
             TakeEnumerationSidesWithMeleeSwap();
             return;
         }
+        if (kr)
+        {
+            TakeEnumerationWithTanksWestAndHealersEast();
+            return;
+        }
         var marked = state.Enumerations.ToList();
         var melee = marked.Where(r => r is MeleeDpsA or MeleeDpsB).ToList();
         var east = melee.Count == 1 ? melee[0] : marked.Min();
@@ -534,6 +548,19 @@ public sealed class TeaP3AlexanderPrimeAi(bool tuufless = false, bool lpdu = fal
         var free = TeaP3AlexanderPrimeState.Dps.Except(marked).ToList();
         Go(free[0], new Vector2(0f, -6.0f));
         Go(free[1], new Vector2(-0.8f, -7.4f));
+    }
+
+    private void TakeEnumerationWithTanksWestAndHealersEast()
+    {
+        Go(state.Enumerations.Min(), new Vector2(-5.9f, -0.2f));
+        Go(state.Enumerations.Max(), new Vector2(5.9f, -0.2f));
+        Go(MainTank, new Vector2(-6.6f, 1.3f));
+        Go(OffTank, new Vector2(-5.2f, 1.3f));
+        Go(RegenHealer, new Vector2(5.2f, 1.3f));
+        Go(ShieldHealer, new Vector2(6.6f, 1.3f));
+        var free = TeaP3AlexanderPrimeState.Dps.Except(state.Enumerations).ToList();
+        Go(free[0], new Vector2(-0.9f, 7.0f));
+        Go(free[1], new Vector2(0.9f, 7.0f));
     }
 
     private void TakeEnumerationSidesWithMeleeSwap()

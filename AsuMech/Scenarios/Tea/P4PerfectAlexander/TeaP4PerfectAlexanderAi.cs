@@ -13,12 +13,13 @@ using static AsuMech.Scenarios.Tea.TeaConstants;
 
 namespace AsuMech.Scenarios.Tea.P4PerfectAlexander;
 
-public sealed class TeaP4PerfectAlexanderAi(bool tuufless = false, bool lpdu = false) : IScenarioAi<TeaP4PerfectAlexanderState>
+public sealed class TeaP4PerfectAlexanderAi(bool tuufless = false, bool lpdu = false, bool kr = false) : IScenarioAi<TeaP4PerfectAlexanderState>
 {
     public static TeaP4PerfectAlexanderAi Lpdu => new(lpdu: true);
+    public static TeaP4PerfectAlexanderAi Kr => new(kr: true);
 
-    public string Name => lpdu ? "EU · LPDU" : tuufless ? "Tuufless (Elemental)" : "NAUR";
-    public string Group => lpdu ? "EU" : tuufless ? "JP" : "NA";
+    public string Name => kr ? "KR" : lpdu ? "EU · LPDU" : tuufless ? "Tuufless (Elemental)" : "NAUR";
+    public string Group => kr ? "KR" : lpdu ? "EU" : tuufless ? "JP" : "NA";
 
     private enum Kind { Tank, Healer, Melee, Ranged }
 
@@ -123,6 +124,15 @@ public sealed class TeaP4PerfectAlexanderAi(bool tuufless = false, bool lpdu = f
     internal static readonly PartyRole[] Prisoners = [RegenHealer, ShieldHealer, MainTank, OffTank, PhysRangedDps, CasterDps, MeleeDpsA];
     internal static readonly PartyRole[] TuuflessPrisoners = [ShieldHealer, RegenHealer, OffTank, MainTank, PhysRangedDps, CasterDps, MeleeDpsB];
     internal static readonly PartyRole[] LpduPrisoners = [ShieldHealer, RegenHealer, MainTank, OffTank, PhysRangedDps, MeleeDpsB, CasterDps];
+
+    private static readonly Vector2 KrNorthStack = new(0f, -6.5f);
+    private static readonly Vector2 KrSouthStack = new(0f, 6.5f);
+    private static readonly Vector2 KrSharedSpot = new(9.2f, 15.4f);
+    private static readonly Vector2[] KrNothingSpots = [new(8.5f, 14.6f), new(10.0f, 14.8f), new(9.4f, 16.2f)];
+    private static readonly Vector2[] KrAggravatedSpots = [new(4.3f, 17.9f), new(3.7f, 17.0f), new(4.9f, 17.1f)];
+    private static readonly Vector2 KrThirdSafeSharedSpot = new(-4.3f, 17.1f);
+    private static readonly Vector2[] KrThirdSafeNothingSpots = [new(-3.6f, 16.3f), new(-5.1f, 16.5f), new(-4.1f, 17.9f)];
+    private static readonly Vector2[] KrThirdSafeAggravatedSpots = [new(-9.2f, 15.9f), new(-8.6f, 15.1f), new(-9.8f, 15.2f)];
 
     private static readonly Vector2 TuuflessWestStack = new(-6.5f, 0f);
     private static readonly Vector2 TuuflessEastStack = new(6.5f, 0f);
@@ -245,7 +255,7 @@ public sealed class TeaP4PerfectAlexanderAi(bool tuufless = false, bool lpdu = f
         });
     }
 
-    private Vector2 MarchEastToWest(Vector2 northToSouth) => tuufless ? new Vector2(northToSouth.Y, -northToSouth.X) : northToSouth;
+    private Vector2 MarchEastToWest(Vector2 northToSouth) => tuufless || kr ? new Vector2(northToSouth.Y, -northToSouth.X) : northToSouth;
 
     private void WalkToFinalWordSpots(bool firstStillness)
     {
@@ -298,7 +308,7 @@ public sealed class TeaP4PerfectAlexanderAi(bool tuufless = false, bool lpdu = f
         }
     }
 
-    private Vector2 SpreadSpot(PartyRole role) => tuufless ? GridSpreadSpot(role) : lpdu ? NisiClockSpreadSpot(role) : RingSpreadSpot(role);
+    private Vector2 SpreadSpot(PartyRole role) => kr ? KrSpreadSpot(role) : tuufless ? GridSpreadSpot(role) : lpdu ? NisiClockSpreadSpot(role) : RingSpreadSpot(role);
 
     private static Vector2 NisiClockSpreadSpot(PartyRole role) => role switch
     {
@@ -310,6 +320,18 @@ public sealed class TeaP4PerfectAlexanderAi(bool tuufless = false, bool lpdu = f
         PhysRangedDps => new(-9.5f, 9.5f),
         RegenHealer => new(-9.5f, 0f),
         _ => new(-9.5f, -9.5f),
+    };
+
+    private static Vector2 KrSpreadSpot(PartyRole role) => role switch
+    {
+        MainTank => new(0f, -9.1f),
+        OffTank => new(-8f, -6.6f),
+        RegenHealer => new(9.6f, -1.1f),
+        MeleeDpsA => new(-12.4f, 3.9f),
+        MeleeDpsB => new(7f, 7.4f),
+        PhysRangedDps => new(-6f, 12.1f),
+        CasterDps => new(3.1f, 16.3f),
+        _ => Centre,
     };
 
     private static Vector2 GridSpreadSpot(PartyRole role) => role switch
@@ -352,6 +374,7 @@ public sealed class TeaP4PerfectAlexanderAi(bool tuufless = false, bool lpdu = f
 
     private Vector2 StackSpot(PartyRole role)
     {
+        if (kr) return SupportsNorthDpsSouthStackSpot(role);
         if (tuufless) return PriorityStackSpot(role);
         if (lpdu) return FlexStackSpot(role);
         var marked = state.OpticalStackTargets;
@@ -359,6 +382,18 @@ public sealed class TeaP4PerfectAlexanderAi(bool tuufless = false, bool lpdu = f
         var west = InWestParty(role);
         if (swapped is { } mover && (role == mover || role == Counterpart(mover))) west = !west;
         return (west ? WestStack : EastStack) + RingOffset(role, 0.7f);
+    }
+
+    private Vector2 SupportsNorthDpsSouthStackSpot(PartyRole role)
+    {
+        var marked = state.OpticalStackTargets;
+        var north = !role.IsDps();
+        if (marked.Count == 2 && marked[0].IsDps() == marked[1].IsDps())
+        {
+            var (goesSouth, goesNorth) = marked[0].IsDps() ? (ShieldHealer, marked.Min()) : (marked.Max(), MeleeDpsA);
+            if (role == goesSouth || role == goesNorth) north = !north;
+        }
+        return (north ? KrNorthStack : KrSouthStack) + RingOffset(role, 0.7f);
     }
 
     private Vector2 FlexStackSpot(PartyRole role)
@@ -399,9 +434,9 @@ public sealed class TeaP4PerfectAlexanderAi(bool tuufless = false, bool lpdu = f
     private Vector2 AlphaSpot(PartyRole role) => state.AlphaSentenceOf(role) switch
     {
         AlphaSentence.Defamation => ThirdCloneSafe ? ThirdSafeDefamationSpot : DefamationSpot,
-        AlphaSentence.SharedSentence => ThirdCloneSafe ? ThirdSafeSharedSpot : SharedSpot,
-        AlphaSentence.AggravatedAssault => (ThirdCloneSafe ? ThirdSafeAggravatedSpots : AggravatedSpots)[Rank(role, AlphaSentence.AggravatedAssault)],
-        _ => (ThirdCloneSafe ? ThirdSafeNothingSpots : NothingSpots)[Rank(role, AlphaSentence.Nothing)],
+        AlphaSentence.SharedSentence => kr ? ThirdCloneSafe ? KrThirdSafeSharedSpot : KrSharedSpot : ThirdCloneSafe ? ThirdSafeSharedSpot : SharedSpot,
+        AlphaSentence.AggravatedAssault => (kr ? ThirdCloneSafe ? KrThirdSafeAggravatedSpots : KrAggravatedSpots : ThirdCloneSafe ? ThirdSafeAggravatedSpots : AggravatedSpots)[Rank(role, AlphaSentence.AggravatedAssault)],
+        _ => (kr ? ThirdCloneSafe ? KrThirdSafeNothingSpots : KrNothingSpots : ThirdCloneSafe ? ThirdSafeNothingSpots : NothingSpots)[Rank(role, AlphaSentence.Nothing)],
     };
 
     private int Rank(PartyRole role, AlphaSentence sentence)
@@ -626,7 +661,7 @@ public sealed class TeaP4PerfectAlexanderAi(bool tuufless = false, bool lpdu = f
         At(BetaAfterTheMarch, () => PlanSprints([BetaRole.DarkBeacon, BetaRole.DarkFar, BetaRole.DarkUntethered, BetaRole.DarkNear], 0.28f, 191.5f, 195.5f));
         At(BetaSpreadFrom, () =>
         {
-            if (state.BetaOpticalStack) WalkToBetaSpots(tuufless ? ForTheStacksLightMiddleDarkSouth : ForTheStacks);
+            if (state.BetaOpticalStack) WalkToBetaSpots(tuufless || kr ? ForTheStacksLightMiddleDarkSouth : ForTheStacks);
             else TakeSpreadSpots();
         });
         At(BetaSpreadFrom, () => PlanSprints([BetaRole.LightBeacon, BetaRole.LightFar, BetaRole.LightNear, BetaRole.LightShared], 0.45f, 196.5f, 198.5f));
@@ -996,7 +1031,7 @@ public sealed class TeaP4PerfectAlexanderAi(bool tuufless = false, bool lpdu = f
     private void TakeTemporalPrison(float prison)
     {
         foreach (var role in PerRole.All.Where(r => r != OffTank)) Go(prison - 7f, role, PrisonWait + RingOffset(role, 1.5f));
-        var prisoners = tuufless ? TuuflessPrisoners : lpdu ? LpduPrisoners : Prisoners;
+        var prisoners = tuufless || kr ? TuuflessPrisoners : lpdu ? LpduPrisoners : Prisoners;
         for (var k = 0; k < prisoners.Length; k++)
             Go(prison + TeaP4PerfectAlexanderState.FirstJail + TeaP4PerfectAlexanderState.JailEvery * k - 4f, prisoners[k], JailSpots[k]);
     }

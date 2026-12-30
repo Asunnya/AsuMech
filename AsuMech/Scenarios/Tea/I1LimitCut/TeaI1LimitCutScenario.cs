@@ -30,7 +30,7 @@ public sealed class TeaI1LimitCutScenario : IMultiplayerReplayable
     public string Name => "Limit Cut";
     public IPhase Phase => TeaZone.I1;
     public bool SupportsMultiplayer => true;
-    public IReadOnlyList<IScenarioAi> AiStrats => [new TeaI1LimitCutAi(), new TeaI1LimitCutAi(tuufless1211: true), TeaI1LimitCutAi.Lpdu];
+    public IReadOnlyList<IScenarioAi> AiStrats => [new TeaI1LimitCutAi(), new TeaI1LimitCutAi(tuufless1211: true), TeaI1LimitCutAi.Lpdu, TeaI1LimitCutAi.Kr];
     public void DrawSettings() => settingsWindow.Draw();
     public bool HasPerPlayerSettings => true;
     public void DrawPerPlayerSettings() => settingsWindow.DrawPerPlayer();
@@ -141,12 +141,12 @@ public sealed class TeaI1LimitCutScenario : IMultiplayerReplayable
     ];
 
     public MpMessage? BuildReplayStateMessage()
-        => LastState is { } s ? new TeaI1LimitCutAiReplayStateMessage(s.Numbers.ToArray(), s.FirstBlasterAxis) : null;
+        => LastState is { } s ? new TeaI1LimitCutAiReplayStateMessage(s.Numbers.ToArray(), s.FirstBlasterAxis, s.SixOnTheLamp) : null;
 
     public object? StartReplay(MpMessage message, int aiIndex, PartyRole myRole, SimWorld replayWorld)
     {
         if (message is not TeaI1LimitCutAiReplayStateMessage msg || aiIndex < 0 || aiIndex >= AiStrats.Count) return null;
-        if (TeaI1LimitCutState.FromNetworkReplay(msg.Numbers, msg.FirstBlasterAxis) is not { } shadowState) return null;
+        if (TeaI1LimitCutState.FromNetworkReplay(msg.Numbers, msg.FirstBlasterAxis, msg.SixOnTheLamp) is not { } shadowState) return null;
         ((IScenarioAi<TeaI1LimitCutState>)AiStrats[aiIndex]).Run(shadowState, replayWorld);
         return shadowState;
     }
