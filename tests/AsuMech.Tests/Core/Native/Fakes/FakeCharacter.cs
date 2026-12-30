@@ -143,7 +143,14 @@ internal sealed class FakeCharacter(uint entityId, string name)
     private const float RunSpeed = 6f;
     public FakeCharacter? ForcedFollowTarget { get; private set; }
 
-    public void StartForcedFollow(FakeCharacter? target) => ForcedFollowTarget = target;
+    // The end of a follow ends any other forced move with it.
+    public void StartForcedFollow(FakeCharacter? target)
+    {
+        ForcedFollowTarget = target;
+        if (target is not null) return;
+        pushDuration = 0f;
+        carryDestination = null;
+    }
 
     private void WalkForcedFollow(float deltaSeconds)
     {

@@ -175,20 +175,20 @@ internal sealed class PlayerMotion : CharacterMotion, INavigated
                 PushAway(away.From, away.Distance, away.DurationSeconds);
                 break;
             case ForcedMove.Push push:
-                actorControl.Push(push.Heading, push.Distance, push.DurationSeconds);
                 Hold(push.DurationSeconds);
+                actorControl.Push(push.Heading, push.Distance, push.DurationSeconds);
                 break;
             case ForcedMove.Carry carry:
-                actorControl.CarryTo(coordinates.ToGlobal(carry.To), Rotation, carry.Timeline);
                 Hold(CarryHoldSeconds);
+                actorControl.CarryTo(coordinates.ToGlobal(carry.To), Rotation, carry.Timeline);
                 break;
             // The client ignores a Slide for its own player, whose slides start from their input.
             case ForcedMove.IceSlide slide:
             {
                 var offset = slide.To - Position;
                 if (offset.LengthSquared() < 1e-6f) return;
-                actorControl.Push(MathF.Atan2(offset.X, offset.Z), offset.Length(), slide.DurationSeconds);
                 Hold(slide.DurationSeconds);
+                actorControl.Push(MathF.Atan2(offset.X, offset.Z), offset.Length(), slide.DurationSeconds);
                 break;
             }
             case ForcedMove.Teleport teleport:
@@ -250,11 +250,16 @@ internal sealed class PlayerMotion : CharacterMotion, INavigated
         var dx = position.X - from.X;
         var dz = position.Z - from.Z;
         if (dx * dx + dz * dz < 1e-6f) return;
-        actorControl.Push(MathF.Atan2(dx, dz), distance, duration);
         Hold(duration);
+        actorControl.Push(MathF.Atan2(dx, dz), distance, duration);
     }
 
-    private void Hold(float seconds) => holdRemaining = MathF.Max(holdRemaining, seconds);
+    // Before the move itself goes out: the client's end of a follow also ends a move already under way.
+    private void Hold(float seconds)
+    {
+        ForceFollow(null);
+        holdRemaining = MathF.Max(holdRemaining, seconds);
+    }
 
     public override void Tick(float deltaSeconds, MotionGates gates)
     {

@@ -53,9 +53,20 @@ public class ForcedMoveKindsTests
            select new TestCaseData(kind, seat).SetArgDisplayNames(kind.Move.Name, seat == Player ? "the debug-driven player" : "a bot");
 
     [TestCaseSource(nameof(Cases))]
-    public void AForcedMoveReachesItsCharacter(object kind, PartyRole seat)
+    public void AForcedMoveReachesItsCharacter(object kind, PartyRole seat) => Reaches((Kind)kind, seat, following: false);
+
+    private static readonly Type[] Holding = [typeof(ForcedMove.Push), typeof(ForcedMove.PushAway), typeof(ForcedMove.Carry), typeof(ForcedMove.IceSlide), typeof(ForcedMove.March)];
+
+    // Confusion's chase is released a tick after an arrow takes its walker, which must not cut the ride.
+    [TestCaseSource(nameof(HoldingCases))]
+    public void AForcedMoveTakesOverFromAForcedFollow(object kind) => Reaches((Kind)kind, Player, following: true);
+
+    private static IEnumerable<TestCaseData> HoldingCases()
+        => Kinds.Where(k => Holding.Contains(k.Move)).Select(k => new TestCaseData(k).SetArgDisplayNames(k.Move.Name));
+
+    private static void Reaches(Kind kind, PartyRole seat, bool following)
     {
-        var order = ((Kind)kind).Order;
+        var order = kind.Order;
         Vector3 start = default, to = default, end = default;
         ScenarioRun.Execute(typeof(FruP2UsurperOfFrostScenario), 0, 1, new ScenarioRunOptions
         {
@@ -66,6 +77,8 @@ public class ForcedMoveKindsTests
             Probe = probe =>
             {
                 var who = probe.Member(seat)!;
+                if (following && probe.Crossed(At - 0.2f)) who.ForceFollow(probe.Member(Bot)!);
+                if (following && probe.Crossed(At + 0.05f)) who.ForceFollow(null);
                 if (probe.Crossed(At))
                 {
                     start = who.Position;
@@ -76,7 +89,7 @@ public class ForcedMoveKindsTests
             },
         });
         Assert.That(Vector3.Distance(start, end), Is.GreaterThan(Tolerance), "it never moved");
-        if (((Kind)kind).Move != typeof(ForcedMove.Follow) && ((Kind)kind).Move != typeof(ForcedMove.Knockback))
+        if (kind.Move != typeof(ForcedMove.Follow) && kind.Move != typeof(ForcedMove.Knockback))
             Assert.That(Vector3.Distance(end, to), Is.LessThan(Tolerance), $"from {start} to {end}, not {to}");
     }
 }
