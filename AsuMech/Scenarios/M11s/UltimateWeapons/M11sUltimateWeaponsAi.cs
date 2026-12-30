@@ -50,7 +50,7 @@ public sealed class M11sUltimateWeaponsAi(bool korean = false) : IScenarioAi<M11
         ai.Move(GustAt + 0.6f, () => ByRole(role => WaitInTheMiddle + M11sOpenerAi.StackOffset(role)));
     }
 
-    public string? Group => korean ? M11sKr.Group : null;
+    public string? Group => korean ? M11sKr.Group : "NA";
 
     private static Vector2? TanksInFrontPartyBehind(PartyRole role) =>
         (role.IsTank() ? TanksInFront : PartyBehind) + M11sOpenerAi.StackOffset(role);

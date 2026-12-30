@@ -163,4 +163,6 @@ public sealed class M12sReplication2BananaCodexAi : IScenarioAi<M12sReplication2
 
     private static IAiMove ByRole(Func<PartyRole, Vector2?> at)
         => AiMove.Create(Enum.GetValues<PartyRole>().Select(at).ToArray()).NaturalOrder();
+
+    public string Group => "NA";
 }

@@ -146,7 +146,7 @@ public sealed class M12sReplication1Ai(bool korean = false) : IScenarioAi<M12sRe
 
     private static bool IsHealer(PartyRole role) => role is PartyRole.RegenHealer or PartyRole.ShieldHealer;
 
-    public string? Group => korean ? M12sKr.Group : null;
+    public string? Group => korean ? M12sKr.Group : "NA";
 
     private const float KrPairRing = 9.5f;
     private const float KrTankBesideTheAxis = 41f;

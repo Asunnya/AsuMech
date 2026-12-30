@@ -141,7 +141,7 @@ public sealed class M12sAct3Ai(bool korean = false) : IScenarioAi<M12sAct3State>
     private static IAiMove Only(PartyRole who, Vector2 spot)
         => Everyone(role => role == who ? spot : null);
 
-    public string? Group => korean ? M12sKr.Group : null;
+    public string? Group => korean ? M12sKr.Group : "NA";
     public IReadOnlyList<Core.Game.Waymark> Waymarks => korean ? M12sConstants.KrP1Waymarks : M12sConstants.ToxicWaymarks;
 
     private static readonly Dictionary<Growth, (Vector2 Support, Vector2 Dps)> KrIntercardinalSpots = new()

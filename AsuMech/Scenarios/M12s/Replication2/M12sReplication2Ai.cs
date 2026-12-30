@@ -139,4 +139,6 @@ public sealed class M12sReplication2Ai : IScenarioAi<M12sReplication2State>
 
     private static IAiMove ByRole(Func<PartyRole, Vector2?> at)
         => AiMove.Create(Enum.GetValues<PartyRole>().Select(at).ToArray()).NaturalOrder();
+
+    public string Group => "NA";
 }

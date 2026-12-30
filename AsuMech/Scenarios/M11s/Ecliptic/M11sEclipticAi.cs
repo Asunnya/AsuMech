@@ -177,4 +177,6 @@ public sealed class M11sEclipticAi : IScenarioAi<M11sEclipticState>
 
     private static IAiMove ByRole(Func<PartyRole, Vector2?> at)
         => AiMove.Create(Enum.GetValues<PartyRole>().Select(at).ToArray()).NaturalOrder();
+
+    public string Group => "NA";
 }

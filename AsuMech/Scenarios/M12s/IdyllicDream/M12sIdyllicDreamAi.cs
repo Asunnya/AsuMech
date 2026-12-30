@@ -217,7 +217,7 @@ public sealed class M12sIdyllicDreamAi(bool uptime = false, bool korean = false)
             ? new Vector2(0f, TearSafeZ)
             : new Vector2(Side(role) * TearSafeX, State.TearCloneZ)) + Offset(role);
 
-    public string? Group => korean ? M12sKr.Group : null;
+    public string? Group => korean ? M12sKr.Group : "NA";
 
     private static readonly Vector2 KrOddStackOnMarkOne = new(0f, -8.5f);
     private static readonly Vector2 KrEvenStackOnMarkTwo = new(8.5f, 0f);

@@ -97,7 +97,7 @@ public sealed class M12sCurtainCallAi(bool korean = false) : IScenarioAi<M12sCur
     private Vector2? SafeCorner(PartyRole role)
         => new Vector2(Side(role) * CornerX, state.SafeCornerZ(Side(role)) * CornerZ) + Huddle[(int)role];
 
-    public string? Group => korean ? M12sKr.Group : null;
+    public string? Group => korean ? M12sKr.Group : "NA";
     public IReadOnlyList<Core.Game.Waymark> Waymarks => korean ? M12sConstants.KrP1Waymarks : M12sConstants.ToxicWaymarks;
 
     private static readonly Vector2[] KrRoundTheNorthwestToTheNortheast = [new(-9f, -5.7f), new(-9f, -13.8f), new(-0.7f, -13.8f), new(6.5f, -13.8f), new(8.8f, -6.3f)];

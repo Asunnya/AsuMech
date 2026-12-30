@@ -121,7 +121,7 @@ public sealed class M12sSlaughtershedAi(bool korean = false) : IScenarioAi<M12sS
             : UnderTheKnuckles with { X = second * UnderTheKnuckles.X };
     }
 
-    public string? Group => korean ? M12sKr.Group : null;
+    public string? Group => korean ? M12sKr.Group : "NA";
     public IReadOnlyList<Core.Game.Waymark> Waymarks => korean ? M12sConstants.KrP1Waymarks : M12sConstants.ToxicWaymarks;
 
     private static readonly Vector2 KrSupportsInFront = new(0f, -10.2f);

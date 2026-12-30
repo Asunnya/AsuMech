@@ -103,7 +103,7 @@ public sealed class M12sMutatingCellsAi(bool korean = false) : IScenarioAi<M12sM
         return new Vector2(radius * MathF.Sin(angle), -radius * MathF.Cos(angle));
     }
 
-    public string? Group => korean ? M12sKr.Group : null;
+    public string? Group => korean ? M12sKr.Group : "NA";
 
     private const float KrTanksShoulderToShoulder = 0.5f;
 

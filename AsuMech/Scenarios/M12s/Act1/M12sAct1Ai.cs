@@ -82,7 +82,7 @@ public sealed class M12sAct1Ai(bool korean = false) : IScenarioAi<M12sAct1State>
 
     public static Vector2 StackOffset(PartyRole role) => new(0.3f * ((int)role % 3 - 1), 0.3f * ((int)role / 3 - 1));
 
-    public string? Group => korean ? M12sKr.Group : null;
+    public string? Group => korean ? M12sKr.Group : "NA";
     public IReadOnlyList<Core.Game.Waymark> Waymarks => korean ? M12sConstants.KrP1Waymarks : M12sConstants.ToxicWaymarks;
 
     private static readonly Vector2[] KrSpreadSpotsEastSafe = [new(5f, -14.4f), new(9.7f, -4.6f), new(17f, 0f), new(12f, 9.4f)];

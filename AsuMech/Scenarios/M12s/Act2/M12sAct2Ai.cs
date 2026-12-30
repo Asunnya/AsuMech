@@ -103,7 +103,7 @@ public sealed class M12sAct2Ai(bool korean = false) : IScenarioAi<M12sAct2State>
     private static IAiMove Everyone(Func<PartyRole, Vector2?> at)
         => AiMove.Create(Enum.GetValues<PartyRole>().Select(at).ToArray()).NaturalOrder();
 
-    public string? Group => korean ? M12sKr.Group : null;
+    public string? Group => korean ? M12sKr.Group : "NA";
     public IReadOnlyList<Core.Game.Waymark> Waymarks => korean ? M12sConstants.KrP1Waymarks : M12sConstants.ToxicWaymarks;
 
     private static IAiMove Only(Dictionary<PartyRole, Vector2> spots)

@@ -58,7 +58,7 @@ public sealed class M11sArenaSplitAi(bool korean = false) : IScenarioAi<M11sAren
         if (korean) ai.Move(MiddleFallsAt + LandingTime, () => ByRole(LineUpNorthToSouth));
     }
 
-    public string? Group => korean ? M11sKr.Group : null;
+    public string? Group => korean ? M11sKr.Group : "NA";
 
     private static readonly PartyRole[] NorthToSouth =
     [

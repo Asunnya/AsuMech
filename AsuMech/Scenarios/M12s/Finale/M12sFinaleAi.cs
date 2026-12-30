@@ -51,7 +51,7 @@ public sealed class M12sFinaleAi(bool korean = false) : IScenarioAi<M12sFinaleSt
         _ => new Vector2(0f, PartyBehind + 1f) + Offset(role),
     };
 
-    public string? Group => korean ? M12sKr.Group : null;
+    public string? Group => korean ? M12sKr.Group : "NA";
 
     private const float KrTanksShoulderToShoulder = 0.5f;
 
