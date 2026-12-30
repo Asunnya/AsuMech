@@ -27,7 +27,7 @@ public sealed class DsrP1KnightsScenario : IMultiplayerReplayable
     public IPhase Phase => DsrZone.Knights;
     public bool SupportsMultiplayer => true;
 
-    public IReadOnlyList<IScenarioAi> AiStrats => [new DsrP1KnightsAi(), new DsrP1KnightsAi(DsrStrat.Oce), new DsrP1KnightsAi(DsrStrat.Lpdu)];
+    public IReadOnlyList<IScenarioAi> AiStrats => [new DsrP1KnightsAi(), new DsrP1KnightsAi(DsrStrat.Oce), new DsrP1KnightsAi(DsrStrat.Lpdu), new DsrP1KnightsAi(DsrStrat.Kr)];
 
     private const float HoliestOfHolyDamage = 0.55f;
     private const float InvulnSeconds = 10f;

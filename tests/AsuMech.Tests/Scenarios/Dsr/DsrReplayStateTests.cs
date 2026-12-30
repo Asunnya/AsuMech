@@ -1,5 +1,6 @@
 using AsuMech.Core.Game.Party;
 using AsuMech.Scenarios;
+using AsuMech.Scenarios.Dsr;
 using AsuMech.Scenarios.Dsr.P1Knights;
 using AsuMech.Scenarios.Dsr.P2Thordan;
 using AsuMech.Scenarios.Dsr.P3Nidhogg;
@@ -22,7 +23,11 @@ public class DsrReplayStateTests
         var s = new DsrP1KnightsState(new Rng(seed));
         var copy = DsrP1KnightsState.FromNetworkReplay(s.FirstSlashTargets.ToArray(), s.SecondSlashTargets.ToArray(), s.AdelphelLandingBearing,
             s.AdelphelFirstDashBearing, AllRoles.Select(r => s.Symbols[r]).ToArray(), s.SecondDimension)!;
-        Assert.That(AllRoles.Select(copy.ChainBearing), Is.EqualTo(AllRoles.Select(s.ChainBearing)));
+        foreach (var strat in Enum.GetValues<DsrStrat>())
+        {
+            var ai = new DsrP1KnightsAi(strat);
+            Assert.That(AllRoles.Select(r => ai.ChainBearing(copy, r)), Is.EqualTo(AllRoles.Select(r => ai.ChainBearing(s, r))));
+        }
         Assert.That(copy.SafeQuadrantBearing(), Is.EqualTo(s.SafeQuadrantBearing()));
     }
 

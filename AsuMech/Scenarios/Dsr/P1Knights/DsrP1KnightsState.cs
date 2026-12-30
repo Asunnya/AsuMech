@@ -108,26 +108,6 @@ public sealed class DsrP1KnightsState
     public static bool IsHealer(PartyRole role) => role is PartyRole.RegenHealer or PartyRole.ShieldHealer;
     public static bool IsMelee(PartyRole role) => role is PartyRole.MeleeDpsA or PartyRole.MeleeDpsB;
 
-    // Tanks take north/north-east, healers south/south-east, DPS the west half; circle goes east-west.
-    public float ChainBearing(PartyRole role)
-    {
-        var symbol = Symbols[role];
-        return symbol switch
-        {
-            ChainSymbol.Cross => IsTank(role) ? 0f : 180f,
-            ChainSymbol.Square => IsTank(role) ? 45f : 225f,
-            ChainSymbol.Triangle => IsHealer(role) ? 135f : 315f,
-            _ => TakesEastCircle(role) ? 90f : 270f,
-        };
-    }
-
-    private bool TakesEastCircle(PartyRole role)
-    {
-        var partner = Symbols.First(kv => kv.Value == ChainSymbol.Circle && kv.Key != role).Key;
-        if (IsMelee(role) != IsMelee(partner)) return IsMelee(role);
-        return role < partner;
-    }
-
     public Vector3 AdelphelLanding => DsrConstants.AtBearing(AdelphelLandingBearing, DsrConstants.Geometry.ArenaHalfWidth);
 
     // Hourglass: landing -> first dash -> across -> opposite of landing -> back to landing.

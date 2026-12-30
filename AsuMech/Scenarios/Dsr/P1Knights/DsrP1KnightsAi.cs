@@ -16,6 +16,7 @@ public sealed class DsrP1KnightsAi(DsrStrat strat = DsrStrat.Naur) : IScenarioAi
     {
         DsrStrat.Oce => "OCE (PF)",
         DsrStrat.Lpdu => "LPDU (PF)",
+        DsrStrat.Kr => "KR · 09STOP",
         _ => "Toolbox (PF)",
     };
 
@@ -33,14 +34,34 @@ public sealed class DsrP1KnightsAi(DsrStrat strat = DsrStrat.Naur) : IScenarioAi
     private const float ExecutionBaitRadius = 21.9f;
     private const float FullDimensionRadius = 9f;
 
-    private static readonly WaymarkSlot[] NorthPreyMarkers = [WaymarkSlot.Two, WaymarkSlot.Three, WaymarkSlot.One, WaymarkSlot.Four];
-    private static readonly WaymarkSlot[] SouthPreyMarkers = [WaymarkSlot.B, WaymarkSlot.C, WaymarkSlot.A, WaymarkSlot.D];
+    private static readonly WaymarkSlot[] NumberMarkers = [WaymarkSlot.Two, WaymarkSlot.Three, WaymarkSlot.One, WaymarkSlot.Four];
+    private static readonly WaymarkSlot[] LetterMarkers = [WaymarkSlot.B, WaymarkSlot.C, WaymarkSlot.A, WaymarkSlot.D];
     private static readonly float[] BrightwingBaits = [128.16f, 133.20f, 138.23f, 143.27f];
 
     private static readonly Vector2 PrisonStackOffset = new(0f, 1f);
     private static readonly Vector2 PrisonEastDropOffset = new(6f, 0f);
     private static readonly Vector2 PrisonWestDropOffset = new(-5.5f, 2.5f);
     private static readonly Vector2[] BrightwingBaitOffsets = [new(1.2f, 7f), new(-1.2f, 7f)];
+
+    private const float KrSafeQuadrantRadius = 16f;
+    private const float KrExecutionBaitRadius = 16.8f;
+    private static readonly Vector2 KrPrisonStackOffset = new(-6.3f, 1.5f);
+    private static readonly Vector2[] KrBrightwingBaitOffsets = [new(3.7f, 5.1f), new(0f, 8.3f)];
+    private static readonly Vector2[] KrSkyblindDropOffsets = [new(0f, -7.4f), new(0f, -1.7f), new(1.3f, -7.4f), new(0.6f, 8f)];
+
+    private bool Kr => strat == DsrStrat.Kr;
+
+    private WaymarkSlot[] NorthPreyMarkers => Kr ? LetterMarkers : NumberMarkers;
+
+    private WaymarkSlot[] SouthPreyMarkers => Kr ? NumberMarkers : LetterMarkers;
+
+    private Vector2 PrisonStack => Kr ? KrPrisonStackOffset : PrisonStackOffset;
+
+    private Vector2[] BrightwingBaitSpots => Kr ? KrBrightwingBaitOffsets : BrightwingBaitOffsets;
+
+    private Vector2 SkyblindDrop(int pair) => Kr ? KrSkyblindDropOffsets[pair] : pair % 2 == 0 ? PrisonEastDropOffset : PrisonWestDropOffset;
+
+    private Vector2 SkyblindPairSpacing => Kr ? new Vector2(0.4f, 0f) : new Vector2(0f, 0.8f);
 
     private DsrP1KnightsState state = null!;
     private SimWorld world = null!;
@@ -61,6 +82,7 @@ public sealed class DsrP1KnightsAi(DsrStrat strat = DsrStrat.Naur) : IScenarioAi
         ai.Move(48.6f, () => AiMove.Create(TanksNorthPartySouth()).NaturalOrder());
         ai.Move(50.9f, () => AiMove.Create(GroupOppositeAdelphel()).NaturalOrder());
         ai.Move(59.2f, () => AiMove.Create(GroupInSafeQuadrantAdelphelTankPastThem()).NaturalOrder());
+        if (Kr) ai.Move(62.7f, () => AiMove.Create(AdelphelTankFollowsTheCircleOnceTheSpheresAreGone()).NaturalOrder(), jitter: 0f, arrivalTime: 64.5f);
         world.Events.Add(63.8f, InvulnAdelphelTankForExecution);
         ai.Move(66.0f, () => AiMove.Create(TanksNorthPartySouth()).NaturalOrder());
 
@@ -74,7 +96,7 @@ public sealed class DsrP1KnightsAi(DsrStrat strat = DsrStrat.Naur) : IScenarioAi
         {
             var bait = BrightwingBaits[pair];
             var roles = DsrP1KnightsState.BrightwingPairs[pair];
-            var drop = pair % 2 == 0 ? PrisonEastDropOffset : PrisonWestDropOffset;
+            var drop = SkyblindDrop(pair);
             ai.Move(bait - 3f, () => AiMove.Create(PairBaitsBrightwing(roles)).NaturalOrder(), jitter: 0.1f);
             ai.Move(bait + 0.4f, () => AiMove.Create(PairCarriesSkyblindOut(roles, drop)).NaturalOrder(), jitter: 0.1f);
             ai.Move(bait + 5.7f, () => AiMove.Create(PairReturnsBehindCharibert(roles)).NaturalOrder(), jitter: 0.1f);
@@ -140,9 +162,32 @@ public sealed class DsrP1KnightsAi(DsrStrat strat = DsrStrat.Naur) : IScenarioAi
     private Vector2?[] GroupInSafeQuadrantAdelphelTankPastThem()
     {
         var bearing = state.SafeQuadrantBearing();
-        var spots = Enumerable.Repeat<Vector2?>(Flat(DsrConstants.AtBearing(bearing, SafeQuadrantRadius)), 8).ToArray();
-        spots[(int)AdelphelTank] = Flat(DsrConstants.AtBearing(bearing, ExecutionBaitRadius));
+        var spots = Enumerable.Repeat<Vector2?>(Flat(DsrConstants.AtBearing(bearing, Kr ? KrSafeQuadrantRadius : SafeQuadrantRadius)), 8).ToArray();
+        if (!Kr) spots[(int)AdelphelTank] = Flat(DsrConstants.AtBearing(bearing, ExecutionBaitRadius));
         return spots;
+    }
+
+    private Vector2?[] AdelphelTankFollowsTheCircleOnceTheSpheresAreGone()
+    {
+        var spots = new Vector2?[8];
+        spots[(int)AdelphelTank] = Flat(DsrConstants.AtBearing(state.AdelphelFirstDashBearing, KrExecutionBaitRadius));
+        return spots;
+    }
+
+    public float ChainBearing(DsrP1KnightsState symbols, PartyRole role) => symbols.Symbols[role] switch
+    {
+        ChainSymbol.Cross => DsrP1KnightsState.IsTank(role) ? 0f : 180f,
+        ChainSymbol.Square => DsrP1KnightsState.IsTank(role) ? 45f : 225f,
+        ChainSymbol.Triangle => DsrP1KnightsState.IsHealer(role) ? 135f : 315f,
+        _ => TakesEastCircle(symbols, role) ? 90f : 270f,
+    };
+
+    private bool TakesEastCircle(DsrP1KnightsState symbols, PartyRole role)
+    {
+        var partner = symbols.Symbols.First(kv => kv.Value == ChainSymbol.Circle && kv.Key != role).Key;
+        if (Kr) return role > partner;
+        if (DsrP1KnightsState.IsMelee(role) != DsrP1KnightsState.IsMelee(partner)) return DsrP1KnightsState.IsMelee(role);
+        return role < partner;
     }
 
     private Vector2?[] ChainStartsAroundGrinnaux()
@@ -150,7 +195,7 @@ public sealed class DsrP1KnightsAi(DsrStrat strat = DsrStrat.Naur) : IScenarioAi
         var spots = new Vector2?[8];
         foreach (var role in Enum.GetValues<PartyRole>())
         {
-            var bearing = state.ChainBearing(role);
+            var bearing = ChainBearing(state, role);
             var radius = bearing % 90f == 0f ? CardinalChainStart : DiagonalChainStart;
             spots[(int)role] = Flat(DsrConstants.AtBearing(bearing, radius));
         }
@@ -171,28 +216,28 @@ public sealed class DsrP1KnightsAi(DsrStrat strat = DsrStrat.Naur) : IScenarioAi
 
     private static Vector2 InPrison(Vector2 offset) => Flat(DsrP1KnightsState.PrisonCentre) + offset;
 
-    private static Vector2?[] StackInPrison() => Enumerable.Repeat<Vector2?>(InPrison(PrisonStackOffset), 8).ToArray();
+    private Vector2?[] StackInPrison() => Enumerable.Repeat<Vector2?>(InPrison(PrisonStack), 8).ToArray();
 
-    private static Vector2?[] PairReturnsBehindCharibert(PartyRole[] pair)
+    private Vector2?[] PairReturnsBehindCharibert(PartyRole[] pair)
     {
         var spots = new Vector2?[8];
-        foreach (var role in pair) spots[(int)role] = InPrison(PrisonStackOffset);
+        foreach (var role in pair) spots[(int)role] = InPrison(PrisonStack);
         return spots;
     }
 
-    private static Vector2?[] PairBaitsBrightwing(PartyRole[] pair)
+    private Vector2?[] PairBaitsBrightwing(PartyRole[] pair)
     {
         var spots = new Vector2?[8];
-        spots[(int)pair[0]] = InPrison(BrightwingBaitOffsets[0]);
-        spots[(int)pair[1]] = InPrison(BrightwingBaitOffsets[1]);
+        spots[(int)pair[0]] = InPrison(BrightwingBaitSpots[0]);
+        spots[(int)pair[1]] = InPrison(BrightwingBaitSpots[1]);
         return spots;
     }
 
-    private static Vector2?[] PairCarriesSkyblindOut(PartyRole[] pair, Vector2 drop)
+    private Vector2?[] PairCarriesSkyblindOut(PartyRole[] pair, Vector2 drop)
     {
         var spots = new Vector2?[8];
-        spots[(int)pair[0]] = InPrison(drop + new Vector2(0f, -0.8f));
-        spots[(int)pair[1]] = InPrison(drop + new Vector2(0f, 0.8f));
+        spots[(int)pair[0]] = InPrison(drop - SkyblindPairSpacing);
+        spots[(int)pair[1]] = InPrison(drop + SkyblindPairSpacing);
         return spots;
     }
 
