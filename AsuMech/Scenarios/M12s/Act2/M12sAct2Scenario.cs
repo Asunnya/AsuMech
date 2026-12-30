@@ -20,7 +20,7 @@ public sealed class M12sAct2Scenario : IScenario
     public string Name => "Grotesquerie: Act 2";
     public IPhase Phase => M12sZone.P1;
 
-    public IReadOnlyList<IScenarioAi> AiStrats => [new M12sAct2Ai()];
+    public IReadOnlyList<IScenarioAi> AiStrats => [new M12sAct2Ai(), new M12sAct2Ai(korean: true)];
 
     public void DrawSettings() => settingsWindow.Draw();
     public object SettingsOverrides => settingsWindow.Overrides;
@@ -72,7 +72,7 @@ public sealed class M12sAct2Scenario : IScenario
             ((IScenarioAi<M12sAct2State>)AiStrats[idx]).Run(state, world);
 
         world.Events.Add(0f, () => world.EnforceArenaBoundary(new RectArena(Geometry.P1HalfWidth, Geometry.P1HalfDepth), "Walked off the arena"));
-        world.Events.Add(0f, () => world.PlaceWaymarks(ToxicWaymarks));
+        world.Events.Add(0f, () => world.PlaceWaymarks(IM12sWaymarkStrat.Of(AiStrats, selectedAi, ToxicWaymarks)));
         world.Events.Add(0f, SpawnBoss);
         world.Events.Add(1f, () => boss?.SetTarget(Alive(PartyRole.MainTank)));
         world.Events.Add(ActCastAt, () => boss?.Cast(ActionId.GrotesquerieAct2, animationLock: 0.2f));

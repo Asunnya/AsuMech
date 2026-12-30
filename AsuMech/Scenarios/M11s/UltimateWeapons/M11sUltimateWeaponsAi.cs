@@ -10,9 +10,9 @@ using static AsuMech.Scenarios.M11s.UltimateWeapons.M11sUltimateWeaponsScenario;
 
 namespace AsuMech.Scenarios.M11s.UltimateWeapons;
 
-public sealed class M11sUltimateWeaponsAi : IScenarioAi<M11sUltimateWeaponsState>
+public sealed class M11sUltimateWeaponsAi(bool korean = false) : IScenarioAi<M11sUltimateWeaponsState>
 {
-    public string Name => "Hector (Toxic)";
+    public string Name => korean ? M11sKr.Name : "Hector (Toxic)";
 
     private static readonly Vector2 TanksInFront = new(0f, -5f);
     private static readonly Vector2 PartyBehind = new(0f, 4f);
@@ -35,7 +35,7 @@ public sealed class M11sUltimateWeaponsAi : IScenarioAi<M11sUltimateWeaponsState
         ai.Move(0.3f, () => ByRole(TanksInFrontPartyBehind));
         ai.Move(EyeCastAt + 0.3f, () => ByRole(PairUpInTheGap), jitter: 0f);
         ai.Move(ExplosionCastAt + ExplosionResolves + 0.6f, () => ByRole(TanksInFrontPartyBehind));
-        ai.Move(TrophyCastAt + 0.4f, () => ByRole(role => M11sOpenerAi.RawSteelSpot(role, state.AxeTrophy)), jitter: 0f);
+        ai.Move(TrophyCastAt + 0.4f, () => ByRole(role => korean ? M11sOpenerKrAi.RawSteelSpot(role, state.AxeTrophy) : M11sOpenerAi.RawSteelSpot(role, state.AxeTrophy)), jitter: 0f);
         ai.Move(RawSteelHitAt + 0.8f, () => ByRole(role => WaitInTheMiddle + M11sOpenerAi.StackOffset(role)));
         ai.Move(WeaponAppearsAt[0] + 0.2f, () => ByRole(role => AroundTheWeapon(role, 0)), jitter: 0f);
         for (var i = 1; i < M11sUltimateWeaponsState.Strikes; i++)
@@ -49,6 +49,8 @@ public sealed class M11sUltimateWeaponsAi : IScenarioAi<M11sUltimateWeaponsState
 
         ai.Move(GustAt + 0.6f, () => ByRole(role => WaitInTheMiddle + M11sOpenerAi.StackOffset(role)));
     }
+
+    public string? Group => korean ? M11sKr.Group : "NA";
 
     private static Vector2? TanksInFrontPartyBehind(PartyRole role) =>
         (role.IsTank() ? TanksInFront : PartyBehind) + M11sOpenerAi.StackOffset(role);

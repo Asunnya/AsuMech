@@ -9,9 +9,9 @@ using static AsuMech.Scenarios.M12s.MutatingCells.M12sMutatingCellsScenario;
 
 namespace AsuMech.Scenarios.M12s.MutatingCells;
 
-public sealed class M12sMutatingCellsAi : IScenarioAi<M12sMutatingCellsState>
+public sealed class M12sMutatingCellsAi(bool korean = false) : IScenarioAi<M12sMutatingCellsState>
 {
-    public string Name => "Superchain Theory";
+    public string Name => korean ? M12sKr.Name : "Superchain Theory";
 
     private const float StepTowardTheHole = 1f;
     private const float BesideTheHole = 3f;
@@ -41,8 +41,8 @@ public sealed class M12sMutatingCellsAi : IScenarioAi<M12sMutatingCellsState>
         ai.Move(LastOrbAbsorbedBy + 0.2f, () => ByRole(role => UnderTheAeroHole(role, 0)), jitter: 0.2f);
         ai.Move(WaveAt[0] + 0.2f, () => ByRole(role => UnderTheAeroHole(role, 1)), jitter: 0.2f);
         ai.Move(WaveAt[1] + 0.2f, () => ByRole(SecondBetasTakeNetherworld));
-        ai.Move(MutationEndsAt[1] + 0.3f, () => ByRole(LineUpForDoubleSobat));
-        world.Events.Add(SobatBusterAt - 0.5f, InvulnTheSobatTank);
+        ai.Move(MutationEndsAt[1] + 0.3f, () => ByRole(korean ? KrTanksShareDoubleSobat : LineUpForDoubleSobat));
+        if (!korean) world.Events.Add(SobatBusterAt - 0.5f, InvulnTheSobatTank);
         ai.Move(SobatBusterAt + 0.2f, () => ByRole(DodgeTheRepeatAndSpreadTheTanks), jitter: 0.2f);
     }
 
@@ -102,6 +102,17 @@ public sealed class M12sMutatingCellsAi : IScenarioAi<M12sMutatingCellsState>
         var angle = (int)role * MathF.PI / 4f;
         return new Vector2(radius * MathF.Sin(angle), -radius * MathF.Cos(angle));
     }
+
+    public string? Group => korean ? M12sKr.Group : "NA";
+
+    private const float KrTanksShoulderToShoulder = 0.5f;
+
+    private Vector2? KrTanksShareDoubleSobat(PartyRole role) => role switch
+    {
+        PartyRole.MainTank => SobatTankNorth + new Vector2(-KrTanksShoulderToShoulder, 0f),
+        PartyRole.OffTank => SobatTankNorth + new Vector2(KrTanksShoulderToShoulder, 0f),
+        _ => LineUpForDoubleSobat(role),
+    };
 
     private static IAiMove ByRole(Func<PartyRole, Vector2?> at)
         => AiMove.Create(Enum.GetValues<PartyRole>().Select(at).ToArray()).NaturalOrder();

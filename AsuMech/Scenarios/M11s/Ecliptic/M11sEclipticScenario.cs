@@ -15,14 +15,14 @@ namespace AsuMech.Scenarios.M11s.Ecliptic;
 // From the Crown after the second Orbital Omen to the enrage: Ecliptic Stampede's Mammoth Meteors,
 // Atomic Impact's puddles on two marked players while the rest bait meteors round the boss, one-
 // and two-player towers, Meteowrath tethers from the cardinals, Two-way Fireball's line stacks,
-// Crown of Arcadia and the three Heartbreak Kick towers. The kick and the enrage were never reached
-// in the logs.
+// Crown of Arcadia and the three Heartbreak Kick towers. The third kick and the enrage were never
+// reached in the logs.
 public sealed class M11sEclipticScenario : IScenario
 {
     public string Name => "Ecliptic Stampede to Heartbreak Kick";
     public IPhase Phase => M11sZone.Fight;
 
-    public IReadOnlyList<IScenarioAi> AiStrats => [new M11sEclipticAi()];
+    public IReadOnlyList<IScenarioAi> AiStrats => [new M11sEclipticAi(), new M11sEclipticKrAi()];
 
     public void DrawSettings() => settingsWindow.Draw();
     public object SettingsOverrides => settingsWindow.Overrides;
@@ -70,7 +70,8 @@ public sealed class M11sEclipticScenario : IScenario
     private readonly List<(Vector3 At, float ArmsAt)> puddles = [];
     private readonly List<SimEventObject> puddleObjects = [];
     private readonly Dictionary<SimCharacter, float> burning = [];
-    private readonly List<SimCharacter>[] soakers = [[], [], [], []];
+    // Nearest to the tower's centre first.
+    private readonly List<(PartyRole Role, SimCharacter Member)>[] soakers = [[], [], [], []];
     private readonly List<(SimEnemy Shade, SimCharacter Target, SimTether? Line)> tethers = [];
 
     public IReadOnlyList<SimCharacter> Marked => marked;
@@ -119,7 +120,7 @@ public sealed class M11sEclipticScenario : IScenario
             var kick = k;
             world.Events.Add(KickCastAt[k], () => HeartbreakKick(kick));
             for (var h = 0; h < KickHits[k]; h++)
-                world.Events.Add(KickCastAt[k] + FirstKickAfter + h * KickEvery, () => kickHelper?.Cast(Actions.HeartbreakKickTower));
+                world.Events.Add(KickCastAt[k] + FirstKickAfter + h * KickEvery, () => kickHelper?.Cast(kick < 2 ? Actions.HeartbreakKickTankTower : Actions.HeartbreakKickTower));
         }
         world.Events.Add(HeartbreakerCastAt, () => tyrant?.Cast(ActionId.Heartbreaker, animationLock: 0.2f));
     }
@@ -192,21 +193,26 @@ public sealed class M11sEclipticScenario : IScenario
 
     private List<SimCharacter> AliveMembers() => Enum.GetValues<PartyRole>().Select(Alive).OfType<SimCharacter>().ToList();
 
-    // The two standing furthest from the boss; ties go by the rolled priority.
+    // Two of the four standing furthest from the boss.
     private void MarkAtomicImpact()
     {
         marked.Clear();
+        state.Marked.Clear();
         var boss = tyrant?.Position ?? Vector3.Zero;
+        var priority = state.MarkPriority.ToList();
         var picked = Enum.GetValues<PartyRole>()
             .Select(r => (Role: r, Member: Alive(r)))
             .Where(x => x.Member != null)
             .OrderByDescending(x => MathF.Round(Vector3.Distance(x.Member!.Position, boss)))
-            .ThenBy(x => state.MarkPriority.ToList().IndexOf(x.Role))
+            .ThenBy(x => priority.IndexOf(x.Role))
+            .Take(4)
+            .OrderBy(x => priority.IndexOf(x.Role))
             .Take(2);
-        foreach (var (_, member) in picked)
+        foreach (var (role, member) in picked)
         {
             member!.AttachLockonVfx(LockonId.AtomicImpact);
             marked.Add(member);
+            state.Marked.Add(role);
         }
     }
 
@@ -280,7 +286,10 @@ public sealed class M11sEclipticScenario : IScenario
         {
             var spot = M11sEclipticState.Intercard(i, M11sEclipticState.TowerOffset);
             soakers[i].Clear();
-            soakers[i].AddRange(Enum.GetValues<PartyRole>().Select(Alive).OfType<SimCharacter>().Where(m => Vector3.Distance(m.Position, spot) <= TowerRadius));
+            soakers[i].AddRange(Enum.GetValues<PartyRole>()
+                .Where(r => Alive(r) is { } m && Vector3.Distance(m.Position, spot) <= TowerRadius)
+                .Select(r => (r, Alive(r)!))
+                .OrderBy(s => Vector3.Distance(s.Item2.Position, spot)));
             if (soakers[i].Count == (state.IsSingleTower(i) ? 1 : 2)) continue;
             var tower = towerHelpers[i];
             world.Events.Add(0.1f, () => tower?.Cast(Actions.EclipticUnmitigatedExplosion));
@@ -292,21 +301,15 @@ public sealed class M11sEclipticScenario : IScenario
         for (var side = 0; side < 4; side++) world.Map.AddEffect(effect, (byte)(MapEffect.EclipticShadeSlot + side));
     }
 
+    // Each tower's shade takes the soaker who stood nearest its centre as it went off, the next one if they died.
     private void TetherTowers()
     {
-        var pairIndex = 0;
         for (var i = 0; i < soakers.Length; i++)
         {
-            var inTower = soakers[i];
-            if (inTower.Count == 0) continue;
-            SimCharacter target;
-            if (state.IsSingleTower(i)) target = inTower[0];
-            else
-            {
-                var first = state.PairTetherFirst[Math.Min(pairIndex++, 1)];
-                target = inTower.Count > 1 && !first ? inTower[1] : inTower[0];
-            }
-            if (shades[state.ShadeForTower[i]] is not { } shade || !target.IsAlive()) continue;
+            var living = soakers[i].Where(s => s.Member.IsAlive()).ToList();
+            if (living.Count == 0 || shades[state.ShadeForTower[i]] is not { } shade) continue;
+            var (role, target) = living[0];
+            state.Tethered[i] = role;
             shade.SetVisible(true);
             tethers.Add((shade, target, world.Tether(shade, target, TetherId.MeteowrathSlack)));
         }

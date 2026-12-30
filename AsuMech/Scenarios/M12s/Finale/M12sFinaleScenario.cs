@@ -22,7 +22,7 @@ public sealed class M12sFinaleScenario : IScenario
     public string Name => "Finale";
     public IPhase Phase => M12sZone.P2;
 
-    public IReadOnlyList<IScenarioAi> AiStrats => [new M12sFinaleAi()];
+    public IReadOnlyList<IScenarioAi> AiStrats => [new M12sFinaleAi(), new M12sFinaleAi(korean: true)];
 
     public const float IdyllicDreamCastAt = 3f;
     public const float SobatMarkedAt = 11.06f;

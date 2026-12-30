@@ -427,7 +427,7 @@ public static class M12sActions
     {
         Cast = new() { FaceTarget = false },
         Area = new() { CastTypeOverride = CastType.Circle },
-        Effects = [Damage(VulnToMagic), ApplyStatus(StatusId.MagicVulnerabilityUp, 1.96f)],
+        Effects = [Damage(InvulnOutlasts(VulnToMagic)), ApplyStatus(StatusId.MagicVulnerabilityUp, 1.96f)],
         Timing = new() { DamageDelay = 0.4f },
         DeathExplanation = "the three furthest east and west spread; the tanks stay in the middle",
     };

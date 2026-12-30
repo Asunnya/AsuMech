@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
+using AsuMech.Core.Game.Party;
 
 namespace AsuMech.Scenarios.M11s.OrbitalOmen;
 
@@ -25,6 +26,10 @@ public sealed class M11sOrbitalOmenState
 
     public IReadOnlyList<int> NorthLines { get; }
     public IReadOnlyList<int> EastLines { get; }
+    // The KR strat's two versions; every other strat ignores it.
+    public bool KrSecondOmen { get; }
+    // Who has the boss as each line goes off; a strat names its own.
+    public IReadOnlyList<PartyRole> WallTanks { get; set; } = [PartyRole.MainTank, PartyRole.OffTank];
 
     public M11sOrbitalOmenState(Rng rng, M11sOrbitalOmenStateOverrides? overrides = null)
     {
@@ -33,6 +38,7 @@ public sealed class M11sOrbitalOmenState
         var pairs = Patterns[overrides.Pattern ?? pattern];
         NorthLines = pairs.Select(p => p.North).ToList();
         EastLines = pairs.Select(p => p.East).ToList();
+        KrSecondOmen = overrides.KrSecondOmen;
     }
 
     public static int NorthSlotOffset(int x) => System.Array.IndexOf(Offsets, x);

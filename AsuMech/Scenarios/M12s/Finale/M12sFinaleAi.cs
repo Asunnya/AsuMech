@@ -8,9 +8,9 @@ using static AsuMech.Scenarios.M12s.Finale.M12sFinaleScenario;
 
 namespace AsuMech.Scenarios.M12s.Finale;
 
-public sealed class M12sFinaleAi : IScenarioAi<M12sFinaleState>
+public sealed class M12sFinaleAi(bool korean = false) : IScenarioAi<M12sFinaleState>
 {
-    public string Name => "DN";
+    public string Name => korean ? M12sKr.Name : "DN";
 
     private const float TankSpot = 5f;
     private const float PartyBehind = 6f;
@@ -22,7 +22,7 @@ public sealed class M12sFinaleAi : IScenarioAi<M12sFinaleState>
     public void Run(M12sFinaleState state, SimWorld world)
     {
         var ai = new AiManager(world);
-        ai.Move(0.5f, () => ByRole(TankInFrontPartyBehind), jitter: 0f);
+        ai.Move(0.5f, () => ByRole(korean ? KrTanksShareInFront : TankInFrontPartyBehind), jitter: 0f);
         ai.Move(FirstKickAt + 0.3f, () => ByRole(TanksWaitSouthOfTheSecondKick), jitter: 0f, sprint: true);
         ai.Move(SecondKickLandsAt + 0.1f, () => ByRole(TanksSpreadForTheFinisher), jitter: 0f, sprint: true);
         ai.Move(FinisherAt + 1f, () => ByRole(TankInFrontPartyBehind), jitter: 0f);
@@ -49,6 +49,17 @@ public sealed class M12sFinaleAi : IScenarioAi<M12sFinaleState>
         PartyRole.MainTank => new Vector2(-FinisherX, FinisherZ),
         PartyRole.OffTank => new Vector2(FinisherX, FinisherZ),
         _ => new Vector2(0f, PartyBehind + 1f) + Offset(role),
+    };
+
+    public string? Group => korean ? M12sKr.Group : "NA";
+
+    private const float KrTanksShoulderToShoulder = 0.5f;
+
+    private static Vector2? KrTanksShareInFront(PartyRole role) => role switch
+    {
+        PartyRole.MainTank => new Vector2(-KrTanksShoulderToShoulder, -TankSpot),
+        PartyRole.OffTank => new Vector2(KrTanksShoulderToShoulder, -TankSpot),
+        _ => TankInFrontPartyBehind(role),
     };
 
     private static IAiMove ByRole(Func<PartyRole, Vector2?> at)

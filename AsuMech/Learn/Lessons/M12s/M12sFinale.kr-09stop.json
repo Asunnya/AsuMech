@@ -1,0 +1,90 @@
+{
+  "scenario": "M12sFinaleScenario",
+  "strat": "KR · 09STOP",
+  "sources": [
+    {
+      "label": "09STOP AAC Heavyweight sheet (Korean)",
+      "url": "https://docs.google.com/spreadsheets/d/1iRbFEhAa6TlohwM4mXOJN00Bw-fJy6-PET21VBegYyo"
+    }
+  ],
+  "steps": [
+    {
+      "key": {
+        "cls": "M12sFinaleAi",
+        "time": 0.5,
+        "line": 25
+      },
+      "title": "Tanks in front, party behind",
+      "cue": "Lindwurm appears",
+      "rule": "The party stacks behind the boss, out of Double Sobat.",
+      "roles": {
+        "MainTank": {
+          "rule": "Stand in front of the boss shoulder to shoulder with the off tank and share the first kick on mitigation. Alone it needs an invulnerability."
+        },
+        "OffTank": {
+          "rule": "Stand in front of the boss shoulder to shoulder with the main tank and share the first kick on mitigation. Alone it needs an invulnerability."
+        }
+      },
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "M12sFinaleAi",
+        "time": 17.009998,
+        "line": 26
+      },
+      "title": "Tanks wait south of the second kick",
+      "cue": "The first Double Sobat kick lands",
+      "rule": "Stay stacked behind the boss on waymark 3. The second kick hits the whole north half again.",
+      "roles": {
+        "MainTank": {
+          "rule": "Sprint south-west, just past the centre line, out of the second kick that follows the first."
+        },
+        "OffTank": {
+          "rule": "Wait just south-east of the centre, out of the second kick."
+        }
+      },
+      "tolerance": 2.0,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "M12sFinaleAi",
+        "time": 21.550001,
+        "line": 27
+      },
+      "title": "Tanks take the Finisher north",
+      "cue": "The second Double Sobat kick lands",
+      "rule": "Stay stacked behind the boss on waymark 3: Esoteric Finisher drops a circle on each tank.",
+      "roles": {
+        "MainTank": {
+          "rule": "As soon as the second kick lands, sprint north-west and take your Finisher circle away from the party."
+        },
+        "OffTank": {
+          "rule": "As soon as the second kick lands, sprint north-east and take your Finisher circle away from the party."
+        }
+      },
+      "tolerance": 2.0,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "M12sFinaleAi",
+        "time": 24.75,
+        "line": 28
+      },
+      "title": "Back to tank north, party south",
+      "cue": "Esoteric Finisher lands",
+      "rule": "Stack again just inside waymark 3, behind the boss.",
+      "roles": {
+        "MainTank": {
+          "rule": "Return to the north spot halfway to waymark 1 and keep the boss facing north."
+        }
+      },
+      "tolerance": 2.0,
+      "skip": false
+    }
+  ],
+  "draft": true
+}

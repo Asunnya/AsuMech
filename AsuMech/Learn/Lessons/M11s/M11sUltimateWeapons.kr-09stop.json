@@ -1,0 +1,299 @@
+{
+  "scenario": "M11sUltimateWeaponsScenario",
+  "strat": "KR · 09STOP",
+  "sources": [
+    {
+      "label": "09STOP AAC Heavyweight sheet (Korean)",
+      "url": "https://docs.google.com/spreadsheets/d/1iRbFEhAa6TlohwM4mXOJN00Bw-fJy6-PET21VBegYyo"
+    }
+  ],
+  "steps": [
+    {
+      "key": {
+        "cls": "M11sUltimateWeaponsAi",
+        "time": 0.3,
+        "line": 35
+      },
+      "title": "Tanks in front, party behind",
+      "cue": "Dance of Domination Trophy is next",
+      "rule": "The party stacks 4m south, behind the boss, and heals through the raidwides.",
+      "roles": {
+        "MainTank": {
+          "rule": "Stand 5m north and keep the Tyrant facing north."
+        },
+        "OffTank": {
+          "rule": "Stand 5m north and keep the Tyrant facing north."
+        }
+      },
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "M11sUltimateWeaponsAi",
+        "time": 21.17,
+        "line": 36
+      },
+      "title": "Eye of the Hurricane: pairs in the gap",
+      "cue": "Stack markers on tanks and healers",
+      "rule": "Line explosions leave only one side of the arena open. Look at it: tank and melee pairs stand in line with the boss, healer and ranged pairs at the open edge.",
+      "roles": {
+        "MainTank": {
+          "rule": "Pair up with each other 9m from the boss. Facing the open side, you are on the right."
+        },
+        "OffTank": {
+          "rule": "Pair up with each other 9m from the boss. Facing the open side, you are on the left."
+        },
+        "RegenHealer": {
+          "rule": "Pair up with each other at the open edge. Facing it, you are on the right."
+        },
+        "ShieldHealer": {
+          "rule": "Pair up with each other at the open edge. Facing it, you are on the left."
+        },
+        "MeleeDpsA": {
+          "rule": "Pair up with each other 9m from the boss. Facing the open side, you are on the right."
+        },
+        "MeleeDpsB": {
+          "rule": "Pair up with each other 9m from the boss. Facing the open side, you are on the left."
+        },
+        "PhysRangedDps": {
+          "rule": "Pair up with each other at the open edge. Facing it, you are on the right."
+        },
+        "CasterDps": {
+          "rule": "Pair up with each other at the open edge. Facing it, you are on the left."
+        }
+      },
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "M11sUltimateWeaponsAi",
+        "time": 26.69,
+        "line": 37
+      },
+      "title": "Back to the boss",
+      "cue": "The pair stacks have hit",
+      "rule": "The party stacks 4m south, behind the boss.",
+      "roles": {
+        "MainTank": {
+          "rule": "Stand 5m north and keep the Tyrant facing north."
+        },
+        "OffTank": {
+          "rule": "Stand 5m north and keep the Tyrant facing north."
+        }
+      },
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "M11sUltimateWeaponsAi",
+        "time": 30.35,
+        "line": 38
+      },
+      "title": "Raw Steel Trophy: axe or scythe",
+      "cue": "Raw Steel Trophy, look at the weapon in the Tyrant's hand",
+      "rule": "Axe: the tanks share a buster and everyone else spreads. Scythe: the tanks take a cone each and the party stacks south.",
+      "roles": {
+        "MainTank": {
+          "rule": "Axe: stack with the off tank 5m north of the boss to share the buster. Scythe: take your own cone north-west of the boss."
+        },
+        "OffTank": {
+          "rule": "Axe: stack with the main tank 5m north of the boss to share the buster. Scythe: take your own cone north-east of the boss."
+        },
+        "MeleeDpsA": {
+          "rule": "Axe: stand 6m west of the boss, right beside it. Scythe: stack with the party south."
+        },
+        "MeleeDpsB": {
+          "rule": "Axe: stand 6m east of the boss, right beside it. Scythe: stack with the party south."
+        },
+        "PhysRangedDps": {
+          "rule": "Axe: spread to the south-west, near the west wall. Scythe: stack with the party south."
+        },
+        "CasterDps": {
+          "rule": "Axe: spread to the south-east, near the east wall. Scythe: stack with the party south."
+        },
+        "RegenHealer": {
+          "rule": "Axe: go to the south wall, a little west of the middle. Scythe: stack with the party south."
+        },
+        "ShieldHealer": {
+          "rule": "Axe: go to the south wall, a little east of the middle. Scythe: stack with the party south."
+        }
+      },
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "M11sUltimateWeaponsAi",
+        "time": 40.2,
+        "line": 39
+      },
+      "title": "Back to the middle",
+      "cue": "Raw Steel has hit",
+      "rule": "Stack just south of the centre. Charybdistopia then takes everyone to 1 HP: heal up fast.",
+      "tolerance": 1.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "M11sUltimateWeaponsAi",
+        "time": 61.670002,
+        "line": 40
+      },
+      "title": "Six weapons: go to the first",
+      "cue": "Ultimate Trophy Weapons, the first weapon appears",
+      "rule": "The weapons are hit in the order they appear. Axe: stack just past the centre, on the side away from it. Scythe: protean spots right around it. Sword: two light party stacks behind it.",
+      "tolerance": 2.5,
+      "skip": false,
+      "roles": {
+        "MainTank": {
+          "rule": "The weapons are hit in the order they appear. Axe: stack just past the centre, on the side away from it. Scythe: stand right around it, straight ahead of the dash as the Tyrant dashes in. Sword: group 1 stacks behind it on the left."
+        },
+        "OffTank": {
+          "rule": "The weapons are hit in the order they appear. Axe: stack just past the centre, on the side away from it. Scythe: stand right around it, behind as the Tyrant dashes in. Sword: group 2 stacks behind it on the right."
+        },
+        "RegenHealer": {
+          "rule": "The weapons are hit in the order they appear. Axe: stack just past the centre, on the side away from it. Scythe: stand right around it, left as the Tyrant dashes in. Sword: group 1 stacks behind it on the left."
+        },
+        "ShieldHealer": {
+          "rule": "The weapons are hit in the order they appear. Axe: stack just past the centre, on the side away from it. Scythe: stand right around it, right as the Tyrant dashes in. Sword: group 2 stacks behind it on the right."
+        },
+        "MeleeDpsA": {
+          "rule": "The weapons are hit in the order they appear. Axe: stack just past the centre, on the side away from it. Scythe: stand right around it, behind-left as the Tyrant dashes in. Sword: group 1 stacks behind it on the left."
+        },
+        "MeleeDpsB": {
+          "rule": "The weapons are hit in the order they appear. Axe: stack just past the centre, on the side away from it. Scythe: stand right around it, behind-right as the Tyrant dashes in. Sword: group 2 stacks behind it on the right."
+        },
+        "PhysRangedDps": {
+          "rule": "The weapons are hit in the order they appear. Axe: stack just past the centre, on the side away from it. Scythe: stand right around it, ahead-left as the Tyrant dashes in. Sword: group 1 stacks behind it on the left."
+        },
+        "CasterDps": {
+          "rule": "The weapons are hit in the order they appear. Axe: stack just past the centre, on the side away from it. Scythe: stand right around it, ahead-right as the Tyrant dashes in. Sword: group 2 stacks behind it on the right."
+        }
+      }
+    },
+    {
+      "key": {
+        "cls": "M11sUltimateWeaponsAi",
+        "from": 70.47,
+        "to": 90.97,
+        "line": 44
+      },
+      "title": "Go to the next weapon",
+      "cue": "The last weapon has hit",
+      "rule": "The order is the one in which they appeared. Axe: stack just past the centre, on the side away from it. Scythe: protean spots right around it. Sword: two light party stacks behind it. From the third weapon on each leaves a tornado: do not run into it.",
+      "tolerance": 2.5,
+      "skip": false,
+      "roles": {
+        "MainTank": {
+          "rule": "Axe: stack just past the centre, on the side away from it. Scythe: stand right around it, straight ahead of the dash as the Tyrant dashes in. Sword: group 1 stacks behind it on the left. From the third weapon on each leaves a tornado: do not run into it."
+        },
+        "OffTank": {
+          "rule": "Axe: stack just past the centre, on the side away from it. Scythe: stand right around it, behind as the Tyrant dashes in. Sword: group 2 stacks behind it on the right. From the third weapon on each leaves a tornado: do not run into it."
+        },
+        "RegenHealer": {
+          "rule": "Axe: stack just past the centre, on the side away from it. Scythe: stand right around it, left as the Tyrant dashes in. Sword: group 1 stacks behind it on the left. From the third weapon on each leaves a tornado: do not run into it."
+        },
+        "ShieldHealer": {
+          "rule": "Axe: stack just past the centre, on the side away from it. Scythe: stand right around it, right as the Tyrant dashes in. Sword: group 2 stacks behind it on the right. From the third weapon on each leaves a tornado: do not run into it."
+        },
+        "MeleeDpsA": {
+          "rule": "Axe: stack just past the centre, on the side away from it. Scythe: stand right around it, behind-left as the Tyrant dashes in. Sword: group 1 stacks behind it on the left. From the third weapon on each leaves a tornado: do not run into it."
+        },
+        "MeleeDpsB": {
+          "rule": "Axe: stack just past the centre, on the side away from it. Scythe: stand right around it, behind-right as the Tyrant dashes in. Sword: group 2 stacks behind it on the right. From the third weapon on each leaves a tornado: do not run into it."
+        },
+        "PhysRangedDps": {
+          "rule": "Axe: stack just past the centre, on the side away from it. Scythe: stand right around it, ahead-left as the Tyrant dashes in. Sword: group 1 stacks behind it on the left. From the third weapon on each leaves a tornado: do not run into it."
+        },
+        "CasterDps": {
+          "rule": "Axe: stack just past the centre, on the side away from it. Scythe: stand right around it, ahead-right as the Tyrant dashes in. Sword: group 2 stacks behind it on the right. From the third weapon on each leaves a tornado: do not run into it."
+        }
+      }
+    },
+    {
+      "key": {
+        "cls": "M11sUltimateWeaponsAi",
+        "time": 96.1,
+        "line": 47
+      },
+      "title": "Tornadoes: one pair on each side",
+      "cue": "The sixth weapon has hit",
+      "rule": "Four tornadoes are left, one per side. Each pair goes to its own, 6m to either side of it.",
+      "roles": {
+        "MainTank": {
+          "rule": "Go to the north tornado with your partner, one 6m on each side of it."
+        },
+        "OffTank": {
+          "rule": "Go to the south tornado with your partner, one 6m on each side of it."
+        },
+        "RegenHealer": {
+          "rule": "Go to the west tornado with your partner, one 6m on each side of it."
+        },
+        "ShieldHealer": {
+          "rule": "Go to the east tornado with your partner, one 6m on each side of it."
+        },
+        "MeleeDpsA": {
+          "rule": "Go to the west tornado with your partner, one 6m on each side of it."
+        },
+        "MeleeDpsB": {
+          "rule": "Go to the south tornado with your partner, one 6m on each side of it."
+        },
+        "PhysRangedDps": {
+          "rule": "Go to the north tornado with your partner, one 6m on each side of it."
+        },
+        "CasterDps": {
+          "rule": "Go to the east tornado with your partner, one 6m on each side of it."
+        }
+      },
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "M11sUltimateWeaponsAi",
+        "time": 100,
+        "line": 48
+      },
+      "title": "Bait the gusts outwards",
+      "cue": "Immortal Reign",
+      "rule": "Close in behind your tornado: 3m to your side of it and further out from the centre than it is. The gusts aim at the closest players, so they fly out of the arena.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "M11sUltimateWeaponsAi",
+        "time": 102.85,
+        "line": 50
+      },
+      "title": "Back to the middle",
+      "cue": "Powerful Gust hits",
+      "rule": "Stack just south of the centre for One and Only.",
+      "tolerance": 1.5,
+      "skip": false
+    }
+  ],
+  "toolbox": {
+    "planId": "HJAbE7fuWodELUSB+B82fx_zDqUMr5KFC",
+    "roleMap": {
+      "CasterDps": "dps4",
+      "MainTank": "tank1",
+      "OffTank": "tank2",
+      "ShieldHealer": "healer1",
+      "RegenHealer": "healer2",
+      "MeleeDpsA": "dps1",
+      "MeleeDpsB": "dps2",
+      "PhysRangedDps": "dps3"
+    },
+    "steps": {
+      "M11sUltimateWeaponsAi@0.3": 1,
+      "M11sUltimateWeaponsAi@40.2": 2
+    },
+    "exampleSeed": 1,
+    "residual": 2.1421452
+  },
+  "draft": true
+}

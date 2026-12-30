@@ -18,7 +18,7 @@ public sealed class M11sOrbitalOmenScenario : IScenario
     public string Name => "Great Wall of Fire to Orbital Omen";
     public IPhase Phase => M11sZone.Fight;
 
-    public IReadOnlyList<IScenarioAi> AiStrats => [new M11sOrbitalOmenAi()];
+    public IReadOnlyList<IScenarioAi> AiStrats => [new M11sOrbitalOmenAi(), new M11sOrbitalOmenKrAi()];
 
     public void DrawSettings() => settingsWindow.Draw();
     public object SettingsOverrides => settingsWindow.Overrides;
@@ -63,13 +63,13 @@ public sealed class M11sOrbitalOmenScenario : IScenario
             world.Events.Add(at, AutoAttack);
         world.Events.Add(WallCastAt, HoldTheBoss);
         world.Events.Add(WallCastAt, () => tyrant?.Cast(ActionId.GreatWallOfFire, animationLock: 0.2f));
-        PartyRole[] lineTargets = [PartyRole.MainTank, PartyRole.OffTank];
         for (var i = 0; i < LineAt.Length; i++)
         {
             var n = i;
-            world.Events.Add(LineAt[n], () => FireLine(n, lineTargets[n]));
+            world.Events.Add(LineAt[n], () => FireLine(n, state.WallTanks[n]));
             world.Events.Add(WallExplodesCastAt[n], () => ExplodeWall(n));
         }
+        if (state.WallTanks[0] != PartyRole.MainTank) world.Events.Add(LineAt[1] + 1f, () => tyrant?.SetTarget(Alive(PartyRole.MainTank), follow: false));
         world.Events.Add(OrbitalCastAt, () =>
         {
             tyrant?.Face(new Vector3(0f, 0f, -1f));
@@ -115,7 +115,7 @@ public sealed class M11sOrbitalOmenScenario : IScenario
 
     private SimCharacter? Alive(PartyRole role) => world.Party.Get(role) is { } member && member.IsAlive() ? member : null;
 
-    private void TankTheBoss() => tyrant?.SetTarget(Alive(PartyRole.MainTank));
+    private void TankTheBoss() => tyrant?.SetTarget(Alive(state.WallTanks[0]));
 
     private void HoldTheBoss() => tyrant?.Follow();
 

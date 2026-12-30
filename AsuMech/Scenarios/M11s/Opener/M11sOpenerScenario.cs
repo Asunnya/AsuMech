@@ -20,7 +20,7 @@ public sealed class M11sOpenerScenario : IScenario
     public string Name => "Raw Steel Trophy to Void Stardust";
     public IPhase Phase => M11sZone.Fight;
 
-    public IReadOnlyList<IScenarioAi> AiStrats => [new M11sOpenerAi()];
+    public IReadOnlyList<IScenarioAi> AiStrats => [new M11sOpenerAi(), new M11sOpenerKrAi()];
 
     public void DrawSettings() => settingsWindow.Draw();
     public object SettingsOverrides => settingsWindow.Overrides;

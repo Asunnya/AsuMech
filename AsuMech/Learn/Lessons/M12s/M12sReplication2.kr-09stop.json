@@ -1,0 +1,121 @@
+{
+  "scenario": "M12sReplication2Scenario",
+  "strat": "KR · 09STOP",
+  "sources": [
+    {
+      "label": "09STOP AAC Heavyweight sheet (Korean)",
+      "url": "https://docs.google.com/spreadsheets/d/1iRbFEhAa6TlohwM4mXOJN00Bw-fJy6-PET21VBegYyo"
+    }
+  ],
+  "steps": [
+    {
+      "key": {
+        "cls": "M12sReplication2KrAi",
+        "time": 0.3,
+        "line": 48
+      },
+      "title": "Gather west of the boss",
+      "cue": "Lindwurm appears",
+      "rule": "Bunch up just west of Lindwurm and note which of the eight clones is tied to you. This version counts from the east (B): the east clone is number one, and the four from there clockwise are the right group.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "M12sReplication2KrAi",
+        "time": 29.37,
+        "line": 49
+      },
+      "title": "Grab your tether",
+      "cue": "Six lindschrat appear around the boss",
+      "rule": "East clone: take the boss tether. West clone: no tether, go west to D. South-east, south and south-west clones (stack, cone, defamation) take the first lindschrat of their kind going clockwise from B; north-east, north and north-west clones (stack, cone, defamation) take the first one going counter-clockwise from B.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "M12sReplication2KrAi",
+        "time": 39.59,
+        "line": 50
+      },
+      "title": "Line up for Firefall Splash",
+      "cue": "Firefall Splash is cast",
+      "rule": "The boss tether stands in front of B, so Lindwurm lands in the east. The player without a tether stays at D. Defamations go to the south and north walls. Cones and stacks go to the east wall, cones nearest the middle and stacks further out; clockwise clones on the south half, the others on the north half.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "M12sReplication2KrAi",
+        "time": 47.7,
+        "line": 51
+      },
+      "title": "Light party stacks beside the boss",
+      "cue": "Mana Burst resolves",
+      "rule": "Two stacks beside the boss, on its west side: the group from east to south-west on the south one, the others on the north one. Cones stand between their stack and the boss and face the boss.",
+      "tolerance": 1.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "M12sReplication2KrAi",
+        "time": 54.960003,
+        "line": 53
+      },
+      "title": "Get behind the kick",
+      "cue": "Hemorrhagic Projection resolves",
+      "rule": "The boss lands in the east facing the middle and Snaking Kick hits that half. Everyone runs behind it, to the east.",
+      "tolerance": 1.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "M12sReplication2KrAi",
+        "time": 58.82,
+        "line": 54
+      },
+      "title": "Netherwrath: cones near, stacks far",
+      "cue": "Snaking Kick resolves",
+      "rule": "Cones stand inside the boss's hitbox and stacks just outside it, south and north of the boss. That makes the cones the closest and the stacks the furthest. Everyone else waits west of the boss, on mark 2.",
+      "tolerance": 1.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "M12sReplication2KrAi",
+        "time": 78.57,
+        "line": 55
+      },
+      "title": "Proteans, or the first clone's stack",
+      "cue": "Timeless Spite resolves",
+      "rule": "Cones and stacks go back to the east wall in the same order. Defamations, the boss tether and the player without one share the stack on the north-east clone.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "M12sReplication2KrAi",
+        "time": 82.71001,
+        "line": 56
+      },
+      "title": "Second clone's stack",
+      "cue": "The first replayed stack has hit",
+      "rule": "The stack group runs to the south-east clone for the second one. The players at the east wall hold.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "M12sReplication2KrAi",
+        "time": 91.14,
+        "line": 57
+      },
+      "title": "Regroup",
+      "cue": "All the replays are done",
+      "rule": "Regroup just west of the middle.",
+      "tolerance": 2.5,
+      "skip": false
+    }
+  ],
+  "draft": true
+}

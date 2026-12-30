@@ -20,7 +20,7 @@ public sealed class M11sUltimateWeaponsScenario : IScenario
     public string Name => "Dance of Domination to One and Only";
     public IPhase Phase => M11sZone.Fight;
 
-    public IReadOnlyList<IScenarioAi> AiStrats => [new M11sUltimateWeaponsAi()];
+    public IReadOnlyList<IScenarioAi> AiStrats => [new M11sUltimateWeaponsAi(), new M11sUltimateWeaponsAi(korean: true)];
 
     public void DrawSettings() => settingsWindow.Draw();
     public object SettingsOverrides => settingsWindow.Overrides;

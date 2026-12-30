@@ -34,6 +34,21 @@ public class M12sAct3ScenarioTests
             .TeleportAt(Scenario.VenomousScourgeAt - 1f, to: new Vector2(-14f, -3f))
             .ShouldKill(ActionId.VenomousScourge, MainTank);
 
+    [Test]
+    public void AnInvulnerableTankAmongTheWestmostLivesThroughBothHits()
+        => Negative<Scenario>(MainTank)
+            .Overrides<M12sAct3StateOverrides>(o => o.CardinalPlatforms = true)
+            .At(Scenario.SplitScourgeHitsAt - 0.5f, p => p.Member(MainTank)!.AddStatus(HallowedGround, 10f))
+            .TeleportAt(Scenario.VenomousScourgeAt - 1f, to: new Vector2(-14f, -3f))
+            .At(Scenario.VenomousScourgeAt + 1f, p =>
+            {
+                Assert.That(p.Member(MainTank)!.HasStatus(StatusId.MagicVulnerabilityUp), Is.True);
+                Assert.That(p.Member(MainTank)!.IsAlive(), Is.True);
+            })
+            .Play();
+
+    private const ushort HallowedGround = 82;
+
     private static IEnumerable<int> Seeds() => Enumerable.Range(0, 30);
 
     // The player falls off at the end; until then everyone lives.

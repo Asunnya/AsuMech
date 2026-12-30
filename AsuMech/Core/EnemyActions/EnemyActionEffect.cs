@@ -40,6 +40,9 @@ public static class EnemyActionEffects
     // Lethal short of an invuln, whatever `vulns` say; a death names the tank's own.
     public static IEnemyActionEffect LethalShortOfInvuln(VulnSpec? vulns = null) => new LethalShortOfInvulnEffect(vulns ?? VulnSpec.None);
 
+    // `vulns`, except that a tank on an invuln lives through them.
+    public static VulnSpec InvulnOutlasts(VulnSpec vulns) => LethalShortOfInvulnEffect.Invulns.Aggregate(vulns, (s, id) => s.ProtectedBy(id));
+
     // Survivors only. delayToEffectResult as EnemyActionContext.AddStatus: retail does this for some
     // statuses (Damage Down, Sleep, Confused, HP Penalty, long resistance downs) and not others
     // (vulns, Ruin, Doom, stuns, short resistance downs). It's chosen per status within an action;
@@ -130,6 +133,10 @@ public static class EnemyActionEffects
     // `effect` applied to everyone hit when they are fewer than `count`: a shared hit left short.
     public static IEnemyActionEffect OnFewerThan(int count, params IEnemyActionEffect[] effect)
         => new FilteredEffect(effect, (_, hits) => hits.Count < count ? hits : []);
+
+    // `effect` applied to everyone hit when they are `count` or more.
+    public static IEnemyActionEffect OnAtLeast(int count, params IEnemyActionEffect[] effect)
+        => new FilteredEffect(effect, (_, hits) => hits.Count >= count ? hits : []);
 
     // `effect` applied to everyone hit behind the front `count`.
     public static IEnemyActionEffect OnBehindFront(int count, params IEnemyActionEffect[] effect)
@@ -268,7 +275,7 @@ internal sealed class KnockbackEffect(Func<EnemyActionContext, SimCharacter, (fl
 
 internal sealed class LethalShortOfInvulnEffect(VulnSpec spec) : IEnemyActionEffect
 {
-    private static readonly ushort[] Invulns = [.. Mitigation.ByStatusId.Where(m => m.Value.Damage >= 1f).Select(m => m.Key)];
+    internal static readonly ushort[] Invulns = [.. Mitigation.ByStatusId.Where(m => m.Value.Damage >= 1f).Select(m => m.Key)];
     internal static readonly VulnSpec Invulnerable = Invulns.Aggregate(VulnSpec.None, (s, id) => s.ProtectedBy(id));
 
     public void Apply(EnemyActionContext ctx, IReadOnlyList<SimCharacter> hits)

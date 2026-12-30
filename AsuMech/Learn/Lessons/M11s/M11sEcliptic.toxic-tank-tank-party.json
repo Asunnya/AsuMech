@@ -20,7 +20,7 @@
       "key": {
         "cls": "M11sEclipticAi",
         "time": 0.5,
-        "line": 39
+        "line": 37
       },
       "title": "Healers and ranged out for the markers",
       "cue": "Ecliptic Stampede is next",
@@ -46,7 +46,7 @@
       "key": {
         "cls": "M11sEclipticAi",
         "time": 23.039999,
-        "line": 40
+        "line": 38
       },
       "title": "Atomic Impact: marked to the walls",
       "cue": "Atomic Impact markers on two players",
@@ -73,7 +73,7 @@
         "cls": "M11sEclipticAi",
         "from": 29,
         "to": 37.02,
-        "line": 49
+        "line": 47
       },
       "title": "Bait the meteors clockwise",
       "cue": "A meteor drops under the group",
@@ -86,7 +86,7 @@
         "cls": "M11sEclipticAi",
         "from": 29,
         "to": 41.03,
-        "line": 44
+        "line": 42
       },
       "title": "After Atomic Impact hits you",
       "tolerance": 2.5,
@@ -96,7 +96,7 @@
       "key": {
         "cls": "M11sEclipticAi",
         "time": 39.03,
-        "line": 51
+        "line": 49
       },
       "title": "Under the boss",
       "cue": "The last meteor drops",
@@ -108,7 +108,7 @@
       "key": {
         "cls": "M11sEclipticAi",
         "time": 42.03,
-        "line": 52
+        "line": 50
       },
       "title": "Towers: one or two players",
       "cue": "Four towers appear on the intercardinals",
@@ -146,7 +146,7 @@
       "key": {
         "cls": "M11sEclipticAi",
         "time": 44.100002,
-        "line": 53
+        "line": 51
       },
       "title": "Marked players return",
       "cue": "The last Atomic Impact hits",
@@ -158,7 +158,7 @@
       "key": {
         "cls": "M11sEclipticAi",
         "time": 47.48,
-        "line": 54
+        "line": 52
       },
       "title": "Tethers: slide towards your corner",
       "cue": "A shade tethers one player from each tower",
@@ -170,7 +170,7 @@
       "key": {
         "cls": "M11sEclipticAi",
         "time": 49.98,
-        "line": 55
+        "line": 53
       },
       "title": "Stretch into the corner",
       "cue": "You are level with your corner",
@@ -182,7 +182,7 @@
       "key": {
         "cls": "M11sEclipticAi",
         "time": 54.6,
-        "line": 56
+        "line": 54
       },
       "title": "Two-way Fireball: line up east and west",
       "cue": "Majestic Meteowrath hits",
@@ -194,7 +194,7 @@
       "key": {
         "cls": "M11sEclipticAi",
         "time": 59.23,
-        "line": 57
+        "line": 55
       },
       "title": "Back to the middle",
       "cue": "Two-way Fireball hits",
@@ -207,7 +207,7 @@
         "cls": "M11sEclipticAi",
         "from": 75,
         "to": 115,
-        "line": 62
+        "line": 60
       },
       "title": "Heartbreak Kick: tank, tank, party",
       "cue": "Heartbreak Kick, a tower under the boss",

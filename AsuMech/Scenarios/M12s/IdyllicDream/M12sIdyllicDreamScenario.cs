@@ -29,7 +29,7 @@ public sealed class M12sIdyllicDreamScenario : IMultiplayerReplayable
     // The healers' Esunas go to whoever this client shows Doomed.
     public bool MirrorsHostStatuses => true;
 
-    public IReadOnlyList<IScenarioAi> AiStrats => [new M12sIdyllicDreamAi(), new M12sIdyllicDreamAi(uptime: true)];
+    public IReadOnlyList<IScenarioAi> AiStrats => [new M12sIdyllicDreamAi(), new M12sIdyllicDreamAi(uptime: true), new M12sIdyllicDreamAi(korean: true)];
 
     public void DrawSettings() => settingsWindow.Draw();
     public object SettingsOverrides => settingsWindow.Overrides;

@@ -42,11 +42,28 @@ M10sSnakingScenario	KR · 09STOP
 M10sXtremeSnakingScenario	Hector (Toxic)
 M10sXtremeSnakingScenario	KR · 09STOP
 M11sArenaSplitScenario	Hector
+M11sArenaSplitScenario	KR · 09STOP
 M11sEclipticScenario	Toxic (Tank Tank Party)
+M11sEclipticScenario	KR · 09STOP
 M11sMeteorainScenario	Hector (Toxic)
+M11sMeteorainScenario	KR · 09STOP
 M11sOpenerScenario	Hector (Toxic)
+M11sOpenerScenario	KR · 09STOP
 M11sOrbitalOmenScenario	Hector (Toxic)
+M11sOrbitalOmenScenario	KR · 09STOP
 M11sUltimateWeaponsScenario	Hector (Toxic)
+M11sUltimateWeaponsScenario	KR · 09STOP
+M12sAct1Scenario	KR · 09STOP
+M12sAct2Scenario	KR · 09STOP
+M12sAct3Scenario	KR · 09STOP
+M12sCurtainCallScenario	KR · 09STOP
+M12sFinaleScenario	KR · 09STOP
+M12sIdyllicDreamScenario	KR · 09STOP
+M12sMutatingCellsScenario	KR · 09STOP
+M12sOpenerScenario	KR · 09STOP
+M12sReplication1Scenario	KR · 09STOP
+M12sReplication2Scenario	KR · 09STOP
+M12sSlaughtershedScenario	KR · 09STOP
 M9sAetherlettingScenario	Toxic / Hector
 M9sAetherlettingScenario	KR · 09STOP
 M9sCoffinmakerScenario	Toxic / Hector

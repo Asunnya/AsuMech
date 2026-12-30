@@ -20,7 +20,7 @@ public sealed class M12sOpenerScenario : IScenario
     public string Name => "The Fixer to Mortal Slayer";
     public IPhase Phase => M12sZone.P1;
 
-    public IReadOnlyList<IScenarioAi> AiStrats => [new M12sOpenerAi()];
+    public IReadOnlyList<IScenarioAi> AiStrats => [new M12sOpenerAi(), new M12sOpenerKrAi()];
 
     public void DrawSettings() => settingsWindow.Draw();
     public object SettingsOverrides => settingsWindow.Overrides;
@@ -51,7 +51,7 @@ public sealed class M12sOpenerScenario : IScenario
 
         // The party walks in from the entrance, south of the arena.
         world.Events.Add(3f, () => world.EnforceArenaBoundary(new RectArena(Geometry.P1HalfWidth, Geometry.P1HalfDepth), "Walked off the arena"));
-        world.Events.Add(0f, () => world.PlaceWaymarks(ToxicWaymarks));
+        world.Events.Add(0f, () => world.PlaceWaymarks(IM12sWaymarkStrat.Of(AiStrats, selectedAi, ToxicWaymarks)));
         world.Events.Add(0f, SpawnLindwurm);
         world.Events.Add(1f, TankTheBoss);
         world.Events.Add(FixerCastAt, () => lindwurm?.Cast(Actions.TheFixer));

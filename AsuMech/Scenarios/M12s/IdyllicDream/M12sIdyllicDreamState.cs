@@ -32,11 +32,10 @@ public sealed class M12sIdyllicDreamState
     public const float TowerZ = 4.24f;
     public const float TowerRadius = 3f;
     public const float SnakingKickRadius = 10f;
-    // UNVERIFIED: the P2 floor and the two platforms Downfall leaves.
+    // UNVERIFIED: the P2 floor.
     public const float ArenaRadius = 20f;
-    public const float PlatformInner = 6f;
-    public const float PlatformOuter = 22f;
-    public const float PlatformHalfLength = 10f;
+    // The two round islands Downfall leaves.
+    public const float PlatformRadius = 10f;
 
     public IReadOnlyDictionary<PartyRole, int> CloneDirection { get; }
     // The player clones on the cardinals show first, and the Reenactment replays them first.
@@ -183,5 +182,5 @@ public sealed class M12sIdyllicDreamState
            || Vector2.Distance(p, new Vector2(0f, KickZ)) < SnakingKickRadius;
 
     public static bool OnPlatform(Vector3 p)
-        => MathF.Abs(p.Z) <= PlatformHalfLength && MathF.Abs(p.X) >= PlatformInner && MathF.Abs(p.X) <= PlatformOuter;
+        => Vector2.Distance(new Vector2(MathF.Abs(p.X), p.Z), new Vector2(PlatformCloneX, 0f)) <= PlatformRadius;
 }

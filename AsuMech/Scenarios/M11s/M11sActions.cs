@@ -14,6 +14,8 @@ public static class M11sActions
     private const float PhysicalVulnSeconds = 1.96f;
     private const float MagicVulnSeconds = 3f;
     private const float MeteorVulnSeconds = 20f;
+    // UNVERIFIED: how much each of two tanks sharing the kick needs.
+    private const float KickSharedMitigation = 0.4f;
 
     public static readonly EnemyAction CrownOfArcadia = new(ActionId.CrownOfArcadia)
     {
@@ -451,13 +453,24 @@ public static class M11sActions
         DeathExplanation = "four in each line",
     };
 
-    // UNVERIFIED: never reached in the logs. All eight share it; fewer, and each hit is a buster only
-    // an invulnerable tank lives through.
+    // All eight share it; fewer, and each hit is a buster only an invulnerable tank lives through.
+    // UNVERIFIED for the third kick, the only one that uses it: it was never reached.
     public static readonly EnemyAction HeartbreakKickTower = new(ActionId.HeartbreakKickTower)
     {
         Cast = new() { AnimationLock = 0.2f, FaceTarget = false },
         Effects = [Damage(split: Stack(8, understacked: TankBuster.MinMit(1f)))],
         Timing = new() { DamageDelay = 0.3f },
         DeathExplanation = "a tank invulns the tower alone, or all eight stand in it",
+    };
+
+    // The hit is split evenly: two tanks on mitigation live through it, one alone needs an invuln.
+    public static readonly EnemyAction HeartbreakKickTankTower = HeartbreakKickTower with
+    {
+        Effects =
+        [
+            OnFewerThan(2, Damage(TankBuster.MinMit(1f))),
+            OnAtLeast(2, Damage(split: Stack(8, understacked: TankBuster.MinMit(KickSharedMitigation)))),
+        ],
+        DeathExplanation = "a tank invulns the tower alone, two tanks share it on mitigation, or all eight stand in it",
     };
 }

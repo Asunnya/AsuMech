@@ -22,7 +22,7 @@ public sealed class M11sMeteorainScenario : IScenario
     public string Name => "Meteorain to Triple Tyrannhilation";
     public IPhase Phase => M11sZone.Fight;
 
-    public IReadOnlyList<IScenarioAi> AiStrats => [new M11sMeteorainAi()];
+    public IReadOnlyList<IScenarioAi> AiStrats => [new M11sMeteorainAi(), new M11sMeteorainKrAi()];
 
     public void DrawSettings() => settingsWindow.Draw();
     public object SettingsOverrides => settingsWindow.Overrides;

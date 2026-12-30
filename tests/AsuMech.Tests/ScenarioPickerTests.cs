@@ -14,6 +14,24 @@ public class ScenarioPickerTests
     private static IScenario MultiStrat => Catalog.Scenarios.First(s => ScenarioPicker.StratGroups(s).Count == 0 && s.AiStrats.Count > 1);
     private static IScenario MultiWaymark => Catalog.Scenarios.First(s => s.Phase.Zone.WaymarkPresets.Count > 1);
 
+    // One grouped strat hides every strat without a group.
+    [Test]
+    public void EveryStratCanBePicked()
+    {
+        var hidden = new List<string>();
+        foreach (var scenario in Catalog.Scenarios)
+        {
+            var picker = new ScenarioPicker();
+            picker.Select(scenario, persist: false);
+            for (var i = 0; i < scenario.AiStrats.Count; i++)
+            {
+                picker.SelectStrat(i);
+                if (picker.Strat != i) hidden.Add($"{scenario.FullName()}: {scenario.AiStrats[i].Name}");
+            }
+        }
+        Assert.That(hidden, Is.Empty);
+    }
+
     [Test]
     public void SelectResetsSoloKeepsTheStratAndRemembers()
     {

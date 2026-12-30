@@ -9,9 +9,9 @@ using static AsuMech.Scenarios.M12s.Act2.M12sAct2Scenario;
 
 namespace AsuMech.Scenarios.M12s.Act2;
 
-public sealed class M12sAct2Ai : IScenarioAi<M12sAct2State>
+public sealed class M12sAct2Ai(bool korean = false) : IScenarioAi<M12sAct2State>, IM12sWaymarkStrat
 {
-    public string Name => "Toxic Friends";
+    public string Name => korean ? M12sKr.Name : "Toxic Friends";
 
     private const float OutsideWidth = 17.5f;
     private const float OutsideDepth = 14.2f;
@@ -102,6 +102,9 @@ public sealed class M12sAct2Ai : IScenarioAi<M12sAct2State>
 
     private static IAiMove Everyone(Func<PartyRole, Vector2?> at)
         => AiMove.Create(Enum.GetValues<PartyRole>().Select(at).ToArray()).NaturalOrder();
+
+    public string? Group => korean ? M12sKr.Group : "NA";
+    public IReadOnlyList<Core.Game.Waymark> Waymarks => korean ? M12sConstants.KrP1Waymarks : M12sConstants.ToxicWaymarks;
 
     private static IAiMove Only(Dictionary<PartyRole, Vector2> spots)
         => Everyone(role => spots.TryGetValue(role, out var spot) ? spot : null);

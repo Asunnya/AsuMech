@@ -140,4 +140,6 @@ public sealed class M11sMeteorainAi : IScenarioAi<M11sMeteorainState>
 
     private static IAiMove ByRole(Func<PartyRole, Vector2?> at)
         => AiMove.Create(Enum.GetValues<PartyRole>().Select(at).ToArray()).NaturalOrder();
+
+    public string Group => "NA";
 }
