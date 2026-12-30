@@ -447,7 +447,7 @@ public sealed record PrimalRouletteAiReplayStateMessage(int Order) : MpMessage, 
 public sealed record TeaP1LivingLiquidAiReplayStateMessage(
     int FirstOpenSide, int SecondOpenSide, int FirstCalmTornado, int SecondCalmTornado,
     bool FirstHandOrbFromEarlier, bool SecondHandOrbFromEarlier, int UntetheredTornado, bool MainTankHoldsEarlierTether,
-    PartyRole[] Throttled, bool OffTankStaysAtEleven = false) : MpMessage, IScenarioReplayStateMessage;
+    PartyRole[] Throttled) : MpMessage, IScenarioReplayStateMessage;
 
 // The numbers and the first Hawk Blaster axis; a dead number's retarget is the host's alone.
 public sealed record TeaI1LimitCutAiReplayStateMessage(PartyRole[] Numbers, int FirstBlasterAxis, bool SixOnTheLamp = false) : MpMessage, IScenarioReplayStateMessage;

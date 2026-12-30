@@ -211,8 +211,7 @@ public sealed class TeaP1LivingLiquidAi(bool tuufless = false, bool lpdu = false
         ai.Move(111.3f, () => ByRole(
             (MainTank, BesidePuddle(Second, TornadoT.South, 287f)), (MeleeDpsA, BesidePuddle(Second, TornadoT.East, 135f)),
             (MeleeDpsB, BesidePuddle(Second, TornadoT.West, 225f))));
-        if (!state.OffTankStaysAtEleven || !kr)
-            ai.Move(113.3f, () => AiMove.Single(OffTank, kr ? ClosedEndUp(Second, 0.7f, 12.1f) : ClosedEndUp(Second, 15f, -9f)));
+        ai.Move(113.3f, () => AiMove.Single(OffTank, kr ? ClosedEndUp(Second, 0.7f, 12.1f) : ClosedEndUp(Second, 15f, -9f)));
         ai.Move(115.0f, () => AiMove.Single(MainTank, ClosedEndUp(Second, -9f, -8f)));
 
         ai.Move(114.3f, () => InFrame(Second,

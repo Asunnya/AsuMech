@@ -24,8 +24,6 @@ public sealed class TeaP1LivingLiquidState
     public int UntetheredTornado { get; }
     public bool MainTankHoldsEarlierTether { get; }
     public IReadOnlyList<PartyRole> Throttled { get; }
-    // The KR strat's other version of the last Hand: the off tank doesn't take it south.
-    public bool OffTankStaysAtEleven { get; }
     // Doll k's, by TeaP1LivingLiquidState.DollBearings[k]; empty on a peer.
     public IReadOnlyList<DollRoll> DollRolls { get; }
 
@@ -42,7 +40,6 @@ public sealed class TeaP1LivingLiquidState
         Throttled = overrides.Throttled ?? rng.Shuffle(PerRole.All).Take(6).ToList();
         SecondCalmTornado = overrides.SecondCalmTornado ?? rng.NextInt(3);
         SecondHandOrbFromEarlier = overrides.SecondHandOrbFromEarlier ?? rng.NextBool();
-        OffTankStaysAtEleven = overrides.OffTankStaysAtEleven;
         DollRolls = DollBearings.Select(_ => overrides.DollRoll ?? new DollRoll(Percentile(rng), Percentile(rng), Percentile(rng), Percentile(rng))).ToList();
     }
 
@@ -50,9 +47,8 @@ public sealed class TeaP1LivingLiquidState
 
     // A peer's shadow of the host's roll: nothing rolled.
     private TeaP1LivingLiquidState(int firstOpenSide, int secondOpenSide, int firstCalm, int secondCalm, bool firstHandOrb,
-        bool secondHandOrb, int untethered, bool mainTankEarlier, IReadOnlyList<PartyRole> throttled, bool offTankStaysAtEleven)
+        bool secondHandOrb, int untethered, bool mainTankEarlier, IReadOnlyList<PartyRole> throttled)
     {
-        OffTankStaysAtEleven = offTankStaysAtEleven;
         FirstTornadoes = new TornadoT(firstOpenSide);
         SecondTornadoes = new TornadoT(secondOpenSide);
         FirstCalmTornado = firstCalm;
@@ -66,12 +62,12 @@ public sealed class TeaP1LivingLiquidState
     }
 
     public static TeaP1LivingLiquidState? FromNetworkReplay(int firstOpenSide, int secondOpenSide, int firstCalm, int secondCalm,
-        bool firstHandOrb, bool secondHandOrb, int untethered, bool mainTankEarlier, IReadOnlyList<PartyRole> throttled, bool offTankStaysAtEleven = false)
+        bool firstHandOrb, bool secondHandOrb, int untethered, bool mainTankEarlier, IReadOnlyList<PartyRole> throttled)
     {
         if (!IsOpenSide(firstOpenSide) || !IsOpenSide(secondOpenSide)) return null;
         if (firstCalm is < 0 or > 2 || secondCalm is < 0 or > 2 || untethered is < 0 or > 2) return null;
         if (throttled.Count != 6 || throttled.Distinct().Count() != 6 || throttled.Any(r => !PerRole.All.Contains(r))) return null;
-        return new(firstOpenSide, secondOpenSide, firstCalm, secondCalm, firstHandOrb, secondHandOrb, untethered, mainTankEarlier, throttled, offTankStaysAtEleven);
+        return new(firstOpenSide, secondOpenSide, firstCalm, secondCalm, firstHandOrb, secondHandOrb, untethered, mainTankEarlier, throttled);
     }
 
     private static bool IsOpenSide(int degrees) => degrees is >= 0 and < 360 && degrees % 45 == 0;

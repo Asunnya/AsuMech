@@ -239,7 +239,7 @@ public sealed class TeaP1LivingLiquidScenario : IMultiplayerReplayable
         => LastState is { } s
             ? new TeaP1LivingLiquidAiReplayStateMessage(s.FirstTornadoes.OpenSide, s.SecondTornadoes.OpenSide, s.FirstCalmTornado,
                 s.SecondCalmTornado, s.FirstHandOrbFromEarlier, s.SecondHandOrbFromEarlier, s.UntetheredTornado,
-                s.MainTankHoldsEarlierTether, s.Throttled.ToArray(), s.OffTankStaysAtEleven)
+                s.MainTankHoldsEarlierTether, s.Throttled.ToArray())
             : null;
 
     public object? StartReplay(MpMessage message, int aiIndex, PartyRole myRole, SimWorld replayWorld)
@@ -247,7 +247,7 @@ public sealed class TeaP1LivingLiquidScenario : IMultiplayerReplayable
         if (message is not TeaP1LivingLiquidAiReplayStateMessage msg || aiIndex < 0 || aiIndex >= AiStrats.Count) return null;
         if (TeaP1LivingLiquidState.FromNetworkReplay(msg.FirstOpenSide, msg.SecondOpenSide, msg.FirstCalmTornado, msg.SecondCalmTornado,
                 msg.FirstHandOrbFromEarlier, msg.SecondHandOrbFromEarlier, msg.UntetheredTornado, msg.MainTankHoldsEarlierTether,
-                msg.Throttled, msg.OffTankStaysAtEleven) is not { } shadowState) return null;
+                msg.Throttled) is not { } shadowState) return null;
         ((IScenarioAi<TeaP1LivingLiquidState>)AiStrats[aiIndex]).Run(shadowState, replayWorld);
         return shadowState;
     }
