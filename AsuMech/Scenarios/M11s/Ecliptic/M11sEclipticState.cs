@@ -33,18 +33,21 @@ public sealed class M11sEclipticState
     public bool MammothNortheast { get; }
     // The two intercards whose tower takes one (Cosmic Kiss); the other two take two.
     public IReadOnlyList<int> SingleTowers { get; }
-    // Which of a pair tower's two soakers, in role order, gets the tether.
-    public IReadOnlyList<bool> PairTetherFirst { get; }
     // The cardinal shade that tethers each intercard tower's soaker.
     public IReadOnlyList<int> ShadeForTower { get; }
     public IReadOnlyList<PartyRole> MarkPriority { get; }
+
+    // Filled as the fight goes: who Atomic Impact marked, and who each tower's shade tethered, by the tower's intercard.
+    public List<PartyRole> Marked { get; } = [];
+    public Dictionary<int, PartyRole> Tethered { get; } = [];
 
     public M11sEclipticState(Rng rng, M11sEclipticStateOverrides? overrides = null, PartyRole? player = null)
     {
         overrides ??= new M11sEclipticStateOverrides();
         var mammoth = rng.NextBool();
         var singles = rng.Shuffle(Enumerable.Range(0, 4)).Take(2).OrderBy(i => i).ToList();
-        var pairFirst = new[] { rng.NextBool(), rng.NextBool() };
+        // Spent so the rolls after them stay on the seed's own values.
+        _ = (rng.NextBool(), rng.NextBool());
         var shades = rng.Shuffle(Enumerable.Range(0, 4)).ToList();
         var priority = rng.Shuffle(Enum.GetValues<PartyRole>()).ToList();
         if (player is { } me && overrides.PlayerMarked is { } marked)
@@ -55,7 +58,6 @@ public sealed class M11sEclipticState
         }
         MammothNortheast = overrides.MammothNortheast ?? mammoth;
         SingleTowers = singles;
-        PairTetherFirst = pairFirst;
         ShadeForTower = shades;
         MarkPriority = priority;
     }
@@ -68,13 +70,4 @@ public sealed class M11sEclipticState
     public IReadOnlyList<int> SafeCorners => MammothNortheast ? [3, 1] : [0, 2];
 
     public bool IsSingleTower(int index) => SingleTowers.Contains(index);
-
-    // A tether stretches across the arena from its shade, then turns clockwise into the corner.
-    public static int CornerForShade(int shade) => shade switch
-    {
-        0 => 2,
-        1 => 3,
-        2 => 0,
-        _ => 1,
-    };
 }

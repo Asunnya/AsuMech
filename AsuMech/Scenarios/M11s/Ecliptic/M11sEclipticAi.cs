@@ -27,13 +27,11 @@ public sealed class M11sEclipticAi : IScenarioAi<M11sEclipticState>
 
     private M11sEclipticState state = null!;
     private SimWorld world = null!;
-    private List<PartyRole>? marked;
 
     public void Run(M11sEclipticState stateParam, SimWorld world)
     {
         state = stateParam;
         this.world = world;
-        marked = null;
         var ai = new AiManager(world);
 
         ai.Move(0.5f, () => ByRole(OutsBaitTheMarkersRestUnderTheBoss), jitter: 0f);
@@ -94,21 +92,7 @@ public sealed class M11sEclipticAi : IScenarioAi<M11sEclipticState>
 
     private static Vector2 UnderTheBoss(PartyRole role) => M11sOpenerAi.StackOffset(role);
 
-    private List<PartyRole> Marked()
-    {
-        if (marked != null) return marked;
-        var boss = Vector3.Zero;
-        var priority = state.MarkPriority.ToList();
-        marked = Enum.GetValues<PartyRole>()
-            .Select(r => (Role: r, Member: world.Party.Get(r)))
-            .Where(x => x.Member != null && x.Member.IsAlive())
-            .OrderByDescending(x => MathF.Round(Vector3.Distance(x.Member!.Position, boss)))
-            .ThenBy(x => priority.IndexOf(x.Role))
-            .Take(2).Select(x => x.Role).ToList();
-        return marked;
-    }
-
-    private bool IsMarked(PartyRole role) => Marked().Contains(role);
+    private bool IsMarked(PartyRole role) => state.Marked.Contains(role);
 
     private static int OwnWall(PartyRole role) => role is PartyRole.PhysRangedDps or PartyRole.CasterDps ? -1 : 1;
 
@@ -119,7 +103,7 @@ public sealed class M11sEclipticAi : IScenarioAi<M11sEclipticState>
     private int Wall(PartyRole role)
     {
         var wall = OwnWall(role);
-        var other = Marked().FirstOrDefault(r => r != role);
+        var other = state.Marked.FirstOrDefault(r => r != role);
         if (OwnWall(other) != wall) return wall;
         var nearerTheMeteor = OwnSide(role) == MammothSideOnWall(wall);
         return nearerTheMeteor ? -wall : wall;
@@ -162,26 +146,24 @@ public sealed class M11sEclipticAi : IScenarioAi<M11sEclipticState>
 
     private Vector2? TowerSpot(PartyRole role) => TowerOf(role) + M11sOpenerAi.StackOffset(role) * 2f;
 
-    private List<PartyRole> SoakersOf(int tower)
-        => Enum.GetValues<PartyRole>().Where(r => !IsMarked(r) && TowerIndex(r) == tower).OrderBy(r => r).ToList();
-
-    private PartyRole? TetheredIn(int tower)
-    {
-        var soakers = SoakersOf(tower);
-        if (soakers.Count == 0) return null;
-        if (state.IsSingleTower(tower)) return soakers[0];
-        var pairIndex = Enumerable.Range(0, tower).Count(i => !state.IsSingleTower(i));
-        return state.PairTetherFirst[Math.Min(pairIndex, 1)] || soakers.Count < 2 ? soakers[0] : soakers[1];
-    }
-
     private Vector2? Corner(PartyRole role)
     {
-        if (IsMarked(role)) return null;
-        var tower = TowerIndex(role);
-        if (TetheredIn(tower) != role) return null;
-        var corner = M11sEclipticState.Intercard(M11sEclipticState.CornerForShade(state.ShadeForTower[tower]), M11sEclipticState.CornerOffset);
-        return new Vector2(corner.X, corner.Z);
+        foreach (var (tower, tethered) in state.Tethered)
+        {
+            if (tethered != role) continue;
+            var corner = M11sEclipticState.Intercard(CornerForShade(state.ShadeForTower[tower]), M11sEclipticState.CornerOffset);
+            return new Vector2(corner.X, corner.Z);
+        }
+        return null;
     }
+
+    public static int CornerForShade(int shade) => shade switch
+    {
+        0 => 2,
+        1 => 3,
+        2 => 0,
+        _ => 1,
+    };
 
     private Vector2? LineStackSpot(PartyRole role)
     {
