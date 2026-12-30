@@ -1,0 +1,93 @@
+{
+  "scenario": "TopP5OmegaScenario",
+  "strat": "KR · 09STOP",
+  "sources": [
+    {
+      "label": "Korean TOP strategy sheet",
+      "url": "https://docs.google.com/spreadsheets/d/1lzaCorDOUwYglSXbMnEtoOcbRQdiIpVijhMh12r8N-Q"
+    }
+  ],
+  "steps": [
+    {
+      "key": {
+        "cls": "TopP5OmegaAi",
+        "time": 20,
+        "line": 31
+      },
+      "title": "First dodge: read the first clones",
+      "cue": "Diffuse Wave Cannon cast: the first Omega-F and Omega-M are out",
+      "rule": "Everyone dodges together. Go to a cardinal the orbs leave open, next to the clone whose side is safe. Omega-F with legs: 2.5m from the middle, on her side if Omega-M has the sword, on his side if he has the shield. Omega-F with the staff: always on Omega-M's side, 10m out if he has the shield, 17m out if he has the sword.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TopP5OmegaAi",
+        "time": 24,
+        "line": 32
+      },
+      "title": "Second dodge: read the second clones",
+      "cue": "The first pair of attacks goes off",
+      "rule": "Move the moment the first attacks land. Read the second Omega-F and Omega-M the same way: legs, 2.5m from the middle; staff, 10m out against the shield or 17m against the sword. The open cardinal is a quarter turn from the first one.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TopP5OmegaAi",
+        "time": 32,
+        "line": 34
+      },
+      "title": "Hello World 1: monitors and jumps",
+      "cue": "Oversampled Wave Cannon cast: Omega shows its side, markers land",
+      "rule": "Bind 1 and Bind 2 stand 14m out on the two diagonals of the side the monitor hits. On the other side, Near World (Triangle) stands 10m out with Attack 2 and 3 behind at the wall. Distant World (Cross) stands 10m south, with Attack 1 at the north wall and Attack 4 behind at the south wall. Some groups stand Distant World north: pick it in the settings if yours does.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TopP5OmegaAi",
+        "time": 48,
+        "line": 40
+      },
+      "title": "Gather in the middle, tethers to Beetle",
+      "cue": "Beetle Omega appears and tethers two players",
+      "rule": "Stack in the middle. The two players with three stacks of Quickening Dynamis (Bind 1 and Bind 2) stand 3m toward Beetle Omega and take its tethers.",
+      "tolerance": 1.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TopP5OmegaAi",
+        "time": 53,
+        "line": 41
+      },
+      "title": "Hello World 2: Beetle is north",
+      "cue": "The Blaster tethers are on Bind 1 and Bind 2",
+      "rule": "Treat Beetle Omega as north. Bind 1 and Bind 2 carry the tethers to the wall north-west and north-east. Near World (Triangle) stands 10m south with Attack 2 and 3 behind at the wall. Distant World (Cross) stands 10m east. Attack 1 goes to the west wall, Attack 4 to the east wall.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TopP5OmegaAi",
+        "time": 62,
+        "line": 42
+      },
+      "title": "Regroup in the middle",
+      "cue": "The last Hello World hit goes off",
+      "rule": "Come back to the middle: tanks north, party south.",
+      "roles": {
+        "MainTank": {
+          "rule": "Stand 5m north of the centre, a little west."
+        },
+        "OffTank": {
+          "rule": "Stand 5m north of the centre, a little east."
+        }
+      },
+      "tolerance": 2,
+      "skip": false
+    }
+  ],
+  "draft": true
+}

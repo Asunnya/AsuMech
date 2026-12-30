@@ -1,0 +1,268 @@
+{
+  "scenario": "TopP3HelloWorldScenario",
+  "strat": "KR · 09STOP",
+  "sources": [
+    {
+      "label": "Korean TOP strategy sheet",
+      "url": "https://docs.google.com/spreadsheets/d/1lzaCorDOUwYglSXbMnEtoOcbRQdiIpVijhMh12r8N-Q"
+    }
+  ],
+  "steps": [
+    {
+      "key": {
+        "cls": "TopP3HelloWorldAi",
+        "time": 1.3,
+        "line": 105
+      },
+      "title": "Hello World: go to your clock spot",
+      "cue": "Omega starts casting Hello World",
+      "rule": "Spread around the boss, about 10m out, so everyone can check the debuffs they get: MT north, R1 north-east, H2 east, M2 south-east, OT south, M1 south-west, H1 west, R2 north-west.",
+      "roles": {
+        "MainTank": {
+          "rule": "Your spot is north, near waymark A."
+        },
+        "PhysRangedDps": {
+          "rule": "Your spot is north-east, near waymark 1."
+        },
+        "ShieldHealer": {
+          "rule": "Your spot is east, near waymark B."
+        },
+        "MeleeDpsB": {
+          "rule": "Your spot is south-east, near waymark 2."
+        },
+        "OffTank": {
+          "rule": "Your spot is south, near waymark C."
+        },
+        "MeleeDpsA": {
+          "rule": "Your spot is south-west, near waymark 3."
+        },
+        "RegenHealer": {
+          "rule": "Your spot is west, near waymark D."
+        },
+        "CasterDps": {
+          "rule": "Your spot is north-west, near waymark 4."
+        }
+      },
+      "tolerance": 2.0,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TopP3HelloWorldAi",
+        "from": 22.56,
+        "to": 83.86001,
+        "line": 447
+      },
+      "title": "Local tethers: wait under Omega",
+      "rule": "With the Local Regression (green) tether, wait near the boss about 5.5m from the middle, facing your partner across it, until you see which towers are the defamation ones. On the last round stand together, 3m out.",
+      "tolerance": 2.0,
+      "skip": false,
+      "cue": "The towers for this round are about to appear"
+    },
+    {
+      "key": {
+        "cls": "TopP3HelloWorldAi",
+        "from": 22.56,
+        "to": 85.700005,
+        "line": 126
+      },
+      "title": "Defamations: take your towers",
+      "tolerance": 2.0,
+      "skip": false,
+      "cue": "The towers appear: look for your rot's colour",
+      "rule": "With Critical Overflow Bug (defamation), take one of the two towers of your rot's colour and stand on its outer side, away from the party. Your partner takes the other one."
+    },
+    {
+      "key": {
+        "cls": "TopP3HelloWorldAi",
+        "from": 22.56,
+        "to": 83.86001,
+        "line": 442
+      },
+      "title": "Remote tethers: wait under Omega",
+      "tolerance": 2.0,
+      "skip": false,
+      "cue": "The towers for this round are about to appear",
+      "rule": "With the Remote Regression (blue) tether, wait 3m from the middle next to your partner, on the side you are already on, until you see which towers are the stack ones."
+    },
+    {
+      "key": {
+        "cls": "TopP3HelloWorldAi",
+        "from": 22.56,
+        "to": 85.700005,
+        "line": 127
+      },
+      "title": "Stacks: take the other towers",
+      "tolerance": 2.0,
+      "skip": false,
+      "cue": "The towers appear: look for your rot's colour",
+      "rule": "With Critical Synchronization Bug (stack), take one of the two towers of your rot's colour and stand on the side nearest the other stack, so the remote players between the towers can reach you both."
+    },
+    {
+      "key": {
+        "cls": "TopP3HelloWorldAi",
+        "from": 23.96,
+        "to": 87.100006,
+        "line": 129
+      },
+      "title": "Local: lean toward your defamation",
+      "cue": "Latent Defect starts casting",
+      "rule": "Shift to the side of the defamation player nearest you, still 5.5m from the middle: that is who you take the rot from. On the last round shift to the stack side instead, 3m out.",
+      "tolerance": 2.0,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TopP3HelloWorldAi",
+        "from": 23.96,
+        "to": 87.100006,
+        "line": 128
+      },
+      "title": "Remote: lean toward your stack",
+      "tolerance": 2.0,
+      "skip": false,
+      "cue": "Latent Defect starts casting",
+      "rule": "Shift to the side of the stack player nearest you, 3m from the middle: that is who you share the stack with."
+    },
+    {
+      "key": {
+        "cls": "TopP3HelloWorldAi",
+        "from": 29.819998,
+        "to": 71.96001,
+        "line": 141
+      },
+      "title": "Local: flank your defamation",
+      "cue": "The rots are about to go off",
+      "rule": "Go out next to your defamation player's tower, on the side away from the other defamation. Stay outside the towers and close enough to share the defamation, with your partner on the far side so the green tether holds.",
+      "tolerance": 2.0,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TopP3HelloWorldAi",
+        "from": 29.819998,
+        "to": 93.04,
+        "line": 130
+      },
+      "title": "Remote: meet your stack",
+      "tolerance": 2.0,
+      "skip": false,
+      "cue": "The rots are about to go off",
+      "rule": "Step out between the two stack towers, next to your stack player: within 4m of them, outside the tower, and far from the defamations."
+    },
+    {
+      "key": {
+        "cls": "TopP3HelloWorldAi",
+        "from": 32.469997,
+        "to": 75.560005,
+        "line": 144
+      },
+      "title": "Local: take the defamation rot",
+      "cue": "Critical Overflow Bug resolves",
+      "rule": "As the defamation goes off, walk up to your defamation player and step onto them to take the rot.",
+      "tolerance": 2.0,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TopP3HelloWorldAi",
+        "from": 33.42,
+        "to": 75.560005,
+        "line": 145
+      },
+      "title": "Local: break the green tether last",
+      "cue": "The blue tethers are broken and the vulnerability has worn off",
+      "rule": "Keep the green tether until the blue one has broken and nobody has a magic vulnerability. Then come together with your partner on the defamation side, staying off the players whose rot is about to go off.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TopP3HelloWorldAi",
+        "from": 33.42,
+        "to": 75.560005,
+        "line": 142
+      },
+      "title": "Remote: take the stack rot",
+      "tolerance": 2.0,
+      "skip": false,
+      "cue": "Critical Synchronization Bug resolves",
+      "rule": "Right after the stack goes off, step onto your stack player to take their rot."
+    },
+    {
+      "key": {
+        "cls": "TopP3HelloWorldAi",
+        "from": 33.42,
+        "to": 75.560005,
+        "line": 143
+      },
+      "title": "Remote: step in with the rot",
+      "cue": "You picked up the rot",
+      "rule": "Step in to about 7m from the middle on your own side of the stack towers, away from your partner. That breaks the blue tether and keeps you off the old rots.",
+      "roles": {},
+      "tolerance": 2.0,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TopP3HelloWorldAi",
+        "time": 93.04,
+        "line": 134
+      },
+      "title": "Local: stand between the stacks",
+      "cue": "The last rots are about to go off",
+      "rule": "On the last round, stand between the two stacks, a little toward the middle, clear of the towers and defamations.",
+      "tolerance": 2.0,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TopP3HelloWorldAi",
+        "time": 96.84,
+        "line": 135
+      },
+      "title": "Last round: break the blue tether",
+      "cue": "The vulnerability from the stacks wears off",
+      "rule": "Remote players step out to 8m, one on each side of the stack towers, away from each other: that breaks the last blue tether.",
+      "tolerance": 2.0,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TopP3HelloWorldAi",
+        "time": 96.84,
+        "line": 136
+      },
+      "title": "Last round: locals come in",
+      "tolerance": 2.0,
+      "skip": false,
+      "cue": "The green tether breaks",
+      "rule": "Local players step in under the boss, 3m from the middle, so the last rots go off away from them."
+    },
+    {
+      "key": {
+        "cls": "TopP3HelloWorldAi",
+        "time": 97.64,
+        "line": 137
+      },
+      "title": "Last round: stacks take their rot out",
+      "cue": "The vulnerability from the stacks wears off",
+      "rule": "The two stack players keep their rot this round. Walk from the tower out to about 14.5m, a little further round on your own side, and stay there until it goes off.",
+      "tolerance": 2.0,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TopP3HelloWorldAi",
+        "time": 106.3,
+        "line": 113
+      },
+      "title": "Gather under the boss",
+      "cue": "The last rots go off",
+      "rule": "Come back to a loose circle 3m around the middle and heal up for Critical Error.",
+      "tolerance": 2.5,
+      "skip": false
+    }
+  ],
+  "draft": true
+}

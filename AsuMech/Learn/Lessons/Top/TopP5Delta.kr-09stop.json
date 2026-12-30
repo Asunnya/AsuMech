@@ -1,0 +1,187 @@
+{
+  "scenario": "TopP5DeltaScenario",
+  "strat": "KR · 09STOP",
+  "sources": [
+    {
+      "label": "Korean TOP strategy sheet",
+      "url": "https://docs.google.com/spreadsheets/d/1lzaCorDOUwYglSXbMnEtoOcbRQdiIpVijhMh12r8N-Q"
+    }
+  ],
+  "steps": [
+    {
+      "key": {
+        "cls": "TopP5DeltaAi",
+        "time": 0.5,
+        "line": 47
+      },
+      "title": "Tanks north, party south",
+      "cue": "Omega-M starts Run: mi, Delta Version",
+      "rule": "The tanks hold Omega-M north of the middle. Everyone else stacks about 6m south.",
+      "roles": {
+        "MainTank": {
+          "rule": "Stand 5m north of the centre, a little west."
+        },
+        "OffTank": {
+          "rule": "Stand 5m north of the centre, a little east."
+        }
+      },
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TopP5DeltaAi",
+        "time": 13,
+        "line": 48
+      },
+      "title": "Blues to Beetle, greens to Final Omega",
+      "cue": "Blue and green tethers land",
+      "rule": "Treat the eye as north and line up north-south with your partner. Blue tethers go to Beetle Omega's side, green tethers to Final Omega's side. In each colour one pair stands on the line of the number waymarks and the other pair outside it, by the wall. The outer blues stay close together so their tether holds.",
+      "roles": {},
+      "tolerance": 2.0,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TopP5DeltaAi",
+        "time": 21,
+        "line": 49
+      },
+      "title": "Check your fists, outer pairs swap",
+      "cue": "Rocket Punches appear next to you",
+      "rule": "Every fist has to go off together with one of the other colour. The outer pairs look at the fists on their side: if yours and the one of the player on the number line are the same colour, swap sides with your partner. Then the outer pairs step in to the number line next to their neighbour.",
+      "roles": {},
+      "tolerance": 1.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TopP5DeltaAi",
+        "time": 28.8,
+        "line": 50
+      },
+      "title": "Number-line blues: break, then stack fists",
+      "cue": "The tethers go live and the first blue tether breaks",
+      "rule": "The blue tether on the number line breaks first. Those two then step onto the outer blue on their side so both fists go off together. Everyone else holds.",
+      "roles": {},
+      "tolerance": 1.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TopP5DeltaAi",
+        "time": 31.2,
+        "line": 51
+      },
+      "title": "Bait the arm units, two blues in the middle",
+      "cue": "The eye's laser fires and the fist circles lock in",
+      "rule": "The number-line blues go 6m north and south of the centre to bait Beyond Defense. Everyone else stands right in front of an arm unit, a step to the side its arrow turns: outer blues the two arms by Beetle, number-line greens the north and south arms, outer greens the two by Final Omega.",
+      "roles": {},
+      "tolerance": 1.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TopP5DeltaAi",
+        "time": 36.2,
+        "line": 52
+      },
+      "title": "Blues stack for Pile Pitch",
+      "cue": "Beyond Defense hits one of the blues",
+      "rule": "Blues stack just off the centre, on the half Final Omega's monitor does not hit. Whoever took Beyond Defense can't share the stack and runs 11m out toward Beetle, also when they hold the monitor. Number-line greens go to the north and south wall, outer greens to the corners by Final Omega.",
+      "roles": {},
+      "tolerance": 1.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TopP5DeltaKrAi",
+        "time": 38.4,
+        "line": 53
+      },
+      "title": "Greens out for the monitors",
+      "cue": "The arm unit lasers go off",
+      "rule": "Greens clear out of the blues' way for the monitor hits: the number-line pair along the north and south wall, a little to Beetle's side, the outer pair to the corners by Final Omega. Blues hold the stack.",
+      "roles": {},
+      "tolerance": 2.0,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TopP5DeltaAi",
+        "time": 40,
+        "line": 54
+      },
+      "title": "Monitor: aim away from the stack",
+      "cue": "The monitors are about to fire",
+      "rule": "If you hold the monitor, stand a couple of metres behind the blue stack and face so your lit side covers the half Final Omega's monitor is not hitting. If you also took Beyond Defense, do it 11m out toward Beetle. Everyone else holds.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TopP5DeltaKrAi",
+        "time": 46,
+        "line": 55
+      },
+      "title": "Swivel Cannon: go to the safe half",
+      "cue": "Beetle Omega starts Swivel Cannon: see which side glows",
+      "rule": "Go to the half it leaves safe. Hello, Near World goes to the wall on Beetle's side, Hello, Distant World close to the middle at the edge of the cannon. The two blues without a debuff stand at the wall either side of the cardinal. Number-line greens turn clockwise with Beetle as 12: one goes under Beetle, the other to the wall by Final Omega. Of the outer greens, one goes to the safe corner by Final Omega, the other waits just outside the cannon's edge.",
+      "roles": {},
+      "tolerance": 2.0,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TopP5DeltaKrAi",
+        "time": 50,
+        "line": 259
+      },
+      "title": "Break the outer green tether",
+      "cue": "Every Twice-come Ruin has fallen off",
+      "rule": "The outer green still on the cannon side crosses to their partner in the safe corner, which breaks the tether. Everyone else holds.",
+      "roles": {},
+      "tolerance": 2.0,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TopP5DeltaKrAi",
+        "time": 56,
+        "line": 57
+      },
+      "title": "Back in after Hello World",
+      "cue": "The last Hello World hit goes off",
+      "rule": "Stack 6m off the centre on the safe half. The number-line greens stay apart on either side of the stack so their tether holds.",
+      "roles": {},
+      "tolerance": 2.0,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TopP5DeltaAi",
+        "time": 56.5,
+        "line": 58
+      },
+      "title": "Off tank picks up Omega-M",
+      "cue": "Omega-M comes back",
+      "rule": "The off tank steps 8m out on the side opposite the party. Everyone else holds.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TopP5DeltaKrAi",
+        "time": 61,
+        "line": 59
+      },
+      "title": "Break the last green tether",
+      "cue": "The magic vulnerability falls off",
+      "rule": "The number-line greens walk in to the stack from both sides to break the tether.",
+      "roles": {},
+      "tolerance": 2.0,
+      "skip": false
+    }
+  ],
+  "draft": true
+}

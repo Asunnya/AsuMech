@@ -1,0 +1,166 @@
+{
+  "scenario": "TopP5SigmaScenario",
+  "strat": "KR · 09STOP",
+  "sources": [
+    {
+      "label": "Korean TOP strategy sheet",
+      "url": "https://docs.google.com/spreadsheets/d/1lzaCorDOUwYglSXbMnEtoOcbRQdiIpVijhMh12r8N-Q"
+    }
+  ],
+  "steps": [
+    {
+      "key": {
+        "cls": "TopP5SigmaAi",
+        "time": 0.5,
+        "line": 36
+      },
+      "title": "Tanks north, party south",
+      "cue": "Omega-M starts Run: mi, Sigma Version",
+      "rule": "Party stacks 6–7 m south of the centre in two short columns; tanks wait 5 m north.",
+      "roles": {
+        "MainTank": {
+          "rule": "Wait 5 m north of the centre, a little west."
+        },
+        "OffTank": {
+          "rule": "Wait 5 m north of the centre, a little east."
+        }
+      },
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TopP5SigmaKrAi",
+        "time": 14.1,
+        "line": 37
+      },
+      "title": "Line up by symbol between the arms",
+      "cue": "Symbols and tethers land",
+      "rule": "Treat Omega-M as north and line up opposite, between the two arm units, in four columns: Circle, Triangle, Square, Cross from left to right. Of each pair, whoever comes first in H1, MT, OT, M1, M2, R1, R2, H2 stands in the front row, nearer the middle.",
+      "roles": {},
+      "tolerance": 1.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TopP5SigmaAi",
+        "time": 20,
+        "line": 38
+      },
+      "title": "Wave Cannon: go to your clock spot",
+      "cue": "Six players get a Wave Cannon marker",
+      "rule": "Omega-M is north. Look for the two columns where both are marked: the left one takes north (front) and south (back), the right one west (front) and east (back). In the left column with one unmarked player, the marked one goes south-west and the unmarked one north-east; in the right one, marked south-east and unmarked north-west. Mid glitch: 12.5m out. Far glitch: at the wall.",
+      "roles": {},
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TopP5SigmaAi",
+        "time": 32,
+        "line": 39
+      },
+      "title": "Come in for the knockback",
+      "cue": "The Wave Cannons and arm lasers go off",
+      "rule": "Step in to 4m from the centre on the same line, and remember the waymark you stood by: it picks your tower.",
+      "tolerance": 1.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TopP5SigmaAi",
+        "time": 36,
+        "line": 40
+      },
+      "title": "Set up the knockback to your tower",
+      "cue": "The towers appear; Discharger comes next",
+      "rule": "Stand 1-2m off the centre on the side of your tower, so the knockback throws you into it. Count the waymark you stood by from the side with the four towers as north. Mid glitch: A and B take the two north solos (A left, B right), 1 and D share the west pair tower, 2 and C the east one, 3 and 4 take the two south solos. Far glitch: 1 and A share the north-west pair tower, 2 and B the north-east one, 3 and 4 the south one, D takes the west solo and C the east one.",
+      "roles": {},
+      "tolerance": 1.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TopP5SigmaAi",
+        "time": 41.5,
+        "line": 41
+      },
+      "title": "Stand in your tower",
+      "cue": "Discharger knocked you back",
+      "rule": "Adjust until you are inside your tower: in its middle with the mid glitch, at the wall end of it with the far glitch.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TopP5SigmaAi",
+        "time": 44,
+        "line": 43
+      },
+      "title": "Back to the middle",
+      "cue": "The towers go off",
+      "rule": "Come back to the middle and check your marker and whether you have Hello, Near World or Hello, Distant World.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TopP5SigmaKrAi",
+        "time": 50,
+        "line": 44
+      },
+      "title": "Split for Omega-F",
+      "cue": "Rear Lasers unit appears; markers land",
+      "rule": "Bind 1-3 are the first three in H1, MT, OT, M1, M2, R1, R2, H2 with a stack of Quickening Dynamis and no Hello World. The binds and Hello, Distant World go in front of Omega-F; the numbers and Hello, Near World go to the far side. Each group stands off the centre line on the side the lasers turn away from.",
+      "roles": {},
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TopP5SigmaKrAi",
+        "time": 58,
+        "line": 45
+      },
+      "title": "Legs: go to the wall",
+      "cue": "Omega-F shows legs",
+      "rule": "If Omega-F has the legs, both groups slide out to 18 m, near the wall, just off the centre line. With the staff, hold where you are.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TopP5SigmaKrAi",
+        "time": 62,
+        "line": 47
+      },
+      "title": "Hello World spread",
+      "cue": "Omega-F's attack goes off; follow the lasers around",
+      "rule": "Omega-F is north. Bind 1 goes north-west and Bind 3 north-east to bait the arms, Bind 2 to the north wall, Distant World 9m north. Number 1 goes to the south wall. Near World goes to the wall on the side the lasers came round to (west when they turn clockwise, east otherwise), with numbers 2 and 3 on either side of the arm on that side: 2 nearer Near World, 3 nearer number 1.",
+      "roles": {},
+      "tolerance": 1.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TopP5SigmaAi",
+        "time": 73,
+        "line": 48
+      },
+      "title": "Regroup",
+      "cue": "Quickening Dynamis on you",
+      "rule": "Return to the start: party 6–7 m south, tanks 5 m north.",
+      "roles": {
+        "MainTank": {
+          "rule": "Wait 5 m north of the centre, a little west."
+        },
+        "OffTank": {
+          "rule": "Wait 5 m north of the centre, a little east."
+        }
+      },
+      "tolerance": 2,
+      "skip": false
+    }
+  ],
+  "draft": true
+}

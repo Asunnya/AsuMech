@@ -1,0 +1,163 @@
+{
+  "scenario": "TopP6WaveCannon2Scenario",
+  "strat": "KR · 09STOP",
+  "sources": [
+    {
+      "label": "Korean TOP strategy sheet",
+      "url": "https://docs.google.com/spreadsheets/d/1lzaCorDOUwYglSXbMnEtoOcbRQdiIpVijhMh12r8N-Q"
+    }
+  ],
+  "steps": [
+    {
+      "key": {
+        "cls": "TopP6WaveCannon2KrAi",
+        "time": 3.2,
+        "line": 46
+      },
+      "title": "Out first: 12m out in your corner",
+      "cue": "Cosmo Arrow, the outer pinwheel fires first",
+      "rule": "Pairs share a quadrant: MT and R1 north-west, OT and R2 north-east, H2 and M2 south-east, H1 and M1 south-west. Stand about 12m out on the diagonal, between the pinwheel and the centre cross.",
+      "roles": {},
+      "tolerance": 1.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TopP6WaveCannon2KrAi",
+        "time": 3.2,
+        "line": 36
+      },
+      "title": "In first: 9m out in your corner",
+      "cue": "Cosmo Arrow, the cross fires in the middle first",
+      "rule": "Pairs share a quadrant: MT and R1 north-west, OT and R2 north-east, H2 and M2 south-east, H1 and M1 south-west. Stand about 9m out on the diagonal, outside the centre cross.",
+      "roles": {},
+      "tolerance": 1.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TopP6WaveCannon2KrAi",
+        "time": 10.2699995,
+        "line": 47
+      },
+      "title": "Out first: out to the wall",
+      "cue": "First Exasquares fire",
+      "rule": "Move out to the wall on your diagonal, onto the cells the outer lines already cleared.",
+      "roles": {},
+      "tolerance": 1.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TopP6WaveCannon2KrAi",
+        "time": 10.2699995,
+        "line": 37
+      },
+      "title": "In first: step in behind the cross",
+      "cue": "First Exasquares fire",
+      "rule": "Step in to about 5m on your diagonal, onto the cells the cross just cleared.",
+      "roles": {},
+      "tolerance": 1.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TopP6WaveCannon2KrAi",
+        "time": 14.32,
+        "line": 38
+      },
+      "title": "In first: out and off the diagonal",
+      "cue": "Third pulse of Exasquares",
+      "rule": "Run out to about 13m and start to split toward your own cardinal line. MT just west of north, R2 just east of north, OT just north of east, M2 just south of east, H2 just east of south, M1 just west of south, H1 just south of west, R1 just north of west.",
+      "roles": {},
+      "tolerance": 1.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TopP6WaveCannon2KrAi",
+        "time": 14.37,
+        "line": 48
+      },
+      "title": "Out first: off the diagonal",
+      "cue": "Third pulse of Exasquares",
+      "rule": "Come back in to about 11m and start to split toward your own cardinal line. MT just west of north, R2 just east of north, OT just north of east, M2 just south of east, H2 just east of south, M1 just west of south, H1 just south of west, R1 just north of west.",
+      "roles": {},
+      "tolerance": 1.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TopP6WaveCannon2KrAi",
+        "time": 16.369999,
+        "line": 49
+      },
+      "title": "Out first: out beside the line",
+      "cue": "Fourth pulse of Exasquares",
+      "rule": "Go out to 12m, 4m beside the cardinal line. MT just west of north, R2 just east of north, OT just north of east, M2 just south of east, H2 just east of south, M1 just west of south, H1 just south of west, R1 just north of west.",
+      "roles": {},
+      "tolerance": 1.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TopP6WaveCannon2KrAi",
+        "time": 18.38,
+        "line": 39
+      },
+      "title": "In first: tuck in beside the line",
+      "cue": "Fifth pulse of Exasquares",
+      "rule": "Slide to 4m beside the cardinal line, 12m out. MT just west of north, R2 just east of north, OT just north of east, M2 just south of east, H2 just east of south, M1 just west of south, H1 just south of west, R1 just north of west.",
+      "roles": {},
+      "tolerance": 1.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TopP6WaveCannon2KrAi",
+        "time": 19.419998,
+        "line": 50
+      },
+      "title": "Out first: step in",
+      "cue": "Wave Cannon resolves",
+      "rule": "Step in to about 8.5m for the first protean.",
+      "roles": {},
+      "tolerance": 1.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TopP6WaveCannon2KrAi",
+        "time": 20.38,
+        "line": 40
+      },
+      "title": "In first: step in",
+      "cue": "Last Exasquares fire",
+      "rule": "Step in to about 8.5m for the first protean.",
+      "roles": {},
+      "tolerance": 1.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TopP6WaveCannon2KrAi",
+        "time": 21.9,
+        "line": 30
+      },
+      "title": "Wave Cannon stack south",
+      "cue": "The second set of lasers fires",
+      "rule": "Once your laser is done, everyone lines up south of the boss, near waymark C. The tanks stand in front to take most of the hit.",
+      "roles": {
+        "MainTank": {
+          "rule": "Stand in front of the party, 9m south."
+        },
+        "OffTank": {
+          "rule": "Stand in front of the party, 9m south."
+        }
+      },
+      "tolerance": 1.5,
+      "skip": false
+    }
+  ],
+  "draft": true
+}

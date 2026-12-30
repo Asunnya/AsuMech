@@ -1,0 +1,112 @@
+{
+  "scenario": "TopP3IntermissionScenario",
+  "strat": "KR · 09STOP",
+  "sources": [
+    {
+      "label": "Korean TOP strategy sheet",
+      "url": "https://docs.google.com/spreadsheets/d/1lzaCorDOUwYglSXbMnEtoOcbRQdiIpVijhMh12r8N-Q"
+    }
+  ],
+  "steps": [
+    {
+      "key": {
+        "cls": "TopP3IntermissionAi",
+        "time": 0.8,
+        "line": 135
+      },
+      "title": "Line up south",
+      "cue": "Omega-F and Omega-M fall",
+      "rule": "Line up shoulder to shoulder south of the middle, west to east: H1, MT, OT, M1, M2, R1, R2, H2. Your place in the line decides your spot on the wall once the debuffs come.",
+      "tolerance": 1.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TopP3IntermissionAi",
+        "time": 10.900001,
+        "line": 143
+      },
+      "title": "Step out of the line by debuff",
+      "cue": "Sniper Cannon debuffs land",
+      "rule": "Spreads (Sniper Cannon) step back south out of the line, stacks (High-powered Sniper Cannon) step forward north, no debuff stays put and follows their stack. That way the two groups never cross.",
+      "tolerance": 1.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TopP3IntermissionAi",
+        "from": 11.423244,
+        "to": 13.292136,
+        "line": 70
+      },
+      "title": "Go to your spot on the wall",
+      "cue": "Wave Repeater starts",
+      "rule": "Go to your spot on the wall. Spreads, counted from the west: 1 west, 2 south-south-west, 3 south-south-east, 4 east. Stacks and players without a debuff go north in pairs: the first of each north-north-west, the second of each north-north-east, each passing the middle on their own side.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TopP3IntermissionAi",
+        "from": 14.7,
+        "to": 18.058052,
+        "line": 71
+      },
+      "title": "Slide clear of the first hand",
+      "cue": "The first Wave Repeater ring goes off",
+      "rule": "Slide along the wall away from the hand nearest you, until you stand just outside the circle it is about to hit.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TopP3IntermissionAi",
+        "time": 19.8,
+        "line": 72
+      },
+      "title": "Step in, the outer ring comes",
+      "cue": "The next Wave Repeater ring is coming",
+      "rule": "Step in to about 15m on the same line, so you stand on the ground the last ring just hit while the outer one goes off.",
+      "tolerance": 2.0,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TopP3IntermissionAi",
+        "time": 22.099998,
+        "line": 73
+      },
+      "title": "Back to the wall",
+      "cue": "The repeater ring has passed",
+      "rule": "Step straight back out to the wall on the same line and wait for the first hands to slam.",
+      "tolerance": 2.0,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TopP3IntermissionAi",
+        "time": 27.599998,
+        "line": 74
+      },
+      "title": "Dodge into the first hand",
+      "cue": "Colossal Blow from the first hands goes off",
+      "rule": "Move into the circle the first hand just hit, near its edge and about 16m out. The second set of hands can't reach you there, and the snipes stay apart from each other.",
+      "tolerance": 2.0,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TopP3IntermissionAi",
+        "from": 30.400974,
+        "to": 30.890728,
+        "line": 75
+      },
+      "title": "Clock spots for Hello World",
+      "cue": "Colossal Blow and the snipes resolve",
+      "rule": "Walk in to 10m and around to your Hello World clock spot: MT north, R1 north-east, H2 east, M2 south-east, OT south, M1 south-west, H1 west, R2 north-west.",
+      "tolerance": 2.5,
+      "skip": false
+    }
+  ],
+  "draft": true
+}
