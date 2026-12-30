@@ -32,6 +32,8 @@ public sealed class TopP4BlueScreenAi(TopP4BlueScreenAi.Layout layout) : IScenar
 
     public static readonly Layout Lpdu = WithRangedSwapped(Naur, "LPDU");
 
+    public static readonly Layout Kr = Lpdu with { Name = TopKr.Name };
+
     private static Layout WithRangedSwapped(Layout from, string name)
     {
         static PartyRole Swap(PartyRole role) => role switch

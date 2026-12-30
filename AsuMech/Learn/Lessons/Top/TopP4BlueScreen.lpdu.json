@@ -12,7 +12,7 @@
       "key": {
         "cls": "TopP4BlueScreenAi",
         "time": 0.8,
-        "line": 68
+        "line": 70
       },
       "title": "Spread to your spot on the ring",
       "cue": "Phase 4 starts: Omega stops casting Ion Efflux",
@@ -50,7 +50,7 @@
       "key": {
         "cls": "TopP4BlueScreenAi",
         "time": 24.699999,
-        "line": 69
+        "line": 71
       },
       "title": "Move south for the first stacks",
       "cue": "The Wave Cannon lasers fire; two players have a stack marker",
@@ -62,7 +62,7 @@
       "key": {
         "cls": "TopP4BlueScreenAi",
         "time": 29.75,
-        "line": 70
+        "line": 72
       },
       "title": "Walk back along the ring",
       "cue": "The stacks go off",
@@ -75,7 +75,7 @@
         "cls": "TopP4BlueScreenAi",
         "from": 34.75,
         "to": 36.2,
-        "line": 71
+        "line": 73
       },
       "title": "Step inside the ring, then stack",
       "cue": "Wave Repeater's outer ring is next, right as the lasers fire",
@@ -87,7 +87,7 @@
       "key": {
         "cls": "TopP4BlueScreenAi",
         "time": 39.899998,
-        "line": 72
+        "line": 74
       },
       "title": "Back to your spot on the ring",
       "cue": "The stacks go off",
@@ -125,7 +125,7 @@
       "key": {
         "cls": "TopP4BlueScreenAi",
         "time": 45.1,
-        "line": 73
+        "line": 75
       },
       "title": "South again for the last stacks",
       "cue": "The Wave Cannon lasers fire; two players have a stack marker",
@@ -137,7 +137,7 @@
       "key": {
         "cls": "TopP4BlueScreenAi",
         "time": 51.55,
-        "line": 74
+        "line": 76
       },
       "title": "Clump south for Blue Screen",
       "cue": "The Wave Repeater ring inside your spot goes off",
