@@ -178,7 +178,7 @@ public sealed class TopP5SigmaScenario : IMultiplayerReplayable
     {
         world.Events.Add(3.84f, () => beetle = world.SpawnEnemy(new EnemySpawnConfig(BNpcBaseId: BNpcBaseId.BeetleHelper, NameId: BNpcNameId.OmegaBeetle, Level: 90, Targetable: false, EnemyList: EnemyListMode.OnlyWhenVisible, Visibility: SpawnVisibility.HiddenUntilShown, LayoutId: BNpcLayoutId.BeetleHelper, Placement: state.NewNorthA.Apply(new Placement(new Vector3(0f, 0f, 20f), MathF.PI)))));
         world.Events.Add(19.93f, () => beetle?.PlayActionTimeline(ActionTimelineId.WarpEnd));
-        world.Events.Add(27.63f, () => beetle?.Cast(ActionId.ProgramLoop, animationLock: 3.1f));
+        world.Events.Add(27.63f, () => beetle?.Cast(ActionId.SigmaProgramLoop, animationLock: 3.1f));
         world.Events.Add(30.75f, () => beetle?.PlayActionTimeline(ActionTimelineId.WarpStart));
         world.Events.Add(44.87f, () => beetle?.Despawn());
     }

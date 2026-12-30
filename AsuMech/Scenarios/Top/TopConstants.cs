@@ -234,7 +234,7 @@ public static class TopConstants
         public const uint FlameThrower_7B0D = 31501;
         public const uint SubjectSimulationFDynamis = 32559;
         public const uint SubjectSimulationF = 31515;
-        public const uint ProgramLoop = 31640;
+        public const uint ProgramLoop = 31491;
         public const uint Teleport7b42 = 31554;                     // Omega-M teleport
         public const uint Teleport7b43 = 31555;
         public const uint SuperfluidAnimationM = 31508;
