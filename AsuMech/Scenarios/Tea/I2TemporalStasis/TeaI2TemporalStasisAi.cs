@@ -9,12 +9,13 @@ using static AsuMech.Scenarios.Tea.TeaConstants;
 
 namespace AsuMech.Scenarios.Tea.I2TemporalStasis;
 
-public sealed class TeaI2TemporalStasisAi(bool tuufless = false, bool lpdu = false) : IScenarioAi<TeaI2TemporalStasisState>
+public sealed class TeaI2TemporalStasisAi(bool tuufless = false, bool lpdu = false, bool kr = false) : IScenarioAi<TeaI2TemporalStasisState>
 {
     public static TeaI2TemporalStasisAi Lpdu => new(lpdu: true);
+    public static TeaI2TemporalStasisAi Kr => new(kr: true);
 
-    public string Name => lpdu ? "EU · LPDU" : tuufless ? "Tuufless (Elemental)" : "NAUR";
-    public string Group => lpdu ? "EU" : tuufless ? "JP" : "NA";
+    public string Name => kr ? "KR" : lpdu ? "EU · LPDU" : tuufless ? "Tuufless (Elemental)" : "NAUR";
+    public string Group => kr ? "KR" : lpdu ? "EU" : tuufless ? "JP" : "NA";
 
     private const float RobotX = 6f;
     private const float NorthOfRobot = -1.4f;
@@ -22,6 +23,7 @@ public sealed class TeaI2TemporalStasisAi(bool tuufless = false, bool lpdu = fal
     private const float WallX = 18.6f;
     private const float RestrainingWallX = 18.8f;
     private const float WaymarkX = 13.75f;
+    private const float JustPastTheWaymarkX = 16f;
 
     private TeaI2TemporalStasisState state = null!;
     private SimWorld world = null!;
@@ -53,7 +55,7 @@ public sealed class TeaI2TemporalStasisAi(bool tuufless = false, bool lpdu = fal
     private Vector2 SpotFor(PartyRole role, float bruteJusticeSide)
     {
         var support = !role.IsDps();
-        var houseArrestSide = tuufless ? -1f : 1f;
+        var houseArrestSide = kr ? bruteJusticeSide : tuufless ? -1f : 1f;
         return DebuffSeenOn(role) switch
         {
             StasisDebuff.HouseArrest => new(houseArrestSide * RobotX, support ? NorthOfRobot : SouthOfRobot),
@@ -63,13 +65,13 @@ public sealed class TeaI2TemporalStasisAi(bool tuufless = false, bool lpdu = fal
         };
     }
 
-    private static Vector2 RestrainingOrderSpot(float side, float bruteJusticeSide)
-        => side == bruteJusticeSide ? new(side * RestrainingWallX, 0f) : new(side * WaymarkX, 0f);
+    private Vector2 RestrainingOrderSpot(float side, float bruteJusticeSide)
+        => side == bruteJusticeSide ? new(side * RestrainingWallX, 0f) : new(side * (kr ? JustPastTheWaymarkX : WaymarkX), 0f);
 
     private bool TakesWestRestrainingOrder(PartyRole role)
     {
         if (tuufless) return !role.IsDps();
-        if (lpdu) return role.IsDps();
+        if (lpdu || kr) return role.IsDps();
         var partner = PerRole.All.Where(r => r != role && DebuffSeenOn(r) == StasisDebuff.RestrainingOrder).Cast<PartyRole?>().FirstOrDefault();
         if (partner is not { } other || world.Party.Get(role) is not { } me || world.Party.Get(other) is not { } them) return !role.IsDps();
         var westward = them.Position.X - me.Position.X;
