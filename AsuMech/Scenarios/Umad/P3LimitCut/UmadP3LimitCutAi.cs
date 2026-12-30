@@ -8,10 +8,11 @@ using static AsuMech.Scenarios.Umad.P3LimitCut.UmadP3LimitCutState;
 
 namespace AsuMech.Scenarios.Umad.P3LimitCut;
 
-public sealed class UmadP3LimitCutAi(string name = "Standard", string group = "NA", bool offTankHoldsChaos = false) : IScenarioAi<UmadP3LimitCutState>
+public sealed class UmadP3LimitCutAi(string name = "Standard", string group = "NA", bool offTankHoldsChaos = false, bool kr = false) : IScenarioAi<UmadP3LimitCutState>
 {
     public static UmadP3LimitCutAi Lpdu => new("EU · LPDU", "EU");
     public static UmadP3LimitCutAi Yan => new("Yan", "JP", offTankHoldsChaos: true);
+    public static UmadP3LimitCutAi Kr => new("KR · 09STOP", "KR", kr: true);
 
     public string Name => name;
     public string Group => group;
@@ -24,13 +25,14 @@ public sealed class UmadP3LimitCutAi(string name = "Standard", string group = "N
         state = stateParam;
         world = worldParam;
         if (offTankHoldsChaos) state.Objects.ChaosTank = PartyRole.OffTank;
+        if (kr) state.Objects.ChaosHealer = PartyRole.ShieldHealer;
         var ai = new AiManager(world);
 
         ai.Move(0.5f, StackAtBosses);
         ai.Move(4.5f, BaitOut, arrivalTime: 7.5f);
         ai.Move(8.3f, TanksIntoStack, arrivalTime: 12.0f);
         ai.Move(8.4f, BaitBack, arrivalTime: 12.6f);
-        world.Events.Add(14.94f, MainTankLimitBreakIfBothTanksAreBots);
+        world.Events.Add(14.94f, TankLimitBreakIfBothTanksAreBots);
         world.Events.Add(15.3f, FaceForVacuumWave);
         ai.Move(17.5f, StackForCyclones, arrivalTime: 19.6f);
         ai.Move(20.6f, ChargeSpots, arrivalTime: 30.2f);
@@ -129,11 +131,11 @@ public sealed class UmadP3LimitCutAi(string name = "Standard", string group = "N
         return new Vector2(v.X * cos - v.Y * sin, v.X * sin + v.Y * cos);
     }
 
-    private void MainTankLimitBreakIfBothTanksAreBots()
+    private void TankLimitBreakIfBothTanksAreBots()
     {
         if (world.Party.Get(PartyRole.MainTank) is not { } mainTank || world.Party.Get(PartyRole.OffTank) is not { } offTank) return;
         if (!world.Party.IsBotDriven(mainTank) || !world.Party.IsBotDriven(offTank)) return;
-        world.Party.UseLimitBreak(PartyRole.MainTank);
+        world.Party.UseLimitBreak(kr ? PartyRole.OffTank : PartyRole.MainTank);
     }
 
     private float Hold => SpotHeading(state.BossSpot);

@@ -10,19 +10,23 @@ namespace AsuMech.Scenarios.Umad.P3DecisiveBattle;
 
 public sealed class UmadP3DecisiveBattleAi(UmadP3DecisiveBattleAi.Layout layout = UmadP3DecisiveBattleAi.Layout.TankLb3) : IScenarioAi<UmadP3DecisiveBattleState>
 {
-    public enum Layout { TankLb3, Middeath, Yan }
+    public enum Layout { TankLb3, Middeath, Yan, Kr }
 
     public static UmadP3DecisiveBattleAi Lpdu => new(Layout.Middeath);
     public static UmadP3DecisiveBattleAi Yan => new(Layout.Yan);
+    public static UmadP3DecisiveBattleAi Kr => new(Layout.Kr);
 
-    public string Name => layout switch { Layout.Middeath => "EU · LPDU", Layout.Yan => "Yan", _ => "Tank LB3 BoA" };
-    public string Group => layout switch { Layout.Middeath => "EU", Layout.Yan => "JP", _ => "NA" };
+    public string Name => layout switch { Layout.Middeath => "EU · LPDU", Layout.Yan => "Yan", Layout.Kr => "KR · 09STOP", _ => "Tank LB3 BoA" };
+    public string Group => layout switch { Layout.Middeath => "EU", Layout.Yan => "JP", Layout.Kr => "KR", _ => "NA" };
 
     private const float OutsideThePbaoe = 17.5f;
     private const float ConeMargin = 0.21f;
 
     private static readonly PartyRole[] ChaosGroup = [PartyRole.MainTank, PartyRole.RegenHealer, PartyRole.MeleeDpsA, PartyRole.MeleeDpsB];
     private static readonly PartyRole[] YanChaosGroup = [PartyRole.OffTank, PartyRole.ShieldHealer, PartyRole.MeleeDpsA, PartyRole.MeleeDpsB];
+    private static readonly PartyRole[] KrChaosGroup = [PartyRole.MainTank, PartyRole.ShieldHealer, PartyRole.MeleeDpsA, PartyRole.MeleeDpsB];
+    private bool SameSpots => layout is Layout.Yan or Layout.Kr;
+    private PartyRole AcrossFromWindWithExdeath => layout == Layout.Kr ? PartyRole.OffTank : PartyRole.MainTank;
     private const float YanExdeathAcrossFromWind = 18.5f, YanInPlaceAt = 38f;
     private static readonly PartyRole[] CrystalBaiters = [PartyRole.PhysRangedDps, PartyRole.CasterDps];
     private static readonly PartyRole[] WaterBaiters = [PartyRole.RegenHealer, PartyRole.ShieldHealer];
@@ -42,7 +46,7 @@ public sealed class UmadP3DecisiveBattleAi(UmadP3DecisiveBattleAi.Layout layout 
 
         ai.Move(0.3f, () => ByRole(StandByYourHeroBoss), jitter: 0f);
         ai.Move(DecisiveBattleAt + 1f, () => ByRole(role => Cluster(new Vector2(0f, 2.5f), role)), jitter: 0f, arrivalTime: BowelsCastAt);
-        ai.Move(BowelsAt + 0.3f, () => ByRole(role => ElementSpot(role, state.FireShort, holdExdeath: true)), jitter: 0f, arrivalTime: layout == Layout.Yan ? YanInPlaceAt : PbaoeCastAt);
+        ai.Move(BowelsAt + 0.3f, () => ByRole(role => ElementSpot(role, state.FireShort, holdExdeath: true)), jitter: 0f, arrivalTime: SameSpots ? YanInPlaceAt : PbaoeCastAt);
         ai.Move(PbaoeCastAt + 0.2f, () => ByRole(role => ElementSpot(role, state.FireShort, holdExdeath: false)), jitter: 0f, arrivalTime: ShortDebuffsAt - 0.6f);
         ai.Move(ShortCrystalAt + 0.3f, () => ByRole(TakeTheBusterOrSwapCrystals), jitter: 0f, arrivalTime: BusterAt[0] - 0.8f);
         ai.Move(ImplosionCastAt + 0.1f, () => ByRole(role => DodgeImplosion(role, firstHit: true)), jitter: 0f, arrivalTime: ShockwaveAt[0] - 0.5f);
@@ -57,7 +61,9 @@ public sealed class UmadP3DecisiveBattleAi(UmadP3DecisiveBattleAi.Layout layout 
     }
 
     private Vector2 StandByYourHeroBoss(PartyRole role)
-        => Cluster(new Vector2((layout == Layout.Yan ? YanChaosGroup : ChaosGroup).Contains(role) ? -4.5f : 4.5f, 0f), role);
+        => Cluster(new Vector2(GroupOnChaos.Contains(role) ? -4.5f : 4.5f, 0f), role);
+
+    private PartyRole[] GroupOnChaos => layout switch { Layout.Yan => YanChaosGroup, Layout.Kr => KrChaosGroup, _ => ChaosGroup };
 
     private static Vector2 Toward(int spot, float radius) => UmadP3DecisiveBattleState.Intercardinal(spot) * radius;
 
@@ -71,7 +77,7 @@ public sealed class UmadP3DecisiveBattleAi(UmadP3DecisiveBattleAi.Layout layout 
         => layout switch
         {
             Layout.Middeath => MiddeathSpot(role, fire, holdExdeath),
-            Layout.Yan => SameSpotForBothElements(role, holdExdeath),
+            Layout.Yan or Layout.Kr => SameSpotForBothElements(role, holdExdeath),
             _ => WindGroupSpot(role, fire, holdExdeath),
         };
 
@@ -79,7 +85,7 @@ public sealed class UmadP3DecisiveBattleAi(UmadP3DecisiveBattleAi.Layout layout 
     {
         var wind = Toward(state.WindSpot, 1f);
         var water = Toward(state.WaterSpot, 1f);
-        if (holdExdeath && role == PartyRole.MainTank) return wind * -YanExdeathAcrossFromWind;
+        if (holdExdeath && role == AcrossFromWindWithExdeath) return wind * -YanExdeathAcrossFromWind;
         return role switch
         {
             PartyRole.PhysRangedDps => wind * -6.4f + water * 17.6f,
@@ -128,13 +134,13 @@ public sealed class UmadP3DecisiveBattleAi(UmadP3DecisiveBattleAi.Layout layout 
 
     private Vector2 TakeTheBusterOrSwapCrystals(PartyRole role)
     {
-        if (layout == Layout.Yan) return SameSpotForBothElements(role, holdExdeath: true);
+        if (SameSpots) return SameSpotForBothElements(role, holdExdeath: true);
         return role == PartyRole.OffTank ? new Vector2(-1f, 1.6f) : ElementSpot(role, !state.FireShort, holdExdeath: false);
     }
 
     private Vector2 DodgeImplosion(PartyRole role, bool firstHit)
     {
-        var wanted = layout != Layout.Yan && role == PartyRole.OffTank && firstHit ? new Vector2(-1f, 1.6f) : ElementSpot(role, !state.FireShort, holdExdeath: false);
+        var wanted = !SameSpots && role == PartyRole.OffTank && firstHit ? new Vector2(-1f, 1.6f) : ElementSpot(role, !state.FireShort, holdExdeath: false);
         var sidesNow = firstHit == state.Latitudinal;
         var chaos = Toward(state.WindSpot, ChaosAtWall);
         var facing = UmadP3DecisiveBattleState.Intercardinal(state.WindSpot);

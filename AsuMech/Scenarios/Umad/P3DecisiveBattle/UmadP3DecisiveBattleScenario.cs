@@ -21,7 +21,7 @@ public sealed class UmadP3DecisiveBattleScenario : IMultiplayerReplayable
     public float BgmSecondsAtStart => 28.0f;
     public bool SupportsSolo => true;
     public bool SupportsMultiplayer => true;
-    public IReadOnlyList<IScenarioAi> AiStrats => [new UmadP3DecisiveBattleAi(), UmadP3DecisiveBattleAi.Lpdu, UmadP3DecisiveBattleAi.Yan];
+    public IReadOnlyList<IScenarioAi> AiStrats => [new UmadP3DecisiveBattleAi(), UmadP3DecisiveBattleAi.Lpdu, UmadP3DecisiveBattleAi.Yan, UmadP3DecisiveBattleAi.Kr];
     public void DrawSettings() => settingsWindow.Draw();
     public object SettingsOverrides => settingsWindow.Overrides;
     private readonly UmadP3DecisiveBattleSettingsWindow settingsWindow = new();
