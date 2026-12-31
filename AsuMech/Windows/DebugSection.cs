@@ -44,9 +44,10 @@ internal static class DebugSection
         ImGui.EndChild();
         ImGui.EndGroup();
 
-        ImGui.SameLine();
-        if (ImGui.BeginChild("##debug-tool", new Vector2(0f, height)) && tools.FirstOrDefault(t => t.Name == selected) is { } tool)
+        ImGui.SameLine(0f, em);
+        if (ImGui.BeginChild("##debug-tool", new Vector2(0f, height), false, ImGuiWindowFlags.HorizontalScrollbar) && tools.FirstOrDefault(t => t.Name == selected) is { } tool)
         {
+            ImGui.AlignTextToFramePadding();
             ImGui.TextUnformatted(tool.Name);
             ImGui.Separator();
             ImGui.PushID(tool.Name);

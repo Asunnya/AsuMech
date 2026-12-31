@@ -524,7 +524,7 @@ internal sealed unsafe class DebugMenu
                 Plugin.Game.World.Map.SetWeather((byte)wid, (float)0.5);
         }
         ImGui.SetNextItemWidth(220);
-        if (ImGui.SliderFloat("Day time (seconds, 0=midnight/43200=noon)", ref debugDayTimeSeconds, 0f, 86400f))
+        if (ImGui.SliderFloat("Day time (43200 = noon)", ref debugDayTimeSeconds, 0f, 86400f))
         {
             var env = EnvManager.Instance();
             if (env != null) env->DayTimeSeconds = debugDayTimeSeconds;
@@ -554,7 +554,6 @@ internal sealed unsafe class DebugMenu
             InstanceContentDirectorHelper.ProcessDirectorUpdate(0x8000001E, 0x2AC);
         }
 
-        ImGui.SameLine();
         if (ImGui.Button("Fire wipe territory init")) FireWipeTerritoryInit();
         ImGui.SameLine();
         if (ImGui.Button("Fire cleared recast times")) FireClearedRecastTimes();
