@@ -33,6 +33,8 @@ internal sealed class FakeCharacter(uint entityId, string name)
     // packet names no source as 0xE0000000, the status list as 0.
     public static uint StatusSource(uint entityId) => entityId == 0xE0000000 ? 0 : entityId;
     public Dictionary<(ushort StatusId, uint Source), AsuMech.Core.Native.Interfaces.StatusSlot> Statuses { get; set; } = new();
+    // The last status list by slot. Only its times count down as the client's do; Statuses keeps them as sent.
+    public AsuMech.Core.Native.Interfaces.StatusSlot[] StatusBar { get; set; } = [];
 
     public bool IsCasting { get; set; }
     public uint CastActionId { get; set; }
@@ -167,6 +169,8 @@ internal sealed class FakeCharacter(uint entityId, string name)
     // The engine's own per-frame update, which runs after the plugin's.
     public void Tick(float deltaSeconds)
     {
+        for (var i = 0; i < StatusBar.Length; i++)
+            if (StatusBar[i].RemainingTime > 0f) StatusBar[i] = StatusBar[i] with { RemainingTime = MathF.Max(0f, StatusBar[i].RemainingTime - deltaSeconds) };
         WalkForcedFollow(deltaSeconds);
         WalkMarch(deltaSeconds);
         if (glideRemaining > 0f)

@@ -424,6 +424,7 @@ internal sealed class PacketRecorder
         public byte TargetableStatus => inner.TargetableStatus;
         public ushort GetTetherId(byte slot) => inner.GetTetherId(slot);
         public bool ShowsStatus(ushort statusId) => inner.ShowsStatus(statusId);
+        public StatusSlot? StatusAt(int statusSlot) => inner.StatusAt(statusSlot);
         public string DescribeDrawState() => inner.DescribeDrawState();
         public string DescribeActionTimeline() => inner.DescribeActionTimeline();
         public string DescribeTimelineSlotIds() => inner.DescribeTimelineSlotIds();

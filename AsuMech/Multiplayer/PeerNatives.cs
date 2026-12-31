@@ -290,6 +290,7 @@ internal sealed class PeerProxy(IBattleCharaProxy inner, PeerSeat seat, Action<P
     public byte TargetableStatus => inner.TargetableStatus;
     public ushort GetTetherId(byte slot) => inner.GetTetherId(slot);
     public bool ShowsStatus(ushort statusId) => inner.ShowsStatus(statusId);
+    public StatusSlot? StatusAt(int statusSlot) => inner.StatusAt(statusSlot);
     public string DescribeDrawState() => inner.DescribeDrawState();
     public string DescribeActionTimeline() => inner.DescribeActionTimeline();
     public string DescribeTimelineSlotIds() => inner.DescribeTimelineSlotIds();
@@ -350,6 +351,8 @@ internal sealed class PeerProxy(IBattleCharaProxy inner, PeerSeat seat, Action<P
 
     private StatusSlot[] hostStatuses = new StatusSlot[StatusSlots];
     private StatusSlot[] ownStatuses = new StatusSlot[StatusSlots];
+    // Where the client shows each of ours; -1 for one it doesn't.
+    private readonly int[] ownShownAt = Enumerable.Repeat(-1, StatusSlots).ToArray();
     private float previousListAt = float.NaN;
     private byte hostShield;
 
@@ -373,34 +376,48 @@ internal sealed class PeerProxy(IBattleCharaProxy inner, PeerSeat seat, Action<P
             statusGained(this, slot.StatusId, slot.Param, slot.RemainingTime);
         }
         if (Seat != PeerSeat.LocalPlayer) return;
-        WriteStatuses(inner.Health, inner.Mana, Math.Max(hostShield, shield));
+        for (var i = 0; i < StatusSlots; i++) hostStatuses[i] = AsCountedDown(hostStatuses[i], i);
+        WriteStatuses(ownStatuses, inner.Health, inner.Mana, Math.Max(hostShield, shield));
     }
 
     // The host's statuses for our seat, with its health already on our scale.
     public void ApplyHostStatuses(IReadOnlyList<StatusSlot> statuses, uint health, uint mana, byte shield)
     {
+        // ownStatuses stays as our sim sent it: the next list from there is compared with it.
+        var own = ownStatuses.Select((status, i) => AsCountedDown(status, ownShownAt[i])).ToArray();
         hostStatuses = Fill(statuses);
         hostShield = shield;
-        WriteStatuses(health, mana, shield);
+        WriteStatuses(own, health, mana, shield);
     }
 
     // The host's keep their slots. One of ours fills its own slot, or the next free one, unless
     // the host shows it too; a status our press reports to the host (mitigation, Sprint) is shown
     // from there, as the server's answer to the press, so the host's damage checks and every
     // client agree on it.
-    private void WriteStatuses(uint health, uint mana, byte shield)
+    private void WriteStatuses(StatusSlot[] ownNow, uint health, uint mana, byte shield)
     {
         var combined = hostStatuses.ToArray();
-        for (var i = 0; i < ownStatuses.Length; i++)
+        for (var i = 0; i < ownNow.Length; i++)
         {
-            var own = ownStatuses[i];
+            ownShownAt[i] = -1;
+            var own = ownNow[i];
             if (own.StatusId == 0 || ReportedStatuses.Contains(own.StatusId)) continue;
             if (Array.Exists(combined, s => s.StatusId == own.StatusId)) continue;
             var slot = combined[i].StatusId == 0 ? i : Array.FindIndex(combined, s => s.StatusId == 0);
-            if (slot >= 0) combined[slot] = own;
+            if (slot < 0) continue;
+            combined[slot] = own;
+            ownShownAt[i] = slot;
         }
         inner.ReceiveStatusList(combined, health, mana, shield);
     }
+
+    // A list restarts every timer on it, and each side sends its own only when that side changes, so
+    // the other side's go out again with the time the client has them at. UNVERIFIED: that time is
+    // negative while the client only predicts the status.
+    private StatusSlot AsCountedDown(StatusSlot status, int slot)
+        => status.RemainingTime > 0f && slot >= 0 && inner.StatusAt(slot) is { } shown && shown.StatusId == status.StatusId
+            ? status with { RemainingTime = Math.Abs(shown.RemainingTime) }
+            : status;
 
     private static StatusSlot[] Fill(IReadOnlyList<StatusSlot> statuses)
     {
