@@ -43,6 +43,7 @@ public sealed class M11sMeteorainAi : IScenarioAi<M11sMeteorainState>
         var ai = new AiManager(world);
         var fall = MeteorMarkedAt.Select(t => t + MeteorFallsAfter).ToArray();
         var line = FireballCastAt.Select(t => t + FireballLineAfter).ToArray();
+        var exploded = line.Select(t => t + MeteorExplodesAfter + MeteorExplosionResolves + 0.2f).ToArray();
 
         ai.Move(0.5f, () => ByRole(MeleesHugTheBossPartyStacksNorthwest), jitter: 0f);
         ai.Move(MeteorMarkedAt[0] + 0.2f, () => ByRole(role => role switch
@@ -82,7 +83,7 @@ public sealed class M11sMeteorainAi : IScenarioAi<M11sMeteorainState>
             PartyRole.RegenHealer or PartyRole.ShieldHealer => BehindTheNorthwestMeteor + M11sOpenerAi.StackOffset(role),
             _ => null,
         }), jitter: 0f, sprint: true);
-        ai.Move(MeteorMarkedAt[2] + 0.2f, () => ByRole(role => role switch
+        ai.Move(exploded[1], () => ByRole(role => role switch
         {
             PartyRole.PhysRangedDps => ThirdSouthwestMeteor,
             PartyRole.CasterDps => LastNortheastMeteor,
@@ -92,7 +93,8 @@ public sealed class M11sMeteorainAi : IScenarioAi<M11sMeteorainState>
             ? NorthOfTheExplosion + M11sOpenerAi.StackOffset(role)
             : null), jitter: 0f, sprint: true);
         ai.Move(fall[1] + FatalityAfterFall + 0.2f, () => ByRole(role => role is PartyRole.MainTank or PartyRole.OffTank ? TakeTheTether(role, 2) : null), jitter: 0f, sprint: true);
-        ai.Move(fall[2] + 0.15f, () => ByRole(role => role is PartyRole.MainTank or PartyRole.OffTank ? null : BehindTheLastNortheastMeteor + M11sOpenerAi.StackOffset(role)), jitter: 0f, sprint: true);
+        ai.Move(fall[2] + 0.15f, () => ByRole(role => role is PartyRole.MainTank or PartyRole.OffTank or PartyRole.PhysRangedDps ? null : BehindTheLastNortheastMeteor + M11sOpenerAi.StackOffset(role)), jitter: 0f, sprint: true);
+        ai.Move(exploded[2], () => ByRole(role => role == PartyRole.PhysRangedDps ? BehindTheLastNortheastMeteor + M11sOpenerAi.StackOffset(role) : null), jitter: 0f, sprint: true);
         for (var k = 0; k < M11sMeteorainState.MeteorSets; k++)
         {
             var set = k;

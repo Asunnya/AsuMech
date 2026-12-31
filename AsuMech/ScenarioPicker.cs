@@ -136,6 +136,10 @@ public sealed class ScenarioPicker
         var strats = scenario.AiStrats;
         for (var i = 0; i < strats.Count; i++)
             if (strats[i].Name == pick.Name && strats[i].Group == pick.Group) return i;
+        if (pick.Group != null) return -1;
+        // Saved before the strat had a region.
+        for (var i = 0; i < strats.Count; i++)
+            if (strats[i].Name == pick.Name) return i;
         return -1;
     }
 

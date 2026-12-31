@@ -1,4 +1,5 @@
 using System.Numerics;
+using AsuMech.Core.Game.Party;
 using AsuMech.Scenarios;
 using AsuMech.Scenarios.M11s.Meteorain;
 using static AsuMech.Core.Game.Party.PartyRole;
@@ -56,4 +57,36 @@ public class M11sMeteorainScenarioTests
             .Overrides<M11sMeteorainStateOverrides>(Pinned)
             .TeleportAt(FirstFall + 2f, to: new Vector2(1.75f, -18f))
             .ShouldKill(ActionId.ForegoneFatality, RegenHealer);
+
+    [Test]
+    public void NoOneIsCaughtByAMeteorsExplosion([Values(0, 1)] int strat)
+    {
+        var caught = new List<string>();
+        for (var seed = 1; seed <= 16; seed++)
+        {
+            var seat = PerRole.All[seed % PerRole.All.Length];
+            var down = new HashSet<PartyRole>();
+            var run = ScenarioRun.Execute(typeof(Scenario), strat, seed, new ScenarioRunOptions
+            {
+                PlayerRole = seat,
+                WriteArtifactsOnFailure = false,
+                Probe = p =>
+                {
+                    foreach (var role in PerRole.All)
+                        if (p.Member(role)?.HasStatus(StatusId.DamageDown) == true && down.Add(role))
+                            caught.Add($"seed {seed} as {seat}: {role} at {p.Time:F1}");
+                },
+            });
+            Assert.That(run.Failure, Is.Null);
+            Assert.That(run.Deaths, Is.Empty, $"seed {seed}");
+        }
+        Assert.That(caught, Is.Empty);
+    }
+
+    [Test]
+    public void TheCasterLeavingForTheirMeteorEarlyIsCaughtByTheExplosion()
+        => Negative<Scenario>(CasterDps)
+            .TeleportAt(Scenario.MeteorMarkedAt[2] + 0.2f, to: new Vector2(5f, 0f))
+            .At(Scenario.MeteorMarkedAt[2] + 2f, p => Assert.That(p.Member(CasterDps)!.HasStatus(StatusId.DamageDown), Is.True))
+            .Play();
 }

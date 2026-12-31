@@ -179,6 +179,59 @@ public class ScenarioPickerTests
         Assert.That(picker.Strat, Is.EqualTo(0));
     }
 
+    // A scenario's strats gain regions once a second region joins them.
+    [Test]
+    public void APickSavedBeforeTheStratHadARegionStillFindsIt()
+    {
+        var lost = new List<string>();
+        foreach (var scenario in Catalog.Scenarios.Where(s => ScenarioPicker.StratGroups(s).Count > 0))
+            for (var i = 0; i < scenario.AiStrats.Count; i++)
+            {
+                var name = scenario.AiStrats[i].Name;
+                if (scenario.AiStrats.Count(a => a.Name == name) > 1) continue;
+                var own = new PickMemory();
+                own.Strats[scenario.FullName()] = new StratPick(null, name);
+                var fight = new PickMemory();
+                fight.FightStrats[scenario.Phase.Zone.Name] = new StratPick(null, name);
+                foreach (var picks in new[] { own, fight })
+                {
+                    var picker = new ScenarioPicker(null, picks);
+                    picker.Select(scenario);
+                    if (picker.Strat != i || picker.StratGroup != scenario.AiStrats[i].Group) lost.Add($"{scenario.FullName()}: {name}");
+                }
+            }
+        Assert.That(lost, Is.Empty);
+    }
+
+    [Test]
+    public void APickWithARegionComesBackToThatRegionsStrat()
+    {
+        var lost = new List<string>();
+        foreach (var scenario in Catalog.Scenarios.Where(s => ScenarioPicker.StratGroups(s).Count > 0))
+            for (var i = 0; i < scenario.AiStrats.Count; i++)
+            {
+                var picks = new PickMemory();
+                var first = new ScenarioPicker(null, picks);
+                first.Select(scenario);
+                first.SelectStrat(i);
+                var next = new ScenarioPicker(null, picks);
+                next.Select(scenario);
+                if (next.Strat != i) lost.Add($"{scenario.FullName()}: {scenario.AiStrats[i].Name}");
+            }
+        Assert.That(lost, Is.Empty);
+    }
+
+    [TestCase(null)]
+    [TestCase("a region that was removed")]
+    public void AGroupedScenarioFallsBackToItsFirstStratWhenThePickIsGone(string? group)
+    {
+        var picks = new PickMemory();
+        picks.Strats[Grouped.FullName()] = new StratPick(group, "a strat that was removed");
+        var picker = new ScenarioPicker(null, picks);
+        picker.Select(Grouped);
+        Assert.That(picker.Strat, Is.EqualTo(0));
+    }
+
     [Test]
     public void SeedParsesOnlyNumbers()
     {
