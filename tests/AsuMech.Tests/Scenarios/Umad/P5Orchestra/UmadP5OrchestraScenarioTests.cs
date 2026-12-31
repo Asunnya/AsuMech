@@ -160,6 +160,17 @@ public class UmadP5OrchestraScenarioTests
             .TeleportAt(11.5f, to: new(0f, -8.7f))
             .ShouldKill(ActionId.ChaoticHoly, OffTank);
 
+    [TestCase((ushort)82)]
+    [TestCase((ushort)409)]
+    [TestCase((ushort)810)]
+    [TestCase((ushort)1836)]
+    public void AnyTanksInvulnCarriesTheHolyTankThroughBothFellForces(ushort invuln)
+        => First(OffTank)
+            .WithMitigationChecks()
+            .TeleportAt(11.5f, to: new(0f, -8.7f))
+            .At(12.5f, p => p.Member(OffTank)!.AddStatus(invuln, 10f))
+            .ShouldKillNoOneElse();
+
     [Test]
     public void StayingUnderKefkaForTheBigFlareKills()
         => First(MeleeDpsA)
