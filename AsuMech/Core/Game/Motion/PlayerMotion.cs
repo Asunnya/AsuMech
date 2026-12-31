@@ -155,7 +155,7 @@ internal sealed class PlayerMotion : CharacterMotion, INavigated
         navigator.Clear();
         ForceFollow(null);
         holdRemaining = 0f;
-        march = null;
+        EndMarch();
     }
 
     public override void Force(ForcedMove move)
@@ -204,7 +204,7 @@ internal sealed class PlayerMotion : CharacterMotion, INavigated
     }
 
     // Retail streams the next point of the march every ~0.25s, ~0.37s ahead of where the player is,
-    // then the end point with speed 0. UNVERIFIED how the client walks its player on them.
+    // then the end point with speed 0. The client walks its player to the last point it was given.
     private const float MarchStepSeconds = 0.25f;
     private const float MarchLeadSeconds = 0.37f;
 
@@ -243,6 +243,14 @@ internal sealed class PlayerMotion : CharacterMotion, INavigated
         actorControl.ForcedMarchStep(coordinates.ToGlobal(walk.Ahead(MarchLeadSeconds)), marchHeading, marchSpeed);
     }
 
+    // Cut short. A zone change alone leaves the client walking to a point it can no longer reach.
+    private void EndMarch()
+    {
+        if (march is null) return;
+        march = null;
+        actorControl.ForcedMarchEnd(coordinates.ToGlobal(Position), marchHeading);
+    }
+
     // A player standing on `from` has no direction to be pushed in.
     private void PushAway(Vector3 from, float distance, float duration)
     {
@@ -268,7 +276,7 @@ internal sealed class PlayerMotion : CharacterMotion, INavigated
         {
             if (navigator.HasOrders) navigator.Clear();
             ForceFollow(null);
-            march = null;
+            EndMarch();
             return;
         }
         TickMarch(deltaSeconds);
