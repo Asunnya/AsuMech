@@ -66,10 +66,11 @@ public class DsrP5KrAiTests
         });
     }
 
+    // Faces away from Thordan and the eye, so the gazes leave the death to the flames.
     [Test]
     public void ADoomStayingInTheMiddleOverlapsTheOthersHeavensflame()
         => Negative<Scenario>(MeleeDpsB, DsrKr.Index<Scenario>())
             .Overrides<DsrP5DeathStateOverrides>(Pinned)
-            .TeleportAt(D + 33f, to: new Vector2(0f, 3f))
+            .TeleportAt(D + 33f, to: new Vector2(0f, 3f), facing: MathF.Atan2(-0.4f, -0.9f))
             .ShouldKillSomeone(ActionId.HeavensflameHit);
 }
