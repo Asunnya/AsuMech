@@ -67,6 +67,7 @@ public class RealConnectionTests
         new("the host's uploads die for 2 s, then its link drops", 0, new UploadsDie(2, 0)),
         new("the host's downloads die for 2 s, then its link drops", 0, new DownloadsDie(2, 0)),
         new("a peer's downloads hang, its link still up", 1, new DownloadsHang(60)),
+        new("the host's downloads hang, its link still up", 0, new DownloadsHang(60)),
     ];
 
     private static IEnumerable<TestCaseData> EachFailure() =>

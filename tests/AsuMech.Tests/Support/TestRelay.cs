@@ -16,7 +16,9 @@ namespace AsuMech.Tests;
 // in order, the connection never dropping, while new ones fail to connect for Outage seconds: TCP
 // backing off on a lossy path, which a new connection gets through at once.
 internal abstract record LinkFault(double Outage);
-internal sealed record LinkDrops(double Outage) : LinkFault(Outage);
+// Heard: the relay learns of it at once (a crash, a reset), rather than keep the dead connection in
+// its room. TestRelay only.
+internal sealed record LinkDrops(double Outage, bool Heard = false) : LinkFault(Outage);
 internal sealed record UploadsDie(double Dead, double Outage) : LinkFault(Outage);
 internal sealed record DownloadsDie(double Dead, double Outage) : LinkFault(Outage);
 internal sealed record UploadsStall(double Stall) : LinkFault(0);
@@ -199,11 +201,13 @@ internal sealed class TestRelay : ISessionNetwork
                 link.UploadsStalledUntil = Now + stall.Stall;
                 return;
         }
-        var live = connections.FirstOrDefault(c => c.Identity == identity && c.Live);
-        if (live == null) return;
+        // A host replacing its connection has two for a moment.
+        var live = connections.Where(c => c.Identity == identity && c.Live).ToList();
+        if (live.Count == 0) return;
         link.DownUntil = Now + fault.Outage;
-        if (fault is DownloadsHang hang) live.HoldDownloads(Now + hang.Hang);
-        else live.Drop();
+        foreach (var connection in live)
+            if (fault is DownloadsHang hang) connection.HoldDownloads(Now + hang.Hang);
+            else connection.Drop(fault is LinkDrops { Heard: true });
         Outages.Add((identities.IndexOf(identity), Now, double.NaN));
     }
 
@@ -508,7 +512,7 @@ internal sealed class TestRelay : ISessionNetwork
 
         // Everything on the link goes with it; a send still waiting for the socket fails, as
         // RelayClient's do once it's disposed. Told as RelayClient's receive loop ends with it.
-        public void Drop()
+        public void Drop(bool heard)
         {
             if (gone) return;
             var wasDialing = dialing;
@@ -517,7 +521,7 @@ internal sealed class TestRelay : ISessionNetwork
             open = false;
             receiving.Cancel();
             socket?.Abort();
-            wire.Cut();
+            if (!heard) wire.Cut();
             FailSends();
             if (wasDialing)
             {
