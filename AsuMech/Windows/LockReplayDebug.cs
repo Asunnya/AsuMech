@@ -114,8 +114,7 @@ internal sealed unsafe class LockReplayDebug
 
     public void Draw()
     {
-        ImGui.TextUnformatted("Lock replay (TEA freezes, retail packets 1:1 on self)");
-        ImGui.Separator();
+        ImGui.TextDisabled("TEA freezes, retail packets 1:1 on self.");
         ImGui.TextUnformatted(ConditionReadout());
 
         if (ImGui.Button("Temporal Stasis (1119)##lockreplay")) QueueTemporalStasis();

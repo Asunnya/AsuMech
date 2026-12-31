@@ -69,8 +69,7 @@ internal sealed unsafe class PacketCaptureDebug : IDisposable
 
     public void Draw()
     {
-        ImGui.TextUnformatted("Packet capture (every received zone packet, incl. ones replays skip)");
-        ImGui.Separator();
+        ImGui.TextDisabled("Every received zone packet, including the ones replays skip.");
         if (writer == null)
         {
             if (ImGui.Button("Start capture##packetcapture")) Start();

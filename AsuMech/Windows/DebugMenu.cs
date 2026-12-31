@@ -26,7 +26,7 @@ namespace AsuMech.Windows;
 // DEBUG-only developer tooling extracted from MainWindow: manual spawns, model /
 // pose / cast mutators, status application, object-table dumps, map-effect and
 // director replay, BGM test. Owned by MainWindow (constructed only in DEBUG
-// builds) and drawn inline via DrawDebugContent / DrawSpeedControl. Holds the
+// builds) and drawn one at a time by DebugSection. Holds the
 // Plugin reference so the moved bodies keep their `Plugin.Game.*` access; the
 // Plugin.* services (Log, TargetManager, ObjectTable, ClientState) are static.
 internal sealed unsafe class DebugMenu
@@ -203,19 +203,11 @@ internal sealed unsafe class DebugMenu
         }
     }
 
-    public void DrawPositionLogger()
+    private void DrawPositionLogger()
     {
-        ImGui.TextUnformatted("Position logger");
-        ImGui.Separator();
-        ImGui.TextWrapped(
-            "Logs every object table entry's Position/Rotation/statuses every real game tick (not " +
-            "tied to this window being open), plus every real action hit (action id, target, effect " +
-            "type/value), to a CSV. Play the matching ARR replay back in-game while this is active to " +
-            "capture ground-truth samples for reverse engineering a mechanic's real movement curve --" +
-            " statuses and hits pin down what's happening at each moment without needing to watch and " +
-            "mark it live.");
-        // Not a bare "Start": CollapsingHeader pushes no ID scope, so it would collide with the
-        // scenario Start button.
+        ImGui.TextWrapped("Every object's position and statuses, plus every hit, to a CSV, whether or not this window is open.");
+        if (ImGui.IsItemHovered())
+            ImGui.SetTooltip("Play the matching replay while this runs to sample a mechanic's real movement.");
         if (ImGui.Button(positionLogActive ? "Stop capture" : "Start capture"))
             TogglePositionLog();
         if (positionLogActive)
@@ -229,20 +221,43 @@ internal sealed unsafe class DebugMenu
 
     public void DrawSpeedControl() => speedControl.Draw(Plugin.Game, "debug-speed");
 
-    public void DrawDebugContent()
+    private IReadOnlyList<DebugTool>? tools;
+
+    public IReadOnlyList<DebugTool> Tools => tools ??=
+    [
+        new("Run", "Death system", "kill mt player", DrawDeathSystem),
+        new("Run", "Damage", "territoryid damage debug window", DrawDamage),
+        new("Live", "Player activity", "isacting ismoving movementinput autoattacking", DrawPlayerActivity),
+        new("Live", "Model divergence", "live max", DrawModelDivergence),
+        new("Live", "Mitigation id lookup", "tank status action copy recent target", DrawMitigationIds),
+        new("Capture", "Position logger", "csv start stop capture", DrawPositionLogger),
+        new("Capture", "Dump objects", "near player target fields sharedgroups", DrawDumpObjects),
+        new("Spawn", "Manual spawn", "bnpcbaseid modeattrflags", DrawManualSpawn),
+        new("Spawn", "Manual EObj spawn", "eobjrowid", DrawManualEObjSpawn),
+        new("Spawn", "Test spawn", "timeline id action id chaos carrier despawn effect self", TimelineDebug.DrawControls),
+        new("Target", "Play animation", "timelineid", DrawPlayAnimation),
+        new("Target", "Lockon VFX", "lockonid attach", DrawLockon),
+        new("Target", "ModelState", "set", DrawModelState),
+        new("Target", "ModeAttributeFlags", "modeattrflags apply", DrawModeAttributeFlags),
+        new("Target", "Cast", "actionid animationvariation player self", DrawCast),
+        new("Target", "Apply status", "statusid duration stacks", DrawApplyStatus),
+        new("World", "Map effect", "index state timeline", DrawMapEffect),
+        new("World", "Weather lab", "weather id day time", DrawWeatherLab),
+        new("World", "BGM test", "bgmid music play stop sync where", DrawBgmTest),
+        new("Packets", "ActorControl test bench", "preset category targetid fire log state", actorControlDebug.Draw),
+        new("Packets", "Director update", "category arg1 p5 sigma transition wipe territory init recast times", DrawDirectorUpdate),
+        new("Packets", "Lock replay", "tea temporal stasis divine judgment memory loss playerstateflags forced move approach", lockReplayDebug.Draw),
+        new("Packets", "Packet capture", "start stop mark zone forced follow", packetCaptureDebug.Draw),
+    ];
+
+    private static void DrawDamage()
     {
-        var uiScale = ImGuiHelpers.GlobalScale;
         ImGui.TextUnformatted($"TerritoryId: {Plugin.ClientState.TerritoryType}");
+        if (ImGui.Button("Damage debug window")) DamageDebugWindow.Instance!.Toggle();
+    }
 
-        if (ImGui.Button("Damage debug window"))
-            DamageDebugWindow.Instance!.Toggle();
-
-        ImGui.Spacing();
-        DrawPositionLogger();
-
-        ImGui.Spacing();
-        ImGui.TextUnformatted("Player activity (live)");
-        ImGui.Separator();
+    private void DrawPlayerActivity()
+    {
         // IsActing/IsMoving are only sampled while a scenario player ticks; the raw hook
         // signals stay live everywhere.
         var simPlayer = Plugin.Game.Player;
@@ -258,13 +273,11 @@ internal sealed unsafe class DebugMenu
         DrawBoolFlag("MovementInput", inputHooks.MovementInputActive);
         ImGui.SameLine();
         DrawBoolFlag("AutoAttacking", inputHooks.IsAutoAttacking);
+    }
 
-        ImGui.Spacing();
-        DrawModelDivergence();
-
-        ImGui.Spacing();
-        ImGui.TextUnformatted("Manual spawn");
-        ImGui.Separator();
+    private void DrawManualSpawn()
+    {
+        var uiScale = ImGuiHelpers.GlobalScale;
         ImGui.SetNextItemWidth(120 * uiScale);
         ImGui.InputText("BNpcBaseId", ref debugBNpcBaseIdText, 16);
         ImGui.SetNextItemWidth(80 * uiScale);
@@ -299,10 +312,11 @@ internal sealed unsafe class DebugMenu
                     InitialModeAttributeFlags: initialModeAttrFlags));
             }
         }
+    }
 
-        ImGui.Spacing();
-        ImGui.TextUnformatted("Manual EObj spawn");
-        ImGui.Separator();
+    private void DrawManualEObjSpawn()
+    {
+        var uiScale = ImGuiHelpers.GlobalScale;
         ImGui.SetNextItemWidth(120 * uiScale);
         ImGui.InputText("EObjRowId", ref debugEObjRowIdText, 16);
         if (ImGui.Button("Spawn EObj"))
@@ -326,10 +340,11 @@ internal sealed unsafe class DebugMenu
                 });
             }
         }
+    }
 
-        ImGui.Spacing();
-        ImGui.TextUnformatted("Play animation on target");
-        ImGui.Separator();
+    private void DrawPlayAnimation()
+    {
+        var uiScale = ImGuiHelpers.GlobalScale;
         ImGui.SetNextItemWidth(120 * uiScale);
         ImGui.InputText("TimelineId", ref debugTimelineIdText, 16);
         if (ImGui.Button("Play on target"))
@@ -338,11 +353,11 @@ internal sealed unsafe class DebugMenu
                 PlayAnimationOnTarget((ushort)timelineId);
             else Plugin.Log.Warning($"Play animation: can't parse TimelineId '{debugTimelineIdText}'");
         }
-        TimelineDebug.DrawControls();
+    }
 
-        ImGui.Spacing();
-        ImGui.TextUnformatted("Attach lockon VFX to target");
-        ImGui.Separator();
+    private void DrawLockon()
+    {
+        var uiScale = ImGuiHelpers.GlobalScale;
         ImGui.SetNextItemWidth(120 * uiScale);
         ImGui.InputText("LockonId", ref debugLockonIdText, 16);
         if (ImGui.Button("Attach lockon on target"))
@@ -351,11 +366,11 @@ internal sealed unsafe class DebugMenu
                 AttachLockonOnTarget(lockonId);
             else Plugin.Log.Warning($"Lockon: can't parse LockonId '{debugLockonIdText}'");
         }
+    }
 
-
-        ImGui.Spacing();
-        ImGui.TextUnformatted("Set ModelState on target");
-        ImGui.Separator();
+    private void DrawModelState()
+    {
+        var uiScale = ImGuiHelpers.GlobalScale;
         ImGui.SetNextItemWidth(120 * uiScale);
         ImGui.InputText("ModelState", ref debugModelStateText, 16);
         if (ImGui.Button("Set ModelState"))
@@ -365,10 +380,11 @@ internal sealed unsafe class DebugMenu
             else
                 SetModelStateOnTarget((byte)modelState);
         }
+    }
 
-        ImGui.Spacing();
-        ImGui.TextUnformatted("Apply ModeAttributeFlags on target");
-        ImGui.Separator();
+    private void DrawModeAttributeFlags()
+    {
+        var uiScale = ImGuiHelpers.GlobalScale;
         ImGui.SetNextItemWidth(120 * uiScale);
         ImGui.InputText("ModeAttrFlags", ref debugModeAttrFlagsText, 16);
         if (ImGui.Button("Apply ModeAttributeFlags"))
@@ -377,10 +393,11 @@ internal sealed unsafe class DebugMenu
                 SetModeAttributeFlagsOnTarget((byte)flags);
             else Plugin.Log.Warning($"ModeAttrFlags: can't parse '{debugModeAttrFlagsText}'");
         }
+    }
 
-        ImGui.Spacing();
-        ImGui.TextUnformatted("Cast on player");
-        ImGui.Separator();
+    private void DrawCast()
+    {
+        var uiScale = ImGuiHelpers.GlobalScale;
         ImGui.SetNextItemWidth(120 * uiScale);
         ImGui.InputText("ActionId", ref debugCastActionIdText, 16);
         ImGui.SetNextItemWidth(120 * uiScale);
@@ -404,10 +421,11 @@ internal sealed unsafe class DebugMenu
             else
                 CastOnSelfFromTarget(actionId, (byte)animVar);
         }
+    }
 
-        ImGui.Spacing();
-        ImGui.TextUnformatted("Apply status");
-        ImGui.Separator();
+    private void DrawApplyStatus()
+    {
+        var uiScale = ImGuiHelpers.GlobalScale;
         ImGui.SetNextItemWidth(120 * uiScale);
         ImGui.InputText("StatusId", ref debugStatusIdText, 16);
         ImGui.SetNextItemWidth(120 * uiScale);
@@ -419,10 +437,10 @@ internal sealed unsafe class DebugMenu
         ImGui.SameLine();
         if (ImGui.Button("Apply on player##status"))
             ApplyStatus(onPlayer: true);
+    }
 
-        ImGui.Spacing();
-        ImGui.TextUnformatted("Tank mitigation id lookup");
-        ImGui.Separator();
+    private void DrawMitigationIds()
+    {
         ImGui.TextWrapped("Press a mitigation cooldown in-game, then read its real id off " +
                            "these two lists -- use them to fill in the Mitigation and " +
                            "JobActions tables for whichever ability you just pressed.");
@@ -450,10 +468,10 @@ internal sealed unsafe class DebugMenu
             ImGui.SetClipboardText(string.Join("\n", recentActions.Select(a => $"{a.ActionId} ({a.Type}) -- {Natives.Data.ActionName(a.ActionId)}")));
         foreach (var (id, type) in recentActions)
             ImGui.BulletText($"{id} ({type}) -- {Natives.Data.ActionName(id)}");
+    }
 
-        ImGui.Spacing();
-        ImGui.TextUnformatted("Dump objects near player");
-        ImGui.Separator();
+    private void DrawDumpObjects()
+    {
         if (ImGui.Button("Dump"))
             DumpNearbyObjects();
         ImGui.SameLine();
@@ -462,10 +480,11 @@ internal sealed unsafe class DebugMenu
         ImGui.SameLine();
         if (ImGui.Button("Enumerate SharedGroups"))
             DumpSharedGroups();
+    }
 
-        ImGui.Spacing();
-        ImGui.TextUnformatted("Map effect");
-        ImGui.Separator();
+    private void DrawMapEffect()
+    {
+        var uiScale = ImGuiHelpers.GlobalScale;
         ImGui.SetNextItemWidth(80 * uiScale);
         ImGui.InputText("Index", ref debugMapEffectIndexText, 16);
         ImGui.SetNextItemWidth(80 * uiScale);
@@ -483,10 +502,10 @@ internal sealed unsafe class DebugMenu
             else
                 Plugin.Game.World.Map.AddEffect((timeline << 16) | mapState, (byte)idx);
         }
+    }
 
-        ImGui.Spacing();
-        ImGui.TextUnformatted("Weather lab (WeatherChange packet)");
-        ImGui.Separator();
+    private void DrawWeatherLab()
+    {
         ImGui.TextWrapped("This zone's own catalog (read live from EnvScene._weatherIds). One click each, or type any other id below.");
         foreach (var id in AsuMech.Core.Native.Implementations.ZoneControl.ZoneWeatherIds())
         {
@@ -510,19 +529,11 @@ internal sealed unsafe class DebugMenu
             var env = EnvManager.Instance();
             if (env != null) env->DayTimeSeconds = debugDayTimeSeconds;
         }
+    }
 
-        ImGui.Spacing();
-        actorControlDebug.Draw();
-
-        ImGui.Spacing();
-        lockReplayDebug.Draw();
-
-        ImGui.Spacing();
-        packetCaptureDebug.Draw();
-
-        ImGui.Spacing();
-        ImGui.TextUnformatted("Director update (ActorControl replay)");
-        ImGui.Separator();
+    private void DrawDirectorUpdate()
+    {
+        var uiScale = ImGuiHelpers.GlobalScale;
         ImGui.SetNextItemWidth(120 * uiScale);
         ImGui.InputText("Category", ref debugDirectorCategoryText, 16);
         ImGui.SetNextItemWidth(120 * uiScale);
@@ -547,10 +558,10 @@ internal sealed unsafe class DebugMenu
         if (ImGui.Button("Fire wipe territory init")) FireWipeTerritoryInit();
         ImGui.SameLine();
         if (ImGui.Button("Fire cleared recast times")) FireClearedRecastTimes();
+    }
 
-        ImGui.Spacing();
-        ImGui.TextUnformatted("Death system");
-        ImGui.Separator();
+    private void DrawDeathSystem()
+    {
         if (ImGui.Button("Kill MT"))
         {
             var mt = Plugin.Game.World.Party.Get(PartyRole.MainTank);
@@ -558,10 +569,11 @@ internal sealed unsafe class DebugMenu
         }
         ImGui.SameLine();
         if (ImGui.Button("Kill player") && Plugin.Game.Player is { } p) p.Die(SimCharacterDeathExtensions.Environment, "Debug kill");
+    }
 
-        ImGui.Spacing();
-        ImGui.TextUnformatted("BGM test");
-        ImGui.Separator();
+    private void DrawBgmTest()
+    {
+        var uiScale = ImGuiHelpers.GlobalScale;
         ImGui.SetNextItemWidth(80 * uiScale);
         ImGui.InputText("BgmId", ref debugBgmIdText, 16);
         ImGui.SameLine();
@@ -904,8 +916,7 @@ internal sealed unsafe class DebugMenu
     // packets that drive it. The local player is the game's own, so it always reads 0.
     private void DrawModelDivergence()
     {
-        ImGui.TextUnformatted("Model divergence (live / max)");
-        ImGui.Separator();
+        ImGui.TextDisabled("live / max");
         var world = Plugin.Game.World;
         var any = false;
         foreach (var chara in world.Party.AllMembers().Concat(world.Children.OfType<SimEnemy>()))

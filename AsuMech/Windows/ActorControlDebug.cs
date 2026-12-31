@@ -89,9 +89,6 @@ internal sealed unsafe class ActorControlDebug
     public void Draw()
     {
         var uiScale = ImGuiHelpers.GlobalScale;
-        ImGui.TextUnformatted("ActorControl test bench");
-        ImGui.Separator();
-
         var actor = ResolveActor();
         ImGui.Checkbox("On self instead of target##acself", ref onSelf);
         ImGui.SameLine();

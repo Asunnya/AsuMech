@@ -1,5 +1,8 @@
 #if DEBUG
+using System;
 using System.Globalization;
+using System.Linq;
+using System.Numerics;
 using AsuMech.Core.SimObjects;
 using Dalamud.Bindings.ImGui;
 using Dalamud.Interface.Utility;
@@ -7,15 +10,66 @@ using AsuMech.Windows.Asu;
 
 namespace AsuMech.Windows;
 
-// The Debug section, shared by both main windows so they drive the one DebugMenu and its hooks.
+// The Debug tools as a searchable list with one open at a time, shared by both main windows so they drive the one DebugMenu and its hooks.
 internal static class DebugSection
 {
     private const string SessionDisabledReason = "Disabled in a multiplayer session.";
 
+    // In font heights, so both windows' own sizes apply.
+    private const float HeightEm = 24f;
+    private const float ListWidthEm = 13f;
+    private const float ListMaxShare = 0.4f;
+
+    private static string query = "";
+    private static string selected = "Seed";
+
     public static void Draw(ScenarioPicker picker, DebugMenu menu, bool inSession)
     {
-        DrawSeedControl(picker);
-        DrawBotControlsPlayer(inSession);
+        DebugTool[] tools =
+        [
+            new("Run", "Seed", "random last reuse copy clear", () => DrawSeedControl(picker)),
+            new("Run", "Speed", "x1 x2 x3 x4", () => DrawSpeed(menu, inSession)),
+            new("Run", "Player", "bot controls player ai", () => DrawBotControlsPlayer(inSession)),
+            .. menu.Tools,
+        ];
+        var em = ImGui.GetFontSize();
+        var height = HeightEm * em;
+        var listWidth = MathF.Min(ListWidthEm * em, ImGui.GetContentRegionAvail().X * ListMaxShare);
+
+        ImGui.BeginGroup();
+        ImGui.SetNextItemWidth(listWidth);
+        ImGui.InputTextWithHint("##debug-search", "Find a tool or id…", ref query, 64);
+        if (ImGui.BeginChild("##debug-list", new Vector2(listWidth, height - ImGui.GetFrameHeightWithSpacing())))
+            DrawList(tools);
+        ImGui.EndChild();
+        ImGui.EndGroup();
+
+        ImGui.SameLine();
+        if (ImGui.BeginChild("##debug-tool", new Vector2(0f, height)) && tools.FirstOrDefault(t => t.Name == selected) is { } tool)
+        {
+            ImGui.TextUnformatted(tool.Name);
+            ImGui.Separator();
+            ImGui.PushID(tool.Name);
+            tool.Draw();
+            ImGui.PopID();
+        }
+        ImGui.EndChild();
+    }
+
+    private static void DrawList(DebugTool[] tools)
+    {
+        var groups = DebugTool.Find(tools, query);
+        if (groups.Count == 0) ImGui.TextDisabled("Nothing found.");
+        foreach (var (group, found) in groups)
+        {
+            ImGui.TextDisabled(group);
+            foreach (var tool in found)
+                if (ImGui.Selectable($"{tool.Name}##debug-pick", tool.Name == selected)) selected = tool.Name;
+        }
+    }
+
+    private static void DrawSpeed(DebugMenu menu, bool inSession)
+    {
         ImGui.BeginDisabled(inSession);
         ImGui.BeginGroup();
         menu.DrawSpeedControl();
@@ -23,7 +77,6 @@ internal static class DebugSection
         ImGui.EndDisabled();
         if (inSession && ImGui.IsItemHovered(ImGuiHoveredFlags.AllowWhenDisabled))
             ImGui.SetTooltip(SessionDisabledReason);
-        menu.DrawDebugContent();
     }
 
     private static void DrawSeedControl(ScenarioPicker picker)
@@ -45,7 +98,6 @@ internal static class DebugSection
         if (ImGui.SmallButton("Reuse##last-seed")) picker.SeedText = lastText;
         ImGui.SameLine();
         if (ImGui.SmallButton("Copy##last-seed")) ImGui.SetClipboardText(lastText);
-        ImGui.Separator();
     }
 
     // In a session MultiplayerManager owns DebugBotControl.Enabled per run, so route through its
@@ -71,7 +123,6 @@ internal static class DebugSection
             ImGui.SetTooltip(inSession
                 ? "Your seat is driven by the strat's AI. Locked once the fight starts."
                 : "Your character is driven by the strat's AI, like a bot in your role.");
-        ImGui.Separator();
     }
 }
 #endif

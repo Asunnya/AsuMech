@@ -1,3 +1,4 @@
+using System.Numerics;
 using AsuMech.Core.Game;
 using AsuMech.Core.Game.Party;
 using AsuMech.Scenarios;
@@ -189,25 +190,59 @@ public sealed partial class AsuMainWindow
                 : "Restart the same scenario immediately after a successful run. A failed run turns this back off.");
     }
 
+    private enum OptionsTab { None = -1, Setup, Scenario, Debug }
+
+    private OptionsTab optionsTab = OptionsTab.Setup;
+
+    private static readonly TabRowItem[] OptionsTabs =
+    [
+        new("Setup", Tooltip: HideTabHint),
+        new("Scenario settings", Tooltip: HideTabHint),
+#if DEBUG
+        new("Debug", Tooltip: HideTabHint),
+#endif
+    ];
+    private const string HideTabHint = "Click the open tab again to hide it.";
+
     private void DrawScenarioSettings(IScenario scenario, bool inSession)
     {
-        if (ImGui.CollapsingHeader("Setup###asu-setup"))
-            ScenarioSetupUi.DrawSetupGrid(Picker, inSession, RunState.IsGuest);
-        if (ImGui.CollapsingHeader("Scenario settings###asu-scenario-settings"))
+        DrawOptionsTabs();
+        switch (optionsTab)
         {
-            if (!inSession && ImGui.SmallButton("Practise by rolls##asu-rolls")) plugin.RollSelector.Toggle();
-            if (ImGui.IsItemHovered()) ImGui.SetTooltip("Which roll values you fail on most, from your finished runs; pin the worst for practice.");
-            if (inSession)
-                multiplayerUi.DrawScenarioSettings(scenario);
-            else
-            {
-                scenario.DrawSettings();
-                scenario.DrawMultiplayerSettings();
-            }
-        }
+            case OptionsTab.Setup:
+                ScenarioSetupUi.DrawSetupGrid(Picker, inSession, RunState.IsGuest);
+                break;
+            case OptionsTab.Scenario:
+                DrawScenarioTab(scenario, inSession);
+                break;
 #if DEBUG
-        if (ImGui.CollapsingHeader("Debug###asu-debug"))
-            DebugSection.Draw(Picker, plugin.DebugMenu, inSession);
+            case OptionsTab.Debug:
+                DebugSection.Draw(Picker, plugin.DebugMenu, inSession);
+                break;
 #endif
+        }
+    }
+
+    private void DrawOptionsTabs()
+    {
+        var left = ImGui.GetWindowPos().X;
+        var top = ImGui.GetCursorScreenPos().Y;
+        var height = ImGui.GetTextLineHeight() + AsuTheme.TabPadding.Y * 2;
+        ImGui.GetWindowDrawList().AddRectFilled(new Vector2(left, top), new Vector2(left + ImGui.GetWindowSize().X, top + height), AsuTheme.U32(AsuTheme.Element));
+        var clicked = OverflowTabRow.Draw("options", OptionsTabs, (int)optionsTab);
+        if (clicked >= 0) optionsTab = clicked == (int)optionsTab ? OptionsTab.None : (OptionsTab)clicked;
+    }
+
+    private void DrawScenarioTab(IScenario scenario, bool inSession)
+    {
+        if (!inSession && ImGui.SmallButton("Practise by rolls##asu-rolls")) plugin.RollSelector.Toggle();
+        if (!inSession && ImGui.IsItemHovered()) ImGui.SetTooltip("Which roll values you fail on most, from your finished runs; pin the worst for practice.");
+        if (inSession)
+            multiplayerUi.DrawScenarioSettings(scenario);
+        else
+        {
+            scenario.DrawSettings();
+            scenario.DrawMultiplayerSettings();
+        }
     }
 }

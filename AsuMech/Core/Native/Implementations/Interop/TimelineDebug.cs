@@ -166,7 +166,6 @@ internal static unsafe class TimelineDebug
 
     public static void DrawControls()
     {
-        if (!ImGui.CollapsingHeader("Timeline test (debug)")) return;
         ImGui.TextDisabled("Never target the test spawn in a real zone. Every button holds the send firewall for ~7s outside a session.");
         ImGui.SetNextItemWidth(100);
         ImGui.InputText("Timeline id##tldbg", ref timelineIdText, 16);
