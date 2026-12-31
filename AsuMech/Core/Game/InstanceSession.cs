@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System.Linq;
 using System.Numerics;
 using AsuMech.Core.Map;
@@ -98,6 +99,7 @@ public sealed class InstanceSession
         if (playerPlaced)
         {
             ReturnPlayerIfOutsideArena();
+            ReturnToSpawn(OthersOutsideArena());
             return;
         }
         playerPlaced = true;
@@ -112,6 +114,16 @@ public sealed class InstanceSession
         if (!lp.Exists) return;
         if (!world.IsOutsideArena(world.Coordinates.ToLocal(lp.Position))) return;
         TeleportPlayerToSpawn();
+    }
+
+    // The other people's own clients know no boundary to come back inside of. Asked before the
+    // teardown too, but they are sent back after it: it drops the moves still to be sent.
+    public IReadOnlyList<SimCharacter> OthersOutsideArena()
+        => world.Party.AllMembers().Where(m => m is SimNetworkPuppet && world.IsOutsideArena(m.Position)).ToList();
+
+    public void ReturnToSpawn(IEnumerable<SimCharacter> members)
+    {
+        foreach (var member in members) member.TeleportTo(new Placement(playerSpawnLocal, member.Rotation));
     }
 
     private void TeleportPlayerToSpawn() => world.Party.Player?.SetPosition(playerSpawnLocal);
