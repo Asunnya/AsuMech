@@ -610,6 +610,70 @@ public static class UmadActions
         Timing = new() { DamageDelay = 0.64f },
     };
 
+    // -- P5 Maddening Orchestra --
+
+    private static readonly VulnSpec OrchestraVulns = InvulnOutlasts(MagicVulns);
+
+    public static readonly EnemyAction OrchestraFlare = OrchestraHit(UmadConstants.ActionId.OrchestraFlare,
+        Damage(OrchestraVulns, TankBuster), MagicVulnerabilityUp);
+
+    public static readonly EnemyAction OrchestraHoly = OrchestraHit(UmadConstants.ActionId.OrchestraHoly,
+        Damage(OrchestraVulns), ApplyStatus(UmadConstants.StatusId.MagicVulnerabilityUp, 3.96f));
+
+    public static readonly EnemyAction ChaoticFlare = OrchestraHit(UmadConstants.ActionId.ChaoticFlare,
+        Damage(OrchestraVulns, TankBuster, split: Stack(2, understacked: ShortOfInvuln)), MagicVulnerabilityUp);
+
+    public static readonly EnemyAction FlareDiffusion = OrchestraHit(UmadConstants.ActionId.FlareDiffusion,
+        Damage(OrchestraVulns, TankBuster), MagicVulnerabilityUp);
+
+    // UNVERIFIED: that sharing it with the party doesn't make it survivable.
+    public static readonly EnemyAction ChaoticHoly = OrchestraHit(UmadConstants.ActionId.ChaoticHoly,
+        LethalShortOfInvuln(), MagicVulnerabilityUp);
+
+    public static readonly EnemyAction FellForcesTank = OrchestraHit(UmadConstants.ActionId.FellForces_Tank,
+        Damage(OrchestraVulns, TankBuster, split: Stack(2, understacked: ShortOfInvuln)), MagicVulnerabilityUp);
+
+    public static readonly EnemyAction FellForcesHealers = OrchestraHit(UmadConstants.ActionId.FellForces_Healers,
+        Damage(OrchestraVulns), MagicVulnerabilityUp);
+
+    // UNVERIFIED: that two DPS alone don't survive it; three do.
+    public static readonly EnemyAction FellForcesDps = OrchestraHit(UmadConstants.ActionId.FellForces_Dps,
+        Damage(OrchestraVulns, split: Stack(3, understacked: ShortOfInvuln)), MagicVulnerabilityUp);
+
+    private static EnemyAction OrchestraHit(uint actionId, params IEnemyActionEffect[] effects) => new(actionId)
+    {
+        Cast = new() { AnimationLock = 1.1f, FaceTarget = false },
+        Effects = effects,
+        Timing = new() { DamageDelay = 0.67f },
+    };
+
+    // -- P5 Forsaken --
+
+    public static readonly EnemyAction ForsakenP5 = ForsakenRaidwide(UmadConstants.ActionId.Forsaken_P5);
+    public static readonly EnemyAction ForsakenP5Repeat = ForsakenRaidwide(UmadConstants.ActionId.Forsaken_P5_Repeat);
+    public static readonly EnemyAction ForsakenGround = ForsakenCircle(UmadConstants.ActionId.ForsakenGround);
+    public static readonly EnemyAction ForsakenPuddle = ForsakenCircle(UmadConstants.ActionId.ForsakenPuddle);
+
+    public static readonly EnemyAction ForsakenBonds = new(UmadConstants.ActionId.ForsakenBonds)
+    {
+        Cast = new() { AnimationLock = 1.1f, FaceTarget = false },
+        Effects = [Damage(MagicVulns, split: Stack(6))],
+        Timing = new() { DamageDelay = 0.81f },
+    };
+
+    private static EnemyAction ForsakenRaidwide(uint actionId) => new(actionId)
+    {
+        Cast = new() { AnimationLock = 3.1f },
+        Effects = [Damage(MagicVulns)],
+        Timing = new() { DamageDelay = 0.98f },
+    };
+
+    private static EnemyAction ForsakenCircle(uint actionId) => new(actionId)
+    {
+        Cast = new() { AnimationLock = 1.1f },
+        Effects = [ApplyStatus(UmadConstants.StatusId.Forsaken, 9999f)],
+    };
+
     // -- P1 Opening --
 
     private const float RevoltingRuinHalfAngle = MathF.PI / 3f;

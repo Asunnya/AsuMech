@@ -474,6 +474,17 @@
       "strat": "EU · LPDU"
     }
   ],
+  "UmadP5Orchestra1Scenario": [
+    {
+      "url": "https://raidplan.io/plan/3wODYtApXBtYAdu0",
+      "credits": "Kefkabin P5 (via WTFDIG)"
+    },
+    {
+      "url": "https://raidplan.io/plan/oUzw_Lko7EgVVn4a",
+      "credits": "LPDU (LPDU P5)",
+      "strat": "EU · LPDU"
+    }
+  ],
   "UmadP5CelestriadScenario": [
     {
       "url": "https://raidplan.io/plan/3wODYtApXBtYAdu0",
@@ -486,6 +497,28 @@
     }
   ],
   "UmadP5ExaflaresScenario": [
+    {
+      "url": "https://raidplan.io/plan/3wODYtApXBtYAdu0",
+      "credits": "Kefkabin P5 (via WTFDIG)"
+    },
+    {
+      "url": "https://raidplan.io/plan/oUzw_Lko7EgVVn4a",
+      "credits": "LPDU (LPDU P5)",
+      "strat": "EU · LPDU"
+    }
+  ],
+  "UmadP5Orchestra2Scenario": [
+    {
+      "url": "https://raidplan.io/plan/3wODYtApXBtYAdu0",
+      "credits": "Kefkabin P5 (via WTFDIG)"
+    },
+    {
+      "url": "https://raidplan.io/plan/oUzw_Lko7EgVVn4a",
+      "credits": "LPDU (LPDU P5)",
+      "strat": "EU · LPDU"
+    }
+  ],
+  "UmadP5ForsakenScenario": [
     {
       "url": "https://raidplan.io/plan/3wODYtApXBtYAdu0",
       "credits": "Kefkabin P5 (via WTFDIG)"

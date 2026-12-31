@@ -92,6 +92,8 @@ namespace AsuMech.Multiplayer;
 [JsonDerivedType(typeof(UcobP4AddsAiReplayStateMessage), "ucobP4AddsAiReplayState")]
 [JsonDerivedType(typeof(UcobP5GoldenBahamutAiReplayStateMessage), "ucobP5GoldenBahamutAiReplayState")]
 [JsonDerivedType(typeof(UmadP5CelestriadAiReplayStateMessage), "umadP5CelestriadAiReplayState")]
+[JsonDerivedType(typeof(UmadP5OrchestraAiReplayStateMessage), "umadP5OrchestraAiReplayState")]
+[JsonDerivedType(typeof(UmadP5ForsakenAiReplayStateMessage), "umadP5ForsakenAiReplayState")]
 [JsonDerivedType(typeof(UltimateSuppressionAiReplayStateMessage), "ultimateSuppressionAiReplayState")]
 [JsonDerivedType(typeof(LivePlanUpdateMessage), "livePlanUpdate")]
 [JsonDerivedType(typeof(UwuP1GarudaAiReplayStateMessage), "uwuP1GarudaAiReplayState")]
@@ -413,6 +415,12 @@ public sealed record UcobP5GoldenBahamutAiReplayStateMessage(
 public sealed record UmadP5CelestriadAiReplayStateMessage(
     int[] DoubleElement, Dictionary<PartyRole, int> PlayerDebuffElement,
     int[][] SetActiveTowers, int[] AeroVariant, int[]? TowerElementOrder = null) : MpMessage, IScenarioReplayStateMessage;
+
+// The subset UmadP5OrchestraAi reads; the peer's own scenario knows which Orchestra it is.
+public sealed record UmadP5OrchestraAiReplayStateMessage(PartyRole[] FirstHolies) : MpMessage, IScenarioReplayStateMessage;
+
+// The strats read none of the rolls: it only starts a bot peer's.
+public sealed record UmadP5ForsakenAiReplayStateMessage : MpMessage, IScenarioReplayStateMessage;
 
 // Who has what. The state's other fields are live SimCharacter handles the peer resolves from
 // its own party, and LightPillarPlacement is host-only (the Ai never reads it).
