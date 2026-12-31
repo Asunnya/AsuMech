@@ -85,6 +85,9 @@ PrimalRouletteScenario	KR
 PrimalRouletteScenario	NAUR (party right)
 TopP1PantokratorScenario	KR · 09STOP
 TopP1ProgramLoopScenario	KR · 09STOP
+TopP2LimitlessSynergyScenario	KR · 09STOP
+TopP2OpenerScenario	KR · 09STOP
+TopP2OpenerScenario	LPDU
 TopP2PartySynergyScenario	KR · 09STOP
 TopP2PartySynergyScenario	LPDU
 TopP2PartySynergyScenario	NA pf

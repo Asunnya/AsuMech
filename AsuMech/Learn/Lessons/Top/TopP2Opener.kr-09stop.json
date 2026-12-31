@@ -1,0 +1,45 @@
+{
+  "scenario": "TopP2OpenerScenario",
+  "strat": "KR · 09STOP",
+  "sources": [
+    {
+      "label": "Korean TOP strategy sheet",
+      "url": "https://docs.google.com/spreadsheets/d/1lzaCorDOUwYglSXbMnEtoOcbRQdiIpVijhMh12r8N-Q"
+    }
+  ],
+  "steps": [
+    {
+      "key": {
+        "cls": "TopP2OpenerAi",
+        "time": 0.5,
+        "line": 23
+      },
+      "title": "Tanks and supports split the circle",
+      "cue": "Omega-M appears on the west side, Omega-F on the east",
+      "rule": "MT, both healers and R2 stand west of the bosses; OT, both melee and R1 stand east. Firewall locks each half out of one Omega: the eastern four can only hurt Omega-F, the western four only Omega-M. Keep 5m away from both tanks when Solar Ray lands.",
+      "tolerance": 2.5,
+      "skip": false,
+      "roles": {
+        "MainTank": {
+          "rule": "North-west. Hold Omega-M and take his Solar Ray with mitigation."
+        },
+        "OffTank": {
+          "rule": "North-east. Hold Omega-F and take her Solar Ray with mitigation."
+        }
+      }
+    },
+    {
+      "key": {
+        "cls": "TopP2OpenerAi",
+        "time": 17.5,
+        "line": 30
+      },
+      "title": "One row for Party Synergy",
+      "cue": "Both Solar Rays have hit",
+      "rule": "Stand in one row just south of the middle, west to east: H1, MT, OT, M1, M2, R1, R2, H2.",
+      "tolerance": 2,
+      "skip": false
+    }
+  ],
+  "draft": true
+}

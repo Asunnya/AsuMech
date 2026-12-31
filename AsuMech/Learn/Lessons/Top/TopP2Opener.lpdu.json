@@ -1,0 +1,50 @@
+{
+  "scenario": "TopP2OpenerScenario",
+  "strat": "LPDU",
+  "sources": [
+    {
+      "label": "LPDU - P2: Omega-M and Omega-F (Toolbox)",
+      "url": "https://ff14.toolboxgaming.space/?id=502396712985961&preview=1"
+    }
+  ],
+  "steps": [
+    {
+      "key": {
+        "cls": "TopP2OpenerAi",
+        "time": 0.5,
+        "line": 23
+      },
+      "title": "Four west, four east",
+      "cue": "Omega-M appears on the west side, Omega-F on the east",
+      "rule": "MT, H1, M1 and R1 stand west of the bosses; OT, H2, M2 and R2 stand east. Firewall locks each half out of one Omega: the eastern four can only hurt Omega-F, the western four only Omega-M. Keep 5m away from both tanks when Solar Ray lands.",
+      "tolerance": 2.5,
+      "skip": false,
+      "roles": {
+        "MainTank": {
+          "rule": "North-west, in front of Omega-M. Take Omega-F too, before the busters are cast, and use your invuln so that it covers both Solar Rays."
+        },
+        "OffTank": {
+          "rule": "North-east, by Omega-F. Let the main tank hold both bosses for the busters, then provoke Omega-M."
+        }
+      }
+    },
+    {
+      "key": {
+        "cls": "TopP2OpenerAi",
+        "time": 17.5,
+        "line": 30
+      },
+      "title": "Line up for Party Synergy",
+      "cue": "Both Solar Rays have hit",
+      "rule": "Make two columns, four west and four east: MT, H1, M1, R1 and OT, H2, M2, R2, north to south in that order.",
+      "tolerance": 2,
+      "skip": false,
+      "roles": {
+        "OffTank": {
+          "rule": "Provoke Omega-M, then go to the north end of the east column."
+        }
+      }
+    }
+  ],
+  "draft": true
+}
