@@ -28,6 +28,26 @@
     {
       "key": {
         "cls": "M11sOrbitalOmenKrAi",
+        "time": 0.3,
+        "line": 67
+      },
+      "title": "Tanks share the first line",
+      "cue": "Great Wall of Fire is next",
+      "rule": "Second time setting: the boss faces north. The party waits on its south side, out of both lines.",
+      "tolerance": 2,
+      "skip": false,
+      "roles": {
+        "OffTank": {
+          "rule": "Stand in front of the main tank, north-west of the boss."
+        },
+        "MainTank": {
+          "rule": "Stand behind the off tank, north-west of the boss, and share the line."
+        }
+      }
+    },
+    {
+      "key": {
+        "cls": "M11sOrbitalOmenKrAi",
         "time": 12.32,
         "line": 54
       },
@@ -45,6 +65,26 @@
     {
       "key": {
         "cls": "M11sOrbitalOmenKrAi",
+        "time": 12.32,
+        "line": 73
+      },
+      "title": "Tanks swap and share the second line",
+      "cue": "The first line has hit",
+      "rule": "Only the tanks move.",
+      "tolerance": 1.5,
+      "skip": false,
+      "roles": {
+        "MainTank": {
+          "rule": "Go to the north-east of the boss and stand in front this time."
+        },
+        "OffTank": {
+          "rule": "Go to the north-east of the boss and stand behind the main tank."
+        }
+      }
+    },
+    {
+      "key": {
+        "cls": "M11sOrbitalOmenKrAi",
         "time": 16.119999,
         "line": 55
       },
@@ -56,6 +96,26 @@
       "roles": {
         "OffTank": {
           "rule": "Step back south-east, off the second wall before it explodes too."
+        }
+      }
+    },
+    {
+      "key": {
+        "cls": "M11sOrbitalOmenKrAi",
+        "time": 16.119999,
+        "line": 79
+      },
+      "title": "Tanks leave the second wall",
+      "cue": "The first wall has exploded",
+      "rule": "Only the tanks move.",
+      "tolerance": 1.5,
+      "skip": false,
+      "roles": {
+        "MainTank": {
+          "rule": "Step back north-west, off the second wall before it explodes too."
+        },
+        "OffTank": {
+          "rule": "Step back north-west, a little farther west than the main tank."
         }
       }
     },
@@ -113,24 +173,5 @@
       "skip": false
     }
   ],
-  "toolbox": {
-    "planId": "HJAbE7fuWodELUSB+B82fx_zDqUMr5KFC",
-    "roleMap": {
-      "MeleeDpsB": "dps4",
-      "MainTank": "tank1",
-      "OffTank": "tank2",
-      "ShieldHealer": "healer1",
-      "RegenHealer": "healer2",
-      "MeleeDpsA": "dps1",
-      "CasterDps": "dps2",
-      "PhysRangedDps": "dps3"
-    },
-    "steps": {
-      "M11sOrbitalOmenKrAi@19.32": 0,
-      "M11sOrbitalOmenKrAi@29.81": 10
-    },
-    "exampleSeed": 1,
-    "residual": 2.5286367
-  },
   "draft": true
 }
