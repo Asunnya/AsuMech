@@ -1,0 +1,51 @@
+{
+  "scenario": "UmadP5ForsakenScenario",
+  "strat": "KR · 09STOP",
+  "sources": [
+    {
+      "label": "09STOP DMU sheet (Korean)",
+      "url": "https://docs.google.com/spreadsheets/d/1xQ_eriIXK9v-KGp2WZ8uSxQaGv4dYH_E2-YqjiEFIrE"
+    }
+  ],
+  "steps": [
+    {
+      "key": {
+        "cls": "UmadP5ForsakenAi",
+        "time": 1.5,
+        "line": 38
+      },
+      "title": "Group up southwest",
+      "cue": "Forsaken cast starts",
+      "rule": "Everyone stands together on the southwest side, so the first puddle lands there. Heal to full before each of the four raidwides.",
+      "tolerance": 1.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UmadP5ForsakenAi",
+        "from": 11.55,
+        "to": 35.93,
+        "line": 46
+      },
+      "title": "Run round the middle pool",
+      "cue": "The puddle shows under the group",
+      "rule": "Leave as one group, clockwise, and curve round the dark pool in the middle instead of cutting across it. Touch a pool or a puddle and you die a moment later, however far you run.",
+      "tolerance": 1.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UmadP5ForsakenAi",
+        "from": 12.900001,
+        "to": 37.28,
+        "line": 49
+      },
+      "title": "Stack at the next corner",
+      "cue": "A stack marker shows on one of you",
+      "rule": "Stop at the next corner clockwise and stay stacked until the marker goes off. The corners in order: northwest, northeast, southeast, then back southwest. The pools close behind you and never clear, so never turn back.",
+      "tolerance": 1.5,
+      "skip": false
+    }
+  ],
+  "draft": true
+}

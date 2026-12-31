@@ -1,0 +1,155 @@
+{
+  "scenario": "UmadP5Orchestra2Scenario",
+  "casts": [
+    {
+      "actionId": 47952,
+      "name": "Maddening Orchestra",
+      "start": 1.017,
+      "resolve": 5.717,
+      "occurrence": 1
+    },
+    {
+      "actionId": 47954,
+      "name": "Flare",
+      "start": 6.867,
+      "resolve": 6.867,
+      "occurrence": 1
+    },
+    {
+      "actionId": 47956,
+      "name": "Holy",
+      "start": 6.867,
+      "resolve": 6.867,
+      "occurrence": 1
+    },
+    {
+      "actionId": 47953,
+      "name": "Maddening Orchestra",
+      "start": 9.133,
+      "resolve": 9.133,
+      "occurrence": 2
+    },
+    {
+      "actionId": 47955,
+      "name": "Chaotic Flare",
+      "start": 10.033,
+      "resolve": 10.033,
+      "occurrence": 1
+    },
+    {
+      "actionId": 47956,
+      "name": "Holy",
+      "start": 10.033,
+      "resolve": 10.033,
+      "occurrence": 2
+    },
+    {
+      "actionId": 47958,
+      "name": "Chaotic Holy",
+      "start": 13.433,
+      "resolve": 13.433,
+      "occurrence": 1
+    },
+    {
+      "actionId": 47957,
+      "name": "Flare Diffusion",
+      "start": 13.433,
+      "resolve": 13.433,
+      "occurrence": 1
+    },
+    {
+      "actionId": 50770,
+      "name": "",
+      "start": 17.383,
+      "resolve": 17.383,
+      "occurrence": 1
+    },
+    {
+      "actionId": 50771,
+      "name": "Fell Forces",
+      "start": 18.167,
+      "resolve": 18.167,
+      "occurrence": 1
+    },
+    {
+      "actionId": 50772,
+      "name": "Fell Forces",
+      "start": 18.167,
+      "resolve": 18.167,
+      "occurrence": 2
+    },
+    {
+      "actionId": 50773,
+      "name": "Fell Forces",
+      "start": 18.167,
+      "resolve": 18.167,
+      "occurrence": 3
+    },
+    {
+      "actionId": 50770,
+      "name": "",
+      "start": 20.517,
+      "resolve": 20.517,
+      "occurrence": 2
+    },
+    {
+      "actionId": 50771,
+      "name": "Fell Forces",
+      "start": 21.283,
+      "resolve": 21.283,
+      "occurrence": 4
+    },
+    {
+      "actionId": 50772,
+      "name": "Fell Forces",
+      "start": 21.283,
+      "resolve": 21.283,
+      "occurrence": 5
+    },
+    {
+      "actionId": 50773,
+      "name": "Fell Forces",
+      "start": 21.283,
+      "resolve": 21.283,
+      "occurrence": 6
+    },
+    {
+      "actionId": 50770,
+      "name": "",
+      "start": 23.6,
+      "resolve": 23.6,
+      "occurrence": 3
+    },
+    {
+      "actionId": 50771,
+      "name": "Fell Forces",
+      "start": 24.416,
+      "resolve": 24.416,
+      "occurrence": 7
+    },
+    {
+      "actionId": 50772,
+      "name": "Fell Forces",
+      "start": 24.416,
+      "resolve": 24.416,
+      "occurrence": 8
+    },
+    {
+      "actionId": 50773,
+      "name": "Fell Forces",
+      "start": 24.416,
+      "resolve": 24.416,
+      "occurrence": 9
+    }
+  ],
+  "names": [
+    "Maddening Orchestra",
+    "Flare",
+    "Holy",
+    "Chaotic Flare",
+    "Chaotic Holy",
+    "Flare Diffusion",
+    "",
+    "Fell Forces"
+  ]
+}

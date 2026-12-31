@@ -156,6 +156,18 @@ UmadP5ExaflaresScenario	Spread
 UmadP5ExaflaresScenario	KR · 09STOP
 UmadP5FloodScenario	Rotate
 UmadP5FloodScenario	KR · 09STOP
+UmadP5ForsakenScenario	Standard
+UmadP5ForsakenScenario	EU · LPDU
+UmadP5ForsakenScenario	Yan
+UmadP5ForsakenScenario	KR · 09STOP
+UmadP5Orchestra1Scenario	Standard
+UmadP5Orchestra1Scenario	EU · LPDU
+UmadP5Orchestra1Scenario	Yan
+UmadP5Orchestra1Scenario	KR · 09STOP
+UmadP5Orchestra2Scenario	Standard
+UmadP5Orchestra2Scenario	EU · LPDU
+UmadP5Orchestra2Scenario	Yan
+UmadP5Orchestra2Scenario	KR · 09STOP
 UwuP1GarudaScenario	EU · LPDU
 UwuP1GarudaScenario	KR
 UwuP1GarudaScenario	Zeal / The Balance
