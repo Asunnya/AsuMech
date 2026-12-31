@@ -27,26 +27,84 @@
     {
       "key": {
         "cls": "UmadP5ForsakenAi",
-        "from": 11.55,
-        "to": 37.28,
+        "time": 11.55,
         "line": 49
       },
-      "title": "Stack at the next corner",
+      "title": "Stack at the southwest corner",
       "cue": "A stack marker shows on one of you",
-      "rule": "Stop at the next corner clockwise and stay stacked until the marker goes off. The corners in order: southwest, northwest, northeast, then southeast. The pools close behind you and never clear, so never turn back.",
+      "rule": "Go one corner clockwise, to the southwest, and stay stacked until the marker goes off. The pools close behind you and never clear, so never turn back.",
       "tolerance": 1.5,
       "skip": false
     },
     {
       "key": {
         "cls": "UmadP5ForsakenAi",
-        "from": 19.67,
-        "to": 35.93,
+        "time": 19.67,
         "line": 46
       },
-      "title": "Run round the middle pool",
+      "title": "Run round the middle pool to the northwest",
       "cue": "The puddle shows under the group",
       "rule": "Leave as one group, clockwise, and curve round the dark pool in the middle instead of cutting across it. Touch a pool or a puddle and you die a moment later, however far you run.",
+      "tolerance": 1.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UmadP5ForsakenAi",
+        "time": 21.02,
+        "line": 49
+      },
+      "title": "Stack at the northwest corner",
+      "cue": "A stack marker shows on one of you",
+      "rule": "Stay stacked until the marker goes off. The pools close behind you and never clear, so never turn back.",
+      "tolerance": 1.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UmadP5ForsakenAi",
+        "time": 27.8,
+        "line": 46
+      },
+      "title": "Run round the middle pool to the northeast",
+      "cue": "The puddle shows under the group",
+      "rule": "Leave as one group, clockwise, and curve round the dark pool in the middle instead of cutting across it. Touch a pool or a puddle and you die a moment later, however far you run.",
+      "tolerance": 1.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UmadP5ForsakenAi",
+        "time": 29.15,
+        "line": 49
+      },
+      "title": "Stack at the northeast corner",
+      "cue": "A stack marker shows on one of you",
+      "rule": "Stay stacked until the marker goes off. The pools close behind you and never clear, so never turn back.",
+      "tolerance": 1.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UmadP5ForsakenAi",
+        "time": 35.93,
+        "line": 46
+      },
+      "title": "Run round the middle pool to the southeast",
+      "cue": "The puddle shows under the group",
+      "rule": "Leave as one group, clockwise, and curve round the dark pool in the middle instead of cutting across it. Touch a pool or a puddle and you die a moment later, however far you run.",
+      "tolerance": 1.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UmadP5ForsakenAi",
+        "time": 37.28,
+        "line": 49
+      },
+      "title": "Stack at the southeast corner",
+      "cue": "A stack marker shows on one of you",
+      "rule": "Stay stacked until the marker goes off. This is the last corner.",
       "tolerance": 1.5,
       "skip": false
     }
@@ -65,13 +123,14 @@
     },
     "steps": {
       "UmadP5ForsakenAi@1.5": 22,
-      "UmadP5ForsakenAi@11.55-37.28": 23,
-      "UmadP5ForsakenAi@19.67-35.93": 24
-    },
-    "pages": [
-      25,
-      26
-    ]
+      "UmadP5ForsakenAi@11.55": 23,
+      "UmadP5ForsakenAi@19.67": 24,
+      "UmadP5ForsakenAi@21.02": 24,
+      "UmadP5ForsakenAi@27.8": 25,
+      "UmadP5ForsakenAi@29.15": 25,
+      "UmadP5ForsakenAi@35.93": 26,
+      "UmadP5ForsakenAi@37.28": 26
+    }
   },
   "draft": true
 }
