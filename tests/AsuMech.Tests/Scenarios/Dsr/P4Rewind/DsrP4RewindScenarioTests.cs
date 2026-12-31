@@ -165,12 +165,19 @@ public class DsrP4RewindScenarioTests
         Assert.That(run.Deaths.Select(d => (d.Role, d.Cause)), Is.EqualTo(new[] { (CasterDps, "Left the Planar Prison") }));
     }
 
-    // The healers take the first pair of cones; one who stays there takes the second as well, and shares it with the melee next to them.
+    // The healers take the first pair of cones; one who stays there takes the second as well, and may
+    // clip the melee baiting beside them.
     [Test]
-    public void ASecondBrightwingIsLethal()
-        => Negative<DsrP4RewindScenario>(RegenHealer)
-            .TeleportAt(19f, to: new Vector2(-9.8f, 7f))
-            .ShouldKill(ActionId.Brightwing, RegenHealer, MeleeDpsA);
+    public void ASecondBrightwingIsLethal([Range(1, 20)] int seed)
+    {
+        var run = ScenarioRun.Execute(typeof(DsrP4RewindScenario), 0, seed, new ScenarioRunOptions { PlayerRole = RegenHealer, WriteArtifactsOnFailure = false, Takeovers = [new Takeover(19f, new Vector2(-9.8f, 7f))] });
+        var first = run.Deaths.Where(d => d.Time < DsrP4RewindScenario.BrightwingBaits[1] + 0.5f).ToList();
+        Assert.Multiple(() =>
+        {
+            Assert.That(first.Select(d => d.Role), Does.Contain(RegenHealer).And.SubsetOf(new[] { RegenHealer, MeleeDpsA }));
+            Assert.That(first.Select(d => d.ActionId), Is.All.EqualTo(ActionId.Brightwing));
+        });
+    }
 
     [Test]
     public void StandingOnASkyblindPuddleIsLethal()
