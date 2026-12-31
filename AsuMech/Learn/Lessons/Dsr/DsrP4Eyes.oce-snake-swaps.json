@@ -98,7 +98,15 @@
       "DsrP4EyesAi@0.3": 0,
       "DsrP4EyesAi@18": 1,
       "DsrP4EyesAi@26": 3,
-      "DsrP4EyesAi@35.5-74.93": 5
+      "DsrP4EyesAi@35.5-74.93": 3,
+      "DsrP4EyesAi@35.5-74.93/36.5": 4,
+      "DsrP4EyesAi@35.5-74.93/41.2": 5,
+      "DsrP4EyesAi@35.5-74.93/41.7": 7,
+      "DsrP4EyesAi@35.5-74.93/47": 8,
+      "DsrP4EyesAi@35.5-74.93/55": 9,
+      "DsrP4EyesAi@35.5-74.93/60.17": 11,
+      "DsrP4EyesAi@35.5-74.93/65.3": 13,
+      "DsrP4EyesAi@35.5-74.93/70.43": 15
     },
     "exampleSeed": 1,
     "residual": 10.0,

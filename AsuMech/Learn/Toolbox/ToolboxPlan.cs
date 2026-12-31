@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Linq;
 using System.Text.Json;
 using System.Text.Json.Serialization;
@@ -68,28 +69,42 @@ public sealed record ToolboxPlan(string Id, string Label, string Author, string 
 // Residual: the oracle's mean distance (m) between the plan and the strat over the aligned steps when
 // the lesson was authored; CI refuses a lesson that drifts past it by more than a metre.
 // A Steps key may carry rolls after '|' ("Ai@15.74|AxeTrophyFirst=false"): that page wins when the
-// run rolled them. Pages: more of the plan to page through, though no step jumps to them.
+// run rolled them. "Ai@20-50/31.5" holds from that sim time on, for a step that spans several pages;
+// "Ai@40-115#107" only for the order on that line, for steps that share an id.
+// Pages: more of the plan to page through, though no step jumps to them.
 public sealed record LessonToolbox(string PlanId, Dictionary<string, string> RoleMap, Dictionary<string, int> Steps, int? ExampleSeed = null,
     Dictionary<string, string>? Example = null, float? Residual = null, List<int>? Pages = null)
 {
     [JsonIgnore]
     public IEnumerable<int> AllPages => Steps.Values.Concat(Pages ?? []);
 
-    public bool Links(string stepId) => Steps.Keys.Any(k => k.Split('|')[0] == stepId);
+    public bool Links(string stepId) => Steps.Keys.Any(k => ToolboxStepKey.Parse(k).StepId == stepId);
 
-    public int? PageFor(string stepId, IReadOnlyDictionary<string, string> rolls)
+    public int? PageFor(string stepId, IReadOnlyDictionary<string, string> rolls, float now = 0f, int? line = null)
+        => Steps.Select(s => (Key: ToolboxStepKey.Parse(s.Key), Page: (int?)s.Value))
+            .Where(s => s.Key.StepId == stepId && !(s.Key.From > now) && (s.Key.Line is null || s.Key.Line == line) && s.Key.Matches(rolls))
+            .OrderByDescending(s => s.Key.From ?? float.MinValue).ThenByDescending(s => s.Key.Line != null).ThenByDescending(s => s.Key.Rolls.Length > 0)
+            .FirstOrDefault().Page;
+}
+
+// "StepId[/from][#line][|Roll=value&Roll=value]"
+public readonly record struct ToolboxStepKey(string StepId, float? From, int? Line, string Rolls)
+{
+    public static ToolboxStepKey Parse(string key)
     {
-        int? plain = null;
-        foreach (var (key, page) in Steps)
-        {
-            var bar = key.IndexOf('|');
-            if (bar < 0) { if (key == stepId) plain = page; continue; }
-            if (key[..bar] != stepId) continue;
-            var conditions = key[(bar + 1)..].Split('&', StringSplitOptions.RemoveEmptyEntries);
-            if (conditions.All(c => c.Split('=', 2) is [var name, var value] && rolls.TryGetValue(name.Trim(), out var rolled)
-                    && string.Equals(rolled, value.Trim(), StringComparison.OrdinalIgnoreCase)))
-                return page;
-        }
-        return plain;
+        var (rest, rolls) = Cut(key, '|');
+        (rest, var line) = Cut(rest, '#');
+        var (id, from) = Cut(rest, '/');
+        return new ToolboxStepKey(id,
+            from.Length == 0 ? null : float.TryParse(from, NumberStyles.Float, CultureInfo.InvariantCulture, out var f) ? f : float.PositiveInfinity,
+            line.Length == 0 ? null : int.TryParse(line, NumberStyles.None, CultureInfo.InvariantCulture, out var l) ? l : -1,
+            rolls);
     }
+
+    public bool Matches(IReadOnlyDictionary<string, string> rolls)
+        => Rolls.Split('&', StringSplitOptions.RemoveEmptyEntries).All(c => c.Split('=', 2) is [var name, var value]
+            && rolls.TryGetValue(name.Trim(), out var rolled) && string.Equals(rolled, value.Trim(), StringComparison.OrdinalIgnoreCase));
+
+    private static (string Before, string After) Cut(string text, char at)
+        => text.IndexOf(at) is >= 0 and var i ? (text[..i], text[(i + 1)..]) : (text, "");
 }

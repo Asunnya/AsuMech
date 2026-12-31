@@ -4,6 +4,7 @@ using System.Globalization;
 using System.Linq;
 using System.Text;
 using System.Text.Json;
+using AsuMech.Learn.Toolbox;
 
 namespace AsuMech.Learn.Tools;
 
@@ -30,8 +31,21 @@ public static class LessonFile
         var staying = keys.Select(MasteryStore.StepId).ToHashSet();
         var renamed = lesson.Steps.Select((s, i) => (Old: MasteryStore.StepId(s.Key), New: MasteryStore.StepId(keys[i])))
             .Where(r => r.Old != r.New).DistinctBy(r => r.Old).ToDictionary(r => r.Old, r => r.New);
-        foreach (var (start, end, id) in stepIds)
-            if (renamed.TryGetValue(id, out var to) && (!staying.Contains(id) || renamed.ContainsValue(id))) edits.Add((start, end, $"\"{to}\""));
+        foreach (var (start, end, name) in stepIds)
+        {
+            var link = ToolboxStepKey.Parse(name);
+            var id = link.StepId;
+            var to = renamed.TryGetValue(id, out var moved) && (!staying.Contains(id) || renamed.ContainsValue(id)) ? moved : id;
+            var suffix = name[id.Length..];
+            for (var i = 0; link.Line is { } line && i < keys.Count; i++)
+            {
+                if (lesson.Steps[i].Key.Line != line || MasteryStore.StepId(lesson.Steps[i].Key) != id) continue;
+                to = MasteryStore.StepId(keys[i]);
+                suffix = suffix.Replace($"#{line}", $"#{keys[i].Line}");
+                break;
+            }
+            if (to + suffix != name) edits.Add((start, end, $"\"{to}{suffix}\""));
+        }
 
         var result = new List<byte>(file);
         foreach (var (start, end, text) in edits.OrderByDescending(e => e.Start))

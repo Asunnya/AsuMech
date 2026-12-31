@@ -38,6 +38,34 @@ public class LessonToolboxTests
     public void AStepWithNoKeyKeepsThePage() => Assert.That(Link(new() { ["Ai@1"] = 2 }).PageFor("Ai@9", new Dictionary<string, string>()), Is.Null);
 
     [Test]
+    public void ALongStepTurnsItsPagesWithTheClock()
+    {
+        var link = Link(new() { ["Ai@20-50"] = 3, ["Ai@20-50/40.7"] = 7, ["Ai@20-50/31.5"] = 5 });
+        int? At(float now) => link.PageFor("Ai@20-50", new Dictionary<string, string>(), now);
+        Assert.That(new[] { At(20f), At(31.4f), At(31.5f), At(40.6f), At(49f) }, Is.EqualTo(new int?[] { 3, 3, 5, 5, 7 }));
+        Assert.That(link.Links("Ai@20-50"), Is.True);
+    }
+
+    [Test]
+    public void StepsThatShareAnIdTakeThePageOfTheirLine()
+    {
+        var link = Link(new() { ["Ai@40-115"] = 19, ["Ai@40-115#107"] = 25 });
+        Assert.Multiple(() =>
+        {
+            Assert.That(link.PageFor("Ai@40-115", new Dictionary<string, string>(), 50f, 107), Is.EqualTo(25));
+            Assert.That(link.PageFor("Ai@40-115", new Dictionary<string, string>(), 50f, 113), Is.EqualTo(19));
+        });
+    }
+
+    [Test]
+    public void ALaterPartCanDependOnARollToo()
+    {
+        var link = Link(new() { ["Ai@1-9"] = 0, ["Ai@1-9/5"] = 1, ["Ai@1-9/5|A=true"] = 2 });
+        int? At(float now, string a) => link.PageFor("Ai@1-9", new Dictionary<string, string> { ["A"] = a }, now);
+        Assert.That(new[] { At(4f, "true"), At(5f, "true"), At(5f, "false") }, Is.EqualTo(new int?[] { 0, 2, 1 }));
+    }
+
+    [Test]
     public void ExtraPagesCanBePagedThrough()
         => Assert.That(Link(new() { ["Ai@1"] = 2 }, [4, 5]).AllPages.Order(), Is.EqualTo(new[] { 2, 4, 5 }));
 

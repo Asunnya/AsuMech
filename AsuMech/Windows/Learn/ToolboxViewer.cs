@@ -48,6 +48,8 @@ internal sealed class ToolboxViewer : Window
     private List<int> own = [];
     private bool follow = true;
     private PartyRole role;
+    private ActiveStep? followed;
+    private Dictionary<string, string> rolls = [];
 
     public ToolboxViewer() : base("Toolbox###AsuMechToolbox")
     {
@@ -69,6 +71,7 @@ internal sealed class ToolboxViewer : Window
                 Open(first);
                 role = session.Role;
                 follow = true;
+                followed = null;
             }
             IsOpen = plan != null;
         }
@@ -103,8 +106,16 @@ internal sealed class ToolboxViewer : Window
         if (link is null || step.Step is null) return;
         var id = MasteryStore.StepId(step.Step.Key);
         if (!link.Links(id) && LearnSession.Current?.Lesson?.Toolboxes.FirstOrDefault(t => t.Links(id)) is { } other && ToolboxPlans.Load(other.PlanId) != null) Open(other);
-        var rolls = LearnSession.Current is { } session ? StateSnapshot.Of(session.Scenario) : [];
-        if (link.PageFor(id, rolls) is { } index) shown = index;
+        rolls = LearnSession.Current is { } session ? StateSnapshot.Of(session.Scenario) : [];
+        followed = step;
+        FollowTheClock();
+    }
+
+    // One step can span several pages, and no new order comes to turn them.
+    private void FollowTheClock()
+    {
+        if (link is null || followed?.Step is not { } step || LearnSession.Current is not { Ended: false } session) return;
+        if (link.PageFor(MasteryStore.StepId(step.Key), rolls, session.World.Events.Elapsed, step.Key.Line) is { } index) shown = index;
     }
 
     private IDisposable? theme;
@@ -120,6 +131,7 @@ internal sealed class ToolboxViewer : Window
     public override void Draw()
     {
         if (plan is null) return;
+        if (follow) FollowTheClock();
         var pages = own.Count > 0 ? own : Enumerable.Range(0, plan.Steps.Count).ToList();
         var page = Math.Max(0, pages.IndexOf(shown));
         shown = pages[page];

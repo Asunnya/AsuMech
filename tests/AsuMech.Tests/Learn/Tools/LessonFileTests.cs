@@ -60,6 +60,14 @@ public class LessonFileTests
     }
 
     [Test]
+    public void LinksForPartOfAStepFollowItsNewTimeAndLine()
+    {
+        var json = Json.Replace("\"Ai@20-21.5\": 1", "\"Ai@20-21.5\": 1, \"Ai@20-21.5/21|A=1\": 2, \"Ai@20-21.5#11\": 3");
+        var steps = LessonLoader.Parse(With(json, First, Loop with { To = 22f, Line = 13 })).Toolbox!.Steps.Keys;
+        Assert.That(steps, Is.EqualTo(new[] { "Ai@14", "Ai@20-22", "Ai@20-22/21|A=1", "Ai@20-22#13" }));
+    }
+
+    [Test]
     public void ALoopThatBecameOneOrderKeepsItsIndentation()
     {
         var written = With(Json, First, new LessonStepKey("Ai", Time: 20.5f, Line: 11));

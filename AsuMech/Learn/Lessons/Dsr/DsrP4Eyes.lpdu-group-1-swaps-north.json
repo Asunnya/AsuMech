@@ -65,7 +65,15 @@
     "steps": {
       "DsrP4EyesAi@0.3": 0,
       "DsrP4EyesAi@18": 1,
-      "DsrP4EyesAi@35.5-74.93": 3
+      "DsrP4EyesAi@35.5-74.93": 3,
+      "DsrP4EyesAi@35.5-74.93/36.5": 4,
+      "DsrP4EyesAi@35.5-74.93/41.2": 7,
+      "DsrP4EyesAi@35.5-74.93/41.7": 8,
+      "DsrP4EyesAi@35.5-74.93/47": 10,
+      "DsrP4EyesAi@35.5-74.93/55": 11,
+      "DsrP4EyesAi@35.5-74.93/60.17": 12,
+      "DsrP4EyesAi@35.5-74.93/65.3": 14,
+      "DsrP4EyesAi@35.5-74.93/70.43": 16
     },
     "exampleSeed": 1,
     "residual": 5.5,

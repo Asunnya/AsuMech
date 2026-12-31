@@ -21,11 +21,14 @@ public class LessonToolboxLinksTests
             var at = $"{lesson.Scenario}/{lesson.Strat}";
             var plan = ToolboxPlans.Load(link.PlanId);
             if (plan is null) { problems.Add($"{at}: plan {link.PlanId} is not embedded"); continue; }
-            var ids = lesson.Steps.Select(s => MasteryStore.StepId(s.Key)).ToHashSet();
+            var steps = lesson.Steps.ToLookup(s => MasteryStore.StepId(s.Key), s => s.Key);
             foreach (var (key, page) in link.Steps)
             {
-                var id = key.Split('|')[0];
-                if (!ids.Contains(id)) problems.Add($"{at}: step {key} is not in the lesson");
+                var part = ToolboxStepKey.Parse(key);
+                var named = steps[part.StepId].ToList();
+                if (named.Count == 0) problems.Add($"{at}: step {key} is not in the lesson");
+                if (part.Line is { } line && named.All(k => k.Line != line)) problems.Add($"{at}: step {key} names a line no step has");
+                if (part.From is { } from && (!float.IsFinite(from) || named.All(k => from <= (k.Time ?? k.From)))) problems.Add($"{at}: step {key} starts no later than the step itself");
                 if (page < 0 || page >= plan.Steps.Count) problems.Add($"{at}: step {key} → page {page}, plan has {plan.Steps.Count}");
             }
             foreach (var page in link.Pages ?? [])
@@ -62,7 +65,7 @@ public class LessonToolboxLinksTests
     public void ThePlansOfOneLessonNeitherShareAStepNorPinARollTwice()
     {
         var problems = LessonLoader.All.Where(l => l.MoreToolboxes != null).SelectMany(l =>
-            l.Toolboxes.SelectMany(t => t.Steps.Keys.Select(k => k.Split('|')[0]).Distinct()).GroupBy(id => id).Where(g => g.Count() > 1).Select(g => $"{l.Scenario}/{l.Strat}: {g.Key} is in two plans")
+            l.Toolboxes.SelectMany(t => t.Steps.Keys.Select(k => ToolboxStepKey.Parse(k).StepId).Distinct()).GroupBy(id => id).Where(g => g.Count() > 1).Select(g => $"{l.Scenario}/{l.Strat}: {g.Key} is in two plans")
                 .Concat(l.Toolboxes.SelectMany(t => t.Example ?? []).GroupBy(kv => kv.Key).Where(g => g.Select(kv => kv.Value).Distinct().Count() > 1).Select(g => $"{l.Scenario}/{l.Strat}: {g.Key} is pinned twice")));
         Assert.That(problems, Is.Empty);
     }

@@ -140,7 +140,9 @@
     },
     "steps": {
       "M10sInsaneAirAi@42.88": 9,
-      "M10sInsaneAirAi@52.1-66.8": 10
+      "M10sInsaneAirAi@52.1-66.8": 10,
+      "M10sInsaneAirAi@52.1-66.8/59.45": 11,
+      "M10sInsaneAirAi@52.1-66.8/66.8": 12
     },
     "exampleSeed": 1,
     "residual": 4.7,
