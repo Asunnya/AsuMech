@@ -1,0 +1,369 @@
+{
+  "scenario": "DsrP4RewindScenario",
+  "casts": [
+    {
+      "actionId": 25313,
+      "name": "Planar Prison",
+      "start": 3.933,
+      "resolve": 3.933,
+      "occurrence": 1
+    },
+    {
+      "actionId": 25366,
+      "name": "Brightwinged Flight",
+      "start": 3.933,
+      "resolve": 3.933,
+      "occurrence": 1
+    },
+    {
+      "actionId": 25314,
+      "name": "Spear of the Fury",
+      "start": 3.933,
+      "resolve": 13.632999,
+      "occurrence": 1
+    },
+    {
+      "actionId": 25316,
+      "name": "Pure of Heart",
+      "start": 4.467,
+      "resolve": 39.667,
+      "occurrence": 1
+    },
+    {
+      "actionId": 4240,
+      "name": "Land Waker",
+      "start": 11.617,
+      "resolve": 11.617,
+      "occurrence": 1
+    },
+    {
+      "actionId": 25368,
+      "name": "Shockwave",
+      "start": 15.733,
+      "resolve": 15.733,
+      "occurrence": 1
+    },
+    {
+      "actionId": 25368,
+      "name": "Shockwave",
+      "start": 16.817,
+      "resolve": 16.817,
+      "occurrence": 2
+    },
+    {
+      "actionId": 25368,
+      "name": "Shockwave",
+      "start": 17.883,
+      "resolve": 17.883,
+      "occurrence": 3
+    },
+    {
+      "actionId": 25368,
+      "name": "Shockwave",
+      "start": 18.95,
+      "resolve": 18.95,
+      "occurrence": 4
+    },
+    {
+      "actionId": 25369,
+      "name": "Brightwing",
+      "start": 19.817,
+      "resolve": 19.817,
+      "occurrence": 1
+    },
+    {
+      "actionId": 25368,
+      "name": "Shockwave",
+      "start": 20.017,
+      "resolve": 20.017,
+      "occurrence": 5
+    },
+    {
+      "actionId": 25368,
+      "name": "Shockwave",
+      "start": 21.083,
+      "resolve": 21.083,
+      "occurrence": 6
+    },
+    {
+      "actionId": 25368,
+      "name": "Shockwave",
+      "start": 22.167,
+      "resolve": 22.167,
+      "occurrence": 7
+    },
+    {
+      "actionId": 25368,
+      "name": "Shockwave",
+      "start": 23.233,
+      "resolve": 23.233,
+      "occurrence": 8
+    },
+    {
+      "actionId": 135,
+      "name": "Cure II",
+      "start": 23.416,
+      "resolve": 23.416,
+      "occurrence": 1
+    },
+    {
+      "actionId": 25368,
+      "name": "Shockwave",
+      "start": 24.3,
+      "resolve": 24.3,
+      "occurrence": 9
+    },
+    {
+      "actionId": 25369,
+      "name": "Brightwing",
+      "start": 24.866,
+      "resolve": 24.866,
+      "occurrence": 2
+    },
+    {
+      "actionId": 25370,
+      "name": "Skyblind",
+      "start": 25.3,
+      "resolve": 27.8,
+      "occurrence": 1
+    },
+    {
+      "actionId": 25368,
+      "name": "Shockwave",
+      "start": 25.366,
+      "resolve": 25.366,
+      "occurrence": 10
+    },
+    {
+      "actionId": 185,
+      "name": "Adloquium",
+      "start": 25.916,
+      "resolve": 25.916,
+      "occurrence": 1
+    },
+    {
+      "actionId": 25368,
+      "name": "Shockwave",
+      "start": 26.433,
+      "resolve": 26.433,
+      "occurrence": 11
+    },
+    {
+      "actionId": 25368,
+      "name": "Shockwave",
+      "start": 27.516,
+      "resolve": 27.516,
+      "occurrence": 12
+    },
+    {
+      "actionId": 25368,
+      "name": "Shockwave",
+      "start": 28.583,
+      "resolve": 28.583,
+      "occurrence": 13
+    },
+    {
+      "actionId": 135,
+      "name": "Cure II",
+      "start": 29.016,
+      "resolve": 29.016,
+      "occurrence": 2
+    },
+    {
+      "actionId": 25368,
+      "name": "Shockwave",
+      "start": 29.65,
+      "resolve": 29.65,
+      "occurrence": 14
+    },
+    {
+      "actionId": 25369,
+      "name": "Brightwing",
+      "start": 29.883,
+      "resolve": 29.883,
+      "occurrence": 3
+    },
+    {
+      "actionId": 25370,
+      "name": "Skyblind",
+      "start": 30.35,
+      "resolve": 32.85,
+      "occurrence": 2
+    },
+    {
+      "actionId": 25368,
+      "name": "Shockwave",
+      "start": 30.716,
+      "resolve": 30.716,
+      "occurrence": 15
+    },
+    {
+      "actionId": 25368,
+      "name": "Shockwave",
+      "start": 31.783,
+      "resolve": 31.783,
+      "occurrence": 16
+    },
+    {
+      "actionId": 185,
+      "name": "Adloquium",
+      "start": 32.016,
+      "resolve": 32.016,
+      "occurrence": 2
+    },
+    {
+      "actionId": 25368,
+      "name": "Shockwave",
+      "start": 32.866,
+      "resolve": 32.866,
+      "occurrence": 17
+    },
+    {
+      "actionId": 25368,
+      "name": "Shockwave",
+      "start": 33.933,
+      "resolve": 33.933,
+      "occurrence": 18
+    },
+    {
+      "actionId": 25369,
+      "name": "Brightwing",
+      "start": 34.933,
+      "resolve": 34.933,
+      "occurrence": 4
+    },
+    {
+      "actionId": 25368,
+      "name": "Shockwave",
+      "start": 35,
+      "resolve": 35,
+      "occurrence": 19
+    },
+    {
+      "actionId": 135,
+      "name": "Cure II",
+      "start": 35.216,
+      "resolve": 35.216,
+      "occurrence": 3
+    },
+    {
+      "actionId": 25370,
+      "name": "Skyblind",
+      "start": 35.366,
+      "resolve": 37.866,
+      "occurrence": 3
+    },
+    {
+      "actionId": 25368,
+      "name": "Shockwave",
+      "start": 36.066,
+      "resolve": 36.066,
+      "occurrence": 20
+    },
+    {
+      "actionId": 25368,
+      "name": "Shockwave",
+      "start": 37.133,
+      "resolve": 37.133,
+      "occurrence": 21
+    },
+    {
+      "actionId": 25368,
+      "name": "Shockwave",
+      "start": 38.216,
+      "resolve": 38.216,
+      "occurrence": 22
+    },
+    {
+      "actionId": 185,
+      "name": "Adloquium",
+      "start": 38.616,
+      "resolve": 38.616,
+      "occurrence": 3
+    },
+    {
+      "actionId": 25368,
+      "name": "Shockwave",
+      "start": 39.283,
+      "resolve": 39.283,
+      "occurrence": 23
+    },
+    {
+      "actionId": 25368,
+      "name": "Shockwave",
+      "start": 40.35,
+      "resolve": 40.35,
+      "occurrence": 24
+    },
+    {
+      "actionId": 25370,
+      "name": "Skyblind",
+      "start": 40.416,
+      "resolve": 42.916,
+      "occurrence": 4
+    },
+    {
+      "actionId": 135,
+      "name": "Cure II",
+      "start": 40.616,
+      "resolve": 40.616,
+      "occurrence": 4
+    },
+    {
+      "actionId": 25368,
+      "name": "Shockwave",
+      "start": 41.416,
+      "resolve": 41.416,
+      "occurrence": 25
+    },
+    {
+      "actionId": 185,
+      "name": "Adloquium",
+      "start": 41.916,
+      "resolve": 41.916,
+      "occurrence": 4
+    },
+    {
+      "actionId": 25368,
+      "name": "Shockwave",
+      "start": 42.483,
+      "resolve": 42.483,
+      "occurrence": 26
+    },
+    {
+      "actionId": 25368,
+      "name": "Shockwave",
+      "start": 43.566,
+      "resolve": 43.566,
+      "occurrence": 27
+    },
+    {
+      "actionId": 26971,
+      "name": "Pierce",
+      "start": 44.666,
+      "resolve": 55.366,
+      "occurrence": 1
+    },
+    {
+      "actionId": 25367,
+      "name": "",
+      "start": 53.699,
+      "resolve": 53.699,
+      "occurrence": 1
+    }
+  ],
+  "names": [
+    "Planar Prison",
+    "Brightwinged Flight",
+    "Spear of the Fury",
+    "Pure of Heart",
+    "Land Waker",
+    "Shockwave",
+    "Brightwing",
+    "Cure II",
+    "Skyblind",
+    "Adloquium",
+    "Pierce",
+    ""
+  ]
+}

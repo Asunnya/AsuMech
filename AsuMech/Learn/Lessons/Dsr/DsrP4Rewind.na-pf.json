@@ -1,0 +1,115 @@
+{
+  "scenario": "DsrP4RewindScenario",
+  "strat": "NA PF",
+  "sources": [
+    {
+      "label": "NAUR - Toolbox: Intermission",
+      "url": "https://ff14.toolboxgaming.space/?id=999851866521561&preview=1"
+    }
+  ],
+  "steps": [
+    {
+      "key": {
+        "cls": "DsrP4RewindAi",
+        "time": 0.5,
+        "line": 39
+      },
+      "title": "Stack in the prison, limit break for Haurchefant",
+      "rule": "Stack in the middle of the prison, behind Charibert, and wait for your pair to be called. Leaving the prison kills you. When Haurchefant takes his stand in the centre, a tank uses the limit break.",
+      "tolerance": 1.5,
+      "skip": false,
+      "cue": "The prison closes on the west side",
+      "roles": {
+        "MainTank": {
+          "rule": "One of the two tanks uses the level 3 limit break as soon as Haurchefant has run in. It has to be on him before the spear strikes, about two seconds later; if it isn't, no heal works on him any more."
+        },
+        "OffTank": {
+          "rule": "One of the two tanks uses the level 3 limit break as soon as Haurchefant has run in. It has to be on him before the spear strikes, about two seconds later; if it isn't, no heal works on him any more."
+        },
+        "RegenHealer": {
+          "rule": "Between baits, use single-target heals on Haurchefant whenever the spear has worn him down. Group heals don't reach him."
+        },
+        "ShieldHealer": {
+          "rule": "Between baits, use single-target heals on Haurchefant whenever the spear has worn him down. Group heals don't reach him."
+        }
+      }
+    },
+    {
+      "key": {
+        "cls": "DsrP4RewindAi",
+        "from": 16.81,
+        "to": 31.919998,
+        "line": 46
+      },
+      "title": "Bait Brightwing with your pair",
+      "cue": "Your pair is next",
+      "rule": "The two players closest to Charibert take the cones: healers first, then melee, ranged and tanks. On your turn step in front of him with your partner, one on each side.",
+      "tolerance": 2.0,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "DsrP4RewindAi",
+        "from": 20.21,
+        "to": 35.32,
+        "line": 47
+      },
+      "title": "Carry Skyblind out",
+      "cue": "Skyblind on you",
+      "rule": "Take your puddle away from the stack before Skyblind runs out. The pairs alternate sides: healers east, melee west, ranged east, tanks west.",
+      "tolerance": 2.0,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "DsrP4RewindAi",
+        "from": 25.509998,
+        "to": 35.579998,
+        "line": 49
+      },
+      "title": "Return to the stack",
+      "cue": "Your puddle is down",
+      "rule": "Walk back into the stack behind Charibert.",
+      "tolerance": 2.0,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "DsrP4RewindAi",
+        "time": 40.7,
+        "line": 53
+      },
+      "title": "Break the spear",
+      "cue": "Pure of Heart resolves",
+      "rule": "The prison is open: everyone goes to the spear in the centre and breaks it before Pierce finishes, or Haurchefant is lost.",
+      "tolerance": 2.0,
+      "skip": false,
+      "roles": {
+        "RegenHealer": {
+          "rule": "Pure of Heart takes about half of his health. Heal him right after it, then go to the spear."
+        },
+        "ShieldHealer": {
+          "rule": "Pure of Heart takes about half of his health. Heal him right after it, then go to the spear."
+        }
+      }
+    },
+    {
+      "key": {
+        "cls": "DsrP4RewindAi",
+        "time": 57,
+        "line": 54
+      },
+      "title": "Get ready for dark Thordan",
+      "rule": "Stack just north of the centre as dark Thordan arrives.",
+      "roles": {
+        "MainTank": {
+          "rule": "Wait just south of the centre to pick him up."
+        }
+      },
+      "tolerance": 2.0,
+      "skip": false,
+      "cue": "The spear breaks"
+    }
+  ],
+  "draft": true
+}

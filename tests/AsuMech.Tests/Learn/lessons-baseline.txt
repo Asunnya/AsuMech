@@ -7,6 +7,8 @@ DsrP3NidhoggScenario	NAUR (PF)
 DsrP3NidhoggScenario	KR · 09STOP
 DsrP4EyesScenario	NA PF (snake swaps)
 DsrP4EyesScenario	KR · 09STOP
+DsrP4RewindScenario	NA PF
+DsrP4RewindScenario	KR · 09STOP
 DsrP5DeathScenario	NAUR (conga, dooms anchor)
 DsrP5DeathScenario	KR · 09STOP
 DsrP5WrathScenario	NA PF
