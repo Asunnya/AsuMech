@@ -113,8 +113,11 @@
           "section": "Phase 5",
           "scenarios": [
             "UmadP5FloodScenario",
+            "UmadP5Orchestra1Scenario",
             "UmadP5CelestriadScenario",
-            "UmadP5ExaflaresScenario"
+            "UmadP5ExaflaresScenario",
+            "UmadP5Orchestra2Scenario",
+            "UmadP5ForsakenScenario"
           ]
         }
       ],
@@ -405,6 +408,21 @@
       ],
       "rules": []
     },
+    "UmadP5Orchestra1Scenario": {
+      "plans": [
+        {
+          "url": "https://raidplan.io/plan/3wODYtApXBtYAdu0",
+          "credits": "NAUR Kefkabin (Strat: Static Forsaken Null (Raidplan))"
+        }
+      ],
+      "sources": [
+        {
+          "label": "NAUR Kefkabin - Strat: Static Forsaken Null (Raidplan)",
+          "url": "https://raidplan.io/plan/3wODYtApXBtYAdu0"
+        }
+      ],
+      "rules": []
+    },
     "UmadP5CelestriadScenario": {
       "plans": [
         {
@@ -435,6 +453,36 @@
         {
           "label": "NAUR Kefkabin - Stray Apocalypse (P5 exaflares) dodge mini guide",
           "url": "https://www.youtube.com/watch?v=WFGmri3-5VA"
+        }
+      ],
+      "rules": []
+    },
+    "UmadP5Orchestra2Scenario": {
+      "plans": [
+        {
+          "url": "https://raidplan.io/plan/3wODYtApXBtYAdu0",
+          "credits": "NAUR Kefkabin (Strat: Static Forsaken Null (Raidplan))"
+        }
+      ],
+      "sources": [
+        {
+          "label": "NAUR Kefkabin - Strat: Static Forsaken Null (Raidplan)",
+          "url": "https://raidplan.io/plan/3wODYtApXBtYAdu0"
+        }
+      ],
+      "rules": []
+    },
+    "UmadP5ForsakenScenario": {
+      "plans": [
+        {
+          "url": "https://raidplan.io/plan/3wODYtApXBtYAdu0",
+          "credits": "NAUR Kefkabin (Strat: Static Forsaken Null (Raidplan))"
+        }
+      ],
+      "sources": [
+        {
+          "label": "NAUR Kefkabin - Strat: Static Forsaken Null (Raidplan)",
+          "url": "https://raidplan.io/plan/3wODYtApXBtYAdu0"
         }
       ],
       "rules": []

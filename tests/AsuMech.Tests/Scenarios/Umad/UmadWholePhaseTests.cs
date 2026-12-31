@@ -5,6 +5,8 @@ using AsuMech.Scenarios.Umad.P3BlackHole;
 using AsuMech.Scenarios.Umad.P3LimitCut;
 using AsuMech.Scenarios.Umad.P5Celestriad;
 using AsuMech.Scenarios.Umad.P5Exaflares;
+using AsuMech.Scenarios.Umad.P5Forsaken;
+using AsuMech.Scenarios.Umad.P5Orchestra;
 
 namespace AsuMech.Tests.Scenarios.Umad;
 
@@ -14,6 +16,7 @@ public class UmadWholePhaseTests
     private const uint LightOfJudgmentP2 = 0xBABD, Trine = 0xBADF;
     private const uint Tsunami = 0xBAF5, UmbraSmash = 0xBB00, ThunderIII = 0xBB09, Earthquake = 0xC571;
     private const uint ChaoticFlood = 0xBB4F, Celestriad = 0xBB42, Quake = 0xBB4A, StrayApocalypse = 0xBB3B;
+    private const uint MaddeningOrchestra = 0xBB50, FellForces = 0xC653, StrayEntropy = 0xBB3F, Forsaken = 0xBB35;
 
     // From the last resolve of one part to the next part's first boss cast, as retail spaces them.
     // P3's parts follow each other closer than the ~1 s a part change takes, so they get more slack.
@@ -21,8 +24,11 @@ public class UmadWholePhaseTests
     [TestCase(typeof(UmadP2TrinesScenario), 1, LightOfJudgmentP2, Trine, 8.23f, 1f)]
     [TestCase(typeof(UmadP3LimitCutScenario), 1, Tsunami, UmbraSmash, 9.22f, 1.3f)]
     [TestCase(typeof(UmadP3BlackHoleScenario), 2, ThunderIII, Earthquake, 0.09f, 2f)]
-    [TestCase(typeof(UmadP5CelestriadScenario), 1, ChaoticFlood, Celestriad, 25.84f, 1f)]
-    [TestCase(typeof(UmadP5ExaflaresScenario), 2, Quake, StrayApocalypse, 18.67f, 1f)]
+    [TestCase(typeof(UmadP5Orchestra1Scenario), 1, ChaoticFlood, MaddeningOrchestra, 4.14f, 1f)]
+    [TestCase(typeof(UmadP5CelestriadScenario), 2, FellForces, Celestriad, 1.42f, 1.5f)]
+    [TestCase(typeof(UmadP5ExaflaresScenario), 3, Quake, StrayApocalypse, 18.67f, 1f)]
+    [TestCase(typeof(UmadP5Orchestra2Scenario), 4, StrayEntropy, MaddeningOrchestra, 3.3f, 1f)]
+    [TestCase(typeof(UmadP5ForsakenScenario), 5, FellForces, Forsaken, 1.34f, 1.5f)]
     public void AHandoffWaitsAsLongAsRetail(Type picked, int part, uint lastResolve, uint firstCast, float retail, float tolerance)
     {
         var (run, parts) = WholePhase(picked);
@@ -50,8 +56,8 @@ public class UmadWholePhaseTests
     }
 
     [TestCase(typeof(UmadP2TrinesScenario), 1)]
-    [TestCase(typeof(UmadP5CelestriadScenario), 1)]
-    [TestCase(typeof(UmadP5ExaflaresScenario), 2)]
+    [TestCase(typeof(UmadP5CelestriadScenario), 2)]
+    [TestCase(typeof(UmadP5ExaflaresScenario), 3)]
     public void KefkaStandsThroughTheWait(Type picked, int part)
     {
         var (run, parts) = WholePhase(picked);

@@ -1,0 +1,77 @@
+{
+  "scenario": "UmadP5ForsakenScenario",
+  "strat": "EU · LPDU",
+  "sources": [
+    {
+      "label": "WTFDIG (lpdu), MIT",
+      "url": "https://github.com/mczub/wtfdig/blob/main/src/routes/ultimates/umad/data.ts"
+    },
+    {
+      "label": "LPDU - LPDU P5",
+      "url": "https://raidplan.io/plan/oUzw_Lko7EgVVn4a"
+    }
+  ],
+  "steps": [
+    {
+      "key": {
+        "cls": "UmadP5ForsakenAi",
+        "time": 1.5,
+        "line": 38
+      },
+      "title": "Group up south",
+      "cue": "Forsaken cast starts",
+      "rule": "Everyone stands together south of Kefka, so the first puddle lands there. Heal to full before each of the four raidwides.",
+      "tolerance": 1.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UmadP5ForsakenAi",
+        "from": 11.55,
+        "to": 37.28,
+        "line": 49
+      },
+      "title": "Stack at the next corner",
+      "cue": "A stack marker shows on one of you",
+      "rule": "Stop at the next corner clockwise and stay stacked until the marker goes off. The corners in order: southwest, northwest, northeast, then southeast. The pools close behind you and never clear, so never turn back.",
+      "tolerance": 1.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UmadP5ForsakenAi",
+        "from": 19.67,
+        "to": 35.93,
+        "line": 46
+      },
+      "title": "Run round the middle pool",
+      "cue": "The puddle shows under the group",
+      "rule": "Leave as one group, clockwise, and curve round the dark pool in the middle instead of cutting across it. Touch a pool or a puddle and you die a moment later, however far you run.",
+      "tolerance": 1.5,
+      "skip": false
+    }
+  ],
+  "toolbox": {
+    "planId": "oUzw_Lko7EgVVn4a",
+    "roleMap": {
+      "MainTank": "tank1",
+      "OffTank": "tank2",
+      "RegenHealer": "healer1",
+      "ShieldHealer": "healer2",
+      "MeleeDpsA": "dps1",
+      "MeleeDpsB": "dps2",
+      "PhysRangedDps": "dps3",
+      "CasterDps": "dps4"
+    },
+    "steps": {
+      "UmadP5ForsakenAi@1.5": 41,
+      "UmadP5ForsakenAi@11.55-37.28": 42,
+      "UmadP5ForsakenAi@19.67-35.93": 43
+    },
+    "pages": [
+      44,
+      45
+    ]
+  },
+  "draft": true
+}

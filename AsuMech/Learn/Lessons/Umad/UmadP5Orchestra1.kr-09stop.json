@@ -1,0 +1,117 @@
+{
+  "scenario": "UmadP5Orchestra1Scenario",
+  "strat": "KR · 09STOP",
+  "sources": [
+    {
+      "label": "09STOP DMU sheet (Korean)",
+      "url": "https://docs.google.com/spreadsheets/d/1xQ_eriIXK9v-KGp2WZ8uSxQaGv4dYH_E2-YqjiEFIrE"
+    }
+  ],
+  "steps": [
+    {
+      "key": {
+        "cls": "UmadP5OrchestraAi",
+        "time": 1.5,
+        "line": 111
+      },
+      "title": "Spread round Kefka",
+      "cue": "Maddening Orchestra cast starts",
+      "rule": "Everyone has their own spot on a ring about 10m from the middle, far enough apart that no two hits overlap. Both tanks get a Flare and three of the other six a Holy, at random.",
+      "roles": {
+        "MainTank": {
+          "rule": "North, a step to the west of Kefka. Keep Kefka through the hit: whoever holds him then gets the big Flare."
+        },
+        "OffTank": {
+          "rule": "North, a step to the east of Kefka. You get the Holy that needs an invuln."
+        },
+        "RegenHealer": {
+          "rule": "South, a step to the west of Kefka."
+        },
+        "ShieldHealer": {
+          "rule": "South, a step to the east of Kefka."
+        },
+        "MeleeDpsA": {
+          "rule": "West, a step to the south of Kefka."
+        },
+        "MeleeDpsB": {
+          "rule": "East, a step to the south of Kefka."
+        },
+        "PhysRangedDps": {
+          "rule": "West, a step to the north of Kefka."
+        },
+        "CasterDps": {
+          "rule": "East, a step to the north of Kefka."
+        }
+      },
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UmadP5OrchestraAi",
+        "time": 7.01,
+        "line": 113
+      },
+      "title": "Swap in and out for the second Holies",
+      "cue": "The first Flares and Holies land",
+      "rule": "Hit by a Holy: step out, well behind the others. Not hit: walk straight in from your own spot, up to his feet. The second Holies go to the three closest to Kefka, and a second hit kills.",
+      "roles": {
+        "MainTank": {
+          "rule": "Stack on the other tank, north of Kefka: the next Flare needs you both."
+        },
+        "OffTank": {
+          "rule": "Provoke Kefka and stack on the other tank north of him: the next Flare needs you both."
+        }
+      },
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UmadP5OrchestraAi",
+        "time": 10.179999,
+        "line": 115
+      },
+      "title": "Party south, tanks apart",
+      "cue": "The shared Flare and the second Holies land",
+      "rule": "Stack south of Kefka, away from the tanks and from the wall in the north where the big Flare goes off.",
+      "roles": {
+        "MainTank": {
+          "rule": "Run to the north wall with Surprise Flare. It kills anyone near you who is not a tank."
+        },
+        "OffTank": {
+          "rule": "Stay north at Kefka's feet and use your invuln before Surprise Holy runs out."
+        }
+      },
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UmadP5OrchestraAi",
+        "time": 13.849999,
+        "line": 117
+      },
+      "title": "Fell Forces: split by job",
+      "cue": "Flare Diffusion and Chaotic Holy go off",
+      "rule": "Fell Forces hits two times, each on a tank, a healer and a DPS. DPS stack southeast of Kefka and share theirs.",
+      "roles": {
+        "RegenHealer": {
+          "rule": "Southwest of Kefka with the other healer."
+        },
+        "ShieldHealer": {
+          "rule": "Southwest of Kefka with the other healer."
+        },
+        "OffTank": {
+          "rule": "Stay north and take the first two hits on your own while the invuln lasts."
+        },
+        "MainTank": {
+          "rule": "Come back beside Kefka on the northeast side, out of the other tank's hits."
+        }
+      },
+      "tolerance": 1.5,
+      "skip": false
+    }
+  ],
+  "draft": true
+}

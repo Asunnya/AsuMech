@@ -93,6 +93,8 @@ using AsuMech.Scenarios.Umad.P4KefkaSays;
 using AsuMech.Scenarios.Umad.P5Celestriad;
 using AsuMech.Scenarios.Umad.P5Exaflares;
 using AsuMech.Scenarios.Umad.P5Flood;
+using AsuMech.Scenarios.Umad.P5Forsaken;
+using AsuMech.Scenarios.Umad.P5Orchestra;
 using AsuMech.Scenarios.Uwu.P1Garuda;
 using AsuMech.Scenarios.Uwu.P2Ifrit;
 using AsuMech.Scenarios.Uwu.P3Titan;
@@ -181,9 +183,11 @@ public sealed class ScenarioCatalog
         new UmadP3BlackHoleScenario(),
         new UmadP4KefkaSaysScenario(),
         new UmadP5FloodScenario(),
+        new UmadP5Orchestra1Scenario(),
         new UmadP5CelestriadScenario(),
         new UmadP5ExaflaresScenario(),
-        new UmadP5ForsakenNull(),
+        new UmadP5Orchestra2Scenario(),
+        new UmadP5ForsakenScenario(),
         new FruP1FatebreakerScenario(),
         new FruP2UsurperOfFrostScenario(),
         new FruP3OracleOfDarknessScenario(),

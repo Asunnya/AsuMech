@@ -28,7 +28,7 @@ public class UmadKrStratTests
     [Test]
     public void EveryPartListsItLast()
     {
-        Assert.That(UmadScenarios().Count(), Is.EqualTo(11));
+        Assert.That(UmadScenarios().Count(), Is.EqualTo(14));
         foreach (var scenario in UmadScenarios())
         {
             Assert.That(UmadKr.Index(scenario), Is.EqualTo(scenario.AiStrats.Count - 1), scenario.GetType().Name);

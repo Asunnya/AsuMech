@@ -3,6 +3,7 @@ using AsuMech.Scenarios.Umad;
 using AsuMech.Scenarios.Umad.P3BlackHole;
 using AsuMech.Scenarios.Umad.P3LimitCut;
 using AsuMech.Scenarios.Umad.P4KefkaSays;
+using AsuMech.Scenarios.Umad.P5Forsaken;
 using BNpcBaseId = AsuMech.Scenarios.Umad.UmadConstants.BNpcBaseId;
 
 namespace AsuMech.Tests;
@@ -16,7 +17,7 @@ public class UmadKefkaLineTests
     [TestCase(typeof(UmadP3BlackHoleScenario), BNpcBaseId.KefkaP3, 4, 146f)]
     [TestCase(typeof(UmadP3LimitCutScenario), BNpcBaseId.KefkaP3, 4, 53f)]
     [TestCase(typeof(UmadP4KefkaSaysScenario), BNpcBaseId.Kefka, 4, 120.5f)]
-    [TestCase(typeof(UmadP5ForsakenNull), UmadP5ForsakenNull.Constants.BNpcBaseId.Kefka, 5, 52.5f)]
+    [TestCase(typeof(UmadP5ForsakenScenario), BNpcBaseId.KefkaP5, 5, 50.5f)]
     public void EachLineNamesTheKefkaThisRunSpawned(Type scenario, uint kefkaBase, int lines, float until)
     {
         List<Dictionary<string, string>> rows = [];

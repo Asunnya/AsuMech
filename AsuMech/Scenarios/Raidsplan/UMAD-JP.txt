@@ -89,9 +89,9 @@ Yan guide (Japanese)
   - Gazes in a north/south line, supports north.
 
 ------------------------------------------------------------------------
-P5: Kefka (Flood, Celestriad, Exaflares)
+P5: Kefka (Flood, Orchestra, Celestriad, Exaflares, Forsaken)
 ------------------------------------------------------------------------
-@scenarios: UmadP5FloodScenario, UmadP5CelestriadScenario, UmadP5ExaflaresScenario
+@scenarios: UmadP5FloodScenario, UmadP5Orchestra1Scenario, UmadP5CelestriadScenario, UmadP5ExaflaresScenario, UmadP5Orchestra2Scenario, UmadP5ForsakenScenario
 @strat: Yan
 @plans: -
 Yan guide (Japanese)
@@ -99,3 +99,5 @@ Yan guide (Japanese)
   - Flood: stay together and rotate into the ground the waves already crossed.
   - Celestriad: first tower clockwise from your element, then keep going clockwise.
   - Exaflares: a fixed spread spot for everyone, melee on Kefka and the others in a ring around them.
+  - Orchestra: MT takes the first invuln and OT the second; whoever was not hit steps in.
+  - Forsaken: start at 2 and go a quarter clockwise at every stack marker.
