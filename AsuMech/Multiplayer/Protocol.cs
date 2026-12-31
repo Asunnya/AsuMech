@@ -116,6 +116,7 @@ namespace AsuMech.Multiplayer;
 [JsonDerivedType(typeof(DsrP2ThordanAiReplayStateMessage), "dsrP2ThordanAiReplayState")]
 [JsonDerivedType(typeof(DsrP3NidhoggAiReplayStateMessage), "dsrP3NidhoggAiReplayState")]
 [JsonDerivedType(typeof(DsrP4EyesAiReplayStateMessage), "dsrP4EyesAiReplayState")]
+[JsonDerivedType(typeof(DsrP4RewindAiReplayStateMessage), "dsrP4RewindAiReplayState")]
 [JsonDerivedType(typeof(DsrP5WrathAiReplayStateMessage), "dsrP5WrathAiReplayState")]
 [JsonDerivedType(typeof(DsrP5DeathAiReplayStateMessage), "dsrP5DeathAiReplayState")]
 [JsonDerivedType(typeof(DsrP6DoubleDragonsAiReplayStateMessage), "dsrP6DoubleDragonsAiReplayState")]
@@ -497,6 +498,9 @@ public sealed record DsrP3NidhoggAiReplayStateMessage(
 
 // DsrP4EyesAi reads no roll: who holds which tether and who was dived, it reads off the fight.
 public sealed record DsrP4EyesAiReplayStateMessage : MpMessage, IScenarioReplayStateMessage;
+
+// The whole DsrP4RewindState roll; Haurchefant himself is read off the fight.
+public sealed record DsrP4RewindAiReplayStateMessage(PartyRole LimitBreakTank) : MpMessage, IScenarioReplayStateMessage;
 
 // The whole DsrP5WrathState roll.
 public sealed record DsrP5WrathAiReplayStateMessage(

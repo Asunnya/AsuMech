@@ -49,7 +49,7 @@ public class DsrWaymarksTests
         AsuMech.Scenarios.IScenario[] phases =
         [
             new AsuMech.Scenarios.Dsr.P1Knights.DsrP1KnightsScenario(), new AsuMech.Scenarios.Dsr.P2Thordan.DsrP2ThordanScenario(),
-            new DsrP3NidhoggScenario(), new AsuMech.Scenarios.Dsr.P4Eyes.DsrP4EyesScenario(), new AsuMech.Scenarios.Dsr.P5Wrath.DsrP5WrathScenario(),
+            new DsrP3NidhoggScenario(), new AsuMech.Scenarios.Dsr.P4Eyes.DsrP4EyesScenario(), new AsuMech.Scenarios.Dsr.P4Rewind.DsrP4RewindScenario(), new AsuMech.Scenarios.Dsr.P5Wrath.DsrP5WrathScenario(),
             new AsuMech.Scenarios.Dsr.P5Death.DsrP5DeathScenario(), new AsuMech.Scenarios.Dsr.P6DoubleDragons.DsrP6DoubleDragonsScenario(),
             new AsuMech.Scenarios.Dsr.P6DoubleDragons.DsrP6CauterizeScenario(), new AsuMech.Scenarios.Dsr.P7DragonKing.DsrP7DragonKingScenario(),
         ];

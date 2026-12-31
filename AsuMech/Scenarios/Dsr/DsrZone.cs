@@ -13,6 +13,7 @@ public sealed class DsrZone : IZone
     private const ushort ThordanBgm = 921;
     private const ushort NidhoggBgm = 922;
     private const ushort EyesBgm = 923;
+    private const ushort RewindBgm = 924;
     private const ushort DarkThordanBgm = 925;
     private const ushort DoubleDragonsBgm = 926;
     private const ushort DragonKingBgm = 907;
@@ -28,6 +29,8 @@ public sealed class DsrZone : IZone
     public static readonly Phase Nidhogg = new(Instance, "P3", Clouds, NidhoggBgm, envScene: 6);
     // UNVERIFIED: the eyes' weather; P3's is kept.
     public static readonly Phase Eyes = new(Instance, "P4", Clouds, EyesBgm);
+    // UNVERIFIED: the weather; the prison's own scene, P1's, is kept.
+    public static readonly Phase Rewind = new(Instance, "P4", FairSkies, RewindBgm);
     public static readonly Phase DarkThordan = new(Instance, "P5", DarkThordanWeather, DarkThordanBgm, envScene: 5);
     public static readonly Phase DoubleDragons = new(Instance, "P6", Clouds, DoubleDragonsBgm);
     public static readonly Phase DragonKing = new(Instance, "P7", DragonKingWeather, DragonKingBgm);

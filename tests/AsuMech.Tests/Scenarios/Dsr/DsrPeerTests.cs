@@ -5,6 +5,7 @@ using AsuMech.Core.UserActions;
 using AsuMech.Scenarios;
 using AsuMech.Scenarios.Dsr.P1Knights;
 using AsuMech.Scenarios.Dsr.P2Thordan;
+using AsuMech.Scenarios.Dsr.P4Rewind;
 using AsuMech.Scenarios.Dsr.P6DoubleDragons;
 using FFXIVClientStructs.FFXIV.Client.Game;
 using static AsuMech.Core.Game.Party.PartyRole;
@@ -89,6 +90,48 @@ public class DsrPeerTests
         Assert.That(run.InputsLeft, Is.Zero);
         Assert.That(stopped, Is.EqualTo(presses));
     }
+
+    // The peer's limit break saves Haurchefant on the host's copy; without it he is lost.
+    [TestCase(MainTank, true)]
+    [TestCase(OffTank, true)]
+    [TestCase(MainTank, false)]
+    public void APeerTanksLimitBreakSavesHaurchefant(PartyRole tank, bool presses)
+        => Assert.That(HaurchefantLives(tank, presses ? [(11.6, 1, PressLimitBreak)] : []), Is.EqualTo(presses));
+
+    // A peer healer's own heals reach him on the host's copy.
+    [TestCase(true)]
+    [TestCase(false)]
+    public void APeerHealersHealsKeepHaurchefantUp(bool heals)
+    {
+        double[] at = heals ? [23.4, 29.0, 35.2, 40.6] : [];
+        Assert.That(HaurchefantLives(RegenHealer, at.Select(t => (t, 1, (Action<TestClient>)HealHaurchefant))), Is.EqualTo(heals));
+    }
+
+    private static bool HaurchefantLives(PartyRole peer, IEnumerable<(double At, int Client, Action<TestClient> Input)> inputs)
+    {
+        var lives = false;
+        var run = MultiplayerRun.Play(typeof(DsrP4RewindScenario), 0, 1, Host, [new PlayerSeat(peer, BotControlled: false)], immortal: true,
+            inputs: inputs.Append((DsrP4RewindScenario.SpearBreaks + 0.5, 0, host => lives = Haurchefant(host) is { HpFraction: > 0f })));
+        Assert.That(run.Failure, Is.Null);
+        Assert.That(run.InputsLeft, lives ? Is.Zero : Is.LessThanOrEqualTo(1));
+        return lives;
+    }
+
+    private static SimEnemy? Haurchefant(TestClient client)
+        => client.Game.World.Children.OfType<SimEnemy>().SingleOrDefault(e => e.IsActive && e.BNpcBaseId == BNpcBaseId.Haurchefant);
+
+    private static void PressLimitBreak(TestClient client)
+    {
+        var tank = client.Game.World.Party.Player!;
+        var limitBreak = LimitBreakHandler.ActionId(tank.ClassJob, 3);
+        client.Fake.UserActions.Act(new PlayerAction(PlayerActionStep.Resolved, ActionType.Action, limitBreak, tank.GameObjectId));
+        JobActions.ApplyEffects(tank, limitBreak, (ulong)tank.GameObjectId, Random.Shared);
+        LimitBreakHandler.Resolve(client.Game.World.Party, tank, limitBreak);
+    }
+
+    private static void HealHaurchefant(TestClient client)
+        => client.Fake.UserActions.Act(new PlayerAction(PlayerActionStep.Resolved, ActionType.Action, 135,
+            Haurchefant(client)!.GameObjectId));
 
     private static SimEnemy Adelphel(TestClient client) => client.Game.World.Children.OfType<SimEnemy>().Single(e => e.IsActive && e.BNpcBaseId == BNpcBaseId.Adelphel);
 

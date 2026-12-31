@@ -218,6 +218,9 @@ public class DsrConstants
         public const uint BrightwingedFlight = 0x6316;
         public const uint Brightwing = 0x6319;
         public const uint Skyblind = 0x631A;
+        public const uint SpearBroken = 0x6317;
+        public const uint SustainedShockwave = 0x6318;
+        public const uint Pierce = 0x695B;
 
         public const uint ThordanAttack = 0x63BB;
         public const uint ThordanLeap = 0x63C4;
@@ -412,6 +415,13 @@ public class DsrConstants
         public const ushort BrightwingedFortitude = 0xA64;
         public const ushort Skyblind = 0xA65;
         public const ushort PlanarImprisonment = 0xA66;
+        // Heals on its holder land at 80%, or not at all.
+        public const ushort HpRecoveryDownWeak = 0xBA1;
+        public const ushort HpRecoveryDownFull = 0xBA2;
+        // Haurchefant's poses: under the spear, worn down, fallen.
+        public const ushort HoldsTheSpear = 0x891;
+        public const ushort WornDown = 0x808;
+        public const ushort Fallen = 0xA63;
         public const ushort BrightwingedFury = 0xA68;
         public const ushort FireResistanceDownII = 0xB56;
         public const ushort IceResistanceDownII = 0xB57;
@@ -545,6 +555,7 @@ public class DsrConstants
     public class TimelineId
     {
         public const ushort KnightAppear = 0x11D2;
+        public const ushort HaurchefantRunsIn = 0x11D3;
         public const ushort KnightVanish = 0x11DD;
         public const ushort WarpStart = 0x1E39;
         public const ushort WarpEnd = 0x1E43;
