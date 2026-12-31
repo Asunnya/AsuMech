@@ -1,0 +1,80 @@
+{
+  "scenario": "TopP2OpenerScenario",
+  "casts": [
+    {
+      "actionId": 31552,
+      "name": "Firewall",
+      "start": 3.817,
+      "resolve": 6.517,
+      "occurrence": 1
+    },
+    {
+      "actionId": 31553,
+      "name": "Firewall",
+      "start": 3.817,
+      "resolve": 6.517,
+      "occurrence": 2
+    },
+    {
+      "actionId": 32362,
+      "name": "Solar Ray",
+      "start": 9.983,
+      "resolve": 14.683,
+      "occurrence": 1
+    },
+    {
+      "actionId": 32363,
+      "name": "Solar Ray",
+      "start": 9.983,
+      "resolve": 14.683,
+      "occurrence": 2
+    },
+    {
+      "actionId": 31742,
+      "name": "",
+      "start": 19.617,
+      "resolve": 19.617,
+      "occurrence": 1
+    },
+    {
+      "actionId": 31743,
+      "name": "",
+      "start": 19.617,
+      "resolve": 19.617,
+      "occurrence": 2
+    },
+    {
+      "actionId": 31742,
+      "name": "",
+      "start": 22.633,
+      "resolve": 22.633,
+      "occurrence": 3
+    },
+    {
+      "actionId": 31743,
+      "name": "",
+      "start": 22.633,
+      "resolve": 22.633,
+      "occurrence": 4
+    },
+    {
+      "actionId": 31742,
+      "name": "",
+      "start": 25.666,
+      "resolve": 25.666,
+      "occurrence": 5
+    },
+    {
+      "actionId": 31743,
+      "name": "",
+      "start": 25.666,
+      "resolve": 25.666,
+      "occurrence": 6
+    }
+  ],
+  "names": [
+    "Firewall",
+    "Solar Ray",
+    ""
+  ]
+}

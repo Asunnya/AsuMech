@@ -1,0 +1,207 @@
+{
+  "scenario": "TopP2LimitlessSynergyScenario",
+  "casts": [
+    {
+      "actionId": 31743,
+      "name": "",
+      "start": 0.65,
+      "resolve": 0.65,
+      "occurrence": 1
+    },
+    {
+      "actionId": 32369,
+      "name": "Synthetic Shield",
+      "start": 1.733,
+      "resolve": 2.433,
+      "occurrence": 1
+    },
+    {
+      "actionId": 31743,
+      "name": "",
+      "start": 3.683,
+      "resolve": 3.683,
+      "occurrence": 2
+    },
+    {
+      "actionId": 31743,
+      "name": "",
+      "start": 6.7,
+      "resolve": 6.7,
+      "occurrence": 3
+    },
+    {
+      "actionId": 31544,
+      "name": "Limitless Synergy",
+      "start": 8,
+      "resolve": 12.7,
+      "occurrence": 1
+    },
+    {
+      "actionId": 31545,
+      "name": "Limitless Synergy",
+      "start": 8,
+      "resolve": 12.7,
+      "occurrence": 2
+    },
+    {
+      "actionId": 31554,
+      "name": "",
+      "start": 16.15,
+      "resolve": 16.15,
+      "occurrence": 4
+    },
+    {
+      "actionId": 31555,
+      "name": "",
+      "start": 16.15,
+      "resolve": 16.15,
+      "occurrence": 5
+    },
+    {
+      "actionId": 31556,
+      "name": "Optimized Passage of Arms",
+      "start": 18.033,
+      "resolve": 18.033,
+      "occurrence": 1
+    },
+    {
+      "actionId": 31557,
+      "name": "Laser Shower",
+      "start": 18.033,
+      "resolve": 77.733,
+      "occurrence": 1
+    },
+    {
+      "actionId": 31540,
+      "name": "Optimized Bladedance",
+      "start": 18.317,
+      "resolve": 25.917,
+      "occurrence": 1
+    },
+    {
+      "actionId": 31541,
+      "name": "Optimized Bladedance",
+      "start": 18.317,
+      "resolve": 25.917,
+      "occurrence": 2
+    },
+    {
+      "actionId": 32369,
+      "name": "Synthetic Shield",
+      "start": 18.317,
+      "resolve": 19.017,
+      "occurrence": 2
+    },
+    {
+      "actionId": 31539,
+      "name": "Optimized Sagittarius Arrow",
+      "start": 18.417,
+      "resolve": 26.117,
+      "occurrence": 1
+    },
+    {
+      "actionId": 32629,
+      "name": "Optimized Bladedance",
+      "start": 26.45,
+      "resolve": 26.45,
+      "occurrence": 3
+    },
+    {
+      "actionId": 31542,
+      "name": "Optimized Bladedance",
+      "start": 26.45,
+      "resolve": 26.45,
+      "occurrence": 4
+    },
+    {
+      "actionId": 31543,
+      "name": "Optimized Bladedance",
+      "start": 26.45,
+      "resolve": 26.45,
+      "occurrence": 5
+    },
+    {
+      "actionId": 31537,
+      "name": "Optimized Meteor",
+      "start": 32.333,
+      "resolve": 40.033,
+      "occurrence": 1
+    },
+    {
+      "actionId": 31527,
+      "name": "Beyond Defense",
+      "start": 32.466,
+      "resolve": 37.065998,
+      "occurrence": 1
+    },
+    {
+      "actionId": 31506,
+      "name": "",
+      "start": 35.866,
+      "resolve": 35.866,
+      "occurrence": 6
+    },
+    {
+      "actionId": 31528,
+      "name": "Beyond Defense",
+      "start": 37.566,
+      "resolve": 37.566,
+      "occurrence": 2
+    },
+    {
+      "actionId": 31510,
+      "name": "",
+      "start": 37.916,
+      "resolve": 37.916,
+      "occurrence": 7
+    },
+    {
+      "actionId": 31538,
+      "name": "Optimized Meteor",
+      "start": 40.4,
+      "resolve": 40.4,
+      "occurrence": 2
+    },
+    {
+      "actionId": 31529,
+      "name": "Pile Pitch",
+      "start": 40.716,
+      "resolve": 40.716,
+      "occurrence": 1
+    },
+    {
+      "actionId": 31522,
+      "name": "Cosmo Memory",
+      "start": 44.366,
+      "resolve": 49.066,
+      "occurrence": 1
+    },
+    {
+      "actionId": 31523,
+      "name": "Cosmo Memory",
+      "start": 44.366,
+      "resolve": 49.066,
+      "occurrence": 2
+    },
+    {
+      "actionId": 31524,
+      "name": "Cosmo Memory",
+      "start": 49.433,
+      "resolve": 50.633,
+      "occurrence": 3
+    }
+  ],
+  "names": [
+    "",
+    "Synthetic Shield",
+    "Limitless Synergy",
+    "Optimized Passage of Arms",
+    "Laser Shower",
+    "Optimized Bladedance",
+    "Optimized Sagittarius Arrow",
+    "Optimized Meteor",
+    "Beyond Defense",
+    "Pile Pitch",
+    "Cosmo Memory"
+  ]
+}
