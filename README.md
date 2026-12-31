@@ -229,6 +229,10 @@ All using default NA pf strats unless noted otherwise:
       - NA PF
       - LPDU (group 1 swaps north)
       - OCE
+    - P4 Rewind (Planar Prison, tank LB3 and heals to save Haurchefant)
+      - NA PF
+      - LPDU
+      - OCE
     - P5 Wrath of the Heavens (twisters, dragoon tethers, proteans, Eruptions / Liquid Heaven baits, Chain Lightning)
       - NA PF
       - LPDU
