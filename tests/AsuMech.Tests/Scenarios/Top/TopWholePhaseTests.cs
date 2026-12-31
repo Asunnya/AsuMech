@@ -4,6 +4,9 @@ using AsuMech.Core.SimObjects;
 using AsuMech.Scenarios;
 using AsuMech.Scenarios.Top.P1Pantokrator;
 using AsuMech.Scenarios.Top.P1ProgramLoop;
+using AsuMech.Scenarios.Top.P2LimitlessSynergy;
+using AsuMech.Scenarios.Top.P2Opener;
+using AsuMech.Scenarios.Top.P2PartySynergy;
 using AsuMech.Scenarios.Top.P3HelloWorld;
 using AsuMech.Scenarios.Top.P3Intermission;
 using AsuMech.Scenarios.Top.P3Monitors;
@@ -89,6 +92,26 @@ public class TopWholePhaseTests
         Assert.That(run.Passed, run.ToString());
         Assert.That(chain.Starts.Select(s => s.Scenario.GetType()), Is.EqualTo(new[] { typeof(TopP1ProgramLoopScenario), typeof(TopP1PantokratorScenario) }));
         Assert.That(chain.Starts[1].Music, Is.EqualTo(chain.Starts[0].Music + chain.Starts[1].At - chain.Starts[0].At).Within(1f));
+    }
+
+    [TestCase(0, 1)]
+    [TestCase(0, 6)]
+    [TestCase(1, 2)]
+    public void P2PlaysItsThreePartsOnTheFightsBeatAndMusic(int strat, int seed)
+    {
+        var (run, chain) = RunWhole(typeof(TopP2OpenerScenario), strat, seed, null);
+        Assert.That(run.Passed, run.ToString());
+        Assert.That(chain.Starts.Select(s => s.Scenario.GetType()),
+            Is.EqualTo(new[] { typeof(TopP2OpenerScenario), typeof(TopP2PartySynergyScenario), typeof(TopP2LimitlessSynergyScenario) }));
+
+        var firewall = chain.CastStarts[(typeof(TopP2OpenerScenario), ActionId.Firewall)];
+        var partySynergy = chain.CastStarts[(typeof(TopP2PartySynergyScenario), ActionId.PartySynergyM)];
+        var limitless = chain.CastStarts[(typeof(TopP2LimitlessSynergyScenario), ActionId.LimitlessSynergyM)];
+        Assert.That(partySynergy - firewall, Is.EqualTo(24.6f).Within(1f), "Firewall to Party Synergy");
+        Assert.That(limitless - partySynergy, Is.EqualTo(50.0f).Within(1f), "Party Synergy to Limitless Synergy");
+
+        foreach (var (scenario, at, music) in chain.Starts.Skip(1))
+            Assert.That(music, Is.EqualTo(at - chain.Starts[0].At).Within(1f), scenario.Name);
     }
 
     [TestCase(1)]

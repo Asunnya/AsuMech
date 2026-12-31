@@ -1,6 +1,8 @@
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using AsuMech.Core.EnemyActions;
+using AsuMech.Core.SimObjects;
 using static AsuMech.Core.EnemyActions.Distribution;
 using static AsuMech.Core.EnemyActions.EnemyActionEffects;
 using static AsuMech.Core.EnemyActions.Severity;
@@ -347,6 +349,76 @@ public static class TopActions
     {
         Cast = new() { AnimationLock = 3.1f },
         Effects = [Damage(MagicVulns, TankBuster)],
+    };
+
+    // -- P2 opener --
+    // The four farthest east lose Omega-M, the other four Omega-F.
+    public static readonly EnemyAction FirewallM = Firewall(ActionId.Firewall, StatusId.PacketFilterM, hits => hits.Take(4));
+    public static readonly EnemyAction FirewallF = Firewall(ActionId.Firewall_7B41, StatusId.PacketFilterF, hits => hits.Skip(4));
+
+    private static EnemyAction Firewall(uint actionId, ushort filter, Func<IEnumerable<SimCharacter>, IEnumerable<SimCharacter>> half) => new(actionId)
+    {
+        Cast = new() { AnimationLock = 3.1f },
+        Area = new() { AdjustTargets = (_, hits) => half(hits.OrderByDescending(h => h.Position.X)).ToList() },
+        Timing = new() { DamageDelay = 0.76f },
+        Effects = [ApplyStatus(filter, 0f, delayToEffectResult: true)],
+    };
+
+    // The two land together, so a tank holding both bosses takes the second with the first's vuln.
+    public static readonly EnemyAction SolarRayP2M = SolarRayP2(ActionId.SolarRay_7E6A);
+    public static readonly EnemyAction SolarRayP2F = SolarRayP2(ActionId.SolarRay_7E6B);
+
+    private static EnemyAction SolarRayP2(uint actionId) => new(actionId)
+    {
+        Cast = new() { AnimationLock = 3.1f },
+        Timing = new() { DamageDelay = 0.30f },
+        Effects = [Damage(InvulnOutlasts(MagicVulns), TankBuster), ApplyStatus(StatusId.MagicVulnerabilityUp, 4f)],
+    };
+
+    public static readonly EnemyAction AutoAttackP2M = AutoAttackP2(ActionId.Unknown7bfe);
+    public static readonly EnemyAction AutoAttackP2F = AutoAttackP2(ActionId.Unknown7bff);
+
+    private static EnemyAction AutoAttackP2(uint actionId) => new(actionId)
+    {
+        Cast = new() { AnimationLock = 0.1f },
+        Timing = new() { DamageDelay = 0.3f },
+        Effects = [Damage()],
+    };
+
+    // -- Limitless Synergy --
+    public static readonly EnemyAction SagittariusArrow = new(ActionId.SagittariusArrow)
+    {
+        Cast = new() { AnimationLock = 3.1f },
+        Timing = new() { DamageDelay = 0.6f }, // UNVERIFIED
+        Effects = [Damage(Lethal)],
+    };
+
+    // Aimed at the tether's holder; nobody else lives through it, not even the other tank.
+    public static readonly EnemyAction Bladedance = new(ActionId.BladedanceCone)
+    {
+        Cast = new() { AnimationLock = 1.1f },
+        Area = new() { Size = MathF.PI / 4f },
+        Timing = new() { DamageDelay = 0.6f }, // UNVERIFIED
+        Effects =
+        [
+            OnTarget(Damage(TankBuster), ApplyStatus(StatusId.PhysicalVulnerabilityUp, 1.96f)),
+            OnOthers(Damage(Lethal)),
+        ],
+    };
+
+    // Weaker the farther its holder is. All three at once are lived through only on raid mitigation, which bots don't show.
+    public static readonly EnemyAction OptimizedMeteor = new(ActionId.OptimizedMeteorAoe)
+    {
+        Cast = new() { AnimationLock = 1.1f },
+        Timing = new() { DamageDelay = 0.6f }, // UNVERIFIED
+        Effects = [Damage(MagicVulns)],
+    };
+
+    public static readonly EnemyAction CosmoMemoryP2 = new(ActionId.CosmoMemoryAoe)
+    {
+        Cast = new() { AnimationLock = 1.1f },
+        Timing = new() { DamageDelay = 0.6f }, // UNVERIFIED
+        Effects = [Damage(MagicVulns)],
     };
 
     // -- Optical Unit --

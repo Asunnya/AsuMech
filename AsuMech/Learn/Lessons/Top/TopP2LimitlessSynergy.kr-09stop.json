@@ -1,0 +1,126 @@
+{
+  "scenario": "TopP2LimitlessSynergyScenario",
+  "strat": "KR · 09STOP",
+  "sources": [
+    {
+      "label": "Korean TOP strategy sheet",
+      "url": "https://docs.google.com/spreadsheets/d/1lzaCorDOUwYglSXbMnEtoOcbRQdiIpVijhMh12r8N-Q"
+    }
+  ],
+  "steps": [
+    {
+      "key": {
+        "cls": "TopP2LimitlessSynergyAi",
+        "time": 0.5,
+        "line": 38
+      },
+      "title": "Stack south, tanks on the flanks",
+      "cue": "Both Omegas are in the middle, Limitless Synergy is coming",
+      "rule": "Everyone waits together south of the middle, in front of C. The arrow clone aims at a random player's spot, so standing together keeps its line easy to read.",
+      "tolerance": 2,
+      "skip": false,
+      "roles": {
+        "MainTank": {
+          "rule": "West edge of the stack, ready to run for a tether."
+        },
+        "OffTank": {
+          "rule": "East edge of the stack, ready to run for a tether."
+        }
+      }
+    },
+    {
+      "key": {
+        "cls": "TopP2LimitlessSynergyAi",
+        "from": 18.6,
+        "to": 19.5,
+        "line": 40
+      },
+      "title": "Tanks take the sword tethers",
+      "cue": "A tether runs from each of the two sword clones to a player",
+      "rule": "Only tanks live through a sword clone's cone. Leave the line between the clone and the tank clear so the tether can be taken.",
+      "tolerance": 2,
+      "skip": false,
+      "roles": {
+        "MainTank": {
+          "rule": "Step into the tether of the sword clone on the west half, between the clone and whoever holds it."
+        },
+        "OffTank": {
+          "rule": "Step into the tether of the sword clone on the east half, between the clone and whoever holds it."
+        }
+      }
+    },
+    {
+      "key": {
+        "cls": "TopP2LimitlessSynergyAi",
+        "time": 18.7,
+        "line": 41
+      },
+      "title": "Tanks pull the cones to the edge",
+      "cue": "You hold the tether",
+      "rule": "The tanks run along the edge, clockwise from their clones.",
+      "tolerance": 2,
+      "skip": false,
+      "roles": {
+        "MainTank": {
+          "rule": "Run to the edge a short way clockwise of your clone, and further or nearer if the arrow's line crosses that spot. The cone must point along the edge, away from the party."
+        },
+        "OffTank": {
+          "rule": "Run to the edge a short way clockwise of your clone, and further or nearer if the arrow's line crosses that spot. The cone must point along the edge, away from the party."
+        }
+      }
+    },
+    {
+      "key": {
+        "cls": "TopP2LimitlessSynergyAi",
+        "time": 20.5,
+        "line": 42
+      },
+      "title": "Off the arrow, between the cones",
+      "cue": "The arrow clone draws its bow and stops turning",
+      "rule": "Step just off the arrow's line, about 6m from its middle, and stay near the centre: the two cones leave a lane there. When the arrow flies straight down that lane there is only a narrow strip on each side of it.",
+      "tolerance": 1.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TopP2LimitlessSynergyAi",
+        "time": 26.9,
+        "line": 43
+      },
+      "title": "Meteors in the middle, tanks to the shield",
+      "cue": "Bladedance and the arrow have hit; three players get a meteor marker",
+      "rule": "The six of you stack in the centre with all three meteors and use party mitigation. Stay clear of both tanks: Beyond Defense kills anyone within 5m of its target.",
+      "tolerance": 2,
+      "skip": false,
+      "roles": {
+        "MainTank": {
+          "rule": "Stand 7.5m from the centre toward the shield clone, anticlockwise of the line to it, so you are one of the two nearest."
+        },
+        "OffTank": {
+          "rule": "Stand 7.5m from the centre toward the shield clone, clockwise of the line to it, so you are one of the two nearest."
+        }
+      }
+    },
+    {
+      "key": {
+        "cls": "TopP2LimitlessSynergyAi",
+        "time": 38.1,
+        "line": 44
+      },
+      "title": "Hit tank leaves, everyone else stacks",
+      "cue": "Beyond Defense hits one tank and the shield clone lands beside them",
+      "rule": "Stay stacked in the centre for the meteors and Pile Pitch, then heal up for Cosmo Memory.",
+      "tolerance": 2,
+      "skip": false,
+      "roles": {
+        "MainTank": {
+          "rule": "If you were hit, run round to the far side, away from the stack: a second hit kills you. If not, join the stack in the centre."
+        },
+        "OffTank": {
+          "rule": "If you were hit, run round to the far side, away from the stack: a second hit kills you. If not, join the stack in the centre."
+        }
+      }
+    }
+  ],
+  "draft": true
+}

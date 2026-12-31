@@ -86,3 +86,11 @@ TopP6AlphaOmegaScenario/Run: ****mi*	afk PhysRangedDps	nothing to dodge or press
 TopP6AlphaOmegaScenario/Run: ****mi*	afk CasterDps	nothing to dodge or press; the enrage's LB3 is a melee's
 TopP6AlphaOmegaScenario/Run: ****mi*	afk MeleeDpsA	the enrage is a damage check, which the fight does not model; this LB3 left out does not wipe a party by itself
 TopP6AlphaOmegaScenario/Run: ****mi*	afk MeleeDpsB	the enrage is a damage check, which the fight does not model; this LB3 left out does not wipe a party by itself
+TopP2OpenerScenario	afk MainTank	nothing chases an idle player: Firewall always splits the party in two, and only both bosses on one tank or a step beside a buster kills
+TopP2OpenerScenario	afk OffTank	nothing chases an idle player: Firewall always splits the party in two, and only both bosses on one tank or a step beside a buster kills
+TopP2OpenerScenario	afk RegenHealer	nothing chases an idle player: Firewall always splits the party in two, and only both bosses on one tank or a step beside a buster kills
+TopP2OpenerScenario	afk ShieldHealer	nothing chases an idle player: Firewall always splits the party in two, and only both bosses on one tank or a step beside a buster kills
+TopP2OpenerScenario	afk MeleeDpsA	nothing chases an idle player: Firewall always splits the party in two, and only both bosses on one tank or a step beside a buster kills
+TopP2OpenerScenario	afk MeleeDpsB	nothing chases an idle player: Firewall always splits the party in two, and only both bosses on one tank or a step beside a buster kills
+TopP2OpenerScenario	afk PhysRangedDps	nothing chases an idle player: Firewall always splits the party in two, and only both bosses on one tank or a step beside a buster kills
+TopP2OpenerScenario	afk CasterDps	nothing chases an idle player: Firewall always splits the party in two, and only both bosses on one tank or a step beside a buster kills

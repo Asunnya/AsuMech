@@ -2,6 +2,7 @@ using AsuMech.Core.Game.Party;
 using AsuMech.Core.SimObjects;
 using AsuMech.Scenarios.Top.P1Pantokrator;
 using AsuMech.Scenarios.Top.P1ProgramLoop;
+using AsuMech.Scenarios.Top.P2LimitlessSynergy;
 using AsuMech.Scenarios.Top.P3HelloWorld;
 using AsuMech.Scenarios.Top.P3Intermission;
 using AsuMech.Scenarios.Top.P3Monitors;
@@ -28,6 +29,9 @@ public class TopReplayStateTests
             var pantokrator = TopP1PantokratorState.FromNetworkReplay(Party, Roles, 5, false);
             Assert.That(pantokrator?.NumberOf(Roles[7]), Is.EqualTo(4));
             Assert.That(pantokrator?.FlameThrowerBearing(1), Is.EqualTo(120f));
+            var limitless = TopP2LimitlessSynergyState.FromNetworkReplay(BladeCorner.SW, 12, 5);
+            Assert.That(limitless?.Blades, Is.EqualTo(BladeCorner.SW));
+            Assert.That(limitless?.ShieldClock, Is.EqualTo(5));
             Assert.That(TopP3IntermissionState.FromNetworkReplay(Roles, false, 7)?.SetSpots(0), Is.EqualTo(new[] { 1, 3, 5 }));
             var helloWorld = TopP3HelloWorldState.FromNetworkReplay(Party, Roles, true, [true, false, true, false], [0, 1, 2, 3], 7);
             Assert.That(helloWorld?.DefamationColor, Is.EqualTo(RotColor.Red));
@@ -56,6 +60,9 @@ public class TopReplayStateTests
             Assert.That(TopP1ProgramLoopState.FromNetworkReplay(Party, Roles, [0, 1, 2, 3, 0, 2, 1, 3], [1, -1, 1, -1], [Roles[0], Roles[0]]), Is.Null, "one seat holding both tethers");
             Assert.That(TopP1PantokratorState.FromNetworkReplay(Party, Roles, 6, true), Is.Null, "a seventh Flame Thrower axis");
             Assert.That(TopP1PantokratorState.FromNetworkReplay(Party, Roles, -1, true), Is.Null);
+            Assert.That(TopP2LimitlessSynergyState.FromNetworkReplay((BladeCorner)4, 12, 5), Is.Null, "a fifth corner");
+            Assert.That(TopP2LimitlessSynergyState.FromNetworkReplay(BladeCorner.NE, 0, 5), Is.Null, "no such clock");
+            Assert.That(TopP2LimitlessSynergyState.FromNetworkReplay(BladeCorner.NE, 12, 6), Is.Null, "a shield clone opposite the arrow clone");
             Assert.That(TopP3HelloWorldState.FromNetworkReplay(Party, Roles, true, new bool[4], [0, 1, 2, 4], 0), Is.Null, "a fifth tower");
             Assert.That(TopP3HelloWorldState.FromNetworkReplay(Party, Roles, true, null, new int[4], 0), Is.Null);
             Assert.That(TopP4BlueScreenState.FromNetworkReplay([Roles[0], Roles[0], .. Roles[1..5]]), Is.Null, "one seat with both stacks");
