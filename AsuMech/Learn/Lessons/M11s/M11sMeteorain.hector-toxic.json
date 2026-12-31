@@ -20,7 +20,7 @@
       "key": {
         "cls": "M11sMeteorainAi",
         "time": 0.5,
-        "line": 47
+        "line": 48
       },
       "title": "First line stack at north-west",
       "cue": "Meteorain",
@@ -46,7 +46,7 @@
       "key": {
         "cls": "M11sMeteorainAi",
         "time": 12.5,
-        "line": 48
+        "line": 49
       },
       "title": "Melee bait the first meteors",
       "cue": "Meteor markers on both melee",
@@ -66,7 +66,7 @@
       "key": {
         "cls": "M11sMeteorainAi",
         "time": 19.31,
-        "line": 60
+        "line": 61
       },
       "title": "Tanks take the first tethers",
       "cue": "The first line stack hits",
@@ -86,7 +86,7 @@
       "key": {
         "cls": "M11sMeteorainAi",
         "time": 19.31,
-        "line": 54
+        "line": 55
       },
       "title": "After Fearsome Fireball hits you",
       "tolerance": 2,
@@ -96,7 +96,7 @@
       "key": {
         "cls": "M11sMeteorainAi",
         "time": 20.51,
-        "line": 61
+        "line": 62
       },
       "title": "Stack behind the north-east meteor",
       "cue": "The first meteors land",
@@ -108,7 +108,7 @@
       "key": {
         "cls": "M11sMeteorainAi",
         "time": 22.52,
-        "line": 66
+        "line": 67
       },
       "title": "Healers bait the second meteors",
       "cue": "Meteor markers on both healers",
@@ -129,7 +129,7 @@
         "cls": "M11sMeteorainAi",
         "from": 22.76,
         "to": 42.79,
-        "line": 99
+        "line": 101
       },
       "title": "Tanks take the tethers",
       "cue": "Two shades tether two meteors",
@@ -149,7 +149,7 @@
       "key": {
         "cls": "M11sMeteorainAi",
         "time": 28.53,
-        "line": 79
+        "line": 80
       },
       "title": "Tanks change tethers",
       "cue": "Foregone Fatality hits the tanks",
@@ -169,7 +169,7 @@
       "key": {
         "cls": "M11sMeteorainAi",
         "time": 29.24,
-        "line": 72
+        "line": 73
       },
       "title": "Melee behind the north-west meteor",
       "cue": "The second line stack hits",
@@ -189,7 +189,7 @@
       "key": {
         "cls": "M11sMeteorainAi",
         "time": 30.53,
-        "line": 80
+        "line": 81
       },
       "title": "Healers join the north-west stack",
       "cue": "The second meteors land",
@@ -200,12 +200,12 @@
     {
       "key": {
         "cls": "M11sMeteorainAi",
-        "time": 32.530003,
-        "line": 85
+        "time": 33.09,
+        "line": 86
       },
       "title": "Ranged bait the last meteors",
-      "cue": "Meteor markers on both ranged",
-      "rule": "Healers and melee hold the stack behind the north-west meteor.",
+      "cue": "The north-east meteor explodes",
+      "rule": "The ranged have the markers, and stay by the boss until the explosion is over. Healers and melee hold the stack behind the north-west meteor.",
       "roles": {
         "PhysRangedDps": {
           "rule": "Drop your meteor in the south-west corner, in line behind the other two."
@@ -221,7 +221,7 @@
       "key": {
         "cls": "M11sMeteorainAi",
         "time": 38.550003,
-        "line": 94
+        "line": 95
       },
       "title": "Tanks change tethers",
       "cue": "Foregone Fatality hits the tanks",
@@ -241,7 +241,7 @@
       "key": {
         "cls": "M11sMeteorainAi",
         "time": 39.21,
-        "line": 91
+        "line": 92
       },
       "title": "Leave the north-west meteor",
       "cue": "The third line stack hits",
@@ -253,11 +253,23 @@
       "key": {
         "cls": "M11sMeteorainAi",
         "time": 40.540005,
-        "line": 95
+        "line": 96
       },
       "title": "Last stack behind the north-east meteor",
       "cue": "The last meteors land",
-      "rule": "All healers and DPS stack behind the north-east meteor. The fourth line stack destroys it.",
+      "rule": "Healers, melee and the caster stack behind the north-east meteor. The fourth line stack destroys it. The physical ranged waits in the south-west corner: the north-west meteor is still exploding on the way.",
+      "tolerance": 1.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "M11sMeteorainAi",
+        "time": 43.06,
+        "line": 97
+      },
+      "title": "Physical ranged joins the last stack",
+      "cue": "The north-west meteor explodes",
+      "rule": "With the explosion over, the physical ranged crosses to the stack behind the north-east meteor before the fourth line.",
       "tolerance": 1.5,
       "skip": false
     },
@@ -265,7 +277,7 @@
       "key": {
         "cls": "M11sMeteorainAi",
         "time": 49.18,
-        "line": 101
+        "line": 103
       },
       "title": "Hide behind the south-west meteors",
       "cue": "The fourth line stack hits",
@@ -294,8 +306,9 @@
       "M11sMeteorainAi@22.52": 11,
       "M11sMeteorainAi@29.24": 12,
       "M11sMeteorainAi@30.53": 12,
-      "M11sMeteorainAi@32.53": 12,
+      "M11sMeteorainAi@33.09": 12,
       "M11sMeteorainAi@40.54": 13,
+      "M11sMeteorainAi@43.06": 13,
       "M11sMeteorainAi@49.18": 13
     },
     "exampleSeed": 2,
