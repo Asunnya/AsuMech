@@ -15,6 +15,7 @@ using AsuMech.Scenarios.M12s.IdyllicDream;
 using AsuMech.Scenarios.Tea.P3AlexanderPrime;
 using AsuMech.Scenarios.Tea.P4PerfectAlexander;
 using AsuMech.Scenarios.Top;
+using AsuMech.Scenarios.Top.P2LimitlessSynergy;
 using AsuMech.Scenarios.Ucob.P2Nael;
 using AsuMech.Scenarios.Ucob.P3Heavensfall;
 using AsuMech.Scenarios.Umad.P1TeleTrouncing;
@@ -61,6 +62,8 @@ namespace AsuMech.Multiplayer;
 [JsonDerivedType(typeof(P4AiReplayStateMessage), "p4AiReplayState")]
 [JsonDerivedType(typeof(P5AiReplayStateMessage), "p5AiReplayState")]
 [JsonDerivedType(typeof(TopP6WaveCannon2AiReplayStateMessage), "topP6Wc2AiReplayState")]
+[JsonDerivedType(typeof(TopP2OpenerAiReplayStateMessage), "topP2OpenerAiReplayState")]
+[JsonDerivedType(typeof(TopP2LimitlessSynergyAiReplayStateMessage), "topP2LimitlessSynergyAiReplayState")]
 [JsonDerivedType(typeof(TopP2PartySynergyAiReplayStateMessage), "topP2PsAiReplayState")]
 [JsonDerivedType(typeof(TopP5SigmaAiReplayStateMessage), "topP5SigmaAiReplayState")]
 [JsonDerivedType(typeof(TopP1ProgramLoopAiReplayStateMessage), "topP1ProgramLoopAiReplayState")]
@@ -122,6 +125,7 @@ namespace AsuMech.Multiplayer;
 [JsonDerivedType(typeof(DsrP7DragonKingAiReplayStateMessage), "dsrP7DragonKingAiReplayState")]
 [JsonDerivedType(typeof(DsrP7DragonKingFacingUpdateMessage), "dsrP7DragonKingFacingUpdate")]
 [JsonDerivedType(typeof(TopP5DeltaBeyondDefenseUpdateMessage), "topP5DeltaBeyondDefenseUpdate")]
+[JsonDerivedType(typeof(TopP2LimitlessSynergyBeyondDefenseUpdateMessage), "topP2LimitlessSynergyBeyondDefenseUpdate")]
 [JsonDerivedType(typeof(TopP4BlueScreenStacksUpdateMessage), "topP4BlueScreenStacksUpdate")]
 [JsonDerivedType(typeof(TopP5OmegaHelloWorld2UpdateMessage), "topP5OmegaHelloWorld2Update")]
 [JsonDerivedType(typeof(FruP4CrystallizeTimeDragonPuddlesUpdateMessage), "fruP4CrystallizeTimeDragonPuddlesUpdate")]
@@ -523,6 +527,15 @@ public sealed record DsrP7DragonKingFacingUpdateMessage(float Facing) : MpMessag
 
 // InFirst is TopP6WaveCannon2Ai's entire read set.
 public sealed record TopP6WaveCannon2AiReplayStateMessage(bool InFirst) : MpMessage, IScenarioReplayStateMessage;
+
+// The opener rolls nothing: only starts the peer's bot.
+public sealed record TopP2OpenerAiReplayStateMessage : MpMessage, IScenarioReplayStateMessage;
+
+// What TopP2LimitlessSynergyAi reads; Beyond Defense's target is picked as it lands and follows in
+// TopP2LimitlessSynergyBeyondDefenseUpdateMessage.
+public sealed record TopP2LimitlessSynergyAiReplayStateMessage(BladeCorner Blades, int ArrowClock, int ShieldClock) : MpMessage, IScenarioReplayStateMessage;
+
+public sealed record TopP2LimitlessSynergyBeyondDefenseUpdateMessage(PartyRole BeyondDefenseTarget) : MpMessage, IScenarioMidRunUpdateMessage;
 
 // The whole state surface. GlitchType holds a Predicate (not JSON-friendly); it and
 // OmegaAttack travel as a bool naming the static instance.

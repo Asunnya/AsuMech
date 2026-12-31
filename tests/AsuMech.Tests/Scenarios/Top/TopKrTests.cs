@@ -4,6 +4,8 @@ using AsuMech.Scenarios;
 using AsuMech.Scenarios.Top;
 using AsuMech.Scenarios.Top.P1Pantokrator;
 using AsuMech.Scenarios.Top.P1ProgramLoop;
+using AsuMech.Scenarios.Top.P2LimitlessSynergy;
+using AsuMech.Scenarios.Top.P2Opener;
 using AsuMech.Scenarios.Top.P2PartySynergy;
 using AsuMech.Scenarios.Top.P3HelloWorld;
 using AsuMech.Scenarios.Top.P3Intermission;
@@ -25,7 +27,8 @@ public class TopKrTests
 
     private static readonly IScenario[] Scenarios =
     [
-        new TopP1ProgramLoopScenario(), new TopP1PantokratorScenario(), new TopP2PartySynergyScenario(),
+        new TopP1ProgramLoopScenario(), new TopP1PantokratorScenario(), new TopP2OpenerScenario(),
+        new TopP2PartySynergyScenario(), new TopP2LimitlessSynergyScenario(),
         new TopP3IntermissionScenario(), new TopP3HelloWorldScenario(), new TopP3MonitorsScenario(),
         new TopP4BlueScreenScenario(), new TopP5DeltaScenario(), new TopP5SigmaScenario(),
         new TopP5OmegaScenario(), new TopP6AlphaOmegaScenario(), new TopP6WaveCannon2Scenario(),

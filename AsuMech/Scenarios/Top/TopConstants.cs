@@ -266,6 +266,22 @@ public static class TopConstants
         // -- P2 Party Synergy --
         public const uint Firewall = 31552;
         public const uint Firewall_7B41 = 31553;
+        public const uint LimitlessSynergyM = 31544;
+        public const uint LimitlessSynergyF = 31545;
+        public const uint SyntheticShield = 32369;
+        public const uint PassageOfArms = 31556;
+        public const uint SagittariusArrow = 31539;
+        public const uint BladedanceM = 31540;
+        public const uint BladedanceF = 31541;
+        public const uint BladedanceSwingM = 31542;
+        public const uint BladedanceSwingF = 31543;
+        public const uint BladedanceCone = 32629;
+        public const uint OptimizedMeteor = 31537;
+        public const uint OptimizedMeteorAoe = 31538;
+        public const uint CosmoMemoryM = 31522;
+        public const uint CosmoMemoryF = 31523;
+        public const uint CosmoMemoryAoe = 31524;
+        public const uint DieM = 31506;                             // 0x7B12
         public const uint PartySynergyM = 31550;
         public const uint PartySynergyF = 31551;
         public const uint Spotlight = 31536;
@@ -386,8 +402,12 @@ public static class TopConstants
         public const ushort DeltaPrepRemoteTether = 3504;           // 'remote code smell'
         public const ushort DeltaLocalTether = 1672;                // 'local regression'
         public const ushort DeltaRemoteTether = 1673;               // 'remote regression'
-        public const ushort PacketFilterM = 3499;
-        public const ushort PacketFilterF = 3500;
+        public const ushort PacketFilterM = 3499;                   // no damage to Omega-M
+        public const ushort PacketFilterF = 3500;                   // no damage to Omega-F
+        public const ushort Prey = 562;
+        public const ushort Invincibility = 671;
+        public const ushort PhysicalVulnerabilityUp = 2940;
+        public const ushort OmegaBodyForm = 2397;                   // unnamed; its param picks the look
         public const ushort ThirdInLine = 3006;
         public const ushort FourthInLine = 3451;
         public static readonly IReadOnlyList<ushort> GuidedMissileKyriosIncoming = [3424, 3495, 3496, 3497];
@@ -429,6 +449,7 @@ public static class TopConstants
         public const ushort AutoTarget = 17;
         public const ushort Glitch = 222;
         public const ushort PassableTether = 89;
+        public const ushort Bladedance = 84;
     }
 
     public static class TimelineId
