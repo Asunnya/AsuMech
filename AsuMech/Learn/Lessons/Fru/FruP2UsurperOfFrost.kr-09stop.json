@@ -43,7 +43,7 @@
       "skip": false,
       "title": "Take your colour bait spot",
       "cue": "Axe or Scythe Kick cast, Frigid Stone markers on four players",
-      "rule": "Your spot is your spread spot: MT north, R2 north-east, OT east, M2 south-east, H2 south, M1 south-west, H1 west, R1 north-west. Marked players go on the other kind of spot than the first ice circles (circles on cardinals: marked on intercards), unmarked on the same kind. If your spot is the wrong kind, swap with your colour partner: supports one spot counter-clockwise, DPS one spot clockwise. Axe Kick: get out past it, marked at the wall, unmarked just inside them. Scythe Kick: stay in, unmarked hugging the centre to bait the cones, marked 3m out.",
+      "rule": "Your spot is your spread spot: MT north, R2 north-east, H2 east, M2 south-east, OT south, M1 south-west, H1 west, R1 north-west. Marked players go on the other kind of spot than the first ice circles (circles on cardinals: marked on intercards), unmarked on the same kind. If your spot is the wrong kind, swap with your colour partner: supports one spot counter-clockwise, DPS one spot clockwise. Axe Kick: get out past it, marked at the wall, unmarked just inside them. Scythe Kick: stay in, unmarked hugging the centre to bait the cones, marked 3m out.",
       "tolerance": 2.5
     },
     {

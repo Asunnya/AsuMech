@@ -241,7 +241,7 @@
       "skip": false,
       "title": "Stack behind the tank for the LB3",
       "cue": "Pandora's Box cast starts",
-      "rule": "A tank LB3 check: the hit kills anyone the LB3 doesn't cover. Everyone stacks just south of Pandora right behind the MT, and the tank on LB3 presses it about halfway through the cast so it's still up when the cast ends.",
+      "rule": "A tank LB3 check: the hit kills anyone the LB3 doesn't cover. Everyone stacks just south of Pandora right behind the MT, and the tank on LB3 presses it about a third of the way into the cast so it's still up when the cast ends.",
       "tolerance": 2.0,
       "roles": {
         "MainTank": {
