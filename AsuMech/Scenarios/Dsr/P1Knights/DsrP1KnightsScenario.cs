@@ -46,11 +46,6 @@ public sealed class DsrP1KnightsScenario : IMultiplayerReplayable
     private const float HolyChainDamage = 0.8f;
     private const float DamageDownSeconds = 180f;
     private const float ShockwaveDamage = 0.05f;
-    private const float BrightwingDamage = 0.5f;
-    private const float BrightwingHalfAngle = MathF.PI / 12f;
-    private const float LightResistanceDownSeconds = 17.96f;
-    private const float SkyblindSeconds = 5f;
-    private const float SkyblindRadius = 3f;
     private const float ExecutionRadius = 5f;
     private const float ShiningBladeHalfWidth = 3f;
     private const float ShiningBladeLandDelay = 0.35f;
@@ -71,7 +66,6 @@ public sealed class DsrP1KnightsScenario : IMultiplayerReplayable
     private const float PortalPairRange = 8f;
     private const float PortalBrightsphereRange = 7f;
     private const float ChainBreakDistance = 30f;
-    private const float PrisonRadius = 9f;
 
     private const uint KnightMaxHp = 3337516;
     private const uint CharibertMaxHp = 2333424;
@@ -93,7 +87,7 @@ public sealed class DsrP1KnightsScenario : IMultiplayerReplayable
     private SimEnemy? haurchefant;
     private SimEnemy? spear;
     private SimEnemy? thordan;
-    private SimEventObject? prisonCircle;
+    private PlanarPrison prison = null!;
     private readonly List<SimEnemy> helpers = [];
     private readonly List<SimEnemy?> slashCasters = [];
     private readonly Queue<SimEnemy> flameCarriers = [];
@@ -102,7 +96,6 @@ public sealed class DsrP1KnightsScenario : IMultiplayerReplayable
     private readonly HashSet<SimCharacter> chainBurned = [];
     private bool portalsOpen;
     private bool shieldBashLocked;
-    private bool prisonActive;
     private int hallowingCast;
     private bool hallowingInterrupted;
     private bool hallowingCasting;
@@ -122,7 +115,7 @@ public sealed class DsrP1KnightsScenario : IMultiplayerReplayable
         portalsOpen = false;
         shieldBashLocked = false;
         shieldBashTank = null;
-        prisonActive = false;
+        prison = new PlanarPrison(world, damage);
         hallowingCast = 0;
         hallowingInterrupted = false;
         hallowingCasting = false;
@@ -203,13 +196,13 @@ public sealed class DsrP1KnightsScenario : IMultiplayerReplayable
         world.Events.Add(111.00f, () => Yells.ThisEndsHere.By(grinnaux));
         world.Events.Add(112.31f, ResolvePlanarPrison);
         world.Events.Add(112.31f, ZephirinThrowsSpear);
-        world.Events.Add(112.62f, SpawnPrisonCircle);
-        world.Events.Add(112.71f, ImprisonParty);
+        world.Events.Add(112.62f, prison.SpawnCircle);
+        world.Events.Add(112.71f, () => prison.Imprison(grinnaux));
         world.Events.Add(112.84f, () => charibert?.NativeCast(ActionId.PureOfHeart, ActionType.Action, 0f, 35.2f, false, targetId: charibert.GameObjectId));
         world.Events.Add(113.11f, EmpowerCharibert);
-        world.Events.Add(114.26f, () => prisonActive = true);
+        world.Events.Add(114.26f, prison.Lock);
         world.Events.Add(115.25f, () => Yells.FinalCurtain.By(charibert));
-        world.Events.Add(115.28f, () => prisonCircle?.SetState(1));
+        world.Events.Add(115.28f, () => prison.SetCircleState(1));
         world.Events.Add(121.39f, HaurchefantArrives);
         world.Events.Add(122.28f, () => PlayEffect(zephirin, ActionId.SpearOfTheFury, 1.1f, target: haurchefant?.GameObjectId));
         world.Events.Add(122.29f, () => Yells.Fall.By(zephirin));
@@ -217,12 +210,12 @@ public sealed class DsrP1KnightsScenario : IMultiplayerReplayable
         for (var pulse = 0; pulse < 7; pulse++)
             world.Events.Add(124.11f + pulse * 1.07f, Shockwave);
         foreach (var bait in new[] { 128.16f, 133.20f, 138.23f, 143.27f })
-            world.Events.Add(bait, ResolveBrightwing);
+            world.Events.Add(bait, () => prison.Brightwing(charibert));
         world.Events.Add(136.82f, () => haurchefant?.Despawn());
         world.Events.Add(141.58f, () => world.Map.DirectorUpdate(ArenaDirector.Music, ArenaDirector.ThordanMusic));
-        world.Events.Add(145.32f, ReleasePrison);
-        world.Events.Add(147.64f, () => prisonCircle?.SetState(0));
-        world.Events.Add(148.14f, () => prisonCircle?.Despawn());
+        world.Events.Add(145.32f, prison.Release);
+        world.Events.Add(147.64f, () => prison.SetCircleState(0));
+        world.Events.Add(148.14f, prison.DespawnCircle);
         world.Events.Add(148.31f, () => Raidwide(charibert, ActionId.PureOfHeart, PureOfHeartDamage));
         world.Events.Add(149.40f, KnightsDepart);
         world.Events.Add(151.38f, ThordanArrives);
@@ -241,7 +234,7 @@ public sealed class DsrP1KnightsScenario : IMultiplayerReplayable
         LockShieldBashOnTank();
         if (portalsOpen) TetherToPortals();
         BreakStretchedChains();
-        if (prisonActive) KillPrisonEscapees();
+        prison.Tick();
     }
 
     private SimEnemy? SpawnEnemy(uint baseId, uint nameId, Placement placement, bool targetable, bool visible, EnemyListMode enemyList) =>
@@ -760,44 +753,10 @@ public sealed class DsrP1KnightsScenario : IMultiplayerReplayable
         PlayEffect(adelphel, ActionId.BrightwingedFlight, 1.1f, target: charibert?.GameObjectId);
     }
 
-    private void ImprisonParty()
-    {
-        if (grinnaux == null) return;
-        foreach (var member in AliveMembers().ToList())
-        {
-            world.Tether(grinnaux, member, TetherId.PlanarPrison, 2f);
-            member.AddStatus(StatusId.Stun, 1f);
-            member.AddStatus(StatusId.PlanarImprisonment);
-            if (FlatDistance(member.Position, DsrP1KnightsState.PrisonCentre) > PrisonRadius - 2f)
-                member.CarryTo(DsrP1KnightsState.PrisonCentre + new Vector3(0f, 0f, 1f));
-        }
-    }
-
     private void EmpowerCharibert()
     {
         charibert?.AddStatus(StatusId.BrightwingedFortitude, 33f);
         charibert?.AddStatus(StatusId.BrightwingedFury, 33f);
-    }
-
-    private void KillPrisonEscapees()
-    {
-        foreach (var member in AliveMembers().ToList())
-            if (FlatDistance(member.Position, DsrP1KnightsState.PrisonCentre) > PrisonRadius)
-                member.Die("Left the Planar Prison");
-    }
-
-    private void SpawnPrisonCircle() =>
-        prisonCircle = world.SpawnEventObject(new EventObjectSpawnConfig
-        {
-            EObjId = EObjId.PlanarPrison,
-            Placement = new Placement(DsrP1KnightsState.PrisonCentre, MathF.PI / 2f),
-        });
-
-    private void ReleasePrison()
-    {
-        prisonActive = false;
-        foreach (var member in AliveMembers().ToList())
-            member.RemoveStatus(StatusId.PlanarImprisonment);
     }
 
     private void ZephirinThrowsSpear()
@@ -816,49 +775,6 @@ public sealed class DsrP1KnightsScenario : IMultiplayerReplayable
         PlayEffect(spear, ActionId.Shockwave, 0.6f);
         foreach (var member in AliveMembers().ToList())
             damage.ApplyDamage(member, ShockwaveDamage, ActionId.Shockwave, "Shockwave", false);
-    }
-
-    private void ResolveBrightwing()
-    {
-        if (charibert == null) return;
-        var origin = charibert.Position;
-        var baited = party.Find.ClosestN(origin, 2).ToList();
-        var struck = new HashSet<SimCharacter>();
-        foreach (var bait in baited)
-        {
-            var rotation = RotationTowards(origin, bait.Position);
-            var wing = SpawnHelper(origin, rotation);
-            PlayEffect(wing, ActionId.Brightwing, 1.1f, rotation, bait.GameObjectId);
-            world.Events.Add(2f, () => wing?.Despawn());
-            foreach (var hit in party.Find.InsideActionAoe(ActionId.Brightwing, new Placement(origin, rotation), size: BrightwingHalfAngle))
-            {
-                if (!struck.Add(hit) || hit.HasStatus(StatusId.LightResistanceDown))
-                {
-                    damage.ApplyDamage(hit, 1f, ActionId.Brightwing, "took a second Brightwing", lethal: true);
-                    continue;
-                }
-                damage.ApplyDamage(hit, BrightwingDamage, ActionId.Brightwing, "Brightwing", false);
-                hit.AddStatus(StatusId.LightResistanceDown, LightResistanceDownSeconds);
-                hit.AddStatus(StatusId.Skyblind, SkyblindSeconds);
-            }
-        }
-        foreach (var marked in struck)
-            world.Events.Add(SkyblindSeconds + 0.48f, () => DropSkyblind(marked));
-    }
-
-    private void DropSkyblind(SimCharacter marked)
-    {
-        if (!marked.IsAlive()) return;
-        var at = marked.Position;
-        var caster = SpawnHelper(at);
-        caster?.NativeCast(ActionId.Skyblind, ActionType.Action, 0f, 2.5f, false, position: at);
-        world.Events.Add(2.5f, () =>
-        {
-            PlayEffect(caster, ActionId.Skyblind, 1.1f, at: at);
-            foreach (var hit in party.Find.InsideCircle(at, SkyblindRadius).ToList())
-                damage.ApplyDamage(hit, 1f, ActionId.Skyblind, "stood on a Skyblind puddle", lethal: true);
-            world.Events.Add(EffectCarrierLinger, () => caster?.Despawn());
-        });
     }
 
     private void KnightsDepart()
@@ -885,8 +801,7 @@ public sealed class DsrP1KnightsScenario : IMultiplayerReplayable
         ClosePortals();
         foreach (var chain in burningChains) chain.Despawn();
         burningChains.Clear();
-        prisonActive = false;
-        prisonCircle?.Despawn();
+        prison.Clear();
         foreach (var enemy in new[] { adelphel, grinnaux, charibert, charibertCaster, zephirin, haurchefant, spear, thordan })
             enemy?.Despawn();
         foreach (var helper in helpers) helper.Despawn();

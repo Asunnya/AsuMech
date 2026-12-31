@@ -1,3 +1,4 @@
+using AsuMech.Scenarios.Dsr.P4Rewind;
 using AsuMech.Scenarios.Dsr.P5Death;
 using AsuMech.Scenarios.Dsr.P6DoubleDragons;
 using NUnit.Framework;
@@ -43,6 +44,14 @@ public class DsrWholePhaseTests
         Assert.That(death.Run.Passed, death.Run.ToString());
         var dragons = Execute(typeof(DsrP6CauterizeScenario), seed, strat: DsrKr.Index<DsrP6CauterizeScenario>());
         Assert.That(dragons.Run.Passed, dragons.Run.ToString());
+    }
+
+    [Test]
+    public void TheEyesGoOnIntoSavingHaurchefant([Range(0, 3)] int strat)
+    {
+        var trace = Execute(typeof(DsrP4RewindScenario), 1, strat: strat);
+        Assert.That(trace.Run.Passed, trace.Run.ToString());
+        Assert.That(trace.Parts.Select(p => p.Name), Is.EqualTo(new[] { "The Eyes", "Rewind" }));
     }
 
     [Test]

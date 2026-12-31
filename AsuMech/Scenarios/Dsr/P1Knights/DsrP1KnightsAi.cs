@@ -59,7 +59,7 @@ public sealed class DsrP1KnightsAi(DsrStrat strat = DsrStrat.Naur) : IScenarioAi
 
     private Vector2[] BrightwingBaitSpots => Kr ? KrBrightwingBaitOffsets : BrightwingBaitOffsets;
 
-    private Vector2 SkyblindDrop(int pair) => Kr ? KrSkyblindDropOffsets[pair] : pair % 2 == 0 ? PrisonEastDropOffset : PrisonWestDropOffset;
+    internal Vector2 SkyblindDrop(int pair) => Kr ? KrSkyblindDropOffsets[pair] : pair % 2 == 0 ? PrisonEastDropOffset : PrisonWestDropOffset;
 
     private Vector2 SkyblindPairSpacing => Kr ? new Vector2(0.4f, 0f) : new Vector2(0f, 0.8f);
 
@@ -216,16 +216,16 @@ public sealed class DsrP1KnightsAi(DsrStrat strat = DsrStrat.Naur) : IScenarioAi
 
     private static Vector2 InPrison(Vector2 offset) => Flat(DsrP1KnightsState.PrisonCentre) + offset;
 
-    private Vector2?[] StackInPrison() => Enumerable.Repeat<Vector2?>(InPrison(PrisonStack), 8).ToArray();
+    internal Vector2?[] StackInPrison() => Enumerable.Repeat<Vector2?>(InPrison(PrisonStack), 8).ToArray();
 
-    private Vector2?[] PairReturnsBehindCharibert(PartyRole[] pair)
+    internal Vector2?[] PairReturnsBehindCharibert(PartyRole[] pair)
     {
         var spots = new Vector2?[8];
         foreach (var role in pair) spots[(int)role] = InPrison(PrisonStack);
         return spots;
     }
 
-    private Vector2?[] PairBaitsBrightwing(PartyRole[] pair)
+    internal Vector2?[] PairBaitsBrightwing(PartyRole[] pair)
     {
         var spots = new Vector2?[8];
         spots[(int)pair[0]] = InPrison(BrightwingBaitSpots[0]);
@@ -233,7 +233,7 @@ public sealed class DsrP1KnightsAi(DsrStrat strat = DsrStrat.Naur) : IScenarioAi
         return spots;
     }
 
-    private Vector2?[] PairCarriesSkyblindOut(PartyRole[] pair, Vector2 drop)
+    internal Vector2?[] PairCarriesSkyblindOut(PartyRole[] pair, Vector2 drop)
     {
         var spots = new Vector2?[8];
         spots[(int)pair[0]] = InPrison(drop - SkyblindPairSpacing);

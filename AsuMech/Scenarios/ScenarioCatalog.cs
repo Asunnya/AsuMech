@@ -4,6 +4,7 @@ using AsuMech.Scenarios.Dsr.P1Knights;
 using AsuMech.Scenarios.Dsr.P2Thordan;
 using AsuMech.Scenarios.Dsr.P3Nidhogg;
 using AsuMech.Scenarios.Dsr.P4Eyes;
+using AsuMech.Scenarios.Dsr.P4Rewind;
 using AsuMech.Scenarios.Dsr.P5Wrath;
 using AsuMech.Scenarios.Dsr.P5Death;
 using AsuMech.Scenarios.Dsr.P6DoubleDragons;
@@ -233,6 +234,7 @@ public sealed class ScenarioCatalog
         new DsrP2ThordanScenario(),
         new DsrP3NidhoggScenario(),
         new DsrP4EyesScenario(),
+        new DsrP4RewindScenario(),
         new DsrP5WrathScenario(),
         new DsrP5DeathScenario(),
         new DsrP6DoubleDragonsScenario(),

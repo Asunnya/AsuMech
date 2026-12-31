@@ -13,7 +13,7 @@ internal static unsafe class DsrNpcSpawn
     private const uint NoTarget = 0xE0000000;
     private const uint DirectorEventId = 0x8003759A;
 
-    public static byte[]? Build(uint baseId, uint nameId, uint maxHp)
+    public static byte[]? Build(uint baseId, uint nameId, uint maxHp, bool hostile = true)
     {
         if (Natives.Data.BNpcBase(baseId) is not { } bnpc) return null;
         var bytes = new byte[PacketSize];
@@ -38,7 +38,7 @@ internal static unsafe class DsrNpcSpawn
             c[0x6F] = 1;
             c[0x71] = 2;
             c[0x72] = 5;
-            c[0x75] = 4;
+            c[0x75] = hostile ? (byte)4 : (byte)0;
             c[0x76] = DsrConstants.Level;
             if (bnpc.NpcEquip != 0 && Natives.Data.NpcEquip(bnpc.NpcEquip) is { } equip) WriteGear(c, equip);
         }
