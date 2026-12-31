@@ -139,6 +139,9 @@ internal sealed class SessionStream(Guid self, bool isHost, long epoch, Func<lon
         return peerEpoch == remote.Epoch && peerSent > remote.Received ? AskGap(peer, remote) : null;
     }
 
+    // The answer to a gap the peer is to go on without.
+    public MpMessage Skip(Guid peer) => new StreamLostMessage(peer, Sent + 1);
+
     // The peer left: nothing it hasn't taken is kept for it.
     public void Forget(Guid peer)
     {
