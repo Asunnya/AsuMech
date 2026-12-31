@@ -88,6 +88,7 @@ As this feature is still in beta, some edge cases and less common interactions m
 
 ## Currently implemented 
 All using default NA pf strats unless noted otherwise:
+- KR strats (KR · 09STOP or KR in the strat menu) for every ultimate and AAC Heavyweight (Savage), next to the ones below
 - Dancing Mad (Ultimate)
     - EU · LPDU strats for every phase ([LPDU raidplans](https://raidplan.io/plan/_5FyPYATLhNYkq8S)); P2 Trines, P3 Limit Cut, P4 and P5 run the same way as the default strat
     - JP · Yan strats for every phase ([guide](https://yan-flash.com/ultimate/yosei-ranbu), [in English](https://kitten-erp-guides.moe/ultimates/dmu))
@@ -116,7 +117,8 @@ All using default NA pf strats unless noted otherwise:
     - P5 Flood _by [Evernow](https://github.com/Evernow)_
     - P5 Exaflares _by [Wydox](https://github.com/Wydox)_
     - P5 Celestriad _by [RoarkGit](https://github.com/RoarkGit)_
-    - P5 Forsaken Null _no ai or damage_
+    - P5 Maddening Orchestra _both times it comes_
+    - P5 Forsaken _the four before the enrage_
 - Futures Rewritten (Ultimate) _by [grayparser](https://github.com/grayparser)_
     - EU · LPDU strats for P1 to P5 _by [Venti](https://github.com/taningereksizisler)_
     - P1 Utopian Sky
