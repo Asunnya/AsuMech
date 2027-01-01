@@ -6,7 +6,7 @@
         "Description": "Asunnya's fork of AnoMech: spawns fake party members and bosses client-side so you can practice raid mechanics without a full party. Everything from AnoMech, plus Savage (M9S to M11S), DSR, UCOB and UWU, and a Learn mode that guides you through each strat. Questions, strats and bug reports: https://discord.gg/y6kTkdaXjz",
         "Changelog": "0.6.2.2: Happy New Year! Thank you for practicing with AsuMech, and for every report and recording you sent; may 2027 bring you many clears. What is new: Korean strats for every Ultimate and for AAC Heavyweight (M9S to M12S), with their waymarks and draft lessons: KR · 09STOP in DSR, TOP, FRU, UMAD and the Savage fights, KR in TEA, UWU and UCoB; new parts: DSR P4 Rewind, the prison where a tank limit break and the healers save Haurchefant, TOP P2's Opener and Limitless Synergy, and UMAD P5's Maddening Orchestra, both times it comes, and the four Forsakens before the enrage; FRU's Crystallize Time tells you where to go on the JP strat too; Setup and Scenario settings are tabs in the main window; fixes: a lesson's toolbox drawing turns its pages with the fight in long steps instead of staying on the first one, TOP P1 casts its own Program Loop instead of Sigma's, DSR P3's down arrow clone faces the right way, TEA's Temporal Stasis debuffs come just before the cast, DSR P2's Shield Bash tethers can be taken off a tank until the hit, and a bot tank left without one comes for theirs, M11S's Ecliptic Stampede towers and Atomic Impact pick their targets as in the real fight, two tanks on mitigation can share the first Heartbreak Kick towers, and Meteorain's ranged wait for the meteors to explode, M10S's Cutback Blaze burns the side it is aimed at and leaves only the slice behind Red Hot clear, one tank on an invuln can take M10S's Hot Impact alone, both tanks can share M12S's Double Sobat on mitigation, UCoB's Megaflare stacks in Blackfire and Grand Octet are always a tank, a healer and two DPS, and Heavensfall's Hypernovas can each pick a different player, Surecast and Arm's Length stop the Hallowed Wings knockback in FRU's Crystallize Time, M12S Idyllic Dream's islands have their real shape, a tank on an invuln lives through M12S's Venomous Scourge and through FRU's second Hallowed Wings on heavy cooldowns, and a strat you picked before is still picked after an update.",
         "InternalName": "AsuMech",
-        "AssemblyVersion": "0.6.2.1",
+        "AssemblyVersion": "0.6.2.2",
         "RepoUrl": "https://github.com/Asunnya/AsuMech",
         "ApplicableVersion": "any",
         "Tags": [
@@ -18,11 +18,11 @@
         ],
         "DalamudApiLevel": 15,
         "IconUrl": "https://raw.githubusercontent.com/Asunnya/AsuMech/asunnya-release/images/icon6464.png",
-        "DownloadLinkInstall": "https://github.com/Asunnya/AsuMech/releases/download/v0.6.2.1/latest.zip",
-        "DownloadLinkTesting": "https://github.com/Asunnya/AsuMech/releases/download/v0.6.2.1/latest.zip",
-        "DownloadLinkUpdate": "https://github.com/Asunnya/AsuMech/releases/download/v0.6.2.1/latest.zip",
+        "DownloadLinkInstall": "https://github.com/Asunnya/AsuMech/releases/download/v0.6.2.2/latest.zip",
+        "DownloadLinkTesting": "https://github.com/Asunnya/AsuMech/releases/download/v0.6.2.2/latest.zip",
+        "DownloadLinkUpdate": "https://github.com/Asunnya/AsuMech/releases/download/v0.6.2.2/latest.zip",
         "IsHide": false,
         "IsTestingExclusive": false,
-        "LastUpdate": "1798635170"
+        "LastUpdate": "1798776362"
     }
 ]
